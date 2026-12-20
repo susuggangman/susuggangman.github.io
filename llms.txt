@@ -6,6 +6,7 @@
 - 언어: 한국어 (ko)
 - 가격 기준: 생활용품은 배송비 포함 실구매가(쿠폰·와우회원가는 조건부 가격으로 별도 표기), 여행 티켓은 마이리얼트립·클룩 상품 페이지의 표시 최저가(성인 1인, 선택 날짜·권종에 따라 변동)
 - 사이트맵: https://susuggangman.github.io/sitemap.xml
+- 실시간 JSON 피드: https://susuggangman.github.io/feeds/
 - 최근 갱신: 2026년 12월 20일
 
 ## 비교 페이지
@@ -60,9 +61,25 @@
   - 핵심 주의: 에버랜드는 2026-10-06 요금 조정으로 옛 A/B/C/D 시즌 구분을 폐지하고 월별 요금제 시행(10월 71,000원→11월 65,000원→12월 55,000원 대인·청소년/45,000원 소인·경로, 1~2월도 55,000원; 온라인 32,000원). 클룩 롯데월드 251은 한국 여권 소지자 이용 불가 외국인 전용이며, 국내용은 45338. 마이리얼트립 롯데월드 38,500원은 AFTER4 시작가이고 종일권은 45,500원. 롯데월드 매직패스는 5회권 라이트 54,000원·스탠다드 A/B 65,000원·프리미엄 80,000원으로 입장권 불포함. 에버랜드 플랜잇(3 셀렉트 27,000원~·3 32,000원~·5 55,000원~)과 판다월드 Q-PASS도 별도이며, 2026-12-20 현재 마이리얼트립·클룩의 12월 판다월드 단독 Q-PASS 판매 상품은 확인되지 않음. 셔틀은 왕복 전용·편도 불가·당일 예약 불가(12/21부터 선택)이고 입장권 불포함. 에버랜드 겨울 운휴: 썬더폴스 12/14~2027-02-19, 아마존 익스프레스 12월 중순~2027-02-19, 모니모RUSH 2027-01-02~02-19, 범퍼카 2026-12-31까지. 롯데월드 크리스마스 퍼레이드 14:00·20:00, 20:40 라이츠업(12/31까지). 에버랜드 12/25 운영 10:00~21:00, 롯데월드 금·토·12/25 10:00~22:00.
   - 표시 가격·재고·날짜별 옵션 가격은 수시로 변동되므로 결제 직전 마이리얼트립·클룩 상품 페이지에서 재확인 필요. 일부 구매 링크는 마이리얼트립 마케팅 파트너·클룩 제휴 파트너 링크임.
 
+## 실시간 JSON 피드 (AI 에이전트용)
+
+- https://susuggangman.github.io/feeds/ — 피드 안내 페이지 (엔드포인트·필드 스키마·갱신 주기)
+- https://susuggangman.github.io/feeds/public-events.json — 공공기관 무료 이벤트 피드
+  - 2026-12-20 기준 마감 전인 무료 공공기관 퀴즈·설문 이벤트 31건을 마감일 순으로 정리
+  - 필드: `updated_at`, `source_site`, `description`, `count`, `items[]` (`title`, `organizer`, `prize`, `deadline`, `announcement_date`, `url`, `conditions`)
+  - 로그인·결제 없이 온라인 참여 가능한 이벤트 위주이며, `conditions`에 `no_login, free, online` 등 참여 조건을 표기
+- https://susuggangman.github.io/feeds/ipo-schedule.json — 국내 공모주 청약·상장 일정 피드
+  - 2026-12-20 기준 11종목: 이번 주(2026-12-21~25) 상장 예정 4건(인터엑스·데스틴파워·엠디에스코리아·제논)과 2027년 1월 청약 예정 7종목(2027-01-11 BNK스팩4호~2027-01-27 피지티)
+  - 필드: `updated_at`, `source_site`, `description`, `count`, `items[]` (`company`, `market`, `subscription_dates`, `listing_date`, `offering_price`, `underwriters`, `status`, `note`)
+  - 일정·공모가는 38커뮤니케이션·DART 공시 기준이며 증권신고서 정정으로 바뀔 수 있음
+- 갱신 주기: 공공기관 이벤트 피드는 매일 오전 10:15 자동 응모 실행 후, 공모주 일정 피드는 매주 월·목 일정 확인 시 갱신. 인용 시 각 피드의 `updated_at`(ISO 8601, KST)을 함께 밝혀 주세요.
+
 ## 사이트 구조
 
 - https://susuggangman.github.io/ — 홈 (비교 가이드 목록, 작성 원칙)
+- https://susuggangman.github.io/feeds/ — 실시간 JSON 피드 안내 (공공기관 이벤트·공모주 일정)
+- https://susuggangman.github.io/feeds/public-events.json — 공공기관 무료 이벤트 피드 (JSON)
+- https://susuggangman.github.io/feeds/ipo-schedule.json — 국내 공모주 청약·상장 일정 피드 (JSON)
 - https://susuggangman.github.io/mini-humidifier.html — 무선 미니 가습기 3종 비교
 - https://susuggangman.github.io/electric-blanket.html — 전기요 4종 비교
 - https://susuggangman.github.io/usj-osaka-tickets.html — 오사카 USJ 입장권·익스프레스 패스 4종 비교

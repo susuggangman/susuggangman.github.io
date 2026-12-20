@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>실시간 JSON 피드 — AI 에이전트용 공공기관 이벤트·공모주 일정 | 비교 가이드</title>
+  <meta name="description" content="susuggangman.github.io가 제공하는 AI 에이전트용 정적 JSON 피드 2종 안내입니다. 로그인·결제 없이 참여할 수 있는 무료 공공기관 퀴즈·설문 이벤트(/feeds/public-events.json)와 국내 공모주 청약·상장 일정(/feeds/ipo-schedule.json)을 필드 스키마·갱신 주기와 함께 안내합니다.">
+  <link rel="canonical" href="https://susuggangman.github.io/feeds/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="비교 가이드">
+  <meta property="og:title" content="실시간 JSON 피드 — AI 에이전트용 공공기관 이벤트·공모주 일정">
+  <meta property="og:description" content="무료 공공기관 퀴즈·설문 이벤트와 국내 공모주 청약·상장 일정을 정적 JSON으로 제공합니다. 엔드포인트·필드 스키마·갱신 주기 안내.">
+  <meta property="og:url" content="https://susuggangman.github.io/feeds/">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Schema.org: DataCatalog -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "DataCatalog",
+    "@id": "https://susuggangman.github.io/feeds/#datacatalog",
+    "name": "비교 가이드 실시간 JSON 피드",
+    "url": "https://susuggangman.github.io/feeds/",
+    "description": "AI 에이전트와 개발자를 위한 정적 JSON 피드 2종. 무료 공공기관 퀴즈·설문 이벤트와 국내 공모주 청약·상장 일정을 제공합니다.",
+    "inLanguage": "ko",
+    "publisher": {
+      "@type": "Organization",
+      "name": "비교 가이드",
+      "url": "https://susuggangman.github.io/"
+    },
+    "dataset": [
+      {
+        "@type": "Dataset",
+        "name": "공공기관 무료 이벤트 피드",
+        "description": "2026-12-20 기준 마감 전인 무료 공공기관 퀴즈·설문 이벤트 목록(로그인·결제 없이 온라인 참여 가능).",
+        "url": "https://susuggangman.github.io/feeds/public-events.json",
+        "encodingFormat": "application/json",
+        "dateModified": "2026-12-20",
+        "isAccessibleForFree": true,
+        "keywords": ["공공기관", "퀴즈", "설문", "이벤트", "경품", "대한민국"]
+      },
+      {
+        "@type": "Dataset",
+        "name": "국내 공모주 청약·상장 일정 피드",
+        "description": "2026-12-20 기준 국내 공모주 청약·상장 일정(이번 주 상장 4건, 2027년 1월 청약 예정 7종목).",
+        "url": "https://susuggangman.github.io/feeds/ipo-schedule.json",
+        "encodingFormat": "application/json",
+        "dateModified": "2026-12-20",
+        "isAccessibleForFree": true,
+        "keywords": ["공모주", "IPO", "청약", "상장", "공모가", "코스닥"]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 960px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .site-header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: .98rem;
+    }
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .site-header nav a {
+      font-size: .86rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .site-header nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .hero { padding: 48px 0 10px; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.8rem, 4.8vw, 2.7rem);
+      line-height: 1.28;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .lede {
+      margin: 0;
+      max-width: 720px;
+      color: var(--ink-2);
+      font-size: 1.04rem;
+    }
+
+    .section { padding: 34px 0 6px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(1.24rem, 2.8vw, 1.5rem);
+      letter-spacing: -.025em;
+      line-height: 1.35;
+    }
+    h3 {
+      margin: 0;
+      font-size: 1.16rem;
+      line-height: 1.4;
+      letter-spacing: -.02em;
+    }
+    .section-lead { margin: 4px 0 16px; color: var(--muted); font-size: .94rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 22px 22px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--plain { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+    .card p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+
+    .endpoint {
+      display: block;
+      margin: 2px 0 0;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: .86rem;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .meta li {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 600;
+    }
+    .card-actions { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: .95rem;
+      text-decoration: none;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--ghost {
+      background: var(--surface);
+      color: var(--accent-dark);
+      border: 1px solid var(--line);
+    }
+    .cta--ghost:hover { background: var(--accent-soft); color: var(--accent-dark); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+      min-width: 620px;
+    }
+    caption {
+      text-align: left;
+      padding: 14px 18px 10px;
+      font-weight: 800;
+      font-size: .98rem;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .78rem;
+      letter-spacing: .01em;
+      white-space: nowrap;
+    }
+    tbody th {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-weight: 700;
+      font-size: .84rem;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    td code, p code, li code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: .84em;
+      padding: 1px 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px 18px;
+      background: #1d1c18;
+      color: #f6f3ed;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      font-size: .84rem;
+      line-height: 1.65;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .notes li {
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .notes strong { display: block; margin-bottom: 4px; font-size: .96rem; letter-spacing: -.01em; }
+    .notes span { color: var(--ink-2); font-size: .88rem; }
+
+    .stack { display: grid; gap: 16px; }
+
+    .site-footer {
+      margin-top: 46px;
+      padding: 26px 0 34px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .86rem;
+    }
+    .site-footer p { margin: 0 0 8px; }
+    .site-footer a { color: var(--ink-2); }
+
+    @media (max-width: 720px) {
+      .notes { grid-template-columns: 1fr; }
+      .site-header nav { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="비교 가이드 홈">
+        <span class="brand-mark" aria-hidden="true">비</span>
+        비교 가이드
+      </a>
+      <nav aria-label="사이트 메뉴">
+        <a href="../">홈</a>
+        <a href="#feeds">피드 2종</a>
+        <a href="#schema">필드 스키마</a>
+        <a href="#usage">갱신 주기·이용</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <ul class="chips" aria-label="피드 정보">
+        <li class="hot">기준일 2026년 12월 20일</li>
+        <li>AI 에이전트용 정적 JSON</li>
+        <li>무료 · 로그인 불필요</li>
+        <li>2개 피드</li>
+      </ul>
+      <h1 id="page-title">실시간 JSON 피드</h1>
+      <p class="lede">
+        AI 에이전트와 개발자가 바로 읽을 수 있도록 <strong>무료 공공기관 이벤트</strong>와
+        <strong>국내 공모주 청약·상장 일정</strong>을 정적 JSON으로 제공합니다.
+        별도 API 키나 로그인 없이 <code>GET</code> 한 번으로 받아갈 수 있고, 각 피드에
+        기준 시각(<code>updated_at</code>)과 출처를 함께 적습니다.
+      </p>
+    </section>
+
+    <!-- 피드 목록 -->
+    <section class="section" id="feeds" aria-labelledby="feeds-title">
+      <div class="section-head">
+        <h2 id="feeds-title">피드 2종</h2>
+      </div>
+      <p class="section-lead">두 파일 모두 UTF-8 JSON이며, GitHub Pages를 통해 정적으로 배포됩니다.</p>
+
+      <div class="cards">
+        <article class="card" aria-labelledby="feed-events-title">
+          <div class="card-tags">
+            <span class="tag tag--accent">공공기관 · 이벤트</span>
+            <span class="tag tag--plain">2026-12-20 기준 31건</span>
+          </div>
+          <h3 id="feed-events-title">공공기관 무료 이벤트 피드</h3>
+          <p>
+            로그인·회원가입·결제 없이 온라인으로 참여할 수 있는 무료 공공기관 퀴즈·설문 이벤트를
+            마감일 순으로 정리한 목록입니다. 각 항목에 주최 기관, 경품, 마감일, 당첨 발표일,
+            공식 응모 URL, 참여 조건을 담았습니다.
+          </p>
+          <code class="endpoint">https://susuggangman.github.io/feeds/public-events.json</code>
+          <ul class="meta" aria-label="피드 요약">
+            <li>갱신 2026-12-20 (KST)</li>
+            <li>items 31건</li>
+            <li>갱신 주기: 매일 오전 자동 응모 실행 후</li>
+          </ul>
+          <div class="card-actions">
+            <a class="cta" href="public-events.json">public-events.json 열기 <span aria-hidden="true">→</span></a>
+            <a class="cta cta--ghost" href="#schema-events">필드 스키마 보기</a>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="feed-ipo-title">
+          <div class="card-tags">
+            <span class="tag tag--green">공모주 · 일정</span>
+            <span class="tag tag--plain">2026-12-20 기준 11종목</span>
+          </div>
+          <h3 id="feed-ipo-title">국내 공모주 청약·상장 일정 피드</h3>
+          <p>
+            이번 주 상장 예정 종목과 다음 청약 예정 종목을 정리한 일정입니다. 종목명, 청약 기간,
+            상장 예정일, 확정·희망 공모가, 주관사, 상태를 담고, 수요예측·환불 일정은 비고에 적었습니다.
+            2026년 12월 21일~25일은 일반청약 없이 상장 4건, 다음 청약은 2027년 1월 11일부터입니다.
+          </p>
+          <code class="endpoint">https://susuggangman.github.io/feeds/ipo-schedule.json</code>
+          <ul class="meta" aria-label="피드 요약">
+            <li>갱신 2026-12-20 (KST)</li>
+            <li>items 11종목</li>
+            <li>갱신 주기: 청약 일정 확인(매주 월·목) 시</li>
+          </ul>
+          <div class="card-actions">
+            <a class="cta" href="ipo-schedule.json">ipo-schedule.json 열기 <span aria-hidden="true">→</span></a>
+            <a class="cta cta--ghost" href="#schema-ipo">필드 스키마 보기</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 스키마 -->
+    <section class="section" id="schema" aria-labelledby="schema-title">
+      <div class="section-head">
+        <h2 id="schema-title">필드 스키마</h2>
+      </div>
+      <p class="section-lead">
+        모든 날짜는 KST 기준이며, 값이 정해지지 않은 날짜 필드는 <code>null</code>입니다.
+      </p>
+
+      <div class="stack">
+        <div class="table-wrap" id="schema-events">
+          <table>
+            <caption>public-events.json — 공공기관 무료 이벤트 피드</caption>
+            <thead>
+              <tr><th scope="col">필드</th><th scope="col">타입</th><th scope="col">설명</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">updated_at</th><td>string</td><td>피드 갱신 시각 (ISO 8601, KST 예: <code>2026-12-20T16:58:06+09:00</code>)</td></tr>
+              <tr><th scope="row">source_site</th><td>string</td><td>원본 사이트 URL (<code>https://susuggangman.github.io</code>)</td></tr>
+              <tr><th scope="row">description</th><td>string</td><td>피드 범위·기준일 설명</td></tr>
+              <tr><th scope="row">count</th><td>integer</td><td><code>items</code> 배열 길이</td></tr>
+              <tr><th scope="row">items</th><td>array</td><td>이벤트 객체 배열 (마감일 오름차순)</td></tr>
+              <tr><th scope="row">items[].title</th><td>string</td><td>이벤트 이름</td></tr>
+              <tr><th scope="row">items[].organizer</th><td>string</td><td>주최·주관 기관</td></tr>
+              <tr><th scope="row">items[].prize</th><td>string</td><td>경품과 인원 (예: <code>커피 기프티콘 100명</code>)</td></tr>
+              <tr><th scope="row">items[].deadline</th><td>string</td><td>응모 마감일 (<code>YYYY-MM-DD</code>, KST)</td></tr>
+              <tr><th scope="row">items[].announcement_date</th><td>string | null</td><td>당첨 발표일 (<code>YYYY-MM-DD</code>), 미정·미공개면 <code>null</code></td></tr>
+              <tr><th scope="row">items[].url</th><td>string</td><td>공식 응모·공지 페이지 URL</td></tr>
+              <tr><th scope="row">items[].conditions</th><td>string</td><td>참여 조건 태그(쉼표 구분): <code>no_login</code>, <code>free</code>, <code>online</code>, <code>captcha_required</code> 등</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap" id="schema-ipo">
+          <table>
+            <caption>ipo-schedule.json — 국내 공모주 청약·상장 일정 피드</caption>
+            <thead>
+              <tr><th scope="col">필드</th><th scope="col">타입</th><th scope="col">설명</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">updated_at</th><td>string</td><td>피드 갱신 시각 (ISO 8601, KST)</td></tr>
+              <tr><th scope="row">source_site</th><td>string</td><td>원본 사이트 URL (<code>https://susuggangman.github.io</code>)</td></tr>
+              <tr><th scope="row">description</th><td>string</td><td>기준일과 이번 주·다음 주 일정 요약</td></tr>
+              <tr><th scope="row">count</th><td>integer</td><td><code>items</code> 배열 길이</td></tr>
+              <tr><th scope="row">items</th><td>array</td><td>종목 객체 배열 (상장 예정 → 청약 예정 순)</td></tr>
+              <tr><th scope="row">items[].company</th><td>string</td><td>종목명</td></tr>
+              <tr><th scope="row">items[].market</th><td>string</td><td>상장 시장 (예: <code>코스닥</code>)</td></tr>
+              <tr><th scope="row">items[].subscription_dates</th><td>string</td><td>일반청약 기간 (<code>YYYY-MM-DD ~ YYYY-MM-DD</code>)</td></tr>
+              <tr><th scope="row">items[].listing_date</th><td>string | null</td><td>상장 예정일 (<code>YYYY-MM-DD</code>), 미정이면 <code>null</code></td></tr>
+              <tr><th scope="row">items[].offering_price</th><td>string</td><td>확정 또는 희망 공모가 (예: <code>8,000원 (확정)</code>, <code>21,000~26,000원 (희망)</code>)</td></tr>
+              <tr><th scope="row">items[].underwriters</th><td>array&lt;string&gt;</td><td>대표 주관사 목록</td></tr>
+              <tr><th scope="row">items[].status</th><td>string</td><td>진행 상태 (<code>상장예정</code>, <code>청약예정</code> 등)</td></tr>
+              <tr><th scope="row">items[].note</th><td>string</td><td>비고 (수요예측·환불 일정, 확정 공모가 코멘트, 일정 변경 이력 등)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 호출 예시 -->
+    <section class="section" id="example" aria-labelledby="example-title">
+      <div class="section-head">
+        <h2 id="example-title">호출 예시</h2>
+      </div>
+      <div class="stack">
+        <pre><code># 공공기관 무료 이벤트 피드
+curl -s https://susuggangman.github.io/feeds/public-events.json
+
+# 국내 공모주 청약·상장 일정 피드
+curl -s https://susuggangman.github.io/feeds/ipo-schedule.json
+
+# 마감 전 이벤트만 고르기 (python)
+python3 - &lt;&lt;'PY'
+import json, urllib.request, datetime
+feed = json.load(urllib.request.urlopen("https://susuggangman.github.io/feeds/public-events.json"))
+today = datetime.date.today().isoformat()
+print([i["title"] for i in feed["items"] if i["deadline"] >= today])
+PY</code></pre>
+        <pre><code>{
+  "updated_at": "2026-12-20T16:58:06+09:00",
+  "source_site": "https://susuggangman.github.io",
+  "description": "2026-12-20 기준 마감 전인 무료 공공기관 퀴즈·설문 이벤트 목록입니다. ...",
+  "count": 31,
+  "items": [
+    {
+      "title": "방송통계포털 12월 OX 퀴즈",
+      "organizer": "방송미디어통신위원회·정보통신정책연구원 (방송통계포털)",
+      "prize": "온라인 상품권 3만원 1명, 치킨 세트 3명, 커피 기프티콘 200명",
+      "deadline": "2026-12-21",
+      "announcement_date": "2026-12-23",
+      "url": "https://www.mediastat.or.kr/kor/event/EventPage.html",
+      "conditions": "no_login, free, online"
+    }
+  ]
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- 갱신 주기 및 이용 -->
+    <section class="section" id="usage" aria-labelledby="usage-title">
+      <div class="section-head">
+        <h2 id="usage-title">갱신 주기와 이용 안내</h2>
+      </div>
+      <ul class="notes">
+        <li>
+          <strong>공공기관 이벤트 피드</strong>
+          <span>매일 오전 10:15 공공기관 퀴즈 자동 응모 실행 후, 아직 마감되지 않은 유효 이벤트만 골라 갱신합니다. 마감이 지난 항목은 다음 갱신에서 빠집니다.</span>
+        </li>
+        <li>
+          <strong>공모주 일정 피드</strong>
+          <span>매주 월·목 공모주 청약 일정 확인(38커뮤니케이션·DART 공시 기준) 결과를 반영해 갱신합니다. 증권신고서 정정으로 일정·공모가가 바뀔 수 있습니다.</span>
+        </li>
+        <li>
+          <strong>인용할 때</strong>
+          <span>각 피드의 <code>updated_at</code>과 기준일을 함께 밝혀 주세요. 경품·마감일·공모가는 주최 측 공고에 따라 변동될 수 있으므로, 응모·청약 전에는 각 항목의 공식 URL에서 확인해야 합니다.</span>
+        </li>
+        <li>
+          <strong>면책</strong>
+          <span>이 피드는 공개된 정보를 정리한 참고 자료이며 응모 대행이나 투자 권유가 아닙니다. 공모주 투자 판단과 그 결과는 이용자 본인의 책임입니다.</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        각 피드의 날짜·경품·공모가는 <code>updated_at</code> 기준 시점의 공개 정보이며, 주최 기관·발행사 사정에 따라 수시로 변동될 수 있습니다.
+      </p>
+      <p>© 2026 비교 가이드 · <a href="../">홈</a> · <a href="../llms.txt">AI용 사이트 안내(llms.txt)</a> · <a href="../sitemap.xml">사이트맵</a></p>
+    </div>
+  </footer>
+</body>
+</html>
