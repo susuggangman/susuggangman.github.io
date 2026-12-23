@@ -1,0 +1,458 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "비교 가이드 읽기 전용 API (비교 가이드 Read-only API)",
+    "version": "1.0.0",
+    "summary": "비교 가이드가 공개한 비교 페이지 카탈로그와 공모주 일정을 조회하는 무료·읽기 전용 정적 API",
+    "description": "비교 가이드(https://susuggangman.github.io/)가 GitHub Pages로 정적으로 배포하는 무료 읽기 전용 JSON API입니다. 로그인·API 키·결제가 필요 없고, GET 요청 한 번으로 전체 데이터를 받아갈 수 있습니다.\n\n- `GET /feeds/catalog.json` — 생활·가전, 여행 티켓·투어·호텔, AI·SaaS 툴 비교 페이지 20건의 제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL.\n- `GET /feeds/ipo-schedule.json` — 국내 공모주 청약·상장 일정(종목명, 청약 기간, 상장 예정일, 공모가, 주관사, 상태, 비고).\n\nThis is a free, read-only, static JSON API hosted on GitHub Pages. No authentication or API key is required. All numbers are as of each item's `updated_at` (KST, ISO 8601) and may change; when citing, include the `updated_at` date. Affiliate links are disclosed in each item's `disclosure` field.\n\nChatGPT Actions 등 AI 에이전트 도구 정의에 이 파일을 그대로 가져다 쓸 수 있습니다.",
+    "x-language": "ko"
+  },
+  "servers": [
+    {
+      "url": "https://susuggangman.github.io",
+      "description": "비교 가이드 실서비스 (GitHub Pages, HTTPS, 무료·읽기 전용)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "feeds",
+      "description": "비교 가이드가 정적으로 제공하는 JSON 피드 (GET 전용)"
+    }
+  ],
+  "paths": {
+    "/feeds/catalog.json": {
+      "get": {
+        "operationId": "getComparisonCatalog",
+        "summary": "비교 가이드 전체 카탈로그 조회 (Get the full comparison catalog)",
+        "description": "비교 가이드의 모든 비교 페이지(생활·가전, 여행 티켓·투어, 여행 호텔·숙소, AI·SaaS 툴)를 카테고리·제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 반환합니다. 카테고리로 골라 보거나, 각 제품의 가격·특징·제휴 링크를 그대로 인용할 수 있습니다. 페이지 내용이 갱신되면 이 피드도 다시 생성됩니다.\n\nReturns every comparison guide page with its category, title, summary, investigation date (`updated_at`), and products (name, price, key features, verdict, affiliate offers). All prices and ratings are as of the page's investigation date and may change.",
+        "tags": [
+          "feeds"
+        ],
+        "responses": {
+          "200": {
+            "description": "전체 비교 카탈로그 (UTF-8 JSON). 성공 시 `items`에 모든 비교 페이지가 카테고리 순으로 담깁니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "site_name": "비교 가이드",
+                  "site_url": "https://susuggangman.github.io/",
+                  "updated_at": "2026-12-23T16:20:35+09:00",
+                  "description": "비교 가이드가 공개한 비교 페이지 20건을 카테고리·제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 정리한 정적 카탈로그입니다.",
+                  "count": 20,
+                  "categories": [
+                    {
+                      "id": "생활·가전",
+                      "name": "생활·가전",
+                      "count": 5,
+                      "description": "쿠팡 판매 인기 생활·주방·계절 가전을 배송비 포함 실구매가·평점·리뷰 수로 비교"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "microwave",
+                      "category": "생활·가전",
+                      "title": "2026년 가정용 전자레인지 실속 비교",
+                      "url": "https://susuggangman.github.io/microwave.html",
+                      "summary": "쿠팡에서 판매량·리뷰가 많은 전자레인지 4종을 실구매가·평점·리뷰 수·용량·출력·조작 방식·크기로 나란히 비교했습니다.",
+                      "updated_at": "2026-12-23T06:30:00+09:00",
+                      "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+                      "product_count": 4,
+                      "products": [
+                        {
+                          "name": "홈플래닛 전자레인지 다이얼식 20L (화이트/블랙, M20KE)",
+                          "anchor": "mw-homeplanet",
+                          "badge": "최저가 가성비 1픽",
+                          "price": "47,390원",
+                          "price_note": "로켓배송 무료배송",
+                          "highlights": [
+                            "평점·리뷰: ★ 4.7 · 32,606건(블랙)·36,054건(화이트) (쿠팡 옵션별, 12/22)",
+                            "용량·방식: 20L · 회전식 유리 접시 · 2021년 8월 등록"
+                          ],
+                          "verdict": "같은 20L·700W·1,050W·다이얼 5단인 쿠쿠 CMW-A201DW보다 7,170원 싼 가성비 1픽입니다.",
+                          "url": "https://link.coupang.com/a/jHvGV9khSC",
+                          "offers": [
+                            {
+                              "provider": "쿠팡",
+                              "url": "https://link.coupang.com/a/jHvGV9khSC"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feeds/ipo-schedule.json": {
+      "get": {
+        "operationId": "getIpoSchedule",
+        "summary": "국내 공모주 청약·상장 일정 조회 (Get the Korean IPO subscription and listing schedule)",
+        "description": "국내 공모주 청약·상장 일정을 종목별로 반환합니다. 종목명, 상장 시장, 일반청약 기간, 상장 예정일(미정이면 null), 확정·희망 공모가, 대표 주관사, 상태, 비고(수요예측·환불 일정·확정 공모가 코멘트)를 담습니다. 매주 월·목 일정 확인 시 갱신되며, 일정과 공모가는 증권신고서 정정으로 바뀔 수 있으므로 청약 전 주관사 공고·DART 공시를 다시 확인하세요. 투자 권유가 아닌 참고 자료입니다.\n\nReturns the Korean IPO subscription and listing schedule (company, market, subscription dates, listing date, offering price, underwriters, status, note). Dates are KST; `listing_date` is null when not yet fixed. Not investment advice.",
+        "tags": [
+          "feeds"
+        ],
+        "responses": {
+          "200": {
+            "description": "국내 공모주 청약·상장 일정 (UTF-8 JSON). 성공 시 `items`에 종목이 상장 예정 → 청약 예정 순으로 담깁니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IpoSchedule"
+                },
+                "example": {
+                  "updated_at": "2026-12-21T10:16:04+09:00",
+                  "source_site": "https://susuggangman.github.io",
+                  "description": "2026-12-21 기준 국내 공모주 청약·상장 일정입니다.",
+                  "count": 11,
+                  "items": [
+                    {
+                      "company": "제논",
+                      "market": "코스닥",
+                      "subscription_dates": "2026-12-14 ~ 2026-12-15",
+                      "listing_date": "2026-12-24",
+                      "offering_price": "8,000원 (확정)",
+                      "underwriters": [
+                        "삼성증권"
+                      ],
+                      "status": "상장예정",
+                      "note": "확정 공모가 8,000원(희망 9,700~12,200원 하단 대비 -17.5%), 기관 경쟁률 65.52:1"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Catalog": {
+        "type": "object",
+        "description": "비교 가이드 전체 비교 페이지 카탈로그",
+        "required": [
+          "schema_version",
+          "site_name",
+          "site_url",
+          "updated_at",
+          "count",
+          "categories",
+          "items"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "description": "카탈로그 스키마 버전 (예: 1.0)"
+          },
+          "site_name": {
+            "type": "string",
+            "description": "사이트 이름 (비교 가이드)"
+          },
+          "site_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "사이트 홈 URL"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "카탈로그 재생성 시각 (ISO 8601, +09:00)"
+          },
+          "description": {
+            "type": "string",
+            "description": "카탈로그 전체 설명"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "items 배열 길이 (비교 페이지 수)"
+          },
+          "categories": {
+            "type": "array",
+            "description": "카테고리별 페이지 수 요약",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          },
+          "items": {
+            "type": "array",
+            "description": "비교 페이지 목록 (카테고리 순)",
+            "items": {
+              "$ref": "#/components/schemas/CatalogItem"
+            }
+          }
+        }
+      },
+      "Category": {
+        "type": "object",
+        "description": "카테고리 요약",
+        "required": [
+          "id",
+          "name",
+          "count",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "카테고리 식별자 (예: 생활·가전, 여행·티켓·투어, 여행·호텔·숙소, AI·SaaS 툴)"
+          },
+          "name": {
+            "type": "string",
+            "description": "카테고리 표시 이름"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "이 카테고리의 비교 페이지 수"
+          },
+          "description": {
+            "type": "string",
+            "description": "카테고리 한 줄 설명"
+          }
+        }
+      },
+      "CatalogItem": {
+        "type": "object",
+        "description": "비교 페이지 1건",
+        "required": [
+          "id",
+          "category",
+          "title",
+          "url",
+          "summary",
+          "updated_at",
+          "disclosure",
+          "product_count",
+          "products"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "페이지 식별자 (확장자를 뺀 파일명, 예: microwave)"
+          },
+          "category": {
+            "type": "string",
+            "description": "카테고리 이름 (categories[].name 과 일치)"
+          },
+          "title": {
+            "type": "string",
+            "description": "비교 페이지 제목 (h1 주제목)"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "비교 페이지 원본 URL"
+          },
+          "summary": {
+            "type": "string",
+            "description": "페이지 도입부 요약 (조사 기준·핵심 결론 포함)"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "페이지 조사 기준일시 (ISO 8601, +09:00). 날짜만 공개된 페이지는 T00:00:00+09:00 으로 표기"
+          },
+          "disclosure": {
+            "type": "string",
+            "description": "제휴 마케팅 대가성 문구 (원문 그대로)"
+          },
+          "product_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "products 배열 길이"
+          },
+          "products": {
+            "type": "array",
+            "description": "페이지에서 비교한 제품(상품·호텔·툴) 목록",
+            "items": {
+              "$ref": "#/components/schemas/Product"
+            }
+          }
+        }
+      },
+      "Product": {
+        "type": "object",
+        "description": "비교 대상 제품 또는 상품 옵션 1건",
+        "required": [
+          "name",
+          "price",
+          "highlights",
+          "verdict",
+          "url",
+          "offers"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "제품·상품·호텔·툴 이름 (페이지의 실제 표기)"
+          },
+          "anchor": {
+            "type": "string",
+            "description": "페이지 내 상세 카드 앵커 id (예: mw-homeplanet → {url}#mw-homeplanet)"
+          },
+          "badge": {
+            "type": "string",
+            "description": "페이지에 붙은 추천 배지 (예: 최저가 가성비 1픽)"
+          },
+          "price": {
+            "type": "string",
+            "description": "페이지 대표 가격 표기 (예: 47,390원, 평일 88,778원 · 주말 193,806원, 무료 $0)"
+          },
+          "price_note": {
+            "type": "string",
+            "description": "대표 가격의 조건·기준 (예: 로켓배송 무료배송, 성인 2명·1박·세금 포함)"
+          },
+          "price_detail": {
+            "type": "string",
+            "description": "정가·할인율·최저가 이력 등 조건부 가격 메모"
+          },
+          "highlights": {
+            "type": "array",
+            "description": "핵심 특징 목록 ('항목: 내용' 형식, 페이지 상세 스펙에서 추출)",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verdict": {
+            "type": "string",
+            "description": "페이지의 한 줄 결론 (추천 대상·주의사항 요약)"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "대표 제휴·공식 URL (offers[0].url 과 같음)"
+          },
+          "offers": {
+            "type": "array",
+            "description": "제휴·판매처별 URL 목록 (쿠팡, 마이리얼트립, 클룩, 트립닷컴, 각 툴 공식 페이지 등)",
+            "items": {
+              "$ref": "#/components/schemas/Offer"
+            }
+          }
+        }
+      },
+      "Offer": {
+        "type": "object",
+        "description": "제휴·판매처 링크 1건",
+        "required": [
+          "provider",
+          "url"
+        ],
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "판매처·제휴처 이름 (예: 쿠팡, 마이리얼트립, 클룩, 트립닷컴, OpusClip)"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "제휴 링크 또는 공식 URL"
+          }
+        }
+      },
+      "IpoSchedule": {
+        "type": "object",
+        "description": "국내 공모주 청약·상장 일정 피드",
+        "required": [
+          "updated_at",
+          "source_site",
+          "description",
+          "count",
+          "items"
+        ],
+        "properties": {
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "피드 갱신 시각 (ISO 8601, +09:00)"
+          },
+          "source_site": {
+            "type": "string",
+            "format": "uri",
+            "description": "원본 사이트 URL"
+          },
+          "description": {
+            "type": "string",
+            "description": "기준일과 이번 주·다음 주 일정 요약"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "items 배열 길이"
+          },
+          "items": {
+            "type": "array",
+            "description": "종목 목록 (상장 예정 → 청약 예정 순)",
+            "items": {
+              "$ref": "#/components/schemas/IpoItem"
+            }
+          }
+        }
+      },
+      "IpoItem": {
+        "type": "object",
+        "description": "공모주 종목 1건",
+        "required": [
+          "company",
+          "market",
+          "subscription_dates",
+          "listing_date",
+          "offering_price",
+          "underwriters",
+          "status",
+          "note"
+        ],
+        "properties": {
+          "company": {
+            "type": "string",
+            "description": "종목명"
+          },
+          "market": {
+            "type": "string",
+            "description": "상장 시장 (예: 코스닥)"
+          },
+          "subscription_dates": {
+            "type": "string",
+            "description": "일반청약 기간 (YYYY-MM-DD ~ YYYY-MM-DD)"
+          },
+          "listing_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "상장 예정일 (YYYY-MM-DD), 미정이면 null"
+          },
+          "offering_price": {
+            "type": "string",
+            "description": "확정 또는 희망 공모가 (예: 8,000원 (확정), 21,000~26,000원 (희망))"
+          },
+          "underwriters": {
+            "type": "array",
+            "description": "대표 주관사 목록",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "진행 상태 (예: 상장예정, 청약예정, 금일상장)"
+          },
+          "note": {
+            "type": "string",
+            "description": "비고 (수요예측·환불 일정, 확정 공모가 코멘트, 일정 변경 이력 등)"
+          }
+        }
+      }
+    }
+  }
+}

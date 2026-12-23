@@ -254,7 +254,7 @@
       line-height: 1.55;
     }
     .keypoints strong { display: block; color: var(--ink); font-size: .82rem; letter-spacing: -.01em; }
-    .card-actions { margin-top: auto; padding-top: 6px; }
+    .card-actions { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 10px; }
     .cta {
       display: inline-flex;
       align-items: center;
@@ -769,8 +769,30 @@
       <div class="section-head">
         <h2 id="feeds-title">AI 에이전트용 실시간 JSON 피드</h2>
       </div>
-      <p class="section-lead">국내 공모주 청약·상장 일정을 로그인 없이 바로 읽을 수 있는 정적 JSON으로 제공합니다.</p>
+      <p class="section-lead">전체 비교 카탈로그와 국내 공모주 청약·상장 일정을 로그인 없이 바로 읽을 수 있는 정적 JSON·OpenAPI 명세로 제공합니다.</p>
       <div class="cards">
+        <article class="card" aria-labelledby="feeds-catalog-title">
+          <div class="card-tags">
+            <span class="tag tag--accent">JSON 피드</span>
+            <span class="tag tag--plain">2026-12-23 기준 20개 페이지 · 제품 79건</span>
+            <span class="tag tag--plain">OpenAPI 3.1 명세</span>
+          </div>
+          <h3 id="feeds-catalog-title">전체 비교 카탈로그 피드</h3>
+          <p>
+            공개된 모든 비교 페이지(생활·가전 5, 여행 티켓·투어 10, 여행 호텔·숙소 3, AI·SaaS 툴 2)를
+            카테고리·요약·조사 기준일·제품명·가격·핵심 특징·제휴 URL과 함께 담은 정적 JSON입니다.
+            AI 에이전트용 API 명세는 <a href="openapi.json">openapi.json</a>에서 확인할 수 있습니다.
+          </p>
+          <ul class="keypoints" aria-label="피드 바로가기">
+            <li><strong>전체 비교 카탈로그</strong><a href="feeds/catalog.json">/feeds/catalog.json</a> · 20개 페이지</li>
+            <li><strong>읽기 전용 API 명세</strong><a href="openapi.json">/openapi.json</a> · OpenAPI 3.1.0</li>
+          </ul>
+          <div class="card-actions">
+            <a class="cta" href="feeds/catalog.json">catalog.json 열기 <span aria-hidden="true">→</span></a>
+            <a class="cta" href="openapi.json">openapi.json 열기 <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
         <article class="card" aria-labelledby="feeds-card-title">
           <div class="card-tags">
             <span class="tag tag--accent">JSON 피드</span>

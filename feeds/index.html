@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>실시간 JSON 피드 — AI 에이전트용 공모주 청약·상장 일정 | 비교 가이드</title>
-  <meta name="description" content="susuggangman.github.io가 제공하는 AI 에이전트용 정적 JSON 피드 안내입니다. 국내 공모주 청약·상장 일정(/feeds/ipo-schedule.json)을 필드 스키마·갱신 주기와 함께 안내합니다.">
+  <title>실시간 JSON 피드 — AI 에이전트용 비교 카탈로그·공모주 일정·OpenAPI | 비교 가이드</title>
+  <meta name="description" content="susuggangman.github.io가 제공하는 AI 에이전트용 정적 JSON 피드 안내입니다. 전체 비교 카탈로그(/feeds/catalog.json), 국내 공모주 청약·상장 일정(/feeds/ipo-schedule.json), 무료 읽기 전용 API 명세(/openapi.json)를 필드 스키마·갱신 주기와 함께 안내합니다.">
   <link rel="canonical" href="https://susuggangman.github.io/feeds/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="theme-color" content="#f6f3ed">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="비교 가이드">
-  <meta property="og:title" content="실시간 JSON 피드 — AI 에이전트용 공모주 청약·상장 일정">
-  <meta property="og:description" content="국내 공모주 청약·상장 일정을 정적 JSON으로 제공합니다. 엔드포인트·필드 스키마·갱신 주기 안내.">
+  <meta property="og:title" content="실시간 JSON 피드 — AI 에이전트용 비교 카탈로그·공모주 일정·OpenAPI">
+  <meta property="og:description" content="전체 비교 카탈로그와 국내 공모주 청약·상장 일정을 정적 JSON으로 제공합니다. 엔드포인트·필드 스키마·OpenAPI 명세 안내.">
   <meta property="og:url" content="https://susuggangman.github.io/feeds/">
   <meta name="twitter:card" content="summary">
 
@@ -24,7 +24,7 @@
     "@id": "https://susuggangman.github.io/feeds/#datacatalog",
     "name": "비교 가이드 실시간 JSON 피드",
     "url": "https://susuggangman.github.io/feeds/",
-    "description": "AI 에이전트와 개발자를 위한 정적 JSON 피드. 국내 공모주 청약·상장 일정을 제공합니다.",
+    "description": "AI 에이전트와 개발자를 위한 정적 JSON 피드. 전체 비교 카탈로그와 국내 공모주 청약·상장 일정을 제공합니다.",
     "inLanguage": "ko",
     "publisher": {
       "@type": "Organization",
@@ -32,6 +32,16 @@
       "url": "https://susuggangman.github.io/"
     },
     "dataset": [
+      {
+        "@type": "Dataset",
+        "name": "비교 가이드 전체 카탈로그 피드",
+        "description": "생활·가전, 여행 티켓·투어·호텔, AI·SaaS 툴 비교 페이지 20건과 제품 79건의 가격·핵심 특징·제휴 URL.",
+        "url": "https://susuggangman.github.io/feeds/catalog.json",
+        "encodingFormat": "application/json",
+        "dateModified": "2026-12-23",
+        "isAccessibleForFree": true,
+        "keywords": ["비교", "가격비교", "쇼핑", "여행", "호텔", "입장권", "AI 툴", "제휴"]
+      },
       {
         "@type": "Dataset",
         "name": "국내 공모주 청약·상장 일정 피드",
@@ -411,7 +421,8 @@
       </a>
       <nav aria-label="사이트 메뉴">
         <a href="../">홈</a>
-        <a href="#feeds">공모주 피드</a>
+        <a href="#feeds">JSON 피드</a>
+        <a href="#openapi">OpenAPI 명세</a>
         <a href="#schema">필드 스키마</a>
         <a href="#usage">갱신 주기·이용</a>
       </nav>
@@ -421,28 +432,52 @@
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="page-title">
       <ul class="chips" aria-label="피드 정보">
-        <li class="hot">기준일 2026년 12월 20일</li>
+        <li class="hot">갱신 2026년 12월 23일</li>
         <li>AI 에이전트용 정적 JSON</li>
         <li>무료 · 로그인 불필요</li>
-        <li>1개 피드</li>
+        <li>2개 피드 · OpenAPI 3.1</li>
       </ul>
       <h1 id="page-title">실시간 JSON 피드</h1>
       <p class="lede">
-        AI 에이전트와 개발자가 바로 읽을 수 있도록 <strong>국내 공모주 청약·상장 일정</strong>을
-        정적 JSON으로 제공합니다.
+        AI 에이전트와 개발자가 바로 읽을 수 있도록 <strong>전체 비교 카탈로그</strong>와
+        <strong>국내 공모주 청약·상장 일정</strong>을 정적 JSON으로 제공합니다.
         별도 API 키나 로그인 없이 <code>GET</code> 한 번으로 받아갈 수 있고, 각 피드에
         기준 시각(<code>updated_at</code>)과 출처를 함께 적습니다.
+        두 엔드포인트는 <a href="../openapi.json">OpenAPI 3.1 명세(openapi.json)</a>로도 정리해 두었습니다.
       </p>
     </section>
 
     <!-- 피드 목록 -->
     <section class="section" id="feeds" aria-labelledby="feeds-title">
       <div class="section-head">
-        <h2 id="feeds-title">공모주 일정 피드</h2>
+        <h2 id="feeds-title">JSON 피드</h2>
       </div>
       <p class="section-lead">UTF-8 JSON이며, GitHub Pages를 통해 정적으로 배포됩니다.</p>
 
       <div class="cards">
+        <article class="card" aria-labelledby="feed-catalog-title">
+          <div class="card-tags">
+            <span class="tag tag--accent">비교 카탈로그</span>
+            <span class="tag tag--plain">2026-12-23 기준 20개 페이지 · 제품 79건</span>
+          </div>
+          <h3 id="feed-catalog-title">전체 비교 카탈로그 피드</h3>
+          <p>
+            생활·가전(5), 여행 티켓·투어(10), 여행 호텔·숙소(3), AI·SaaS 툴(2) 등 공개된 모든 비교 페이지를
+            카테고리·제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·한 줄 결론·제휴 URL과 함께 담은 카탈로그입니다.
+            페이지의 실제 내용만 옮기며, 새 비교 페이지를 배포하면 필드 스키마 아래의 재생성 스크립트로 다시 만듭니다.
+          </p>
+          <code class="endpoint">https://susuggangman.github.io/feeds/catalog.json</code>
+          <ul class="meta" aria-label="피드 요약">
+            <li>갱신 2026-12-23 (KST)</li>
+            <li>items 20개 페이지 · products 79건</li>
+            <li>갱신 주기: 비교 페이지 배포 후 재생성 시</li>
+          </ul>
+          <div class="card-actions">
+            <a class="cta" href="catalog.json">catalog.json 열기 <span aria-hidden="true">→</span></a>
+            <a class="cta cta--ghost" href="#schema-catalog">필드 스키마 보기</a>
+          </div>
+        </article>
+
         <article class="card" aria-labelledby="feed-ipo-title">
           <div class="card-tags">
             <span class="tag tag--green">공모주 · 일정</span>
@@ -465,6 +500,51 @@
             <a class="cta cta--ghost" href="#schema-ipo">필드 스키마 보기</a>
           </div>
         </article>
+
+        <article class="card" aria-labelledby="feed-openapi-title">
+          <div class="card-tags">
+            <span class="tag tag--green">OpenAPI 3.1.0</span>
+            <span class="tag tag--plain">읽기 전용 · 무료</span>
+          </div>
+          <h3 id="feed-openapi-title">AI 에이전트용 API 명세 (openapi.json)</h3>
+          <p>
+            위 두 JSON 피드를 <code>GET /feeds/catalog.json</code>·<code>GET /feeds/ipo-schedule.json</code> 엔드포인트와
+            응답 스키마로 정의한 OpenAPI 3.1.0 명세입니다. 서버는 <code>https://susuggangman.github.io</code>이며
+            ChatGPT Actions 등에 그대로 가져다 쓸 수 있습니다.
+          </p>
+          <code class="endpoint">https://susuggangman.github.io/openapi.json</code>
+          <ul class="meta" aria-label="명세 요약">
+            <li>OpenAPI 3.1.0</li>
+            <li>GET 2개 엔드포인트</li>
+            <li>인증·API 키 불필요</li>
+          </ul>
+          <div class="card-actions">
+            <a class="cta" href="../openapi.json">openapi.json 열기 <span aria-hidden="true">→</span></a>
+            <a class="cta cta--ghost" href="#openapi">명세 요약 보기</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- OpenAPI -->
+    <section class="section" id="openapi" aria-labelledby="openapi-title">
+      <div class="section-head">
+        <h2 id="openapi-title">OpenAPI 명세</h2>
+      </div>
+      <p class="section-lead">
+        <a href="../openapi.json">/openapi.json</a>은 OpenAPI 3.1.0 형식의 무료 읽기 전용 API 명세입니다.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption>openapi.json — 엔드포인트 요약</caption>
+          <thead>
+            <tr><th scope="col">메서드</th><th scope="col">경로</th><th scope="col">설명</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">GET</th><td><code>/feeds/catalog.json</code></td><td>전체 비교 카탈로그 (<code>Catalog</code> 스키마) — 비교 페이지 20건·제품 79건</td></tr>
+            <tr><th scope="row">GET</th><td><code>/feeds/ipo-schedule.json</code></td><td>국내 공모주 청약·상장 일정 (<code>IpoSchedule</code> 스키마) — 11종목</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -478,6 +558,27 @@
       </p>
 
       <div class="stack">
+        <div class="table-wrap" id="schema-catalog">
+          <table>
+            <caption>catalog.json — 전체 비교 카탈로그 피드</caption>
+            <thead>
+              <tr><th scope="col">필드</th><th scope="col">타입</th><th scope="col">설명</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">schema_version</th><td>string</td><td>카탈로그 스키마 버전 (예: <code>1.0</code>)</td></tr>
+              <tr><th scope="row">site_name</th><td>string</td><td>사이트 이름 (<code>비교 가이드</code>)</td></tr>
+              <tr><th scope="row">site_url</th><td>string</td><td>사이트 홈 URL (<code>https://susuggangman.github.io/</code>)</td></tr>
+              <tr><th scope="row">updated_at</th><td>string</td><td>카탈로그 재생성 시각 (ISO 8601, <code>+09:00</code>)</td></tr>
+              <tr><th scope="row">description</th><td>string</td><td>카탈로그 전체 설명</td></tr>
+              <tr><th scope="row">count</th><td>integer</td><td><code>items</code> 배열 길이 (비교 페이지 수)</td></tr>
+              <tr><th scope="row">categories[]</th><td>array</td><td>카테고리 요약 (<code>id</code>, <code>name</code>, <code>count</code>, <code>description</code>)</td></tr>
+              <tr><th scope="row">items[]</th><td>array</td><td>비교 페이지 목록 (<code>id</code>, <code>category</code>, <code>title</code>, <code>url</code>, <code>summary</code>, <code>updated_at</code>, <code>disclosure</code>, <code>product_count</code>, <code>products[]</code>)</td></tr>
+              <tr><th scope="row">items[].products[]</th><td>array</td><td>제품·옵션 (<code>name</code>, <code>anchor</code>, <code>badge</code>, <code>price</code>, <code>price_note</code>, <code>price_detail</code>, <code>highlights[]</code>, <code>verdict</code>, <code>url</code>, <code>offers[]</code>)</td></tr>
+              <tr><th scope="row">items[].products[].offers[]</th><td>array</td><td>제휴·판매처별 링크 (<code>provider</code>, <code>url</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="table-wrap" id="schema-ipo">
           <table>
             <caption>ipo-schedule.json — 국내 공모주 청약·상장 일정 피드</caption>
@@ -510,8 +611,14 @@
         <h2 id="example-title">호출 예시</h2>
       </div>
       <div class="stack">
-        <pre><code># 국내 공모주 청약·상장 일정 피드
-curl -s https://susuggangman.github.io/feeds/ipo-schedule.json</code></pre>
+        <pre><code># 전체 비교 카탈로그 피드
+curl -s https://susuggangman.github.io/feeds/catalog.json
+
+# 국내 공모주 청약·상장 일정 피드
+curl -s https://susuggangman.github.io/feeds/ipo-schedule.json
+
+# OpenAPI 3.1 명세
+curl -s https://susuggangman.github.io/openapi.json</code></pre>
         <pre><code>{
   "updated_at": "2026-12-21T10:16:04+09:00",
   "source_site": "https://susuggangman.github.io",
@@ -540,6 +647,10 @@ curl -s https://susuggangman.github.io/feeds/ipo-schedule.json</code></pre>
       </div>
       <ul class="notes">
         <li>
+          <strong>비교 카탈로그 피드</strong>
+          <span>새 비교 페이지를 배포한 뒤 <code>python3 scripts/build_catalog.py</code>를 실행해 갱신합니다. 수치는 각 페이지의 조사 기준일 값이며 판매처 사정에 따라 변동됩니다.</span>
+        </li>
+        <li>
           <strong>공모주 일정 피드</strong>
           <span>매주 월·목 공모주 청약 일정 확인(38커뮤니케이션·DART 공시 기준) 결과를 반영해 갱신합니다. 증권신고서 정정으로 일정·공모가가 바뀔 수 있습니다.</span>
         </li>
@@ -558,7 +669,7 @@ curl -s https://susuggangman.github.io/feeds/ipo-schedule.json</code></pre>
   <footer class="site-footer">
     <div class="wrap">
       <p>
-        각 피드의 날짜·공모가는 <code>updated_at</code> 기준 시점의 공개 정보이며, 발행사 사정에 따라 수시로 변동될 수 있습니다.
+        각 피드의 날짜·가격·공모가는 <code>updated_at</code> 기준 시점의 공개 정보이며, 판매처·발행사 사정에 따라 수시로 변동될 수 있습니다.
       </p>
       <p>© 2026 비교 가이드 · <a href="../">홈</a> · <a href="../llms.txt">AI용 사이트 안내(llms.txt)</a> · <a href="../sitemap.xml">사이트맵</a></p>
     </div>
