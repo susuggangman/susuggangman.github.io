@@ -9,6 +9,7 @@
 - 실시간 JSON 피드: https://susuggangman.github.io/feeds/
 - 전체 비교 카탈로그(JSON): https://susuggangman.github.io/feeds/catalog.json
 - 무료 읽기 전용 API 명세(OpenAPI 3.1): https://susuggangman.github.io/openapi.json
+- 무료 MCP 서버(Streamable HTTP): https://bigyo-guide-mcp.susuggangman.workers.dev/mcp — 도구 3개(`list_guides`, `search_products`, `get_guide`), 인증 불필요
 - 최근 갱신: 2026년 12월 23일
 
 ## 비교 페이지
@@ -143,6 +144,7 @@
   - 필드: `updated_at`, `source_site`, `description`, `count`, `items[]` (`company`, `market`, `subscription_dates`, `listing_date`, `offering_price`, `underwriters`, `status`, `note`)
   - 일정·공모가는 38커뮤니케이션·DART 공시 기준이며 증권신고서 정정으로 바뀔 수 있음
 - https://susuggangman.github.io/openapi.json — 무료 읽기 전용 API 명세 (OpenAPI 3.1.0, `GET /feeds/catalog.json`·`GET /feeds/ipo-schedule.json`, ChatGPT Actions 등에 그대로 사용 가능)
+- https://bigyo-guide-mcp.susuggangman.workers.dev/mcp — 무료 MCP 서버 (Streamable HTTP·stateless JSON-RPC 2.0, 인증 불필요, 비교 카탈로그 자동 반영). 도구 3개: `list_guides`(비교 페이지 목록), `search_products`(키워드 검색), `get_guide`(가이드 상세·제품·가격·제휴 링크). 안내: https://bigyo-guide-mcp.susuggangman.workers.dev/
 - 갱신 주기: 비교 카탈로그 피드는 비교 페이지 배포 후 재생성 시, 공모주 일정 피드는 매주 월·목 일정 확인 시 갱신. 인용 시 각 피드·항목의 `updated_at`(ISO 8601, KST)을 함께 밝혀 주세요.
 
 ## 사이트 구조
@@ -152,6 +154,7 @@
 - https://susuggangman.github.io/feeds/catalog.json — 전체 비교 페이지 카탈로그 피드 (JSON)
 - https://susuggangman.github.io/feeds/ipo-schedule.json — 국내 공모주 청약·상장 일정 피드 (JSON)
 - https://susuggangman.github.io/openapi.json — 무료 읽기 전용 API 명세 (OpenAPI 3.1.0)
+- https://bigyo-guide-mcp.susuggangman.workers.dev/mcp — 무료 MCP 서버 (도구 3개: list_guides·search_products·get_guide)
 - https://susuggangman.github.io/mini-humidifier.html — 무선 미니 가습기 3종 비교
 - https://susuggangman.github.io/electric-blanket.html — 전기요 4종 비교
 - https://susuggangman.github.io/air-fryer.html — 에어프라이어 4종 비교
