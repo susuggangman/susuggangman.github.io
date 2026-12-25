@@ -39,15 +39,15 @@ SITEMAP_EXTRA_PAGES = [
     ("media-kit.html", "monthly", "0.6"),
 ]
 
-SITE_NAME = "비교 가이드"
+SITE_NAME = "A2A Labs 비교 가이드"
 SITE_URL = "https://a2alabs.dev/"
 SCHEMA_VERSION = "1.0"
 
 CATEGORY_ORDER = ["생활·가전", "여행·티켓·투어", "여행·호텔·숙소", "AI·SaaS 툴"]
 CATEGORY_DESCRIPTIONS = {
     "생활·가전": "쿠팡 판매 인기 생활·주방·계절 가전을 배송비 포함 실구매가·평점·리뷰 수로 비교",
-    "여행·티켓·투어": "마이리얼트립·클룩·트립닷컴 3사 가격·후기·포함 조건으로 비교하는 입장권·패스·버스투어·온천",
-    "여행·호텔·숙소": "마이리얼트립·클룩·트립닷컴 3사 1박 요금과 객실·조식·취소 조건을 비교하는 도시 호텔",
+    "여행·티켓·투어": "마이리얼트립·클룩·트립닷컴·KKday 4사 가격·후기·포함 조건으로 비교하는 입장권·패스·버스투어·온천",
+    "여행·호텔·숙소": "마이리얼트립·클룩·트립닷컴·KKday 4사 1박 요금과 객실·조식·취소 조건을 비교하는 도시 호텔",
     "AI·SaaS 툴": "각 사 공식 요금제 페이지의 무료 한도·유료 요금제·기능을 비교하는 AI·업무 자동화 툴",
 }
 
@@ -301,7 +301,8 @@ def extract_product(card):
     if badge:
         product["badge"] = badge
 
-    price_box = find(card, cls="card-price")
+    # 신규 템플릿 일부는 div.card-summary 를 씁니다(12/26 phu-quoc-hotels).
+    price_box = find(card, cls="card-price") or find(card, cls="card-summary")
     if price_box is not None:
         # p.card-price 의 직접 텍스트만 가격(작은 글씨·조건 span 제외)
         price = clean("".join(c for c in price_box.children if isinstance(c, str)))
@@ -323,7 +324,7 @@ def extract_product(card):
                 product["price_detail"] = detail
 
     specs = []
-    dl = find(card, tag="dl", cls="specs")
+    dl = find(card, tag="dl", cls="specs") or find(card, tag="dl", cls="spec")
     if dl is not None:
         current_dt = None
         for child in dl.children:
@@ -433,7 +434,7 @@ def extract_page(path):
 
     products = []
     for card in find_all(cards_root, tag="article", cls="card"):
-        if find(card, tag="dl", cls="specs") is None:
+        if (find(card, tag="dl", cls="specs") or find(card, tag="dl", cls="spec")) is None:
             continue
         product = extract_product(card)
         if product:
