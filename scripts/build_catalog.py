@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "feeds" / "catalog.json"
 
 SITE_NAME = "비교 가이드"
-SITE_URL = "https://susuggangman.github.io/"
+SITE_URL = "https://a2alabs.dev/"
 SCHEMA_VERSION = "1.0"
 
 CATEGORY_ORDER = ["생활·가전", "여행·티켓·투어", "여행·호텔·숙소", "AI·SaaS 툴"]
