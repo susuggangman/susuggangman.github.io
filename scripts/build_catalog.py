@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""비교 가이드(feeds/catalog.json) 재생성 스크립트.
+"""비교 가이드(feeds/catalog.json)·sitemap.xml·openapi.json 동기화 스크립트.
 
 저장소 루트의 모든 비교 페이지(*.html, index.html 제외)를 읽어
 각 페이지의 실제 조사 기준일·제품/옵션명·가격·핵심 특징·제휴 URL을
-feeds/catalog.json 으로 정리합니다. Python 표준 라이브러리만 사용합니다.
+feeds/catalog.json 으로 정리하고, 같은 내용을 기준으로
+sitemap.xml(신뢰 페이지 4종 포함·실제 lastmod)과 openapi.json의
+페이지 수·제품 수·예시 응답을 다시 맞춥니다. Python 표준 라이브러리만 사용합니다.
 
 사용법:
     python3 scripts/build_catalog.py
 
 새 비교 페이지를 배포한 뒤 이 스크립트를 한 번 실행하면
-feeds/catalog.json 이 최신 페이지 기준으로 다시 만들어집니다.
+feeds/catalog.json·sitemap.xml·openapi.json 이 최신 페이지 기준으로 다시 만들어집니다.
 (예: 매일 GEO 루틴의 배포 마무리 단계에서 실행)
 """
 
@@ -26,6 +28,16 @@ from urllib.parse import urlparse
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "feeds" / "catalog.json"
+SITEMAP_PATH = ROOT / "sitemap.xml"
+OPENAPI_PATH = ROOT / "openapi.json"
+
+# 비교 페이지가 아닌 일반 HTML 페이지(사이트맵에 함께 수록)
+SITEMAP_EXTRA_PAGES = [
+    ("about.html", "monthly", "0.6"),
+    ("methodology.html", "monthly", "0.6"),
+    ("terms.html", "yearly", "0.3"),
+    ("media-kit.html", "monthly", "0.6"),
+]
 
 SITE_NAME = "비교 가이드"
 SITE_URL = "https://a2alabs.dev/"
@@ -491,6 +503,85 @@ def build_catalog():
     return catalog
 
 
+def _ld_date_modified(path):
+    """HTML의 JSON-LD dateModified 중 가장 최근 날짜(YYYY-MM-DD)를 찾습니다."""
+    html = path.read_text(encoding="utf-8")
+    dates = re.findall(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})', html)
+    if dates:
+        return max(dates)
+    m = re.search(r'<time[^>]*datetime="(\d{4}-\d{2}-\d{2})', html)
+    if m:
+        return m.group(1)
+    return datetime.fromtimestamp(path.stat().st_mtime, KST).date().isoformat()
+
+
+def build_sitemap(catalog):
+    """sitemap.xml을 실제 콘텐츠 갱신일(lastmod) 기준으로 다시 생성합니다."""
+    urls = []
+    urls.append((SITE_URL, _ld_date_modified(ROOT / "index.html"), "weekly", "1.0"))
+    feeds_index = ROOT / "feeds" / "index.html"
+    if feeds_index.exists():
+        urls.append((f"{SITE_URL}feeds/", _ld_date_modified(feeds_index), "daily", "0.9"))
+    for item in catalog["items"]:
+        urls.append((item["url"], item["updated_at"][:10], "weekly", "0.9"))
+    for name, freq, prio in SITEMAP_EXTRA_PAGES:
+        path = ROOT / name
+        if path.exists():
+            urls.append((f"{SITE_URL}{name}", _ld_date_modified(path), freq, prio))
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc, lastmod, freq, prio in urls:
+        lines += [
+            "  <url>",
+            f"    <loc>{loc}</loc>",
+            f"    <lastmod>{lastmod}</lastmod>",
+            f"    <changefreq>{freq}</changefreq>",
+            f"    <priority>{prio}</priority>",
+            "  </url>",
+        ]
+    lines.append("</urlset>")
+    SITEMAP_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return len(urls)
+
+
+def sync_openapi(catalog):
+    """openapi.json의 페이지 수·제품 수·예시 응답을 실제 카탈로그와 동기화합니다."""
+    if not OPENAPI_PATH.exists():
+        return False
+    data = json.loads(OPENAPI_PATH.read_text(encoding="utf-8"))
+    count = catalog["count"]
+    product_total = sum(item["product_count"] for item in catalog["items"])
+    info = data.get("info", {})
+    desc = info.get("description", "")
+    desc = re.sub(
+        r"비교 페이지 \d+건(?:\(제품·옵션 \d+건\))?",
+        f"비교 페이지 {count}건(제품·옵션 {product_total}건)",
+        desc,
+    )
+    info["description"] = desc
+    try:
+        example = (
+            data["paths"]["/feeds/catalog.json"]["get"]["responses"]["200"]
+            ["content"]["application/json"]["example"]
+        )
+        example["schema_version"] = catalog["schema_version"]
+        example["site_name"] = catalog["site_name"]
+        example["site_url"] = catalog["site_url"]
+        example["updated_at"] = catalog["updated_at"]
+        example["description"] = catalog["description"]
+        example["count"] = catalog["count"]
+        example["categories"] = catalog["categories"]
+        example["items"] = [catalog["items"][0]] if catalog["items"] else []
+    except (KeyError, IndexError, TypeError):
+        pass
+    OPENAPI_PATH.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return True
+
+
 def main():
     catalog = build_catalog()
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -504,6 +595,13 @@ def main():
     )
     for c in catalog["categories"]:
         print(f"  - {c['name']}: {c['count']}")
+    url_total = build_sitemap(catalog)
+    print(f"wrote {SITEMAP_PATH.relative_to(ROOT)} — urls={url_total}")
+    if sync_openapi(catalog):
+        print(
+            f"synced {OPENAPI_PATH.relative_to(ROOT)} — count={catalog['count']}, "
+            f"products={product_total}"
+        )
 
 
 if __name__ == "__main__":
