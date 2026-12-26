@@ -445,6 +445,52 @@ HOTEL_PRICE_BASIS = {
         "guests": "adult:2",
         "tax_included": True,
     },
+    "tongyeong-geoje-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "2027-01-16(토)~17(일) 1박·성인 2명·세금 포함 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-27T06:35:00+09:00",
+        "stay_date": "2027-01-16",
+        "check_out": "2027-01-17",
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "daegu-city-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "2027-01-16(토)~17(일) 1박·성인 2명·세금 포함 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-27T06:38:00+09:00",
+        "stay_date": "2027-01-16",
+        "check_out": "2027-01-17",
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "kyoto-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "평일 2027-01-14(목)·주말 2027-01-16(토) 체크인 1박·성인 2명·세금 포함 최저가 기준 (조식 포함 여부 표기, 객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-27T07:10:00+09:00",
+        "stay_date": None,
+        "check_out": None,
+        "stay_dates": {"weekday": "2027-01-14", "weekend": "2027-01-16"},
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "hongkong-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "평일 2027-01-14(목)·주말 2027-01-16(토) 체크인 1박·성인 2명·세금 포함 최저가 기준 (조식 포함 여부 표기, 객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-27T07:10:00+09:00",
+        "stay_date": None,
+        "check_out": None,
+        "stay_dates": {"weekday": "2027-01-14", "weekend": "2027-01-16"},
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
 }
 
 # 상품별 최저가 객실 유형 — 카드 본문에 실제로 적힌 객실명만 옮겼습니다.
@@ -559,6 +605,30 @@ HOTEL_ROOM_TYPES = {
         "knot": "16Sqm Superior Double Room with Sofa",
         "washington": "스탠다드 더블룸 금연 15.5㎡",
     },
+    "tongyeong-geoje-hotels": {
+        "stanford": "슈페리어 더블룸 26㎡",
+        "samsung": "스탠다드 26㎡",
+        "kumho": "패밀리 디럭스 53㎡",
+        "sonoclam": "오션뷰 패밀리룸(키친 없음) 80㎡",
+    },
+    "daegu-city-hotels": {
+        "toyoko": "더블룸, 금연",
+        "laonzena": "스탠다드 더블룸 26㎡",
+        "interburgo": "파크스탠다드트윈 24.7㎡",
+        "susung": "스파수성스테이 구관 스탠다드 트윈룸 20㎡",
+    },
+    "kyoto-hotels": {
+        "cross": "스탠다드 트윈룸/더블룸 25㎡",
+        "nono": "더블룸 17㎡",
+        "daiwa": "슈피리어 더블룸 18㎡",
+        "forza": "룸 금연 Casual Single Use 18㎡",
+    },
+    "hongkong-hotels": {
+        "marco": "슈페리어룸 특가 상품 25㎡ 시티뷰",
+        "motto": "스탠다드룸, 퀸사이즈침대 1개 20㎡",
+        "langham": "Superior King/Superior Twin 32㎡",
+        "murray": "디럭스객실 창문 있음 47㎡ 공원 전망 싱글 2/킹 1",
+    },
 }
 
 HOTEL_ROOM_TYPES_WEEKEND = {
@@ -621,6 +691,18 @@ HOTEL_ROOM_TYPES_WEEKEND = {
         "sotetsu": "Double Non Smoking 약 15㎡",
         "knot": "슈피리어 더블룸 소파 있음 금연 16㎡",
         "washington": "스탠다드 더블룸 금연 16㎡",
+    },
+    "kyoto-hotels": {
+        "cross": "스탠다드 트윈룸/더블룸 25㎡",
+        "nono": "전망 없는 트윈룸 22.3㎡",
+        "daiwa": "슈피리어 더블룸 18㎡",
+        "forza": "룸 금연 Casual Single Use 18㎡",
+    },
+    "hongkong-hotels": {
+        "marco": "슈페리어룸(보조침대) 25㎡ 시티뷰",
+        "motto": "룸, 퀸사이즈침대 1개, 시내 전망 20㎡",
+        "langham": "Superior King/Superior Twin 32㎡",
+        "murray": "수페리어룸 38㎡ 공원 전망",
     },
 }
 
