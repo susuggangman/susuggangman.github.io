@@ -55,9 +55,21 @@ def drive_scripts(text: str) -> list[str]:
     return out
 
 
+def default_base() -> str:
+    """이 스크립트(apply_standard.py)가 처음 추가된 커밋의 부모 = 백필 직전 기준점."""
+    out = subprocess.run(
+        ["git", "log", "--diff-filter=A", "--format=%H", "--", "scripts/apply_standard.py"],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    ).stdout.split()
+    return (out[-1] + "^") if out else "HEAD"
+
+
+BASE = default_base()
+
+
 def gold(text: str) -> str:
     return subprocess.run(
-        ["git", "show", f"HEAD:{text}"], cwd=ROOT, capture_output=True, text=True, check=True
+        ["git", "show", f"{BASE}:{text}"], cwd=ROOT, capture_output=True, text=True, check=True
     ).stdout
 
 
@@ -74,12 +86,14 @@ def stats(text: str) -> dict:
 
 CRUMB_NAV_RE = re.compile(r'[ \t]*<nav class="crumbs" aria-label="위치">.*?</nav>\n', re.S)
 CRUMB_STYLE_RE = re.compile(r'  <style id="crumbs-css">.*?</style>\n', re.S)
+# 2단계에서 한국어 원본에 추가한 hreflang alternate 링크(브레드크럼·제휴 무관)
+ALT_LINK_RE = re.compile(r'[ \t]*<link rel="alternate"[^>]*>\n')
 
 
 def check_guide(path: Path, old: str, new: str) -> list[str]:
     errs = []
-    # 새로 넣은 브레드크럼(nav HTML·CSS)을 뺀 나머지가 원본과 같은지 비교
-    stripped = CRUMB_STYLE_RE.sub("", CRUMB_NAV_RE.sub("", new, count=1))
+    # 새로 넣은 브레드크럼(nav HTML·CSS)과 hreflang alternate 를 뺀 나머지가 원본과 같은지 비교
+    stripped = ALT_LINK_RE.sub("", CRUMB_STYLE_RE.sub("", CRUMB_NAV_RE.sub("", new, count=1)))
     a, b = stats(old), stats(stripped)
     for key in ("hrefs", "rels", "times", "metas", "prices", "drive"):
         if a[key] != b[key]:

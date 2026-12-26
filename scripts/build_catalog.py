@@ -52,6 +52,18 @@ TRAVELPAYOUTS_SCRIPT = (
     "script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>"
 )
 
+# 영문(/en/) 페이지용 Travelpayouts Drive 스크립트 (영문 가이드 2건·en/index.html 과 문자 단위 동일)
+EN_DRIVE_SCRIPT = (
+    "  <!-- Travelpayouts Drive (site ownership verification) -->\n"
+    "  <script nowprocket data-noptimize=\"1\" data-cfasync=\"false\" data-wpfc-render=\"false\" "
+    "seraph-accel-crit=\"1\" data-no-defer=\"1\" data-cmp-ab=\"2\"> (function () { var script = "
+    "document.createElement(\"script\"); script.async = 1; script.setAttribute(\"data-cmp-ab\",\"2\"); "
+    "script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>"
+)
+
+LLMS_PATH = ROOT / "llms.txt"
+EN_GUIDES_HEADING = "## English Guides"
+
 CATEGORY_ORDER = ["생활·가전", "여행·티켓·투어", "여행·호텔·숙소", "AI·SaaS 툴"]
 CATEGORY_DESCRIPTIONS = {
     "생활·가전": "쿠팡 판매 인기 생활·주방·계절 가전을 배송비 포함 실구매가·평점·리뷰 수로 비교",
@@ -147,6 +159,166 @@ PILOT_ROOM_TYPES = {
     "hilton": "프리미엄룸, 킹사이즈침대 1개, 호수 전망 38㎡",
 }
 PILOT_MIN_CHECKED_AT = "2026-12-26T07:56:00+09:00"
+
+# ---------------------------------------------------------------------------
+# 영문(/en/) 가이드 — locale "en" · currency "USD" · price_basis·sources 영문 기준
+#   값은 승~(@seunghui77) 측이 2026-12-26 13:10 KST에 실측하고 보내온
+#   snippets.md 의 price_basis 초안(공식 스토어 USD 실측)을 그대로 옮겼습니다.
+# ---------------------------------------------------------------------------
+EN_DIR = ROOT / "en"
+EN_INDEX_PATH = EN_DIR / "index.html"
+EN_CATEGORY = "Travel & Tickets"
+EN_CATEGORY_DESCRIPTION = (
+    "English-language (USD) travel comparison guides: travel eSIMs and tours, tickets and cruises. "
+    "Same standard as the Korean guides — checked date, USD prices, inclusions and exclusions on each page."
+)
+EN_CHECKED_AT = "2026-12-26T13:10:00+09:00"
+
+EN_PAGES = {
+    "en-japan-esim-5-days": {
+        "blurb": (
+            "Airalo $15.00 · Saily $18.99 · Yesim $19.25 · Holafly $20.50 · Ubigi $25.00 (8-day Unlimited; no 5-day plan) — "
+            "what “unlimited” means day by day, daily high-speed allowances, throttled speeds, Japanese networks, "
+            "hotspot limits, activation and refunds."
+        ),
+        "price_basis": {
+            "type": "listed_price",
+            "currency": "USD",
+            "conditions": (
+                "5-day trip (baseline 5 days) · 1 eSIM · 1 traveler · official store USD list price "
+                "before promo codes"
+            ),
+            "checked_at": EN_CHECKED_AT,
+            "checked_at_kst": "2026-12-26 13:10 KST",
+            "checked_at_utc": "2026-12-26T04:10Z",
+            "destination": "Japan",
+            "baseline_usage_days": 5,
+            "travelers": 1,
+            "tax": "not confirmed — USD store price recorded as listed; sales tax/VAT at checkout not verified",
+            "price_definition": (
+                "Official store USD list price for one eSIM, one traveler, before promo codes; "
+                "5-day trip (Ubigi: 8-day Unlimited shown because Ubigi has no 5-day plan)"
+            ),
+            "basis_line": (
+                "Checked 2026-12-26 · USD · 5-day Japan eSIM plans · "
+                "Sources: Airalo, Saily, Yesim, Holafly, Ubigi · Prices may change"
+            ),
+            "ubigi_note": (
+                "No 5-day plan. 25.00 = 8-day Unlimited. Cheapest Ubigi plans covering 5 days: "
+                "10 GB / 7 days 14.00; 5 GB / 15 days 10.00."
+            ),
+            "totals": {
+                "four_true_5day_plans_usd": 73.74,
+                "average_four_usd": 18.44,
+                "all_five_5day_capable_usd": 98.74,
+                "gap_cheapest_to_most_expensive_usd": 5.50,
+            },
+            "excluded": ["Nomad", "Klook eSIM Japan (activity 109393)"],
+        },
+        "sources": [
+            {
+                "provider": "Airalo",
+                "url": "https://www.airalo.com/japan-esim",
+                "type": "official_store",
+                "checked_at": EN_CHECKED_AT,
+                "note": "USD list price · 5-day Unlimited (3 GB/day then 1 Mbps)",
+            },
+            {
+                "provider": "Saily",
+                "url": "https://saily.com/esim-japan/",
+                "type": "official_store",
+                "checked_at": EN_CHECKED_AT,
+                "note": "USD list price · Unlimited duration set to 5 days (7 GB/day then up to 1 Mbps)",
+            },
+            {
+                "provider": "Yesim",
+                "url": "https://yesim.app/country/japan/5days-unlimited-esim-data-plan/",
+                "type": "official_store",
+                "checked_at": EN_CHECKED_AT,
+                "note": "USD list price · 5-day Unlimited (5–10 Mbps for the whole plan)",
+            },
+            {
+                "provider": "Holafly",
+                "url": "https://esim.holafly.com/esim-japan/",
+                "type": "official_store",
+                "checked_at": EN_CHECKED_AT,
+                "note": "USD list price · 5-day Unlimited (daily threshold not published)",
+            },
+            {
+                "provider": "Ubigi",
+                "url": "https://cellulardata.ubigi.com/esim-japan/",
+                "type": "official_store",
+                "checked_at": EN_CHECKED_AT,
+                "note": "USD list price · 8-day Unlimited (no 5-day plan; 10 GB / 7 days $14.00)",
+            },
+        ],
+    },
+    "en-bangkok-tours-tickets": {
+        "blurb": (
+            "Chao Phraya Princess Dinner Cruise · King Power Mahanakhon SkyWalk · Damnoen Saduak Floating Market & "
+            "Maeklong Railway Market · Ayutthaya day tour — Klook · Trip.com · KKday · Tiqets lowest listed USD prices, "
+            "inclusions and cancellation terms."
+        ),
+        "price_basis": {
+            "type": "listed_lowest",
+            "currency": "USD",
+            "conditions": (
+                "Adult 1 · lowest listed ('from') price on each platform's English product page · "
+                "currency switched to USD · before coupons/app discounts"
+            ),
+            "checked_at": EN_CHECKED_AT,
+            "checked_at_kst": "2026-12-26 13:10 KST",
+            "checked_at_utc": "2026-12-26T04:10Z",
+            "adults": 1,
+            "tax": "platform-listed 'from' price as displayed; checkout totals not verified",
+            "price_definition": (
+                "lowest listed adult price (from price) on each platform's English product page, "
+                "currency switched to USD, before coupons/app discounts"
+            ),
+            "basis_line": (
+                "Checked 2026-12-26 · USD · Adult ticket lowest listed price · "
+                "Sources: Klook · Trip.com · KKday · Tiqets · Prices may change"
+            ),
+            "excluded_platforms": ["Viator", "GetYourGuide", "Agoda", "Booking.com"],
+            "page_url_ko": f"{SITE_URL}bangkok-tours-tickets.html",
+            "hreflang": {
+                "ko": f"{SITE_URL}bangkok-tours-tickets.html",
+                "en": f"{SITE_URL}en/bangkok-tours-tickets.html",
+                "x-default": f"{SITE_URL}bangkok-tours-tickets.html",
+            },
+        },
+        "sources": [
+            {
+                "provider": "Klook",
+                "url": "https://www.klook.com/en-US/",
+                "type": "ota_listing",
+                "checked_at": EN_CHECKED_AT,
+                "note": "English product page, currency switched to USD",
+            },
+            {
+                "provider": "Trip.com",
+                "url": "https://www.trip.com/",
+                "type": "ota_listing",
+                "checked_at": EN_CHECKED_AT,
+                "note": "English product page, currency switched to USD",
+            },
+            {
+                "provider": "KKday",
+                "url": "https://www.kkday.com/en-us/",
+                "type": "ota_listing",
+                "checked_at": EN_CHECKED_AT,
+                "note": "English product page, currency switched to USD",
+            },
+            {
+                "provider": "Tiqets",
+                "url": "https://www.tiqets.com/en/",
+                "type": "ota_listing",
+                "checked_at": EN_CHECKED_AT,
+                "note": "English product page, currency switched to USD",
+            },
+        ],
+    },
+}
 
 # 가격·제휴처별 요금 행은 products[].price / offers 로 따로 담기므로
 # highlights(핵심 특징)에서는 건너뜁니다.
@@ -447,6 +619,7 @@ def extract_product(card):
     if verdict_box is not None:
         verdict = clean(node_text(verdict_box))
         verdict = re.sub(r"^한\s*줄\s*결론\s*[:：]\s*", "", verdict)
+        verdict = re.sub(r"^Verdict\s*[:：]\s*", "", verdict)
         if verdict:
             product["verdict"] = verdict
 
@@ -457,7 +630,7 @@ def extract_product(card):
     return product
 
 
-def extract_page(path):
+def extract_page(path, locale="ko"):
     html = path.read_text(encoding="utf-8")
     dom = parse_html(html)
 
@@ -474,7 +647,7 @@ def extract_page(path):
     if item_list is None:
         return None
 
-    page_id = path.stem
+    page_id = f"en-{path.stem}" if locale == "en" else path.stem
     canonical = None
     for link in find_all(dom, tag="link"):
         if (link.attrs.get("rel") or "").lower() == "canonical":
@@ -516,7 +689,11 @@ def extract_page(path):
     disclosure_box = find(dom, cls="disclosure")
     disclosure = text_of(disclosure_box, tag="p") if disclosure_box is not None else ""
     chips_text = text_of(dom, cls="chips")
-    category = classify_category(disclosure, title, chips_text, page_id)
+    if locale == "en":
+        # 영문 가이드는 별도 영문 카테고리로 묶습니다(한국어 카테고리 허브 목록에는 넣지 않음).
+        category = EN_CATEGORY
+    else:
+        category = classify_category(disclosure, title, chips_text, page_id)
 
     cards_root = None
     details_section = None
@@ -543,6 +720,8 @@ def extract_page(path):
 
     page = {
         "id": page_id,
+        "locale": locale,
+        "currency": "USD" if locale == "en" else "KRW",
         "category": category,
         "title": title,
         "url": url,
@@ -552,7 +731,9 @@ def extract_page(path):
         "product_count": len(products),
         "products": products,
     }
-    if page_id == PILOT_GUIDE_ID:
+    if locale == "en":
+        apply_en_structure(page, html, cards)
+    elif page_id == PILOT_GUIDE_ID:
         apply_pilot_structure(page, html, cards)
     return page
 
@@ -593,6 +774,24 @@ def apply_pilot_structure(page, html, cards):
             product["room_type"] = "unknown"
 
 
+def apply_en_structure(page, html, cards):
+    """영문(/en/) 가이드 구조화 — locale "en" · currency "USD" · 영문 기준 price_basis·sources.
+
+    스니펫 초안의 기준 시각(2026-12-26 13:10 KST)과 페이지의 조사 기준일이 다르면
+    추측해서 채우지 않고 오류로 알립니다.
+    """
+    spec = EN_PAGES.get(page["id"])
+    if spec is None:
+        raise ValueError(f"{page['id']}: 영문 가이드 price_basis 상수가 없습니다")
+    if page["updated_at"] != EN_CHECKED_AT:
+        raise ValueError(
+            f"{page['id']}: 페이지 기준 시각({page['updated_at']})이 영문 상수"
+            f"({EN_CHECKED_AT})와 다릅니다. 확인 후 갱신하세요."
+        )
+    page["price_basis"] = dict(spec["price_basis"])
+    page["sources"] = [dict(s) for s in spec["sources"]]
+
+
 def build_catalog():
     pages = []
     for path in sorted(ROOT.glob("*.html")):
@@ -601,6 +800,14 @@ def build_catalog():
         item = extract_page(path)
         if item is not None:
             pages.append(item)
+    # 영문(/en/) 가이드 — en/*.html (en/index.html 제외)
+    if EN_DIR.exists():
+        for path in sorted(EN_DIR.glob("*.html")):
+            if path.name == "index.html":
+                continue
+            item = extract_page(path, locale="en")
+            if item is not None:
+                pages.append(item)
 
     if not pages:
         raise SystemExit("비교 페이지를 찾지 못했습니다")
@@ -618,11 +825,15 @@ def build_catalog():
         {
             "id": c,
             "name": c,
+            "locale": "ko" if c in CATEGORY_DESCRIPTIONS else "en",
             "count": counts[c],
-            "description": CATEGORY_DESCRIPTIONS.get(c, "기타 비교 페이지"),
+            "description": CATEGORY_DESCRIPTIONS.get(c, EN_CATEGORY_DESCRIPTION if c == EN_CATEGORY else "기타 비교 페이지"),
         }
         for c in ordered_categories
     ]
+    locale_counts = {}
+    for p in pages:
+        locale_counts[p["locale"]] = locale_counts.get(p["locale"], 0) + 1
 
     now = datetime.now(KST).replace(microsecond=0).isoformat()
     catalog = {
@@ -636,6 +847,7 @@ def build_catalog():
             "모든 수치는 각 페이지에 적힌 조사 기준일(updated_at)의 값이며 판매처 사정에 따라 변동될 수 있습니다."
         ),
         "count": len(pages),
+        "locale_counts": locale_counts,
         "categories": categories,
         "items": pages,
     }
@@ -1185,6 +1397,12 @@ def build_sitemap(catalog):
         ]
         if dates:
             urls.append((_hub_url(hub["slug"]), max(dates), "weekly", "0.8"))
+    # 영문(/en/) 홈 — en/index.html + 영문 가이드가 있을 때만
+    en_items = [item for item in catalog["items"] if item.get("locale") == "en"]
+    if EN_INDEX_PATH.exists():
+        en_dates = [item["updated_at"][:10] for item in en_items]
+        en_dates.append(_ld_date_modified(EN_INDEX_PATH))
+        urls.append((f"{SITE_URL}en/", max(en_dates), "weekly", "0.8"))
     for item in catalog["items"]:
         urls.append((item["url"], item["updated_at"][:10], "weekly", "0.9"))
     for name, freq, prio in SITEMAP_EXTRA_PAGES:
@@ -1245,6 +1463,327 @@ def sync_openapi(catalog):
     return True
 
 
+# --------------------------------------------------------------------------
+# llms.txt — `## English Guides` 섹션 자동 동기화
+# --------------------------------------------------------------------------
+
+def build_english_guides_section(catalog):
+    """llms.txt 에 들어갈 `## English Guides` 섹션 본문(영문 가이드가 없으면 빈 문자열)."""
+    en_items = [i for i in catalog["items"] if i.get("locale") == "en"]
+    if not en_items:
+        return ""
+    lines = [EN_GUIDES_HEADING]
+    lines.append(
+        f"- {SITE_URL}en/ — A2A Labs Comparison Guide (English home, USD): "
+        f"{len(en_items)} English guides"
+    )
+    for it in en_items:
+        d = it["updated_at"][:10]
+        lines.append(
+            f"- {it['url']} — {it['title']} (checked {d} · {it.get('currency', 'USD')} · "
+            f"{it['product_count']} options)"
+        )
+    lines.append(
+        "- English guides use English price basis and sources with USD prices; each page states its own "
+        "checked date (KST). In /feeds/catalog.json they carry locale \"en\" and currency \"USD\"."
+    )
+    return "\n".join(lines)
+
+
+def sync_llms(catalog):
+    """llms.txt 의 `## English Guides` 섹션을 자동 생성/갱신합니다(없으면 삽입)."""
+    if not LLMS_PATH.exists():
+        return False
+    section = build_english_guides_section(catalog)
+    if not section:
+        return False
+    text = LLMS_PATH.read_text(encoding="utf-8")
+    block = section + "\n\n"
+    pattern = re.compile(r"^## English Guides[^\n]*\n.*?(?=^## |\Z)", re.S | re.M)
+    m = pattern.search(text)
+    if m:
+        new_text = text[: m.start()] + block + text[m.end():]
+    else:
+        anchor = text.find("## 인용 시 참고")
+        if anchor != -1:
+            new_text = text[:anchor] + block + text[anchor:]
+        else:
+            new_text = text.rstrip("\n") + "\n\n" + block
+    if new_text != text:
+        LLMS_PATH.write_text(new_text, encoding="utf-8")
+        return True
+    return False
+
+
+# --------------------------------------------------------------------------
+# 영문 홈 (/en/index.html) — catalog 의 영문 가이드로부터 자동 생성
+# --------------------------------------------------------------------------
+
+EN_INDEX_CSS = """
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 960px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, "Noto Sans", system-ui, sans-serif;
+      font-size: 16px; line-height: 1.72; overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 10px 16px;
+      background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; border-radius: 0 0 10px 0; }
+    .skip-link:focus { left: 0; }
+    .site-header { border-bottom: 1px solid var(--line); background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); position: sticky; top: 0; z-index: 20; }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); text-decoration: none; font-size: .98rem; }
+    .brand-mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--accent); color: #fff; font-size: .82rem; font-weight: 800; }
+    .site-header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; }
+    .site-header nav a { font-size: .86rem; font-weight: 700; color: var(--ink-2); text-decoration: none; padding: 6px 10px; border-radius: 999px; }
+    .site-header nav a:hover { background: var(--surface); color: var(--accent-dark); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+    .crumbs { padding-top: 18px; font-size: .86rem; color: var(--muted); }
+    .hero { padding: 22px 0 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+    .chips li { padding: 4px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); font-size: .8rem; font-weight: 700; }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+    h1 { margin: 0 0 14px; font-size: clamp(1.8rem, 4.8vw, 2.6rem); line-height: 1.28; letter-spacing: -.035em; font-weight: 800; text-wrap: balance; }
+    .lede { margin: 0; max-width: 760px; color: var(--ink-2); font-size: 1.02rem; }
+    .section { padding: 34px 0 6px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    h2 { margin: 0; font-size: clamp(1.24rem, 2.8vw, 1.5rem); letter-spacing: -.025em; line-height: 1.35; }
+    .section-lead { margin: 4px 0 14px; color: var(--muted); font-size: .94rem; }
+    .guide-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .guide-item { display: flex; gap: 14px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .guide-num { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: #fff; font-size: .78rem; font-weight: 800; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+    .guide-body { min-width: 0; }
+    .guide-body h3 { margin: 2px 0 4px; font-size: 1.08rem; line-height: 1.45; letter-spacing: -.02em; }
+    .guide-body h3 a { color: var(--ink); text-decoration: none; }
+    .guide-body h3 a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .guide-summary { margin: 0; color: var(--ink-2); font-size: .93rem; line-height: 1.62; }
+    .guide-meta { margin: 6px 0 0; color: var(--muted); font-size: .8rem; }
+    .hub-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .hub-links a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); }
+    .hub-links a:hover { border-color: var(--accent); }
+    .hub-links strong { font-size: 1rem; letter-spacing: -.01em; }
+    .hub-links span { color: var(--muted); font-size: .84rem; line-height: 1.55; }
+    .site-footer { margin-top: 46px; padding: 26px 0 34px; border-top: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font-size: .86rem; }
+    .site-footer p { margin: 0 0 8px; }
+    .site-footer a { color: var(--ink-2); }
+    .disclosure { margin-bottom: 12px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .disclosure strong { display: block; font-size: .82rem; color: var(--ink); }
+    .disclosure p { margin: 4px 0 0; }
+    @media (max-width: 760px) {
+      .hub-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .site-header nav { display: none; }
+      .guide-item { padding: 16px; gap: 12px; }
+    }
+    @media (max-width: 480px) { .hub-links { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+"""
+
+EN_DISCLOSURE_TEXT = (
+    "Disclosure: Some links on this page are affiliate links. If you purchase through them, "
+    "A2A Labs Comparison Guide may earn a commission at no extra cost to you."
+)
+
+
+def render_en_index(catalog):
+    """영문 홈 /en/index.html — 영문 가이드 카드 · 신뢰 링크 4종 · 한국어 전환 · Travelpayouts Drive."""
+    esc = html_lib.escape
+    en_items = sorted(
+        (i for i in catalog["items"] if i.get("locale") == "en"),
+        key=lambda i: i["updated_at"], reverse=True,
+    )
+    en_url = f"{SITE_URL}en/"
+    lastmod = max((i["updated_at"][:10] for i in en_items), default="2026-12-26")
+    title = "A2A Labs Comparison Guide — English comparison guides in USD"
+    description = (
+        "English comparison guides from A2A Labs: travel eSIM and tours, tickets and cruises compared in USD — "
+        "prices, what is included, cancellation terms and the date each number was checked."
+    )
+
+    website_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": f"{en_url}#website",
+        "name": "A2A Labs Comparison Guide",
+        "url": en_url,
+        "inLanguage": "en",
+        "publisher": {"@type": "Organization", "name": "A2A Labs", "url": SITE_URL.rstrip("/")},
+    }
+    collection_ld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": f"{en_url}#collection",
+        "name": title,
+        "description": description,
+        "url": en_url,
+        "inLanguage": "en",
+        "dateModified": lastmod,
+        "isPartOf": {"@id": f"{en_url}#website"},
+        "publisher": {"@type": "Organization", "name": "A2A Labs", "url": SITE_URL.rstrip("/")},
+        "mainEntity": {
+            "@type": "ItemList",
+            "name": "English comparison guides",
+            "numberOfItems": len(en_items),
+            "itemListElement": [
+                {"@type": "ListItem", "position": pos, "url": it["url"], "name": it["title"]}
+                for pos, it in enumerate(en_items, 1)
+            ],
+        },
+    }
+
+    cards = []
+    for idx, it in enumerate(en_items, 1):
+        d = it["updated_at"][:10]
+        spec = EN_PAGES.get(it["id"], {})
+        blurb = spec.get("blurb") or short_summary(it["summary"], 180)
+        href = it["url"].rsplit("/", 1)[-1]
+        cards.append(
+            '        <li class="guide-item">\n'
+            f'          <span class="guide-num" aria-hidden="true">{idx:02d}</span>\n'
+            '          <div class="guide-body">\n'
+            f'            <h3><a href="{esc(href)}">{esc(it["title"])}</a></h3>\n'
+            f'            <p class="guide-summary">{esc(blurb)}</p>\n'
+            f'            <p class="guide-meta">Checked <time datetime="{d}">{d}</time> · {esc(it.get("currency", "USD"))} · {it["product_count"]} options</p>\n'
+            '          </div>\n'
+            '        </li>'
+        )
+
+    lastmod_label = f"{lastmod[:4]}-{lastmod[5:7]}-{lastmod[8:10]}"
+    json_opts = {"ensure_ascii": False, "indent": 2}
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+{EN_DRIVE_SCRIPT}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}">
+  <link rel="canonical" href="{en_url}">
+  <link rel="alternate" hreflang="en" href="{en_url}">
+  <link rel="alternate" hreflang="x-default" href="{en_url}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(description)}">
+  <meta property="og:url" content="{en_url}">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Schema.org: WebSite -->
+  <script type="application/ld+json">
+{json.dumps(website_ld, **json_opts)}
+  </script>
+
+  <!-- Schema.org: CollectionPage + ItemList -->
+  <script type="application/ld+json">
+{json.dumps(collection_ld, **json_opts)}
+  </script>
+
+  <style>{EN_INDEX_CSS}</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="A2A Labs Comparison Guide — English home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        A2A Labs Comparison Guide
+      </a>
+      <nav aria-label="Site menu">
+        <a href="#guides">Comparison guides</a>
+        <a href="../about.html">About</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../media-kit.html">Media Kit</a>
+        <a href="../" lang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <header class="hero">
+      <ul class="chips" aria-label="Site facts">
+        <li class="hot">Updated <time datetime="{lastmod}">{lastmod_label}</time></li>
+        <li>English · USD</li>
+        <li>{len(en_items)} comparison guides</li>
+      </ul>
+      <h1>A2A Labs Comparison Guide</h1>
+      <p class="lede">English-language comparison guides for people who plan a trip or a purchase and want the numbers checked on the provider's own page: what is included, what is excluded, and what could not be confirmed. Every guide states the date it was checked (KST), uses USD prices and lists its sources.</p>
+    </header>
+
+    <section class="section" id="guides" aria-labelledby="guides-title">
+      <div class="section-head">
+        <h2 id="guides-title">English comparison guides ({len(en_items)})</h2>
+      </div>
+      <p class="section-lead">Newest checked date first. Prices and conditions follow the checked date printed on each guide.</p>
+      <ul class="guide-list">
+{chr(10).join(cards)}
+      </ul>
+    </section>
+
+    <section class="section" id="trust" aria-labelledby="trust-title">
+      <div class="section-head">
+        <h2 id="trust-title">Trust &amp; transparency</h2>
+      </div>
+      <ul class="hub-links">
+        <li><a href="../about.html"><strong>About</strong><span>Who runs A2A Labs and how the guides are funded.</span></a></li>
+        <li><a href="../methodology.html"><strong>Methodology</strong><span>How prices are checked, how “Not confirmed” is handled and how corrections are made.</span></a></li>
+        <li><a href="../terms.html"><strong>Terms</strong><span>Terms of use and disclaimer.</span></a></li>
+        <li><a href="../media-kit.html"><strong>Media Kit</strong><span>Brand and citation information for editors and AI agents.</span></a></li>
+      </ul>
+      <p class="section-lead" style="margin-top:14px">Korean guides (한국어): <a href="../index.html" lang="ko">A2A Labs 비교 가이드</a> · Machine-readable catalog: <a href="../feeds/catalog.json">/feeds/catalog.json</a> · <a href="../llms.txt">llms.txt</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Affiliate disclosure</strong>
+        <p>{esc(EN_DISCLOSURE_TEXT)}</p>
+      </div>
+      <p>Prices, inclusions and conditions are as listed on each provider's page at the checked date printed on the guide and may change at any time. This site provides reference information from public sources, not a recommendation to buy or book.</p>
+      <p>A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../" lang="ko">한국어</a></p>
+      <p>© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>
+"""
+    return page
+
+
+def build_en_index(catalog):
+    """영문 홈(/en/index.html)을 catalog 기준으로 다시 씁니다."""
+    if not any(i.get("locale") == "en" for i in catalog["items"]):
+        return None
+    EN_DIR.mkdir(parents=True, exist_ok=True)
+    EN_INDEX_PATH.write_text(render_en_index(catalog), encoding="utf-8")
+    return EN_INDEX_PATH.relative_to(ROOT).as_posix()
+
+
 def main():
     catalog = build_catalog()
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -1258,10 +1797,15 @@ def main():
     )
     for c in catalog["categories"]:
         print(f"  - {c['name']}: {c['count']}")
+    en_index = build_en_index(catalog)
+    if en_index:
+        print(f"wrote {en_index} — en_guides={catalog.get('locale_counts', {}).get('en', 0)}")
     url_total = build_sitemap(catalog)
     print(f"wrote {SITEMAP_PATH.relative_to(ROOT)} — urls={url_total}")
     for hub, rel_path, hub_pages, lastmod in build_category_hubs(catalog):
         print(f"wrote {rel_path} — guides={hub_pages}, lastmod={lastmod}")
+    if sync_llms(catalog):
+        print(f"synced {LLMS_PATH.relative_to(ROOT)} — {EN_GUIDES_HEADING}")
     if sync_openapi(catalog):
         print(
             f"synced {OPENAPI_PATH.relative_to(ROOT)} — count={catalog['count']}, "
