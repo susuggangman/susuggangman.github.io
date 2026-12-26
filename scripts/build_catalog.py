@@ -111,6 +111,16 @@ CF_ANALYTICS_SNIPPET = (
 #
 # 점검 큐: overdue → due → fresh 순, 같은 무리 안에서는 가장 오래된 last_checked_at 순 상위 5개를
 #   catalog.json 최상단 review_queue_top5 와 feeds/review_queue.json 에 함께 출력합니다.
+#
+# 프로모션 만료 추적(선택) — PROMO_SCHEDULE(가이드 id별)에 만료일을 등록하면 아래 필드를 덧붙입니다
+# (기존 키는 그대로 두는 가산적 변경).
+#   · promo_expires_at      : 프로모션 만료일 ISO 날짜 YYYY-MM-DD (미등록이면 null)
+#   · promo_note            : 코드·혜택·근거 문구 (미등록이면 null)
+#   · effective_review_at   : next_review_at 과 promo_expires_at 중 이른 날짜
+#   · review_reason         : "promo_expiry"(만료 D-14 이내·이미 만료·또는 next_review_at 보다 이름)
+#                             / "scheduled_refresh"(일반 주기) / null(확인일 미확인)
+#   review_reason 이 "promo_expiry" 인 항목은 점검 큐 맨 앞에 배치하고, review_queue.json 의
+#   promo_watch 에 만료일 순으로 따로 모읍니다.
 # ---------------------------------------------------------------------------
 FRESHNESS_TIER_INTERVALS_DAYS = {"S": 7, "A": 14, "B": 30, "C": 60}
 FRESHNESS_TIER_ORDER = ("S", "A", "B", "C")
@@ -121,6 +131,21 @@ FRESHNESS_LINK_DEFAULT = "unknown"
 FRESHNESS_GSC_MIN_IMPRESSIONS = 100
 FRESHNESS_GSC_MIN_CLICKS = 1
 REVIEW_QUEUE_SIZE = 5
+
+# 프로모션 만료 알림 기준(D-14)과 가이드별 프로모션 메타(선택 입력).
+#   promo_expires_at 은 페이지에 적힌 명시적 날짜, 또는 페이지가 밝힌 잔여 시간과
+#   확인 시각으로 계산한 날짜이며 계산 근거는 promo_note 에 남깁니다.
+PROMO_EXPIRY_NOTICE_DAYS = 14
+PROMO_SCHEDULE = {
+    "en-vietnam-esim-7-days": {
+        "promo_expires_at": "2027-01-05",
+        "promo_note": (
+            "Ubigi 15%-off code SNOWY for one-off plans — page states “offer clock about 9 days 9 hours left” "
+            "on 2026-12-26 (checked 23:00 KST); derived expiry ≈ 2027-01-05 08:00 KST "
+            "(the page shows no calendar date)"
+        ),
+    },
+}
 
 CATEGORY_ORDER = ["생활·가전", "여행·티켓·투어", "여행·호텔·숙소", "AI·SaaS 툴"]
 CATEGORY_DESCRIPTIONS = {
@@ -1091,8 +1116,24 @@ def promoted_freshness_tier(page: dict, base_tier: str, overrides: dict, gsc_sig
     return base_tier
 
 
+def _promo_meta(guide_id):
+    """PROMO_SCHEDULE[guide_id] → (promo_expires_at, promo_note). 미등록이면 (None, None)."""
+    entry = PROMO_SCHEDULE.get(guide_id) if guide_id else None
+    if not isinstance(entry, dict) or not entry.get("promo_expires_at"):
+        return None, None
+    raw = str(entry["promo_expires_at"]).strip()
+    try:
+        expires = date.fromisoformat(raw).isoformat()
+    except ValueError as exc:
+        raise ValueError(
+            f"프로모션 만료일({guide_id}): YYYY-MM-DD 형식이 아닙니다: {raw!r}"
+        ) from exc
+    note = entry.get("promo_note")
+    return expires, (str(note).strip() if note else None)
+
+
 def build_freshness_fields(page: dict, as_of_date: date, link_cache: dict, overrides: dict, gsc_signals: dict) -> dict:
-    """가이드 1건의 신선도 6개 필드를 계산합니다(확인된 값만 사용 — 임의 추정 금지)."""
+    """가이드 1건의 신선도 6개 필드(+프로모션 만료 추적 필드)를 계산합니다(확인된 값만 사용 — 임의 추정 금지)."""
     price_basis = page.get("price_basis") if isinstance(page.get("price_basis"), dict) else {}
     pb_checked = normalize_iso(price_basis.get("checked_at")) if price_basis.get("checked_at") else None
     updated_at = page.get("updated_at") or None
@@ -1131,6 +1172,17 @@ def build_freshness_fields(page: dict, as_of_date: date, link_cache: dict, overr
         next_review_at = None
         freshness_status = "unknown"
 
+    # 7) 프로모션 만료 추적(선택) — PROMO_SCHEDULE 에 등록된 가이드만 값이 들어갑니다.
+    promo_expires_at, promo_note = _promo_meta(page.get("id"))
+    effective_review_at = next_review_at
+    review_reason = "scheduled_refresh" if next_review_at else None
+    if promo_expires_at:
+        promo_days_left = (date.fromisoformat(promo_expires_at) - as_of_date).days
+        if effective_review_at is None or promo_expires_at < effective_review_at:
+            effective_review_at = promo_expires_at
+        if promo_days_left <= PROMO_EXPIRY_NOTICE_DAYS or effective_review_at == promo_expires_at:
+            review_reason = "promo_expiry"
+
     return {
         "last_checked_at": last_checked_at,
         "price_checked_at": price_checked_at,
@@ -1138,6 +1190,10 @@ def build_freshness_fields(page: dict, as_of_date: date, link_cache: dict, overr
         "freshness_tier": tier,
         "next_review_at": next_review_at,
         "freshness_status": freshness_status,
+        "effective_review_at": effective_review_at,
+        "review_reason": review_reason,
+        "promo_expires_at": promo_expires_at,
+        "promo_note": promo_note,
     }
 
 
@@ -1152,7 +1208,19 @@ def apply_freshness(pages: list, as_of_date: date, link_cache=None, overrides=No
         page.pop("_date_modified", None)
 
 
-def _review_reason(item: dict, days_past_due) -> str:
+def _review_reason(item: dict, days_past_due, promo_days_left=None) -> str:
+    if item.get("review_reason") == "promo_expiry" and item.get("promo_expires_at"):
+        promo = item["promo_expires_at"]
+        if promo_days_left is None:
+            head = f"프로모션 만료일 {promo}"
+        elif promo_days_left < 0:
+            head = f"프로모션 만료일 {promo} — 만료 {abs(promo_days_left)}일 경과"
+        elif promo_days_left == 0:
+            head = f"프로모션 만료 당일 — {promo}"
+        else:
+            head = f"프로모션 만료 D-{promo_days_left} ({promo})"
+        note = item.get("promo_note")
+        return f"{head} — {note}" if note else head
     status = item.get("freshness_status")
     tier = item.get("freshness_tier")
     next_review_at = item.get("next_review_at")
@@ -1169,10 +1237,13 @@ def _review_reason(item: dict, days_past_due) -> str:
 
 
 def build_review_queue_document(catalog: dict, as_of_date: date, size: int = REVIEW_QUEUE_SIZE) -> dict:
-    """기한 지난 것 → 기한 당일 → 기한 전 순, 같은 무리에서는 가장 오래된 last_checked_at 순 상위 N개."""
+    """만료 임박 프로모션(promo_expiry) → 기한 지난 것 → 기한 당일 → 기한 전 순,
+    같은 무리에서는 가장 오래된 last_checked_at 순 상위 N개."""
     items = catalog.get("items", [])
     counts_by_tier = {t: 0 for t in FRESHNESS_TIER_ORDER}
     counts_by_status = {"fresh": 0, "due": 0, "overdue": 0, "unknown": 0}
+    counts_by_review_reason = {"promo_expiry": 0, "scheduled_refresh": 0}
+    promo_watch = []
     rows = []
     for item in items:
         tier = item.get("freshness_tier")
@@ -1183,20 +1254,61 @@ def build_review_queue_document(catalog: dict, as_of_date: date, size: int = REV
         days_past_due = (
             (as_of_date - date.fromisoformat(next_review_at)).days if next_review_at else None
         )
-        group = {"overdue": 0, "due": 1, "fresh": 2}.get(status, 3)
-        rows.append(
-            (
+        promo_expires_at = item.get("promo_expires_at")
+        promo_days_left = (
+            (date.fromisoformat(promo_expires_at) - as_of_date).days if promo_expires_at else None
+        )
+        review_reason = item.get("review_reason")
+        if review_reason:
+            counts_by_review_reason[review_reason] = (
+                counts_by_review_reason.get(review_reason, 0) + 1
+            )
+        effective_review_at = item.get("effective_review_at") or next_review_at
+        if promo_expires_at:
+            promo_watch.append(
+                {
+                    "id": item.get("id"),
+                    "url": item.get("url"),
+                    "title": item.get("title", ""),
+                    "locale": item.get("locale", ""),
+                    "promo_expires_at": promo_expires_at,
+                    "days_until_promo_expiry": promo_days_left,
+                    "effective_review_at": effective_review_at,
+                    "review_reason": review_reason,
+                    "promo_note": item.get("promo_note"),
+                }
+            )
+        if review_reason == "promo_expiry":
+            sort_key = (
+                -1,
+                promo_expires_at or "",
+                item.get("last_checked_at") or "",
+                item.get("id") or "",
+            )
+        else:
+            group = {"overdue": 0, "due": 1, "fresh": 2}.get(status, 3)
+            sort_key = (
                 group,
                 item.get("last_checked_at") or "",
                 next_review_at or "",
                 item.get("id") or "",
-                item,
-                days_past_due,
             )
+        rows.append(
+            {
+                "sort_key": sort_key,
+                "item": item,
+                "days_past_due": days_past_due,
+                "promo_days_left": promo_days_left,
+                "effective_review_at": effective_review_at,
+            }
         )
-    rows.sort(key=lambda r: r[:4])
+    rows.sort(key=lambda r: r["sort_key"])
+    promo_watch.sort(key=lambda r: (r["promo_expires_at"] or "", r.get("id") or ""))
     queue = []
-    for rank, (_, _, _, _, item, days_past_due) in enumerate(rows[:size], 1):
+    for rank, row in enumerate(rows[:size], 1):
+        item = row["item"]
+        days_past_due = row["days_past_due"]
+        promo_days_left = row["promo_days_left"]
         queue.append(
             {
                 "rank": rank,
@@ -1210,9 +1322,14 @@ def build_review_queue_document(catalog: dict, as_of_date: date, size: int = REV
                 "last_checked_at": item.get("last_checked_at"),
                 "price_checked_at": item.get("price_checked_at"),
                 "next_review_at": item.get("next_review_at"),
+                "effective_review_at": row["effective_review_at"],
                 "days_past_due": days_past_due,
                 "link_status": item.get("link_status"),
-                "reason": _review_reason(item, days_past_due),
+                "review_reason": item.get("review_reason"),
+                "promo_expires_at": item.get("promo_expires_at"),
+                "days_until_promo_expiry": promo_days_left,
+                "promo_note": item.get("promo_note"),
+                "reason": _review_reason(item, days_past_due, promo_days_left),
             }
         )
     return {
@@ -1223,10 +1340,13 @@ def build_review_queue_document(catalog: dict, as_of_date: date, size: int = REV
         "source": "feeds/catalog.json",
         "tier_intervals_days": dict(FRESHNESS_TIER_INTERVALS_DAYS),
         "overdue_threshold_days": FRESHNESS_OVERDUE_DAYS,
+        "promo_expiry_notice_days": PROMO_EXPIRY_NOTICE_DAYS,
         "total_items": len(items),
         "queue_size": len(queue),
         "counts_by_tier": counts_by_tier,
         "counts_by_status": counts_by_status,
+        "counts_by_review_reason": counts_by_review_reason,
+        "promo_watch": promo_watch,
         "queue": queue,
     }
 
