@@ -21,7 +21,7 @@ import html as html_lib
 import json
 import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
@@ -31,6 +31,11 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "feeds" / "catalog.json"
 SITEMAP_PATH = ROOT / "sitemap.xml"
 OPENAPI_PATH = ROOT / "openapi.json"
+# 신선도(freshness) — 선택 입력 파일과 출력 큐
+LINK_STATUS_PATH = ROOT / "feeds" / "link_status.json"            # 자동 링크 체크 결과 캐시(선택)
+FRESHNESS_OVERRIDES_PATH = ROOT / "feeds" / "freshness_overrides.json"  # 수동 등급 오버라이드(선택)
+GSC_SIGNALS_PATH = ROOT / "feeds" / "gsc_signals.json"            # GSC 노출/클릭 신호(선택)
+REVIEW_QUEUE_PATH = ROOT / "feeds" / "review_queue.json"
 
 # 비교 페이지가 아닌 일반 HTML 페이지(사이트맵에 함께 수록)
 SITEMAP_EXTRA_PAGES = [
@@ -63,6 +68,51 @@ EN_DRIVE_SCRIPT = (
 
 LLMS_PATH = ROOT / "llms.txt"
 EN_GUIDES_HEADING = "## English Guides"
+
+# ---------------------------------------------------------------------------
+# 신선도(freshness) 필드 6종 — 1만 개 규모 대비 자동 계산 규칙
+#   catalog.json 각 items[] 에 다음 6개 필드를 자동 부여합니다(HTML·제휴 링크·가격·소유확인 메타는 건드리지 않음).
+#     1. last_checked_at  : 가이드에서 확인된 최신 날짜. price_basis.checked_at → updated_at → dateModified
+#     2. price_checked_at : 가격 확인일. price_basis.checked_at → 본문 <time datetime> → updated_at, 확인 불가면 null
+#                           (임의 추정 금지 — 페이지에 적힌 값만 사용)
+#     3. link_status      : 기본 "unknown". feeds/link_status.json 캐시가 있으면 반영
+#                           형식 {"links": {"<guide_id> 또는 <url>": "ok" | "broken" | {"status": "..."}}}
+#     4. freshness_tier   : 아래 등급 분류 규칙으로 자동 분류
+#     5. next_review_at   : last_checked_at 날짜 + 등급별 재점검 주기(ISO 날짜 YYYY-MM-DD)
+#     6. freshness_status : 오늘(KST) 기준 next_review_at 경과 여부
+#
+# 등급 분류 규칙 (freshness_tier)
+#   "S" : 확장 포인트 — 아래 선택 파일이 있을 때만 승격(현재 파일 없음 → 0건)
+#         · feeds/freshness_overrides.json  {"<guide_id>": {"tier": "S", "reason": "..."}}
+#           (또는 {"overrides": {"<guide_id>": {"tier": "A"}}} — 수동 지정은 S/A/B/C 모두 가능)
+#         · feeds/gsc_signals.json  {"signals": {"<guide_id> 또는 <url>": {"impressions": N, "clicks": N}}}
+#           노출 >= FRESHNESS_GSC_MIN_IMPRESSIONS 또는 클릭 >= FRESHNESS_GSC_MIN_CLICKS 이면 S 로 승격
+#   "A" : 현재 영문(/en/, locale "en") 가이드 및 시즌성 높은 여행·티켓·호텔·AI 툴
+#         (카테고리 여행·티켓·투어 / 여행·호텔·숙소 / AI·SaaS 툴 / Travel & Tickets)
+#   "B" : 일반 가전·생활용품 (카테고리 생활·가전)
+#   "C" : 기타 / 보존용 (위에 해당하지 않는 가이드)
+#
+# 재점검 주기 (next_review_at = last_checked_at 의 날짜 + 등급별 일수)
+#   S 7일 · A 14일 · B 30일 · C 60일
+#
+# freshness_status (오늘 KST 날짜 - next_review_at)
+#   "fresh"   : 아직 기한 전 (경과 < 0)
+#   "due"     : 기한 당일 ~ 6일 경과 (0 <= 경과 < 7)
+#   "overdue" : 7일 이상 경과 (경과 >= 7)
+#   "unknown" : last_checked_at 을 확인할 수 없어 기한을 계산하지 못한 경우(현재 0건)
+#
+# 점검 큐: overdue → due → fresh 순, 같은 무리 안에서는 가장 오래된 last_checked_at 순 상위 5개를
+#   catalog.json 최상단 review_queue_top5 와 feeds/review_queue.json 에 함께 출력합니다.
+# ---------------------------------------------------------------------------
+FRESHNESS_TIER_INTERVALS_DAYS = {"S": 7, "A": 14, "B": 30, "C": 60}
+FRESHNESS_TIER_ORDER = ("S", "A", "B", "C")
+FRESHNESS_TIER_A_CATEGORIES = {"여행·티켓·투어", "여행·호텔·숙소", "AI·SaaS 툴", "Travel & Tickets"}
+FRESHNESS_TIER_B_CATEGORIES = {"생활·가전"}
+FRESHNESS_OVERDUE_DAYS = 7
+FRESHNESS_LINK_DEFAULT = "unknown"
+FRESHNESS_GSC_MIN_IMPRESSIONS = 100
+FRESHNESS_GSC_MIN_CLICKS = 1
+REVIEW_QUEUE_SIZE = 5
 
 CATEGORY_ORDER = ["생활·가전", "여행·티켓·투어", "여행·호텔·숙소", "AI·SaaS 툴"]
 CATEGORY_DESCRIPTIONS = {
@@ -647,6 +697,17 @@ def extract_page(path, locale="ko"):
     if item_list is None:
         return None
 
+    # JSON-LD dateModified 중 가장 최근 값(없으면 None) — freshness 의 last_checked_at 최후 폴백
+    date_modified = None
+    for block in ld_blocks:
+        if not isinstance(block, dict):
+            continue
+        dm = block.get("dateModified")
+        if isinstance(dm, str):
+            norm = normalize_iso(dm)
+            if norm and (date_modified is None or norm > date_modified):
+                date_modified = norm
+
     page_id = f"en-{path.stem}" if locale == "en" else path.stem
     canonical = None
     for link in find_all(dom, tag="link"):
@@ -672,11 +733,13 @@ def extract_page(path, locale="ko"):
 
     header = find(dom, tag="header", cls="hero") or find(dom, tag="header")
     updated_raw = None
+    header_time_raw = None  # 본문 <time datetime> 에 명시된 값(가격 확인일 근거)
     search_root = header if header is not None else dom
     for t in find_all(search_root, tag="time"):
         dt = (t.attrs.get("datetime") or "").strip()
         if dt:
             updated_raw = dt
+            header_time_raw = dt
             break
     if not updated_raw:
         m = re.search(r"(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일", html)
@@ -730,6 +793,9 @@ def extract_page(path, locale="ko"):
         "disclosure": disclosure,
         "product_count": len(products),
         "products": products,
+        # 신선도 계산용 원문 근거(apply_freshness 에서 6개 필드로 바꾸고 삭제)
+        "_header_time": normalize_iso(header_time_raw) if header_time_raw else None,
+        "_date_modified": date_modified,
     }
     if locale == "en":
         apply_en_structure(page, html, cards)
@@ -792,6 +858,272 @@ def apply_en_structure(page, html, cards):
     page["sources"] = [dict(s) for s in spec["sources"]]
 
 
+# --------------------------------------------------------------------------
+# 신선도(freshness) 필드 6종 + 점검 큐
+# --------------------------------------------------------------------------
+
+def _parse_iso_dt(value):
+    """ISO 8601 날짜·일시 문자열 → KST aware datetime (파싱 실패 시 None)."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=KST)
+    return dt.astimezone(KST)
+
+
+def _load_optional_json(path: Path, label: str):
+    """선택 입력 JSON — 파일이 없으면 None, 깨져 있으면 오류로 알립니다."""
+    path = Path(path)
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{label}({path.name}) JSON 파싱 실패: {exc}") from exc
+
+
+def load_link_status(path: Path = LINK_STATUS_PATH) -> dict:
+    """자동 링크 체크 캐시(선택) → {guide_id 또는 url: status}. 파일이 없으면 빈 dict."""
+    data = _load_optional_json(path, "링크 상태 캐시")
+    if not isinstance(data, dict):
+        return {}
+    if isinstance(data.get("links"), dict):
+        mapping = data["links"]
+    elif isinstance(data.get("items"), dict):
+        mapping = data["items"]
+    else:
+        mapping = {k: v for k, v in data.items() if k not in ("generated_at", "schema_version", "note")}
+    out = {}
+    for key, val in mapping.items():
+        if isinstance(val, str):
+            status = val.strip().lower()
+        elif isinstance(val, dict):
+            status = str(val.get("status") or "").strip().lower()
+        else:
+            continue
+        if status:
+            out[str(key)] = status
+    return out
+
+
+def load_freshness_overrides(path: Path = FRESHNESS_OVERRIDES_PATH) -> dict:
+    """수동 오버라이드 JSON(선택) → {guide_id 또는 url: {"tier", "reason"}}."""
+    data = _load_optional_json(path, "신선도 오버라이드")
+    if not isinstance(data, dict):
+        return {}
+    mapping = data.get("overrides") if isinstance(data.get("overrides"), dict) else data
+    out = {}
+    for key, val in mapping.items():
+        if isinstance(val, str):
+            val = {"tier": val}
+        if not isinstance(val, dict):
+            continue
+        tier = str(val.get("tier") or "").strip().upper()
+        if tier not in FRESHNESS_TIER_INTERVALS_DAYS:
+            raise ValueError(
+                f"신선도 오버라이드 {key}: 알 수 없는 등급 {tier!r} (S/A/B/C 중 하나여야 함)"
+            )
+        out[str(key)] = {"tier": tier, "reason": val.get("reason")}
+    return out
+
+
+def load_gsc_signals(path: Path = GSC_SIGNALS_PATH) -> dict:
+    """GSC 노출/클릭 신호 JSON(선택) → {guide_id 또는 url: {"impressions", "clicks"}}."""
+    data = _load_optional_json(path, "GSC 신호")
+    if not isinstance(data, dict):
+        return {}
+    mapping = data.get("signals")
+    if not isinstance(mapping, dict):
+        mapping = data.get("pages")
+    if not isinstance(mapping, dict):
+        mapping = data
+    out = {}
+    for key, val in mapping.items():
+        if not isinstance(val, dict):
+            continue
+        try:
+            impressions = int(val.get("impressions") or 0)
+            clicks = int(val.get("clicks") or 0)
+        except (TypeError, ValueError):
+            continue
+        out[str(key)] = {"impressions": impressions, "clicks": clicks}
+    return out
+
+
+def base_freshness_tier(page: dict) -> str:
+    """자동 등급 분류(S 제외) — 코드 상단 주석의 규칙 그대로."""
+    if page.get("locale") == "en":
+        return "A"
+    category = page.get("category")
+    if category in FRESHNESS_TIER_A_CATEGORIES:
+        return "A"
+    if category in FRESHNESS_TIER_B_CATEGORIES:
+        return "B"
+    return "C"
+
+
+def promoted_freshness_tier(page: dict, base_tier: str, overrides: dict, gsc_signals: dict) -> str:
+    """확장 포인트: 수동 오버라이드(우선) 또는 GSC 노출/클릭 신호가 있으면 S 로 승격."""
+    keys = [k for k in (page.get("id"), page.get("url")) if k]
+    for key in keys:
+        if key in overrides:
+            return overrides[key]["tier"]
+    for key in keys:
+        signal = gsc_signals.get(key)
+        if not signal:
+            continue
+        if (
+            signal["clicks"] >= FRESHNESS_GSC_MIN_CLICKS
+            or signal["impressions"] >= FRESHNESS_GSC_MIN_IMPRESSIONS
+        ):
+            return "S"
+    return base_tier
+
+
+def build_freshness_fields(page: dict, as_of_date: date, link_cache: dict, overrides: dict, gsc_signals: dict) -> dict:
+    """가이드 1건의 신선도 6개 필드를 계산합니다(확인된 값만 사용 — 임의 추정 금지)."""
+    price_basis = page.get("price_basis") if isinstance(page.get("price_basis"), dict) else {}
+    pb_checked = normalize_iso(price_basis.get("checked_at")) if price_basis.get("checked_at") else None
+    updated_at = page.get("updated_at") or None
+    header_time = page.get("_header_time") or None
+    date_modified = page.get("_date_modified") or None
+
+    # 1) last_checked_at — price_basis.checked_at → updated_at → dateModified(마지막 폴백)
+    last_checked_at = pb_checked or updated_at or date_modified
+    # 2) price_checked_at — price_basis.checked_at → 본문 <time datetime> → updated_at, 없으면 null
+    price_checked_at = pb_checked or header_time or updated_at or None
+
+    # 3) link_status — 캐시에 없으면 항상 "unknown"
+    link_status = FRESHNESS_LINK_DEFAULT
+    for key in (page.get("id"), page.get("url")):
+        if key and key in link_cache:
+            link_status = link_cache[key]
+            break
+
+    # 4) freshness_tier
+    tier = promoted_freshness_tier(page, base_freshness_tier(page), overrides, gsc_signals)
+
+    # 5) next_review_at · 6) freshness_status
+    base_dt = _parse_iso_dt(last_checked_at)
+    if base_dt is not None:
+        next_review_at = (
+            base_dt.date() + timedelta(days=FRESHNESS_TIER_INTERVALS_DAYS[tier])
+        ).isoformat()
+        days_past_due = (as_of_date - date.fromisoformat(next_review_at)).days
+        if days_past_due < 0:
+            freshness_status = "fresh"
+        elif days_past_due < FRESHNESS_OVERDUE_DAYS:
+            freshness_status = "due"
+        else:
+            freshness_status = "overdue"
+    else:
+        next_review_at = None
+        freshness_status = "unknown"
+
+    return {
+        "last_checked_at": last_checked_at,
+        "price_checked_at": price_checked_at,
+        "link_status": link_status,
+        "freshness_tier": tier,
+        "next_review_at": next_review_at,
+        "freshness_status": freshness_status,
+    }
+
+
+def apply_freshness(pages: list, as_of_date: date, link_cache=None, overrides=None, gsc_signals=None) -> None:
+    """모든 가이드에 신선도 6개 필드를 붙이고 내부 원문 근거 필드를 제거합니다."""
+    link_cache = {} if link_cache is None else link_cache
+    overrides = {} if overrides is None else overrides
+    gsc_signals = {} if gsc_signals is None else gsc_signals
+    for page in pages:
+        page.update(build_freshness_fields(page, as_of_date, link_cache, overrides, gsc_signals))
+        page.pop("_header_time", None)
+        page.pop("_date_modified", None)
+
+
+def _review_reason(item: dict, days_past_due) -> str:
+    status = item.get("freshness_status")
+    tier = item.get("freshness_tier")
+    next_review_at = item.get("next_review_at")
+    if status == "overdue":
+        return f"재점검 기한 {next_review_at} 경과 {days_past_due}일 (등급 {tier})"
+    if status == "due":
+        return f"재점검 기한 당일 — next_review_at {next_review_at} (등급 {tier})"
+    if status == "fresh":
+        return (
+            f"기한 전 D-{abs(days_past_due)} — 확인일이 가장 오래된 순 "
+            f"(last_checked_at {item.get('last_checked_at')}, 등급 {tier})"
+        )
+    return f"확인일 미확인 — last_checked_at {item.get('last_checked_at')}"
+
+
+def build_review_queue_document(catalog: dict, as_of_date: date, size: int = REVIEW_QUEUE_SIZE) -> dict:
+    """기한 지난 것 → 기한 당일 → 기한 전 순, 같은 무리에서는 가장 오래된 last_checked_at 순 상위 N개."""
+    items = catalog.get("items", [])
+    counts_by_tier = {t: 0 for t in FRESHNESS_TIER_ORDER}
+    counts_by_status = {"fresh": 0, "due": 0, "overdue": 0, "unknown": 0}
+    rows = []
+    for item in items:
+        tier = item.get("freshness_tier")
+        counts_by_tier[tier] = counts_by_tier.get(tier, 0) + 1
+        status = item.get("freshness_status")
+        counts_by_status[status] = counts_by_status.get(status, 0) + 1
+        next_review_at = item.get("next_review_at")
+        days_past_due = (
+            (as_of_date - date.fromisoformat(next_review_at)).days if next_review_at else None
+        )
+        group = {"overdue": 0, "due": 1, "fresh": 2}.get(status, 3)
+        rows.append(
+            (
+                group,
+                item.get("last_checked_at") or "",
+                next_review_at or "",
+                item.get("id") or "",
+                item,
+                days_past_due,
+            )
+        )
+    rows.sort(key=lambda r: r[:4])
+    queue = []
+    for rank, (_, _, _, _, item, days_past_due) in enumerate(rows[:size], 1):
+        queue.append(
+            {
+                "rank": rank,
+                "id": item.get("id"),
+                "url": item.get("url"),
+                "title": item.get("title", ""),
+                "category": item.get("category", ""),
+                "locale": item.get("locale", ""),
+                "freshness_tier": item.get("freshness_tier"),
+                "freshness_status": item.get("freshness_status"),
+                "last_checked_at": item.get("last_checked_at"),
+                "price_checked_at": item.get("price_checked_at"),
+                "next_review_at": item.get("next_review_at"),
+                "days_past_due": days_past_due,
+                "link_status": item.get("link_status"),
+                "reason": _review_reason(item, days_past_due),
+            }
+        )
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "site_name": SITE_NAME,
+        "site_url": SITE_URL,
+        "as_of": as_of_date.isoformat(),
+        "source": "feeds/catalog.json",
+        "tier_intervals_days": dict(FRESHNESS_TIER_INTERVALS_DAYS),
+        "overdue_threshold_days": FRESHNESS_OVERDUE_DAYS,
+        "total_items": len(items),
+        "queue_size": len(queue),
+        "counts_by_tier": counts_by_tier,
+        "counts_by_status": counts_by_status,
+        "queue": queue,
+    }
+
+
 def build_catalog():
     pages = []
     for path in sorted(ROOT.glob("*.html")):
@@ -815,6 +1147,16 @@ def build_catalog():
     category_index = {c: i for i, c in enumerate(CATEGORY_ORDER)}
     pages.sort(key=lambda p: (category_index.get(p["category"], len(CATEGORY_ORDER)), p["id"]))
 
+    # 신선도 6개 필드 자동 부여 (오늘 KST 날짜 기준, 선택 입력: 링크 캐시·오버라이드·GSC 신호)
+    now_dt = datetime.now(KST).replace(microsecond=0)
+    apply_freshness(
+        pages,
+        now_dt.date(),
+        load_link_status(),
+        load_freshness_overrides(),
+        load_gsc_signals(),
+    )
+
     counts = {}
     for p in pages:
         counts[p["category"]] = counts.get(p["category"], 0) + 1
@@ -835,7 +1177,7 @@ def build_catalog():
     for p in pages:
         locale_counts[p["locale"]] = locale_counts.get(p["locale"], 0) + 1
 
-    now = datetime.now(KST).replace(microsecond=0).isoformat()
+    now = now_dt.isoformat()
     catalog = {
         "schema_version": SCHEMA_VERSION,
         "site_name": SITE_NAME,
@@ -851,6 +1193,8 @@ def build_catalog():
         "categories": categories,
         "items": pages,
     }
+    # 신선도 점검 큐 상위 5개(전체 큐는 feeds/review_queue.json)
+    catalog["review_queue_top5"] = build_review_queue_document(catalog, now_dt.date())["queue"]
     return catalog
 
 
@@ -1455,6 +1799,7 @@ def sync_openapi(catalog):
         example["count"] = catalog["count"]
         example["categories"] = catalog["categories"]
         example["items"] = [catalog["items"][0]] if catalog["items"] else []
+        example["review_queue_top5"] = catalog.get("review_queue_top5", [])
     except (KeyError, IndexError, TypeError):
         pass
     OPENAPI_PATH.write_text(
@@ -1797,6 +2142,15 @@ def main():
     )
     for c in catalog["categories"]:
         print(f"  - {c['name']}: {c['count']}")
+    queue_doc = build_review_queue_document(catalog, datetime.fromisoformat(catalog["updated_at"]).date())
+    REVIEW_QUEUE_PATH.write_text(
+        json.dumps(queue_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(
+        f"wrote {REVIEW_QUEUE_PATH.relative_to(ROOT)} — as_of={queue_doc['as_of']}, "
+        f"queue={queue_doc['queue_size']}, tiers={queue_doc['counts_by_tier']}, "
+        f"status={queue_doc['counts_by_status']}"
+    )
     en_index = build_en_index(catalog)
     if en_index:
         print(f"wrote {en_index} — en_guides={catalog.get('locale_counts', {}).get('en', 0)}")
