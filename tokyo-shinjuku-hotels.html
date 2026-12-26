@@ -123,24 +123,30 @@
 
   <!-- Schema.org: BreadcrumbList -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "비교 가이드",
-        "item": "https://a2alabs.dev/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "2027년 1월 도쿄 신주쿠 가성비 호텔 4곳 3사 비교 — APA 니시신주쿠 고초메 에키마에 타워·소테츠 프레사 인 히가시 신주쿠·더 낫 도쿄 신주쿠·신주쿠 워싱턴 호텔 아넥스",
-        "item": "https://a2alabs.dev/tokyo-shinjuku-hotels.html"
-      }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "여행·호텔·숙소",
+      "item": "https://a2alabs.dev/category/hotels.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "2027년 1월 도쿄 신주쿠 가성비 호텔 4곳 3사 비교 — APA 니시신주쿠 고초메 에키마에 타워·소테츠 프레사 인 히가시 신주쿠·더 낫 도쿄 신주쿠·신주쿠 워싱턴 호텔 아넥스",
+      "item": "https://a2alabs.dev/tokyo-shinjuku-hotels.html"
+    }
+  ]
+}
   </script>
   <!-- Schema.org: Article + Organization -->
   <script type="application/ld+json">
@@ -854,6 +860,14 @@
     }
 
   </style>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -871,6 +885,9 @@
   </nav>
 
   <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/hotels.html">여행·호텔·숙소</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">2027년 1월 도쿄 신주쿠 가성비 호텔 4곳 3사 비교 — APA 니시신주쿠 고초메 에키마에 타워·소테츠 프레사 인 히가시 신주쿠·더 낫 도쿄 신주쿠·신주쿠 워싱턴 호텔 아넥스</span>
+    </nav>
     <ul class="chips" aria-label="글 정보">
       <li class="hot">2026년 12월 22일 07시 00분 조사 기준</li>
       <li>도쿄 신주쿠 호텔 4곳</li>

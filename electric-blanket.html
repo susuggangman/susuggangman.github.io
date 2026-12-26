@@ -119,24 +119,30 @@
 
   <!-- Schema.org: BreadcrumbList -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "비교 가이드",
-        "item": "https://a2alabs.dev/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "2026년 가성비 전기요 4종 실속 비교",
-        "item": "https://a2alabs.dev/electric-blanket.html"
-      }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "생활·가전",
+      "item": "https://a2alabs.dev/category/home-appliances.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "2026년 가성비 전기요 4종 실속 비교",
+      "item": "https://a2alabs.dev/electric-blanket.html"
+    }
+  ]
+}
   </script>
 
     <!-- Schema.org: Article + Organization -->
@@ -809,6 +815,14 @@
     }
 
   </style>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -826,6 +840,9 @@
   </nav>
 
   <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/home-appliances.html">생활·가전</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">2026년 가성비 전기요 4종 실속 비교</span>
+    </nav>
     <ul class="chips" aria-label="글 정보">
       <li class="hot">2026년 12월 20일 06시경 조사 기준</li>
       <li>전기요 · 싱글~더블 4종</li>
