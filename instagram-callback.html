@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instagram OAuth 콜백 — A2A Labs 비교 가이드</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --green: #1c6b47;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -.03em; }
+    .lede { margin: 0 0 22px; color: var(--ink-2); font-size: .96rem; }
+    .card {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: .92rem; color: var(--muted); font-weight: 700; letter-spacing: 0; }
+    .value {
+      display: block;
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .95rem;
+      color: var(--ink);
+      word-break: break-all;
+      white-space: pre-wrap;
+      min-height: 46px;
+    }
+    .row { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; flex-wrap: wrap; }
+    button {
+      appearance: none;
+      cursor: pointer;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 800;
+    }
+    button:hover { background: var(--accent-dark); }
+    button.secondary { background: var(--surface); color: var(--accent-dark); }
+    button:disabled { opacity: .45; cursor: default; }
+    .status { font-size: .84rem; color: var(--green); min-height: 1.2em; }
+    .note { color: var(--muted); font-size: .84rem; margin: 8px 0 0; }
+    .hidden { display: none; }
+    .error { color: #9a3310; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Instagram OAuth 콜백</h1>
+    <p class="lede">
+      Instagram 로그인 승인 후 돌아오는 페이지입니다. 아래 값은 승인 응답(URL의 쿼리 또는 <code>#</code> 뒤)에 담겨 온
+      <code>code</code>와 <code>state</code>입니다. 이 페이지는 검색에 노출되지 않습니다.
+    </p>
+
+    <div class="card">
+      <h2>code (인증 코드 — 1회용 · 약 1시간 내 만료)</h2>
+      <code class="value" id="code-value">—</code>
+      <div class="row">
+        <button type="button" id="copy-code" disabled>code 복사</button>
+        <span class="status" id="code-status"></span>
+      </div>
+      <p class="note">인증 코드는 한 번만 토큰으로 교환할 수 있습니다. 새로고침하지 말고 바로 복사해 주세요.</p>
+    </div>
+
+    <div class="card">
+      <h2>state</h2>
+      <code class="value" id="state-value">—</code>
+      <div class="row">
+        <button type="button" class="secondary" id="copy-state" disabled>state 복사</button>
+        <span class="status" id="state-status"></span>
+      </div>
+    </div>
+
+    <div class="card hidden" id="error-card">
+      <h2>error</h2>
+      <code class="value error" id="error-value"></code>
+    </div>
+
+    <p class="note">
+      이 페이지는 다른 정보를 저장하거나 전송하지 않습니다. 값을 다 쓰신 뒤에는 브라우저 방문 기록을 지우는 것을 권장합니다.
+      · <a href="./">A2A Labs 비교 가이드 홈</a>
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var search = new URLSearchParams(window.location.search);
+      var hashRaw = window.location.hash.replace(/^#/, "");
+      var hash = new URLSearchParams(hashRaw);
+      function pick(key) {
+        return search.get(key) || hash.get(key) || "";
+      }
+      var code = pick("code");
+      var state = pick("state");
+      var error = pick("error") || pick("error_code");
+      var errorDesc = pick("error_description") || pick("error_message");
+
+      function setValue(id, btnId, statusId, text) {
+        var el = document.getElementById(id);
+        var btn = document.getElementById(btnId);
+        var status = document.getElementById(statusId);
+        if (text) {
+          el.textContent = text;
+          btn.disabled = false;
+          btn.addEventListener("click", function () {
+            copy(text).then(function () {
+              status.textContent = "복사됨";
+              setTimeout(function () { status.textContent = ""; }, 2500);
+            }, function () {
+              status.textContent = "복사가 막혔습니다. 값을 길게 눌러 직접 복사해 주세요.";
+            });
+          });
+        }
+      }
+
+      function copy(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            ok ? resolve() : reject(new Error("copy failed"));
+          } catch (e) { reject(e); }
+        });
+      }
+
+      setValue("code-value", "copy-code", "code-status", code);
+      setValue("state-value", "copy-state", "state-status", state);
+      if (error || errorDesc) {
+        document.getElementById("error-card").classList.remove("hidden");
+        document.getElementById("error-value").textContent = [error, errorDesc].filter(Boolean).join(" — ");
+      }
+    })();
+  </script>
+</body>
+</html>
