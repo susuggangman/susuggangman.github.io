@@ -17,6 +17,7 @@ feeds/catalog.json·sitemap.xml·openapi.json 이 최신 페이지 기준으로 
 
 from __future__ import annotations
 
+import html as html_lib
 import json
 import re
 import sys
@@ -42,6 +43,14 @@ SITEMAP_EXTRA_PAGES = [
 SITE_NAME = "A2A Labs 비교 가이드"
 SITE_URL = "https://a2alabs.dev/"
 SCHEMA_VERSION = "1.0"
+HUB_DIR = ROOT / "category"
+TRAVELPAYOUTS_SCRIPT = (
+    "  <!-- Travelpayouts Drive (사이트 소유 확인) -->\n"
+    "  <script nowprocket data-noptimize=\"1\" data-cfasync=\"false\" data-wpfc-render=\"false\" "
+    "seraph-accel-crit=\"1\" data-no-defer=\"1\" data-cmp-ab=\"2\"> (function () { var script = "
+    "document.createElement(\"script\"); script.async = 1; script.setAttribute(\"data-cmp-ab\",\"2\"); "
+    "script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>"
+)
 
 CATEGORY_ORDER = ["생활·가전", "여행·티켓·투어", "여행·호텔·숙소", "AI·SaaS 툴"]
 CATEGORY_DESCRIPTIONS = {
@@ -50,6 +59,94 @@ CATEGORY_DESCRIPTIONS = {
     "여행·호텔·숙소": "마이리얼트립·클룩·트립닷컴·KKday 4사 1박 요금과 객실·조식·취소 조건을 비교하는 도시 호텔",
     "AI·SaaS 툴": "각 사 공식 요금제 페이지의 무료 한도·유료 요금제·기능을 비교하는 AI·업무 자동화 툴",
 }
+
+# 카테고리 허브(/category/*.html) — build_catalog.py 실행 시 자동 생성
+CATEGORY_HUBS = [
+    {
+        "slug": "home-appliances",
+        "category": "생활·가전",
+        "title": "생활·가전 비교 가이드 허브",
+        "definition": (
+            "쿠팡에서 판매되는 생활·주방·계절 가전을 배송비 포함 실구매가·평점·리뷰 수·핵심 스펙으로 "
+            "같은 기준에서 비교하는 가이드 모음입니다. 에어프라이어·전자레인지·무선청소기·로봇청소기·"
+            "전기요·온풍기·미니 가습기·음식물처리기처럼 집에서 자주 찾는 품목을 다룹니다."
+        ),
+        "price_basis": (
+            "쿠팡 배송비 포함 실구매가 기준. 쿠폰·와우회원가·카드 즉시할인·정가 대비 할인은 조건부 가격으로 "
+            "별도 표기합니다. 평점·리뷰 수는 쿠팡 집계값이며 직접 사용 후기가 아닌 공개 자료 조사 결과입니다."
+        ),
+        "short": "쿠팡 실구매가 기준 생활·주방·계절 가전 비교",
+    },
+    {
+        "slug": "travel-tickets",
+        "category": "여행·티켓·투어",
+        "title": "여행·티켓·투어 비교 가이드 허브",
+        "definition": (
+            "마이리얼트립·클룩·트립닷컴·KKday 4사의 입장권·패스·버스투어·온천·액티비티를 성인 1인 "
+            "표시 최저가와 포함·불포함 조건, 운영시간, 취소 규정으로 비교하는 가이드 모음입니다. "
+            "도쿄·오사카·방콕·싱가포르·타이베이·다낭 등 인기 여행지와 국내·일본 겨울 시즌 상품을 다룹니다."
+        ),
+        "price_basis": (
+            "마이리얼트립·클룩·트립닷컴·KKday 상품 페이지의 표시 최저가(성인 1인 기준, 선택 날짜·권종·"
+            "옵션에 따라 변동). 포함·불포함 조건과 취소 규정은 가이드별로 병기합니다."
+        ),
+        "short": "입장권·패스·버스투어·온천 4사 표시 최저가 비교",
+    },
+    {
+        "slug": "hotels",
+        "category": "여행·호텔·숙소",
+        "title": "여행·호텔·숙소 비교 가이드 허브",
+        "definition": (
+            "마이리얼트립·클룩·트립닷컴·KKday 4사의 도시 호텔·리조트 1박 요금을 성인 2명·세금 포함 "
+            "최저가와 객실·전망, 조식 포함 여부, 무료 취소 기한, 평점·후기 수로 비교하는 가이드 모음입니다. "
+            "방콕·다낭·싱가포르 등 해외 도시와 서울·부산·제주·경주·여수 등 국내 숙소를 다룹니다."
+        ),
+        "price_basis": (
+            "같은 4개사 1박 요금(성인 2명·세금 포함 등 조건 표기, 평일·주말 구분, 조식·무료 취소 조건 병기). "
+            "가이드별 숙박 날짜와 조사 기준일은 각 페이지에 적힌 값을 따릅니다."
+        ),
+        "short": "도시 호텔·리조트 4사 1박 요금·객실·취소 조건 비교",
+    },
+    {
+        "slug": "ai-tools",
+        "category": "AI·SaaS 툴",
+        "title": "AI·SaaS 툴 비교 가이드 허브",
+        "definition": (
+            "각 사 공식 요금제 페이지를 기준으로 무료 한도·유료 요금제·기능을 비교하는 AI·업무 자동화 툴 "
+            "가이드 모음입니다. 쇼츠 자동 편집 툴과 업무 자동화 툴을 다룹니다."
+        ),
+        "price_basis": (
+            "각 사 공식 요금제 페이지의 표시 요금(USD/월 등) 기준. 무료 한도·유료 요금제·기능은 공식 "
+            "페이지 표기를 따르며, 환율·프로모션에 따라 달라질 수 있습니다."
+        ),
+        "short": "공식 요금제 기준 AI·업무 자동화 툴 비교",
+    },
+]
+
+# 12/26 [뮤즈]·[버드] 합의 시범 구조화 — gyeongju-hotels 1건에만 적용
+PILOT_GUIDE_ID = "gyeongju-hotels"
+PILOT_PRICE_BASIS = {
+    "type": "listed_lowest",
+    "currency": "KRW",
+    "conditions": "2027-01-16(토)~17(일) 1박·성인 2명·세금 포함 최저가 기준 (객실·조건별 가격 변동 가능)",
+    "checked_at": "2026-12-26T07:56:00+09:00",
+    "stay_date": "2027-01-16",
+    "check_out": "2027-01-17",
+    "nights": 1,
+    "guests": "adult:2",
+    "tax_included": True,
+}
+PILOT_SOURCE_PROVIDERS = ("마이리얼트립", "클룩", "트립닷컴", "KKday")
+PILOT_SOURCE_NOTE = "확인된 최저가·환불 조건 기준"
+# 상품별 최저가 객실 유형 — gyeongju-hotels.html 카드 본문에 실제로 적힌 객실명만 옮겼습니다.
+# 카드 안에서 이 문자열이 확인되지 않으면 "unknown"으로 남깁니다(추측 금지).
+PILOT_ROOM_TYPES = {
+    "hwangnamguan": "코리안 전통 온돌 객실 A 16㎡",
+    "commodore": "수페리어 트윈룸 산 전망 26㎡",
+    "lahan": "디럭스 트윈 산 전망 38㎡",
+    "hilton": "프리미엄룸, 킹사이즈침대 1개, 호수 전망 38㎡",
+}
+PILOT_MIN_CHECKED_AT = "2026-12-26T07:56:00+09:00"
 
 # 가격·제휴처별 요금 행은 products[].price / offers 로 따로 담기므로
 # highlights(핵심 특징)에서는 건너뜁니다.
@@ -433,16 +530,18 @@ def extract_page(path):
         cards_root = dom
 
     products = []
+    cards = []
     for card in find_all(cards_root, tag="article", cls="card"):
         if (find(card, tag="dl", cls="specs") or find(card, tag="dl", cls="spec")) is None:
             continue
         product = extract_product(card)
         if product:
             products.append(product)
+            cards.append(card)
     if not products:
         raise ValueError(f"{path.name}: 제품 카드를 찾지 못했습니다")
 
-    return {
+    page = {
         "id": page_id,
         "category": category,
         "title": title,
@@ -453,6 +552,45 @@ def extract_page(path):
         "product_count": len(products),
         "products": products,
     }
+    if page_id == PILOT_GUIDE_ID:
+        apply_pilot_structure(page, html, cards)
+    return page
+
+
+def apply_pilot_structure(page, html, cards):
+    """시범 구조화(가이드 단위 price_basis·sources, 상품 단위 room_type).
+
+    확인되지 않은 값은 추측하지 않습니다. 페이지에 실제로 적힌 기준 시각·숙박일이
+    시범 상수와 다르면 값을 채우지 않고 오류를 내 다시 확인하게 합니다.
+    """
+    updated_at = page["updated_at"]
+    if updated_at != PILOT_PRICE_BASIS["checked_at"]:
+        raise ValueError(
+            f"{page['id']}: 페이지 기준 시각({updated_at})이 시범 상수"
+            f"({PILOT_PRICE_BASIS['checked_at']})와 다릅니다. 확인 후 갱신하세요."
+        )
+    if PILOT_PRICE_BASIS["stay_date"] not in html or PILOT_PRICE_BASIS["check_out"] not in html:
+        raise ValueError(f"{page['id']}: 페이지에서 숙박일(2027-01-16~17)을 확인하지 못했습니다")
+
+    page["price_basis"] = dict(PILOT_PRICE_BASIS)
+    page["sources"] = [
+        {
+            "provider": provider,
+            "type": "ota_listing",
+            "checked_at": updated_at,
+            "note": PILOT_SOURCE_NOTE,
+        }
+        for provider in PILOT_SOURCE_PROVIDERS
+        if provider in html
+    ]
+
+    for card, product in zip(cards, page["products"]):
+        room_type = PILOT_ROOM_TYPES.get(product.get("anchor", ""))
+        card_text = clean(node_text(card))
+        if room_type and room_type in card_text:
+            product["room_type"] = room_type
+        else:
+            product["room_type"] = "unknown"
 
 
 def build_catalog():
@@ -504,6 +642,521 @@ def build_catalog():
     return catalog
 
 
+# --------------------------------------------------------------------------
+# 카테고리 허브 (/category/*.html)
+# --------------------------------------------------------------------------
+
+def short_summary(text, limit=130):
+    """가이드 요약을 목록용 한 줄 문장으로 다듬습니다(결론 문장은 뺌)."""
+    text = clean(text)
+    if not text:
+        return ""
+    text = re.split(r"\s*결론부터 말하면", text)[0].strip()
+    first = re.split(r"(?<=[.!?])\s+", text)[0].strip()
+    if len(first) <= limit:
+        return first
+    cut = first[:limit]
+    boundary = max(cut.rfind(" "), cut.rfind(","), cut.rfind("·"))
+    if boundary >= int(limit * 0.6):
+        cut = cut[:boundary]
+    return cut.rstrip(" ,·") + "…"
+
+
+def _hub_for_category(name):
+    return next((h for h in CATEGORY_HUBS if h["category"] == name), None)
+
+
+def _hub_url(slug):
+    return f"{SITE_URL}category/{slug}.html"
+
+
+HUB_CSS = """
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 960px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 64px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .site-header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: .98rem;
+    }
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .site-header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; }
+    .site-header nav a {
+      font-size: .86rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .site-header nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .crumbs { padding-top: 18px; font-size: .86rem; color: var(--muted); }
+    .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .crumbs a:hover { color: var(--accent-dark); }
+    .crumbs .sep { margin: 0 6px; color: var(--muted); }
+
+    .hero { padding: 22px 0 8px; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.8rem, 4.8vw, 2.6rem);
+      line-height: 1.28;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: 1.02rem;
+    }
+
+    .section { padding: 34px 0 6px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(1.24rem, 2.8vw, 1.5rem);
+      letter-spacing: -.025em;
+      line-height: 1.35;
+    }
+    .section-lead { margin: 4px 0 14px; color: var(--muted); font-size: .94rem; }
+
+    .criteria {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+    }
+    .criteria div {
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+    .criteria dt {
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      color: var(--accent-dark);
+    }
+    .criteria dd { margin: 4px 0 0; color: var(--ink-2); font-size: .95rem; }
+
+    .hub-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .hub-links a {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      height: 100%;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .hub-links a:hover { border-color: var(--accent); }
+    .hub-links strong { font-size: 1rem; letter-spacing: -.01em; }
+    .hub-links span { color: var(--muted); font-size: .84rem; line-height: 1.55; }
+
+    .guide-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .guide-item {
+      display: flex;
+      gap: 14px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .guide-num {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .guide-body { min-width: 0; }
+    .guide-body h3 {
+      margin: 2px 0 4px;
+      font-size: 1.08rem;
+      line-height: 1.45;
+      letter-spacing: -.02em;
+    }
+    .guide-body h3 a { color: var(--ink); text-decoration: none; }
+    .guide-body h3 a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .guide-summary { margin: 0; color: var(--ink-2); font-size: .93rem; line-height: 1.62; }
+    .guide-meta { margin: 6px 0 0; color: var(--muted); font-size: .8rem; }
+
+    .site-footer {
+      margin-top: 46px;
+      padding: 26px 0 34px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .86rem;
+    }
+    .site-footer p { margin: 0 0 8px; }
+    .site-footer a { color: var(--ink-2); }
+
+    @media (max-width: 720px) {
+      .hub-links { grid-template-columns: 1fr; }
+      .site-header nav { display: none; }
+      .guide-item { padding: 16px; gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+"""
+
+
+def render_category_hub(catalog, hub, hub_items, counts_by_category):
+    """카테고리 허브 HTML을 만듭니다(BreadcrumbList + CollectionPage/ItemList, Product·Offer 없음)."""
+    esc = html_lib.escape
+    name = hub["category"]
+    hub_url = _hub_url(hub["slug"])
+    ordered = sorted(sorted(hub_items, key=lambda i: i["id"]), key=lambda i: i["updated_at"], reverse=True)
+    guide_count = len(ordered)
+    product_count = sum(i["product_count"] for i in ordered)
+    lastmod = max((i["updated_at"] for i in ordered), default="")[:10]
+    lastmod_label = f"{lastmod[:4]}년 {int(lastmod[5:7])}월 {int(lastmod[8:10])}일" if lastmod else ""
+
+    meta_desc = trim_text(
+        f"{hub['short']} — {name} 비교 가이드 {guide_count}개·제품·옵션 {product_count}건을 최신 갱신순으로 "
+        f"모은 허브입니다. 가격 기준: {hub['price_basis']} 최종 갱신 {lastmod}.",
+        300,
+    )
+
+    breadcrumb_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "@id": f"{hub_url}#breadcrumb",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": SITE_URL},
+            {"@type": "ListItem", "position": 2, "name": name, "item": hub_url},
+        ],
+    }
+    collection_ld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": f"{hub_url}#collection",
+        "name": hub["title"],
+        "description": meta_desc,
+        "url": hub_url,
+        "inLanguage": "ko",
+        "dateModified": lastmod,
+        "isPartOf": {"@type": "WebSite", "@id": f"{SITE_URL}#website", "name": SITE_NAME, "url": SITE_URL},
+        "publisher": {"@type": "Organization", "name": "A2A Labs", "url": SITE_URL.rstrip("/")},
+        "breadcrumb": {"@id": f"{hub_url}#breadcrumb"},
+        "mainEntity": {
+            "@type": "ItemList",
+            "name": f"{name} 비교 가이드 {guide_count}개",
+            "numberOfItems": guide_count,
+            "itemListElement": [
+                {"@type": "ListItem", "position": pos, "url": item["url"], "name": item["title"]}
+                for pos, item in enumerate(ordered, 1)
+            ],
+        },
+    }
+
+    other_items = []
+    for other in CATEGORY_HUBS:
+        if other["slug"] == hub["slug"]:
+            continue
+        c = counts_by_category.get(other["category"], 0)
+        other_items.append(
+            f'        <li><a href="{esc(other["slug"])}.html"><strong>{esc(other["category"])}</strong>'
+            f'<span>가이드 {c}개 · {esc(other["short"])}</span></a></li>'
+        )
+
+    guide_rows = []
+    for idx, item in enumerate(ordered, 1):
+        d = item["updated_at"][:10]
+        guide_rows.append(
+            '        <li class="guide-item">\n'
+            f'          <span class="guide-num" aria-hidden="true">{idx:02d}</span>\n'
+            '          <div class="guide-body">\n'
+            f'            <h3><a href="../{esc(item["id"])}.html">{esc(item["title"])}</a></h3>\n'
+            f'            <p class="guide-summary">{esc(short_summary(item["summary"]))}</p>\n'
+            f'            <p class="guide-meta">기준일 <time datetime="{d}">{d}</time> · 제품·옵션 {item["product_count"]}건</p>\n'
+            '          </div>\n'
+            '        </li>'
+        )
+
+    json_opts = {"ensure_ascii": False, "indent": 2}
+    page = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+{TRAVELPAYOUTS_SCRIPT}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(hub['title'])} — 가이드 {guide_count}개·제품·옵션 {product_count}건 | {esc(SITE_NAME)}</title>
+  <meta name="description" content="{esc(meta_desc)}">
+  <link rel="canonical" href="{hub_url}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="{esc(SITE_NAME)}">
+  <meta property="og:title" content="{esc(hub['title'])}">
+  <meta property="og:description" content="{esc(meta_desc)}">
+  <meta property="og:url" content="{hub_url}">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Schema.org: BreadcrumbList (홈 > 카테고리) -->
+  <script type="application/ld+json">
+{json.dumps(breadcrumb_ld, **json_opts)}
+  </script>
+
+  <!-- Schema.org: CollectionPage + ItemList (Product·Offer 없음) -->
+  <script type="application/ld+json">
+{json.dumps(collection_ld, **json_opts)}
+  </script>
+
+  <style>{HUB_CSS}</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="A2A Labs 비교 가이드 홈">
+        <span class="brand-mark" aria-hidden="true">비</span>
+        A2A Labs 비교 가이드
+      </a>
+      <nav aria-label="사이트 메뉴">
+        <a href="../#guides">비교 가이드</a>
+        <a href="../#categories">카테고리</a>
+        <a href="../about.html">소개</a>
+        <a href="../methodology.html">조사 방법</a>
+        <a href="../terms.html">이용약관</a>
+        <a href="../media-kit.html">미디어 키트</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <nav class="crumbs" aria-label="위치">
+      <a href="../">홈</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">{esc(name)}</span>
+    </nav>
+
+    <header class="hero">
+      <ul class="chips" aria-label="카테고리 정보">
+        <li class="hot">최종 갱신 {esc(lastmod_label)}</li>
+        <li>가이드 {guide_count}개</li>
+        <li>제품·옵션 {product_count}건</li>
+        <li>{esc(hub['short'])}</li>
+      </ul>
+      <h1>{esc(hub['title'])}</h1>
+      <p class="lede">{esc(hub['definition'])}</p>
+    </header>
+
+    <!-- 카테고리 정의 · 가격 기준 · 조사 기준일 · 규모 -->
+    <section class="section" id="criteria" aria-labelledby="criteria-title">
+      <h2 id="criteria-title">카테고리 기준</h2>
+      <dl class="criteria">
+        <div><dt>카테고리 정의</dt><dd>{esc(hub['definition'])}</dd></div>
+        <div><dt>가격 기준</dt><dd>{esc(hub['price_basis'])}</dd></div>
+        <div><dt>조사 기준일</dt><dd>최종 갱신 <time datetime="{lastmod}">{esc(lastmod_label)}</time> · 가이드별 조사 기준일은 아래 목록에 표시했습니다.</dd></div>
+        <div><dt>규모</dt><dd>가이드 {guide_count}개 · 제품·옵션 {product_count}건</dd></div>
+      </dl>
+    </section>
+
+    <!-- 다른 카테고리 허브 3개 -->
+    <section class="section" id="other-categories" aria-labelledby="other-categories-title">
+      <div class="section-head">
+        <h2 id="other-categories-title">다른 카테고리 허브</h2>
+      </div>
+      <ul class="hub-links">
+{chr(10).join(other_items)}
+      </ul>
+    </section>
+
+    <!-- 최신 갱신순 가이드 목록 -->
+    <section class="section" id="guides" aria-labelledby="guides-title">
+      <div class="section-head">
+        <h2 id="guides-title">{esc(name)} 비교 가이드 {guide_count}개</h2>
+      </div>
+      <p class="section-lead">조사 기준일 최신 갱신순으로 정렬했습니다. 각 가이드의 가격·조건은 링크된 페이지의 기준일 값을 따릅니다.</p>
+      <ol class="guide-list">
+{chr(10).join(guide_rows)}
+      </ol>
+      <p class="section-lead" style="margin-top:14px">기계 판독용 전체 카탈로그: <a href="../feeds/catalog.json">/feeds/catalog.json</a> · 전체 가이드 목록: <a href="../">A2A Labs 비교 가이드 홈</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>가격·평점·리뷰 수·재고는 각 가이드 페이지에 적힌 조사 기준일의 값이며, 판매처 사정에 따라 수시로 변동될 수 있습니다. 실제 결제 금액과 제품 사양·옵션가는 구매 시점의 판매처 페이지에서 확인하세요.</p>
+      <p>A2A Labs 비교 가이드 · <a href="https://a2alabs.dev/about.html">소개</a> · <a href="https://a2alabs.dev/methodology.html">조사 방법</a> · <a href="https://a2alabs.dev/terms.html">이용약관</a> · <a href="https://a2alabs.dev/media-kit.html">미디어 키트</a> · <a href="https://a2alabs.dev/">전체 비교 목록으로</a></p>
+      <p>© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>
+"""
+    return page, lastmod
+
+
+def build_category_hubs(catalog):
+    """카테고리 허브 4개를 /category/*.html 로 다시 생성합니다."""
+    HUB_DIR.mkdir(parents=True, exist_ok=True)
+    counts = {}
+    for item in catalog["items"]:
+        counts[item["category"]] = counts.get(item["category"], 0) + 1
+    written = []
+    for hub in CATEGORY_HUBS:
+        hub_items = [i for i in catalog["items"] if i["category"] == hub["category"]]
+        page, lastmod = render_category_hub(catalog, hub, hub_items, counts)
+        out = HUB_DIR / f"{hub['slug']}.html"
+        out.write_text(page, encoding="utf-8")
+        written.append((hub, out.relative_to(ROOT).as_posix(), len(hub_items), lastmod))
+    return written
+
+
 def _ld_date_modified(path):
     """HTML의 JSON-LD dateModified 중 가장 최근 날짜(YYYY-MM-DD)를 찾습니다."""
     html = path.read_text(encoding="utf-8")
@@ -523,6 +1176,15 @@ def build_sitemap(catalog):
     feeds_index = ROOT / "feeds" / "index.html"
     if feeds_index.exists():
         urls.append((f"{SITE_URL}feeds/", _ld_date_modified(feeds_index), "daily", "0.9"))
+    # 카테고리 허브 4개 (lastmod = 해당 카테고리 가이드의 최신 갱신일)
+    for hub in CATEGORY_HUBS:
+        dates = [
+            item["updated_at"][:10]
+            for item in catalog["items"]
+            if item["category"] == hub["category"]
+        ]
+        if dates:
+            urls.append((_hub_url(hub["slug"]), max(dates), "weekly", "0.8"))
     for item in catalog["items"]:
         urls.append((item["url"], item["updated_at"][:10], "weekly", "0.9"))
     for name, freq, prio in SITEMAP_EXTRA_PAGES:
@@ -598,6 +1260,8 @@ def main():
         print(f"  - {c['name']}: {c['count']}")
     url_total = build_sitemap(catalog)
     print(f"wrote {SITEMAP_PATH.relative_to(ROOT)} — urls={url_total}")
+    for hub, rel_path, hub_pages, lastmod in build_category_hubs(catalog):
+        print(f"wrote {rel_path} — guides={hub_pages}, lastmod={lastmod}")
     if sync_openapi(catalog):
         print(
             f"synced {OPENAPI_PATH.relative_to(ROOT)} — count={catalog['count']}, "
