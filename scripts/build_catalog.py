@@ -311,6 +311,104 @@ EN_PAGES = {
             },
         ],
     },
+    "en-vietnam-esim-7-days": {
+        "blurb": (
+            "Ubigi $21.00 · Airalo $22.00 · Yesim $26.95 · Saily $26.99 · Holafly $27.50 — all five sell an exact "
+            "7-day Unlimited plan; high-speed allowances, throttled speeds, Vietnamese networks, hotspot limits, "
+            "activation and refunds."
+        ),
+        "price_basis": {
+            "type": "listed_price",
+            "currency": "USD",
+            "conditions": (
+                "7-day trip (baseline 7 days) · 1 eSIM · 1 traveler · official store USD list price "
+                "before promo codes"
+            ),
+            "checked_at": "2026-12-26T23:00:00+09:00",
+            "checked_at_kst": "2026-12-26 23:00 KST",
+            "checked_at_utc": "2026-12-26T14:00Z",
+            "destination": "Vietnam",
+            "baseline_usage_days": 7,
+            "travelers": 1,
+            "tax": (
+                "not confirmed — listed USD store price recorded as shown "
+                "(Airalo terms state displayed prices include applicable VAT/GST)"
+            ),
+            "price_definition": (
+                "Official store USD list price for one eSIM, one traveler, before promo codes; "
+                "7-day trip; all five providers sell an exact 7-day Unlimited plan"
+            ),
+            "basis_line": (
+                "Checked 2026-12-26 · USD · 7-day Vietnam eSIM plans · "
+                "Sources: Ubigi, Airalo, Yesim, Saily, Holafly · Prices may change"
+            ),
+            "itemlist_order": ["Ubigi", "Airalo", "Yesim", "Saily", "Holafly"],
+            "price_7day_usd": {
+                "Ubigi": 21.00,
+                "Airalo": 22.00,
+                "Yesim": 26.95,
+                "Saily": 26.99,
+                "Holafly": 27.50,
+            },
+            "data_model": {
+                "Ubigi": "unlimited_throttled",
+                "Airalo": "unlimited_throttled",
+                "Yesim": "unlimited_throttled",
+                "Saily": "unlimited_throttled",
+                "Holafly": "unlimited_throttled",
+            },
+            "throttled_speed": {
+                "Ubigi": "2 Mbps after 20 GB total (whole plan)",
+                "Airalo": "1 Mbps after 3 GB/day",
+                "Yesim": "5–10 Mbps for the whole plan (no daily cap)",
+                "Saily": "up to 1 Mbps after 7 GB/day",
+                "Holafly": None,
+            },
+            "totals": {
+                "all_five_7day_plans_usd": 124.44,
+                "average_five_usd": 24.89,
+                "gap_cheapest_to_most_expensive_usd": 6.50,
+            },
+            "excluded": ["Nomad", "Klook eSIM Vietnam (activity 123902)"],
+        },
+        "sources": [
+            {
+                "provider": "Airalo",
+                "url": "https://www.airalo.com/vietnam-esim",
+                "type": "official_store",
+                "checked_at": "2026-12-26T23:00:00+09:00",
+                "note": "USD list price · 7-day Unlimited (3 GB/day then 1 Mbps)",
+            },
+            {
+                "provider": "Saily",
+                "url": "https://saily.com/esim-vietnam/",
+                "type": "official_store",
+                "checked_at": "2026-12-26T23:00:00+09:00",
+                "note": "USD list price · Unlimited duration set to 7 days (7 GB/day then up to 1 Mbps)",
+            },
+            {
+                "provider": "Yesim",
+                "url": "https://yesim.app/country/vietnam/7days-unlimited-esim-data-plan/",
+                "type": "official_store",
+                "checked_at": "2026-12-26T23:00:00+09:00",
+                "note": "USD list price · 7-day Unlimited (5–10 Mbps for the whole plan)",
+            },
+            {
+                "provider": "Holafly",
+                "url": "https://esim.holafly.com/esim-vietnam/",
+                "type": "official_store",
+                "checked_at": "2026-12-26T23:00:00+09:00",
+                "note": "USD list price · 7-day Unlimited (daily threshold not published; 7 GB hotspot on 7-day plan)",
+            },
+            {
+                "provider": "Ubigi",
+                "url": "https://cellulardata.ubigi.com/esim-vietnam/",
+                "type": "official_store",
+                "checked_at": "2026-12-26T23:00:00+09:00",
+                "note": "USD list price · 7-day Unlimited (20 GB total then 2 Mbps)",
+            },
+        ],
+    },
     "en-bangkok-tours-tickets": {
         "blurb": (
             "Chao Phraya Princess Dinner Cruise · King Power Mahanakhon SkyWalk · Damnoen Saduak Floating Market & "
@@ -857,10 +955,11 @@ def apply_en_structure(page, html, cards):
     spec = EN_PAGES.get(page["id"])
     if spec is None:
         raise ValueError(f"{page['id']}: 영문 가이드 price_basis 상수가 없습니다")
-    if page["updated_at"] != EN_CHECKED_AT:
+    spec_checked_at = normalize_iso(spec["price_basis"]["checked_at"])
+    if page["updated_at"] != spec_checked_at:
         raise ValueError(
             f"{page['id']}: 페이지 기준 시각({page['updated_at']})이 영문 상수"
-            f"({EN_CHECKED_AT})와 다릅니다. 확인 후 갱신하세요."
+            f"({spec_checked_at})와 다릅니다. 확인 후 갱신하세요."
         )
     page["price_basis"] = dict(spec["price_basis"])
     page["sources"] = [dict(s) for s in spec["sources"]]
