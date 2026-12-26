@@ -69,6 +69,14 @@ EN_DRIVE_SCRIPT = (
 LLMS_PATH = ROOT / "llms.txt"
 EN_GUIDES_HEADING = "## English Guides"
 
+# Cloudflare Web Analytics (a2alabs.dev, 쿠키 없음) JS 비콘 — scripts/inject_cf_analytics.py 와 동일 토큰.
+# 카테고리 허브·영문 홈은 이 스크립트가 다시 생성하므로 템플릿에도 함께 넣습니다.
+CF_ANALYTICS_SNIPPET = (
+    "  <!-- Cloudflare Web Analytics (무료·쿠키 없는 방문 분석) -->\n"
+    "  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+    "data-cf-beacon='{\"token\": \"9c15e9e9c57b41a5bd6b534f110a11f4\"}'></script>\n"
+)
+
 # ---------------------------------------------------------------------------
 # 신선도(freshness) 필드 6종 — 1만 개 규모 대비 자동 계산 규칙
 #   catalog.json 각 items[] 에 다음 6개 필드를 자동 부여합니다(HTML·제휴 링크·가격·소유확인 메타는 건드리지 않음).
@@ -1613,7 +1621,7 @@ def render_category_hub(catalog, hub, hub_items, counts_by_category):
   </script>
 
   <style>{HUB_CSS}</style>
-</head>
+{CF_ANALYTICS_SNIPPET}</head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
 
@@ -2047,7 +2055,7 @@ def render_en_index(catalog):
   </script>
 
   <style>{EN_INDEX_CSS}</style>
-</head>
+{CF_ANALYTICS_SNIPPET}</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
