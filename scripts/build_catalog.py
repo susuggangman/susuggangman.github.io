@@ -218,30 +218,412 @@ CATEGORY_HUBS = [
     },
 ]
 
-# 12/26 [뮤즈]·[버드] 합의 시범 구조화 — gyeongju-hotels 1건에만 적용
-PILOT_GUIDE_ID = "gyeongju-hotels"
-PILOT_PRICE_BASIS = {
-    "type": "listed_lowest",
-    "currency": "KRW",
-    "conditions": "2027-01-16(토)~17(일) 1박·성인 2명·세금 포함 최저가 기준 (객실·조건별 가격 변동 가능)",
-    "checked_at": "2026-12-26T07:56:00+09:00",
-    "stay_date": "2027-01-16",
-    "check_out": "2027-01-17",
-    "nights": 1,
-    "guests": "adult:2",
-    "tax_included": True,
+# ---------------------------------------------------------------------------
+# 호텔 가이드 일괄 구조화 — 여행·호텔·숙소 18건 (12/26 경주 시범 e430dc4 확대)
+#   price_basis·sources(가이드 단위)와 room_type(상품 단위)을 모든 호텔 가이드에 채웁니다.
+#   값은 각 HTML 페이지에 실제로 적힌 내용만 옮겼고, 확인되지 않은 값은 null/생략/"unknown"입니다.
+#   - 단일 숙박일 가이드: stay_date·check_out (2027-01-16~17, 1박)
+#   - 평일·주말 가이드: stay_date·check_out = null, stay_dates = {weekday, weekend}
+#     (체크아웃 날짜가 페이지에 명시된 가이드만 check_out_dates 도 함께 기록)
+#   - 조식 미포함(룸 온리) 최저가임을 페이지가 명시한 가이드만 breakfast_included=false
+# ---------------------------------------------------------------------------
+HOTEL_SOURCE_PROVIDERS = ("마이리얼트립", "클룩", "트립닷컴", "KKday")
+HOTEL_SOURCE_NOTE = "확인된 최저가·환불 조건 기준"
+HOTEL_PRICE_BASIS = {
+    "bangkok-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "평일 2027-01-14(목)·주말 2027-01-16(토) 체크인 1박·성인 2명·세금 포함 최저가 기준 (조식 포함 여부 표기, 객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-24T21:55:00+09:00",
+        "stay_date": None,
+        "check_out": None,
+        "stay_dates": {"weekday": "2027-01-14", "weekend": "2027-01-16"},
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "busan-oceanview-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "2027-01-16(토)~17(일) 1박·성인 2명·세금 포함 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-24T19:00:00+09:00",
+        "stay_date": "2027-01-16",
+        "check_out": "2027-01-17",
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "danang-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "평일 2027-01-14(목)·주말 2027-01-16(토) 체크인 1박·성인 2명·세금 포함 최저가 기준 (조식 포함 여부 표기, 객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-25T07:20:00+09:00",
+        "stay_date": None,
+        "check_out": None,
+        "stay_dates": {"weekday": "2027-01-14", "weekend": "2027-01-16"},
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "fukuoka-hakata-tenjin-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "평일 2027-01-14(목)·주말 2027-01-16(토) 체크인 1박·성인 2명·세금 포함·조식 미포함(룸 온리) 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-23T06:58:00+09:00",
+        "stay_date": None,
+        "check_out": None,
+        "stay_dates": {"weekday": "2027-01-14", "weekend": "2027-01-16"},
+        "breakfast_included": False,
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "gangneung-sokcho-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "2027-01-16(토)~17(일) 1박·성인 2명·세금 포함 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-24T21:00:00+09:00",
+        "stay_date": "2027-01-16",
+        "check_out": "2027-01-17",
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "gyeongju-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "2027-01-16(토)~17(일) 1박·성인 2명·세금 포함 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-26T07:56:00+09:00",
+        "stay_date": "2027-01-16",
+        "check_out": "2027-01-17",
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "incheon-yeongjongdo-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "2027-01-16(토)~17(일) 1박·성인 2명·세금 포함 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-26T12:16:00+09:00",
+        "stay_date": "2027-01-16",
+        "check_out": "2027-01-17",
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "jeju-oceanview-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "2027-01-16(토)~17(일) 1박·성인 2명·세금 포함 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-24T22:00:00+09:00",
+        "stay_date": "2027-01-16",
+        "check_out": "2027-01-17",
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "jeonju-hanok-stays": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "2027-01-16(토)~17(일) 1박·성인 2명·세금 포함 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-26T17:51:00+09:00",
+        "stay_date": "2027-01-16",
+        "check_out": "2027-01-17",
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "nhatrang-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "평일 2027-01-14(목)·주말 2027-01-16(토) 체크인 1박·성인 2명·세금 포함 최저가 기준 (조식 포함 여부 표기, 객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-24T21:30:00+09:00",
+        "stay_date": None,
+        "check_out": None,
+        "stay_dates": {"weekday": "2027-01-14", "weekend": "2027-01-16"},
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "osaka-namba-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "평일 2027-01-12(화)·주말 2027-01-16(토) 체크인 1박·성인 2명·세금 포함·조식 미포함(룸 온리) 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-21T15:30:00+09:00",
+        "stay_date": None,
+        "check_out": None,
+        "stay_dates": {"weekday": "2027-01-12", "weekend": "2027-01-16"},
+        "check_out_dates": {"weekday": "2027-01-13", "weekend": "2027-01-17"},
+        "breakfast_included": False,
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "phu-quoc-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "평일 2027-01-14(목)·주말 2027-01-16(토) 체크인 1박·성인 2명·세금 포함 최저가 기준 (조식 포함 여부 표기, 객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-26T07:10:00+09:00",
+        "stay_date": None,
+        "check_out": None,
+        "stay_dates": {"weekday": "2027-01-14", "weekend": "2027-01-16"},
+        "check_out_dates": {"weekday": "2027-01-15", "weekend": "2027-01-17"},
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "sapporo-odori-susukino-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "평일 2027-01-14(목)·주말 2027-01-16(토) 체크인 1박·성인 2명·세금 포함·조식 미포함(룸 온리) 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-24T07:05:00+09:00",
+        "stay_date": None,
+        "check_out": None,
+        "stay_dates": {"weekday": "2027-01-14", "weekend": "2027-01-16"},
+        "breakfast_included": False,
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "seoul-5star-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "2027-01-16(토)~17(일) 1박·성인 2명·세금 포함 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-25T17:50:00+09:00",
+        "stay_date": "2027-01-16",
+        "check_out": "2027-01-17",
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "singapore-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "평일 2027-01-14(목)·주말 2027-01-16(토) 체크인 1박·성인 2명·세금 포함 최저가 기준 (조식 포함 여부 표기, 객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-26T07:30:00+09:00",
+        "stay_date": None,
+        "check_out": None,
+        "stay_dates": {"weekday": "2027-01-14", "weekend": "2027-01-16"},
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "taipei-main-ximending-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "평일 2027-01-14(목)·주말 2027-01-16(토) 체크인 1박·성인 2명·세금 포함 최저가 기준 (조식 포함 여부 표기, 객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-25T07:10:00+09:00",
+        "stay_date": None,
+        "check_out": None,
+        "stay_dates": {"weekday": "2027-01-14", "weekend": "2027-01-16"},
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "tokyo-shinjuku-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "평일 2027-01-13(수)·주말 2027-01-16(토) 체크인 1박·성인 2명·세금 포함·조식 미포함(룸 온리) 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-22T07:00:00+09:00",
+        "stay_date": None,
+        "check_out": None,
+        "stay_dates": {"weekday": "2027-01-13", "weekend": "2027-01-16"},
+        "check_out_dates": {"weekday": "2027-01-14", "weekend": "2027-01-17"},
+        "breakfast_included": False,
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "yeosu-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "2027-01-16(토)~17(일) 1박·성인 2명·세금 포함 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-25T08:00:00+09:00",
+        "stay_date": "2027-01-16",
+        "check_out": "2027-01-17",
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
 }
-PILOT_SOURCE_PROVIDERS = ("마이리얼트립", "클룩", "트립닷컴", "KKday")
-PILOT_SOURCE_NOTE = "확인된 최저가·환불 조건 기준"
-# 상품별 최저가 객실 유형 — gyeongju-hotels.html 카드 본문에 실제로 적힌 객실명만 옮겼습니다.
+
+# 상품별 최저가 객실 유형 — 카드 본문에 실제로 적힌 객실명만 옮겼습니다.
 # 카드 안에서 이 문자열이 확인되지 않으면 "unknown"으로 남깁니다(추측 금지).
-PILOT_ROOM_TYPES = {
-    "hwangnamguan": "코리안 전통 온돌 객실 A 16㎡",
-    "commodore": "수페리어 트윈룸 산 전망 26㎡",
-    "lahan": "디럭스 트윈 산 전망 38㎡",
-    "hilton": "프리미엄룸, 킹사이즈침대 1개, 호수 전망 38㎡",
+# 평일·주말 2날짜 가이드는 room_type(평일 최저가)과 room_type_weekend(주말 최저가)를 함께 둡니다.
+HOTEL_ROOM_TYPES = {
+    "gyeongju-hotels": {
+        "hwangnamguan": "코리안 전통 온돌 객실 A 16㎡",
+        "commodore": "수페리어 트윈룸 산 전망 26㎡",
+        "lahan": "디럭스 트윈 산 전망 38㎡",
+        "hilton": "프리미엄룸, 킹사이즈침대 1개, 호수 전망 38㎡",
+    },
+    "busan-oceanview-hotels": {
+        "signiel": "Grand Deluxe Double Mipo Harbor View",
+        "paradise": "디럭스 트윈룸·더블룸, 시내 전망(본관) 33㎡",
+        "kent": "시네마 킹룸(시네마 익스피리언스 포함) 21㎡",
+        "aqua": "패밀리 트윈(비전망, 리모델링 안 된 구객실) 33㎡",
+    },
+    "gangneung-sokcho-hotels": {
+        "seamarq": "프리미엄 디럭스 킹(바다 전망) 46㎡",
+        "skybay": "Deluxe Double Room With Lake View 24㎡",
+        "lotte": "디럭스 더블룸 40㎡ 오션뷰",
+        "ramada": "스탠다드 트윈룸·더블룸(발코니부분바다전망) 23㎡",
+    },
+    "incheon-yeongjongdo-hotels": {
+        "grandhyatt": "룸, 싱글침대 2개 36㎡",
+        "sheraton": "룸, 킹사이즈침대 1개, 시내 전망 37㎡",
+        "inspire": "[포레스트타워] 디럭스킹 44~51㎡",
+        "paradise": "디럭스 트윈룸 (씨메르＆원더박스 포함) 45㎡",
+    },
+    "jeju-oceanview-hotels": {
+        "shilla": "산 전망 스탠다드 트윈·더블 룸 40㎡",
+        "lotte": "샤롯데 패밀리 트윈 - 비전망",
+        "hyatt": "룸, 킹사이즈침대 1개 65㎡",
+        "dyne": "테라스 트윈(저층) 49㎡",
+    },
+    "jeonju-hanok-stays": {
+        "bestwestern": "Standard Double Room 25㎡",
+        "wangyijimil": "Superior Double Room 33㎡",
+        "shillastay": "스탠다드 더블 25㎡",
+        "lahan": "Handicap Twin City View 41.3㎡",
+    },
+    "seoul-5star-hotels": {
+        "shilla": "Deluxe Room 36㎡",
+        "signiel": "디럭스룸, 킹사이즈침대 1개 (Grand)",
+        "fourseasons": "Premier King Room 45㎡",
+        "josun": "룸, 킹사이즈침대 1개, 시내 전망 (State) 44㎡",
+    },
+    "yeosu-hotels": {
+        "ramada": "슈페리어 더블 (마운틴뷰) 26㎡",
+        "venezia": "슈페리어 더블(요트 1인 구매시 1인 무료쿠폰) 30㎡",
+        "sono": "슈페리어 (스탠다드/트윈) 34㎡",
+        "utop": "Deluxe Double Room, Ocean View",
+    },
+    "bangkok-hotels": {
+        "jasmine": "슈페리어 스튜디오 34㎡",
+        "terminal21": "디럭스 프리미엄 40㎡",
+        "chatrium": "Grand Deluxe Twin City View 60㎡",
+        "kempinski": "Deluxe King Room",
+    },
+    "danang-hotels": {
+        "haian": "주니어 룸-no view",
+        "tms": "프리미어 스위트, 킹사이즈침대 1개, 발코니, 시내 전망 45㎡",
+        "novotel": "Superior Room, Balcony, Han River View/Bay View - 1 King Bed 28㎡",
+        "melia": "디럭스룸 38㎡ 가든뷰",
+    },
+    "fukuoka-hakata-tenjin-hotels": {
+        "president": "룸, 금연 Semi Double 12㎡",
+        "comfort": "스탠다드룸, 더블침대 1개, 금연 16㎡",
+        "apa": "스탠다드룸 2인 금연 10㎡",
+        "daiwa": "스탠다드 더블룸 금연 For 2 guests 21㎡",
+    },
+    "nhatrang-hotels": {
+        "regalia": "슈페리어 창문 있음 25㎡",
+        "havana": "디럭스 시티 뷰룸 퀸 침대 1개 40㎡",
+        "vinpearl": "디럭스 트윈 45㎡ 가든 뷰",
+        "intercontinental": "1 King Classic Accessible City View 40㎡",
+    },
+    "osaka-namba-hotels": {
+        "apa": "Standard Room 1bed for 2persons Non-smoking",
+        "sotetsu": "STANDARD SEMI DOUBLE(2PAX) NON SMOKING",
+        "candeo": "수페리어 소파 퀸 16㎡",
+        "oriental": "오리엔탈 품질 층 트윈룸 23㎡ 금연 6~9층",
+    },
+    "phu-quoc-hotels": {
+        "vinpearl": "디럭스 트윈 가든뷰 46㎡",
+        "pullman": "Superior Room, 2 Zip-Beds, Balcony 45㎡",
+        "salinda": "디럭스 힐뷰 43㎡",
+        "ic": "Classic Twin Room with Garden View 46㎡",
+    },
+    "sapporo-odori-susukino-hotels": {
+        "smile": "스탠다드 더블룸 금연 14.0㎡",
+        "edelhof": "스탠다드 트윈룸 체크인 시 침대 임의배정",
+        "forza": "더블룸 금연 (Forza) 17.5㎡",
+        "grand": "트윈룸 금연 Run of House 21㎡",
+    },
+    "singapore-hotels": {
+        "mbs": "Sands Premier King 45㎡",
+        "swissotel": "Premier King 40㎡ 발코니·시티뷰",
+        "voco": "1 King Bed Deluxe 32㎡",
+        "boss": "슈페리어 더블룸 14㎡ 5-19층 열리지 않는 창문",
+    },
+    "taipei-main-ximending-hotels": {
+        "caesarmetro": "슈페리어 더블/트윈룸 26.4㎡",
+        "roaders": "스탠다드 더블룸 창문 없음 15㎡",
+        "citizenm": "게스트룸 더블 침대 1개 15㎡ 3-9층",
+        "solaria": "스탠다드룸 침대 2개 21㎡",
+    },
+    "tokyo-shinjuku-hotels": {
+        "apa": "더블룸 금연 10㎡",
+        "sotetsu": "Double Non Smoking 약 15㎡",
+        "knot": "16Sqm Superior Double Room with Sofa",
+        "washington": "스탠다드 더블룸 금연 15.5㎡",
+    },
 }
-PILOT_MIN_CHECKED_AT = "2026-12-26T07:56:00+09:00"
+
+HOTEL_ROOM_TYPES_WEEKEND = {
+    "bangkok-hotels": {
+        "jasmine": "디럭스 스튜디오 40㎡",
+        "terminal21": "슈페리어 룸 32㎡",
+        "chatrium": "Grand Deluxe Twin City View 60㎡",
+        "kempinski": "Deluxe Twin Room",
+    },
+    "danang-hotels": {
+        "haian": "Standard Double Room No View 28㎡",
+        "tms": "프리미어 스위트, 싱글 베드 2개, 발코니, 시내 전망 45㎡",
+        "novotel": "TWIN Superior Room, City View - 2 Single Beds",
+        "melia": "디럭스룸 38㎡ 가든뷰",
+    },
+    "fukuoka-hakata-tenjin-hotels": {
+        "president": "룸, 금연 Semi Double 12㎡",
+        "comfort": "스탠다드룸, 더블침대 1개, 금연 16㎡",
+        "apa": "스탠다드룸 2인 금연 10㎡",
+        "daiwa": "스탠다드 더블룸 금연 For 2 guests 21㎡",
+    },
+    "nhatrang-hotels": {
+        "regalia": "슈퍼리어룸 with Window 25㎡",
+        "havana": "디럭스 씨 뷰 퀸룸 40㎡",
+        "vinpearl": "디럭스 더블룸 45㎡ 산 뷰·킹 / 디럭스 트윈 45㎡ 가든 뷰",
+        "intercontinental": "[호텔] 클래식 오션뷰 40㎡",
+    },
+    "osaka-namba-hotels": {
+        "apa": "Standard Room 1bed for 2persons Non-smoking",
+        "sotetsu": "버짓 더블룸",
+        "candeo": "슈페리어 더블룸 16㎡",
+        "oriental": "오리엔탈 퀸룸 23㎡",
+    },
+    "phu-quoc-hotels": {
+        "vinpearl": "디럭스 트윈 46㎡ 가든뷰",
+        "pullman": "Superior Room, 2 Zip-Beds, Balcony 45㎡",
+        "salinda": "디럭스룸 43㎡",
+        "ic": "Classic King Room/Classic Twin Room with Garden View 46㎡",
+    },
+    "sapporo-odori-susukino-hotels": {
+        "smile": "스탠다드 트윈룸 금연 18㎡",
+        "edelhof": "세미 더블룸 19㎡",
+        "forza": "슈페리어 더블룸 금연 18.0㎡",
+        "grand": "트윈룸 금연 Run of House 21㎡",
+    },
+    "singapore-hotels": {
+        "mbs": "Sands Premier King 45㎡ 1킹",
+        "swissotel": "Premier 2 Doubles/King/King Plus 40㎡",
+        "voco": "2 Twin Beds Deluxe 32㎡",
+        "boss": "슈페리어 더블룸 14㎡",
+    },
+    "taipei-main-ximending-hotels": {
+        "caesarmetro": "슈페리어 트윈룸 26.4㎡",
+        "roaders": "스탠다드 더블룸 창문 없음",
+        "citizenm": "게스트룸, 더블 침대 1개, 프리미엄 뷰 포함 15㎡ 16-26층",
+        "solaria": "스탠다드룸 침대 2개 21㎡",
+    },
+    "tokyo-shinjuku-hotels": {
+        "apa": "더블룸 금연 10㎡",
+        "sotetsu": "Double Non Smoking 약 15㎡",
+        "knot": "슈피리어 더블룸 소파 있음 금연 16㎡",
+        "washington": "스탠다드 더블룸 금연 16㎡",
+    },
+}
+
 
 # ---------------------------------------------------------------------------
 # 영문(/en/) 가이드 — locale "en" · currency "USD" · price_basis·sources 영문 기준
@@ -930,45 +1312,69 @@ def extract_page(path, locale="ko"):
     }
     if locale == "en":
         apply_en_structure(page, html, cards)
-    elif page_id == PILOT_GUIDE_ID:
-        apply_pilot_structure(page, html, cards)
+    elif category == "여행·호텔·숙소":
+        apply_hotel_structure(page, html, cards)
     return page
 
 
-def apply_pilot_structure(page, html, cards):
-    """시범 구조화(가이드 단위 price_basis·sources, 상품 단위 room_type).
+def apply_hotel_structure(page, html, cards):
+    """호텔 가이드 구조화(가이드 단위 price_basis·sources, 상품 단위 room_type).
 
-    확인되지 않은 값은 추측하지 않습니다. 페이지에 실제로 적힌 기준 시각·숙박일이
-    시범 상수와 다르면 값을 채우지 않고 오류를 내 다시 확인하게 합니다.
+    경주 호텔 시범(e430dc4)과 같은 형식입니다. 확인되지 않은 값은 추측하지 않으며,
+    페이지에 실제로 적힌 기준 시각·숙박일이 상수와 다르면 값을 채우지 않고 오류를 내
+    다시 확인하게 합니다.
     """
+    guide_id = page["id"]
+    spec = HOTEL_PRICE_BASIS.get(guide_id)
+    if spec is None:
+        raise ValueError(f"{guide_id}: 호텔 가이드 price_basis 상수가 없습니다")
     updated_at = page["updated_at"]
-    if updated_at != PILOT_PRICE_BASIS["checked_at"]:
+    if updated_at != spec["checked_at"]:
         raise ValueError(
-            f"{page['id']}: 페이지 기준 시각({updated_at})이 시범 상수"
-            f"({PILOT_PRICE_BASIS['checked_at']})와 다릅니다. 확인 후 갱신하세요."
+            f"{guide_id}: 페이지 기준 시각({updated_at})이 상수"
+            f"({spec['checked_at']})와 다릅니다. 확인 후 갱신하세요."
         )
-    if PILOT_PRICE_BASIS["stay_date"] not in html or PILOT_PRICE_BASIS["check_out"] not in html:
-        raise ValueError(f"{page['id']}: 페이지에서 숙박일(2027-01-16~17)을 확인하지 못했습니다")
+    if spec.get("stay_date"):
+        if spec["stay_date"] not in html or spec["check_out"] not in html:
+            raise ValueError(
+                f"{guide_id}: 페이지에서 숙박일({spec['stay_date']}~{spec['check_out']})을 확인하지 못했습니다"
+            )
+    else:
+        for label, value in spec.get("stay_dates", {}).items():
+            if value not in html:
+                raise ValueError(f"{guide_id}: 페이지에서 숙박일({label} {value})을 확인하지 못했습니다")
+        for label, value in spec.get("check_out_dates", {}).items():
+            if value not in html and value[5:] not in html:
+                raise ValueError(f"{guide_id}: 페이지에서 체크아웃일({label} {value})을 확인하지 못했습니다")
 
-    page["price_basis"] = dict(PILOT_PRICE_BASIS)
+    page["price_basis"] = {
+        key: (dict(value) if isinstance(value, dict) else value)
+        for key, value in spec.items()
+    }
+    disclosure = page.get("disclosure") or ""
     page["sources"] = [
         {
             "provider": provider,
             "type": "ota_listing",
             "checked_at": updated_at,
-            "note": PILOT_SOURCE_NOTE,
+            "note": HOTEL_SOURCE_NOTE,
         }
-        for provider in PILOT_SOURCE_PROVIDERS
-        if provider in html
+        for provider in HOTEL_SOURCE_PROVIDERS
+        if provider in disclosure
     ]
 
+    room_types = HOTEL_ROOM_TYPES.get(guide_id, {})
+    weekend_room_types = HOTEL_ROOM_TYPES_WEEKEND.get(guide_id)
     for card, product in zip(cards, page["products"]):
-        room_type = PILOT_ROOM_TYPES.get(product.get("anchor", ""))
+        anchor = product.get("anchor", "")
         card_text = clean(node_text(card))
-        if room_type and room_type in card_text:
-            product["room_type"] = room_type
-        else:
-            product["room_type"] = "unknown"
+        room_type = room_types.get(anchor)
+        product["room_type"] = room_type if room_type and room_type in card_text else "unknown"
+        if weekend_room_types is not None:
+            weekend_type = weekend_room_types.get(anchor)
+            product["room_type_weekend"] = (
+                weekend_type if weekend_type and weekend_type in card_text else "unknown"
+            )
 
 
 def apply_en_structure(page, html, cards):
