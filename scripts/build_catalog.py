@@ -1373,6 +1373,100 @@ def classify_category(disclosure, title, chips_text, page_id):
 # 페이지 추출
 # --------------------------------------------------------------------------
 
+# 제휴처(offer)별 가격 구조화 — offers[] 에 price(숫자)·currency·is_lowest 를 추가합니다.
+# 페이지 카드의 <dt>제휴처</dt><dd>가격 문장</dd> 행에서 첫 금액을 읽습니다(추측 금지: 금액이 없으면 null).
+AMOUNT_RE = re.compile(
+    r"(?:US\$|\$|₩)\s*([0-9][0-9,]*(?:\.[0-9]+)?)|([0-9][0-9,]*(?:\.[0-9]+)?)\s*원"
+)
+MASKED_PRICE_RE = re.compile(r"\d[\d,]*\s*X{2,}|끝자리\s*가림|끝자리가\s*가려")
+
+
+def parse_first_amount(text):
+    """문자열에서 첫 번째 통화 금액을 숫자로 반환합니다(없거나 끝자리 가림이면 None)."""
+    if not text:
+        return None
+    if MASKED_PRICE_RE.search(text):
+        return None
+    m = AMOUNT_RE.search(text)
+    if not m:
+        return None
+    raw = (m.group(1) or m.group(2) or "").replace(",", "")
+    try:
+        return float(raw)
+    except ValueError:
+        return None
+
+
+def normalize_price_value(value, currency):
+    if value is None:
+        return None
+    if currency == "USD":
+        return round(value, 2)
+    return int(round(value))
+
+
+def offer_price_from_provider_specs(provider, specs):
+    if not provider or not specs:
+        return None
+    p = provider.strip().lower()
+    for dt, dd in specs.items():
+        d = dt.strip().lower()
+        if not d:
+            continue
+        if p == d or p in d or d in p:
+            return parse_first_amount(dd)
+    return None
+
+
+def offer_price_from_note(provider, note):
+    """카드 스펙 행이 없는 제휴처는 price_note 에서 '제휴처 … 금액' 구간을 찾습니다."""
+    if not provider or not note:
+        return None
+    aliases = {provider}
+    if provider == "트립닷컴":
+        aliases.add("트립")
+    if provider == "마이리얼트립":
+        aliases.add("MRT")
+    for alias in aliases:
+        m = re.search(
+            re.escape(alias)
+            + r"[^·]{0,24}?((?:US\$|\$|₩)\s*[0-9][0-9,]*(?:\.[0-9]+)?|[0-9][0-9,]*(?:\.[0-9]+)?\s*원)",
+            note,
+        )
+        if m:
+            val = parse_first_amount(m.group(1))
+            if val is not None:
+                return val
+    return None
+
+
+def enrich_offer_prices(product, provider_specs, currency):
+    offers = product.get("offers") or []
+    if not offers:
+        return
+    headline = parse_first_amount(product.get("price", ""))
+    for offer in offers:
+        provider = offer.get("provider", "")
+        price = offer_price_from_provider_specs(provider, provider_specs)
+        if price is None and len(offers) == 1:
+            price = headline
+        if price is None and len(offers) > 1:
+            price = offer_price_from_note(provider, product.get("price_note", ""))
+        offer["price"] = normalize_price_value(price, currency)
+        offer["currency"] = currency
+    priced = [o["price"] for o in offers if o.get("price") is not None]
+    if priced and len(priced) == len(offers):
+        lowest = min(priced)
+        for o in offers:
+            o["is_lowest"] = o["price"] == lowest
+    elif headline is not None:
+        for o in offers:
+            o["is_lowest"] = None if o["price"] is None else abs(o["price"] - headline) < 0.01
+    else:
+        for o in offers:
+            o["is_lowest"] = None if o["price"] is None else False
+
+
 def extract_offers(card):
     offers = []
     for a in find_all(card, tag="a", cls="cta"):
@@ -1402,7 +1496,7 @@ def extract_offers(card):
     return unique
 
 
-def extract_product(card):
+def extract_product(card, currency="KRW"):
     h3 = find(card, tag="h3")
     name = clean(node_text(h3)) if h3 is not None else ""
     if not name:
@@ -1440,6 +1534,7 @@ def extract_product(card):
                 product["price_detail"] = detail
 
     specs = []
+    provider_specs = {}
     dl = find(card, tag="dl", cls="specs") or find(card, tag="dl", cls="spec")
     if dl is not None:
         current_dt = None
@@ -1449,7 +1544,9 @@ def extract_product(card):
             if child.tag == "dt":
                 current_dt = clean(node_text(child))
             elif child.tag == "dd" and current_dt:
-                specs.append((current_dt, clean(node_text(child))))
+                dd_text = clean(node_text(child))
+                specs.append((current_dt, dd_text))
+                provider_specs.setdefault(current_dt, dd_text)
                 current_dt = None
 
     highlights = []
@@ -1474,6 +1571,7 @@ def extract_product(card):
     if offers:
         product["url"] = offers[0]["url"]
         product["offers"] = offers
+        enrich_offer_prices(product, provider_specs, currency)
     return product
 
 
@@ -1571,7 +1669,7 @@ def extract_page(path, locale="ko"):
     for card in find_all(cards_root, tag="article", cls="card"):
         if (find(card, tag="dl", cls="specs") or find(card, tag="dl", cls="spec")) is None:
             continue
-        product = extract_product(card)
+        product = extract_product(card, currency="USD" if locale == "en" else "KRW")
         if product:
             products.append(product)
             cards.append(card)
@@ -2941,8 +3039,9 @@ def render_en_index(catalog):
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{en_url}">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/">
   <link rel="alternate" hreflang="en" href="{en_url}">
-  <link rel="alternate" hreflang="x-default" href="{en_url}">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="theme-color" content="#f6f3ed">
   <meta property="og:type" content="website">
@@ -2951,6 +3050,7 @@ def render_en_index(catalog):
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{en_url}">
+  <meta property="og:image" content="https://a2alabs.dev/assets/a2a-labs-logo.png">
   <meta name="twitter:card" content="summary">
 
   <!-- Schema.org: WebSite -->
