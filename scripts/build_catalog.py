@@ -725,10 +725,19 @@ HOTEL_ROOM_TYPES_WEEKEND = {
 EN_DIR = ROOT / "en"
 EN_INDEX_PATH = EN_DIR / "index.html"
 EN_CATEGORY = "Travel & Tickets"
+EN_AI_CATEGORY = "AI & SaaS Tools"
 EN_CATEGORY_DESCRIPTION = (
     "English-language (USD) travel comparison guides: travel eSIMs and tours, tickets and cruises. "
     "Same standard as the Korean guides — checked date, USD prices, inclusions and exclusions on each page."
 )
+EN_AI_CATEGORY_DESCRIPTION = (
+    "English-language (USD) AI software comparisons: AI video clipping and workflow automation tools, "
+    "checked in USD on each tool's official pricing page — prices, billing units, free tiers and refunds."
+)
+EN_CATEGORY_DESCRIPTIONS = {
+    EN_CATEGORY: EN_CATEGORY_DESCRIPTION,
+    EN_AI_CATEGORY: EN_AI_CATEGORY_DESCRIPTION,
+}
 EN_CHECKED_AT = "2026-12-26T13:10:00+09:00"
 
 EN_PAGES = {
@@ -1162,6 +1171,246 @@ EN_PAGES = {
                 "type": "ota_listing",
                 "checked_at": "2026-12-27T14:20:00+09:00",
                 "note": "English product page, currency switched to USD",
+            },
+        ],
+    },
+    "en-london-tours-tickets": {
+        "blurb": (
+            "London Eye standard entry from $34.79 · The View from The Shard from $33.20 · "
+            "Westminster Abbey entry from $40.95 · St Paul's Cathedral entry from $34.56 — "
+            "Klook · Trip.com · KKday · Tiqets lowest listed USD prices, ticket tiers, hours and cancellation terms."
+        ),
+        "price_basis": {
+            "type": "listed_lowest",
+            "currency": "USD",
+            "conditions": (
+                "Adult 1 ticket · lowest listed ('from') price for the standard single admission ticket tier on "
+                "each platform's English product page · currency switched to USD · before coupons/app discounts"
+            ),
+            "checked_at": "2026-12-27T18:15:00+09:00",
+            "checked_at_kst": "2026-12-27 18:15 KST",
+            "checked_at_utc": "2026-12-27T09:15Z",
+            "checked_window_kst": "2026-12-27 18:06~18:18 KST",
+            "checked_window_utc": "2026-12-27 09:06~09:18 UTC",
+            "adults": 1,
+            "ticket_tier_basis": (
+                "standard single admission ticket (lowest listed adult price); Fast Track, all-ages promotional "
+                "tickets, senior fares, combos and passes excluded or noted separately"
+            ),
+            "tax": "platform-listed 'from' price as displayed; checkout totals not verified",
+            "price_definition": (
+                "lowest listed adult price (from price) for one adult, standard entry tier, on each platform's "
+                "English product page with currency set to USD; before coupons/app discounts"
+            ),
+            "basis_line": (
+                "Checked 2026-12-27 · USD · Adult 1 ticket · Lowest listed price (standard entry tier) · "
+                "Sources: Klook · Trip.com · KKday · Tiqets · Prices may change"
+            ),
+            "excluded_platforms": ["Viator", "GetYourGuide", "Agoda", "Booking.com"],
+            "hreflang": {
+                "en": f"{SITE_URL}en/london-tours-tickets.html",
+                "x-default": f"{SITE_URL}en/london-tours-tickets.html",
+            },
+            "lowest_listed_usd": {
+                "london-eye": {
+                    "lowest": 34.79, "platform": "Klook",
+                    "prices": {"Klook": 34.79, "Trip.com": 34.91, "KKday": 37.13, "Tiqets": 42.24},
+                },
+                "the-view-from-the-shard": {
+                    "lowest": 33.20, "platform": "KKday",
+                    "prices": {"Klook": 34.15, "Trip.com": 34.24, "KKday": 33.20, "Tiqets": 40.96},
+                },
+                "westminster-abbey": {
+                    "lowest": 40.95, "platform": "Klook",
+                    "prices": {"Klook": 40.95, "Trip.com": 40.96, "KKday": 40.97, "Tiqets": 40.96},
+                },
+                "st-pauls-cathedral": {
+                    "lowest": 34.56, "platform": "Tiqets",
+                    "prices": {"Klook": 34.59, "Trip.com": 34.67, "KKday": 34.57, "Tiqets": 34.56},
+                },
+            },
+            "tier_notes": {
+                "london-eye": (
+                    "all four = standard timed entry (not Fast Track); Fast Track: Klook 56.29, KKday 56.34, "
+                    "Trip.com multi-option from 56.50, Tiqets only bundled (108.79 / 1223.86); Tiqets entry excludes "
+                    "fast-track entrance"
+                ),
+                "the-view-from-the-shard": (
+                    "all four = general admission; Trip.com low is 'Individual' (age 4+, same price for all, 11% off "
+                    "from 38.52), its separate 'Adult' ticket is 47.62; KKday 33.20 listing shows no rating; KKday's "
+                    "other listing 102756 (30.73) is sold out; champagne upgrade KKday 46.05 / Klook 47.45"
+                ),
+                "westminster-abbey": (
+                    "all four = timed admission ticket; KKday 40.97 explicitly includes multimedia audio guide; "
+                    "Trip.com Adult 40.96 requires ticket collection; Tiqets header lists an audio guide while its "
+                    "included list shows admission only; closed Sunday"
+                ),
+                "st-pauls-cathedral": (
+                    "all four = standard admission incl. cathedral floor, crypt and dome galleries; KKday 34.57 "
+                    "requires printed e-voucher exchanged at the ticket counter; KKday's second listing 604626 shows "
+                    "'from 29.45' (senior fare; adult 33.29) — excluded; closed Sunday"
+                ),
+            },
+            "total_of_lowest_usd": 143.50,
+            "permanent_closures": {"sunday": ["westminster-abbey", "st-pauls-cathedral"]},
+        },
+        "sources": [
+            {
+                "provider": "Klook",
+                "url": "https://www.klook.com/en-US/",
+                "type": "ota_listing",
+                "checked_at": "2026-12-27T18:15:00+09:00",
+                "note": "English product page, currency switched to USD",
+            },
+            {
+                "provider": "Trip.com",
+                "url": "https://www.trip.com/",
+                "type": "ota_listing",
+                "checked_at": "2026-12-27T18:15:00+09:00",
+                "note": "English product page, currency switched to USD",
+            },
+            {
+                "provider": "KKday",
+                "url": "https://www.kkday.com/en/",
+                "type": "ota_listing",
+                "checked_at": "2026-12-27T18:15:00+09:00",
+                "note": "English product page, currency switched to USD",
+            },
+            {
+                "provider": "Tiqets",
+                "url": "https://www.tiqets.com/en/",
+                "type": "ota_listing",
+                "checked_at": "2026-12-27T18:15:00+09:00",
+                "note": "English product page, currency switched to USD",
+            },
+        ],
+    },
+    "en-ai-shorts-editors": {
+        "blurb": (
+            "OpusClip $15/mo · Submagic $19/mo ($12/mo billed annually) · Vizard $29/mo · Klap $29/mo — "
+            "credits vs clips vs videos, free tiers and trials, watermarks, export resolution and refunds, "
+            "checked in USD on each official pricing page."
+        ),
+        "price_basis": {
+            "type": "listed_price",
+            "currency": "USD",
+            "conditions": (
+                "1 creator · entry paid plan of each tool · monthly and annual billing · USD list price before taxes"
+            ),
+            "checked_at": "2026-12-28T07:00:00+09:00",
+            "checked_at_kst": "2026-12-28 07:00 KST",
+            "checked_at_utc": "2026-12-27T22:00Z",
+            "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+            "price_definition": (
+                "Official pricing page USD list price of each tool's entry paid plan, monthly and annual billing, "
+                "for one creator, before tax"
+            ),
+            "basis_line": (
+                "Checked 2026-12-28 · USD · AI video clipping & shorts editors · "
+                "Sources: OpusClip, Submagic, Vizard, Klap official pricing pages · Prices may change"
+            ),
+            "entry_plan_usd": {
+                "OpusClip": {"plan": "Starter", "monthly": 15.00, "annual_per_month": None},
+                "Submagic": {"plan": "Starter", "monthly": 19.00, "annual_per_month": 12.00},
+                "Vizard": {"plan": "Creator", "monthly": 29.00, "annual_per_month": 14.50},
+                "Klap": {"plan": "Basic", "monthly": 29.00, "annual_per_month": 14.50},
+            },
+            "excluded": ["Captions (Mirage)"],
+        },
+        "sources": [
+            {
+                "provider": "OpusClip",
+                "url": "https://www.opus.pro/pricing",
+                "type": "official_pricing",
+                "checked_at": "2026-12-28T07:00:00+09:00",
+                "note": "Official pricing page and help center, USD",
+            },
+            {
+                "provider": "Submagic",
+                "url": "https://www.submagic.co/pricing",
+                "type": "official_pricing",
+                "checked_at": "2026-12-28T07:00:00+09:00",
+                "note": "Official pricing page and help center, USD",
+            },
+            {
+                "provider": "Vizard",
+                "url": "https://vizard.ai/pricing",
+                "type": "official_pricing",
+                "checked_at": "2026-12-28T07:00:00+09:00",
+                "note": "Official pricing page and help center, USD",
+            },
+            {
+                "provider": "Klap",
+                "url": "https://klap.app/pricing",
+                "type": "official_pricing",
+                "checked_at": "2026-12-28T07:00:00+09:00",
+                "note": "Official pricing page and terms, USD",
+            },
+        ],
+    },
+    "en-ai-workflow-automation": {
+        "blurb": (
+            "Make.com Core $10.59/mo ($9/mo annual) · Pabbly Connect Standard $19/mo (lifetime plans from $349) · "
+            "n8n Cloud Starter $24/mo ($20/mo annual) · Zapier Professional $29.99/mo ($19.99/mo annual) — "
+            "credits vs tasks vs executions, free tiers, overage rules, integrations and refunds."
+        ),
+        "price_basis": {
+            "type": "listed_price",
+            "currency": "USD",
+            "conditions": (
+                "1 workspace · entry paid plan of each tool · monthly and annual billing · USD list price before taxes"
+            ),
+            "checked_at": "2026-12-28T07:00:00+09:00",
+            "checked_at_kst": "2026-12-28 07:00 KST",
+            "checked_at_utc": "2026-12-27T22:00Z",
+            "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+            "price_definition": (
+                "Official pricing page USD list price of each tool's entry paid plan, monthly and annual billing, "
+                "for one workspace, before tax"
+            ),
+            "basis_line": (
+                "Checked 2026-12-28 · USD · AI workflow automation tools · "
+                "Sources: Make.com, Pabbly Connect, n8n, Zapier official pricing pages and help centers · "
+                "Prices may change"
+            ),
+            "entry_plan_usd": {
+                "Make.com": {"plan": "Core", "monthly": 10.59, "annual_per_month": 9.00},
+                "Pabbly Connect": {
+                    "plan": "Standard", "monthly": 19.00, "annual_per_month": None,
+                    "annual_note": "as low as $14/mo on the 3-year plan; yearly plans save up to 25%",
+                },
+                "n8n": {"plan": "Cloud Starter", "monthly": 24.00, "annual_per_month": 20.00},
+                "Zapier": {"plan": "Professional", "monthly": 29.99, "annual_per_month": 19.99},
+            },
+        },
+        "sources": [
+            {
+                "provider": "Make.com",
+                "url": "https://www.make.com/en/pricing",
+                "type": "official_pricing",
+                "checked_at": "2026-12-28T07:00:00+09:00",
+                "note": "Official pricing page and help center, USD",
+            },
+            {
+                "provider": "Pabbly Connect",
+                "url": "https://www.pabbly.com/connect/pricing/",
+                "type": "official_pricing",
+                "checked_at": "2026-12-28T07:00:00+09:00",
+                "note": "Official pricing page and lifetime plans, USD",
+            },
+            {
+                "provider": "n8n",
+                "url": "https://n8n.io/pricing/",
+                "type": "official_pricing",
+                "checked_at": "2026-12-28T07:00:00+09:00",
+                "note": "Official pricing page and help center, USD",
+            },
+            {
+                "provider": "Zapier",
+                "url": "https://zapier.com/pricing",
+                "type": "official_pricing",
+                "checked_at": "2026-12-28T07:00:00+09:00",
+                "note": "Official pricing page and help center, USD",
             },
         ],
     },
@@ -1649,7 +1898,8 @@ def extract_page(path, locale="ko"):
     chips_text = text_of(dom, cls="chips")
     if locale == "en":
         # 영문 가이드는 별도 영문 카테고리로 묶습니다(한국어 카테고리 허브 목록에는 넣지 않음).
-        category = EN_CATEGORY
+        # AI 툴 가이드(data-tool CTA)는 "AI & SaaS Tools", 여행 가이드는 "Travel & Tickets".
+        category = EN_AI_CATEGORY if 'data-tool=' in html else EN_CATEGORY
     else:
         category = classify_category(disclosure, title, chips_text, page_id)
 
@@ -2184,7 +2434,7 @@ def build_catalog():
             "name": c,
             "locale": "ko" if c in CATEGORY_DESCRIPTIONS else "en",
             "count": counts[c],
-            "description": CATEGORY_DESCRIPTIONS.get(c, EN_CATEGORY_DESCRIPTION if c == EN_CATEGORY else "기타 비교 페이지"),
+            "description": CATEGORY_DESCRIPTIONS.get(c, EN_CATEGORY_DESCRIPTIONS.get(c, "기타 비교 페이지")),
         }
         for c in ordered_categories
     ]
@@ -2976,8 +3226,8 @@ def render_en_index(catalog):
     lastmod = max((i["updated_at"][:10] for i in en_items), default="2026-12-26")
     title = "A2A Labs Comparison Guide — English comparison guides in USD"
     description = (
-        "English comparison guides from A2A Labs: travel eSIM and tours, tickets and cruises compared in USD — "
-        "prices, what is included, cancellation terms and the date each number was checked."
+        "English comparison guides from A2A Labs: travel eSIMs, tours and attraction tickets, and AI software "
+        "tools compared in USD — prices, what is included, cancellation terms and the date each number was checked."
     )
 
     website_ld = {
