@@ -477,6 +477,8 @@ HOTEL_PRICE_BASIS = {
         "stay_dates": {"weekday": "2027-01-14", "weekend": "2027-01-16"},
         "nights": 1,
         "guests": "adult:2",
+        "occupancy_note": "성인 2명 기준 최저가 — 1인 전용 객실 표기(For 1 Person·Casual Single Use)는 대표가에서 제외",
+        "excluded_room_labels": ["For 1 Person", "Casual Single Use"],
         "tax_included": True,
     },
     "hongkong-hotels": {
@@ -619,9 +621,9 @@ HOTEL_ROOM_TYPES = {
     },
     "kyoto-hotels": {
         "cross": "스탠다드 트윈룸/더블룸 25㎡",
-        "nono": "더블룸 17㎡",
+        "nono": "퀸룸 17㎡",
         "daiwa": "슈피리어 더블룸 18㎡",
-        "forza": "룸 금연 Casual Single Use 18㎡",
+        "forza": "Room Assigned on Arrival",
     },
     "hongkong-hotels": {
         "marco": "슈페리어룸 특가 상품 25㎡ 시티뷰",
@@ -696,7 +698,7 @@ HOTEL_ROOM_TYPES_WEEKEND = {
         "cross": "스탠다드 트윈룸/더블룸 25㎡",
         "nono": "전망 없는 트윈룸 22.3㎡",
         "daiwa": "슈피리어 더블룸 18㎡",
-        "forza": "룸 금연 Casual Single Use 18㎡",
+        "forza": "Room Assigned on Arrival",
     },
     "hongkong-hotels": {
         "marco": "슈페리어룸(보조침대) 25㎡ 시티뷰",
