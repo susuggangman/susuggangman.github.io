@@ -1072,6 +1072,99 @@ EN_PAGES = {
             },
         ],
     },
+    "en-paris-tours-tickets": {
+        "blurb": (
+            "Louvre Museum from $44.65 · Eiffel Tower 2nd floor from $23.42 · Palace of Versailles Passport from $14.48 · "
+            "Seine River 1-hour cruise from $10.93 — Klook · Trip.com · KKday · Tiqets lowest listed USD prices, "
+            "inclusions, hours and cancellation terms."
+        ),
+        "price_basis": {
+            "type": "listed_lowest",
+            "currency": "USD",
+            "conditions": (
+                "Adult 1 ticket/tour · lowest listed ('from') price on each platform's English product page · "
+                "currency switched to USD · non-EU/EEA resident rate where a platform splits prices by residency · "
+                "before coupons/app discounts"
+            ),
+            "checked_at": "2026-12-27T14:20:00+09:00",
+            "checked_at_kst": "2026-12-27 14:20 KST",
+            "checked_at_utc": "2026-12-27T05:20Z",
+            "checked_window_kst": "2026-12-27 14:06~14:21 KST",
+            "adults": 1,
+            "residency_basis": (
+                "non-EU/EEA resident adult rate where a platform splits prices by residency "
+                "(EU headline noted in the same cell)"
+            ),
+            "tax": "platform-listed 'from' price as displayed; checkout totals not verified",
+            "price_definition": (
+                "lowest listed adult price (from price) for one adult on each platform's English product page, "
+                "currency switched to USD; non-EU/EEA adult rate where the platform splits prices by residency; "
+                "before coupons/app discounts"
+            ),
+            "basis_line": (
+                "Checked 2026-12-27 · USD · Adult 1 ticket/tour · Lowest listed price (non-EU resident rate where split) · "
+                "Sources: Klook · Trip.com · KKday · Tiqets · Prices may change"
+            ),
+            "excluded_platforms": ["Viator", "GetYourGuide", "Agoda", "Booking.com"],
+            "hreflang": {
+                "en": f"{SITE_URL}en/paris-tours-tickets.html",
+                "x-default": f"{SITE_URL}en/paris-tours-tickets.html",
+            },
+            "lowest_listed_usd": {
+                "louvre-museum": {
+                    "lowest": 44.65, "platform": "Trip.com",
+                    "prices": {"Klook": 57.79, "Trip.com": 44.65, "KKday": 46.37, "Tiqets": 80.42},
+                    "note": "KKday EU citizens/residents headline $35.33 (non-EU adult $46.37 used); Trip.com $41.82 'from' is a Big Bus pass, not a Louvre ticket",
+                },
+                "eiffel-tower": {
+                    "lowest": 23.42, "platform": "Trip.com",
+                    "prices": {"Klook": 32.15, "Trip.com": 23.42, "KKday": 24.63, "Tiqets": 32.17},
+                    "note": "Trip.com and KKday lowest = by stairs; Klook and Tiqets lowest = 2nd floor by lift",
+                },
+                "palace-of-versailles": {
+                    "lowest": 14.48, "platform": "Trip.com",
+                    "prices": {"Klook": 19.29, "Trip.com": 14.48, "KKday": 28.92, "Tiqets": 23.59},
+                    "note": "Klook EU resident headline $16.09 (non-EU late entrance $19.29 used; standard non-EU $21.45); Trip.com = afternoon entry, non-EEA, low season",
+                },
+                "seine-river-cruise": {
+                    "lowest": 10.93, "platform": "Trip.com",
+                    "prices": {"Klook": 18.25, "Trip.com": 10.93, "KKday": 13.92, "Tiqets": 18.23},
+                    "note": "KKday headline $10.71 is per person in a 2-adult couple deal (single adult $13.92 used)",
+                },
+            },
+            "total_of_lowest_usd": 93.48,
+        },
+        "sources": [
+            {
+                "provider": "Klook",
+                "url": "https://www.klook.com/en-US/",
+                "type": "ota_listing",
+                "checked_at": "2026-12-27T14:20:00+09:00",
+                "note": "English product page, currency switched to USD",
+            },
+            {
+                "provider": "Trip.com",
+                "url": "https://www.trip.com/",
+                "type": "ota_listing",
+                "checked_at": "2026-12-27T14:20:00+09:00",
+                "note": "English product page, currency switched to USD",
+            },
+            {
+                "provider": "KKday",
+                "url": "https://www.kkday.com/en-us/",
+                "type": "ota_listing",
+                "checked_at": "2026-12-27T14:20:00+09:00",
+                "note": "English product page, currency switched to USD",
+            },
+            {
+                "provider": "Tiqets",
+                "url": "https://www.tiqets.com/en/",
+                "type": "ota_listing",
+                "checked_at": "2026-12-27T14:20:00+09:00",
+                "note": "English product page, currency switched to USD",
+            },
+        ],
+    },
 }
 
 # 가격·제휴처별 요금 행은 products[].price / offers 로 따로 담기므로

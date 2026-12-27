@@ -2,7 +2,7 @@
 """/en/ 시범 2건 제휴 링크 실링크 치환 스크립트 (멱등).
 
 - 대상: en/japan-esim-5-days.html, en/bangkok-tours-tickets.html, en/vietnam-esim-7-days.html,
-  en/thailand-esim-7-days.html
+  en/thailand-esim-7-days.html, en/paris-tours-tickets.html
 - 자리표시자 href="#<provider>-affiliate-link" + data-product 조합을 실제 제휴 링크로 치환합니다.
   · Travelpayouts 프로그램(Yesim·Saily·Airalo·KKday·Tiqets): tp.media/r?campaign_id=…&marker=828803&p=…&trs=623957&sub_id=<페이지 슬러그>&u=<대상 URL>
     (2026-12-26 app.travelpayouts.com 'Create link' 도구에서 확인한 프로그램별 p 값 그대로)
@@ -194,11 +194,66 @@ THAILAND_CTA = {
     ),
 }
 
+# ---------------------------------------------------------------------------
+# en/paris-tours-tickets.html  (sub_id = en-paris-tours-tickets)
+#   2026-12-27 Travelpayouts 'Create link'에서 만든 KKday·Tiqets 실링크 그대로,
+#   Klook → ?aid=149230, Trip.com → 파트너 포털 Custom link(신규 Ad ID 4개).
+# ---------------------------------------------------------------------------
+PARIS_SUB = "en-paris-tours-tickets"
+PARIS_CTA = {
+    # ① Louvre Museum Ticket
+    ("#klook-affiliate-link", "louvre-museum"): (
+        klook("https://www.klook.com/en-US/activity/7467-louvre-museum-skip-the-line-ticket-paris/"), True),
+    ("#trip-affiliate-link", "louvre-museum"): (
+        trip("https://www.trip.com/things-to-do/attraction/louvre-museum-78773/",
+             "paris-louvre-museum", "D22752963"), True),
+    ("#kkday-affiliate-link", "louvre-museum"): (
+        tp_link(633, 9074, PARIS_SUB, "https://www.kkday.com/en-us/product/598074"), True),
+    ("#tiqets-affiliate-link", "louvre-museum"): (
+        tp_link(89, 2074, PARIS_SUB,
+                "https://www.tiqets.com/en/things-to-do-in-paris-c66746/tickets-for-louvre-museum-dedicated-entry-guided-evening-tour-p1130223/"), True),
+    # ② Eiffel Tower — 2nd Floor or Summit Access
+    ("#klook-affiliate-link", "eiffel-tower"): (
+        klook("https://www.klook.com/en-US/activity/3303-eiffel-tower-skip-the-line-entry-paris/"), True),
+    ("#trip-affiliate-link", "eiffel-tower"): (
+        trip("https://www.trip.com/things-to-do/attraction/eiffel-tower-78772/",
+             "paris-eiffel-tower", "D22753040"), True),
+    ("#kkday-affiliate-link", "eiffel-tower"): (
+        tp_link(633, 9074, PARIS_SUB,
+                "https://www.kkday.com/en-us/product/18865-paris-eiffel-tower-skip-the-line-tickets"), True),
+    ("#tiqets-affiliate-link", "eiffel-tower"): (
+        tp_link(89, 2074, PARIS_SUB,
+                "https://www.tiqets.com/en/things-to-do-in-paris-c66746/tickets-for-eiffel-tower-2nd-floor-access-tour-p1111387/"), True),
+    # ③ Palace of Versailles Passport
+    ("#klook-affiliate-link", "palace-of-versailles"): (
+        klook("https://www.klook.com/en-US/activity/17463-chateau-versailles-tickets-paris/"), True),
+    ("#trip-affiliate-link", "palace-of-versailles"): (
+        trip("https://www.trip.com/things-to-do/attraction/palace-of-versailles-78771/",
+             "paris-palace-of-versailles", "D22753117"), True),
+    ("#kkday-affiliate-link", "palace-of-versailles"): (
+        tp_link(633, 9074, PARIS_SUB, "https://www.kkday.com/en-us/product/267641"), True),
+    ("#tiqets-affiliate-link", "palace-of-versailles"): (
+        tp_link(89, 2074, PARIS_SUB,
+                "https://www.tiqets.com/en/versailles-attractions-c66594/tickets-for-palace-of-versailles-access-all-areas-audio-guide-p974127/"), True),
+    # ④ Seine River 1-Hour Sightseeing Cruise
+    ("#klook-affiliate-link", "seine-river-cruise"): (
+        klook("https://www.klook.com/en-US/activity/18008-seine-river-sightseeing-combo-experience-paris/"), True),
+    ("#trip-affiliate-link", "seine-river-cruise"): (
+        trip("https://www.trip.com/things-to-do/attraction/seine-river-cruise-10530807/",
+             "paris-seine-river-cruise", "D22753187"), True),
+    ("#kkday-affiliate-link", "seine-river-cruise"): (
+        tp_link(633, 9074, PARIS_SUB, "https://www.kkday.com/en-us/product/604533"), True),
+    ("#tiqets-affiliate-link", "seine-river-cruise"): (
+        tp_link(89, 2074, PARIS_SUB,
+                "https://www.tiqets.com/en/things-to-do-in-paris-c66746/tickets-for-seine-river-cruise-by-bateaux-mouches-p982823/"), True),
+}
+
 PAGES = [
     (EN_DIR / "japan-esim-5-days.html", JAPAN_CTA),
     (EN_DIR / "bangkok-tours-tickets.html", BKK_CTA),
     (EN_DIR / "vietnam-esim-7-days.html", VIETNAM_CTA),
     (EN_DIR / "thailand-esim-7-days.html", THAILAND_CTA),
+    (EN_DIR / "paris-tours-tickets.html", PARIS_CTA),
 ]
 
 ANCHOR_RE = re.compile(r"<a\b[^>]*>")
