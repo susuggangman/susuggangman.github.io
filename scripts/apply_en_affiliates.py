@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """/en/ 시범 2건 제휴 링크 실링크 치환 스크립트 (멱등).
 
-- 대상: en/japan-esim-5-days.html, en/bangkok-tours-tickets.html, en/vietnam-esim-7-days.html
+- 대상: en/japan-esim-5-days.html, en/bangkok-tours-tickets.html, en/vietnam-esim-7-days.html,
+  en/thailand-esim-7-days.html
 - 자리표시자 href="#<provider>-affiliate-link" + data-product 조합을 실제 제휴 링크로 치환합니다.
   · Travelpayouts 프로그램(Yesim·Saily·Airalo·KKday·Tiqets): tp.media/r?campaign_id=…&marker=828803&p=…&trs=623957&sub_id=<페이지 슬러그>&u=<대상 URL>
     (2026-12-26 app.travelpayouts.com 'Create link' 도구에서 확인한 프로그램별 p 값 그대로)
@@ -163,10 +164,41 @@ VIETNAM_CTA = {
     ),
 }
 
+# ---------------------------------------------------------------------------
+# en/thailand-esim-7-days.html  (sub_id = en-thailand-esim-7-days)
+#   2026-12-27 app.travelpayouts.com 'Create link' 도구에서 만든 실링크 그대로.
+# ---------------------------------------------------------------------------
+THAILAND_SUB = "en-thailand-esim-7-days"
+THAILAND_CTA = {
+    ("#airalo-affiliate-link", "Airalo"): (
+        tp_link(541, 8310, THAILAND_SUB, "https://www.airalo.com/thailand-esim"),
+        True,
+    ),
+    ("#saily-affiliate-link", "Saily"): (
+        tp_link(629, 8979, THAILAND_SUB, "https://saily.com/esim-thailand/"),
+        True,
+    ),
+    ("#yesim-affiliate-link", "Yesim"): (
+        tp_link(224, 5998, THAILAND_SUB,
+                "https://yesim.app/country/thailand/7days-unlimited-esim-data-plan/"),
+        True,
+    ),
+    # Travelpayouts 미연결 → 공식 스토어 일반 안내 버튼(rel=sponsored 제거)
+    ("#holafly-affiliate-link", "Holafly"): (
+        "https://esim.holafly.com/esim-thailand/",
+        False,
+    ),
+    ("#ubigi-affiliate-link", "Ubigi"): (
+        "https://cellulardata.ubigi.com/esim-thailand/",
+        False,
+    ),
+}
+
 PAGES = [
     (EN_DIR / "japan-esim-5-days.html", JAPAN_CTA),
     (EN_DIR / "bangkok-tours-tickets.html", BKK_CTA),
     (EN_DIR / "vietnam-esim-7-days.html", VIETNAM_CTA),
+    (EN_DIR / "thailand-esim-7-days.html", THAILAND_CTA),
 ]
 
 ANCHOR_RE = re.compile(r"<a\b[^>]*>")

@@ -145,6 +145,14 @@ PROMO_SCHEDULE = {
             "(the page shows no calendar date)"
         ),
     },
+    "en-thailand-esim-7-days": {
+        "promo_expires_at": "2027-01-05",
+        "promo_note": (
+            "Ubigi 15%-off code SNOWY for one-off plans — page states “offer clock about 8 days 19 hours left” "
+            "on 2026-12-27 (checked 12:20 KST); derived expiry ≈ 2027-01-05 07:20 KST "
+            "(the page shows no calendar date)"
+        ),
+    },
 }
 
 CATEGORY_ORDER = ["생활·가전", "여행·티켓·투어", "여행·호텔·숙소", "AI·SaaS 툴"]
@@ -897,6 +905,105 @@ EN_PAGES = {
                 "type": "official_store",
                 "checked_at": "2026-12-26T23:00:00+09:00",
                 "note": "USD list price · 7-day Unlimited (20 GB total then 2 Mbps)",
+            },
+        ],
+    },
+    "en-thailand-esim-7-days": {
+        "blurb": (
+            "Ubigi $20.00 · Airalo $20.00 · Yesim $20.90 · Saily $20.99 · Holafly $27.50 — all five sell an exact "
+            "7-day Unlimited plan; high-speed allowances, throttled speeds, Thai networks, hotspot limits, "
+            "activation and refunds."
+        ),
+        "price_basis": {
+            "type": "listed_price",
+            "currency": "USD",
+            "conditions": (
+                "7-day trip (baseline 7 days) · 1 eSIM · 1 traveler · official store USD list price "
+                "before promo codes"
+            ),
+            "checked_at": "2026-12-27T12:20:00+09:00",
+            "checked_at_kst": "2026-12-27 12:20 KST",
+            "checked_at_utc": "2026-12-27T03:20Z",
+            "destination": "Thailand",
+            "baseline_usage_days": 7,
+            "travelers": 1,
+            "tax": (
+                "not confirmed — listed USD store price recorded as shown "
+                "(Airalo terms state displayed prices include applicable VAT/GST)"
+            ),
+            "price_definition": (
+                "Official store USD list price for one eSIM, one traveler, before promo codes; "
+                "7-day trip; all five providers sell an exact 7-day Unlimited plan; "
+                "tied providers ordered by published throttled speed"
+            ),
+            "basis_line": (
+                "Checked 2026-12-27 · USD · 7-day Thailand eSIM plans · "
+                "Sources: Ubigi, Airalo, Yesim, Saily, Holafly · Prices may change"
+            ),
+            "itemlist_order": ["Ubigi", "Airalo", "Yesim", "Saily", "Holafly"],
+            "price_7day_usd": {
+                "Ubigi": 20.00,
+                "Airalo": 20.00,
+                "Yesim": 20.90,
+                "Saily": 20.99,
+                "Holafly": 27.50,
+            },
+            "data_model": {
+                "Ubigi": "unlimited_throttled",
+                "Airalo": "unlimited_throttled",
+                "Yesim": "unlimited_throttled",
+                "Saily": "unlimited_throttled",
+                "Holafly": "unlimited_throttled",
+            },
+            "throttled_speed": {
+                "Ubigi": "2 Mbps after 25 GB total (whole plan)",
+                "Airalo": "1 Mbps after 5 GB/day",
+                "Yesim": "5–10 Mbps for the whole plan (no daily cap)",
+                "Saily": "up to 1 Mbps after 7 GB/day",
+                "Holafly": None,
+            },
+            "totals": {
+                "all_five_7day_plans_usd": 109.39,
+                "average_five_usd": 21.88,
+                "gap_cheapest_to_most_expensive_usd": 7.50,
+            },
+            "excluded": ["Nomad", "Klook eSIM Thailand (activity 110438)"],
+        },
+        "sources": [
+            {
+                "provider": "Airalo",
+                "url": "https://www.airalo.com/thailand-esim",
+                "type": "official_store",
+                "checked_at": "2026-12-27T12:20:00+09:00",
+                "note": "USD list price · 7-day Unlimited (5 GB/day then 1 Mbps)",
+            },
+            {
+                "provider": "Saily",
+                "url": "https://saily.com/esim-thailand/",
+                "type": "official_store",
+                "checked_at": "2026-12-27T12:20:00+09:00",
+                "note": "USD list price · Unlimited duration set to 7 days (7 GB/day then up to 1 Mbps)",
+            },
+            {
+                "provider": "Yesim",
+                "url": "https://yesim.app/country/thailand/7days-unlimited-esim-data-plan/",
+                "type": "official_store",
+                "checked_at": "2026-12-27T12:20:00+09:00",
+                "note": "USD list price · 7-day Unlimited (5–10 Mbps for the whole plan)",
+            },
+            {
+                "provider": "Holafly",
+                "url": "https://esim.holafly.com/esim-thailand/",
+                "type": "official_store",
+                "checked_at": "2026-12-27T12:20:00+09:00",
+                "note": "USD list price · 7-day Unlimited (daily threshold not published; 7 GB hotspot on 7-day plan)",
+            },
+            {
+                "provider": "Ubigi",
+                "url": "https://cellulardata.ubigi.com/esim-thailand/",
+                "type": "official_store",
+                "checked_at": "2026-12-27T12:20:00+09:00",
+                "note": "USD list price · 7-day Unlimited (25 GB total then 2 Mbps)",
             },
         ],
     },
