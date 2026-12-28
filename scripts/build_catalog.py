@@ -77,6 +77,19 @@ CF_ANALYTICS_SNIPPET = (
     "data-cf-beacon='{\"token\": \"9c15e9e9c57b41a5bd6b534f110a11f4\"}'></script>\n"
 )
 
+# Google Analytics 4 (a2alabs.dev) gtag.js — scripts/inject_ga4.py 와 같은 측정 ID.
+# 카테고리 허브·영문 홈은 이 스크립트가 다시 생성하므로 템플릿에도 함께 넣습니다.
+GA4_SNIPPET = (
+    "  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->\n"
+    "  <script async src=\"https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491\"></script>\n"
+    "  <script>\n"
+    "    window.dataLayer = window.dataLayer || [];\n"
+    "    function gtag(){dataLayer.push(arguments);}\n"
+    "    gtag('js', new Date());\n"
+    "    gtag('config', 'G-CMKTTQT491');\n"
+    "  </script>\n"
+)
+
 # ---------------------------------------------------------------------------
 # 신선도(freshness) 필드 6종 — 1만 개 규모 대비 자동 계산 규칙
 #   catalog.json 각 items[] 에 다음 6개 필드를 자동 부여합니다(HTML·제휴 링크·가격·소유확인 메타는 건드리지 않음).
@@ -3004,7 +3017,7 @@ def render_category_hub(catalog, hub, hub_items, counts_by_category):
   </script>
 
   <style>{HUB_CSS}</style>
-{CF_ANALYTICS_SNIPPET}</head>
+{CF_ANALYTICS_SNIPPET}{GA4_SNIPPET}</head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
 
@@ -3440,7 +3453,7 @@ def render_en_index(catalog):
   </script>
 
   <style>{EN_INDEX_CSS}</style>
-{CF_ANALYTICS_SNIPPET}</head>
+{CF_ANALYTICS_SNIPPET}{GA4_SNIPPET}</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
