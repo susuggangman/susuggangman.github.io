@@ -3816,6 +3816,427 @@ def sync_mcp_registry_version():
 
 
 # --------------------------------------------------------------------------
+# 사이트 규모(가이드·제품 수·기준일) 자동 동기화
+#   llms.txt·llms-full.txt·about.html·index.html·media-kit.html·feeds/index.html 의
+#   하드코딩된 가이드/제품 수와 기준일을 실제 카탈로그(한국어 + 영문 /en/) 기준으로 맞춥니다.
+# --------------------------------------------------------------------------
+EN_MONTHS = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+]
+# 영문 카테고리(/en/) — about.html·media-kit.html 카테고리 표에 없으면 행을 추가합니다.
+EN_CATEGORY_ROWS = {
+    "AI & SaaS Tools": (
+        "영문 AI·SaaS 툴 비교·요금제 해설 — 각 사 공식 요금제 페이지 기준(USD)",
+        "English-language AI & SaaS tool comparisons and pricing breakdowns (USD)",
+    ),
+    "Travel & Tickets": (
+        "영문 여행 투어·티켓·eSIM 비교 — 4사 표시 최저가(USD)",
+        "English-language tours, tickets and eSIM comparisons (USD)",
+    ),
+}
+
+
+def _iso_to_ko_date(iso):
+    y, m, d = iso[:10].split("-")
+    return f"{int(y)}년 {int(m)}월 {int(d)}일"
+
+
+def _iso_to_en_date(iso):
+    y, m, d = iso[:10].split("-")
+    return f"{EN_MONTHS[int(m) - 1]} {int(d)}, {y}"
+
+
+def catalog_stats(catalog):
+    """카탈로그에서 사이트에 표기할 규모 수치를 계산합니다(한국어 ko · 영문 en 분리)."""
+    items = catalog.get("items", [])
+    cat_guides, cat_products = {}, {}
+    ko_guides = en_guides = ko_products = en_products = 0
+    latest = ""
+    for it in items:
+        loc = "en" if it.get("locale") == "en" else "ko"
+        pc = int(it.get("product_count", len(it.get("products") or [])) or 0)
+        if loc == "en":
+            en_guides += 1
+            en_products += pc
+        else:
+            ko_guides += 1
+            ko_products += pc
+        name = it.get("category") or "기타"
+        cat_guides[name] = cat_guides.get(name, 0) + 1
+        cat_products[name] = cat_products.get(name, 0) + pc
+        u = str(it.get("updated_at") or "")
+        if u > latest:
+            latest = u
+    latest_iso = (latest or catalog.get("updated_at", ""))[:10]
+    catalog_iso = str(catalog.get("updated_at", ""))[:10]
+    categories = [c.get("name") or c.get("id") for c in catalog.get("categories", [])]
+    for name in cat_guides:
+        if name not in categories:
+            categories.append(name)
+    return {
+        "total_guides": len(items),
+        "total_products": ko_products + en_products,
+        "ko_guides": ko_guides,
+        "en_guides": en_guides,
+        "ko_products": ko_products,
+        "en_products": en_products,
+        "cat_guides": cat_guides,
+        "cat_products": cat_products,
+        "categories": categories,
+        "category_count": len(catalog.get("categories", [])) or len(categories),
+        "latest_iso": latest_iso,
+        "latest_date_ko": _iso_to_ko_date(latest_iso),
+        "latest_date_en": _iso_to_en_date(latest_iso),
+        "catalog_iso": catalog_iso,
+    }
+
+
+def _write_if_changed(path, text, orig):
+    if text != orig:
+        path.write_text(text, encoding="utf-8")
+        return True
+    return False
+
+
+def _insert_en_category_rows(text, st, desc_index, anchor_re, indent_re):
+    """영문 카테고리 행이 없는 표에만 `anchor_re`가 가리키는 행 다음에 한꺼번에 추가합니다."""
+    m = re.search(anchor_re, text)
+    if not m:
+        return text
+    indent = (re.match(indent_re, m.group(0)) or re.match(r"[ \t]*", "")).group(0)
+    rows = []
+    for name, descs in EN_CATEGORY_ROWS.items():
+        count = st["cat_guides"].get(name, 0)
+        esc = html_lib.escape(name)
+        if count <= 0 or f"<td>{esc}" in text:
+            continue
+        rows.append(
+            f"{indent}<tr><td>{esc} (영문)</td><td>{count}</td>"
+            f"<td>{html_lib.escape(descs[desc_index])}</td></tr>\n"
+        )
+    if not rows:
+        return text
+    return text[: m.end()] + "".join(rows) + text[m.end():]
+
+
+def _sync_stats_llms(st):
+    if not LLMS_PATH.exists():
+        return False
+    text = LLMS_PATH.read_text(encoding="utf-8")
+    orig = text
+    breakdown = " · ".join(f"{n} {st['cat_guides'].get(n, 0)}" for n in st["categories"])
+    text = re.sub(
+        r"^- 최근 갱신: .*$",
+        lambda m: (
+            f"- 최근 갱신: {st['latest_date_ko']} — 비교 가이드 {st['total_guides']}개"
+            f"(한국어 {st['ko_guides']} · 영문 {st['en_guides']}) · 제품·옵션 {st['total_products']}건 ({breakdown})"
+        ),
+        text, count=1, flags=re.M,
+    )
+    text = re.sub(
+        r"^(- 전체 비교 카탈로그\(JSON\): https://a2alabs\.dev/feeds/catalog\.json — )\d+개 페이지 · \d+개 제품·옵션",
+        lambda m: f"{m.group(1)}{st['total_guides']}개 페이지 · {st['total_products']}개 제품·옵션",
+        text, count=1, flags=re.M,
+    )
+    for hub in CATEGORY_HUBS:
+        name = hub["category"]
+        text = re.sub(
+            rf"^(- {re.escape(name)}: https://a2alabs\.dev/category/{re.escape(hub['slug'])}\.html — 가이드 )\d+(개·제품 )\d+(건)",
+            lambda m, n=name: f"{m.group(1)}{st['cat_guides'].get(n, 0)}{m.group(2)}{st['cat_products'].get(n, 0)}{m.group(3)}",
+            text,
+        )
+    text = re.sub(
+        r"^## 카테고리별 비교 가이드 \(.*\)$",
+        lambda m: f"## 카테고리별 비교 가이드 (한국어 {st['ko_guides']}개 · 영문 {st['en_guides']}개)",
+        text, count=1, flags=re.M,
+    )
+    for hub in CATEGORY_HUBS:
+        name = hub["category"]
+        text = re.sub(
+            rf"^### {re.escape(name)} \(\d+개\)$",
+            lambda m, n=name: f"### {n} ({st['cat_guides'].get(n, 0)}개)",
+            text, count=1, flags=re.M,
+        )
+    return _write_if_changed(LLMS_PATH, text, orig)
+
+
+def _sync_stats_llms_full(st):
+    path = ROOT / "llms-full.txt"
+    if not path.exists():
+        return False
+    text = path.read_text(encoding="utf-8")
+    orig = text
+    text = re.sub(
+        r"^(- 최근 갱신: )\d{4}년 \d{1,2}월 \d{1,2}일$",
+        lambda m: f"{m.group(1)}{st['latest_date_ko']}", text, count=1, flags=re.M,
+    )
+    text = re.sub(
+        r"(— 전체 비교 페이지 카탈로그 피드 \(비교 페이지 )\d+(건·제품 )\d+(건:)",
+        lambda m: f"{m.group(1)}{st['total_guides']}{m.group(2)}{st['total_products']}{m.group(3)}",
+        text, count=1,
+    )
+    breakdown = " · ".join(f"{n} {st['cat_guides'].get(n, 0)}" for n in st["categories"])
+    text = re.sub(
+        r"^(  - 카테고리: ).*$",
+        lambda m: f"{m.group(1)}{breakdown}", text, count=1, flags=re.M,
+    )
+    return _write_if_changed(path, text, orig)
+
+
+def _sync_stats_about(st):
+    path = ROOT / "about.html"
+    if not path.exists():
+        return False
+    text = path.read_text(encoding="utf-8")
+    orig = text
+    text = re.sub(
+        r"— \d{4}년 \d{1,2}월 \d{1,2}일 기준 <strong>비교 가이드 \d+개, 제품·옵션 \d+건</strong>",
+        lambda m: (
+            f"— {st['latest_date_ko']} 기준 <strong>비교 가이드 {st['total_guides']}개"
+            f"(한국어 {st['ko_guides']} · 영문 {st['en_guides']}), 제품·옵션 {st['total_products']}건</strong>"
+        ),
+        text, count=1,
+    )
+    text = re.sub(
+        r"<caption>\d{4}년 \d{1,2}월 \d{1,2}일 기준 · 비교 가이드 \d+개</caption>",
+        lambda m: (
+            f"<caption>{st['latest_date_ko']} 기준 · 비교 가이드 {st['total_guides']}개"
+            f"(한국어 {st['ko_guides']} · 영문 {st['en_guides']})</caption>"
+        ),
+        text, count=1,
+    )
+    for name in list(st["cat_guides"]):
+        esc = html_lib.escape(name)
+        text = re.sub(
+            rf"(<tr><td>{re.escape(esc)}</td><td>)\d+(</td><td>)",
+            lambda m, n=name: f"{m.group(1)}{st['cat_guides'].get(n, 0)}{m.group(2)}",
+            text,
+        )
+    text = _insert_en_category_rows(
+        text, st, 0,
+        r"[ \t]*<tr><td>AI·SaaS 툴</td><td>\d+</td><td>[^\n]*</tr>\n",
+        r"[ \t]*",
+    )
+    text = re.sub(
+        r"(https://a2alabs\.dev/feeds/catalog\.json</a> — )\d+개 페이지 · \d+개 제품·옵션",
+        lambda m: f"{m.group(1)}{st['total_guides']}개 페이지 · {st['total_products']}개 제품·옵션",
+        text, count=1,
+    )
+    return _write_if_changed(path, text, orig)
+
+
+def _sync_stats_index(st):
+    path = ROOT / "index.html"
+    if not path.exists():
+        return False
+    text = path.read_text(encoding="utf-8")
+    orig = text
+    text = re.sub(
+        r"(<title>[^<]*) \d+개 비교 가이드(?=</title>)",
+        lambda m: f"{m.group(1)} {st['total_guides']}개 비교 가이드", text, count=1,
+    )
+    clause = (
+        f"생활·가전 {st['cat_guides'].get('생활·가전', 0)}개, 여행 티켓·투어 {st['cat_guides'].get('여행·티켓·투어', 0)}개, "
+        f"여행 호텔·숙소 {st['cat_guides'].get('여행·호텔·숙소', 0)}개, AI·SaaS 툴 {st['cat_guides'].get('AI·SaaS 툴', 0)}개, "
+        f"영문 가이드 {st['en_guides']}개 등 비교 가이드 {st['total_guides']}개·제품 {st['total_products']}건"
+    )
+    text = re.sub(
+        r"생활·가전 \d+개, 여행 티켓·투어 \d+개, 여행 호텔·숙소 \d+개, AI·SaaS 툴 \d+개[^\n]{0,30}?비교 가이드 \d+개·제품 \d+건",
+        lambda m: clause, text,
+    )
+    text = re.sub(
+        r"\d{4}년 \d{1,2}월 \d{1,2}일 기준 생활·가전",
+        lambda m: f"{st['latest_date_ko']} 기준 생활·가전", text,
+    )
+    text = re.sub(
+        r"(— )\d+개 비교 가이드·\d+제품",
+        lambda m: f"{m.group(1)}{st['total_guides']}개 비교 가이드·{st['total_products']}제품", text, count=1,
+    )
+    text = re.sub(
+        r"(AI·SaaS 툴 )\d+개 비교 가이드\(제품 \d+건\)를",
+        lambda m: f"{m.group(1)}{st['total_guides']}개 비교 가이드(제품 {st['total_products']}건)를", text,
+    )
+    text = re.sub(
+        r"비교합니다\. \d{4}년 \d{1,2}월 \d{1,2}일 기준\.",
+        lambda m: f"비교합니다. {st['latest_date_ko']} 기준.", text, count=1,
+    )
+    text = re.sub(
+        r'(<li class="hot">최종 갱신 )\d{4}년 \d{1,2}월 \d{1,2}일(</li>)',
+        lambda m: f"{m.group(1)}{st['latest_date_ko']}{m.group(2)}", text, count=1,
+    )
+    text = re.sub(
+        r"<li>비교 가이드 \d+개 · 제품 \d+건</li>",
+        lambda m: f"<li>비교 가이드 {st['total_guides']}개 · 제품 {st['total_products']}건</li>", text, count=1,
+    )
+    text = re.sub(
+        r"\d{4}-\d{2}-\d{2} 기준 \d+개 페이지 · 제품 \d+건",
+        lambda m: f"{st['latest_iso']} 기준 {st['total_guides']}개 페이지 · 제품 {st['total_products']}건", text,
+    )
+    text = re.sub(
+        r"(/feeds/catalog\.json</a> · )\d+개 페이지",
+        lambda m: f"{m.group(1)}{st['total_guides']}개 페이지", text, count=1,
+    )
+    inline = ", ".join(f"{n} {st['cat_guides'].get(n, 0)}" for n in st["categories"])
+    text = re.sub(
+        r"공개된 모든 비교 페이지\([^)]*\)를",
+        lambda m: f"공개된 모든 비교 페이지({inline})를", text, count=1,
+    )
+    text = re.sub(
+        r'("dateModified": ")\d{4}-\d{2}-\d{2}(")',
+        lambda m: f"{m.group(1)}{st['latest_iso']}{m.group(2)}", text, count=1,
+    )
+    return _write_if_changed(path, text, orig)
+
+
+def _sync_stats_media_kit(st):
+    path = ROOT / "media-kit.html"
+    if not path.exists():
+        return False
+    text = path.read_text(encoding="utf-8")
+    orig = text
+    text = re.sub(
+        r"실제 규모\(\d{4}년 \d{1,2}월 \d{1,2}일 기준 비교 가이드 \d+개·제품 \d+건\)",
+        lambda m: (
+            f"실제 규모({st['latest_date_ko']} 기준 비교 가이드 {st['total_guides']}개·제품 {st['total_products']}건)"
+        ),
+        text,
+    )
+    text = re.sub(
+        r'(<li class="hot">)\d{4}년 \d{1,2}월 \d{1,2}일( 기준</li>)',
+        lambda m: f"{m.group(1)}{st['latest_date_ko']}{m.group(2)}", text, count=1,
+    )
+    text = re.sub(
+        r"<li>비교 가이드 \d+개 · 제품 \d+건</li>",
+        lambda m: f"<li>비교 가이드 {st['total_guides']}개 · 제품 {st['total_products']}건</li>", text, count=1,
+    )
+    text = re.sub(
+        r"<tr><th>규모 \(\d{4}-\d{2}-\d{2} 기준\)</th><td>[^<]*</td></tr>",
+        lambda m: (
+            f"<tr><th>규모 ({st['latest_iso']} 기준)</th><td>비교 가이드 {st['total_guides']}개"
+            f"(한국어 {st['ko_guides']} · 영문 {st['en_guides']}) · 제품·옵션 {st['total_products']}건 · "
+            f"카테고리 {st['category_count']}개</td></tr>"
+        ),
+        text, count=1,
+    )
+    text = re.sub(
+        r"\d{4}년 \d{1,2}월 \d{1,2}일 기준 (생활·가전, 여행 티켓·투어,\s*여행 호텔·숙소, AI·SaaS 툴을 <strong>)\d+(개 가이드·)\d+(개 제품·옵션</strong>으로)",
+        lambda m: (
+            f"{st['latest_date_ko']} 기준 {m.group(1).replace('AI·SaaS 툴을', 'AI·SaaS 툴, 영문 가이드를')}"
+            f"{st['total_guides']}{m.group(2)}{st['total_products']}{m.group(3)}"
+        ),
+        text, count=1,
+    )
+    text = re.sub(
+        r"As of [A-Z][a-z]+ \d{1,2}, \d{4}, it publishes <strong>\d+ comparison guides covering \d+ products and options</strong>",
+        lambda m: (
+            f"As of {st['latest_date_en']}, it publishes <strong>{st['total_guides']} comparison guides "
+            f"({st['ko_guides']} Korean, {st['en_guides']} English) covering {st['total_products']} products and options</strong>"
+        ),
+        text, count=1,
+    )
+    text = text.replace(
+        "is a Korean-language comparison guide operated by <strong>A2A Labs</strong>",
+        "is a Korean- and English-language comparison guide operated by <strong>A2A Labs</strong>",
+        1,
+    )
+    text = re.sub(
+        r'(<h2 id="scale-title">사이트 규모 \()\d{4}년 \d{1,2}월 \d{1,2}일( 기준\)</h2>)',
+        lambda m: f"{m.group(1)}{st['latest_date_ko']}{m.group(2)}", text, count=1,
+    )
+    for name in list(st["cat_guides"]):
+        esc = html_lib.escape(name)
+        text = re.sub(
+            rf"(<tr><td>{re.escape(esc)}</td><td>)\d+(</td><td>)",
+            lambda m, n=name: f"{m.group(1)}{st['cat_guides'].get(n, 0)}{m.group(2)}",
+            text,
+        )
+    text = _insert_en_category_rows(
+        text, st, 1,
+        r"[ \t]*<tr><td>AI·SaaS 툴</td><td>\d+</td><td>[^\n]*</tr>\n",
+        r"[ \t]*",
+    )
+    text = re.sub(
+        r"<tr><th>합계</th><th>\d+</th><td>[^<]*</td></tr>",
+        lambda m: (
+            f"<tr><th>합계</th><th>{st['total_guides']}</th><td>제품·옵션 {st['total_products']}건 "
+            f"(한국어 {st['ko_guides']}개·{st['ko_products']}건 · 영문 {st['en_guides']}개·{st['en_products']}건)</td></tr>"
+        ),
+        text, count=1,
+    )
+    text = re.sub(
+        r"<li>공개된 HTML 비교 페이지 \d+개 모두",
+        lambda m: f"<li>공개된 HTML 비교 페이지 {st['total_guides']}개 모두", text, count=1,
+    )
+    text = re.sub(
+        r"(feeds/catalog\.json</a> — )\d+개 페이지 · \d+개 제품·옵션의",
+        lambda m: f"{m.group(1)}{st['total_guides']}개 페이지 · {st['total_products']}개 제품·옵션의", text, count=1,
+    )
+    return _write_if_changed(path, text, orig)
+
+
+def _sync_stats_feeds_index(st):
+    path = ROOT / "feeds" / "index.html"
+    if not path.exists():
+        return False
+    text = path.read_text(encoding="utf-8")
+    orig = text
+    text = re.sub(
+        r"비교 페이지 \d+건과 제품 \d+건의",
+        lambda m: f"비교 페이지 {st['total_guides']}건과 제품 {st['total_products']}건의", text, count=1,
+    )
+    text = re.sub(
+        r'<span class="tag tag--plain">\d{4}-\d{2}-\d{2} 기준 \d+개 페이지 · 제품 \d+건</span>',
+        lambda m: (
+            f'<span class="tag tag--plain">{st["latest_iso"]} 기준 {st["total_guides"]}개 페이지 · 제품 {st["total_products"]}건</span>'
+        ),
+        text, count=1,
+    )
+    text = re.sub(
+        r"<li>갱신 \d{4}-\d{2}-\d{2} \(KST\)</li>",
+        lambda m: f"<li>갱신 {st['catalog_iso']} (KST)</li>", text, count=1,
+    )
+    text = re.sub(
+        r"<li>items \d+개 페이지 · products \d+건</li>",
+        lambda m: f"<li>items {st['total_guides']}개 페이지 · products {st['total_products']}건</li>", text, count=1,
+    )
+    inline = ", ".join(f"{n}({st['cat_guides'].get(n, 0)})" for n in st["categories"])
+    text = re.sub(
+        r"생활·가전\(\d+\), 여행 티켓·투어\(\d+\), 여행 호텔·숙소\(\d+\), AI·SaaS 툴\(\d+\)",
+        lambda m: inline, text, count=1,
+    )
+    text = re.sub(
+        r"비교 페이지 \d+건·제품 \d+건",
+        lambda m: f"비교 페이지 {st['total_guides']}건·제품 {st['total_products']}건", text,
+    )
+    text = re.sub(
+        r'("dateModified": ")\d{4}-\d{2}-\d{2}(")',
+        lambda m: f"{m.group(1)}{st['catalog_iso']}{m.group(2)}", text, count=1,
+    )
+    return _write_if_changed(path, text, orig)
+
+
+def sync_site_stats(catalog):
+    """가이드·제품 수와 기준일을 실제 카탈로그 기준으로 모든 안내 페이지에 맞춥니다.
+
+    반환값: 변경된 파일의 상대 경로 목록.
+    """
+    st = catalog_stats(catalog)
+    changed = []
+    for rel, fn in (
+        ("llms.txt", _sync_stats_llms),
+        ("llms-full.txt", _sync_stats_llms_full),
+        ("about.html", _sync_stats_about),
+        ("index.html", _sync_stats_index),
+        ("media-kit.html", _sync_stats_media_kit),
+        ("feeds/index.html", _sync_stats_feeds_index),
+    ):
+        if fn(st):
+            changed.append(rel)
+    return changed, st
+
+
+# --------------------------------------------------------------------------
 # llms.txt — `## English Guides` 섹션 자동 동기화
 # --------------------------------------------------------------------------
 
@@ -4178,6 +4599,13 @@ def main():
     mcp_version, mcp_changed = sync_mcp_registry_version()
     if mcp_version:
         print(f"synced MCP Registry version @{mcp_version} — files_changed={mcp_changed}")
+    stats_changed, stats = sync_site_stats(catalog)
+    print(
+        f"synced site stats — guides={stats['total_guides']} (ko {stats['ko_guides']} / en {stats['en_guides']}), "
+        f"products={stats['total_products']} (ko {stats['ko_products']} / en {stats['en_products']}), "
+        f"as_of={stats['latest_iso']} — files_changed={len(stats_changed)}"
+        + (f" [{', '.join(stats_changed)}]" if stats_changed else "")
+    )
 
 
 if __name__ == "__main__":
