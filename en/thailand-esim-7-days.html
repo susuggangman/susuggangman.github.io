@@ -198,7 +198,7 @@
   "url": "https://a2alabs.dev/en/thailand-esim-7-days.html",
   "inLanguage": "en",
   "datePublished": "2026-12-27",
-  "dateModified": "2026-12-27",
+  "dateModified": "2026-12-29",
   "author": {
     "@type": "Organization",
     "name": "A2A Labs Comparison Guide",
@@ -856,22 +856,28 @@
     }
   </style>
   <style>
-    /* Page-specific tuning for the 11-column eSIM comparison table (main CSS block above is the standard template, unchanged) */
-    #compare table { min-width: 1660px; font-size: .82rem; }
+    /* Page-specific tuning for the 12-column comparison table (Trap / Catch column added after price; main CSS block above is the standard template, unchanged) */
+    #compare table { min-width: 1905px; font-size: .82rem; }
     #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
     #compare thead th { white-space: normal; vertical-align: bottom; }
     #compare tbody th.prod { width: 140px; min-width: 140px; }
     #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
     #compare th:nth-child(2), #compare td:nth-child(2) { min-width: 150px; }
-    #compare th:nth-child(3), #compare td:nth-child(3) { min-width: 115px; }
-    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 135px; }
-    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 125px; }
-    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 150px; }
+    #compare th:nth-child(3), #compare td:nth-child(3) { min-width: 245px; }
+    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 115px; }
+    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 135px; }
+    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 125px; }
     #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 150px; }
-    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 105px; }
-    #compare th:nth-child(9), #compare td:nth-child(9) { min-width: 160px; }
-    #compare th:nth-child(10), #compare td:nth-child(10) { min-width: 215px; }
-    #compare th:nth-child(11), #compare td:nth-child(11) { min-width: 185px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 150px; }
+    #compare th:nth-child(9), #compare td:nth-child(9) { min-width: 105px; }
+    #compare th:nth-child(10), #compare td:nth-child(10) { min-width: 160px; }
+    #compare th:nth-child(11), #compare td:nth-child(11) { min-width: 215px; }
+    #compare th:nth-child(12), #compare td:nth-child(12) { min-width: 185px; }
+    #compare td.trap-cell { background: #fffaf2; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
     #compare .price-main { font-size: 1rem; }
     #compare .price-sub { font-size: .74rem; }
     #compare .cta-sm { white-space: nowrap; }
@@ -899,6 +905,23 @@
     }
     /* Five pick cards: 3 columns on desktop (3 + 2); the template's 2-column and 1-column rules still apply below 921px */
     @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Quick Answer — which 7-day Thailand eSIM fits your trip? (top of section 01) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 880px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 145px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 95px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 170px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
     /* Below the wide-desktop layout the compare table scrolls inside its wrapper, so keep the scroll hint visible */
     @media (max-width: 1719px) { .scroll-hint { display: block; } }
     /* On large desktops let the compare wrapper use the viewport width so all 11 columns fit without sideways scrolling */
@@ -978,8 +1001,72 @@
 
     <!-- 01. TL;DR + picks -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Summary — the answer first</h2>
-      <p class="section-lead">Short on time? This block is enough to choose a 7-day Thailand eSIM.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which 7-day Thailand eSIM fits your trip? — Quick Answer</h2>
+      <p class="section-lead">Match the plan to your trip first — tied-lowest price, 7 GB/day, no daily cap, 25 GB full-speed pool or refund flexibility — then read the full terms below.</p>
+      <!-- Quick Answer: situation-based pick + Trap / Catch, before the long TL;DR -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by trip priority">
+        <p class="qa-label">QUICK ANSWER · WHICH 7-DAY THAILAND ESIM FITS YOUR TRIP? · CHECKED 2026-12-27 12:20 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by what matters most for your trip (USD list price, 1 eSIM, 1 traveler, 7-day baseline, before promo codes)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your trip priority</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price<br><span class="th-sub">USD list · 7-day baseline</span></th>
+                <th scope="col">High-speed data<br><span class="th-sub">Then throttled speed</span></th>
+                <th scope="col">Trap / Catch<br><span class="th-sub">What the headline hides</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Tied cheapest 7-day plan</th>
+                <td><strong>Ubigi</strong><br>Unlimited, 7 days</td>
+                <td><span class="price-main">$20.00</span></td>
+                <td>25 GB total at full speed for the whole plan (not daily), then 2 Mbps</td>
+                <td class="qa-trap">25 GB is one pool for the whole week (about 3.6 GB/day across 7 days), not a daily reset; the QR code must stay unscanned for a refund (14 business days); checkout taxes not confirmed for most stores</td>
+              </tr>
+              <tr>
+                <th scope="row">Heavy data days (video, maps, hotspot)</th>
+                <td><strong>Saily</strong><br>Unlimited, 7 days</td>
+                <td><span class="price-main">$20.99</span></td>
+                <td>7 GB/day at full 4G/5G speed, then up to 1 Mbps</td>
+                <td class="qa-trap">After 7 GB in a day the speed drops to about 1 Mbps until local midnight; activated plans are not guaranteed a refund; calls and SMS need a separately purchased phone-number plan</td>
+              </tr>
+              <tr>
+                <th scope="row">No daily cap, steady speed</th>
+                <td><strong>Yesim</strong><br>Unlimited, 7 days</td>
+                <td><span class="price-main">$20.90</span></td>
+                <td>No daily cap — unlimited at 5–10 Mbps for the whole plan</td>
+                <td class="qa-trap">5–10 Mbps is a hard ceiling (no full-speed burst); installing the eSIM counts as activation, so no refund after install; Thai carrier <span class="nd">Not disclosed</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Daily reset at the tied-lowest price</th>
+                <td><strong>Airalo</strong><br>Maew Unlimited, 7 days</td>
+                <td><span class="price-main">$20.00</span></td>
+                <td>5 GB/day at full speed; resets every 24 hours from activation</td>
+                <td class="qa-trap">5 GB/day is smaller than Saily's 7 GB/day, then 1 Mbps until the 24-hour reset; the 14-day withdrawal right ends when the eSIM is activated; hotspot data counts toward the 5 GB/day</td>
+              </tr>
+              <tr>
+                <th scope="row">Longest refund window (if plans change)</th>
+                <td><strong>Holafly</strong><br>Unlimited, 7 days</td>
+                <td><span class="price-main">$27.50</span></td>
+                <td>Unlimited at 4G/5G speeds — threshold <span class="nd">Not disclosed</span></td>
+                <td class="qa-trap">Fair-use threshold and throttled speed <span class="nd">Not disclosed</span>; hotspot capped at 1 GB per day purchased (7 GB on a 7-day plan); most expensive here — $7.50 more than the tied-lowest $20.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          <strong>How to read this:</strong> all five plans are unlimited_throttled — “unlimited” means data volume, not speed — and all five are data only (no calls, SMS or Thai number). Prices are USD list prices on each provider's official store page, checked 2026-12-27 12:20 KST (03:20 UTC), before promo codes; checkout taxes were not confirmed for most stores.
+          <strong>Not disclosed</strong> means the provider's official page published no figure at check time (Yesim's Thai carrier; Holafly's fair-use threshold and throttled speed) — marked “Not confirmed” in the full table in section 03.
+          <strong>Verification:</strong> we did not buy a plan, and real-world speeds were not field-tested — figures are the providers' own published terms.
+          <strong>Links:</strong> Airalo, Yesim and Saily use affiliate links; Ubigi and Holafly link directly to the official store.
+        </p>
+      </div>
+
+
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · The answer first</p>
@@ -1084,13 +1171,14 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> 7-day Thailand eSIM comparison table</h2>
       <p class="section-lead">USD list prices for one eSIM and one traveler on a 7-day Thailand trip (baseline_usage_days: 7), read on each provider's official store page on 2026-12-27 12:20 KST (03:20 UTC). Rows are ordered by 7-day price; the two providers tied at $20.00 are ordered by their published throttled speed (Ubigi 2 Mbps, Airalo 1 Mbps).</p>
-      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 11 columns: price, data model, high-speed data, throttled speed, network, hotspot, voice/SMS, activation, refund policy and best for.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 12 columns: price, trap / catch, data model, high-speed data, throttled speed, network, hotspot, voice/SMS, activation, refund policy and best for.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>Thailand 7-day eSIM comparison — checked 2026-12-27 12:20 KST (03:20 UTC) · USD list price, 1 eSIM, 1 traveler, before promo codes · official provider store pages (baseline_usage_days: 7) · all five providers sell an exact 7-day plan</caption>
+          <caption>Thailand 7-day eSIM comparison — checked 2026-12-27 12:20 KST (03:20 UTC) · USD list price, 1 eSIM, 1 traveler, before promo codes · official provider store pages (baseline_usage_days: 7) · all five providers sell an exact 7-day plan · Trap / Catch column flags caps, throttles, hotspot limits and refund traps</caption>
           <thead>
             <tr>
               <th scope="col">Product·Provider<br><span class="th-sub">Ranked by 7-day price (ties by throttled speed)</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">Cap, throttle, hotspot &amp; refund catch</span></th>
               <th scope="col">7-Day Price (USD)<br><span class="th-sub">List price · no promo code</span></th>
               <th scope="col">Data Model<br><span class="th-sub">total_cap / daily_cap / unlimited_throttled / unlimited</span></th>
               <th scope="col">High-Speed Data<br><span class="th-sub">Full-speed allowance</span></th>
@@ -1110,6 +1198,13 @@
                 <span class="prod-brand">Ubigi</span>
                 <span class="prod-name">Unlimited — 7 days</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>25 GB is one pool for the whole week — no daily reset; heavy streaming can use it up early and leave you on 2 Mbps</li>
+                  <li>QR code must stay unscanned for a refund (request within 14 business days)</li>
+                  <li>Checkout taxes not confirmed for most stores</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$20.00</span>
                 <span class="price-sub">7-day Unlimited · list price, no promo code · fixed alternative: 10 GB / 7 days $9.00</span>
@@ -1132,6 +1227,13 @@
                 <span class="prod-brand">Airalo</span>
                 <span class="prod-name">Maew — Unlimited, 7 days</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>5 GB/day is the smaller daily allowance here (Saily 7 GB/day), then 1 Mbps until the 24-hour reset</li>
+                  <li>The 14-day withdrawal right ends when the eSIM is activated; after activation, only for an Airalo fault</li>
+                  <li>Hotspot data counts toward the 5 GB/day under Airalo's Fair Use Policy</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$20.00</span>
                 <span class="price-sub">7-day Unlimited · list price, no promo code · fixed 3 GB / 7 days $6.00</span>
@@ -1154,6 +1256,13 @@
                 <span class="prod-brand">Yesim</span>
                 <span class="prod-name">Unlimited — 7 days</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>5–10 Mbps is a hard ceiling for the whole plan (no full-speed burst)</li>
+                  <li>Installing the eSIM counts as activation — no refund after install; technical issues must be reported within 1 hour</li>
+                  <li>Thai carrier <span class="nd">Not disclosed</span> (marked “Not confirmed” in provider details)</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$20.90</span>
                 <span class="price-sub">7-day Unlimited · $2.99/day · list price, no promo code</span>
@@ -1176,6 +1285,13 @@
                 <span class="prod-brand">Saily</span>
                 <span class="prod-name">Unlimited — 7 days</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>After 7 GB in a day the speed drops to about 1 Mbps until local midnight</li>
+                  <li>Activated plans not guaranteed a refund (only if more than 99% unused or a Saily-related issue)</li>
+                  <li>Calls and SMS need a separately purchased phone-number plan</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$20.99</span>
                 <span class="price-sub">7-day Unlimited · list price, no promo code · 3% back in Saily credits · fixed 1 GB / 7 days $2.99</span>
@@ -1198,6 +1314,13 @@
                 <span class="prod-brand">Holafly</span>
                 <span class="prod-name">Unlimited — 7 days</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Fair-use threshold and throttled speed <span class="nd">Not disclosed</span></li>
+                  <li>Hotspot capped at 1 GB per day purchased (7 GB on a 7-day plan)</li>
+                  <li>Most expensive of the five — $7.50 more than the tied-lowest $20.00</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$27.50</span>
                 <span class="price-sub">7-day Unlimited · list price, no promo code</span>
@@ -1216,7 +1339,7 @@
           </tbody>
         </table>
       </div>
-      <p class="table-note">Data model values: total_cap / daily_cap / unlimited_throttled / unlimited — all five unlimited plans in this table are unlimited_throttled. “Not confirmed” means the provider's official page did not publish the figure at check time (Yesim's network; Holafly's threshold and throttled speed). All five providers sell an exact 7-day plan, so no substitution is needed; Ubigi's 25 GB full-speed allowance is a plan-wide fair-use pool, not a daily reset, while Saily's 7 GB/day resets at local midnight. Fixed-data alternatives can be far cheaper for light data use: Saily 1 GB / 7 days $2.99, Airalo 3 GB / 7 days $6.00, Ubigi 10 GB / 7 days $9.00. Prices are USD list prices before promo codes; checkout taxes were not confirmed for most stores.</p>
+      <p class="table-note">Data model values: total_cap / daily_cap / unlimited_throttled / unlimited — all five unlimited plans in this table are unlimited_throttled. “Not confirmed” means the provider's official page did not publish the figure at check time (Yesim's network; Holafly's threshold and throttled speed). All five providers sell an exact 7-day plan, so no substitution is needed; Ubigi's 25 GB full-speed allowance is a plan-wide fair-use pool, not a daily reset, while Saily's 7 GB/day resets at local midnight. Fixed-data alternatives can be far cheaper for light data use: Saily 1 GB / 7 days $2.99, Airalo 3 GB / 7 days $6.00, Ubigi 10 GB / 7 days $9.00. Prices are USD list prices before promo codes; checkout taxes were not confirmed for most stores. The Trap / Catch column gathers each plan's catch at a glance; “Not disclosed” there is the same as “Not confirmed” here.</p>
     </section>
 
     <!-- 04. Provider details -->

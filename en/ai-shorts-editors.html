@@ -210,7 +210,7 @@
   "image": "https://a2alabs.dev/en/og/ai-shorts-editors.png",
   "inLanguage": "en",
   "datePublished": "2026-12-28",
-  "dateModified": "2026-12-28",
+  "dateModified": "2026-12-29",
   "author": {
     "@type": "Organization",
     "name": "A2A Labs Comparison Guide",
@@ -868,22 +868,28 @@
     }
   </style>
   <style>
-    /* Page-specific tuning for the 11-column eSIM comparison table (main CSS block above is the standard template, unchanged) */
-    #compare table { min-width: 1660px; font-size: .82rem; }
+    /* Page-specific tuning for the 12-column comparison table (Trap / Catch column added after price; main CSS block above is the standard template, unchanged) */
+    #compare table { min-width: 1905px; font-size: .82rem; }
     #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
     #compare thead th { white-space: normal; vertical-align: bottom; }
     #compare tbody th.prod { width: 140px; min-width: 140px; }
     #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
     #compare th:nth-child(2), #compare td:nth-child(2) { min-width: 150px; }
-    #compare th:nth-child(3), #compare td:nth-child(3) { min-width: 115px; }
-    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 135px; }
-    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 125px; }
-    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 150px; }
+    #compare th:nth-child(3), #compare td:nth-child(3) { min-width: 245px; }
+    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 115px; }
+    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 135px; }
+    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 125px; }
     #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 150px; }
-    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 105px; }
-    #compare th:nth-child(9), #compare td:nth-child(9) { min-width: 160px; }
-    #compare th:nth-child(10), #compare td:nth-child(10) { min-width: 215px; }
-    #compare th:nth-child(11), #compare td:nth-child(11) { min-width: 185px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 150px; }
+    #compare th:nth-child(9), #compare td:nth-child(9) { min-width: 105px; }
+    #compare th:nth-child(10), #compare td:nth-child(10) { min-width: 160px; }
+    #compare th:nth-child(11), #compare td:nth-child(11) { min-width: 215px; }
+    #compare th:nth-child(12), #compare td:nth-child(12) { min-width: 185px; }
+    #compare td.trap-cell { background: #fffaf2; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
     #compare .price-main { font-size: 1rem; }
     #compare .price-sub { font-size: .74rem; }
     #compare .cta-sm { white-space: nowrap; }
@@ -911,6 +917,23 @@
     }
     /* Five pick cards: 3 columns on desktop (3 + 2); the template's 2-column and 1-column rules still apply below 921px */
     @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Quick Answer — which AI shorts editor fits your workflow? (top of section 01) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 880px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 145px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 95px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 170px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
     /* Below the wide-desktop layout the compare table scrolls inside its wrapper, so keep the scroll hint visible */
     @media (max-width: 1719px) { .scroll-hint { display: block; } }
     /* On large desktops let the compare wrapper use the viewport width so all 11 columns fit without sideways scrolling */
@@ -992,8 +1015,65 @@
 
     <!-- 01. TL;DR + picks -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Summary — the answer first</h2>
-      <p class="section-lead">Short on time? This block is enough to choose an AI shorts editor.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which AI shorts editor fits your workflow? — Quick Answer</h2>
+      <p class="section-lead">Match the tool to your workflow first — lowest monthly entry, cheapest annual price, long uploads or a fixed clip count — then read the full terms below.</p>
+      <!-- Quick Answer: situation-based pick + Trap / Catch, before the long TL;DR -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by situation">
+        <p class="qa-label">QUICK ANSWER · WHICH AI SHORTS EDITOR FITS YOUR WORKFLOW? · CHECKED 2026-12-28 07:00 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by what matters most for your workflow (USD list price, 1 creator, entry paid plan, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your workflow priority</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price<br><span class="th-sub">USD monthly · annual in brackets</span></th>
+                <th scope="col">What you get<br><span class="th-sub">Entry paid plan allowance</span></th>
+                <th scope="col">Trap / Catch<br><span class="th-sub">What the headline hides</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Lowest monthly entry (watermark-free)</th>
+                <td><strong>OpusClip</strong><br>Starter — monthly only</td>
+                <td><span class="price-main">$15/mo</span></td>
+                <td>150 credits/mo = 2.5 hours of source video · 9:16 watermark-free</td>
+                <td class="qa-trap">Monthly billing only (no annual discount) and 9:16 only, with a 30-day export limit and 29-day media storage; no scheduler or API on Starter; fees are non-refundable and projects become inaccessible 3 days after leaving a paid plan</td>
+              </tr>
+              <tr>
+                <th scope="row">Cheapest annual price (caption-first shorts)</th>
+                <td><strong>Submagic</strong><br>Starter — annual billing</td>
+                <td><span class="price-main">$12/mo</span> annual ($19/mo monthly)</td>
+                <td>45 credits/mo = 15 captioned videos · 3 credits per captioned video</td>
+                <td class="qa-trap">2-minute max video on Starter (5 min on Pro, 30 min on Business); extra features (auto zooms, clean audio) cost more credits; no refunds — “we do not offer refunds for our SaaS”</td>
+              </tr>
+              <tr>
+                <th scope="row">Long-form uploads (up to 10 hours)</th>
+                <td><strong>Vizard</strong><br>Creator</td>
+                <td><span class="price-main">$14.50/mo</span> annual ($29/mo monthly)</td>
+                <td>600 credits/mo = 600 upload minutes · unused credits roll over 2 months</td>
+                <td class="qa-trap">The 7-day refund window closes the moment you upload a video; the free plan is 720p with a 10-minute export limit and 60-minute uploads; auto-renewal is on by default for Creator, Business and Studio</td>
+              </tr>
+              <tr>
+                <th scope="row">Fixed clip count & unlimited social accounts</th>
+                <td><strong>Klap</strong><br>Basic</td>
+                <td><span class="price-main">$14.50/mo</span> annual ($29/mo monthly)</td>
+                <td>100 clips/mo · source videos up to 3 hours · unlimited social accounts</td>
+                <td class="qa-trap">No free plan — you cannot download even one trial clip without paying; export resolution is not stated on the pricing page (<span class="nd">Not disclosed</span>); the 3-month refund lookback only covers months you did not use Klap</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          <strong>How to read this:</strong> prices are USD list prices on each tool's official pricing page, checked 2026-12-28 07:00 KST (2026-12-27 22:00 UTC), before tax; the monthly price comes first with the annual per-month equivalent in brackets. Billing units differ — OpusClip and Vizard count upload minutes (1 credit = 1 minute), Submagic counts 3 credits per captioned video, Klap counts 1 credit per generated clip.
+          <strong>Not disclosed</strong> means the official pricing page published no figure at check time (Klap's paid export resolution; OpusClip Pro's maximum export resolution beyond “highest resolution available”) — marked “Not confirmed” in the full table in section 03.
+          <strong>Verification:</strong> we did not buy a plan, and output quality was not field-tested — figures are the tools' own published terms.
+          <strong>Links:</strong> OpusClip uses an affiliate link; Submagic, Vizard and Klap link directly to the official pricing page.
+        </p>
+      </div>
+
+
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · The answer first</p>
@@ -1089,13 +1169,14 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> AI shorts editors comparison table</h2>
       <p class="section-lead">USD list prices for one creator on each tool's entry paid plan, read on the official pricing page on 2026-12-28 07:00 KST (2026-12-27 22:00 UTC). Rows are ordered by entry price on monthly billing; the $29 tie is broken by whether the tool offers a permanent free plan (Vizard does, Klap does not).</p>
-      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 11 columns: price, free tier, billing unit, allowance, watermark &amp; export, length limit, clipping &amp; captions, scheduling, refunds and best for.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 12 columns: price, trap / catch, free tier, billing unit, allowance, watermark & export, length limit, clipping & captions, scheduling, refunds and best for.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>AI video clipping &amp; shorts editors comparison — checked 2026-12-28 07:00 KST (2026-12-27 22:00 UTC) · USD list price, 1 creator, entry paid plan, before tax · official pricing pages · monthly and annual billing</caption>
+          <caption>AI video clipping &amp; shorts editors comparison — checked 2026-12-28 07:00 KST (2026-12-27 22:00 UTC) · USD list price, 1 creator, entry paid plan, before tax · official pricing pages · monthly and annual billing · Trap / Catch column flags credit costs, plan caps, missing free plans and refund traps</caption>
           <thead>
             <tr>
               <th scope="col">Tool · Plan<br><span class="th-sub">Ranked by entry paid price (monthly)</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">Credit cost, plan cap &amp; refund catch</span></th>
               <th scope="col">Entry Price (USD)<br><span class="th-sub">Monthly billing · annual equivalent</span></th>
               <th scope="col">Free Tier / Trial<br><span class="th-sub">What you get at $0</span></th>
               <th scope="col">Billing Unit<br><span class="th-sub">What one credit or clip is</span></th>
@@ -1115,6 +1196,13 @@
                 <span class="prod-brand">OpusClip</span>
                 <span class="prod-name">Starter — $15/mo (Pro $29/mo or $174/yr)</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Starter is monthly only (no annual discount) and 9:16 only, with a 30-day export limit and 29-day media storage</li>
+                  <li>B-roll capped at 3 clips/month each; X posting consumes 3 credits per clip per account</li>
+                  <li>Fees non-refundable; no scheduler or API on Starter; projects inaccessible 3 days after leaving a paid plan</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$15/mo</span>
                 <span class="price-sub">Starter, monthly billing only · 150 credits/mo · Pro $29/mo per pack or $174/yr ($14.50/mo, 3,600 credits/yr) · Business custom</span>
@@ -1137,6 +1225,13 @@
                 <span class="prod-brand">Submagic</span>
                 <span class="prod-name">Starter — $19/mo or $12/mo annual</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>2-minute max video on Starter (5 min Pro, 30 min Business)</li>
+                  <li>3 credits per captioned video, and extras (auto zooms, clean audio) cost more credits</li>
+                  <li>No refunds: “we do not offer refunds for our SaaS”; API is 10 min/month on Starter and Pro</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$19/mo</span>
                 <span class="price-sub">$144/yr ($12/mo) · 45 credits/mo = 15 captioned videos · Pro $39/mo or $276/yr ($23/mo) · Business $69/mo or $492/yr ($41/mo)</span>
@@ -1159,6 +1254,13 @@
                 <span class="prod-brand">Vizard</span>
                 <span class="prod-name">Creator — $29/mo or $14.50/mo annual</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>The 7-day refund window closes the moment you upload a video</li>
+                  <li>The free plan is 720p with a 10-minute export limit and 60-minute uploads</li>
+                  <li>Auto-renewal is on by default for Creator, Business and Studio</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$29/mo</span>
                 <span class="price-sub">$174/yr ($14.50/mo) · 600 credits/mo · Business $39/mo or $234/yr ($19.50/mo) · Studio $800/mo (10,000 credits)</span>
@@ -1181,6 +1283,13 @@
                 <span class="prod-brand">Klap</span>
                 <span class="prod-name">Basic — $29/mo or $14.50/mo annual</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>No free plan — you cannot download even one trial clip without paying</li>
+                  <li>Export resolution is not stated on the pricing page (<span class="nd">Not disclosed</span>)</li>
+                  <li>The 3-month refund lookback only covers months you did not use Klap</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$29/mo</span>
                 <span class="price-sub">$174/yr ($14.50/mo) · 100 clips/mo · Pro $59/mo or $354/yr ($29.50/mo, 300 clips) · Pro+ $189/mo or $1,134/yr ($94.50/mo, 1,000 clips)</span>
@@ -1199,7 +1308,7 @@
           </tbody>
         </table>
       </div>
-      <p class="table-note">All prices are USD list prices read on the official pricing pages on 2026-12-28 07:00 KST (2026-12-27 22:00 UTC), before tax. Per-unit figures are rounded. “Not confirmed” means the official page did not publish the detail at check time (Klap export resolution; OpusClip Pro's maximum export resolution, since “4K schedule and download” is listed only under Business). Submagic credit-to-video math (3 credits per captioned video) comes from Submagic's help center; extras consume additional credits.</p>
+      <p class="table-note">All prices are USD list prices read on the official pricing pages on 2026-12-28 07:00 KST (2026-12-27 22:00 UTC), before tax. Per-unit figures are rounded. “Not confirmed” means the official page did not publish the detail at check time (Klap export resolution; OpusClip Pro's maximum export resolution, since “4K schedule and download” is listed only under Business). Submagic credit-to-video math (3 credits per captioned video) comes from Submagic's help center; extras consume additional credits. The Trap / Catch column gathers each tool's catch at a glance; “Not disclosed” there is the same as “Not confirmed” here.</p>
     </section>
 
     <!-- 04. Tool details -->

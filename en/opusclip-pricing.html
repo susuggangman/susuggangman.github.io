@@ -866,22 +866,28 @@
   
   </style>
   <style>
-    /* Page-specific tuning for the 11-column eSIM comparison table (main CSS block above is the standard template, unchanged) */
-    #compare table { min-width: 1660px; font-size: .82rem; }
+    /* Page-specific tuning for the 12-column comparison table (Trap / Catch column added after price; main CSS block above is the standard template, unchanged) */
+    #compare table { min-width: 1905px; font-size: .82rem; }
     #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
     #compare thead th { white-space: normal; vertical-align: bottom; }
     #compare tbody th.prod { width: 140px; min-width: 140px; }
     #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
     #compare th:nth-child(2), #compare td:nth-child(2) { min-width: 150px; }
-    #compare th:nth-child(3), #compare td:nth-child(3) { min-width: 115px; }
-    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 135px; }
-    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 125px; }
-    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 150px; }
+    #compare th:nth-child(3), #compare td:nth-child(3) { min-width: 245px; }
+    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 115px; }
+    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 135px; }
+    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 125px; }
     #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 150px; }
-    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 105px; }
-    #compare th:nth-child(9), #compare td:nth-child(9) { min-width: 160px; }
-    #compare th:nth-child(10), #compare td:nth-child(10) { min-width: 215px; }
-    #compare th:nth-child(11), #compare td:nth-child(11) { min-width: 185px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 150px; }
+    #compare th:nth-child(9), #compare td:nth-child(9) { min-width: 105px; }
+    #compare th:nth-child(10), #compare td:nth-child(10) { min-width: 160px; }
+    #compare th:nth-child(11), #compare td:nth-child(11) { min-width: 215px; }
+    #compare th:nth-child(12), #compare td:nth-child(12) { min-width: 185px; }
+    #compare td.trap-cell { background: #fffaf2; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
     #compare .price-main { font-size: 1rem; }
     #compare .price-sub { font-size: .74rem; }
     #compare .cta-sm { white-space: nowrap; }
@@ -909,6 +915,23 @@
     }
     /* Five pick cards: 3 columns on desktop (3 + 2); the template's 2-column and 1-column rules still apply below 921px */
     @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Quick Answer — which OpusClip plan fits your upload volume? (top of section 01) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 880px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 145px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 95px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 170px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
     /* Below the wide-desktop layout the compare table scrolls inside its wrapper, so keep the scroll hint visible */
     @media (max-width: 1719px) { .scroll-hint { display: block; } }
     /* On large desktops let the compare wrapper use the viewport width so all 11 columns fit without sideways scrolling */
@@ -992,8 +1015,72 @@
 
     <!-- 01. TL;DR + picks -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Summary — the answer first</h2>
-      <p class="section-lead">Short on time? This block is enough to pick an OpusClip plan and understand what one credit costs.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which OpusClip plan fits your upload volume? — Quick Answer</h2>
+      <p class="section-lead">Match the plan to your upload volume first — free trial, cheapest paid entry, monthly vs annual Pro, or 4K schedule and SSO on Business — then read the full terms below.</p>
+      <!-- Quick Answer: situation-based pick + Trap / Catch, before the long TL;DR -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by situation">
+        <p class="qa-label">QUICK ANSWER · WHICH OPUSCLIP PLAN FITS YOUR UPLOAD VOLUME? · CHECKED 2026-12-28 18:30 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by your monthly upload volume (USD, 1 creator, before tax; discounted display first, list price in brackets)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price<br><span class="th-sub">USD · discounted display [list]</span></th>
+                <th scope="col">Credits / upload time<br><span class="th-sub">1 credit = 1 upload minute</span></th>
+                <th scope="col">Trap / Catch<br><span class="th-sub">What the headline hides</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Try it free (60 minutes a month)</th>
+                <td><strong>OpusClip Free</strong><br>Free Forever</td>
+                <td><span class="price-main">$0</span></td>
+                <td>60 credits/mo (a 1-hour video is 60 credits) · 1080p · 9:16 only</td>
+                <td class="qa-trap">Watermark on captions, 9:16 only, no editing; clips not exportable after 3 days and media storage expires after 3 days; no social posting, scheduler, API or MCP; unused Free credits do not roll over</td>
+              </tr>
+              <tr>
+                <th scope="row">Lowest monthly entry</th>
+                <td><strong>OpusClip Starter</strong><br>monthly billing only</td>
+                <td><span class="price-main">$12/mo</span> [$15 list]</td>
+                <td>150 credits/mo = 2.5 hours of source video · watermark-free 9:16</td>
+                <td class="qa-trap">Monthly only (no annual option) and 9:16 only, with a 30-day export limit and 29-day media storage; no scheduler or API; $12 is a discounted display ($15 list earlier the same day); fees already paid are non-refundable</td>
+              </tr>
+              <tr>
+                <th scope="row">More than 150 min/mo, no yearly commitment</th>
+                <td><strong>OpusClip Pro</strong><br>monthly, per pack</td>
+                <td><span class="price-main">$23/mo</span> [$29 list] per pack</td>
+                <td>300 credits/mo per pack = 5 hours · 9:16, 1:1, 16:9 · 100 GB storage · scheduler · API</td>
+                <td class="qa-trap">Seats capped at 4 users (2 packs); 4K schedule and download and SSO are Business only; the top-up price is not published (<span class="nd">Not disclosed</span>); monthly credits expire after 60 days per the help center</td>
+              </tr>
+              <tr>
+                <th scope="row">Cheapest per minute for steady uploads (150+ min/mo)</th>
+                <td><strong>OpusClip Pro</strong><br>annual, per pack</td>
+                <td><span class="price-main">$138/yr</span> [$174 list] · $11.50/mo</td>
+                <td>3,600 credits over 12 months per pack (delivered upfront) = 60 hours a year</td>
+                <td class="qa-trap">Yearly credits are delivered upfront and expire on their original date after cancellation; $11.50/mo is a discounted display ($14.50 list); seats capped at 4; a Pro yearly account must cancel before moving to Starter</td>
+              </tr>
+              <tr>
+                <th scope="row">4K download, SSO, dedicated support</th>
+                <td><strong>OpusClip Business</strong><br>custom pricing and packs</td>
+                <td><span class="price-main">Custom</span></td>
+                <td>4K schedule and download · SSO · dedicated storage · custom seats · MSA</td>
+                <td class="qa-trap">No list price — quote via OpusClip sales; on-demand top-up price, Business pricing and the Agent Opus Max plan are <span class="nd">Not disclosed</span>; 4K schedule and download is sold only on this tier</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          <strong>How to read this:</strong> prices are USD from opus.pro/pricing, checked 2026-12-28 18:30 KST (2026-12-28 09:30 UTC), before tax; the discounted display seen at 18:28–18:30 KST comes first and the undiscounted list price seen at 18:06 KST is in brackets. 1 credit = 1 upload minute of the original video (a 1-hour video is 60 credits; X posting costs 3 credits per clip per account).
+          <strong>Not disclosed</strong> means the official page published no figure at check time (the on-demand credit top-up price, Business pricing, and the maximum export resolution on Starter and Pro beyond “highest resolution available”) — marked “Not confirmed” in the full table in section 03.
+          <strong>Verification:</strong> we did not buy a plan, and output quality was not field-tested — figures are OpusClip's own published terms.
+          <strong>Links:</strong> all OpusClip links on this page are affiliate links.
+        </p>
+      </div>
+
+
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · The answer first</p>
@@ -1082,13 +1169,14 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> OpusClip plans comparison table — Free, Starter, Pro monthly, Pro annual, Business</h2>
       <p class="section-lead">USD prices for one creator on each plan, read on opus.pro/pricing on 2026-12-28 18:30 KST (2026-12-28 09:30 UTC). Prices shown first are the discounted display seen at 18:28–18:30 KST; the undiscounted list price seen at 18:06 KST is printed in brackets. Pro is priced per pack; 1 pack is shown (2 packs = $46/month or $276/year with 7,200 credits over 12 months, 4 seats). Per-minute figures are our calculation.</p>
-      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 11 columns: price, credits, cost per minute, expiry, export limits, storage, team, posting, API and best for.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 12 columns: price, trap / catch, credits, cost per minute, expiry, export limits, storage, team, posting, API and best for.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>OpusClip pricing plans comparison — checked 2026-12-28 18:30 KST (2026-12-28 09:30 UTC) · USD, 1 creator, before tax · opus.pro/pricing · discounted display [list price at 18:06 KST] · monthly and annual billing per pack</caption>
+          <caption>OpusClip pricing plans comparison — checked 2026-12-28 18:30 KST (2026-12-28 09:30 UTC) · USD, 1 creator, before tax · opus.pro/pricing · discounted display [list price at 18:06 KST] · monthly and annual billing per pack · Trap / Catch column flags discounted displays, expiry rules, seat caps and refund traps</caption>
           <thead>
             <tr>
               <th scope="col">Plan · Billing<br><span class="th-sub">Ordered from Free to Business</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">Credit cost, cap &amp; refund catch</span></th>
               <th scope="col">Price (USD)<br><span class="th-sub">18:30 KST display · [list]</span></th>
               <th scope="col">Credits Included<br><span class="th-sub">1 credit = 1 upload minute</span></th>
               <th scope="col">Cost per Upload Minute<br><span class="th-sub">Our calculation</span></th>
@@ -1108,6 +1196,13 @@
                 <span class="prod-brand">Free</span>
                 <span class="prod-name">Free Forever — $0 (60 credits/mo)</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Watermark on captions, 9:16 only, no editing; clips not exportable after 3 days and media storage expires after 3 days</li>
+                  <li>No social posting, scheduler, API, MCP or Zapier</li>
+                  <li>Unused Free credits do not roll over</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$0</span>
                 <span class="price-sub">60 credits/mo · credits reset monthly, no rollover</span>
@@ -1129,6 +1224,13 @@
                 <span class="prod-brand">Starter</span>
                 <span class="prod-name">Starter — $12/mo (list $15) · monthly billing only</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Monthly billing only (no annual option) and 9:16 only, with a 30-day export limit and 29-day media storage</li>
+                  <li>No social scheduler, editing API, MCP or Zapier; 150 credits = 2.5 hours of source video</li>
+                  <li>$12 is a discounted display ($15 list earlier the same day); fees already paid are non-refundable</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$12/mo</span>
                 <span class="price-sub">[$15 list] · monthly billing only · 150 credits/mo · $0.08 per upload minute ($0.10 at list)</span>
@@ -1151,6 +1253,13 @@
                 <span class="prod-brand">Pro · monthly</span>
                 <span class="prod-name">Pro — $23/mo per pack (list $29) · 300 credits/mo</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Seats capped at 4 users (2 packs) — extra seats cannot be bought without a pack</li>
+                  <li>4K schedule and download and SSO are Business only; the on-demand top-up price is <span class="nd">Not disclosed</span></li>
+                  <li>$23 is a discounted display ($29 list earlier the same day); monthly credits expire after 60 days per the help center</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$23/mo</span>
                 <span class="price-sub">[$29 list] · per pack · 1 to 15 packs · each pack adds 300 credits/mo, 2 seats, 2 brand kits, 6 social accounts · 2 packs $46/mo</span>
@@ -1173,6 +1282,13 @@
                 <span class="prod-brand">Pro · annual</span>
                 <span class="prod-name">Pro — $138/yr per pack (list $174) · $11.50/mo · 3,600 credits</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Yearly credits are delivered upfront and expire on their original date after cancellation; no fixed refund window — fees already paid are non-refundable</li>
+                  <li>Seats capped at 4 users (2 packs); 4K schedule and download and SSO are Business only</li>
+                  <li>$138/yr is a discounted display ($174 list earlier the same day); a Pro yearly account must cancel before moving to Starter</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$138/yr</span>
                 <span class="price-sub">[$174 list] · $11.50/mo equivalent ($14.50 list) per pack · 3,600 credits over 12 months (300/mo) · 2 packs $276/yr ($23/mo, 7,200 credits, 4 seats)</span>
@@ -1195,6 +1311,13 @@
                 <span class="prod-brand">Business</span>
                 <span class="prod-name">Business — custom pricing and packs</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>No list price — quote via OpusClip sales; on-demand top-up price and the Agent Opus Max plan are <span class="nd">Not disclosed</span></li>
+                  <li>The only tier with 4K schedule and download, SSO, a dedicated enterprise queue and an MSA</li>
+                  <li>Custom terms: invoice and ACH payment, dedicated Slack support — pricing not published</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main na">Custom</span>
                 <span class="price-sub">No list price · quote via OpusClip sales</span>
@@ -1213,7 +1336,7 @@
           </tbody>
         </table>
       </div>
-      <p class="table-note">All prices are USD read on opus.pro/pricing on 2026-12-28 18:30 KST (2026-12-28 09:30 UTC), before tax. Figures shown first are the discounted display seen at 18:28–18:30 KST (former prices struck through on the page); bracketed figures are the undiscounted list prices seen at 18:06 KST. Per-minute and per-clip figures are rounded and are our calculation from those prices. “Per clip” examples assume a 60-minute source video that yields 10 clips; OpusClip does not limit how many clips a source video yields. “Not published” means the official page did not state the figure at check time (Business pricing; on-demand top-up price). OpusClip's help center says monthly credits expire after 60 days; the monthly view says unused credits roll over for 1 month and the yearly view says 2 months — we treat 60 days as the conservative figure for monthly credits.</p>
+      <p class="table-note">All prices are USD read on opus.pro/pricing on 2026-12-28 18:30 KST (2026-12-28 09:30 UTC), before tax. Figures shown first are the discounted display seen at 18:28–18:30 KST (former prices struck through on the page); bracketed figures are the undiscounted list prices seen at 18:06 KST. Per-minute and per-clip figures are rounded and are our calculation from those prices. “Per clip” examples assume a 60-minute source video that yields 10 clips; OpusClip does not limit how many clips a source video yields. “Not published” means the official page did not state the figure at check time (Business pricing; on-demand top-up price). OpusClip's help center says monthly credits expire after 60 days; the monthly view says unused credits roll over for 1 month and the yearly view says 2 months — we treat 60 days as the conservative figure for monthly credits. The Trap / Catch column gathers each plan's catch at a glance; “Not disclosed” there is the same as “Not confirmed” in the full table.</p>
     </section>
 
     <!-- 04. Plan details -->

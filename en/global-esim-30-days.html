@@ -858,22 +858,28 @@
   
   </style>
   <style>
-    /* Page-specific tuning for the 11-column eSIM comparison table (main CSS block above is the standard template, unchanged) */
-    #compare table { min-width: 1660px; font-size: .82rem; }
+    /* Page-specific tuning for the 12-column comparison table (Trap / Catch column added after price; main CSS block above is the standard template, unchanged) */
+    #compare table { min-width: 1905px; font-size: .82rem; }
     #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
     #compare thead th { white-space: normal; vertical-align: bottom; }
     #compare tbody th.prod { width: 140px; min-width: 140px; }
     #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
     #compare th:nth-child(2), #compare td:nth-child(2) { min-width: 150px; }
-    #compare th:nth-child(3), #compare td:nth-child(3) { min-width: 115px; }
-    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 135px; }
-    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 125px; }
-    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 150px; }
+    #compare th:nth-child(3), #compare td:nth-child(3) { min-width: 245px; }
+    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 115px; }
+    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 135px; }
+    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 125px; }
     #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 150px; }
-    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 105px; }
-    #compare th:nth-child(9), #compare td:nth-child(9) { min-width: 160px; }
-    #compare th:nth-child(10), #compare td:nth-child(10) { min-width: 215px; }
-    #compare th:nth-child(11), #compare td:nth-child(11) { min-width: 185px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 150px; }
+    #compare th:nth-child(9), #compare td:nth-child(9) { min-width: 105px; }
+    #compare th:nth-child(10), #compare td:nth-child(10) { min-width: 160px; }
+    #compare th:nth-child(11), #compare td:nth-child(11) { min-width: 215px; }
+    #compare th:nth-child(12), #compare td:nth-child(12) { min-width: 185px; }
+    #compare td.trap-cell { background: #fffaf2; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
     #compare .price-main { font-size: 1rem; }
     #compare .price-sub { font-size: .74rem; }
     #compare .cta-sm { white-space: nowrap; }
@@ -901,6 +907,23 @@
     }
     /* Five pick cards: 3 columns on desktop (3 + 2); the template's 2-column and 1-column rules still apply below 921px */
     @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Quick Answer — which Global 30-day eSIM fits your trip? (top of section 01) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 880px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 145px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 95px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 170px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
     /* Below the wide-desktop layout the compare table scrolls inside its wrapper, so keep the scroll hint visible */
     @media (max-width: 1719px) { .scroll-hint { display: block; } }
     /* On large desktops let the compare wrapper use the viewport width so all 11 columns fit without sideways scrolling */
@@ -983,8 +1006,72 @@
 
     <!-- 01. TL;DR + picks -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Summary — the answer first</h2>
-      <p class="section-lead">Short on time? This block is enough to choose a Global 30-day eSIM.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which Global 30-day eSIM fits your trip? — Quick Answer</h2>
+      <p class="section-lead">Match the plan to your trip first — cheapest data tier, cheapest unlimited, steady speed or the broadest country list — then read the full terms below.</p>
+      <!-- Quick Answer: situation-based pick + Trap / Catch, before the long TL;DR -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by trip priority">
+        <p class="qa-label">QUICK ANSWER · WHICH GLOBAL 30-DAY ESIM FITS YOUR TRIP? · CHECKED 2026-12-28 18:30 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by what matters most for your trip (USD list price, 1 traveller, 30-day plans, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your trip priority</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price<br><span class="th-sub">USD list · 30-day</span></th>
+                <th scope="col">Data / coverage<br><span class="th-sub">What the plan includes</span></th>
+                <th scope="col">Trap / Catch<br><span class="th-sub">What the headline hides</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Cheapest 30-day entry (and cheapest 10 GB)</th>
+                <td><strong>Airalo</strong><br>Discover Global — 3 GB / 30 days</td>
+                <td><span class="price-main">$18.00</span></td>
+                <td>3 GB / 30 days · 10 GB $25.00 · 163 countries and networks</td>
+                <td class="qa-trap">$18.00 buys only 3 GB ($6.00/GB) — 10 GB / 30 days is $25.00 ($2.50/GB); Discover is data-only (calls and SMS come only with Discover+ at $36.00); 163 counts “countries and networks”, not countries alone</td>
+              </tr>
+              <tr>
+                <th scope="row">Cheapest 30-day unlimited</th>
+                <td><strong>Saily</strong><br>Global — Unlimited, 30 days</td>
+                <td><span class="price-main">$59.99</span></td>
+                <td>40 GB at full speed over the 30 days, then 1 Mbps · 150 destinations</td>
+                <td class="qa-trap">40 GB is for the whole 30 days, not per day; the 30-day tier came from Saily's official partner plan feed, not the 6-plan list on the public Global page; Unlimited plans cannot be shared with other people in the Saily app</td>
+              </tr>
+              <tr>
+                <th scope="row">Steady speed, no daily cap</th>
+                <td><strong>Yesim</strong><br>Global Package — Unlimited, 30 days</td>
+                <td><span class="price-main">$86.90</span></td>
+                <td>Unlimited at 5–10 Mbps for the whole plan, no daily limit · 83 countries</td>
+                <td class="qa-trap">5–10 Mbps is a ceiling, not full 4G/5G speed; Global Package covers 83 countries and Global Plus 146 (Pay &amp; Fly 170+); installing the eSIM counts as activation and technical issues must be reported within 1 hour</td>
+              </tr>
+              <tr>
+                <th scope="row">Widest country count</th>
+                <td><strong>Airalo</strong><br>Discover Global — Unlimited / Discover+</td>
+                <td><span class="price-main">$80.00</span></td>
+                <td>163 countries (168 for Discover+) · Unlimited: 3 GB/day at up to 20 Mbps, then 1 Mbps</td>
+                <td class="qa-trap">Counts are not measured the same way (Airalo “countries and networks”, Saily “destinations”, Yesim “countries”) — open each brand's country list for your route; Discover+ costs $36.00 for 3 GB where Discover's 3 GB is $18.00</td>
+              </tr>
+              <tr>
+                <th scope="row">Calls and SMS included</th>
+                <td><strong>Airalo</strong><br>Discover+ — 3 GB + 30 mins + 30 SMS, 30 days</td>
+                <td><span class="price-main">$36.00</span></td>
+                <td>3 GB data + 30 minutes + 30 SMS · 168 countries · +1 (US-based) number</td>
+                <td class="qa-trap">Incoming calls are deducted from the 30 minutes and there is no call forwarding or voicemail; the same 3 GB of data-only Discover costs $18.00; Yesim's 20-minute calls add-on ($4.39) and Saily's phone-number plans are sold separately</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          <strong>How to read this:</strong> all three unlimited plans are fair-use limited — “unlimited” means data volume, not full speed — and the data-only tiers carry no calls, SMS or phone number. Prices are USD list prices read on the official Airalo, Saily and Yesim Global eSIM pages (and Saily's official partner plan feed) on 2026-12-28 18:30 KST (2026-12-28 09:30 UTC), before tax; whether tax is added at checkout was not confirmed.
+          <strong>Not disclosed</strong> means the provider's official page or feed published no figure at check time (the exact reset behaviour of Saily's 40 GB high-speed allowance beyond “40 GB over 30 days, then 1 Mbps”; the full country lists behind each brand's count) — marked “Not confirmed” in section 06.
+          <strong>Verification:</strong> we did not buy or activate an eSIM, and real-world speeds were not field-tested — figures are the providers' own published terms.
+          <strong>Links:</strong> all three providers use affiliate links.
+        </p>
+      </div>
+
+
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · The answer first</p>
@@ -1072,13 +1159,14 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> Global 30-day eSIM comparison table — Airalo, Yesim, Saily</h2>
       <p class="section-lead">USD list prices for one traveller, read on each brand's official Global eSIM page on 2026-12-28 18:30 KST (2026-12-28 09:30 UTC). Rows are ordered by the lowest-priced 30-day data-only plan: Airalo (from $18.00), Yesim (from $26.40), Saily (from $39.99). Per-GB and per-day figures are our calculation from list prices.</p>
-      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 11 columns: lowest 30-day price, 30-day fixed plans, 10 GB check, unlimited rule, coverage, hotspot, calls and SMS, activation, refunds and best for.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 12 columns: lowest 30-day price, trap / catch, 30-day fixed plans, 10 GB check, unlimited rule, coverage, hotspot, calls and SMS, activation, refunds and best for.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>Global 30-day eSIM comparison — checked 2026-12-28 18:30 KST (2026-12-28 09:30 UTC) · USD list price, 1 traveller, before tax · official Airalo, Saily and Yesim Global pages · 30-day plans</caption>
+          <caption>Global 30-day eSIM comparison — checked 2026-12-28 18:30 KST (2026-12-28 09:30 UTC) · USD list price, 1 traveller, before tax · official Airalo, Saily and Yesim Global pages · 30-day plans · Trap / Catch column flags coverage gaps, throttles, hotspot limits and refund traps</caption>
           <thead>
             <tr>
               <th scope="col">Brand · Global Line<br><span class="th-sub">Ranked by lowest 30-day price</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">Coverage, throttle, hotspot &amp; refund catch</span></th>
               <th scope="col">Lowest 30-Day Plan (USD)<br><span class="th-sub">Entry 30-day price · other 30-day options</span></th>
               <th scope="col">30-Day Fixed Data Plans<br><span class="th-sub">Data · price for 30 days</span></th>
               <th scope="col">10 GB / 30 Days<br><span class="th-sub">Same-allowance check (our calc)</span></th>
@@ -1098,6 +1186,13 @@
                 <span class="prod-brand">Airalo</span>
                 <span class="prod-name">Discover Global — 3 GB / 30 days $18</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>$18.00 buys only 3 GB ($6.00/GB) — 10 GB / 30 days is $25.00 ($2.50/GB)</li>
+                  <li>Unlimited ($80.00) is 3 GB/day at up to 20 Mbps, then 1 Mbps; hotspot usage counts toward the 3 GB daily allowance</li>
+                  <li>Discover is data-only — calls and SMS come only with Discover+ ($36.00: 3 GB + 30 mins + 30 SMS)</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$18.00</span>
                 <span class="price-sub">3 GB / 30 days · 5 GB $20.00 · 10 GB $25.00 · Unlimited $80.00 · Discover+ (calls/SMS) 3 GB + 30 mins + 30 SMS $36.00</span>
@@ -1120,6 +1215,13 @@
                 <span class="prod-brand">Yesim</span>
                 <span class="prod-name">Global Package / Global Plus — from 5 GB / 30 days $26.40</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Global Package covers 83 countries and Global Plus 146 — narrower than Airalo's 163 or Saily's 150</li>
+                  <li>The 10 GB / 30-day tier ($31.90) exists only on Global Package (83 countries); Global Plus has just a 5 GB / 30-day tier</li>
+                  <li>Unlimited is 5–10 Mbps, not full 4G/5G speed; installing the eSIM counts as activation and refunds of €10 or less are paid in Ycoins</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$26.40</span>
                 <span class="price-sub">Global Plus 5 GB / 30 days (146 countries) · Global Package 10 GB / 30 days $31.90 (83 countries) · Unlimited 30 days $86.90 · Unlimited Day Pass 30 days $92.40</span>
@@ -1142,6 +1244,13 @@
                 <span class="prod-brand">Saily</span>
                 <span class="prod-name">Global — 10 GB / 30 days $39.99 · Unlimited $59.99</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>The 30-day plans came from Saily's official partner plan feed — the public Global page listed only 7/15/60/180/365-day plans</li>
+                  <li>Unlimited is 40 GB total for the 30 days, not 40 GB a day, then 1 Mbps</li>
+                  <li>Unlimited plans cannot be shared with other people in the Saily app; calls and SMS are sold separately</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$39.99</span>
                 <span class="price-sub">10 GB / 30 days · Unlimited 30 days $59.99 · other durations 1 GB/7d $8.99, 2 GB/15d $16.49, 5 GB/60d $33.99, 10 GB/180d $56.99, 20 GB/365d $66.99, 50 GB/365d $129.99</span>
@@ -1160,7 +1269,7 @@
           </tbody>
         </table>
       </div>
-      <p class="table-note">All prices are USD list prices read on the official Airalo, Saily and Yesim Global eSIM pages on 2026-12-28 18:30 KST (2026-12-28 09:30 UTC), before tax. Per-GB and per-day figures are rounded and are our calculation from those list prices. Saily's 30-day Global plans (10 GB $39.99, Unlimited $59.99) were listed in Saily's official partner plan feed (web.saily.com/v3/partners/plans) at check time; the public saily.com/esim-global page we opened in Korea (USD) listed 1/7, 2/15, 5/60, 10/180, 20/365 and 50/365-day plans only. Yesim prices come from the Global Package and Global Plus pages (USD). Coverage counts are as stated on each site and are not measured the same way (countries and networks vs destinations vs countries).</p>
+      <p class="table-note">All prices are USD list prices read on the official Airalo, Saily and Yesim Global eSIM pages on 2026-12-28 18:30 KST (2026-12-28 09:30 UTC), before tax. Per-GB and per-day figures are rounded and are our calculation from those list prices. Saily's 30-day Global plans (10 GB $39.99, Unlimited $59.99) were listed in Saily's official partner plan feed (web.saily.com/v3/partners/plans) at check time; the public saily.com/esim-global page we opened in Korea (USD) listed 1/7, 2/15, 5/60, 10/180, 20/365 and 50/365-day plans only. Yesim prices come from the Global Package and Global Plus pages (USD). Coverage counts are as stated on each site and are not measured the same way (countries and networks vs destinations vs countries). The Trap / Catch column gathers each brand's catch at a glance; “Not disclosed” there is the same as “Not confirmed” in section 06.</p>
     </section>
 
     <!-- 04. Provider details -->

@@ -865,22 +865,28 @@
   
   </style>
   <style>
-    /* Page-specific tuning for the 11-column eSIM comparison table (main CSS block above is the standard template, unchanged) */
-    #compare table { min-width: 1660px; font-size: .82rem; }
+    /* Page-specific tuning for the 12-column comparison table (Trap / Catch column added after price; main CSS block above is the standard template, unchanged) */
+    #compare table { min-width: 1905px; font-size: .82rem; }
     #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
     #compare thead th { white-space: normal; vertical-align: bottom; }
     #compare tbody th.prod { width: 140px; min-width: 140px; }
     #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
     #compare th:nth-child(2), #compare td:nth-child(2) { min-width: 150px; }
-    #compare th:nth-child(3), #compare td:nth-child(3) { min-width: 115px; }
-    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 135px; }
-    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 125px; }
-    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 150px; }
+    #compare th:nth-child(3), #compare td:nth-child(3) { min-width: 245px; }
+    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 115px; }
+    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 135px; }
+    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 125px; }
     #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 150px; }
-    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 105px; }
-    #compare th:nth-child(9), #compare td:nth-child(9) { min-width: 160px; }
-    #compare th:nth-child(10), #compare td:nth-child(10) { min-width: 215px; }
-    #compare th:nth-child(11), #compare td:nth-child(11) { min-width: 185px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 150px; }
+    #compare th:nth-child(9), #compare td:nth-child(9) { min-width: 105px; }
+    #compare th:nth-child(10), #compare td:nth-child(10) { min-width: 160px; }
+    #compare th:nth-child(11), #compare td:nth-child(11) { min-width: 215px; }
+    #compare th:nth-child(12), #compare td:nth-child(12) { min-width: 185px; }
+    #compare td.trap-cell { background: #fffaf2; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
     #compare .price-main { font-size: 1rem; }
     #compare .price-sub { font-size: .74rem; }
     #compare .cta-sm { white-space: nowrap; }
@@ -908,6 +914,23 @@
     }
     /* Five pick cards: 3 columns on desktop (3 + 2); the template's 2-column and 1-column rules still apply below 921px */
     @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Quick Answer — which Make.com plan fits your volume? (top of section 01) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 880px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 145px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 95px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 170px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
     /* Below the wide-desktop layout the compare table scrolls inside its wrapper, so keep the scroll hint visible */
     @media (max-width: 1719px) { .scroll-hint { display: block; } }
     /* On large desktops let the compare wrapper use the viewport width so all 11 columns fit without sideways scrolling */
@@ -990,8 +1013,72 @@
 
     <!-- 01. TL;DR + picks -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Summary — the answer first</h2>
-      <p class="section-lead">Short on time? This block is enough to pick a Make.com plan and understand what 1,000 operations cost.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which Make.com plan fits your automation volume? — Quick Answer</h2>
+      <p class="section-lead">Match the plan to your automation volume first — free testing, cheapest paid entry, priority execution, team roles or enterprise controls — then read the full terms below.</p>
+      <!-- Quick Answer: situation-based pick + Trap / Catch, before the long TL;DR -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by situation">
+        <p class="qa-label">QUICK ANSWER · WHICH MAKE.COM PLAN FITS YOUR VOLUME? · CHECKED 2026-12-28 18:30 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by your monthly operations (USD at the 10,000 credits/month slider, 1 workspace, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price<br><span class="th-sub">USD at 10,000 credits · annual in brackets</span></th>
+                <th scope="col">Credits &amp; limits<br><span class="th-sub">What 10,000 credits buys</span></th>
+                <th scope="col">Trap / Catch<br><span class="th-sub">What the headline hides</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Try the builder free</th>
+                <td><strong>Make Free</strong><br>1,000 credits/mo</td>
+                <td><span class="price-main">$0</span></td>
+                <td>1,000 credits/mo · 2 active scenarios · 15-min minimum interval · 5-min max execution</td>
+                <td class="qa-trap">Only 2 active scenarios, 7-day logs, no Make API and no custom variables; extra credits cannot be purchased; no Make Grid, full-text log search or analytics dashboard</td>
+              </tr>
+              <tr>
+                <th scope="row">Lowest paid entry + unlimited users</th>
+                <td><strong>Make Core</strong><br>10,000–300,000 credits</td>
+                <td><span class="price-main">$10.59/mo</span> ($9/mo annual)</td>
+                <td>10,000 credits/mo · unlimited active scenarios · 1-min interval · 40-min max execution · Make API 60 calls/min</td>
+                <td class="qa-trap">No priority execution, custom variables or full-text log search on Core; annual Core credits reset monthly (12-month validity starts at Pro); at the limit scenarios stop — overage protection is Enterprise only; no cash refunds</td>
+              </tr>
+              <tr>
+                <th scope="row">Priority execution + full-text log search</th>
+                <td><strong>Make Pro</strong><br>10,000–8,000,000 credits</td>
+                <td><span class="price-main">$18.82/mo</span> ($16/mo annual)</td>
+                <td>10,000 credits/mo · priority execution (high) · custom variables · full-text log search · API 120 calls/min</td>
+                <td class="qa-trap">At 10,000 credits Pro costs 78% more than Core per credit — the extra buys features, not credits; still no teams and roles (Teams and above); extra credits cost the plan rate +25%</td>
+              </tr>
+              <tr>
+                <th scope="row">Team roles & shared automations</th>
+                <td><strong>Make Teams</strong><br>10,000–8,000,000 credits</td>
+                <td><span class="price-main">$34.12/mo</span> ($29/mo annual)</td>
+                <td>10,000 credits/mo · teams and team roles · 3 event subscriptions · API 240 calls/min · 500 MB max file</td>
+                <td class="qa-trap">At the same 10,000 credits Teams costs 81% more than Pro per credit; custom roles and SSO are Enterprise only; at the limit scenarios stop and extra credits cost the plan rate +25%</td>
+              </tr>
+              <tr>
+                <th scope="row">SSO, audit logs, overage protection</th>
+                <td><strong>Make Enterprise</strong><br>custom scaled credits</td>
+                <td><span class="price-main">Custom</span></td>
+                <td>Overage protection · SSO · audit logs · on-prem agent · API 1,000 calls/min · 60-day logs</td>
+                <td class="qa-trap">No list price — quote via sales; pricing above 8,000,000 credits is <span class="nd">Not disclosed</span>; overage protection, custom roles, custom functions and SSO exist only on this tier</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          <strong>How to read this:</strong> prices are USD list prices from make.com/pricing at the 10,000 credits/month slider position, checked 2026-12-28 18:30 KST (2026-12-28 09:30 UTC), before tax; the monthly price comes first with the annual per-month price in brackets. 1 credit = 1 module action; Router and error-handler modules are free; the Make Code App costs 2 credits per second.
+          <strong>Not disclosed</strong> means the official page published no figure at check time (Enterprise pricing; tiers above 8,000,000 credits; the on-demand extra-credit price) — marked “Not published” in the full table in section 03.
+          <strong>Verification:</strong> we did not buy a plan or run scenarios, and real execution speed was not field-tested — figures are Make's own published terms.
+          <strong>Links:</strong> all Make.com links on this page are affiliate links.
+        </p>
+      </div>
+
+
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · The answer first</p>
@@ -1082,13 +1169,14 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> Make.com plans comparison table — Free, Core, Pro, Teams, Enterprise</h2>
       <p class="section-lead">USD list prices at the 10,000 credits/month slider position for one workspace, read on make.com/pricing on 2026-12-28 18:30 KST (2026-12-28 09:30 UTC). Monthly prices are shown first with the annual per-month price in brackets. Tiers and cost-per-1,000 figures are our calculation from the page's own price data.</p>
-      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 11 columns: price, cost per 1,000, credits &amp; tiers, what counts as a credit, overage, execution limits, data transfer, logs, API &amp; teams, and best for.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 12 columns: price, trap / catch, cost per 1,000, credits & tiers, what counts as a credit, overage, execution limits, data transfer, logs, API & teams, and best for.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>Make.com pricing plans comparison — checked 2026-12-28 18:30 KST (2026-12-28 09:30 UTC) · USD list price, 1 workspace, 10,000 credits/month slider position, before tax · make.com/pricing · monthly and annual billing</caption>
+          <caption>Make.com pricing plans comparison — checked 2026-12-28 18:30 KST (2026-12-28 09:30 UTC) · USD list price, 1 workspace, 10,000 credits/month slider position, before tax · make.com/pricing · monthly and annual billing · Trap / Catch column flags overage stops, credit expiry, feature gating and refund traps</caption>
           <thead>
             <tr>
               <th scope="col">Plan · Billing<br><span class="th-sub">From Free to Enterprise</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">Overage, credit &amp; tier catch</span></th>
               <th scope="col">Price at 10,000 Credits (USD)<br><span class="th-sub">Monthly · annual per month</span></th>
               <th scope="col">Cost per 1,000 Credits<br><span class="th-sub">Our calculation</span></th>
               <th scope="col">Included Credits &amp; Tiers<br><span class="th-sub">Slider range and max</span></th>
@@ -1108,6 +1196,13 @@
                 <span class="prod-brand">Free</span>
                 <span class="prod-name">Free — $0 (1,000 credits/mo)</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Only 2 active scenarios, 15-minute minimum interval and 5-minute max execution</li>
+                  <li>7-day logs, no Make API, no custom variables; extra credits cannot be purchased on Free</li>
+                  <li>No Make Grid, no full-text log search and no analytics dashboard</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$0</span>
                 <span class="price-sub">1,000 credits/mo · no slider tiers · extra credits cannot be purchased</span>
@@ -1129,6 +1224,13 @@
                 <span class="prod-brand">Core</span>
                 <span class="prod-name">Core — $10.59/mo ($9/mo annual) · 10,000–300,000 credits</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>No priority execution, no custom variables and no full-text log search on Core</li>
+                  <li>Annual Core credits reset monthly — the “credits valid 12 months” yearly benefit starts at Pro</li>
+                  <li>At the limit scenarios stop (overage protection is Enterprise only); no cash refunds — fees are non-cancelable and non-refundable</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$10.59/mo</span>
                 <span class="price-sub">$9/mo billed annually (save 15%) · $1.06 per 1,000 monthly / $0.90 annual · tiers 10k–300k · 300k = $214.31/mo or $182.16/mo annual</span>
@@ -1151,6 +1253,13 @@
                 <span class="prod-brand">Pro</span>
                 <span class="prod-name">Pro — $18.82/mo ($16/mo annual) · 10,000–8,000,000 credits</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>At 10,000 credits Pro costs 78% more than Core per credit — the extra buys features, not credits</li>
+                  <li>No teams and roles (Teams and above only); extra credits cost the plan rate +25%</li>
+                  <li>Unused credits expire at the end of the term; tiers cap at 8,000,000 credits</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$18.82/mo</span>
                 <span class="price-sub">$16/mo billed annually (save 15%) · $1.88 per 1,000 monthly / $1.60 annual · tiers 10k–8M · 8M = $5,660.47/mo or $4,811.40/mo annual ($0.60 per 1,000)</span>
@@ -1173,6 +1282,13 @@
                 <span class="prod-brand">Teams</span>
                 <span class="prod-name">Teams — $34.12/mo ($29/mo annual) · 10,000–8,000,000 credits</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>At the same 10,000 credits Teams costs 81% more than Pro per credit</li>
+                  <li>Custom roles and SSO are Enterprise only; 500 MB max file (1,000 MB on Enterprise)</li>
+                  <li>At the limit scenarios stop and extra credits cost the plan rate +25%</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$34.12/mo</span>
                 <span class="price-sub">$29/mo billed annually (save 15%) · $3.41 per 1,000 monthly / $2.90 annual · tiers 10k–8M · 8M = $9,683.59/mo or $8,231.05/mo annual</span>
@@ -1195,6 +1311,13 @@
                 <span class="prod-brand">Enterprise</span>
                 <span class="prod-name">Enterprise — custom pricing</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>No list price — quote via sales; pricing above 8,000,000 credits is <span class="nd">Not disclosed</span></li>
+                  <li>The only plan with overage protection (uninterrupted execution), SSO, audit logs and an on-prem agent</li>
+                  <li>Custom functions, custom roles and 1,000 API calls/minute exist only on this tier</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main na">Custom</span>
                 <span class="price-sub">No list price · quote via sales</span>
@@ -1213,7 +1336,7 @@
           </tbody>
         </table>
       </div>
-      <p class="table-note">All prices are USD list prices read on make.com/pricing on 2026-12-28 18:30 KST (2026-12-28 09:30 UTC), before tax, at the 10,000 credits/month slider position. Annual prices are the per-month prices shown on the Annual billing toggle. Cost-per-1,000 figures and the 5-module workflow example are our calculations from the page's list prices. “Not published” means the official page did not state the figure at check time (Enterprise pricing; tiers above 8,000,000 credits). A cached crawl of the same page returned a different list ($12 / $21 / $38 with “Save 25%”); see Verified scope.</p>
+      <p class="table-note">All prices are USD list prices read on make.com/pricing on 2026-12-28 18:30 KST (2026-12-28 09:30 UTC), before tax, at the 10,000 credits/month slider position. Annual prices are the per-month prices shown on the Annual billing toggle. Cost-per-1,000 figures and the 5-module workflow example are our calculations from the page's list prices. “Not published” means the official page did not state the figure at check time (Enterprise pricing; tiers above 8,000,000 credits). A cached crawl of the same page returned a different list ($12 / $21 / $38 with “Save 25%”); see Verified scope. The Trap / Catch column gathers each plan's catch at a glance; “Not disclosed” there is the same as “Not published” in the full table.</p>
     </section>
 
     <!-- 04. Plan details -->

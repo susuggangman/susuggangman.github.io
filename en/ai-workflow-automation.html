@@ -211,7 +211,7 @@
   "image": "https://a2alabs.dev/en/og/ai-workflow-automation.png",
   "inLanguage": "en",
   "datePublished": "2026-12-28",
-  "dateModified": "2026-12-28",
+  "dateModified": "2026-12-29",
   "author": {
     "@type": "Organization",
     "name": "A2A Labs Comparison Guide",
@@ -869,22 +869,28 @@
     }
   </style>
   <style>
-    /* Page-specific tuning for the 11-column eSIM comparison table (main CSS block above is the standard template, unchanged) */
-    #compare table { min-width: 1660px; font-size: .82rem; }
+    /* Page-specific tuning for the 12-column comparison table (Trap / Catch column added after price; main CSS block above is the standard template, unchanged) */
+    #compare table { min-width: 1905px; font-size: .82rem; }
     #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
     #compare thead th { white-space: normal; vertical-align: bottom; }
     #compare tbody th.prod { width: 140px; min-width: 140px; }
     #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
     #compare th:nth-child(2), #compare td:nth-child(2) { min-width: 150px; }
-    #compare th:nth-child(3), #compare td:nth-child(3) { min-width: 115px; }
-    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 135px; }
-    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 125px; }
-    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 150px; }
+    #compare th:nth-child(3), #compare td:nth-child(3) { min-width: 245px; }
+    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 115px; }
+    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 135px; }
+    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 125px; }
     #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 150px; }
-    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 105px; }
-    #compare th:nth-child(9), #compare td:nth-child(9) { min-width: 160px; }
-    #compare th:nth-child(10), #compare td:nth-child(10) { min-width: 215px; }
-    #compare th:nth-child(11), #compare td:nth-child(11) { min-width: 185px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 150px; }
+    #compare th:nth-child(9), #compare td:nth-child(9) { min-width: 105px; }
+    #compare th:nth-child(10), #compare td:nth-child(10) { min-width: 160px; }
+    #compare th:nth-child(11), #compare td:nth-child(11) { min-width: 215px; }
+    #compare th:nth-child(12), #compare td:nth-child(12) { min-width: 185px; }
+    #compare td.trap-cell { background: #fffaf2; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
     #compare .price-main { font-size: 1rem; }
     #compare .price-sub { font-size: .74rem; }
     #compare .cta-sm { white-space: nowrap; }
@@ -912,6 +918,23 @@
     }
     /* Five pick cards: 3 columns on desktop (3 + 2); the template's 2-column and 1-column rules still apply below 921px */
     @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Quick Answer — which AI workflow automation tool fits your team? (top of section 01) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 880px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 145px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 95px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 170px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
     /* Below the wide-desktop layout the compare table scrolls inside its wrapper, so keep the scroll hint visible */
     @media (max-width: 1719px) { .scroll-hint { display: block; } }
     /* On large desktops let the compare wrapper use the viewport width so all 11 columns fit without sideways scrolling */
@@ -993,8 +1016,65 @@
 
     <!-- 01. TL;DR + picks -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Summary — the answer first</h2>
-      <p class="section-lead">Short on time? This block is enough to choose a workflow automation tool.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which AI workflow automation tool fits your team? — Quick Answer</h2>
+      <p class="section-lead">Match the tool to your team first — cheapest paid entry, refund guarantee, long multi-step workflows or the widest app coverage — then read the full terms below.</p>
+      <!-- Quick Answer: situation-based pick + Trap / Catch, before the long TL;DR -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by situation">
+        <p class="qa-label">QUICK ANSWER · WHICH AI WORKFLOW AUTOMATION TOOL FITS YOUR TEAM? · CHECKED 2026-12-28 07:00 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by what matters most for your team (USD list price, 1 workspace, entry paid plan, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your workflow priority</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price<br><span class="th-sub">USD monthly · annual in brackets</span></th>
+                <th scope="col">Entry allowance<br><span class="th-sub">What the paid entry includes</span></th>
+                <th scope="col">Trap / Catch<br><span class="th-sub">What the headline hides</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Cheapest paid entry + unlimited users</th>
+                <td><strong>Make.com</strong><br>Core — 10,000 credits</td>
+                <td><span class="price-main">$10.59/mo</span> ($9/mo annual)</td>
+                <td>10,000 credits/mo · unlimited active scenarios · unlimited users · 3,500+ apps</td>
+                <td class="qa-trap">No priority execution, custom variables or full-text log search on Core; annual Core credits reset monthly — the 12-month credit validity starts at Pro; at the limit scenarios simply stop (overage protection is Enterprise only); no cash refunds</td>
+              </tr>
+              <tr>
+                <th scope="row">30-day money-back guarantee / lifetime plans</th>
+                <td><strong>Pabbly Connect</strong><br>Standard — 10,000 tasks</td>
+                <td><span class="price-main">$19/mo</span> (as low as $14/mo on the 3-year plan)</td>
+                <td>10,000 tasks/mo · 2,000+ app integrations · 30-day money-back guarantee · MCP workflow builder</td>
+                <td class="qa-trap">Standard has no automatic overage — stack extra plans or buy Unlimited; the team-member feature is not available on monthly plans; lifetime plans stay at 3,000 / 10,000 / 20,000 tasks per month and cannot be stacked; pricing page defaults to INR from Korea</td>
+              </tr>
+              <tr>
+                <th scope="row">Long, multi-step & AI-agent workflows</th>
+                <td><strong>n8n</strong><br>Cloud Starter — 2,500 executions</td>
+                <td><span class="price-main">$24/mo</span> ($20/mo annual)</td>
+                <td>2,500 executions/mo · 1 execution = 1 whole workflow run, regardless of steps · AI Agent node &amp; MCP</td>
+                <td class="qa-trap">No free Cloud plan (Community Edition is self-hosted only); Starter and Pro are capped — no overage fees; monthly refunds only within 14 days of the billing date after cancelling, and annual plans and top-ups are non-refundable</td>
+              </tr>
+              <tr>
+                <th scope="row">Widest app coverage (10,000+ apps)</th>
+                <td><strong>Zapier</strong><br>Professional — 750 tasks</td>
+                <td><span class="price-main">$29.99/mo</span> ($19.99/mo annual)</td>
+                <td>750 tasks/mo · 10,000+ apps · multi-step Zaps · MCP &amp; AI steps · 1 seat</td>
+                <td class="qa-trap">Pay-per-task overage is on by default: 1.25x (annual) or 2.5x (monthly) task cost, capped at 3x the plan's task limit, then Zaps pause; all sales final; Professional includes 1 seat — the most expensive per task here</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          <strong>How to read this:</strong> prices are USD list prices on each tool's official pricing page, checked 2026-12-28 07:00 KST (2026-12-27 22:00 UTC), before tax; the monthly price comes first with the annual per-month equivalent in brackets. The units are not the same — 1 Make credit = 1 module action, 1 Pabbly task = 1 action step, 1 n8n execution = 1 workflow run, 1 Zapier task = 1 successful action — so compare cost per unit in section 03 rather than the headline allowance.
+          <strong>Not disclosed</strong> means the official page published no figure at check time (n8n's integration/node count; Pabbly's exact yearly-billing monthly price) — marked “Not confirmed” in the full table in section 03.
+          <strong>Verification:</strong> we did not run a workflow on any platform, and real-world reliability and speed were not field-tested — figures are the tools' own published terms.
+          <strong>Links:</strong> Make.com uses an affiliate link; Pabbly Connect, n8n and Zapier link directly to the official pricing page.
+        </p>
+      </div>
+
+
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · The answer first</p>
@@ -1090,13 +1170,14 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> AI workflow automation comparison table</h2>
       <p class="section-lead">USD list prices for one workspace on each tool's entry paid plan, read on the official pricing page on 2026-12-28 07:00 KST (2026-12-27 22:00 UTC). Rows are ordered by entry price on monthly billing: Make Core ($10.59), Pabbly Standard ($19), n8n Cloud Starter ($24), Zapier Professional ($29.99).</p>
-      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 11 columns: price, free tier, billing unit, allowance, what counts, at-the-limit rule, integrations, users, refunds and best for.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 12 columns: price, trap / catch, free tier, billing unit, allowance, what counts, at-the-limit rule, integrations, users, refunds and best for.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>AI workflow automation comparison — checked 2026-12-28 07:00 KST (2026-12-27 22:00 UTC) · USD list price, 1 workspace, entry paid plan, before tax · official pricing pages · monthly and annual billing</caption>
+          <caption>AI workflow automation comparison — checked 2026-12-28 07:00 KST (2026-12-27 22:00 UTC) · USD list price, 1 workspace, entry paid plan, before tax · official pricing pages · monthly and annual billing · Trap / Catch column flags overage rules, credit expiry, seat limits and refund traps</caption>
           <thead>
             <tr>
               <th scope="col">Tool · Plan<br><span class="th-sub">Ranked by entry paid price (monthly)</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">Overage, credit &amp; refund catch</span></th>
               <th scope="col">Entry Price (USD)<br><span class="th-sub">Monthly billing · annual equivalent</span></th>
               <th scope="col">Free Tier / Trial<br><span class="th-sub">What you get at $0</span></th>
               <th scope="col">Billing Unit<br><span class="th-sub">What one credit or task is</span></th>
@@ -1116,6 +1197,13 @@
                 <span class="prod-brand">Make.com</span>
                 <span class="prod-name">Core — $10.59/mo or $9/mo annual (10,000 credits)</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>At the limit scenarios simply stop — only Enterprise has overage protection; unused credits expire at the end of the term</li>
+                  <li>Core has no full-text log search and no custom variables; annual Core credits reset monthly (12-month validity starts at Pro)</li>
+                  <li>No cash refunds: the MSA says subscription fees are non-cancelable and non-refundable</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$10.59/mo</span>
                 <span class="price-sub">$9/mo billed annually (save 15%) · 10,000 credits/mo · Pro $18.82/mo or $16/mo annual · Teams $34.12/mo or $29/mo annual · Enterprise custom</span>
@@ -1138,6 +1226,13 @@
                 <span class="prod-brand">Pabbly Connect</span>
                 <span class="prod-name">Standard — $19/mo (10,000 tasks)</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Standard has no automatic overage — stack extra Standard plans or buy Unlimited; lifetime plans stay at 3,000 / 10,000 / 20,000 tasks per month</li>
+                  <li>The plan card lists unlimited team members but the team-member feature is not available on monthly plans</li>
+                  <li>The pricing page defaults to INR from Korea; the USD figures come from its FAQ and lifetime page</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$19/mo</span>
                 <span class="price-sub">As low as $14/mo on the 3-year plan · yearly saves up to 25% · Unlimited $79/mo ($59/mo on 3-year) · lifetime Standard $349 / Ultimate $799 / Ultimate Plus $1,298</span>
@@ -1160,6 +1255,13 @@
                 <span class="prod-brand">n8n</span>
                 <span class="prod-name">Cloud Starter — $24/mo or $20/mo annual (2,500 executions)</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>No free Cloud plan (Community Edition is self-hosted only); 2,500 executions/mo and a 5-minute max execution on Starter</li>
+                  <li>Starter and Pro are capped — no overage fees; upgrade to a larger plan instead</li>
+                  <li>Monthly refund only within 14 days of the billing date after cancelling; annual plans and top-ups non-refundable</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$24/mo</span>
                 <span class="price-sub">$20/mo billed annually (save 17%) · 2,500 executions/mo · Pro $60/mo or $50/mo annual (10,000 executions) · Business $960/mo or $800/mo annual (self-hosted only) · Enterprise custom</span>
@@ -1182,6 +1284,13 @@
                 <span class="prod-brand">Zapier</span>
                 <span class="prod-name">Professional — $29.99/mo or $19.99/mo annual (750 tasks)</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Pay-per-task overage is on by default: 1.25x (annual) or 2.5x (monthly) task cost, capped at 3x the plan's task limit, then Zaps pause</li>
+                  <li>All sales final: monthly, annual, upgrades and renewals non-refundable; pay-per-task charges may still arrive after cancelling</li>
+                  <li>Professional includes 1 seat and 750 tasks/mo — the most expensive per task here ($0.040/task monthly)</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$29.99/mo</span>
                 <span class="price-sub">$19.99/mo billed annually (save 33%) · 750 tasks/mo · 2,000 tasks: $73.50/mo monthly or $49/mo annual · Team $103.50/mo monthly or $69/mo annual (2,000 tasks, 25 users) · Enterprise contact</span>
@@ -1200,7 +1309,7 @@
           </tbody>
         </table>
       </div>
-      <p class="table-note">All prices are USD list prices read on the official pricing pages on 2026-12-28 07:00 KST (2026-12-27 22:00 UTC), before tax. n8n localizes currency: the page showed EUR from Korea (Starter €24 monthly / €20 annual, Pro €60/€50, Business €800/€667); USD figures are the list prices shown to US visitors ($24/$20, $60/$50, $960/$800). Make's paid credit slider starts at 10,000 credits/month; Zapier's Professional from-price is for 750 tasks and the Team from-price is for 2,000 tasks. “Not publicly stated” marks a figure the official page did not publish at check time (n8n node count).</p>
+      <p class="table-note">All prices are USD list prices read on the official pricing pages on 2026-12-28 07:00 KST (2026-12-27 22:00 UTC), before tax. n8n localizes currency: the page showed EUR from Korea (Starter €24 monthly / €20 annual, Pro €60/€50, Business €800/€667); USD figures are the list prices shown to US visitors ($24/$20, $60/$50, $960/$800). Make's paid credit slider starts at 10,000 credits/month; Zapier's Professional from-price is for 750 tasks and the Team from-price is for 2,000 tasks. “Not publicly stated” marks a figure the official page did not publish at check time (n8n node count). The Trap / Catch column gathers each tool's catch at a glance; “Not disclosed” there is the same as “Not confirmed” in the full table.</p>
     </section>
 
     <!-- 04. Tool details -->

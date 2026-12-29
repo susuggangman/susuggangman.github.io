@@ -833,22 +833,28 @@
     }
   </style>
   <style>
-    /* Page-specific tuning for the 11-column eSIM comparison table (main CSS block above is the standard template, unchanged) */
-    #compare table { min-width: 1660px; font-size: .82rem; }
+    /* Page-specific tuning for the 12-column comparison table (Trap / Catch column added after price; main CSS block above is the standard template, unchanged) */
+    #compare table { min-width: 1905px; font-size: .82rem; }
     #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
     #compare thead th { white-space: normal; vertical-align: bottom; }
     #compare tbody th.prod { width: 140px; min-width: 140px; }
     #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
     #compare th:nth-child(2), #compare td:nth-child(2) { min-width: 150px; }
-    #compare th:nth-child(3), #compare td:nth-child(3) { min-width: 115px; }
-    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 135px; }
-    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 125px; }
-    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 150px; }
+    #compare th:nth-child(3), #compare td:nth-child(3) { min-width: 245px; }
+    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 115px; }
+    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 135px; }
+    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 125px; }
     #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 150px; }
-    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 105px; }
-    #compare th:nth-child(9), #compare td:nth-child(9) { min-width: 160px; }
-    #compare th:nth-child(10), #compare td:nth-child(10) { min-width: 215px; }
-    #compare th:nth-child(11), #compare td:nth-child(11) { min-width: 185px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 150px; }
+    #compare th:nth-child(9), #compare td:nth-child(9) { min-width: 105px; }
+    #compare th:nth-child(10), #compare td:nth-child(10) { min-width: 160px; }
+    #compare th:nth-child(11), #compare td:nth-child(11) { min-width: 215px; }
+    #compare th:nth-child(12), #compare td:nth-child(12) { min-width: 185px; }
+    #compare td.trap-cell { background: #fffaf2; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
     #compare .price-main { font-size: 1rem; }
     #compare .price-sub { font-size: .74rem; }
     #compare .cta-sm { white-space: nowrap; }
@@ -876,6 +882,23 @@
     }
     /* Five pick cards: 3 columns on desktop (3 + 2); the template's 2-column and 1-column rules still apply below 921px */
     @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Quick Answer — which 7-day Europe eSIM fits your trip? (top of section 01) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 880px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 145px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 95px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 170px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
     /* Below the wide-desktop layout the compare table scrolls inside its wrapper, so keep the scroll hint visible */
     @media (max-width: 1719px) { .scroll-hint { display: block; } }
     /* On large desktops let the compare wrapper use the viewport width so all 11 columns fit without sideways scrolling */
@@ -955,8 +978,65 @@
 
     <!-- 01. TL;DR + picks -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Summary — the answer first</h2>
-      <p class="section-lead">Short on time? This block is enough to choose a 7-day Europe eSIM.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which 7-day Europe eSIM fits your trip? — Quick Answer</h2>
+      <p class="section-lead">Match the plan to your trip first — cheapest, 7 GB/day, no daily cap or the countries you actually visit — then read the full terms below.</p>
+      <!-- Quick Answer: situation-based pick + Trap / Catch, before the long TL;DR -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by trip priority">
+        <p class="qa-label">QUICK ANSWER · WHICH 7-DAY EUROPE ESIM FITS YOUR TRIP? · CHECKED 2026-12-29 06:30 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by what matters most for your trip (USD list price, 1 eSIM, 1 traveler, 7-day baseline, before promo codes)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your trip priority</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price<br><span class="th-sub">USD list · 7-day baseline</span></th>
+                <th scope="col">High-speed data<br><span class="th-sub">Then throttled speed</span></th>
+                <th scope="col">Trap / Catch<br><span class="th-sub">What the headline hides</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Cheapest 7-day plan</th>
+                <td><strong>Airalo</strong><br>Eurolink Unlimited, 7 days</td>
+                <td><span class="price-main">$25.00</span></td>
+                <td>5 GB/day at full speed, then 1 Mbps</td>
+                <td class="qa-trap">5 GB/day is the smaller of the two published daily allowances (Saily 7 GB/day); the 41-country list excludes Andorra, San Marino and Moldova; the 14-day withdrawal right ends when the eSIM is activated</td>
+              </tr>
+              <tr>
+                <th scope="row">No daily cap, steady speed</th>
+                <td><strong>Yesim</strong><br>Europe &amp; UK Unlimited, 7 days</td>
+                <td><span class="price-main">$26.95</span></td>
+                <td>No daily cap — unlimited at 5–10 Mbps for the whole plan</td>
+                <td class="qa-trap">5–10 Mbps is a hard ceiling (no full-speed burst); the 33-country list is Europe &amp; UK only — Turkey, Ukraine and much of the Western Balkans are not included; operator names outside Austria are <span class="nd">Not disclosed</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Heavy data days (video, maps, hotspot)</th>
+                <td><strong>Saily</strong><br>Europe Unlimited, 7 days</td>
+                <td><span class="price-main">$26.99</span></td>
+                <td>7 GB/day at full 4G/5G speed, then up to 1 Mbps</td>
+                <td class="qa-trap">Europe is a regional plan: the daily reset is a fixed time and may not be midnight where you are; only example networks are named, so per-country operators are <span class="nd">Not disclosed</span>; activated plans are not guaranteed a refund</td>
+              </tr>
+              <tr>
+                <th scope="row">Turkey, Andorra and Moldova covered</th>
+                <td><strong>Saily</strong><br>Europe Unlimited, 7 days</td>
+                <td><span class="price-main">$26.99</span></td>
+                <td>41 destinations at 7 GB/day, then up to 1 Mbps</td>
+                <td class="qa-trap">The 41-destination list omits Bosnia and Herzegovina, Georgia and North Macedonia; calls and SMS need a separately purchased phone-number plan; Saily Unlimited plans cannot be shared with others in the Saily app</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          <strong>How to read this:</strong> all three plans are unlimited_throttled — “unlimited” means data volume, not speed — and all three are data only (no calls, SMS or European number). Prices are USD list prices on each provider's official store page, checked 2026-12-29 06:30 KST (2026-12-28 21:30 UTC), before promo codes; checkout taxes outside the listed price were not confirmed.
+          <strong>Not disclosed</strong> means the provider's official page published no figure at check time (Yesim's operator names outside Austria; Saily's per-country operators) — marked “Not confirmed” in the full table in section 03.
+          <strong>Verification:</strong> we did not buy a plan, and real-world speeds were not field-tested — figures are the providers' own published terms.
+          <strong>Links:</strong> all three providers use affiliate links.
+        </p>
+      </div>
+
+
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · The answer first</p>
@@ -1042,13 +1122,14 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> 7-day Europe eSIM comparison table</h2>
       <p class="section-lead">USD list prices for one eSIM and one traveler on a 7-day Europe trip (baseline_usage_days: 7), read on each provider's official store page on 2026-12-29 06:30 KST (2026-12-28 21:30 UTC). Rows are ordered by 7-day price, cheapest first (Airalo → Yesim → Saily).</p>
-      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 11 columns: price, data model, high-speed data, throttled speed, network (with country count), hotspot, voice/SMS, activation, refund policy and best for.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 12 columns: price, trap / catch, data model, high-speed data, throttled speed, network (with country count), hotspot, voice/SMS, activation, refund policy and best for.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>Europe 7-day eSIM comparison — checked 2026-12-29 06:30 KST (2026-12-28 21:30 UTC) · USD list price, 1 eSIM, 1 traveler, before promo codes · official provider store pages (baseline_usage_days: 7) · all three providers sell an exact 7-day plan</caption>
+          <caption>Europe 7-day eSIM comparison — checked 2026-12-29 06:30 KST (2026-12-28 21:30 UTC) · USD list price, 1 eSIM, 1 traveler, before promo codes · official provider store pages (baseline_usage_days: 7) · all three providers sell an exact 7-day plan · Trap / Catch column flags caps, throttles, hotspot limits and refund traps</caption>
           <thead>
             <tr>
               <th scope="col">Product·Provider<br><span class="th-sub">Ranked by 7-day price</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">Cap, throttle, hotspot &amp; refund catch</span></th>
               <th scope="col">7-Day Price (USD)<br><span class="th-sub">List price · no promo code</span></th>
               <th scope="col">Data Model<br><span class="th-sub">total_cap / daily_cap / unlimited_throttled / unlimited</span></th>
               <th scope="col">High-Speed Data<br><span class="th-sub">Full-speed allowance</span></th>
@@ -1068,6 +1149,13 @@
                 <span class="prod-brand">Airalo</span>
                 <span class="prod-name">Eurolink — Unlimited, 7 days</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>5 GB/day is the smaller published daily allowance here (Saily 7 GB/day), then 1 Mbps until the 24-hour reset</li>
+                  <li>The 41-country list excludes Andorra, San Marino and Moldova; extended usage (over 91 days) in Turkey is restricted under local legislation</li>
+                  <li>The 14-day withdrawal right ends when the eSIM is activated; the first day's clock starts at activation, not local midnight</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$25.00</span>
                 <span class="price-sub">7-day Unlimited · list price, no promo code · fixed 3 GB / 7 days $9.00</span>
@@ -1090,6 +1178,13 @@
                 <span class="prod-brand">Yesim</span>
                 <span class="prod-name">Europe &amp; UK — Unlimited, 7 days</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>5–10 Mbps is a hard ceiling for the whole plan (no full-speed burst)</li>
+                  <li>Europe &amp; UK only (33 countries) — Turkey, Ukraine and much of the Western Balkans are not included</li>
+                  <li>Installing the eSIM removes the refund path; operator names outside Austria are <span class="nd">Not disclosed</span></li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$26.95</span>
                 <span class="price-sub">7-day Unlimited · $3.85/day · list price, no promo code · 10% off for 2+ eSIMs · fixed 1 GB / 30 days $2.75</span>
@@ -1112,6 +1207,13 @@
                 <span class="prod-brand">Saily</span>
                 <span class="prod-name">Europe — Unlimited, 7 days</span>
               </th>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>After 7 GB in a day the speed drops to about 1 Mbps until the daily reset — a fixed time for this regional plan, not necessarily local midnight</li>
+                  <li>Only example networks are named — per-country operators <span class="nd">Not disclosed</span></li>
+                  <li>The 41-destination list omits Bosnia and Herzegovina, Georgia and North Macedonia; calls and SMS need a separately purchased phone-number plan</li>
+                </ul>
+              </td>
               <td>
                 <span class="price-main">$26.99</span>
                 <span class="price-sub">7-day Unlimited · list price, no promo code · 3% back in Saily credits · fixed 1 GB / 7 days $4.99</span>
@@ -1130,7 +1232,7 @@
           </tbody>
         </table>
       </div>
-      <p class="table-note">Data model values: total_cap / daily_cap / unlimited_throttled / unlimited — all three unlimited plans in this table are unlimited_throttled. “Not confirmed” means the provider's official page did not publish the figure at check time (for example Saily's country-by-country network list, Yesim's operator names outside Austria, and checkout taxes for Yesim and Saily). All three providers sell an exact 7-day plan, so no substitution is needed; coverage counts come from each provider's own list (Airalo: 41 countries and networks; Saily: 41 destinations; Yesim: 33 countries, Europe &amp; UK). Fixed-data alternatives can be cheaper for light data use: Saily 1 GB / 7 days $4.99, Airalo 3 GB / 7 days $9.00, Yesim 1 GB / 30 days $2.75. Prices are USD list prices before promo codes.</p>
+      <p class="table-note">Data model values: total_cap / daily_cap / unlimited_throttled / unlimited — all three unlimited plans in this table are unlimited_throttled. “Not confirmed” means the provider's official page did not publish the figure at check time (for example Saily's country-by-country network list, Yesim's operator names outside Austria, and checkout taxes for Yesim and Saily). All three providers sell an exact 7-day plan, so no substitution is needed; coverage counts come from each provider's own list (Airalo: 41 countries and networks; Saily: 41 destinations; Yesim: 33 countries, Europe &amp; UK). Fixed-data alternatives can be cheaper for light data use: Saily 1 GB / 7 days $4.99, Airalo 3 GB / 7 days $9.00, Yesim 1 GB / 30 days $2.75. Prices are USD list prices before promo codes. The Trap / Catch column gathers each plan's catch at a glance; “Not disclosed” there is the same as “Not confirmed” here.</p>
     </section>
 
     <!-- 04. Provider details -->
