@@ -2593,7 +2593,10 @@ def extract_page(path, locale="ko"):
     if locale == "en":
         # 영문 가이드는 별도 영문 카테고리로 묶습니다(한국어 카테고리 허브 목록에는 넣지 않음).
         # AI 툴 가이드(data-tool CTA)는 "AI & SaaS Tools", 여행 가이드는 "Travel & Tickets".
-        category = EN_AI_CATEGORY if 'data-tool=' in html else EN_CATEGORY
+        # 여행 가이드 CTA는 관례상 data-product 를 붙이므로, data-product 가 있으면 여행으로 봅니다.
+        # (en-global-esim-30-days 가 CTA의 data-tool 때문에 AI로 잘못 분류됐던 건 12/29 CTA를 data-product 로 정규화해 해결)
+        is_ai_tool = 'data-tool=' in html and 'data-product=' not in html
+        category = EN_AI_CATEGORY if is_ai_tool else EN_CATEGORY
     else:
         category = classify_category(disclosure, title, chips_text, page_id)
 
