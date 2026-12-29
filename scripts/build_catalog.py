@@ -4170,7 +4170,7 @@ def _sync_stats_about(st):
     text = path.read_text(encoding="utf-8")
     orig = text
     text = re.sub(
-        r"— \d{4}년 \d{1,2}월 \d{1,2}일 기준 <strong>비교 가이드 \d+개, 제품·옵션 \d+건</strong>",
+        r"— \d{4}년 \d{1,2}월 \d{1,2}일 기준 <strong>비교 가이드 \d+개(?:\(한국어 \d+ · 영문 \d+\))?, 제품·옵션 \d+건</strong>",
         lambda m: (
             f"— {st['latest_date_ko']} 기준 <strong>비교 가이드 {st['total_guides']}개"
             f"(한국어 {st['ko_guides']} · 영문 {st['en_guides']}), 제품·옵션 {st['total_products']}건</strong>"
@@ -4178,7 +4178,7 @@ def _sync_stats_about(st):
         text, count=1,
     )
     text = re.sub(
-        r"<caption>\d{4}년 \d{1,2}월 \d{1,2}일 기준 · 비교 가이드 \d+개</caption>",
+        r"<caption>\d{4}년 \d{1,2}월 \d{1,2}일 기준 · 비교 가이드 \d+개(?:\(한국어 \d+ · 영문 \d+\))?</caption>",
         lambda m: (
             f"<caption>{st['latest_date_ko']} 기준 · 비교 가이드 {st['total_guides']}개"
             f"(한국어 {st['ko_guides']} · 영문 {st['en_guides']})</caption>"
@@ -4299,7 +4299,7 @@ def _sync_stats_media_kit(st):
         text, count=1,
     )
     text = re.sub(
-        r"\d{4}년 \d{1,2}월 \d{1,2}일 기준 (생활·가전, 여행 티켓·투어,\s*여행 호텔·숙소, AI·SaaS 툴을 <strong>)\d+(개 가이드·)\d+(개 제품·옵션</strong>으로)",
+        r"\d{4}년 \d{1,2}월 \d{1,2}일 기준 (생활·가전, 여행 티켓·투어,\s*여행 호텔·숙소, AI·SaaS 툴(?:을|, 영문 가이드를) <strong>)\d+(개 가이드·)\d+(개 제품·옵션</strong>으로)",
         lambda m: (
             f"{st['latest_date_ko']} 기준 {m.group(1).replace('AI·SaaS 툴을', 'AI·SaaS 툴, 영문 가이드를')}"
             f"{st['total_guides']}{m.group(2)}{st['total_products']}{m.group(3)}"
@@ -4307,7 +4307,7 @@ def _sync_stats_media_kit(st):
         text, count=1,
     )
     text = re.sub(
-        r"As of [A-Z][a-z]+ \d{1,2}, \d{4}, it publishes <strong>\d+ comparison guides covering \d+ products and options</strong>",
+        r"As of [A-Z][a-z]+ \d{1,2}, \d{4}, it publishes <strong>\d+ comparison guides(?: \(\d+ Korean, \d+ English\))? covering \d+ products and options</strong>",
         lambda m: (
             f"As of {st['latest_date_en']}, it publishes <strong>{st['total_guides']} comparison guides "
             f"({st['ko_guides']} Korean, {st['en_guides']} English) covering {st['total_products']} products and options</strong>"
