@@ -2,10 +2,11 @@
 // 데이터 소스: https://a2alabs.dev/feeds/catalog.json (매 요청 fetch, cf.cacheTtl 300s)
 // 1.1.0: list_guides locale 필터·compact(기본) / search_products AND 검색·한영 동의어 / MCP 링크 mcp- 추적(sub_id·trip_sub1)
 // 1.1.1: search_products 검색 정밀화(슬러그 가중치 8·제목 5, 검색어별 최소 점수 5 — highlights·verdict 부수 언급만으로는 매치 안 함) / list_guides 전체·필터 건수 분리 / get_guide 없는 id → 도구 레벨 isError:true
+// 1.1.2: search_products 검색어에서 추천·가격·요금·비교·후기 같은 일반어(노이즈)·한글 조사 제거(전부 일반어면 원문 유지) / 메이크↔make·오푸스클립↔opusclip 등 한글 음차 동의어 추가 / 한글 3글자 이상 복합어 부분 일치(가중치 60%) 허용
 
 const CATALOG_URL = "https://a2alabs.dev/feeds/catalog.json";
 const SERVER_NAME = "bigyo-guide-mcp";
-const SERVER_VERSION = "1.1.1";
+const SERVER_VERSION = "1.1.2";
 const DEFAULT_PROTOCOL = "2025-03-26";
 const SITE_URL = "https://a2alabs.dev/";
 const MCP_TRACK_PREFIX = "mcp-";
@@ -48,7 +49,7 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        query: { type: "string", description: "검색 키워드 (필수). 예: 전자레인지, 오사카 호텔, 일본 유심, 에어프라이어. 모든 단어가 포함된 상품만 반환(AND)." },
+        query: { type: "string", description: "검색 키워드 (필수). 예: 전자레인지, 오사카 호텔, 일본 유심, 에어프라이어. '추천·가격·요금·후기·비교' 같은 일반어는 무시하고 검색하며, 모든 단어가 포함된 상품만 반환(AND)." },
         limit: { type: "number", description: "최대 반환 개수 (기본 5, 최대 20).", default: 5 },
         locale: {
           type: "string",
@@ -154,8 +155,23 @@ const SYNONYM_GROUPS = [
   ["말레이시아", "malaysia"],
   ["쿠알라룸푸르", "kuala lumpur", "kualalumpur"],
   ["런던", "london"],
-  ["영국", "united kingdom"]
+  ["영국", "united kingdom"],
+  ["메이크", "메이크닷컴", "make", "make.com"],
+  ["오푸스클립", "옵스클립", "opusclip", "opus clip"],
+  ["재피어", "잽어", "zapier"],
+  ["엔에잇엔", "n8n"],
+  ["캡컷", "capcut"],
+  ["비자드", "vizard"],
+  ["투쇼트", "2short", "2short.ai"]
 ];
+
+// 검색 의도만 나타내고 상품 자체를 특정하지 않는 일반어(노이즈). 검색어에서 빼고 매칭합니다.
+// 예: '온풍기 추천' → '온풍기', 'Make 요금' → 'make'
+const KO_STOPWORDS = ["추천", "가격", "요금제", "요금", "비교", "후기", "리뷰", "정리", "가이드", "최저가", "할인", "종류", "순위", "구매", "구입", "비용", "알려줘", "찾아줘", "추천해줘", "보여줘", "골라줘"];
+const EN_STOPWORDS = ["best", "top", "review", "reviews", "price", "prices", "pricing", "cost", "costs", "compare", "comparison", "guide", "guides", "cheap", "cheapest", "recommended", "recommendation", "buy"];
+const STOPWORDS = new Set(KO_STOPWORDS.concat(EN_STOPWORDS));
+// 한글 검색어 끝에 붙은 조사(온풍기를→온풍기, 제주도→제주)를 떼어 낼 때 씁니다(긴 것부터).
+const KO_PARTICLES = ["에서", "으로", "까지", "부터", "처럼", "보다", "에게", "한테", "을", "를", "은", "는", "이", "가", "의", "에", "로", "도", "만", "와", "과"];
 
 function jsonResponse(data, status, extraHeaders) {
   const headers = Object.assign(
@@ -393,14 +409,66 @@ function hasBoundaryMatch(text, needle) {
   }
 }
 
-function termHitScore(text, needle, weight) {
-  if (text.indexOf(needle) === -1) return 0;
-  return hasBoundaryMatch(text, needle) ? weight : 0;
+function isHangulOnly(s) {
+  return /^[가-힣]+$/.test(s);
 }
 
+function termHitScore(text, needle, weight) {
+  if (text.indexOf(needle) === -1) return 0;
+  if (hasBoundaryMatch(text, needle)) return weight;
+  // 한글 복합어(예: '무선가습기' 속 '가습기')는 3글자 이상일 때만 부분 일치로 인정(가중치 60%).
+  // '사파리' 속 '파리'(2글자), 'Yesim' 속 'esim'(영문) 같은 우연 일치는 제외합니다.
+  if (needle.length >= 3 && isHangulOnly(needle)) return weight * 0.6;
+  return 0;
+}
+
+// 검색어 토큰화 + 일반어(노이즈) 제거. 전부 일반어라 남는 토큰이 없으면 원문 토큰을 그대로 씁니다.
 function tokenizeQuery(query) {
   const cleaned = String(query || "").toLowerCase().replace(/[?!.,;:'"()\[\]{}]/g, " ");
-  return cleaned.split(/\s+/).filter(Boolean);
+  const raw = cleaned.split(/\s+/).filter(Boolean);
+  const terms = [];
+  const removed = [];
+  for (const t of raw) {
+    let core = t;
+    let dropped = false;
+    if (STOPWORDS.has(core)) {
+      dropped = true;
+    } else if (isHangulOnly(core)) {
+      // 끝에 붙은 조사를 먼저 떼어 냅니다(예: 온풍기를 → 온풍기, 최저가를 → 최저가).
+      for (const pt of KO_PARTICLES) {
+        if (core.length - pt.length >= 2 && core.endsWith(pt)) {
+          core = core.slice(0, core.length - pt.length);
+          break;
+        }
+      }
+      if (STOPWORDS.has(core)) dropped = true;
+      // 붙여 쓴 한글 일반어(예: 온풍기추천 → 온풍기)는 뒤에서부터 떼어 냅니다.
+      let changed = true;
+      while (changed) {
+        changed = false;
+        for (const sw of KO_STOPWORDS) {
+          if (core.length - sw.length >= 2 && core.endsWith(sw)) {
+            core = core.slice(0, core.length - sw.length);
+            removed.push(sw);
+            changed = true;
+            break;
+          }
+        }
+      }
+      if (STOPWORDS.has(core)) dropped = true;
+    }
+    if (dropped) {
+      removed.push(t);
+      continue;
+    }
+    if (core && terms.indexOf(core) === -1) terms.push(core);
+  }
+  if (terms.length === 0) {
+    const fallback = [];
+    for (const t of raw) if (fallback.indexOf(t) === -1) fallback.push(t);
+    return { terms: fallback, removed: [], fallback: true };
+  }
+  return { terms: terms, removed: removed, fallback: false };
 }
 
 function runSearchProducts(args, catalog) {
@@ -413,7 +481,8 @@ function runSearchProducts(args, catalog) {
   limit = Math.min(20, Math.floor(limit));
   const locale = normalizeLocale(args && args.locale);
 
-  const terms = tokenizeQuery(query);
+  const tokenized = tokenizeQuery(query);
+  const terms = tokenized.terms;
   const expanded = terms.map(function (t) { return { term: t, alternatives: expandTerm(t) }; });
   const wholeQuery = terms.join(" ");
   const items = locale
@@ -475,6 +544,8 @@ function runSearchProducts(args, catalog) {
     query_terms: expanded.map(function (t) {
       return t.alternatives.length > 1 ? { term: t.term, expanded_with: t.alternatives } : t.term;
     }),
+    stopwords_removed: tokenized.removed,
+    stopwords_fallback: tokenized.fallback,
     total_matches: scored.length,
     catalog_updated_at: catalog.updated_at,
     results: top.map(function (r) { return flattenProductProduct(r.item, r.product); }),
