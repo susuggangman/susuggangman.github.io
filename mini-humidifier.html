@@ -799,6 +799,12 @@
     #compare th:nth-child(2), #compare td:nth-child(2) { min-width: 150px; }
     #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 152px; }
     #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 235px; }
+    /* 넓은 화면(≥1220px)에서는 7열 비교표가 가로 스크롤 없이 한 번에 보이도록 비교표 래퍼를 살짝 넓힙니다 */
+    @media (max-width: 1219px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1220px) {
+      #compare .table-wrap { width: min(1240px, calc(100vw - 40px)); margin-left: calc(50% - min(1240px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
     ul.plain.catch li::before { background: #b45309; }
     /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
     .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
