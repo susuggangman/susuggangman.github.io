@@ -181,6 +181,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 2B 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1440px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 235px; }
+    @media (max-width: 1479px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1480px) {
+      #compare .table-wrap { width: min(1500px, calc(100vw - 40px)); margin-left: calc(50% - min(1500px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <!-- Schema.org: Article + Organization -->
@@ -197,7 +227,7 @@
     },
     "inLanguage": "ko",
     "datePublished": "2026-12-25T09:04:24+09:00",
-    "dateModified": "2026-12-25",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Organization",
       "name": "비교 가이드 (A2A Labs)",
@@ -936,8 +966,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 타이베이역·시먼딩 호텔, 어떤 곳을 골라야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">최저가 완화 대형, 타이베이역 도보 고층 뷰, 북문 감성 스마트 객실, 시먼딩 최고 평점 신축 — 위치와 창문·환불 조건부터 고르세요. 2026년 12월 25일 07시 10분 기준 성인 2명·1박·세금 포함 최저가입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-25 07:10 기준</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">최저가·완화 대형</span>
+            <p class="qa-pick"><strong>시저 메트로 타이베이</strong> <span class="qa-price">평일 115,694원 · 주말 219,677원</span></p>
+            <p>둘 다 클룩 최저(4곳 중 최저·무료취소) · 용산사역 도보 3분·완화역 병설 · 745실 30층 · 슈페리어 26㎡.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 야외 수영장 1~2월 미운영(겨울 여행은 불가) · 시먼딩까지 도보 20분 이상(1정거장) · 보증금 표기 상이(트립 없음·클룩 TWD 1,000) · 5성급은 트립·마이리얼트립 표기(클룩 4성).</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">타이베이역 도보 고층 뷰</span>
+            <p class="qa-pick"><strong>로더스 플러스 호텔 타이페이 스테이션</strong> <span class="qa-price">평일 122,541원 · 주말 245,281원</span></p>
+            <p>평일 마이리얼트립·주말 KKday 최저 · 타이베이역 도보 6분 · 24~35층 고층 뷰 · 128실 · 무료취소 기본.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최저가는 4사 모두 ‘창문 없음’ 스탠다드 더블룸 15㎡ · 로비가 4층이라 캐리어 이동 주의 · 피트니스·수영장 없음 · 조식은 패키지 옵션.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">북문 감성 스마트 4성</span>
+            <p class="qa-pick"><strong>시티즌엠 타이베이 노스 게이트</strong> <span class="qa-price">평일 164,052원 · 주말 226,548원</span></p>
+            <p>둘 다 트립닷컴 최저 · 북문역 도보 4분·타이베이역 700m · 265실 26층 · 15㎡ 스마트 룸 · 24시간 canteenM.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 객실 15㎡로 4곳 중 가장 좁음 · 최저가 객실은 ‘열리지 않는 창문’ 노뷰일 수 있음 · 셀프 체크인·아이패드 제어 · 피트니스·수영장 없음.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">시먼딩 최고 평점·신축</span>
+            <p class="qa-pick"><strong>솔라리아 니시테츠 호텔 타이베이 시먼</strong> <span class="qa-price">평일 194,176원 · 주말 376,741원</span></p>
+            <p>둘 다 트립닷컴 최저 · 시먼역 도보 4분·시먼딩 바로 앞 · 2023년 개관 298실 · 스탠다드 21㎡ · 평점 4.9/5.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 주말 요금이 평일의 약 1.9배·주말 4사 최고가 · 최저가 4사 모두 환불 불가 · 일회용품 미제공 · 조식 성인 요금 표기 상이(TWD 650~980).</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4곳 핵심 수치 — 2026년 12월 25일 07시 10분 기준 (성인 2명·1박·세금 포함 최저가)</caption>
+            <thead>
+              <tr>
+                <th scope="col">호텔</th>
+                <th scope="col">최저가 (평일 · 주말)</th>
+                <th scope="col">평점 · 후기</th>
+                <th scope="col">조식 · 취소 조건</th>
+                <th scope="col">위치 · 객실</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">시저 메트로 타이베이</th>
+                <td><span class="price-main">115,694원 · 219,677원</span><br><span class="price-sub">클룩</span></td>
+                <td>★4.7 · 2K+건<br><span class="price-sub">클룩 · 트립 8.8/10·6,643건</span></td>
+                <td>룸 온리·무료취소 1/7·1/9 21:59 전</td>
+                <td>용산사역 도보 3분·완화역 병설 · 슈페리어 26㎡ · 야외 수영장(1~2월 휴장)</td>
+              </tr>
+              <tr>
+                <th scope="row">로더스 플러스 호텔 타이페이 스테이션</th>
+                <td><span class="price-main">122,541원 · 245,281원</span><br><span class="price-sub">마이리얼트립 · KKday</span></td>
+                <td>★4.6 · 624건<br><span class="price-sub">클룩 · 트립 8.9/10·468건</span></td>
+                <td>룸 온리·무료취소 1/11 01:00·1/13 00:00 전</td>
+                <td>타이베이역 도보 6분 · 스탠다드 15㎡(창문 없음)</td>
+              </tr>
+              <tr>
+                <th scope="row">시티즌엠 타이베이 노스 게이트</th>
+                <td><span class="price-main">164,052원 · 226,548원</span><br><span class="price-sub">트립닷컴</span></td>
+                <td>★4.8 · 1K+건<br><span class="price-sub">클룩 · 트립 9.1/10·168건</span></td>
+                <td>룸 온리·무료취소 1/12·1/15 23:59 전</td>
+                <td>북문역 도보 4분 · 15㎡ 스마트 룸</td>
+              </tr>
+              <tr>
+                <th scope="row">솔라리아 니시테츠 호텔 타이베이 시먼</th>
+                <td><span class="price-main">194,176원 · 376,741원</span><br><span class="price-sub">트립닷컴</span></td>
+                <td>★4.9 · 2K+건<br><span class="price-sub">클룩 · 트립 9.4/10·1,743건</span></td>
+                <td>룸 온리·환불 불가(무료취소 최저 231,396·446,485원)</td>
+                <td>시먼역 도보 4분·시먼딩 앞 · 2023년 개관 298실 · 21㎡</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 2026년 12월 25일 07시 10분 기준 성인 2명·1박·세금 포함 최저가(조식 포함 여부 표기)이며, 평일은 2027-01-14(목)·주말은 2027-01-16(토) 체크인 기준입니다. 시저 메트로 보증금은 트립닷컴 ‘없음’·클룩 ‘1박 TWD 1,000’으로 표기가 상이하고, 솔라리아 조식 요금도 클룩·KKday TWD 650~트립 TWD 980으로 표기가 갈립니다(원문 표기 그대로). 원문에 없는 스펙·수치는 ‘표기 없음’으로 두었고, 객실 면적·평점·조식·환불 조건은 각 판매처·호텔 표기 기준이며 직접 실측하지 않았습니다. 이 페이지는 특정 업체의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 적었습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1025,7 +1135,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴·KKday 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 25일 07시 10분 기준 타이베이 인기 호텔 4곳 4사 비교표 (성인 2명·1박·세금 포함, 체크인 평일 2027-01-14 / 주말 2027-01-16)</caption>
+          <caption>2026년 12월 25일 07시 10분 기준 타이베이 인기 호텔 4곳 4사 비교표 (성인 2명·1박·세금 포함, 체크인 평일 2027-01-14 / 주말 2027-01-16 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">호텔</th>
@@ -1035,6 +1145,7 @@
               <th scope="col">KKday<br><span class="th-sub">평일·주말 1박 · 무료취소</span></th>
               <th scope="col">접근성 · 객실 · 조식 · 체크인/아웃</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1134,6 +1245,14 @@
                     <li>조식 2인 포함도 평일 16만원대~로 4곳 중 가장 저렴</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>야외 수영장은 매년 1~2월 미운영(겨울 여행은 수영장 불가)</li>
+                  <li>시먼딩까지 도보 20분 이상(1정거장) · 완화구 야간 분위기·열차 소음 언급</li>
+                  <li>보증금 표기 상이(트립 없음·클룩 TWD 1,000) · 5성급은 트립·마이리얼트립 표기(클룩 4성)</li>
+                  <li>평일 4사 가격이 115,694~121,020원으로 5,000원 안쪽 차이 · 일부 청결·직원 응대 지적</li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th scope="row" class="prod">
@@ -1229,6 +1348,14 @@
                     <li>평일 12만원대 무료취소 요금으로 타이베이역 근처 고층 뷰를 원할 때</li>
                     <li>시먼딩까지 도보(300m)로 오갈 수 있는 위치</li>
                     <li>창문 있는 슈페리어 더블룸은 평일 148,470원(KKday)~부터</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>최저가는 4사 모두 ‘창문 없음’ 스탠다드 더블룸 15㎡</li>
+                  <li>로비가 4층이라 캐리어 이동 주의 · 엑스트라 베드·유아용 침대 불가</li>
+                  <li>피트니스·수영장 없음 · 조식은 패키지 옵션(별도) · 세탁실 유료</li>
+                  <li>클룩 평일 최저 134,952원은 4사 중 가장 비쌈 · 반려동물 불가</li>
                 </ul>
               </td>
             </tr>
@@ -1328,6 +1455,14 @@
                     <li>15㎡ 좁은 객실과 셀프 체크인은 감수</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>객실 15㎡로 4곳 중 가장 좁음</li>
+                  <li>최저가 객실은 ‘열리지 않는 창문’ 노뷰일 수 있음</li>
+                  <li>셀프 체크인·아이패드 제어 · 엑스트라 베드·유아용 침대 불가</li>
+                  <li>피트니스·수영장 없음 · 만 18세 이상 체크인 · 일회용품 미제공</li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th scope="row" class="prod">
@@ -1423,6 +1558,14 @@
                     <li>2인 여행에서 21~24㎡ 객실과 일본식 조식(별도)을 원할 때</li>
                     <li>평일 19만원대 — 주말은 약 2배(376,741원)로 뛰므로 다른 3곳과 비교 필요</li>
                     <li>수영장·큰 라운지 없이 도심형 실속을 원할 때</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>주말 요금이 평일의 약 1.9배(194,176→376,741원)·주말 4사 최고가</li>
+                  <li>최저가 4사 모두 환불 불가(무료취소 최저 트립 평일 231,396원·주말 446,485원)</li>
+                  <li>일회용품 미제공 · 수영장 없음 · 좁은 21㎡·헬스장 장비 적음</li>
+                  <li>조식 성인 요금 표기 상이(TWD 650~980) · 엑스트라 베드 불가</li>
                 </ul>
               </td>
             </tr>

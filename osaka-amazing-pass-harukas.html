@@ -179,7 +179,7 @@
     },
     "inLanguage": "ko",
     "datePublished": "2026-12-22T07:21:00+09:00",
-    "dateModified": "2026-12-24",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Organization",
       "name": "비교 가이드 (A2A Labs)",
@@ -903,6 +903,37 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 2A 보강: 비교표 ‘구매 전 함정 · 주의’ 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1700px; }
+    #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 235px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 210px; }
+    @media (max-width: 1739px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1740px) {
+      #compare .table-wrap { width: min(1760px, calc(100vw - 40px)); margin-left: calc(50% - min(1760px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 820px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -947,8 +978,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 오사카 패스·전망대 티켓, 어떤 걸 골라야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">오사카 시내 하루 종일, 야경·전망대만, 명소 3곳 선택, 교토·고베 당일치기 — 일정부터 고르세요. 가격은 2026년 12월 24일 18시 기준(마이리얼트립·클룩·트립닷컴 12월 22일 07시, KKday 12월 24일 18시) 성인 1인 최저가입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-24 18시 기준 (성인 1인)</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">오사카 시내 하루 종일</span>
+            <p class="qa-pick"><strong>오사카 주유패스 1일권</strong> <span class="qa-price">28,178원 (트립닷컴·KKday)</span></p>
+            <p>지하철·시티버스·사철 오사카 시내 구간 무제한 + 약 40개 명소 1회 무료 · 공식가 3,500엔 · 마이리얼트립 28,180원·클룩 28,200원 · 4사 최대 차 22원.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 0:00~2:59에 ‘사용 시작’을 누르면 당일 3:00 만료 · 2일권은 연속 2일·같은 시설 1회만 · 연말 휴관·휴항 시설 있음.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">야경·전망대만</span>
+            <p class="qa-pick"><strong>아베노 하루카스 300 전망대</strong> <span class="qa-price">성인 13,600원 (클룩)</span></p>
+            <p>지상 300m 60층 전망대 · 운영 09:00~22:00(입장 마감 21:30) · 16층에서 QR 교환 후 입장 · 180일 유효 · 트립닷컴 13,879원·KKday 16,371원·마이리얼트립 17,000원.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 마이리얼트립 목록 ‘7,000원~’은 유아동(6~14세) 시작가, 성인은 17,000원 · KKday ‘4,134원~’은 헬기장 입장권 시작가.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">명소 3곳 골라 쓰기</span>
+            <p class="qa-pick"><strong>간사이 조이 패스 (3개 시설)</strong> <span class="qa-price">18,555원 (트립닷컴)</span></p>
+            <p>하루카스 300·우메다 공중정원·소라니와 온천·도톤보리 리버크루즈 등 3곳 선택 · 270일 내 개시 후 7일 · 클룩 18,600원·마이리얼트립 19,582원·KKday 37,208원.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최저가 3사 모두 취소 불가 · 무료 취소는 클룩 34,800원·KKday 37,208원 · 일본 시민 구매·사용 불가(여권).</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">교토·고베 당일치기</span>
+            <p class="qa-pick"><strong>한큐 투어리스트 패스 1일권</strong> <span class="qa-price">10,500원 (클룩)</span></p>
+            <p>한큐 전 노선(고베 고속선 제외) 1일 무제한 · 우메다↔교토 가와라마치·아라시야마·고베·다카라즈카 · QR 개찰 · 마이리얼트립 10,597원·트립닷컴 10,721원·KKday 10,749원.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최대 4명까지 한 번에 구매·함께 이용(분리 불가) · 특급 좌석 지정 ‘PRiVACE’ 500엔 별도 · 구매일로부터 3개월 내 사용.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4종 핵심 수치 — 2026년 12월 24일 18시 기준 (마이리얼트립·클룩·트립닷컴 12월 22일 07시, KKday 12월 24일 18시)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상품</th>
+                <th scope="col">최저가 · 최저 플랫폼</th>
+                <th scope="col">4사 가격(성인)</th>
+                <th scope="col">유효기간 · 포함</th>
+                <th scope="col">취소 조건</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">오사카 주유패스 1일권</th>
+                <td><span class="price-main">28,178원</span><span class="price-sub">트립닷컴·KKday</span></td>
+                <td>28,178~28,200원 (차 22원)</td>
+                <td>디지털권 전용 · 공식가 3,500엔</td>
+                <td>사용 전·유효기간 내 무료 취소</td>
+              </tr>
+              <tr>
+                <th scope="row">아베노 하루카스 300 전망대</th>
+                <td><span class="price-main">13,600원</span><span class="price-sub">클룩</span></td>
+                <td>13,600~17,000원</td>
+                <td>09:00~22:00 · 16층 QR 교환</td>
+                <td>클룩 교환 전 무료 · KKday 60일</td>
+              </tr>
+              <tr>
+                <th scope="row">간사이 조이 패스 (3개 시설)</th>
+                <td><span class="price-main">18,555원</span><span class="price-sub">트립닷컴</span></td>
+                <td>18,555~37,208원</td>
+                <td>270일 내 개시 후 7일 · 3곳</td>
+                <td>최저 3사 취소 불가 · KKday 37,208원 무료</td>
+              </tr>
+              <tr>
+                <th scope="row">한큐 투어리스트 패스 1일권</th>
+                <td><span class="price-main">10,500원</span><span class="price-sub">클룩</span></td>
+                <td>10,500~10,749원</td>
+                <td>한큐 전 노선 1일 · 3개월 내</td>
+                <td>클룩 교환 전 무료 · 트립 23:59까지</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 성인 1인·상품 옵션 기준 최저가이며, 2026년 12월 24일 18시 기준(마이리얼트립·클룩·트립닷컴은 12월 22일 07시, KKday는 12월 24일 18시 조회)입니다. 직접 예약·실측하지 않았습니다. 목록의 ‘7,000원~’·‘4,134원~’처럼 성인·전망대 입장권이 아닌 시작가와 원문에 없는 수수료·재고는 ‘표기 없음’·‘미확인’으로 두었습니다. 이 페이지는 특정 플랫폼의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 있습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1043,7 +1154,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴·KKday 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 24일 18시 기준 오사카 패스·전망대 4종 4사 비교표 (성인 1인, 상품 옵션 기준 최저가 · 3사 12월 22일 07시, KKday 12월 24일 18시)</caption>
+          <caption>2026년 12월 24일 18시 기준 오사카 패스·전망대 4종 4사 비교표 (성인 1인, 상품 옵션 기준 최저가 · 3사 12월 22일 07시, KKday 12월 24일 18시 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">상품</th>
@@ -1052,6 +1163,7 @@
               <th scope="col">트립닷컴<br><span class="th-sub">판매가 · 평점 · 취소</span></th>
               <th scope="col">KKday<br><span class="th-sub">판매가 · 평점 · 취소</span></th>
               <th scope="col">포함 · 불포함 · 유효기간</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">결제 전 확인할 조건·단점</span></th>
               <th scope="col">이런 분께</th>
             </tr>
           </thead>
@@ -1129,6 +1241,14 @@
                   <li>공식가 1일권 3,500엔(2일권 5,000엔) · 2일권은 연속 2일·메트로 중심</li>
                   <li>불포함: JR 전 노선, 난카이 라피트 등 특급 추가요금, 오사카 시외 구간</li>
                   <li>디지털권 전용(실물권 교환 불가) · 1일 = 오전 3:00~다음 날 2:59 · 난카이 간사이공항역에서는 사용 시작 불가</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>4사 가격 사실상 동일(28,178~28,200원, 최대 차 22원) — 쿠폰·포인트로 선택</li>
+                  <li>0:00~2:59에 ‘사용 시작’을 누르면 당일 3:00 만료(하루 = 03:00~다음 날 02:59)</li>
+                  <li>2일권은 연속 2일만 · 같은 시설은 2일권도 1회만 입장</li>
+                  <li>연말 휴관·휴항 시설 있음(오사카성 천수각 12/28~1/1 등) · KKday 2매 한 주문은 동시 활성화</li>
                 </ul>
               </td>
               <td>
@@ -1217,6 +1337,14 @@
                 </ul>
               </td>
               <td>
+                <ul class="plain catch">
+                  <li>마이리얼트립 목록 ‘7,000원~’은 유아동(6~14세) 시작가 — 성인은 17,000원</li>
+                  <li>KKday 상단 ‘4,134원~’은 헬기장 입장권 시작가(전망대 성인 16,371원)</li>
+                  <li>재입장 불가 · 16층에서 QR/실물 티켓 교환</li>
+                  <li>트립닷컴은 조건부 취소 · KKday는 예약 확정 후 60일 내 미사용 바우처만 무료</li>
+                </ul>
+              </td>
+              <td>
                 <ul class="plain">
                   <li>일몰~야경을 한 번에 보려는 오사카 대표 전망대</li>
                   <li>실내 전망대라 날씨 영향이 적은 곳을 원할 때</li>
@@ -1302,6 +1430,14 @@
                 </ul>
               </td>
               <td>
+                <ul class="plain catch">
+                  <li>최저가 3사(트립 18,555·클룩 18,600·마이리얼트립 19,582원) 모두 취소 불가</li>
+                  <li>무료 취소는 클룩 3곳 옵션 34,800원 또는 KKday 37,208원 — 최저가와 1.6만~1.9만 원 차이</li>
+                  <li>일본 시민은 구매·사용 불가(여권 제시) · 소라니와 온천 입욕세 150엔 별도 가능</li>
+                  <li>구입일로부터 270일 내 개시 후 7일간 3개 시설 1회씩</li>
+                </ul>
+              </td>
+              <td>
                 <ul class="plain">
                   <li>하루카스 300 + 온천·공중정원·크루즈 중 2곳을 함께 볼 때</li>
                   <li>3곳 정가 합계가 6,000엔을 넘는 조합을 짜는 사람</li>
@@ -1384,6 +1520,14 @@
                   <li>QR 코드 개찰 · 1일 = 오전 3:00~다음 날 2:59 · 최대 4명 함께 이용(분리 불가)</li>
                   <li>불포함: PRiVACE 좌석 지정 500엔, JR·오사카 메트로·버스, 고베 고속선</li>
                   <li>공식가 1,300엔 · 다른 승차권·IC카드와 병용 불가 · 정산기 이용 불가</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>최대 4명까지 한 번에 구매·함께 이용(분리 불가)</li>
+                  <li>특급 좌석 지정 ‘PRiVACE’ 500엔 별도</li>
+                  <li>구매일로부터 3개월 내 사용 · ‘사용 시작’ 03:00~다음 날 02:59 기준</li>
+                  <li>트립닷컴 페이지 안내문 일부가 이전 회계연도(2026-04-30 만료) 기준으로 남음</li>
                 </ul>
               </td>
               <td>

@@ -112,7 +112,7 @@
     },
     {
       "@type": "Question",
-      "name": "'1명도 출발' 상품과 최소 출발 인원은 어떻게 다른가요?",
+      "name": "‘1명도 출발’ 상품과 최소 출발 인원은 어떻게 다른가요?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "투어스토리는 최소 1명·1명도 출발 상품이고, 유투어버스는 마이리얼트립에서 1인 출발확정으로 안내하지만 클룩 약관에는 최소 2인 문구가 함께 있습니다. 라쿠투어는 최소 10명, 와쿠와쿠 1호선은 최소 8명이라 인원이 모이지 않으면 다른 날짜로 변경되거나 전액 환불될 수 있습니다. 1~2명이 짧은 일정으로 확정을 원하면 투어스토리나 유투어버스가 안전합니다."
@@ -172,7 +172,7 @@
     },
     "inLanguage": "ko",
     "datePublished": "2026-12-23T08:17:25+09:00",
-    "dateModified": "2026-12-23",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Organization",
       "name": "비교 가이드 (A2A Labs)",
@@ -888,6 +888,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 2B 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1720px; }
+    #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 235px; }
+    @media (max-width: 1759px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1760px) {
+      #compare .table-wrap { width: min(1780px, calc(100vw - 40px)); margin-left: calc(50% - min(1780px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -932,8 +962,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 후쿠오카 유후인·벳푸·다자이후 버스투어, 어떤 걸 골라야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">후기·첫 여행, 특전·유노하나, 입장료 포함 최저가, 1명 출발확정 — 인원과 일정에 맞춰 고르세요. 가격·조건은 2026년 12월 23일 07시 기준입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-23 07시 기준</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">후기·첫 여행</span>
+            <p class="qa-pick"><strong>라쿠투어 다자이후·유후인·벳푸 일일 버스투어</strong> <span class="qa-price">52,900원</span></p>
+            <p>후기 3,425건(4종 최다)·07:50 최조기 출발·한국어 가이드·우메가에모찌·가마도지옥 입장권·온천 타월 포함. 최소 10명·약 11시간.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 마이리얼트립은 3일 전부터 환불 불가 → 일정이 흔들리면 클룩(24시간 전 전액 환불) · 최소 10명 미달 시 일정 변경·전액 환불 · 유후다케는 차창 관광.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">특전·유노하나</span>
+            <p class="qa-pick"><strong>유투어버스 유후인·벳푸·다자이후 일일 버스투어(11가지 특전)</strong> <span class="qa-price">49,900원</span></p>
+            <p>클룩 ★4.9·이용후기 1.5K건·30K+ 명의 선택 · 가마도지옥 입장권·온천달걀+사이다+타올·유후인 지도·보정사진·유노하나 포함. A 08:50 / B 08:00 출발.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최소 인원 표기 상이(마이리얼트립 1인 출발확정 / 클룩 최소 2인 문구) · 36개월 미만 유아 탑승 불가 · B코스는 유후인에서 12:40 합류.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">입장료 포함 최저가</span>
+            <p class="qa-pick"><strong>와쿠와쿠 1호선 유후인·벳푸·다자이후 일일 버스투어</strong> <span class="qa-price">49,000원</span></p>
+            <p>마이리얼트립·클룩 동일가 · 클룩 ★4.9·후기 514건·8K+ 명의 선택 · 가마도지옥 입장료+족욕수건 포함 · 유후인 10:10 도착 · 18:30 최조기 복귀 · 최소 8명.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최소 8명 미달 시 일정 변경·전액 환불 · 다자이후 17:00 도착이라 상점가가 닫기 시작 · 마이리얼트립은 3일 전부터 환불 불가.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">혼자 여행·1명 출발</span>
+            <p class="qa-pick"><strong>투어스토리 [1명도 출발] 유후인·벳푸·다자이후 투어(B 코스)</strong> <span class="qa-price">48,900원</span></p>
+            <p>클룩 최저(마이리얼트립 54,277원·트립닷컴 57,869원) · 3사 모두 판매하는 유일한 상품 · 최소 1명 즉시 확정 · ★4.9 · 17:30~17:50 복귀.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 가마도지옥 입장권 불포함(현장 성인 500엔) · 중식·여행자 보험 불포함 · 집결지 HEARTS 하카타/중앙우체국 2곳.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4종 핵심 수치 — 2026년 12월 23일 07시 기준 (1인·상품 옵션 최저 표시가)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상품</th>
+                <th scope="col">최저가 (플랫폼)</th>
+                <th scope="col">평점 · 후기</th>
+                <th scope="col">포함 · 특전</th>
+                <th scope="col">최소 인원 · 출발</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">라쿠투어 다자이후·유후인·벳푸</th>
+                <td><span class="price-main">52,900원</span><br><span class="price-sub">마이리얼트립=클룩</span></td>
+                <td>★4.9 · 3,425건<br><span class="price-sub">마이리얼트립</span></td>
+                <td>가마도지옥 입장권·우메가에모찌·온천 타월</td>
+                <td>10명 · 07:30 미팅/07:50 출발</td>
+              </tr>
+              <tr>
+                <th scope="row">유투어버스 (11가지 특전)</th>
+                <td><span class="price-main">49,900원</span><br><span class="price-sub">마이리얼트립=클룩</span></td>
+                <td>★4.9 · 1.5K건<br><span class="price-sub">클룩 · MRT ★4.7</span></td>
+                <td>입장권·온천달걀+사이다+타올·유후인 지도·보정사진</td>
+                <td>1명 출발확정(클룩 최소 2인 문구) · A 08:50/B 08:00</td>
+              </tr>
+              <tr>
+                <th scope="row">와쿠와쿠 1호선</th>
+                <td><span class="price-main">49,000원</span><br><span class="price-sub">마이리얼트립=클룩</span></td>
+                <td>★4.9 · 514건<br><span class="price-sub">클룩 · MRT 247건</span></td>
+                <td>가마도지옥 입장료·족욕수건 포함</td>
+                <td>8명 · 08:25 출발(08:15~08:25 미팅)</td>
+              </tr>
+              <tr>
+                <th scope="row">투어스토리 B 코스</th>
+                <td><span class="price-main">48,900원</span><br><span class="price-sub">클룩 · MRT 54,277원</span></td>
+                <td>★4.9 · 300건<br><span class="price-sub">클룩 · 트립 193건</span></td>
+                <td>왕복 버스·한국어/영어 가이드 (입장권 불포함)</td>
+                <td>1명 즉시확정 · 07:50 HEARTS/08:10 중앙우체국</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 2026년 12월 23일 07시 기준 1인·상품 옵션 최저 표시가(원화)입니다. 트립닷컴은 ‘인기 후쿠오카 투어’ 목록(2026-12-23)에서 라쿠투어·유투어버스·와쿠와쿠 상품이 확인되지 않아 ‘미판매’로 두었고, 상품 페이지에 없는 스펙·수치는 ‘표기 없음’으로 적었습니다. 포함·최소 인원·취소 규정은 각 판매처 표기 기준이며 직접 실측하지 않았습니다. 리뷰 이벤트 할인 옵션·대체 상품은 별도 조건입니다. 이 페이지는 특정 업체의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 적었습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1027,7 +1137,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 23일 07시 기준 후쿠오카 유후인·벳푸·다자이후 일일 버스투어 4종 3사 비교표 (1인, 상품 옵션 최저 표시가)</caption>
+          <caption>2026년 12월 23일 07시 기준 후쿠오카 유후인·벳푸·다자이후 일일 버스투어 4종 3사 비교표 (1인, 상품 옵션 최저 표시가 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">상품</th>
@@ -1036,6 +1146,7 @@
               <th scope="col">트립닷컴<br><span class="th-sub">판매가 · 평점 · 취소</span></th>
               <th scope="col">포함 · 불포함 · 일정</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1099,6 +1210,14 @@
                   <li>모찌·입장권·타월까지 한 번에 챙기고 싶을 때</li>
                   <li>이른 출발로 다자이후를 한적하게 보고 싶을 때</li>
                   <li>일정이 바뀔 수 있으면 마이리얼트립보다 클룩 결제</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>마이리얼트립은 3일 전부터 환불 불가 → 일정이 흔들리면 클룩(24시간 전 전액 환불)</li>
+                  <li>최소 10명 미달 시 일정 변경·전액 환불</li>
+                  <li>유후다케는 차창 관광 · 캐리어·유모차는 사전 문의</li>
+                  <li>4종 중 표시가가 가장 높음(입장료·모찌·타월 포함)</li>
                 </ul>
               </td>
             </tr>
@@ -1165,6 +1284,14 @@
                   <li>일정 변경 가능성이 있으면 클룩 결제(24시간 전 무료)</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>최소 인원 표기 상이(마이리얼트립 1인 출발확정 / 클룩 최소 2인 문구)</li>
+                  <li>36개월 미만 유아 탑승 불가</li>
+                  <li>B코스는 유후인에서 12:40 합류 · 유후다케는 차창 관광</li>
+                  <li>온천달걀+사이다+타올은 2인 1매</li>
+                </ul>
+              </td>
             </tr>
 
             <!-- 3. 와쿠와쿠 1호선 -->
@@ -1227,6 +1354,14 @@
                   <li>유후인에 일찍 도착해 점심·카페를 여유롭게 즐기고 싶을 때</li>
                   <li>저녁 일정이 있어 18:30 복귀가 필요할 때</li>
                   <li>아이와 함께(0~2세 무료)·충전 USB가 필요할 때</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>최소 8명 미달 시 일정 변경·전액 환불</li>
+                  <li>다자이후 17:00 도착 → 상점가가 닫기 시작해 기념품·간식은 도착 즉시 구매</li>
+                  <li>유후다케는 차창 관광</li>
+                  <li>마이리얼트립은 3일 전부터 환불 불가 → 유동적이면 클룩 결제</li>
                 </ul>
               </td>
             </tr>
@@ -1297,6 +1432,14 @@
                   <li>다자이후를 오후 일정으로 보고 싶을 때</li>
                   <li>3사 가격 비교·결제 수단을 고를 때(클룩 최저)</li>
                   <li>가마도지옥 입장권 별도 결제가 괜찮을 때</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>가마도지옥 입장권 불포함(현장 성인 500엔·소인 250엔)</li>
+                  <li>식사·관광지 입장료·여행자 보험 불포함</li>
+                  <li>집결지 HEARTS 버스 스테이션 하카타(하카타역 도보 약 500m) / 중앙우체국 2곳</li>
+                  <li>12/31~1/1 진격의 거인 뮤지엄 휴무·12/27~2027-02-16 삿포로 맥주공장 휴업(코스 A)</li>
                 </ul>
               </td>
             </tr>

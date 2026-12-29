@@ -186,7 +186,7 @@
     },
     "inLanguage": "ko",
     "datePublished": "2026-12-25T09:04:24+09:00",
-    "dateModified": "2026-12-24",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Organization",
       "name": "비교 가이드 (A2A Labs)",
@@ -912,6 +912,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 2B 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1960px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 235px; }
+    @media (max-width: 1999px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 2000px) {
+      #compare .table-wrap { width: min(2020px, calc(100vw - 40px)); margin-left: calc(50% - min(2020px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -956,8 +986,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다. 가격은 같은 등급·같은 조건(한국어 가이드, 입장·식사 조건 명시)으로 맞춘 1인 표시가입니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 가오슝 패스·티켓·투어, 어떤 걸 골라야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">MRT 패스 최저가, 펀패스 등급별 최저가, 한국어 가이드 시티·컨딩 일일투어 — 쓰는 날짜와 등급을 먼저 고르세요. 가격은 2026년 12월 24일 22시 10분 기준입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-24 22:10 기준</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">MRT 패스 최저가</span>
+            <p class="qa-pick"><strong>가오슝 MRT·경전철 1일·2일 QR 패스</strong> <span class="qa-price">1일 7,305원~</span></p>
+            <p>마이리얼트립 1일 최저(클룩 8,100원·KKday 8,092원·트립닷컴 8,086원) · 2일은 트립닷컴 10,512원 최저 · MRT 전 노선+경전철 QR 코드.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 1일권은 첫 사용일 23:59까지(연속 24시간 아님) · 마이리얼트립은 평점 없음(신규 상품) · 사용 전 교환 취소 조건(클룩 6개월·KKday 365일·트립닷컴 180일·마이리얼 6개월) 확인.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">펀패스 최저가</span>
+            <p class="qa-pick"><strong>가오슝 펀패스 (1일 가성비·1일·3일)</strong> <span class="qa-price">1일 가성비 19,002원~</span></p>
+            <p>트립닷컴 세 등급 모두 최저(1일권 29,109원·3일권 52,558원) · 클룩 19,600원·29,300원·52,600원 · 명소 2곳/3곳/5곳+MeNGo 48시간.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 19,002원은 명소 2곳짜리 ‘1일 가성비’ 등급 · 클룩 구형 상품 77162는 2026-12-31 만료(2027년 여행은 129777) · 비대만 국적은 FunPASS 앱이 막히면 웹에서 Google 계정으로 등록.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">시티투어 최저가</span>
+            <p class="qa-pick"><strong>가오슝 시티 일일투어 (한국어 가이드)</strong> <span class="qa-price">31,100원</span></p>
+            <p>클룩 23% 할인(정가 40,400원) · ★4.5·후기 590건 · 월세계·불광산·연지담·미술관·보얼·아이허 · 08:15 미려도역 6번 출구 → 18:10 육합야시장.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 23% 특가는 종료되면 정가 40,400원 · 불광산 불타기념관 화요일 휴관 · 아이허 유람선 NT$150·미술관 NT$90 별도 · 최소 6인(클룩).</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">컨딩투어 최저가</span>
+            <p class="qa-pick"><strong>가오슝 출발 컨딩 일일투어 (한국어 가이드)</strong> <span class="qa-price">31,100원</span></p>
+            <p>클룩 23% 할인 · ★4.5·후기 376건 · 해양생물박물관 2시간50·사도·어롼비·롱판 · 월·목·토만 운행 · 08:15 → 19:00 미려도역 8번 출구.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 한국어 투어는 월·목·토만 운행 · 해양생물박물관 NT$450·어롼비 NT$60 별도 · KKday는 최소 15명(15명 미만 시 영어 안내) · 트립닷컴·KKday 15명 미만 시 영어.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4종 핵심 수치 — 2026년 12월 24일 22시 10분 기준 (1인·같은 등급·조건 옵션)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상품</th>
+                <th scope="col">최저가 (플랫폼)</th>
+                <th scope="col">평점 · 후기</th>
+                <th scope="col">포함 · 별도 비용</th>
+                <th scope="col">운행 · 최소 인원</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">가오슝 MRT·경전철 1일·2일 QR 패스</th>
+                <td><span class="price-main">1일 7,305원~</span><br><span class="price-sub">마이리얼트립 · 2일 트립 10,512원</span></td>
+                <td>마이리얼트립 평점 없음<br><span class="price-sub">트립 ★4.8·102건 · 클룩 ★4.7</span></td>
+                <td>MRT 전 노선+경전철 · 1일 첫 사용일 23:59까지</td>
+                <td>첫차 05:55·막차 24:00 · 즉시확정</td>
+              </tr>
+              <tr>
+                <th scope="row">가오슝 펀패스</th>
+                <td><span class="price-main">1일 가성비 19,002원~</span><br><span class="price-sub">트립닷컴 · 1일 29,109원·3일 52,558원</span></td>
+                <td>★4.1 · 13건<br><span class="price-sub">트립 · 클룩 ★4.6·120건</span></td>
+                <td>1일 가성비 명소 2곳 / 1일 3곳 / 3일 5곳+MeNGo 48시간</td>
+                <td>등급별 상이 · 전 연령 동일가</td>
+              </tr>
+              <tr>
+                <th scope="row">가오슝 시티 일일투어</th>
+                <td><span class="price-main">31,100원</span><br><span class="price-sub">클룩 23% 할인(정가 40,400원)</span></td>
+                <td>★4.5 · 590건<br><span class="price-sub">클룩 · KKday ★4.9·38건</span></td>
+                <td>전용차량·한국어 가이드·보험 · 아이허 유람선 NT$150·미술관 NT$90 별도</td>
+                <td>08:15 → 18:10 · 최소 6인(클룩)</td>
+              </tr>
+              <tr>
+                <th scope="row">가오슝 출발 컨딩 일일투어</th>
+                <td><span class="price-main">31,100원</span><br><span class="price-sub">클룩 23% 할인 · 트립 39,051원</span></td>
+                <td>★4.5 · 376건<br><span class="price-sub">클룩 · 마이리얼트립 ★4.8·17건</span></td>
+                <td>전용차량·한국어 가이드·보험 · 해양생물박물관 NT$450·어롼비 NT$60 별도</td>
+                <td>월·목·토 · 최소 4인(클룩)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 2026년 12월 24일 22시 10분 기준 1인·상품 옵션 표시가(원화)이며, 같은 등급·같은 조건으로 맞춘 가격입니다. 클룩 31,100원은 23% 스페셜 특가(정가 40,400원)로 종료 시 정가로 오릅니다. 별도 입장료·식사·교통비는 비교표 ‘포함·불포함’ 열에 적었고, 원문에 없는 스펙·수치는 ‘표기 없음’으로 두었습니다. 가격·운행일·최소 인원은 판매처 표기 기준이며 직접 실측하지 않았습니다. 이 페이지는 특정 업체의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 적었습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1049,7 +1159,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴·KKday 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 24일 22시 10분 기준 가오슝 패스·티켓·투어 4종 4사 비교표 (1인, 같은 등급·조건 옵션 기준)</caption>
+          <caption>2026년 12월 24일 22시 10분 기준 가오슝 패스·티켓·투어 4종 4사 비교표 (1인, 같은 등급·조건 옵션 기준 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">상품</th>
@@ -1059,6 +1169,7 @@
               <th scope="col">KKday<br><span class="th-sub">1인 가격 · 평점 · 조건</span></th>
               <th scope="col">포함 · 불포함 · 일정</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1141,6 +1252,14 @@
                   <li>구매 후 일정이 밀릴 수 있어 사용기한이 길고 취소가 쉬운 상품(트립닷컴 180일·트립닷컴 무료 취소)</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>1일권은 첫 사용일 23:59까지(연속 24시간 아님) · 새벽 0~05:55에 처음 쓰면 전날로 계산</li>
+                  <li>마이리얼트립은 평점 없음(신규 상품)</li>
+                  <li>사용 전 교환 취소 조건 상이(클룩 6개월·KKday 365일·트립닷컴 180일·마이리얼 6개월)</li>
+                  <li>6세 미만(115cm 이상 증빙) 성인 동반 무료</li>
+                </ul>
+              </td>
             </tr>
             <!-- 2. 가오슝 펀패스 (1일 가성비 · 1일 · 3일) -->
             <tr>
@@ -1219,6 +1338,14 @@
                   <li>하루에 명소 3곳 이상을 돌 계획(1일권 29,109원)</li>
                   <li>2~3일 머물며 페리·YouBike까지 쓸 계획(3일권 52,558원)</li>
                   <li>후기·사용 편의를 중시할 때(클룩 4.6·120건)</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>19,002원은 명소 2곳짜리 ‘1일 가성비’ 등급 · 1일권 29,109원·3일권 52,558원</li>
+                  <li>클룩 구형 ‘가오슝 지하철 펀 패스’(77162)는 2026-12-31 만료 — 2027년은 129777</li>
+                  <li>비대만 국적은 FunPASS 앱 설치·로그인이 막히면 웹에서 Google 계정으로 등록</li>
+                  <li>트립닷컴 후기 13건·★4.1로 표본 적음 · 전 연령 동일가</li>
                 </ul>
               </td>
             </tr>
@@ -1301,6 +1428,14 @@
                   <li>취소 마감이 늦은 상품(클룩 24시간 전 무료 취소)</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>클룩 31,100원은 스페셜 특가 — 종료되면 정가 40,400원</li>
+                  <li>불광산 불타기념관은 매주 화요일 휴관(화요일 투어는 다른 일정으로 대체)</li>
+                  <li>아이허 유람선 NT$150·가오슝 시립미술관 NT$90 별도 · 식사 불포함</li>
+                  <li>최소 6인(클룩)·4명(마이리얼트립·KKday) · 클룩 상품명 ‘가오메이 미술관’과 일정표 불일치</li>
+                </ul>
+              </td>
             </tr>
             <!-- 4. 가오슝 출발 컨딩 일일투어 (한국어 가이드) -->
             <tr>
@@ -1379,6 +1514,14 @@
                   <li>후기·평점이 검증된 상품(마이리얼트립 ★4.8·17건, 트립닷컴 ★4.8·10건)</li>
                   <li>취소 마감이 늦은 상품(클룩 24시간 전 무료 취소)</li>
                   <li>출발 인원이 적어도 되는 곳(클룩·마이리얼트립 4명)</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>한국어 투어는 월·목·토만 운행</li>
+                  <li>해양생물박물관 NT$450·어롼비 공원 NT$60 별도 · 점심 자율 해결</li>
+                  <li>KKday 최소 15명·트립닷컴·KKday 15명 미만 시 영어 안내</li>
+                  <li>롱판 공원은 바람이 강해 모자·치마가 날릴 수 있음</li>
                 </ul>
               </td>
             </tr>

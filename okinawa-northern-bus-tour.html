@@ -172,7 +172,7 @@
     },
     "inLanguage": "ko",
     "datePublished": "2026-12-24T08:14:30+09:00",
-    "dateModified": "2026-12-24",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Organization",
       "name": "비교 가이드 (A2A Labs)",
@@ -888,6 +888,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 2B 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1720px; }
+    #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 235px; }
+    @media (max-width: 1759px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1760px) {
+      #compare .table-wrap { width: min(1780px, calc(100vw - 40px)); margin-left: calc(50% - min(1780px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -932,8 +962,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 오키나와 북부 1일 버스투어, 어떤 걸 골라야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">최저가·이른 출발, 1명 출발확정, 만좌모 입장료 포함, 3사 판매·음성 가이드 — 가이드 방식과 최소 출발 인원부터 고르세요. 가격은 2026년 12월 24일 07시 기준입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-24 07시 기준</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">최저가·이른 출발</span>
+            <p class="qa-pick"><strong>유투어버스 오키나와 북부 1일 버스투어</strong> <span class="qa-price">39,900원</span></p>
+            <p>클룩 초특가(정상가 40,800원) · 마이리얼트립 44,900원 · 08:00 출발·19:00 국제거리 하차 · 츄라우미 수족관 입장권 포함 · 최소 8명·11시간.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최소 8명 미달 시 출발하지 않을 수 있음(구매 후 100% 확정 아님) · 마이리얼트립은 2일 전부터 환불 불가 · 만좌모 100엔 별도 · 36개월 미만 탑승 불가.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">1명 출발·여유 출발</span>
+            <p class="qa-pick"><strong>지노투어 오키나와 북부 1일 버스투어</strong> <span class="qa-price">53,800원</span></p>
+            <p>클룩(마이리얼트립 65,000원) · 최소 1명 즉시확정 · 09:00 현청앞 출발 · 츄라우미 3시간 · 후기 845건(마이리얼트립)·299건(클룩).</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 클룩이 마이리얼트립보다 11,200원 저렴 · 만좌모 100엔 별도 · 출발·복귀 시간 표기 상이(마이리얼트립 09:00~19:00 / 클룩 09:00~19:30·20:00) · 2027-01-04~01-09 돌고래쇼 휴연.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">만좌모 입장료·비세마을</span>
+            <p class="qa-pick"><strong>하루하루투어 오키나와 북부 1일 버스투어</strong> <span class="qa-price">48,900원</span></p>
+            <p>클룩 정상가(리뷰 약속가 42,900원)·마이리얼트립 59,310원 · 만좌모 입장료 포함(4종 중 유일) · 비세마을·후쿠기 가로수길 200분 · 1명 즉시 확정 · 클룩 ★5.0.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 클룩 42,900원은 리뷰를 약속해야 받는 가격(일반가 48,900원) · 마이리얼트립 59,310원은 기간 한정 특가 · 집결지는 류보백화점 1곳뿐 → 08:00 정시 출발.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">3사 판매·음성 가이드</span>
+            <p class="qa-pick"><strong>츄라시마 C코스 오키나와 버스투어</strong> <span class="qa-price">49,492원</span></p>
+            <p>마이리얼트립 특가(트립닷컴 59,124원·클룩 61,000원) · 한국어 음성 가이드·보험 포함 · 츄라우미 2시간 30분 · 집결 3곳 · 최소 10명.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최소 10명 미달 시 다른 날짜 변경·전액 환불 · 만좌모 100엔 별도(현금) · 사람 가이드 없음(직원 동행+오디오 가이드) · 마이리얼트립은 여행일 1일 전 09시 이후 무료 취소 불가.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4종 핵심 수치 — 2026년 12월 24일 07시 기준 (1인·상품 옵션 최저 표시가)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상품</th>
+                <th scope="col">최저가 (플랫폼)</th>
+                <th scope="col">평점 · 후기</th>
+                <th scope="col">가이드 · 포함</th>
+                <th scope="col">최소 인원 · 출발</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">유투어버스 오키나와 북부</th>
+                <td><span class="price-main">39,900원</span><br><span class="price-sub">클룩 초특가 · MRT 44,900원</span></td>
+                <td>★4.8 · 1,016건<br><span class="price-sub">마이리얼트립 · 클룩 95건</span></td>
+                <td>한국어 가이드 · 츄라우미 입장권 포함 · 만좌모 100엔 별도</td>
+                <td>8명 · 08:00 출발·19:00 국제거리 하차</td>
+              </tr>
+              <tr>
+                <th scope="row">지노투어 오키나와 북부</th>
+                <td><span class="price-main">53,800원</span><br><span class="price-sub">클룩 · MRT 65,000원</span></td>
+                <td>★4.8 · 845건<br><span class="price-sub">마이리얼트립 · 클룩 299건</span></td>
+                <td>한국어 가이드 · 츄라우미 입장권 포함</td>
+                <td>1명 즉시확정 · 09:00 현청앞 출발</td>
+              </tr>
+              <tr>
+                <th scope="row">하루하루투어 오키나와 북부</th>
+                <td><span class="price-main">48,900원</span><br><span class="price-sub">클룩 · 리뷰 약속가 42,900원</span></td>
+                <td>★5.0 · 54건<br><span class="price-sub">클룩 · MRT 360건 ★4.9</span></td>
+                <td>한국인 가이드 · 츄라우미+만좌모 입장료 포함 · 비세마을</td>
+                <td>1명 즉시확정 · 08:00 출발</td>
+              </tr>
+              <tr>
+                <th scope="row">츄라시마 C코스</th>
+                <td><span class="price-main">49,492원</span><br><span class="price-sub">마이리얼트립 특가 · 트립 59,124원</span></td>
+                <td>★4.6 · 1.3K건<br><span class="price-sub">클룩 · MRT 60건</span></td>
+                <td>직원 동행+한국어 음성 가이드 · 츄라우미 입장권 포함</td>
+                <td>10명 · 08:45 출발(집결 3곳)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 2026년 12월 24일 07시 기준 1인·상품 옵션 최저 표시가(원화)입니다. 클룩 유투어버스 39,900원은 [초특가] 옵션(정상가 40,800원), 하루하루투어 42,900원은 리뷰 약속가(일반가 48,900원)로 조건이 붙습니다. 트립닷컴은 ‘오키나와 데이 투어’ 94개 목록(2026-12-24)에서 해당 상품이 확인되지 않아 ‘미판매’로 두었고, 상품 페이지에 없는 스펙·수치는 ‘표기 없음’으로 적었습니다. 포함·최소 인원·취소 규정은 각 판매처 표기 기준이며 직접 실측하지 않았습니다. 이 페이지는 특정 업체의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 적었습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1029,7 +1139,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 24일 07시 기준 오키나와 북부 1일 버스투어 4종 3사 비교표 (1인, 상품 옵션 최저 표시가)</caption>
+          <caption>2026년 12월 24일 07시 기준 오키나와 북부 1일 버스투어 4종 3사 비교표 (1인, 상품 옵션 최저 표시가 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">상품</th>
@@ -1038,6 +1148,7 @@
               <th scope="col">트립닷컴<br><span class="th-sub">판매가 · 평점 · 취소</span></th>
               <th scope="col">포함 · 불포함 · 일정</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1101,6 +1212,14 @@
                   <li>08:00 이른 출발로 츄라우미를 3시간 온전히 보고 싶을 때</li>
                   <li>아메리칸 빌리지 체류(1시간 30분)가 길면 좋을 때</li>
                   <li>8명만 모이면 출발해도 괜찮을 때</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>최소 8명 미달 시 출발하지 않을 수 있음(구매 후 100% 확정 아님)</li>
+                  <li>마이리얼트립은 2일 전부터 환불 불가 → 유동적이면 클룩(72시간 전)</li>
+                  <li>만좌모 100엔 별도 · 36개월 미만 탑승 불가</li>
+                  <li>클룩 39,900원은 [초특가] 옵션(정상가 40,800원) · 클룩 페이지에 운영사 기준 ‘여행일 7일 전 09시’ 문구 병기</li>
                 </ul>
               </td>
             </tr>
@@ -1167,6 +1286,14 @@
                   <li>클룩 결제로 1만 원 이상 아끼고 싶을 때</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>클룩이 마이리얼트립보다 11,200원 저렴</li>
+                  <li>만좌모 100엔 별도(현지지불·현금, 13세 미만 무료)</li>
+                  <li>출발·복귀 시간 표기 상이(마이리얼트립 09:00~19:00 / 클룩 09:00~19:30·20:00)</li>
+                  <li>2027-01-04~01-09 돌고래쇼 휴연</li>
+                </ul>
+              </td>
             </tr>
 
             <!-- 3. 하루하루투어 -->
@@ -1229,6 +1356,14 @@
                   <li>비세마을·후쿠기 가로수길을 함께 보고 싶을 때</li>
                   <li>1명 출발 확정·한국인 가이드를 원할 때</li>
                   <li>평점 5.0·즉시확정 상품을 원할 때</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>클룩 42,900원은 리뷰 약속가(일반가 48,900원)</li>
+                  <li>마이리얼트립 59,310원은 기간 한정 특가(정가 65,900원)</li>
+                  <li>집결지는 류보백화점 1곳뿐 → 08:00 정시 출발</li>
+                  <li>만좌모 입장료 포함은 4종 중 유일 · 점심·여행자 보험 불포함</li>
                 </ul>
               </td>
             </tr>
@@ -1299,6 +1434,14 @@
                   <li>사람 가이드보다 한국어 음성 가이드로 충분할 때</li>
                   <li>집결지 3곳 중 숙소와 가까운 곳에서 탈 때</li>
                   <li>최소 10명이 모여도 괜찮을 때</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>최소 10명 미달 시 다른 날짜 변경·전액 환불</li>
+                  <li>만좌모 100엔 별도(현금) · 사람 가이드 없음(직원 동행+오디오 가이드)</li>
+                  <li>마이리얼트립은 여행일 1일 전 09시 이후 무료 취소 불가</li>
+                  <li>2026-12-06 나하 마라톤 당일 미팅 시간 변경 안내</li>
                 </ul>
               </td>
             </tr>
