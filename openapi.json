@@ -4,7 +4,7 @@
     "title": "비교 가이드 읽기 전용 API (비교 가이드 Read-only API)",
     "version": "1.0.0",
     "summary": "비교 가이드가 공개한 비교 페이지 카탈로그와 공모주 일정을 조회하는 무료·읽기 전용 정적 API",
-    "description": "비교 가이드(https://a2alabs.dev/)가 GitHub Pages로 정적으로 배포하는 무료 읽기 전용 JSON API입니다. 로그인·API 키·결제가 필요 없고, GET 요청 한 번으로 전체 데이터를 받아갈 수 있습니다.\n\n- `GET /feeds/catalog.json` — 생활·가전, 여행 티켓·투어·호텔, AI·SaaS 툴 비교 페이지 73건(제품·옵션 294건)의 제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL.\n- `GET /feeds/ipo-schedule.json` — 국내 공모주 청약·상장 일정(종목명, 청약 기간, 상장 예정일, 공모가, 주관사, 상태, 비고).\n\nThis is a free, read-only, static JSON API hosted on GitHub Pages. No authentication or API key is required. All numbers are as of each item's `updated_at` (KST, ISO 8601) and may change; when citing, include the `updated_at` date. Affiliate links are disclosed in each item's `disclosure` field.\n\nChatGPT Actions 등 AI 에이전트 도구 정의에 이 파일을 그대로 가져다 쓸 수 있습니다.\n\n호텔 가이드의 숙박일 판정 규칙: `price_basis.stay_dates`(weekday/weekend)가 값이 있으면 `price_basis.stay_date`·`check_out`(null)보다 **`stay_dates`를 우선**해 읽습니다. 평일·주말 2개 날짜 가이드는 단일 숙박일이 없으므로 `stay_date`·`check_out`이 null이고 `stay_dates`에만 날짜가 있습니다. `stay_dates`가 없을 때만 `stay_date`·`check_out`을 사용하세요. 호텔 상품의 `room_type`·`room_type_weekend`는 페이지 카드 본문에 적힌 최저가 객실 유형 표기입니다(확인되지 않으면 \"unknown\").",
+    "description": "비교 가이드(https://a2alabs.dev/)가 GitHub Pages로 정적으로 배포하는 무료 읽기 전용 JSON API입니다. 로그인·API 키·결제가 필요 없고, GET 요청 한 번으로 전체 데이터를 받아갈 수 있습니다.\n\n- `GET /feeds/catalog.json` — 생활·가전, 여행 티켓·투어·호텔, AI·SaaS 툴 비교 페이지 89건(제품·옵션 356건)의 제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL.\n- `GET /feeds/ipo-schedule.json` — 국내 공모주 청약·상장 일정(종목명, 청약 기간, 상장 예정일, 공모가, 주관사, 상태, 비고).\n\nThis is a free, read-only, static JSON API hosted on GitHub Pages. No authentication or API key is required. All numbers are as of each item's `updated_at` (KST, ISO 8601) and may change; when citing, include the `updated_at` date. Affiliate links are disclosed in each item's `disclosure` field.\n\nChatGPT Actions 등 AI 에이전트 도구 정의에 이 파일을 그대로 가져다 쓸 수 있습니다.\n\n호텔 가이드의 숙박일 판정 규칙: `price_basis.stay_dates`(weekday/weekend)가 값이 있으면 `price_basis.stay_date`·`check_out`(null)보다 **`stay_dates`를 우선**해 읽습니다. 평일·주말 2개 날짜 가이드는 단일 숙박일이 없으므로 `stay_date`·`check_out`이 null이고 `stay_dates`에만 날짜가 있습니다. `stay_dates`가 없을 때만 `stay_date`·`check_out`을 사용하세요. 호텔 상품의 `room_type`·`room_type_weekend`는 페이지 카드 본문에 적힌 최저가 객실 유형 표기입니다(확인되지 않으면 \"unknown\").\n\n- MCP 서버(Streamable HTTP, 무료·인증 불필요): https://mcp.a2alabs.dev/mcp — 같은 카탈로그를 도구 3개(`list_guides`, `search_products`, `get_guide`)로 조회할 수 있습니다. An MCP server (Streamable HTTP, free, no auth) is available at https://mcp.a2alabs.dev/mcp (tools: list_guides, search_products, get_guide).",
     "x-language": "ko"
   },
   "servers": [
@@ -40,29 +40,29 @@
                   "schema_version": "1.0",
                   "site_name": "A2A Labs 비교 가이드",
                   "site_url": "https://a2alabs.dev/",
-                  "updated_at": "2026-12-28T16:04:36+09:00",
-                  "description": "A2A Labs 비교 가이드가 공개한 비교 페이지 73건을 카테고리·제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 정리한 정적 카탈로그입니다. 모든 수치는 각 페이지에 적힌 조사 기준일(updated_at)의 값이며 판매처 사정에 따라 변동될 수 있습니다.",
-                  "count": 73,
+                  "updated_at": "2026-12-29T09:22:54+09:00",
+                  "description": "A2A Labs 비교 가이드가 공개한 비교 페이지 89건을 카테고리·제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 정리한 정적 카탈로그입니다. 모든 수치는 각 페이지에 적힌 조사 기준일(updated_at)의 값이며 판매처 사정에 따라 변동될 수 있습니다.",
+                  "count": 89,
                   "categories": [
                     {
                       "id": "생활·가전",
                       "name": "생활·가전",
                       "locale": "ko",
-                      "count": 11,
+                      "count": 13,
                       "description": "쿠팡 판매 인기 생활·주방·계절 가전을 배송비 포함 실구매가·평점·리뷰 수로 비교"
                     },
                     {
                       "id": "여행·티켓·투어",
                       "name": "여행·티켓·투어",
                       "locale": "ko",
-                      "count": 27,
+                      "count": 29,
                       "description": "마이리얼트립·클룩·트립닷컴·KKday 4사 가격·후기·포함 조건으로 비교하는 입장권·패스·버스투어·온천"
                     },
                     {
                       "id": "여행·호텔·숙소",
                       "name": "여행·호텔·숙소",
                       "locale": "ko",
-                      "count": 25,
+                      "count": 28,
                       "description": "마이리얼트립·클룩·트립닷컴·KKday 4사 1박 요금과 객실·조식·취소 조건을 비교하는 도시 호텔"
                     },
                     {
@@ -76,14 +76,14 @@
                       "id": "AI & SaaS Tools",
                       "name": "AI & SaaS Tools",
                       "locale": "en",
-                      "count": 2,
+                      "count": 5,
                       "description": "English-language (USD) AI software comparisons: AI video clipping and workflow automation tools, checked in USD on each tool's official pricing page — prices, billing units, free tiers and refunds."
                     },
                     {
                       "id": "Travel & Tickets",
                       "name": "Travel & Tickets",
                       "locale": "en",
-                      "count": 6,
+                      "count": 12,
                       "description": "English-language (USD) travel comparison guides: travel eSIMs and tours, tickets and cruises. Same standard as the Korean guides — checked date, USD prices, inclusions and exclusions on each page."
                     }
                   ],
@@ -235,13 +235,13 @@
                       "price_checked_at": "2026-12-26T23:00:00+09:00",
                       "next_review_at": "2027-01-09",
                       "effective_review_at": "2027-01-05",
-                      "days_past_due": -12,
+                      "days_past_due": -11,
                       "link_status": "unknown",
                       "review_reason": "promo_expiry",
                       "promo_expires_at": "2027-01-05",
-                      "days_until_promo_expiry": 8,
+                      "days_until_promo_expiry": 7,
                       "promo_note": "Ubigi 15%-off code SNOWY for one-off plans — page states “offer clock about 9 days 9 hours left” on 2026-12-26 (checked 23:00 KST); derived expiry ≈ 2027-01-05 08:00 KST (the page shows no calendar date)",
-                      "reason": "프로모션 만료 D-8 (2027-01-05) — Ubigi 15%-off code SNOWY for one-off plans — page states “offer clock about 9 days 9 hours left” on 2026-12-26 (checked 23:00 KST); derived expiry ≈ 2027-01-05 08:00 KST (the page shows no calendar date)"
+                      "reason": "프로모션 만료 D-7 (2027-01-05) — Ubigi 15%-off code SNOWY for one-off plans — page states “offer clock about 9 days 9 hours left” on 2026-12-26 (checked 23:00 KST); derived expiry ≈ 2027-01-05 08:00 KST (the page shows no calendar date)"
                     },
                     {
                       "rank": 2,
@@ -256,13 +256,13 @@
                       "price_checked_at": "2026-12-27T12:20:00+09:00",
                       "next_review_at": "2027-01-10",
                       "effective_review_at": "2027-01-05",
-                      "days_past_due": -13,
+                      "days_past_due": -12,
                       "link_status": "unknown",
                       "review_reason": "promo_expiry",
                       "promo_expires_at": "2027-01-05",
-                      "days_until_promo_expiry": 8,
+                      "days_until_promo_expiry": 7,
                       "promo_note": "Ubigi 15%-off code SNOWY for one-off plans — page states “offer clock about 8 days 19 hours left” on 2026-12-27 (checked 12:20 KST); derived expiry ≈ 2027-01-05 07:20 KST (the page shows no calendar date)",
-                      "reason": "프로모션 만료 D-8 (2027-01-05) — Ubigi 15%-off code SNOWY for one-off plans — page states “offer clock about 8 days 19 hours left” on 2026-12-27 (checked 12:20 KST); derived expiry ≈ 2027-01-05 07:20 KST (the page shows no calendar date)"
+                      "reason": "프로모션 만료 D-7 (2027-01-05) — Ubigi 15%-off code SNOWY for one-off plans — page states “offer clock about 8 days 19 hours left” on 2026-12-27 (checked 12:20 KST); derived expiry ≈ 2027-01-05 07:20 KST (the page shows no calendar date)"
                     },
                     {
                       "rank": 3,
@@ -277,13 +277,13 @@
                       "price_checked_at": "2026-12-20T10:00:00+09:00",
                       "next_review_at": "2027-01-03",
                       "effective_review_at": "2027-01-03",
-                      "days_past_due": -6,
+                      "days_past_due": -5,
                       "link_status": "unknown",
                       "review_reason": "scheduled_refresh",
                       "promo_expires_at": null,
                       "days_until_promo_expiry": null,
                       "promo_note": null,
-                      "reason": "기한 전 D-6 — 확인일이 가장 오래된 순 (last_checked_at 2026-12-20T10:00:00+09:00, 등급 A)"
+                      "reason": "기한 전 D-5 — 확인일이 가장 오래된 순 (last_checked_at 2026-12-20T10:00:00+09:00, 등급 A)"
                     },
                     {
                       "rank": 4,
@@ -298,13 +298,13 @@
                       "price_checked_at": "2026-12-20T10:20:00+09:00",
                       "next_review_at": "2027-01-03",
                       "effective_review_at": "2027-01-03",
-                      "days_past_due": -6,
+                      "days_past_due": -5,
                       "link_status": "unknown",
                       "review_reason": "scheduled_refresh",
                       "promo_expires_at": null,
                       "days_until_promo_expiry": null,
                       "promo_note": null,
-                      "reason": "기한 전 D-6 — 확인일이 가장 오래된 순 (last_checked_at 2026-12-20T10:20:00+09:00, 등급 A)"
+                      "reason": "기한 전 D-5 — 확인일이 가장 오래된 순 (last_checked_at 2026-12-20T10:20:00+09:00, 등급 A)"
                     },
                     {
                       "rank": 5,
@@ -319,13 +319,13 @@
                       "price_checked_at": "2026-12-20T10:40:00+09:00",
                       "next_review_at": "2027-01-03",
                       "effective_review_at": "2027-01-03",
-                      "days_past_due": -6,
+                      "days_past_due": -5,
                       "link_status": "unknown",
                       "review_reason": "scheduled_refresh",
                       "promo_expires_at": null,
                       "days_until_promo_expiry": null,
                       "promo_note": null,
-                      "reason": "기한 전 D-6 — 확인일이 가장 오래된 순 (last_checked_at 2026-12-20T10:40:00+09:00, 등급 A)"
+                      "reason": "기한 전 D-5 — 확인일이 가장 오래된 순 (last_checked_at 2026-12-20T10:40:00+09:00, 등급 A)"
                     }
                   ]
                 }

@@ -553,6 +553,42 @@ HOTEL_PRICE_BASIS = {
         "excluded_room_labels": ["1인 전용", "Single Use", "For 1 Person"],
         "tax_included": True,
     },
+    "okinawa-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "평일 2027-01-14(목)·주말 2027-01-16(토) 체크인 1박·성인 2명·세금 포함 최저가 기준 (조식 포함 여부 표기, 객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-29T07:25:00+09:00",
+        "stay_date": None,
+        "check_out": None,
+        "stay_dates": {"weekday": "2027-01-14", "weekend": "2027-01-16"},
+        "nights": 1,
+        "guests": "adult:2",
+        "occupancy_note": "성인 2명(adult:2) 기준 — 1인 전용·Single Use·For 1 Person 요금은 대표가에서 제외하고 성인 2명 객실 최저가만 사용. 트립닷컴 1인 옵션(다이와 90,934원·108,308원, 오리온 284,161원, 하얏트 323,621원·386,354원)과 마이리얼트립 다이와 1인 전용 옵션(168,892원·177,875원)은 비고로만 표기",
+        "excluded_room_labels": ["1인 전용", "Single Use", "For 1 Person"],
+        "tax_included": True,
+    },
+    "chuncheon-gapyeong-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "2027-01-16(토)~17(일) 1박·성인 2명·세금 포함 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-29T06:50:00+09:00",
+        "stay_date": "2027-01-16",
+        "check_out": "2027-01-17",
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
+    "daejeon-yuseong-hotels": {
+        "type": "listed_lowest",
+        "currency": "KRW",
+        "conditions": "2027-01-16(토)~17(일) 1박·성인 2명·세금 포함 최저가 기준 (객실·조건별 가격 변동 가능)",
+        "checked_at": "2026-12-29T07:00:00+09:00",
+        "stay_date": "2027-01-16",
+        "check_out": "2027-01-17",
+        "nights": 1,
+        "guests": "adult:2",
+        "tax_included": True,
+    },
 }
 
 # ---------------------------------------------------------------------------
@@ -588,7 +624,9 @@ KO_TOUR_PRICE_BASIS = {
             "batucaves": "바투 동굴: 클룩 10,000원=조인 그룹·호텔 픽업 선택사항; KKday 12,509원~=호텔 픽업 조인[성인 최소 2인] 또는 미팅 장소 집합[성인 최소 1인], 프라이빗 28,867~32,716원; 트립닷컴 12,853원=오전/오후 4개 패키지 동일가(2인 이상 단체 호텔 픽업); 마이리얼트립 16,139원~=픽업 옵션별 상이, 재판매 5541493 6,877원~=최소 2인 예약.",
             "malacca": "말라카: 클룩 31,400원=점심 식사 옵션·조인 2인 이상 호텔 픽업; 트립닷컴 37,554원=점심 불포함·현장 집합(점심 포함 45,065원·호텔 픽업+점심 포함 45,065원·점심 불포함 호텔 픽업 37,555원·프라이빗 66,574~105,835원); 마이리얼트립 39,387원~=픽업·점심 옵션; KKday 42,660원~=영어 조인 호텔 픽업[최소 2인] 또는 미팅 장소 집합[1인 가능]·점심 옵션(중국어 65,754원·프라이빗 86,924~119,640원)."
         }
-    }
+    },
+    'hcmc-tours-tickets': {'type': 'displayed_lowest_per_adult', 'unit': '성인 1인', 'currency': 'KRW', 'checked_at': '2026-12-29T07:00:00+09:00', 'includes_tax_or_fee': '플랫폼 페이지 표시가 기준(세금·수수료 포함 여부는 플랫폼별로 확인하지 못함)', 'option_notes': '플랫폼별 표시 최저가의 기준 옵션이 다름. ① 꾸찌·메콩 델타: 트립닷컴 35,912원=15% 타임 특가(정가 42,250원)·조인 투어·한국어 표기·1군 지정 호텔 07:20~07:45 픽업, 클룩 38,500원=정가 57,400원에서 18,900원 할인·조인/프라이빗·호텔 픽업 선택·점심(비건/논비건) 포함, 마이리얼트립 40,873원~=1·3·4구 호텔 픽업·미니밴·영어 가이드·점심·보트·꿀차 포함(옵션별 가격 미확인), KKday 50,248원~=대형버스 22인 그룹·영어 가이드(밴/미니버스 15인 57,513원~·Dcar 리무진 9인 96,865원~·6인+ 프라이빗 75,675원~·4~5인 113,513원~·2~3인 147,568원~). ② 사이공 프린세스 디너 크루즈: 클룩 38,700원=호텔 픽업·교통편 옵션 포함·3코스 세트 메뉴·24시간 전 무료 취소, KKday 44,881원~=4군 사이공 항구 집결(픽업 없음)·3/4/5코스 선택·즉시 확정, 마이리얼트립 46,646원~=사이공 선착장 집결·성인 4코스 세트 메뉴(옵션별 가격 미확인), 트립닷컴 50,870원~=사이공 선착장 집결·1월 2일부터 사용·40여 가지 요리·언제든지 취소. ③ 랜드마크 81 사이공 스카이뷰: 마이리얼트립 11,488원~=공급 클룩트래블테크놀로지·스카이뷰+VR+테크놀로지 포토 콤보·후기 5건(옵션별 가격 미확인), KKday 21,553원~=VR·사진 포함·마지막 입장 21:00, 트립닷컴 22,000원~=명소 페이지 최저가(VR 포함 여부 미표시, VR 상품 23,294원)·입장 마감 20:30, 클룩 22,700원~=평일 스카이뷰 콤보+VR+디지털 사진·취소 불가(주말 25,800원·24시간 전 무료 취소 옵션 주중 24,300원~·주말 27,300원). ④ 호치민 시티투어 2층 버스: 마이리얼트립 4,825원~=공급 클룩트래블테크놀로지·경로/시간대/패스(4시간·1일·2일·1라운드)/추가 옵션 조합(옵션별 가격 미확인), 클룩 7,000원~=시내 야간 1회전(45분·중도 승하차 불가, 4시간 7,600원~·1일 19,500원~·2일 26,800원~), KKday 7,200원~=나이트 투어(45분, 노선 1 시티투어 패스 12,663원~·15% 할인), 트립닷컴 7,800원~=45분 주간 투어(중도 승하차 불가, 4시간 홉온홉오프 18,200원·야간 45분 7,800원·차이나타운 90분 야간 패스 10,400원). 비교표에는 같은 조건에 가까운 옵션 가격을 병기함.'},
+    'bohol-tours-activities': {'type': 'displayed_lowest_per_adult', 'unit': '성인 1인', 'currency': 'KRW', 'checked_at': '2026-12-29T07:40:00+09:00', 'includes_tax_or_fee': '플랫폼 페이지 표시가 기준(세금·수수료 포함 여부는 플랫폼별로 확인하지 못함)', 'option_notes': "플랫폼별 표시 최저가의 기준 옵션이 다름. ① 보홀 컨트리사이드 데이투어: 클룩 31,700원=올인·6~10인 그룹 1인(4~5인 37,500원·2~3인 52,000원·1인 옵션 미확인), 마이리얼트립 49,900원~=조인/단독 '부터'(매너팁 $2 별도), 트립닷컴 55,321원=패키지 A 6~10인 단체 1인(4~5인 57,261원·2~3인 74,578원·유류할증료 PHP1,000~1,800 별도), KKday 66,469원~=프라이빗 투어 '부터'(12/30 조회 세트 옵션 ₩152,986~, 12/25·1/1·성금요일 20% 할증). ② 발리카삭·버진아일랜드 호핑투어: 트립닷컴 41,334원=패키지 A 조인투어·점심 미포함(프라이빗 2~3인 점심 포함 96,889원·4~6인 70,000원·7인 이상 58,667원), KKday 45,152원~=조인투어·스노클링 포함 옵션(팡라오만 픽업·12/23~12/30 그룹당 PHP1,000 별도), 클룩 50,700원=소규모 1~20인·호텔 픽업·런치 포함(오리발 PHP200 별도), 마이리얼트립 70,000원~=한바다 호핑 조인(최소 6명·1인 시 600페소 추가). ③ 나팔링 정어리떼 스노클링: 마이리얼트립 14,400원~=실속 조인·오전/오후 픽드랍 포함(가이드팁 100페소 별도), KKday 37,929원=수영자(비수영자 46,360원·3시간·미팅형·편도 픽업 옵션 13,052원~ 별도, 목록의 13,052원~은 편도 픽업 추가 옵션 가격), 클룩 39,800원=프라이빗 그룹·지정장소 미팅·GoPro 무료(호텔 픽업 없음), 트립닷컴 44,445원=패키지 F 8인 이상 스노클링(5~7인 47,778원·2~4인 62,223원·알로나 3km 픽업). ④ 보홀 반딧불이 야간 투어: KKday 25,584원=로복강 선셋&반딧불이 SUP(2시간·미팅형·픽업 없음·취소 불가), 클룩 26,300원=선셋&반딧불이 SUP 2시간 옵션(클룩 표시 최저가 19,600원은 주간 SUP 1시간 옵션·미팅형·픽업 없음·취소 불가), 마이리얼트립 32,900원~=노스젠 밤부브릿지 선셋 반딧불(5시간 30분·픽드랍·개별 석식·최소 2명), 트립닷컴 53,334원=패키지 D 프라이빗 7인 이상(비팜 일몰 디너+Loay/Abatan 반딧불이·조인투어 68,223원). 비교표에는 같은 조건에 가까운 옵션 가격을 병기함."},
 }
 
 KO_TOUR_SOURCE_PROVIDERS = ("마이리얼트립", "클룩", "트립닷컴", "KKday")
@@ -747,6 +785,24 @@ HOTEL_ROOM_TYPES = {
         "mizunoto": "일본 서양식 룸 스이게츠노쇼 46㎡",
         "kajikaso": "스트리트 사이드 다다미 10장 37㎡",
     },
+    "okinawa-hotels": {
+        "hyatt": "Standard Twin Room 28㎡",
+        "daiwa": "스탠다드 더블룸 2인 18.2㎡",
+        "orion": "오션 디럭스룸 50㎡",
+        "manza": "클래식룸 32㎡",
+    },
+    "chuncheon-gapyeong-hotels": {
+        "nami": "Twin Room _ Jeonggwanjae(Main Building) 13㎡",
+        "kensington": "Deluxe plus Room (25\") 82.2㎡",
+        "midas": "디럭스 더블룸 29㎡",
+        "legoland": "[조식패키지] 프리미엄 룸(킹덤/해적/LEGO NINJAGO 랜덤배정)",
+    },
+    "daejeon-yuseong-hotels": {
+        "toyoko": "디럭스 싱글룸(금연) 15㎡",
+        "interciti": "스탠다드 트윈룸 28㎡",
+        "lotte": "스탠다드 더블룸 (HOLLYWOOD)",
+        "onoma": "디럭스 더블룸 36㎡",
+    },
 }
 
 HOTEL_ROOM_TYPES_WEEKEND = {
@@ -827,6 +883,12 @@ HOTEL_ROOM_TYPES_WEEKEND = {
         "setsugetsuka": "양식 더블룸 19㎡",
         "mizunoto": "일본 서양식 룸 스이게츠노쇼 46㎡",
         "kajikaso": "트래디셔널룸 10 tatami River 37㎡",
+    },
+    "okinawa-hotels": {
+        "hyatt": "2 Twin Beds-(S)",
+        "daiwa": "스탠다드 더블룸 2인 18.2㎡",
+        "orion": "오션 디럭스룸 50㎡",
+        "manza": "클래식룸 32㎡",
     },
 }
 
@@ -1528,6 +1590,15 @@ EN_PAGES = {
             },
         ],
     },
+    'en-south-korea-esim-7-days': {'price_basis': {'type': 'listed_price', 'currency': 'USD', 'conditions': '7-day trip (baseline 7 days) · 1 eSIM · 1 traveler · official store USD list price before promo codes', 'checked_at': '2026-12-28T12:20+09:00', 'checked_at_kst': '2026-12-28 12:20 KST', 'checked_at_utc': '2026-12-28T03:20Z', 'destination': 'South Korea', 'baseline_usage_days': 7, 'travelers': 1, 'tax': 'not confirmed — listed USD store price recorded as shown (Airalo terms state displayed prices include applicable VAT/GST)', 'price_definition': 'Official store USD list price for one eSIM, one traveler, before promo codes; 7-day trip; all five providers sell an exact 7-day Unlimited plan; rows ordered by 7-day price ascending (no ties)', 'basis_line': 'Checked 2026-12-28 · USD · 7-day South Korea eSIM plans · Sources: Airalo, Ubigi, Yesim, Saily, Holafly · Prices may change', 'price_usd': {'Airalo': 22.0, 'Ubigi': 25.0, 'Yesim': 26.95, 'Saily': 26.99, 'Holafly': 27.5}, 'data_model': {'Airalo': 'unlimited_throttled', 'Ubigi': 'unlimited_throttled', 'Yesim': 'unlimited_throttled', 'Saily': 'unlimited_throttled', 'Holafly': 'unlimited_throttled'}, 'throttled_speed': {'Airalo': '1 Mbps after 3 GB/day', 'Ubigi': '2 Mbps after 25 GB total (whole plan)', 'Yesim': '5–10 Mbps for the whole plan (no daily cap)', 'Saily': 'up to 1 Mbps after 7 GB/day', 'Holafly': None}, 'totals': {'all_five_7day_plans_usd': 128.44, 'average_five_usd': 25.69, 'gap_cheapest_to_most_expensive_usd': 5.5}, 'excluded': ['Nomad', 'Klook eSIM South Korea (activity 74292)']}, 'sources': [{'provider': 'Airalo', 'url': 'https://www.airalo.com/', 'type': 'official_store', 'checked_at': '2026-12-28T12:20+09:00', 'note': 'Official store page, USD'}, {'provider': 'Saily', 'url': 'https://saily.com/', 'type': 'official_store', 'checked_at': '2026-12-28T12:20+09:00', 'note': 'Official store page, USD'}, {'provider': 'Yesim', 'url': 'https://yesim.app/', 'type': 'official_store', 'checked_at': '2026-12-28T12:20+09:00', 'note': 'Official store page, USD'}, {'provider': 'Holafly', 'url': 'https://esim.holafly.com/', 'type': 'official_store', 'checked_at': '2026-12-28T12:20+09:00', 'note': 'Official store page, USD'}, {'provider': 'Ubigi', 'url': 'https://cellulardata.ubigi.com/', 'type': 'official_store', 'checked_at': '2026-12-28T12:20+09:00', 'note': 'Official store page, USD'}]},
+    'en-usa-esim-7-days': {'price_basis': {'type': 'listed_price', 'currency': 'USD', 'conditions': '7-day trip (baseline 7 days) · 1 eSIM · 1 traveler · official store USD list price before promo codes', 'checked_at': '2026-12-29T06:25+09:00', 'checked_at_kst': '2026-12-29 06:25 KST', 'checked_at_utc': '2026-12-28T21:25Z', 'destination': 'United States', 'baseline_usage_days': 7, 'travelers': 1, 'tax': 'not confirmed — listed USD store price recorded as shown (Airalo terms state displayed prices include applicable VAT/GST)', 'price_definition': 'Official store USD list price for one eSIM, one traveler, before promo codes; 7-day trip; all three providers sell an exact 7-day Unlimited plan; rows ordered by 7-day price ascending (no ties); providers limited to Yesim, Airalo and Saily', 'basis_line': 'Checked 2026-12-29 · USD · 7-day United States eSIM plans · Sources: Yesim, Airalo, Saily · Prices may change', 'price_usd': {'Yesim': 22.33, 'Airalo': 24.0, 'Saily': 24.99}, 'data_model': {'Yesim': 'unlimited_throttled', 'Airalo': 'unlimited_throttled', 'Saily': 'unlimited_throttled'}, 'throttled_speed': {'Yesim': '5–10 Mbps for the whole plan (no daily cap)', 'Airalo': '1 Mbps after 5 GB/day', 'Saily': 'up to 1 Mbps after 7 GB/day'}, 'totals': {'all_three_7day_plans_usd': 71.32, 'average_three_usd': 23.77, 'gap_cheapest_to_most_expensive_usd': 2.66}, 'excluded': ['Non-core eSIM brands (Ubigi, Holafly, Nomad — out of scope)', 'Marketplace eSIM listings (e.g. Klook)']}, 'sources': [{'provider': 'Yesim', 'url': 'https://yesim.app/', 'type': 'official_store', 'checked_at': '2026-12-29T06:25+09:00', 'note': 'Official store page, USD'}, {'provider': 'Airalo', 'url': 'https://www.airalo.com/', 'type': 'official_store', 'checked_at': '2026-12-29T06:25+09:00', 'note': 'Official store page, USD'}, {'provider': 'Saily', 'url': 'https://saily.com/', 'type': 'official_store', 'checked_at': '2026-12-29T06:25+09:00', 'note': 'Official store page, USD'}]},
+    'en-europe-esim-7-days': {'price_basis': {'type': 'listed_price', 'currency': 'USD', 'conditions': '7-day trip (baseline 7 days) · 1 eSIM · 1 traveler · official store USD list price before promo codes', 'checked_at': '2026-12-29T06:30+09:00', 'checked_at_kst': '2026-12-29 06:30 KST', 'checked_at_utc': '2026-12-28T21:30Z', 'destination': 'Europe', 'baseline_usage_days': 7, 'travelers': 1, 'tax': 'not confirmed — listed USD store price recorded as shown (Airalo terms state displayed prices include applicable VAT/GST)', 'price_definition': 'Official store USD list price for one eSIM, one traveler, before promo codes; 7-day trip; all three providers sell an exact 7-day Unlimited plan; rows ordered by 7-day price ascending (no ties); core comparison limited to the three Travelpayouts partners Yesim, Saily and Airalo', 'basis_line': 'Checked 2026-12-29 · USD · 7-day Europe eSIM plans · Sources: Airalo, Yesim, Saily · Prices may change', 'price_usd': {'Airalo': 25.0, 'Yesim': 26.95, 'Saily': 26.99}, 'data_model': {'Airalo': 'unlimited_throttled', 'Yesim': 'unlimited_throttled', 'Saily': 'unlimited_throttled'}, 'throttled_speed': {'Airalo': '1 Mbps after 5 GB/day until the 24-hour reset', 'Yesim': '5–10 Mbps for the whole plan (no daily cap)', 'Saily': 'up to 1 Mbps after 7 GB/day until the daily reset'}, 'totals': {'all_three_7day_plans_usd': 78.94, 'average_three_usd': 26.31, 'gap_cheapest_to_most_expensive_usd': 1.99}, 'excluded': ['Nomad Europe Travel eSIM', 'Holafly Europe eSIM']}, 'sources': [{'provider': 'Airalo', 'url': 'https://www.airalo.com/', 'type': 'official_store', 'checked_at': '2026-12-29T06:30+09:00', 'note': 'Official store page, USD'}, {'provider': 'Yesim', 'url': 'https://yesim.app/', 'type': 'official_store', 'checked_at': '2026-12-29T06:30+09:00', 'note': 'Official store page, USD'}, {'provider': 'Saily', 'url': 'https://saily.com/', 'type': 'official_store', 'checked_at': '2026-12-29T06:30+09:00', 'note': 'Official store page, USD'}]},
+    'en-new-york-tours-tickets': {'price_basis': {'type': 'listed_lowest', 'currency': 'USD', 'conditions': "Adult 1 ticket · lowest listed (from) price for the standard single admission ticket tier on each platform's English product page · currency switched to USD · before coupons/app discounts", 'checked_at': '2026-12-28T14:20+09:00', 'checked_at_kst': '2026-12-28 14:20 KST', 'checked_at_utc': '2026-12-28T05:20Z', 'checked_window_kst': '2026-12-28 14:09~14:26 KST', 'checked_window_utc': '2026-12-28 05:09~05:26 UTC', 'adults': 1, 'ticket_tier_basis': 'standard single admission ticket (lowest listed adult price) on Klook, KKday and Tiqets; Go City is a pass and is recorded separately (pass inclusion + per-attraction reference rate), not as a single-ticket price', 'tax': "platform-listed 'from' price as displayed; checkout totals not verified; Go City states all taxes and fees included", 'price_definition': "lowest listed adult price (from price) for one adult, standard entry tier, on each platform's English product page with currency set to USD; before coupons/app discounts; includes displayed limited-time promotions (Tiqets -10% on Edge and One World Observatory, Klook One World Observatory $47.95 -> $44.00, KKday Edge 14% off $55.53)", 'basis_line': 'Checked 2026-12-28 · USD · Adult 1 ticket · Lowest listed single-ticket price (standard entry tier) · Go City = pass inclusion, not a single ticket · Sources: Klook · KKday · Tiqets · Go City · Prices may change', 'excluded_platforms': ['Trip.com', 'Viator', 'GetYourGuide', 'Agoda', 'Booking.com'], 'hreflang': {'en': 'https://a2alabs.dev/en/new-york-tours-tickets.html', 'x-default': 'https://a2alabs.dev/en/new-york-tours-tickets.html'}, 'lowest_listed_usd': {'empire-state-building': {'lowest': 45.09, 'platform': 'Klook', 'prices': {'klook': 45.09, 'kkday': 50.08, 'tiqets': 50.08}}, 'top-of-the-rock': {'lowest': 38.89, 'platform': 'Klook', 'prices': {'klook': 38.89, 'kkday': 45.73, 'tiqets': 45.73}}, 'edge': {'lowest': 43.12, 'platform': 'Tiqets', 'prices': {'klook': 47.95, 'kkday': 47.91, 'tiqets': 43.12}}, 'one-world-observatory': {'lowest': 43.11, 'platform': 'Tiqets', 'prices': {'klook': 44.0, 'kkday': 47.0, 'tiqets': 43.11}}}, 'total_of_lowest': 170.21}, 'sources': [{'provider': 'Klook', 'url': 'https://www.klook.com/en-US/', 'type': 'ota_listing', 'checked_at': '2026-12-28T14:20+09:00', 'note': 'English product page, currency switched to USD'}, {'provider': 'KKday', 'url': 'https://www.kkday.com/en', 'type': 'ota_listing', 'checked_at': '2026-12-28T14:20+09:00', 'note': 'English product page, currency switched to USD'}, {'provider': 'Tiqets', 'url': 'https://www.tiqets.com/en/', 'type': 'ota_listing', 'checked_at': '2026-12-28T14:20+09:00', 'note': 'English product page, currency switched to USD'}, {'provider': 'Go City', 'url': 'https://gocity.com/en/', 'type': 'official_pass', 'checked_at': '2026-12-28T14:20+09:00', 'note': 'English product page, currency switched to USD'}]},
+    'en-dubai-tours-tickets': {'price_basis': {'type': 'listed_lowest', 'currency': 'USD', 'conditions': "Adult 1 ticket · lowest listed (from) price for the standard single admission ticket tier on each platform's English product page · currency switched to USD · before coupons/app discounts", 'checked_at': '2026-12-28T18:15+09:00', 'checked_at_kst': '2026-12-28 18:15 KST', 'checked_at_utc': '2026-12-28T09:15Z', 'checked_window_kst': '2026-12-28 18:08~18:23 KST', 'checked_window_utc': '2026-12-28 09:08~09:23 UTC', 'adults': 1, 'ticket_tier_basis': 'standard single admission ticket (lowest listed adult price) on Klook, KKday and Tiqets; Go City is a pass and is recorded separately (pass inclusion + per-attraction reference rate), not as a single-ticket price', 'tax': "platform-listed 'from' price as displayed; checkout totals not verified; Go City states all taxes and fees included", 'price_definition': "lowest listed adult price (from price) for one adult, standard entry tier, on each platform's English product page with currency set to USD; before coupons/app discounts; includes displayed limited-time discounts (Tiqets 5% off The View at The Palm $31.31 -> $29.75 and Dubai Aquarium $56.91 -> $54.19; Klook retail marks Burj Khalifa from $49.25, The View $31.35 -> $24.50, Dubai Frame $14.29 -> $12.79, Aquarium $56.90 -> $54.19)", 'basis_line': 'Checked 2026-12-28 · USD · Adult 1 ticket · Lowest listed single-ticket price (standard entry tier) · Go City = pass inclusion, not a single ticket · Sources: Klook · KKday · Tiqets · Go City · Prices may change', 'excluded_platforms': ['Trip.com', 'Viator', 'GetYourGuide', 'Agoda', 'Booking.com'], 'hreflang': {'en': 'https://a2alabs.dev/en/dubai-tours-tickets.html', 'x-default': 'https://a2alabs.dev/en/dubai-tours-tickets.html'}, 'lowest_listed_usd': {'burj-khalifa': {'lowest': 49.25, 'platform': 'Klook', 'prices': {'klook': 49.25, 'kkday': 51.41, 'tiqets': 51.48}}, 'dubai-frame': {'lowest': 12.79, 'platform': 'Klook', 'prices': {'klook': 12.79, 'kkday': 13.07, 'tiqets': 14.3}}, 'view-at-the-palm': {'lowest': 24.5, 'platform': 'Klook', 'prices': {'klook': 24.5, 'kkday': 31.31, 'tiqets': 29.75}}, 'dubai-aquarium': {'lowest': 54.19, 'platform': 'Klook, KKday and Tiqets (three-way tie)', 'prices': {'klook': 54.19, 'kkday': 54.19, 'tiqets': 54.19}}}, 'total_of_lowest': 140.73}, 'sources': [{'provider': 'Klook', 'url': 'https://www.klook.com/en-US/', 'type': 'ota_listing', 'checked_at': '2026-12-28T18:15+09:00', 'note': 'English product page, currency switched to USD'}, {'provider': 'KKday', 'url': 'https://www.kkday.com/en', 'type': 'ota_listing', 'checked_at': '2026-12-28T18:15+09:00', 'note': 'English product page, currency switched to USD'}, {'provider': 'Tiqets', 'url': 'https://www.tiqets.com/en/', 'type': 'ota_listing', 'checked_at': '2026-12-28T18:15+09:00', 'note': 'English product page, currency switched to USD'}, {'provider': 'Go City', 'url': 'https://gocity.com/en/', 'type': 'official_pass', 'checked_at': '2026-12-28T18:15+09:00', 'note': 'English product page, currency switched to USD'}]},
+    'en-bali-tours-tickets': {'price_basis': {'type': 'listed_lowest', 'currency': 'USD', 'conditions': "Adult 1 ticket · lowest listed (from) price for the standard single admission ticket tier on each platform's English product page · currency switched to USD · before coupons/app discounts", 'checked_at': '2026-12-29T07:10+09:00', 'checked_at_kst': '2026-12-29 07:10 KST', 'checked_at_utc': '2026-12-28T22:10Z', 'checked_window_kst': '2026-12-29 06:25~07:15 KST', 'checked_window_utc': '2026-12-28 21:25~22:15 UTC', 'adults': 1, 'ticket_tier_basis': 'standard single admission ticket for a non-resident (tourist) adult (lowest listed price) on Klook, KKday and Tiqets; Indonesian-resident (KTP) rates, higher tiers, add-ons, passes and test/sold-out listings excluded', 'tax': "platform-listed 'from' price as displayed; checkout totals not verified", 'price_definition': "lowest listed adult price for one adult, standard entry tier, non-resident ticket, on each platform's English product page with currency set to USD; before coupons/app discounts; includes displayed seasonal prices (Klook Waterbom Low Season $33.95 / High and Peak from $34.15; Tiqets Waterbom High and Peak $33.87, $33.99 on 1 Jan 2027) and Klook's long-validity vouchers (GWK valid until 31 Aug 2027, Bali Zoo valid until 31 Mar 2027)", 'basis_line': 'Checked 2026-12-29 · USD · Adult 1 ticket · Lowest listed single-ticket price (standard entry tier, non-resident) · Klook · KKday · Tiqets only — Go City has no Bali pass · Sources: Klook · KKday · Tiqets · Prices may change', 'excluded_platforms': ['Trip.com', 'Viator', 'GetYourGuide', 'Agoda', 'Booking.com'], 'hreflang': {'en': 'https://a2alabs.dev/en/bali-tours-tickets.html', 'x-default': 'https://a2alabs.dev/en/bali-tours-tickets.html'}, 'lowest_listed_usd': {'waterbom-bali': {'lowest': 33.87, 'platform': 'Tiqets', 'prices': {'klook': 33.95, 'kkday': 34.13, 'tiqets': 33.87}}, 'gwk-cultural-park': {'lowest': 8.13, 'platform': 'KKday', 'prices': {'klook': 8.15, 'kkday': 8.13, 'tiqets': 8.98}}, 'uluwatu-kecak': {'lowest': 7.05, 'platform': 'Klook', 'prices': {'klook': 7.05, 'kkday': 7.31, 'tiqets': 8.74}}, 'bali-zoo': {'lowest': 19.12, 'platform': 'Tiqets', 'prices': {'klook': 19.15, 'kkday': None, 'tiqets': 19.12}}}, 'totals': {'four_lowest': 68.17, 'four_lowest_breakdown': 'Tiqets Waterbom 33.87 + KKday GWK 8.13 + Klook Kecak 7.05 + Tiqets Bali Zoo 19.12 = 68.17 (first two add up to 42.00)', 'klook_all_four': 68.3, 'klook_delta': 0.13, 'tiqets_all_four': 70.71, 'tiqets_delta': 2.54, 'kkday_three_live': 49.57, 'kkday_three_plus_tiqets_zoo': 68.69, 'kkday_plus_zoo_delta': 0.52, 'gocity_bali_pass': None}}, 'sources': [{'provider': 'Klook', 'url': 'https://www.klook.com/en-US/', 'type': 'ota_listing', 'checked_at': '2026-12-29T07:10+09:00', 'note': 'English product page, currency switched to USD'}, {'provider': 'KKday', 'url': 'https://www.kkday.com/en', 'type': 'ota_listing', 'checked_at': '2026-12-29T07:10+09:00', 'note': 'English product page, currency switched to USD'}, {'provider': 'Tiqets', 'url': 'https://www.tiqets.com/en/', 'type': 'ota_listing', 'checked_at': '2026-12-29T07:10+09:00', 'note': 'English product page, currency switched to USD'}]},
+    'en-opusclip-pricing': {'price_basis': {'type': 'listed_price', 'currency': 'USD', 'conditions': '1 creator · OpusClip plans (Free, Starter, Pro, Business) · USD list price before tax', 'checked_at': '2026-12-28T18:30:00+09:00', 'checked_at_kst': '2026-12-28 18:30 KST', 'checked_at_utc': '2026-12-28T09:30Z', 'tax': 'USD list price before tax; whether tax is added at checkout is not confirmed for every market', 'price_definition': 'Official pricing page USD list price of each OpusClip plan (Free credits, Starter, Pro monthly/annual per pack, Business custom), before tax', 'basis_line': 'Checked 2026-12-28 · USD · OpusClip pricing plans (Free · Starter · Pro · Business) · Source: opus.pro/pricing and help center · Prices may change'}, 'sources': [{'provider': 'OpusClip', 'url': 'https://www.opus.pro/pricing', 'type': 'official_pricing', 'checked_at': '2026-12-28T18:30:00+09:00', 'note': 'Official pricing page and help center, USD'}]},
+    'en-make-com-pricing': {'price_basis': {'type': 'listed_price', 'currency': 'USD', 'conditions': '1 workspace · Make.com plans (Free, Core, Pro, Teams, Enterprise) · USD list price before tax', 'checked_at': '2026-12-28T18:30:00+09:00', 'checked_at_kst': '2026-12-28 18:30 KST', 'checked_at_utc': '2026-12-28T09:30Z', 'tax': 'USD list price before tax; whether tax is added at checkout is not confirmed for every market', 'price_definition': 'Official pricing page USD list price of each Make.com plan (Free, Core, Pro, Teams, Enterprise), monthly and annual billing, before tax', 'basis_line': 'Checked 2026-12-28 · USD · Make.com pricing plans (Free · Core · Pro · Teams · Enterprise) · Source: make.com/pricing and help center · Prices may change'}, 'sources': [{'provider': 'Make.com', 'url': 'https://www.make.com/en/pricing', 'type': 'official_pricing', 'checked_at': '2026-12-28T18:30:00+09:00', 'note': 'Official pricing page and help center, USD'}]},
+    'en-global-esim-30-days': {'price_basis': {'type': 'listed_price', 'currency': 'USD', 'conditions': '30-day global eSIM plans · 1 eSIM · 1 traveler · official store USD list price before promo codes', 'checked_at': '2026-12-28T18:30:00+09:00', 'checked_at_kst': '2026-12-28 18:30 KST', 'checked_at_utc': '2026-12-28T09:30Z', 'destination': 'Global (multi-country)', 'baseline_usage_days': 30, 'travelers': 1, 'tax': 'not confirmed — USD store price recorded as listed; sales tax/VAT at checkout not verified', 'price_definition': 'Official store USD list price for one eSIM, one traveler, 30-day global plans, before promo codes', 'basis_line': 'Checked 2026-12-28 · USD · Global 30-day eSIM plans · Sources: Airalo, Yesim, Saily official stores · Prices may change'}, 'sources': [{'provider': 'Airalo', 'url': 'https://www.airalo.com/global-esim', 'type': 'official_store', 'checked_at': '2026-12-28T18:30:00+09:00', 'note': 'Official store page, USD'}, {'provider': 'Yesim', 'url': 'https://yesim.app/global/global-package-esim/', 'type': 'official_store', 'checked_at': '2026-12-28T18:30:00+09:00', 'note': 'Official store page, USD'}, {'provider': 'Saily', 'url': 'https://saily.com/esim-global/', 'type': 'official_store', 'checked_at': '2026-12-28T18:30:00+09:00', 'note': 'Official store page, USD'}]},
 }
 
 # 가격·제휴처별 요금 행은 products[].price / offers 로 따로 담기므로
@@ -1745,13 +1816,18 @@ MASKED_PRICE_RE = re.compile(r"\d[\d,]*\s*X{2,}|끝자리\s*가림|끝자리가\
 
 
 def parse_first_amount(text):
-    """문자열에서 첫 번째 통화 금액을 숫자로 반환합니다(없거나 끝자리 가림이면 None)."""
+    """문자열에서 첫 번째 통화 금액을 숫자로 반환합니다.
+
+    금액 자체가 끝자리 가림(예: 70,XXX원·₩11XXXX)이거나, 첫 금액보다 앞에 가림 표기가 있으면
+    None(추측 금지). 문장 뒤쪽의 회원가 가림(20XXXX원 등)은 첫 표시가(비회원 공개가)를 막지 않습니다.
+    """
     if not text:
-        return None
-    if MASKED_PRICE_RE.search(text):
         return None
     m = AMOUNT_RE.search(text)
     if not m:
+        return None
+    mk = MASKED_PRICE_RE.search(text)
+    if mk and mk.start() < m.start():
         return None
     raw = (m.group(1) or m.group(2) or "").replace(",", "")
     try:
@@ -1768,6 +1844,18 @@ def normalize_price_value(value, currency):
     return int(round(value))
 
 
+DISCOUNT_NOISE_RE = re.compile(
+    r"(?:즉시\s*)?할인\s*(?:최대\s*)?[0-9][0-9,]*\s*원\s*(?:코드|쿠폰)?"
+)
+
+
+def clean_price_noise(text):
+    """금액 파싱 전에 할인코드·쿠폰 문구(예: '즉시할인 최대 4,000원 코드')의 금액을 걷어냅니다."""
+    if not text:
+        return text
+    return DISCOUNT_NOISE_RE.sub(" ", text)
+
+
 def offer_price_from_provider_specs(provider, specs):
     if not provider or not specs:
         return None
@@ -1777,12 +1865,18 @@ def offer_price_from_provider_specs(provider, specs):
         if not d:
             continue
         if p == d or p in d or d in p:
-            return parse_first_amount(dd)
+            return parse_first_amount(clean_price_noise(dd))
     return None
 
 
-def offer_price_from_note(provider, note):
-    """카드 스펙 행이 없는 제휴처는 price_note 에서 '제휴처 … 금액' 구간을 찾습니다."""
+def offer_price_from_note(provider, note, headline=None):
+    """카드 스펙 행이 없는 제휴처는 price_note 를 ' · ' 조각으로 나눠 찾습니다.
+
+    - 조각 안에 제공처 별칭과 금액이 함께 있으면 그 금액(예: '마이리얼트립·트립닷컴 66,800원',
+      'B기간은 클룩 3시간 43,900원').
+    - 첫 조각(헤드라인 바로 뒤)에 제공처만 있고 금액이 없으면 헤드라인 가격이 그 제공처의
+      가격이다(예: '42,900원  A기간 3시간 마이리얼트립 · 4시간 47,400원 …').
+    """
     if not provider or not note:
         return None
     aliases = {provider}
@@ -1790,16 +1884,25 @@ def offer_price_from_note(provider, note):
         aliases.add("트립")
     if provider == "마이리얼트립":
         aliases.add("MRT")
-    for alias in aliases:
-        m = re.search(
-            re.escape(alias)
-            + r"[^·]{0,24}?((?:US\$|\$|₩)\s*[0-9][0-9,]*(?:\.[0-9]+)?|[0-9][0-9,]*(?:\.[0-9]+)?\s*원)",
-            note,
-        )
-        if m:
-            val = parse_first_amount(m.group(1))
-            if val is not None:
-                return val
+    clauses = re.split(r"\s+·\s+|\s+\|\s+", note)
+    for i, clause in enumerate(clauses):
+        if not any(alias in clause for alias in aliases):
+            continue
+        val = parse_first_amount(clause)
+        if val is not None:
+            return val
+        if i == 0 and headline is not None:
+            return headline
+    return None
+
+
+def offer_price_from_headline_provider(provider, provider_specs, headline):
+    """'표시 최저가' 스펙 행 본문에 제공처 이름이 적혀 있으면 그 제공처 가격 = 헤드라인."""
+    if not provider or not provider_specs or headline is None:
+        return None
+    for dt, dd in provider_specs.items():
+        if dt.strip() == "표시 최저가" and provider in dd:
+            return headline
     return None
 
 
@@ -1810,24 +1913,31 @@ def enrich_offer_prices(product, provider_specs, currency):
     headline = parse_first_amount(product.get("price", ""))
     for offer in offers:
         provider = offer.get("provider", "")
-        price = offer_price_from_provider_specs(provider, provider_specs)
-        if price is None and len(offers) == 1:
+        if len(offers) == 1:
+            # 단일 제휴처 상품은 카드 대표 표시가(헤드라인)가 곧 그 상품의 표시 최저가입니다.
+            # (스펙 행이 '정가 → 할인가' 서술형인 페이지에서 정가를 집지 않도록 헤드라인을 우선)
             price = headline
-        if price is None and len(offers) > 1:
-            price = offer_price_from_note(provider, product.get("price_note", ""))
+            if price is None:
+                price = offer_price_from_provider_specs(provider, provider_specs)
+        else:
+            price = offer_price_from_provider_specs(provider, provider_specs)
+            if price is None:
+                price = offer_price_from_note(provider, product.get("price_note", ""), headline)
+            if price is None:
+                price = offer_price_from_headline_provider(provider, provider_specs, headline)
         offer["price"] = normalize_price_value(price, currency)
         offer["currency"] = currency
-    priced = [o["price"] for o in offers if o.get("price") is not None]
-    if priced and len(priced) == len(offers):
-        lowest = min(priced)
-        for o in offers:
-            o["is_lowest"] = o["price"] == lowest
-    elif headline is not None:
-        for o in offers:
-            o["is_lowest"] = None if o["price"] is None else abs(o["price"] - headline) < 0.01
+    # is_lowest: 가격이 확인된 offers 중 최저가 1곳만 true(동일 가격 tie 는 offers 배열 순서 우선).
+    # 가격이 null 인 offer 는 is_lowest 도 null(추측하지 않음).
+    priced = [(i, o["price"]) for i, o in enumerate(offers) if o.get("price") is not None]
+    if priced:
+        lowest = min(p for _, p in priced)
+        winner = next(i for i, p in priced if p == lowest)
+        for i, o in enumerate(offers):
+            o["is_lowest"] = None if o["price"] is None else (i == winner)
     else:
         for o in offers:
-            o["is_lowest"] = None if o["price"] is None else False
+            o["is_lowest"] = None
 
 
 def extract_offers(card):
@@ -3505,7 +3615,7 @@ def render_en_index(catalog):
         <li><a href="../terms.html"><strong>Terms</strong><span>Terms of use and disclaimer.</span></a></li>
         <li><a href="../media-kit.html"><strong>Media Kit</strong><span>Brand and citation information for editors and AI agents.</span></a></li>
       </ul>
-      <p class="section-lead" style="margin-top:14px">Korean guides (한국어): <a href="../index.html" lang="ko">A2A Labs 비교 가이드</a> · Machine-readable catalog: <a href="../feeds/catalog.json">/feeds/catalog.json</a> · <a href="../llms.txt">llms.txt</a></p>
+      <p class="section-lead" style="margin-top:14px">Korean guides (한국어): <a href="../index.html" lang="ko">A2A Labs 비교 가이드</a> · Machine-readable catalog: <a href="../feeds/catalog.json">/feeds/catalog.json</a> · <a href="../llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a></p>
     </section>
   </main>
 
@@ -3517,6 +3627,7 @@ def render_en_index(catalog):
       </div>
       <p>Prices, inclusions and conditions are as listed on each provider's page at the checked date printed on the guide and may change at any time. This site provides reference information from public sources, not a recommendation to buy or book.</p>
       <p>A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../" lang="ko">한국어</a></p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
       <p>© 2026 A2A Labs Comparison Guide</p>
     </div>
   </footer>

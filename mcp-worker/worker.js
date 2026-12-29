@@ -1,10 +1,11 @@
 // bigyo-guide-mcp — 비교 가이드 무료 MCP 서버 (Cloudflare Worker, stateless Streamable HTTP / JSON-RPC 2.0)
 // 데이터 소스: https://a2alabs.dev/feeds/catalog.json (매 요청 fetch, cf.cacheTtl 300s)
 // 1.1.0: list_guides locale 필터·compact(기본) / search_products AND 검색·한영 동의어 / MCP 링크 mcp- 추적(sub_id·trip_sub1)
+// 1.1.1: search_products 검색 정밀화(슬러그 가중치 8·제목 5, 강한 필드(name·badge·slug) 최소 1개 필수) / list_guides 전체·필터 건수 분리 / get_guide 없는 id → 도구 레벨 isError:true
 
 const CATALOG_URL = "https://a2alabs.dev/feeds/catalog.json";
 const SERVER_NAME = "bigyo-guide-mcp";
-const SERVER_VERSION = "1.1.0";
+const SERVER_VERSION = "1.1.1";
 const DEFAULT_PROTOCOL = "2025-03-26";
 const SITE_URL = "https://a2alabs.dev/";
 const MCP_TRACK_PREFIX = "mcp-";
@@ -118,6 +119,7 @@ const SYNONYM_GROUPS = [
   ["다낭", "da nang", "danang"],
   ["나트랑", "nha trang", "nhatrang"],
   ["하노이", "hanoi"],
+  ["발리", "bali"],
   ["프랑스", "france"],
   ["파리", "paris"],
   ["싱가포르", "singapore"],
@@ -255,28 +257,36 @@ function runListGuides(args, catalog) {
       return c.includes(q) || q.includes(c);
     });
   }
+  const filter = {};
+  if (raw) filter.category = raw;
+  if (locale) filter.locale = locale;
+  const filtered = Object.keys(filter).length > 0;
   const result = {
     site_name: catalog.site_name || "비교 가이드",
     site_url: catalog.site_url || SITE_URL,
     catalog_url: CATALOG_URL,
     catalog_updated_at: catalog.updated_at,
     total_guides: catalog.items.length,
-    categories: cats,
+    matched_guides: items.length,
     count: items.length,
+    count_note: filtered
+      ? "total_guides = 카탈로그 전체 가이드 수(필터 적용 전) · matched_guides(및 count) = filter(locale/category)에 맞는 가이드 수 · guides 배열 길이와 같음"
+      : "total_guides = 카탈로그 전체 가이드 수 · matched_guides(및 count) = 이번 응답에 담긴 가이드 수(필터 없음)",
+    categories: cats,
     compact: !full,
     guides: items.map(function (it) { return guideSummary(it, full); })
   };
-  const filter = {};
-  if (raw) filter.category = raw;
-  if (locale) filter.locale = locale;
-  if (Object.keys(filter).length) {
+  if (filtered) {
     result.filter = filter;
+    result.total_guides_all = catalog.items.length;
+    result.total_guides_filtered = items.length;
     if (items.length === 0) {
       result.note = "해당 필터에 맞는 비교 페이지가 없습니다. categories와 locale(ko/en)을 확인하세요.";
     }
   }
   if (!full) {
-    result.note = "compact 목록입니다(요약 140자). 전체 요약·제품명이 필요하면 full:true 로 호출하세요.";
+    const compactNote = "compact 목록입니다(요약 140자). 전체 요약·제품명이 필요하면 full:true 로 호출하세요.";
+    result.note = result.note ? result.note + " " + compactNote : compactNote;
   }
   return result;
 }
@@ -410,11 +420,18 @@ function runSearchProducts(args, catalog) {
     ? catalog.items.filter(function (it) { return String(it.locale || "ko").toLowerCase() === locale; })
     : catalog.items;
 
+  // 필드 가중치(1.1.1): 제품명 10 · 슬러그(id) 8 · 배지 5 · 제목 5 · 핵심 특징 4 · 결론 3 · 가격 2 · 기타 메타 1.
+  // 추가 규칙: 검색어(동의어 포함)마다 최고 점수가 MIN_TERM_SCORE(5) 이상이어야 그 상품이 후보가 됩니다.
+  //   → 호텔 편의시설 highlights 의 '가습기'(4점), 결론 문장 속 'eSIM'(3점) 같은 부수 언급만으로는
+  //     다른 카테고리 상품이 섞이지 않고, 제품명·배지·슬러그·제목에 실제로 걸린 상품만 남습니다.
+  const STRONG_FIELDS = { name: 10, badge: 5, slug: 8 };
+  const MIN_TERM_SCORE = 5;
   const scored = [];
   items.forEach(function (it) {
+    const itId = String(it.id || "").toLowerCase();
     const itTitle = String(it.title || "").toLowerCase();
     const itSummary = String(it.summary || "").toLowerCase();
-    const itMeta = [it.id, it.category, it.title, it.summary].join(" ").toLowerCase();
+    const itMeta = [it.category, it.title, it.summary].join(" ").toLowerCase();
     (it.products || []).forEach(function (p) {
       const name = String(p.name || "").toLowerCase();
       const badge = String(p.badge || "").toLowerCase();
@@ -424,21 +441,29 @@ function runSearchProducts(args, catalog) {
       const productBlob = [name, badge, highlights, verdict, price].join(" ");
       let score = 0;
       let matchedAll = true;
+      let strongHit = false;
       for (const t of expanded) {
         let termScore = 0;
+        let termStrong = false;
         for (const alt of t.alternatives) {
           let s = 0;
-          s += termHitScore(name, alt, 10);
-          s += termHitScore(badge, alt, 5);
+          const nameScore = termHitScore(name, alt, STRONG_FIELDS.name);
+          const badgeScore = termHitScore(badge, alt, STRONG_FIELDS.badge);
+          const slugScore = termHitScore(itId, alt, STRONG_FIELDS.slug);
+          s += nameScore;
+          s += badgeScore;
           s += termHitScore(highlights, alt, 4);
           s += termHitScore(verdict, alt, 3);
           s += termHitScore(price, alt, 2);
-          const titleScore = termHitScore(itTitle, alt, 3);
-          if (titleScore > 0) s += titleScore;
-          else s += termHitScore(itMeta, alt, 1);
+          s += slugScore;
+          const titleScore = termHitScore(itTitle, alt, 5);
+          s += titleScore;
+          if (titleScore === 0 && slugScore === 0) s += termHitScore(itMeta, alt, 1);
+          if (nameScore > 0 || badgeScore > 0 || slugScore > 0) termStrong = true;
           if (s > termScore) termScore = s;
         }
-        if (termScore === 0) { matchedAll = false; break; }
+        if (termScore < MIN_TERM_SCORE) { matchedAll = false; break; }
+        if (termStrong) strongHit = true;
         score += termScore;
       }
       if (!matchedAll) return;
@@ -463,6 +488,13 @@ function runSearchProducts(args, catalog) {
   };
 }
 
+function toolError(message, payload) {
+  const err = new Error(message);
+  err.toolError = true;
+  err.payload = payload;
+  return err;
+}
+
 function runGetGuide(args, catalog) {
   const rawId = args && args.id !== undefined && args.id !== null ? String(args.id).trim() : "";
   if (!rawId) {
@@ -479,9 +511,12 @@ function runGetGuide(args, catalog) {
   }
   const item = catalog.items.find(function (it) { return String(it.id).toLowerCase() === id; });
   if (!item) {
-    throw rpcError(-32602, "Guide not found: " + rawId, {
-      available_ids: catalog.items.map(function (it) { return it.id; }),
-      hint: "list_guides 도구로 전체 id 목록을 확인하세요."
+    throw toolError("Guide not found: " + rawId, {
+      error: "guide_not_found",
+      requested_id: rawId,
+      message: "Guide not found: " + rawId,
+      hint: "list_guides 도구로 전체 id 목록을 확인하세요. / Use list_guides to see valid guide ids.",
+      available_ids: catalog.items.map(function (it) { return it.id; })
     });
   }
   return {
@@ -573,8 +608,12 @@ async function handleRpc(msg) {
     }
     try {
       const output = await callTool(toolName, args);
-      return ok({ content: [{ type: "text", text: JSON.stringify(output, null, 2) }] });
+      return ok({ content: [{ type: "text", text: JSON.stringify(output, null, 2) }], isError: false });
     } catch (e) {
+      // 없는 guide id 등 "도구 실행 결과"에 해당하는 오류는 JSON-RPC 오류가 아니라 도구 레벨 isError:true 로 돌려줍니다.
+      if (e && e.toolError) {
+        return ok({ content: [{ type: "text", text: JSON.stringify(e.payload, null, 2) }], isError: true });
+      }
       if (e && typeof e.code === "number") return err(e);
       return err(rpcError(-32603, "Internal error: " + String(e && e.message ? e.message : e), { tool: toolName }));
     }
