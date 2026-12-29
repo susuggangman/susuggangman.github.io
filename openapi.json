@@ -40,7 +40,7 @@
                   "schema_version": "1.0",
                   "site_name": "A2A Labs 비교 가이드",
                   "site_url": "https://a2alabs.dev/",
-                  "updated_at": "2026-12-29T14:50:58+09:00",
+                  "updated_at": "2026-12-29T15:07:03+09:00",
                   "description": "A2A Labs 비교 가이드가 공개한 비교 페이지 89건을 카테고리·제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 정리한 정적 카탈로그입니다. 모든 수치는 각 페이지에 적힌 조사 기준일(updated_at)의 값이며 판매처 사정에 따라 변동될 수 있습니다.",
                   "count": 89,
                   "categories": [
@@ -570,7 +570,7 @@
           },
           "offers": {
             "type": "array",
-            "description": "제휴·판매처별 링크와 가격(price·currency·is_lowest) 목록 (쿠팡, 마이리얼트립, 클룩, 트립닷컴, KKday, Tiqets, 각 툴 공식 페이지 등)",
+            "description": "제휴·판매처별 링크와 가격(price·currency·is_lowest) 목록 (쿠팡, 네이버 쇼핑커넥트, 마이리얼트립, 클룩, 트립닷컴, KKday, Tiqets, 각 툴 공식 페이지 등). offer 에 compare_group·unit_price·bundle_label·checked_at 이 있으면 동일 구성끼리 비교하고 별도 기준일을 표시해야 합니다.",
             "items": {
               "$ref": "#/components/schemas/Offer"
             }
@@ -587,7 +587,7 @@
       },
       "Offer": {
         "type": "object",
-        "description": "제휴·판매처 링크 1건. price·currency·is_lowest 로 제휴처별 가격을 구조화합니다(페이지에 금액이 없으면 price=null, is_lowest=null).",
+        "description": "제휴·판매처 링크 1건. price·currency·is_lowest 로 제휴처별 가격을 구조화합니다(페이지에 금액이 없으면 price=null, is_lowest=null). is_lowest 는 같은 compare_group(동일 구성) 안에서만 계산합니다.",
         "required": [
           "provider",
           "url"
@@ -618,7 +618,43 @@
               "boolean",
               "null"
             ],
-            "description": "이 제휴처 가격이 상품의 최저가인지 여부. 모든 제휴처 가격을 확인했으면 최솟값과 같을 때 true, 일부만 확인되면 대표가(price)와 같을 때 true. price 가 null 이면 null."
+            "description": "이 제휴처 가격이 같은 compare_group(동일 구성) 안에서 최저가인지 여부. 가격이 확인된 offer 중 최솟값과 같을 때 true(동일 가격 tie 는 배열 순서 우선). compare_group 이 없는 offer 는 \"single\" 그룹으로 봅니다. price 가 null 이면 null."
+          },
+          "seller": {
+            "type": "string",
+            "description": "판매처 구분 표기 (예: 네이버 쇼핑커넥트 — #naver-best 별도 블록에서 추출한 offer 에만 포함)"
+          },
+          "compare_group": {
+            "type": "string",
+            "description": "동일 구성 비교 그룹. 단품은 \"single\", 1+1 등 묶음은 \"bundle_1plus1\"·\"bundle_2plus1\"·\"bundle_2pack\" 형식, 구성 미상은 \"unknown\"(is_lowest=null). compare_group 이 없는 offer 는 \"single\"로 해석합니다."
+          },
+          "unit_price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "단품 환산 단가(숫자, currency 단위). 1+1 등 묶음 구성은 페이지에 적힌 단품 환산가(예: 1+1 109,800원 → 54,900원), 단품은 표시가와 같음. 확인할 수 없으면 null."
+          },
+          "bundle_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "구성·옵션 짧은 표시 (예: \"1+1 구성 (단품 환산 54,900원)\", \"단품 (모던 베이지/어반 그레이)\")"
+          },
+          "condition": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "구성·옵션 조건 전문 (페이지 표의 구성·옵션 열 문구 그대로)"
+          },
+          "checked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "이 판매처 가격의 확인 기준일 YYYY-MM-DD (예: 네이버 블록 \"2026-12-29\"). 가이드 조사 기준일(updated_at)과 다를 수 있는 별도 판매처 offer 에 포함."
           }
         }
       }

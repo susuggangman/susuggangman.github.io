@@ -1620,6 +1620,7 @@ MAX_HIGHLIGHT_LEN = 300
 
 PROVIDER_BY_HOST = {
     "link.coupang.com": "쿠팡",
+    "naver.me": "네이버 쇼핑커넥트",
     "myrealt.rip": "마이리얼트립",
     "www.klook.com": "클룩",
     "klook.com": "클룩",
@@ -1962,15 +1963,67 @@ def offer_price_from_headline_provider(provider, provider_specs, headline):
     return None
 
 
+NAVER_SHOPPING_CONNECT = "네이버 쇼핑커넥트"
+
+
+def is_naver_offer(offer):
+    """네이버 쇼핑커넥트(별도 블록) offer 인지 판별합니다."""
+    if offer.get("seller") == NAVER_SHOPPING_CONNECT:
+        return True
+    if offer.get("provider") == NAVER_SHOPPING_CONNECT:
+        return True
+    host = urlparse(offer.get("url") or "").netloc.lower()
+    return host == "naver.me" or host.endswith(".naver.me")
+
+
+def recompute_group_lowest(offers):
+    """compare_group 별로 가격이 확인된 offers 중 최저가 1곳만 is_lowest=true 로 계산합니다.
+
+    - compare_group 이 없는 offer 는 기본 "single" 그룹으로 봅니다(기존 가이드와 동일 동작).
+    - 동일 가격 tie 는 offers 배열 순서를 우선합니다.
+    - 가격이 null 인 offer, 구성 미상("unknown") 그룹의 offer 는 is_lowest 를 null 로 둡니다.
+    """
+    groups = {}
+    for i, o in enumerate(offers):
+        groups.setdefault(o.get("compare_group") or "single", []).append((i, o))
+    for group, entries in groups.items():
+        if group == "unknown":
+            for _, o in entries:
+                o["is_lowest"] = None
+            continue
+        priced = [(i, o["price"]) for i, o in entries if o.get("price") is not None]
+        if priced:
+            lowest = min(p for _, p in priced)
+            winner = next(i for i, p in priced if p == lowest)
+            for i, o in entries:
+                o["is_lowest"] = None if o.get("price") is None else (i == winner)
+        else:
+            for _, o in entries:
+                o["is_lowest"] = None
+
+
 def enrich_offer_prices(product, provider_specs, currency):
     offers = product.get("offers") or []
     if not offers:
         return
     headline = parse_first_amount(product.get("price", ""))
+    # 카드에 네이버 쇼핑커넥트 링크가 함께 붙은 경우에도, 기존(쿠팡 등) offer 하나만 남았을 때처럼
+    # 헤드라인 가격을 그 offer 의 가격으로 사용하도록 방어합니다.
+    non_naver_offers = [o for o in offers if not is_naver_offer(o)]
     for offer in offers:
+        # 이미 가격이 구조화된 offer(예: #naver-best 파서가 채운 네이버 offer)는 덮어쓰지 않습니다.
+        if offer.get("price") is not None:
+            offer.setdefault("currency", currency)
+            continue
         provider = offer.get("provider", "")
-        if len(offers) == 1:
-            # 단일 제휴처 상품은 카드 대표 표시가(헤드라인)가 곧 그 상품의 표시 최저가입니다.
+        if is_naver_offer(offer) and "price" not in offer:
+            # 카드 스펙 행에 없는 별도 판매처: 카드 문구에서 가격을 추측하지 않습니다.
+            offer["price"] = None
+            offer.setdefault("currency", currency)
+            continue
+        if len(offers) == 1 or (not is_naver_offer(offer) and len(non_naver_offers) == 1):
+            # 단일 제휴처 상품(또는 네이버 링크만 곁들인 기존 단일 제휴처)은
+            # 카드 대표 표시가(헤드라인)가 곧 그 상품의 표시 최저가입니다.
             # (스펙 행이 '정가 → 할인가' 서술형인 페이지에서 정가를 집지 않도록 헤드라인을 우선)
             price = headline
             if price is None:
@@ -1983,17 +2036,7 @@ def enrich_offer_prices(product, provider_specs, currency):
                 price = offer_price_from_headline_provider(provider, provider_specs, headline)
         offer["price"] = normalize_price_value(price, currency)
         offer["currency"] = currency
-    # is_lowest: 가격이 확인된 offers 중 최저가 1곳만 true(동일 가격 tie 는 offers 배열 순서 우선).
-    # 가격이 null 인 offer 는 is_lowest 도 null(추측하지 않음).
-    priced = [(i, o["price"]) for i, o in enumerate(offers) if o.get("price") is not None]
-    if priced:
-        lowest = min(p for _, p in priced)
-        winner = next(i for i, p in priced if p == lowest)
-        for i, o in enumerate(offers):
-            o["is_lowest"] = None if o["price"] is None else (i == winner)
-    else:
-        for o in offers:
-            o["is_lowest"] = None
+    recompute_group_lowest(offers)
 
 
 def extract_offers(card):
@@ -2023,6 +2066,372 @@ def extract_offers(card):
         seen.add(o["url"])
         unique.append(o)
     return unique
+
+
+# --------------------------------------------------------------------------
+# #naver-best 별도 블록 전용 파서 — 네이버 쇼핑커넥트 offer
+#   article.card 파싱·enrich_offer_prices 와 분리해, 일치하는 제품의 offers 끝에
+#   네이버 offer 를 덧붙입니다(기존 카드 offer·다른 가이드 데이터는 건드리지 않음).
+#   - 제품 매칭: CTA data-product(_naver 제거) 일치 → 없으면 브랜드+모델 토큰 유일 일치만 채택.
+#   - is_lowest: compare_group(single / bundle_1plus1 …)이 같은 offer 끼리만 계산합니다.
+#     예: 1+1 구성(109,800원)은 단품(54,900원)과 다른 그룹, 단품 79,000원은
+#     쿠팡 단품 68,990원과 같은 그룹에서 is_lowest=false.
+#   - 표에 없는 제외 모델(예: 홈플래닛·한경희)은 행이 없거나 매칭 실패 시 그냥 건너뜁니다.
+# --------------------------------------------------------------------------
+NAVER_BEST_SECTION_ID = "naver-best"
+NAVER_DATE_ISO_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
+NAVER_KOR_DATE_RE = re.compile(r"(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일\s*기준")
+NAVER_BUNDLE_PLUS_RE = re.compile(r"(?<!\d)(\d+)\s*\+\s*(\d+)(?!\d)")
+NAVER_PACK_RE = re.compile(r"(?<!\d)(\d+)\s*개\s*(?:묶음|세트|팩|입)")
+NAVER_UNIT_PRICE_RE = re.compile(r"단품\s*환산(?:가)?\s*[:：]?\s*([0-9][0-9,]*)\s*원")
+
+
+def _naver_section(dom):
+    for sec in find_all(dom, tag="section"):
+        if (sec.attrs.get("id") or "").strip() == NAVER_BEST_SECTION_ID:
+            return sec
+    return None
+
+
+def _naver_cell(cells, idx):
+    if idx is None or idx < 0 or idx >= len(cells):
+        return None
+    return cells[idx]
+
+
+def _naver_col_map(table):
+    """thead 헤더 글자로 열 위치를 찾습니다(없으면 기본 제품 0·판매처 1·구성 2·가격 3)."""
+    col = {"product": 0, "seller": 1, "config": 2, "price": 3}
+    thead = find(table, tag="thead")
+    head_row = find(thead, tag="tr") if thead is not None else None
+    if head_row is None:
+        return col
+    headers = [clean(node_text(th)) for th in find_all(head_row, tag="th")]
+    if not headers:
+        return col
+    found = {}
+    for i, h in enumerate(headers):
+        hl = h.lower()
+        if "제품" in h and "product" not in found:
+            found["product"] = i
+        if ("판매처" in h or "seller" in hl) and "seller" not in found:
+            found["seller"] = i
+        if ("구성" in h or "옵션" in h) and "가격" not in h and "config" not in found:
+            found["config"] = i
+        if (
+            ("표시가" in h or ("네이버" in h and "가격" in h) or "price" in hl)
+            and "쿠팡" not in h
+            and "비교" not in h
+            and "price" not in found
+        ):
+            found["price"] = i
+    col.update(found)
+    return col
+
+
+def _naver_date_from_text(text):
+    m = re.search(r"기준일\s*" + NAVER_DATE_ISO_RE.pattern, clean(text))
+    return m.group(1) if m else None
+
+
+def _naver_checked_at(row_text, seller_cell, price_cell, headers_text, caption, section):
+    """기준일(YYYY-MM-DD)을 행 → 열 헤더 → 표 캡션 → 섹션 순으로 찾습니다(추측 금지)."""
+    seller_text = clean(node_text(seller_cell)) if seller_cell is not None else ""
+    for text in (seller_text, row_text, headers_text, caption):
+        d = _naver_date_from_text(text)
+        if d:
+            return d
+    # '네이버 표시가 2026-12-29' 처럼 기준일 표기 없이 날짜만 있는 열 헤더·셀
+    for text in (
+        seller_text,
+        clean(node_text(price_cell)) if price_cell is not None else "",
+        headers_text,
+    ):
+        m = NAVER_DATE_ISO_RE.search(text)
+        if m:
+            return m.group(1)
+    for text in (caption, headers_text):
+        m = NAVER_KOR_DATE_RE.search(text)
+        if m:
+            return f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    # 섹션 안 <time datetime> 중 가장 늦은 날짜(쿠팡 비교 기준일과 네이버 기준일이 함께 있을 수 있음)
+    dates = []
+    for t in find_all(section, tag="time"):
+        m = NAVER_DATE_ISO_RE.search((t.attrs.get("datetime") or "").strip())
+        if m:
+            dates.append(m.group(1))
+    if dates:
+        return max(dates)
+    return None
+
+
+def _naver_compare_group(text):
+    """구성·옵션 문구에서 동일 구성 비교 그룹과 짧은 구성 라벨을 판별합니다."""
+    t = clean(text)
+    m = NAVER_BUNDLE_PLUS_RE.search(t)
+    if m:
+        a, b = m.group(1), m.group(2)
+        return f"bundle_{a}plus{b}", f"{a}+{b} 구성"
+    m = NAVER_PACK_RE.search(t)
+    if m:
+        n = m.group(1)
+        return f"bundle_{n}pack", f"{n}개 묶음"
+    if "단품" in t:
+        return "single", "단품"
+    return "unknown", None
+
+
+def parse_naver_best_rows(dom, currency):
+    """#naver-best 섹션 표의 행에서 네이버 쇼핑커넥트 offer 후보를 읽습니다."""
+    section = _naver_section(dom)
+    if section is None:
+        return []
+    table = find(section, tag="table")
+    if table is None:
+        return []
+    col = _naver_col_map(table)
+    thead = find(table, tag="thead")
+    headers_text = clean(node_text(thead)) if thead is not None else ""
+    caption_el = find(table, tag="caption")
+    caption = clean(node_text(caption_el)) if caption_el is not None else ""
+    tbody = find(table, tag="tbody") or table
+    rows = []
+    for tr in find_all(tbody, tag="tr"):
+        cells = [c for c in tr.children if isinstance(c, Node) and c.tag in ("th", "td")]
+        if not cells:
+            continue
+        link = None
+        for a in find_all(tr, tag="a"):
+            href = (a.attrs.get("href") or "").strip()
+            if not href or href.startswith("#"):
+                continue
+            host = urlparse(href).netloc.lower()
+            if (
+                host == "naver.me"
+                or host.endswith(".naver.me")
+                or host == "naver.com"
+                or host.endswith(".naver.com")
+            ):
+                link = a
+                break
+        if link is None:
+            continue
+        url = (link.attrs.get("href") or "").strip()
+        prod_cell = _naver_cell(cells, col["product"])
+        seller_cell = _naver_cell(cells, col["seller"])
+        config_cell = _naver_cell(cells, col["config"])
+        price_cell = _naver_cell(cells, col["price"])
+
+        brand = pname = ""
+        if prod_cell is not None:
+            b_el = find(prod_cell, tag="span", cls="prod-brand")
+            n_el = find(prod_cell, tag="span", cls="prod-name")
+            brand = clean(node_text(b_el)) if b_el is not None else ""
+            pname = clean(node_text(n_el)) if n_el is not None else clean(node_text(prod_cell))
+
+        # 판매처(seller): 셀의 <strong> 우선, 없으면 '판매처:'·'기준일'을 걷어 낸 텍스트
+        seller = ""
+        if seller_cell is not None:
+            strong = find(seller_cell, tag="strong")
+            if strong is not None:
+                seller = clean(node_text(strong))
+            if not seller:
+                seller = clean(node_text(seller_cell))
+            seller = re.sub(r"^(?:판매처|seller)\s*[:：]\s*", "", seller, flags=re.I)
+            seller = re.split(r"\s*기준일", seller)[0].strip()
+        if not seller:
+            seller = NAVER_SHOPPING_CONNECT
+            # seller 셀에 다른 표기가 없으면 #naver-best 블록의 기본 판매처를 씁니다.
+
+        # 네이버 표시가: span.price-main 우선, 없으면 가격 셀의 첫 금액
+        price = None
+        if price_cell is not None:
+            pm = find(price_cell, cls="price-main")
+            if pm is not None:
+                price = parse_first_amount(clean(node_text(pm)))
+            if price is None:
+                price = parse_first_amount(clean(node_text(price_cell)))
+        price = normalize_price_value(price, currency)
+
+        # 구성·옵션: ul.plain 목록을 순서대로 모읍니다.
+        config_items = []
+        if config_cell is not None:
+            ul = find(config_cell, tag="ul")
+            if ul is not None:
+                config_items = [clean(node_text(li)) for li in find_all(ul, tag="li")]
+                config_items = [c for c in config_items if c]
+            if not config_items:
+                t = clean(node_text(config_cell))
+                if t:
+                    config_items = [t]
+        config_text = " · ".join(config_items)
+        deal_text = ""
+        if price_cell is not None:
+            deal = find(price_cell, cls="deal")
+            if deal is not None:
+                deal_text = clean(node_text(deal))
+        condition_text = config_text or deal_text
+        group_text = " ".join(x for x in (config_text, deal_text) if x)
+        compare_group, config_label = _naver_compare_group(group_text)
+
+        unit_price = None
+        m = NAVER_UNIT_PRICE_RE.search(group_text)
+        if m:
+            unit_price = int(m.group(1).replace(",", ""))
+        elif compare_group == "single" and price is not None:
+            unit_price = price
+
+        bundle_label = None
+        if compare_group == "single":
+            opt = ""
+            if config_items:
+                first = config_items[0]
+                if "단품" not in first and "구성" not in first:
+                    opt = re.sub(r"\s*/\s*", "/", first)
+            bundle_label = f"단품 ({opt})" if opt else "단품"
+        elif compare_group != "unknown" and config_label:
+            if unit_price is not None and price is not None and unit_price != price:
+                bundle_label = f"{config_label} (단품 환산 {unit_price:,}원)"
+            else:
+                bundle_label = config_label
+
+        row_text = clean(node_text(tr))
+        checked_at = _naver_checked_at(
+            row_text, seller_cell, price_cell, headers_text, caption, section
+        )
+        rows.append(
+            {
+                "brand": brand,
+                "name": pname,
+                "data_product": (link.attrs.get("data-product") or "").strip(),
+                "provider": seller,
+                "seller": seller,
+                "url": url,
+                "price": price,
+                "currency": currency,
+                "compare_group": compare_group,
+                "unit_price": unit_price,
+                "bundle_label": bundle_label,
+                "condition": condition_text or None,
+                "checked_at": checked_at,
+            }
+        )
+    return rows
+
+
+def _match_tokens(text):
+    return re.findall(r"[0-9a-z가-힣]+", (text or "").lower())
+
+
+def _match_norm(text):
+    return re.sub(r"[^0-9a-z가-힣]+", "", (text or "").lower())
+
+
+def match_naver_product(row, products, card_data_products):
+    """#naver-best 행을 같은 제품 카드와 연결해 products 인덱스를 반환합니다.
+
+    1) CTA data-product 일치('_naver' 제거 포함) → 가장 정확
+    2) 브랜드 + 모델 토큰 일치 점수 → 유일한 최고점만 채택(동점·0점은 건너뜀)
+    """
+    raw_dp = row.get("data_product") or ""
+    candidates = set()
+    if raw_dp:
+        candidates.add(_match_norm(raw_dp))
+        if raw_dp.lower().endswith("_naver"):
+            candidates.add(_match_norm(raw_dp[: -len("_naver")]))
+    if candidates:
+        hits = sorted({idx for dp, idx in card_data_products if dp in candidates})
+        if len(hits) == 1:
+            return hits[0]
+
+    brand_toks = _match_tokens(row.get("brand", ""))
+    name_toks = _match_tokens(row.get("name", ""))
+    name_norm = _match_norm(row.get("name", ""))
+    if not brand_toks and not name_toks:
+        return None
+    scored = []
+    for idx, product in enumerate(products):
+        p_name = product.get("name", "")
+        p_toks = set(_match_tokens(p_name))
+        p_norm = _match_norm(p_name)
+        if brand_toks and not (
+            all(t in p_toks or t in p_norm for t in brand_toks)
+            or _match_norm(row.get("brand", "")) in p_norm
+        ):
+            continue
+        overlap = [t for t in name_toks if len(t) >= 2 and t in p_toks]
+        code_overlap = [t for t in overlap if any(ch.isdigit() for ch in t)]
+        name_substr = len(name_norm) >= 2 and name_norm in p_norm
+        if not (
+            (brand_toks and (code_overlap or len(overlap) >= 2 or name_substr))
+            or (not brand_toks and code_overlap and len(overlap) >= 2)
+        ):
+            continue
+        score = len(code_overlap) * 10 + len(overlap) + (5 if name_substr else 0)
+        scored.append((score, idx))
+    if not scored:
+        return None
+    scored.sort(reverse=True)
+    if len(scored) > 1 and scored[0][0] == scored[1][0]:
+        return None  # 동점 → 어느 제품인지 확정하지 않음
+    return scored[0][1]
+
+
+def apply_naver_best_offers(page, dom, cards):
+    """#naver-best 별도 블록의 네이버 쇼핑커넥트 offer 를 매칭 제품 offers 에 추가합니다."""
+    section = _naver_section(dom)
+    if section is None:
+        return
+    rows = parse_naver_best_rows(dom, page.get("currency") or "KRW")
+    if not rows:
+        return
+    products = page.get("products") or []
+    card_data_products = []
+    for idx, card in enumerate(cards):
+        for a in find_all(card, tag="a"):
+            dp = _match_norm(a.attrs.get("data-product"))
+            if dp:
+                card_data_products.append((dp, idx))
+    touched = set()
+    for row in rows:
+        idx = match_naver_product(row, products, card_data_products)
+        if idx is None:
+            label = " ".join(x for x in (row.get("brand"), row.get("name")) if x)
+            print(
+                f"note: {page.get('id')}: #naver-best 행 '{label or row['url']}'과 "
+                "일치하는 제품 카드를 찾지 못해 건너뜀",
+                file=sys.stderr,
+            )
+            continue
+        product = products[idx]
+        offers = product.setdefault("offers", [])
+        # 기존 카드 offer(예: 쿠팡)는 단품 기준 그룹으로 명시합니다.
+        for o in offers:
+            if not o.get("compare_group"):
+                o["compare_group"] = "single"
+            if o.get("unit_price") is None and o.get("price") is not None:
+                o["unit_price"] = o["price"]
+        new_offer = {
+            "provider": row["provider"],
+            "seller": row["seller"],
+            "url": row["url"],
+            "price": row["price"],
+            "currency": row["currency"],
+            "is_lowest": None,
+            "compare_group": row["compare_group"],
+            "unit_price": row["unit_price"],
+            "bundle_label": row["bundle_label"],
+            "condition": row["condition"],
+            "checked_at": row["checked_at"],
+        }
+        existing = next((o for o in offers if o.get("url") == row["url"]), None)
+        if existing is not None:
+            existing.update(new_offer)
+        else:
+            offers.append(new_offer)
+        touched.add(idx)
+    for idx in touched:
+        recompute_group_lowest(products[idx].get("offers") or [])
 
 
 def extract_product(card, currency="KRW"):
@@ -2222,6 +2631,7 @@ def extract_page(path, locale="ko"):
         "_header_time": normalize_iso(header_time_raw) if header_time_raw else None,
         "_date_modified": date_modified,
     }
+    apply_naver_best_offers(page, dom, cards)
     if locale == "en":
         apply_en_structure(page, html, cards)
     elif category == "여행·호텔·숙소":
