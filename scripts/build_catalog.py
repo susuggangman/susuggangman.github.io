@@ -637,6 +637,144 @@ KO_TOUR_PRICE_BASIS = {
 
 KO_TOUR_SOURCE_PROVIDERS = ("마이리얼트립", "클룩", "트립닷컴", "KKday")
 
+# 한국어 가이드 중 가격을 USD 로 표기한 가이드 — ai-shorts-editors·ai-workflow-automation (2026-12-30 추가).
+# 페이지의 대표 가격이 '$0'·'$12/월'·'$9.90/월' 처럼 달러 표기라 아이템·offer 의 currency 를 "USD" 로
+# 기록합니다. CapCut 의 '₩25,000/월' 같은 원화 병기는 본문(price_detail·highlights)에 그대로 둡니다.
+# 이 밖의 한국어 가이드는 모두 원화(KRW) 표기입니다.
+KO_USD_GUIDES = {"ai-shorts-editors", "ai-workflow-automation"}
+
+# ---------------------------------------------------------------------------
+# 최저가 옵션 차이 메모(offer.option_note) — 2026-12-30 추가
+#   is_lowest=true 최저가가 다른 제휴처의 다음 최저가보다 크게 낮아(60% 미만) 마치 같은 조건의
+#   '반값'처럼 읽히기 쉬운 한국어 투어·티켓 13개 상품의 is_lowest offer 에, 페이지 본문에 이미
+#   적혀 있는 '최저가의 옵션·등급 기준'을 그대로 옮겨 option_note 필드로 붙입니다.
+#   · 새 이유를 지어내지 않습니다 — note 는 페이지 카드 본문 문구를 근거로 쓰고, verify 에 적은
+#     문구가 카드 본문에 없으면(페이지가 갱신돼 근거가 사라지면) 조용히 넘기지 않고 오류를 냅니다.
+#   · 가격·href·is_lowest·compare_group 은 그대로 두고 option_note 필드만 더합니다(가산적 변경).
+#   · 대상 밖 상품(fan-heater 한일 HEF-101MINI 1+1 번들처럼 compare_group 으로 이미 분리된 항목)은
+#     넣지 않습니다.
+# ---------------------------------------------------------------------------
+OFFER_OPTION_NOTES = {
+    ("bangkok-tours-tickets", "skywalk"): {
+        "provider": "마이리얼트립",
+        "note": (
+            "마이리얼트립 표시 최저가는 [10:00-19:00] 올데이 패키지 스카이워크 + 스카이버스 미술 전시회(4층) "
+            "성인 옵션의 ‘한국인만 가능한 가격’ 명시 상품 기준이며 날짜별 가격은 확인하지 못함. "
+            "클룩·트립닷컴 표시 최저가도 시간대 옵션이 확인되지 않아 같은 옵션 기준 비교가 아님."
+        ),
+        "verify": ["한국인만 가능한 가격", "올데이 패키지", "스카이버스", "시간대 옵션"],
+    },
+    ("bohol-tours-activities", "napaling"): {
+        "provider": "마이리얼트립",
+        "note": (
+            "마이리얼트립 최저가는 ‘실속 조인·오전/오후 픽드랍 포함’ 실속 옵션의 표시 최저가(가이드팁 1인 100페소 별도). "
+            "KKday 표시 최저가는 수영자 요금(비수영자 46,360원), 클룩은 프라이빗 그룹·지정장소 미팅(호텔 픽업 없음), "
+            "트립닷컴은 패키지 F 8인 이상 스노클링 기준이라 같은 옵션 비교가 아님."
+        ),
+        "verify": ["실속", "오전/오후 픽드랍", "수영자", "프라이빗 그룹", "패키지 F 8인 이상"],
+    },
+    ("cebu-tours", "moalboal"): {
+        "provider": "트립닷컴",
+        "note": (
+            "트립닷컴 최저가는 프라이빗 7~12인 그룹 1인 기준(2~3인 108,823원·4~6인 68,304원). "
+            "마이리얼트립은 단독(프라이빗)·최소 2명, 클룩은 조인(2~24인), KKday는 조인 최소 4인 상품으로 "
+            "인원·구성이 달라 같은 조건 비교가 아님."
+        ),
+        "verify": ["프라이빗 7~12인 그룹 1인", "2~3인 108,823원", "단독(프라이빗)", "조인(2~24인)", "조인 최소 4인"],
+    },
+    ("cebu-tours", "hopping"): {
+        "provider": "마이리얼트립",
+        "note": (
+            "마이리얼트립 최저가는 정가 34,900원에서 3% 할인된 프로모션가로 조인·최소 2명·4시간·"
+            "힐루뚱안·울랑고 2포인트 스노클링 코스(3섬 코스가 아님). 클룩·KKday·트립닷컴 표시가는 "
+            "3섬 코스 등 구성이 다른 상품이라 같은 조건 비교가 아님."
+        ),
+        "verify": ["3%↓", "3섬 코스가 아님", "힐루뚱안·울랑고 2포인트", "4시간"],
+    },
+    ("danang-ba-na-hills", "ticket-basic"): {
+        "provider": "마이리얼트립",
+        "note": (
+            "마이리얼트립 표시 최저가 27,816원~은 18~25세 프로모션(26,243원) 등 최저 옵션 기준이며 "
+            "2026-12-20 성인은 51,927원(시니어·아동 41,877원). 성인 기본권 가격과 같은 조건의 비교가 아님."
+        ),
+        "verify": ["18~25세", "26,243원", "51,927원"],
+    },
+    ("danang-ba-na-hills", "ticket-transfer"): {
+        "provider": "마이리얼트립",
+        "note": (
+            "마이리얼트립 목록 표시 최저가 15,978원~은 최저 옵션 기준이며 성인 차량+입장권 가격이 아님"
+            "(2026-12-21 승용차 성인 1인 94,078원·성인 2인 150,368원). 클룩 35,100원~은 "
+            "케이블카·입장권·호텔 왕복·가이드 포함(점심 불포함) 일일 투어."
+        ),
+        "verify": ["성인 차량+입장권 가격 아님", "94,078원", "케이블카·입장권·호텔 왕복·가이드 포함"],
+    },
+    ("hcmc-tours-tickets", "skyview"): {
+        "provider": "마이리얼트립",
+        "note": (
+            "마이리얼트립 최저가는 공급 클룩트래블테크놀로지 상품의 ‘부터’ 가격으로 후기 5건·옵션별 가격 미확인이며, "
+            "스카이뷰 + VR 탑 오브 베트남 + 테크놀로지 포토 콤보 옵션 기준. KKday 21,553원~은 VR·사진 포함·"
+            "마지막 입장 21:00, 트립닷컴 22,000원~은 명소 페이지 최저가(VR 포함 여부 미표시), 클룩 22,700원~은 "
+            "평일 스카이뷰 콤보+VR+디지털 사진·취소 불가 옵션."
+        ),
+        "verify": ["클룩트래블테크놀로지", "테크놀로지 포토 콤보", "후기 5건", "스카이뷰 + VR"],
+    },
+    ("nhatrang-tours-tickets", "iresort"): {
+        "provider": "마이리얼트립",
+        "note": (
+            "마이리얼트립 최저가 5,071원~은 온수 수영장 등 최저 옵션 기준으로 옵션별 가격은 확인하지 못함. "
+            "표시 최저가는 머드배쓰 포함 가격과 다를 수 있음(워터파크 2026-12-14~12-30 임시 휴장)."
+        ),
+        "verify": ["온수 수영장 등 최저 옵션 기준", "머드배쓰 포함 가격과 다릅니다", "2026-12-14~12-30 임시 휴장"],
+    },
+    ("nhatrang-tours-tickets", "phanrang"): {
+        "provider": "마이리얼트립",
+        "note": (
+            "마이리얼트립 최저가는 정상 19,900원에서 17% 할인된 기간 한정 특가로 전지역 픽드랍 단독·"
+            "최소 성인 2인·8시간·점심·매너팁 별도. KKday 39,886원~·클룩 40,500원은 한국어 가이드 "
+            "단독·프라이빗 투어라 같은 조건 비교가 아님."
+        ),
+        "verify": ["기간 한정 특가", "최소 성인 2인", "17% 할인", "한국어 가이드", "프라이빗 투어"],
+    },
+    ("sapporo-biei-furano-bus-tour", "tour-indigo"): {
+        "provider": "트립닷컴",
+        "note": (
+            "트립닷컴에는 엔데이트립·라쿠투어·흰그림자투어·인디고트래블의 상품이 없어, 이 가격은 페이지가 "
+            "‘대체 상품’으로 적은 삿포로 출발 홋카이도 비에이·후라노 겨울 일일투어(아사히야마 동물원 입장권 포함·"
+            "크리스마스트리/청의 호수 코스 선택·조인 투어)의 53,600원~임 — 인디고트래블 상품 가격이 아님."
+        ),
+        "verify": [
+            "트립닷컴에는 엔데이트립·라쿠투어·흰그림자투어·인디고트래블의 상품이 없습니다",
+            "대체 상품",
+            "53,600원~",
+            "조인 투어",
+        ],
+    },
+    ("tokyo-observatory-teamlab", "ticket-teamlab"): {
+        "provider": "마이리얼트립",
+        "note": (
+            "마이리얼트립 12,686원~은 최저 옵션 기준 시작가이고 공식 성인 요금은 3,600~5,800엔(변동 가격제)이며, "
+            "같은 사이트의 ‘팀랩 플래닛 도쿄 입장권 - 성인’은 25,029원. 클룩 29,900원~은 스페셜 특가·성인 시작가."
+        ),
+        "verify": ["최저 옵션 기준", "25,029원", "스페셜 특가", "3,600~5,800엔"],
+    },
+    ("tokyo-observatory-teamlab", "ticket-skytree"): {
+        "provider": "마이리얼트립",
+        "note": (
+            "마이리얼트립 7,311원~은 350m 덴보 데크 단독·최저 옵션 기준(450m 덴보 회랑은 옵션·가격 별도, "
+            "같은 사이트의 텐보 데크(350m)+갤러리아(450m) 입장권 8,181원~). 클룩 14,600원~도 최저 옵션 기준 표시가."
+        ),
+        "verify": ["최저 옵션 기준", "8,181원", "350m 덴보 데크"],
+    },
+    ("usj-osaka-tickets", "usj-express7"): {
+        "provider": "클룩",
+        "note": (
+            "클룩 최저 97,900원~은 익스프레스 패스 4·5·7·8 전 권종 중 최저 표시가(전 권종 최저 표시가)로 "
+            "익스프레스 7·8만의 가격이 아님. 입장권 불포함."
+        ),
+        "verify": ["전 권종 최저 표시가", "입장권 불포함"],
+    },
+}
+
 # 상품별 최저가 객실 유형 — 카드 본문에 실제로 적힌 객실명만 옮겼습니다.
 # 카드 안에서 이 문자열이 확인되지 않으면 "unknown"으로 남깁니다(추측 금지).
 # 평일·주말 2날짜 가이드는 room_type(평일 최저가)과 room_type_weekend(주말 최저가)를 함께 둡니다.
@@ -2611,12 +2749,16 @@ def extract_page(path, locale="ko"):
     else:
         cards_root = dom
 
+    # 가격 통화: 영문 가이드와 이 두 한국어 AI·SaaS 가이드(KO_USD_GUIDES)는 USD,
+    # 그 밖의 한국어 가이드는 KRW.
+    currency = "USD" if (locale == "en" or page_id in KO_USD_GUIDES) else "KRW"
+
     products = []
     cards = []
     for card in find_all(cards_root, tag="article", cls="card"):
         if (find(card, tag="dl", cls="specs") or find(card, tag="dl", cls="spec")) is None:
             continue
-        product = extract_product(card, currency="USD" if locale == "en" else "KRW")
+        product = extract_product(card, currency=currency)
         if product:
             products.append(product)
             cards.append(card)
@@ -2626,7 +2768,7 @@ def extract_page(path, locale="ko"):
     page = {
         "id": page_id,
         "locale": locale,
-        "currency": "USD" if locale == "en" else "KRW",
+        "currency": currency,
         "category": category,
         "title": title,
         "url": url,
@@ -2646,6 +2788,7 @@ def extract_page(path, locale="ko"):
         apply_hotel_structure(page, html, cards)
     elif page_id in KO_TOUR_PRICE_BASIS:
         apply_tour_structure(page)
+    apply_offer_option_notes(page, cards)
     return page
 
 
@@ -2730,6 +2873,42 @@ def apply_tour_structure(page):
         for provider in KO_TOUR_SOURCE_PROVIDERS
         if provider in disclosure
     ]
+
+
+def apply_offer_option_notes(page, cards):
+    """OFFER_OPTION_NOTES 대상 상품의 is_lowest offer 에 option_note 를 붙입니다.
+
+    페이지 카드 본문에 verify 문구가 모두 있어야만 붙입니다 — 페이지가 갱신돼 근거 문구가
+    사라졌는데 옛 메모가 남는 일을 막기 위해, 없으면 조용히 건너뛰지 않고 오류를 냅니다.
+    가격·href·is_lowest 등 기존 필드는 그대로 두고 option_note 만 더합니다.
+    """
+    guide_id = page.get("id")
+    for card, product in zip(cards, page.get("products") or []):
+        key = (guide_id, product.get("anchor") or "")
+        spec = OFFER_OPTION_NOTES.get(key)
+        if not spec:
+            continue
+        card_text = clean(node_text(card))
+        missing = [phrase for phrase in spec.get("verify", []) if phrase not in card_text]
+        if missing:
+            raise ValueError(
+                f"{guide_id}/{key[1]}: option_note 근거 문구가 카드 본문에 없습니다 {missing} — "
+                "페이지 확인 후 OFFER_OPTION_NOTES 를 갱신하세요."
+            )
+        target = next(
+            (
+                o
+                for o in product.get("offers") or []
+                if o.get("is_lowest") is True and o.get("provider") == spec["provider"]
+            ),
+            None,
+        )
+        if target is None:
+            raise ValueError(
+                f"{guide_id}/{key[1]}: option_note 대상 최저가 offer({spec['provider']})를 찾지 못했습니다 — "
+                "페이지·가격 확인 후 갱신하세요."
+            )
+        target["option_note"] = spec["note"]
 
 
 def apply_en_structure(page, html, cards):

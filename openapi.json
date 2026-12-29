@@ -40,7 +40,7 @@
                   "schema_version": "1.0",
                   "site_name": "A2A Labs 비교 가이드",
                   "site_url": "https://a2alabs.dev/",
-                  "updated_at": "2026-12-30T05:55:40+09:00",
+                  "updated_at": "2026-12-30T06:09:53+09:00",
                   "description": "A2A Labs 비교 가이드가 공개한 비교 페이지 89건을 카테고리·제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 정리한 정적 카탈로그입니다. 모든 수치는 각 페이지에 적힌 조사 기준일(updated_at)의 값이며 판매처 사정에 따라 변동될 수 있습니다.",
                   "count": 89,
                   "categories": [
@@ -570,7 +570,7 @@
           },
           "offers": {
             "type": "array",
-            "description": "제휴·판매처별 링크와 가격(price·currency·is_lowest) 목록 (쿠팡, 네이버 쇼핑커넥트, 마이리얼트립, 클룩, 트립닷컴, KKday, Tiqets, 각 툴 공식 페이지 등). offer 에 compare_group·unit_price·bundle_label·checked_at 이 있으면 동일 구성끼리 비교하고 별도 기준일을 표시해야 합니다.",
+            "description": "제휴·판매처별 링크와 가격(price·currency·is_lowest) 목록 (쿠팡, 네이버 쇼핑커넥트, 마이리얼트립, 클룩, 트립닷컴, KKday, Tiqets, 각 툴 공식 페이지 등). offer 에 compare_group·unit_price·bundle_label·checked_at 이 있으면 동일 구성끼리 비교하고 별도 기준일을 표시해야 합니다. offer 에 option_note 가 있으면 is_lowest 최저가가 다른 옵션·등급 기준이라 같은 조건의 가격이 아니므로 그 메모를 함께 읽어야 합니다.",
             "items": {
               "$ref": "#/components/schemas/Offer"
             }
@@ -587,7 +587,7 @@
       },
       "Offer": {
         "type": "object",
-        "description": "제휴·판매처 링크 1건. price·currency·is_lowest 로 제휴처별 가격을 구조화합니다(페이지에 금액이 없으면 price=null, is_lowest=null). is_lowest 는 같은 compare_group(동일 구성) 안에서만 계산합니다.",
+        "description": "제휴·판매처 링크 1건. price·currency·is_lowest 로 제휴처별 가격을 구조화합니다(페이지에 금액이 없으면 price=null, is_lowest=null). is_lowest 는 같은 compare_group(동일 구성) 안에서만 계산합니다. option_note 는 선택 필드로, is_lowest=true 인 offer 가 옵션·등급 차이로 크게 싼 경우 페이지 본문에 적힌 기준을 옮긴 메모입니다.",
         "required": [
           "provider",
           "url"
@@ -655,6 +655,10 @@
               "null"
             ],
             "description": "이 판매처 가격의 확인 기준일 YYYY-MM-DD (예: 네이버 블록 \"2026-12-29\"). 가이드 조사 기준일(updated_at)과 다를 수 있는 별도 판매처 offer 에 포함."
+          },
+          "option_note": {
+            "type": "string",
+            "description": "(선택) is_lowest=true 인 offer 가 다른 옵션·등급 기준이라 다음 최저가보다 크게 싼 이유를 페이지 본문에 적힌 그대로 옮긴 메모(한국어). 예: 최저 옵션 기준·한국인 전용 가격·프라이빗 7~12인 그룹 1인·대체 상품·전 권종 최저 표시가 등. 2026-12-30 현재 is_lowest 최저가가 다음 최저가의 60% 미만인 한국어 투어·티켓 13개 상품의 is_lowest offer 에만 포함되며, 같은 조건의 '반값' 가격으로 인용하면 안 됩니다. 없으면 그런 차이가 문서화되지 않은 offer 입니다."
           }
         }
       }
