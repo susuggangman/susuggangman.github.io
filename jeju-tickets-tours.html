@@ -186,7 +186,7 @@
     },
     "inLanguage": "ko",
     "datePublished": "2026-12-24T19:24:49+09:00",
-    "dateModified": "2026-12-24",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Organization",
       "name": "비교 가이드 (A2A Labs)",
@@ -910,6 +910,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 4B 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1700px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 235px; }
+    @media (max-width: 1739px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1740px) {
+      #compare .table-wrap { width: min(1760px, calc(100vw - 40px)); margin-left: calc(50% - min(1760px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -954,8 +984,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 제주 실내·가족 입장권 4종, 어디서 사야 가장 쌀까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">아쿠아플라넷 제주·아르떼뮤지엄 제주·스누피가든·노형수퍼마켙 — 성인 1인 최저가와 유효기간·취소 조건을 같은 기준으로 맞춰 정리했습니다. 가격은 2026년 12월 24일 19시 기준 성인 1인·상품 옵션 최저가(원화 표시가)입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-24 19:00 기준 (성인 1인·상품 옵션 최저가)</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">가족·아쿠아리움 1픽</span>
+            <p class="qa-pick"><strong>아쿠아플라넷 제주 입장권</strong> <span class="qa-price">마이리얼트립 37,000원</span></p>
+            <p>아쿠아리움+오션아레나 공연+해녀 특별전시 · 09:30~18:00 연중무휴 · 클룩·트립닷컴 37,600원 · 16:30 이후 늦은오후권 28,200원.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> KKday 27,700원부터 표시는 12월 24일 19시 기준 매진 · 마이리얼트립·클룩·트립닷컴 모두 12월 31일까지 유효 · 렌터카·자가운전자만 사용(택시투어·가이드 동반 불가) · 늦은오후권은 오션아레나 공연 미포함.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">미디어아트 1픽</span>
+            <p class="qa-pick"><strong>아르떼뮤지엄 제주 입장권</strong> <span class="qa-price">클룩 성인 17,500원</span></p>
+            <p>d'strict 몰입형 미디어아트 · 10:00~20:00(입장 마감 19:00) · 청소년 13,700원·어린이 10,800원도 클룩 최저 · 트립닷컴 17,813원.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 마이리얼트립 목록 ‘11,000원~’은 어린이 가격(성인 18,000원) · 클룩 티켓은 구매 후 1시간 뒤부터 유효 · 입장 후 환불·재입장 불가 · 4사 모두 구매 후 30일 유효.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">캐릭터·정원 1픽</span>
+            <p class="qa-pick"><strong>스누피가든 입장권</strong> <span class="qa-price">트립닷컴 성인 17,799원</span></p>
+            <p>실내 테마홀 5개+야외 테마 정원 11개 · 동절기 09:00~18:00 · 트립닷컴은 2027년 12월 31일까지 유효 · 클룩 18,600원·마이리얼트립 19,000원.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 클룩 티켓은 2026년 12월 31일 18:00까지 유효 · KKday는 한국인 구매 불가인 외국인 전용 상품만 있어 미판매 · 마이리얼트립 ‘13,000원~’은 소인 가격(성인 19,000원) · 온라인 티켓은 매표소 교환 후 입장·재입장 불가.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">공항 근처 실내 1픽</span>
+            <p class="qa-pick"><strong>노형수퍼마켙 입장권</strong> <span class="qa-price">클룩 성인 13,300원</span></p>
+            <p>흑백 수퍼마켙과 대형 스크린 미디어아트 · 09:00~19:00(입장 마감 18:00) · 공항에서 차로 15분 · 4사 모두 판매(트립닷컴 13,439원).</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 마이리얼트립 ‘10,000원~’은 소인 가격(성인 14,000원) · 재입장 불가·휠체어·유모차 이용 제한 · 전시장 내 화장실 없음 · 4사 모두 구매 후 30일 유효.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4종 핵심 수치 — 2026년 12월 24일 19시 기준 · 성인 1인·상품 옵션 최저가</caption>
+            <thead>
+              <tr>
+                <th scope="col">상품</th>
+                <th scope="col">성인 최저가 · 플랫폼</th>
+                <th scope="col">다른 플랫폼 표시가</th>
+                <th scope="col">평점 · 후기</th>
+                <th scope="col">유효기간 · 취소</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">아쿠아플라넷 제주</th>
+                <td><span class="price-main">37,000원</span> · 마이리얼트립</td>
+                <td>클룩 37,600원 · 트립닷컴 37,600원 · KKday 매진</td>
+                <td>마이리얼 ★4.8(100) · 클룩 ★4.7(30) · 트립 ★4.6(1,233)</td>
+                <td>2026-12-31까지 · 미사용 환불·부분 환불 불가</td>
+              </tr>
+              <tr>
+                <th scope="row">아르떼뮤지엄 제주</th>
+                <td><span class="price-main">17,500원</span> · 클룩</td>
+                <td>트립닷컴 17,813원 · 마이리얼트립·KKday 18,000원</td>
+                <td>트립 ★4.8(526) · KKday ★4.8(618) · 마이리얼 ★4.7(2,352)</td>
+                <td>구매 후 30일 · 미사용 환불(입장 후 불가)</td>
+              </tr>
+              <tr>
+                <th scope="row">스누피가든</th>
+                <td><span class="price-main">17,799원</span> · 트립닷컴</td>
+                <td>클룩 18,600원 · 마이리얼트립 19,000원 · KKday 미판매</td>
+                <td>클룩 ★4.9(128) · 마이리얼 ★4.9(1,217) · 트립 ★4.8(750)</td>
+                <td>트립 2027-12-31 / 클룩 2026-12-31 18:00까지</td>
+              </tr>
+              <tr>
+                <th scope="row">노형수퍼마켙</th>
+                <td><span class="price-main">13,300원</span> · 클룩</td>
+                <td>트립닷컴 13,439원 · 마이리얼트립·KKday 14,000원</td>
+                <td>클룩 ★4.7(26) · 트립 ★4.5(60) · KKday ★4.5(29)</td>
+                <td>구매 후 30일 · 미사용 무료 취소</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 2026년 12월 24일 19시 KST 마이리얼트립·클룩·트립닷컴·KKday 한국어 상품 페이지에서 직접 확인한 성인 1인·상품 옵션 기준 최저가(원화 표시가)이며 쿠폰·카드·앱 할인 적용 전 금액입니다. 직접 예약·결제·실측하지 않았습니다. 마이리얼트립 목록의 ‘11,000원~’(아르떼뮤지엄)·‘13,000원~’(스누피가든)·‘10,000원~’(노형수퍼마켙)은 어린이·소인 시작가이고 성인 옵션가는 18,000원·19,000원·14,000원입니다. KKday 아쿠아플라넷은 12월 24일 19시 기준 매진, 스누피가든은 한국인 구매 불가(외국인 전용)라 미판매이며, 마이리얼트립 ‘아쿠아플라넷 + 혜택 4종 증정’ 36,300원은 평점이 표시되지 않았습니다. 원문에 없는 수수료·재고 수치는 ‘표기 없음’·‘미확인’으로 두었습니다. 이 페이지는 특정 플랫폼의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 있습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1050,7 +1160,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴·KKday 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 24일 19시 기준 제주 실내·가족 입장권 4종 4사 비교표 (성인 1인, 상품 옵션 기준 최저가 · 4개 플랫폼 한국어 페이지 직접 확인)</caption>
+          <caption>2026년 12월 24일 19시 기준 제주 실내·가족 입장권 4종 4사 비교표 (성인 1인, 상품 옵션 기준 최저가 · 4개 플랫폼 한국어 페이지 직접 확인 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">상품</th>
@@ -1060,6 +1170,7 @@
               <th scope="col">KKday<br><span class="th-sub">판매가 · 평점 · 취소</span></th>
               <th scope="col">포함 · 불포함 · 유효기간</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1142,6 +1253,14 @@
                   <li>오션아레나 공연과 초대형 수조를 모두 보려는 분</li>
                   <li>16:30 이후 도착 예정이라 늦은오후권(28,200원)으로 아낄 수 있는 분</li>
                   <li>1월 이후 일정이라면 12월 31일 만료 상품이므로 예약 전 사용기간 재확인</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>KKday 27,700원부터 표시 — 2026-12-24 19시 기준 매진(구매 불가)</li>
+                  <li>마이리얼트립·클룩·트립닷컴 모두 2026-12-31까지 유효 — 1월 이후 일정은 사용 불가</li>
+                  <li>렌터카·자가운전자·개인 고객만 사용 — 택시투어·가이드 동반 불가</li>
+                  <li>늦은오후권(16:30 이후) 28,200원은 오션아레나 공연 미포함 · 퇴장 후 재입장 불가</li>
                 </ul>
               </td>
             </tr>
@@ -1229,6 +1348,14 @@
                   <li>10:00~20:00 늦게까지 여는 실내 전시를 원하는 분</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>마이리얼트립 목록 ‘11,000원~’은 어린이 가격 — 성인 옵션 18,000원</li>
+                  <li>클룩 티켓은 구매 후 1시간 뒤부터 유효(카카오톡·SMS 발급)</li>
+                  <li>입장 후 환불·퇴장 후 재입장 불가 · 유아·경로·장애인 할인은 현장 구매만</li>
+                  <li>4사 모두 구매 후 30일 유효 — 기간이 지나면 무효</li>
+                </ul>
+              </td>
             </tr>
 
             <tr>
@@ -1306,6 +1433,14 @@
                   <li>실내 전시와 야외 정원을 넉넉히 2~3시간 둘러볼 분</li>
                   <li>제주 동쪽(구좌·송당) 일정, 성산·비자림과 묶는 분</li>
                   <li>12월 말 이후 일정이면 클룩(12/31까지) 대신 트립닷컴·마이리얼트립 선택</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>클룩 18,600원은 2026-12-31 18:00까지 유효 · 트립닷컴 17,799원은 2027-12-31까지</li>
+                  <li>KKday는 한국인 구매 불가(외국인 전용) 상품만 있어 미판매</li>
+                  <li>마이리얼트립 ‘13,000원~’은 소인 가격 — 성인 19,000원</li>
+                  <li>온라인 티켓은 매표소 교환 후 입장 · 야외 재입장 불가 · 반려동물은 수요일만</li>
                 </ul>
               </td>
             </tr>
@@ -1391,6 +1526,14 @@
                   <li>비 오는 날 제주시내 실내 일정을 찾는 가족·커플</li>
                   <li>30분 안팎 대형 스크린 미디어아트를 가볍게 보고 싶은 분</li>
                   <li>4사 모두 판매 중이라 앱 쿠폰·포인트가 있는 곳을 고르기 좋은 분</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>마이리얼트립 ‘10,000원~’은 소인 가격 — 성인 14,000원</li>
+                  <li>재입장 불가 · 휠체어·유모차 이용 제한 · 전시장 내 화장실 없음</li>
+                  <li>경로·장애인·국가유공자·군인 할인은 현장 결제만(증빙 필수)</li>
+                  <li>4사 모두 구매 후 30일 유효 · 사용 후 환불 불가</li>
                 </ul>
               </td>
             </tr>

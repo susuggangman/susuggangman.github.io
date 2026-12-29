@@ -179,7 +179,7 @@
     },
     "inLanguage": "ko",
     "datePublished": "2026-12-20T11:11:24+09:00",
-    "dateModified": "2026-12-20",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Organization",
       "name": "비교 가이드 (A2A Labs)",
@@ -893,6 +893,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 4A 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1500px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 235px; }
+    @media (max-width: 1539px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1540px) {
+      #compare .table-wrap { width: min(1560px, calc(100vw - 40px)); margin-left: calc(50% - min(1560px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -937,8 +967,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 크리스마스 롯데월드·에버랜드 입장권·셔틀 4종, 어디서 사는 게 가장 쌀까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">롯데월드 종일권·AFTER4, 에버랜드 종일권, 서울↔에버랜드 왕복 셔틀 — 가격은 비슷해도 유효기간·환불 조건과 포함 범위가 갈립니다. 가격·조건은 2026년 12월 20일 11시 기준(트립닷컴은 12월 21일 오후 확인)입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-20 11:00 기준</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">롯데월드 하루 종일</span>
+            <p class="qa-pick"><strong>롯데월드 종일 종합이용권</strong> <span class="qa-price">45,500원</span></p>
+            <p>마이리얼트립·클룩 동일 · 정가 67,000원 대비 21,500원 저렴 · 어드벤처+매직아일랜드+민속박물관 · 유효 12/2~1/10 · 주중·주말 동일·당일 사용 가능 · 클룩 ★4.8·후기 2.2K건 · 트립닷컴 43,225원~.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 클룩 251은 한국 여권 소지자 이용 불가(외국인 전용), 국내용은 45338 · 매직패스 별도(54,000~80,000원) · 12/25 크리스마스 퍼레이드 14:00·20:00.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">오후·야경</span>
+            <p class="qa-pick"><strong>롯데월드 AFTER4 종합이용권</strong> <span class="qa-price">38,500원</span></p>
+            <p>마이리얼트립·클룩 동일 · 종일권보다 7,000원 저렴 · 16시 이후 입장·폐장까지 · 20:00 크리스마스 퍼레이드·20:40 매직캐슬 라이츠업 가능 · 2인 66,500원.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 14:00 낮 퍼레이드는 못 봄 · 16시 정각 이전 입장 불가 · 매직패스 불포함 · 민속박물관은 18~19시 마감이라 먼저 방문 · 트립닷컴 AFTER4 단독 가격 미확인(옵션에서 선택).</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">에버랜드 가성비</span>
+            <p class="qa-pick"><strong>에버랜드 종일이용권</strong> <span class="qa-price">32,000원</span></p>
+            <p>3사 모두 동일 · 정가 55,000원 대비 23,000원↓ · 12/1~1/31 유효 · 클룩 ★4.9·후기 3.7K건·12/25도 32,000원 · 마이리얼트립은 날짜 지정 없이 사용·미사용 100% 환불.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> A/B/C/D 시즌표는 2026-10-06 폐지된 옛 요금 · 클룩은 지정한 날짜에만 유효 · 플랜잇·판다월드 Q-PASS·셔틀 불포함 · 겨울 운휴(썬더폴스 12/14~2/19).</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">이동까지 한 번에</span>
+            <p class="qa-pick"><strong>서울↔에버랜드 왕복 셔틀버스</strong> <span class="qa-price">14,196원~</span></p>
+            <p>마이리얼트립 최저 · 클룩 16,300원·★4.7·후기 8.3K건 · 13개 픽업지·08:30~09:50 출발 · 에버랜드 종일권과 합치면 46,196원~ / 48,300원 · 12/21~31 선택.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 왕복 전용(편도 불가)·입장권 불포함 · 당일 예약 불가·좌석 선착순 · 영유아·아동도 인원 포함 · 휠체어 탑승 불가 · 복귀 시간은 바우처 확정 시간 확인.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4종 핵심 수치 — 2026년 12월 20일 11시 기준 (성인 1인·표시가, 트립닷컴은 12월 21일 오후 확인)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상품</th>
+                <th scope="col">최저가 (플랫폼)</th>
+                <th scope="col">평점 · 후기</th>
+                <th scope="col">포함</th>
+                <th scope="col">꼭 확인할 조건</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">롯데월드 종일 종합이용권</th>
+                <td><span class="price-main">45,500원</span><br><span class="price-sub">마이리얼트립·클룩 · 트립닷컴 43,225원~</span></td>
+                <td>★4.8 · 2.2K건<br><span class="price-sub">트립 4.5·3,580건</span></td>
+                <td>어드벤처+매직아일랜드+민속박물관</td>
+                <td>매직패스 별도 · 클룩 251 외국인 전용(국내용 45338) · 유효 12/2~1/10</td>
+              </tr>
+              <tr>
+                <th scope="row">롯데월드 AFTER4 종합이용권</th>
+                <td><span class="price-main">38,500원</span><br><span class="price-sub">마이리얼트립·클룩 동일 · 정가 55,000원</span></td>
+                <td>★4.8 · 2.2K건<br><span class="price-sub">마이리얼트립 NEW</span></td>
+                <td>16시 이후 입장·폐장까지 · 어드벤처+매직아일랜드</td>
+                <td>14시 낮 퍼레이드 못 봄 · 매직패스 별도 · 민속박물관 18~19시 마감</td>
+              </tr>
+              <tr>
+                <th scope="row">에버랜드 종일이용권</th>
+                <td><span class="price-main">32,000원</span><br><span class="price-sub">3사 동일 · 정가 55,000원</span></td>
+                <td>★4.9 · 3.7K건<br><span class="price-sub">트립 4.7·3,578건</span></td>
+                <td>당일 입장+가동 중인 시설</td>
+                <td>클룩은 지정 날짜만 유효 · 겨울 운휴 · 플랜잇·Q-PASS 별도</td>
+              </tr>
+              <tr>
+                <th scope="row">서울↔에버랜드 왕복 셔틀버스</th>
+                <td><span class="price-main">14,196원~</span><br><span class="price-sub">마이리얼트립 · 클룩 16,300원</span></td>
+                <td>★4.7 · 316건<br><span class="price-sub">클룩 4.7·8.3K건</span></td>
+                <td>서울↔에버랜드·캐리비안베이 왕복 버스</td>
+                <td>입장권 불포함 · 당일 예약 불가 · 왕복 전용 · 13개 픽업지</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격·평점·후기 수는 2026년 12월 20일 11시경 마이리얼트립·클룩 상품 페이지 표시가이며, 트립닷컴은 12월 21일 오후 kr.trip.com 명소·상품 페이지에서 확인한 값입니다. 트립닷컴 롯데월드 AFTER4 단독 가격과 에버랜드 주말·공휴일 추가 요금은 표기 없음·미확인으로 두었고, 2026년 12월 20일 현재 판다월드 단독 Q-PASS 판매 상품은 확인되지 않았습니다. 에버랜드·롯데월드 운영시간·운휴는 각 시설 공식 안내 기준이며, 혼잡도·현장 운영 상황은 직접 실측하지 않았습니다. 이 페이지는 특정 업체의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 적었습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1029,7 +1139,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 내용을 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 20일 기준 롯데월드·에버랜드 입장권 3종 + 왕복 셔틀 비교표 (마이리얼트립·클룩·트립닷컴 3사, 성인 1인)</caption>
+          <caption>2026년 12월 20일 기준 롯데월드·에버랜드 입장권 3종 + 왕복 셔틀 비교표 (마이리얼트립·클룩·트립닷컴 3사, 성인 1인 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">상품명</th>
@@ -1039,6 +1149,7 @@
               <th scope="col">포함 · 불포함</th>
               <th scope="col">시즌 · 이용 조건</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1097,6 +1208,14 @@
                   <li>놀이기구를 최대한 많이 타려는 때</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>클룩 251은 한국 여권 소지자 이용 불가 외국인 전용 — 국내용 45338을 골라야 함 · QR 캡처본은 입장 제한</li>
+                  <li>매직패스 불포함(5회권 라이트 54,000원·스탠다드 A/B 65,000원·프리미엄 80,000원) · 아이스링크·게임팩토리 등 유료 시설 별도</li>
+                  <li>퇴장 후 재입장 불가 · 매표·입장 마감 영업 종료 1시간 전 · 3시간까지 무료 주차, 이후 10분당 1,000원</li>
+                  <li>마이리얼트립 롯데월드 상품은 NEW(후기 없음) · 클룩은 바우처 교환 전 무료 취소, 교환 후 불가</li>
+                </ul>
+              </td>
             </tr>
 
             <tr>
@@ -1149,6 +1268,14 @@
                   <li>오전·낮에 다른 일정이 있을 때</li>
                   <li>저녁 퍼레이드·야경이 목적일 때</li>
                   <li>두 명이면 66,500원으로 7,000원 절약</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>16시 정각 이전 입장 불가 · 14:00 낮 퍼레이드는 볼 수 없음 · 매직패스·유료 시설 불포함</li>
+                  <li>민속박물관은 18시 입장 마감이라는 공식 안내도 있어 먼저 방문 권장 · 20시 퍼레이드 시간은 당일 공식 시간표 확인</li>
+                  <li>트립닷컴은 명소 페이지 옵션에서 야간권(16시 이후)을 선택해야 하며 AFTER4 단독 가격은 옵션 화면에서 확인(표시 최저가 43,225원~은 종일권 기준)</li>
+                  <li>마이리얼트립·클룩 모두 NEW(후기 없음) · 클룩 AFTER4도 바우처 교환 전 무료 취소</li>
                 </ul>
               </td>
             </tr>
@@ -1208,6 +1335,14 @@
                   <li>날짜 유동적이면 마이리얼트립, 후기·날짜 지정은 클룩</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>에버랜드 A/B/C/D 시즌표는 2026-10-06 요금 조정으로 폐지 — 12월 공식 정가 대인·청소년 55,000원(트립닷컴은 정가 52,000원으로 표기)</li>
+                  <li>클룩은 지정한 날짜에만 유효 · 마이리얼트립은 날짜 지정 없이 사용, 미사용 100% 환불(기간 후도)</li>
+                  <li>플랜잇·판다월드 Q-PASS·셔틀·정문 주차료 불포함 · 입장 전 에버랜드 앱에 QR 등록 필수</li>
+                  <li>겨울 운휴: 썬더폴스 12/14~2/19 · 아마존 익스프레스 12월 중순~2/19 · 모니모RUSH 1/2~2/19 · 범퍼카 12/31까지</li>
+                </ul>
+              </td>
             </tr>
 
             <tr>
@@ -1262,6 +1397,14 @@
                   <li>자가용 없이 서울에서 에버랜드로 갈 때</li>
                   <li>환승 피하고 왕복 교통을 한 번에 예약할 때</li>
                   <li>가격·최저가보장은 마이리얼트립, 후기·무료 취소는 클룩</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>왕복 전용(편도 불가) · 에버랜드·캐리비안베이 입장권 불포함 — 종일권과 합치면 46,196원~ / 48,300원</li>
+                  <li>당일 예약 불가(12/21~31 선택)·좌석 선착순 · 영유아·아동도 탑승 인원 포함 · 휠체어 탑승 불가 · 차량 내 음식물 금지</li>
+                  <li>버스 정시 출발·픽업 10분 전 대기 · 복귀 시간은 바우처 내 확정 시간 확인 · 야간 퍼레이드 후 복귀 시간이 맞는지 확인 필요</li>
+                  <li>트립닷컴은 홍대입구·명동·동대문역사문화공원역만(18,587원~·리뷰 5건) · 옵션별 최소 출발 인원 미달 시 사전 연락</li>
                 </ul>
               </td>
             </tr>

@@ -187,7 +187,7 @@
     },
     "inLanguage": "ko",
     "datePublished": "2026-12-24T22:26:16+09:00",
-    "dateModified": "2026-12-24",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Organization",
       "name": "비교 가이드 (A2A Labs)",
@@ -911,6 +911,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 4A 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1940px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 235px; }
+    @media (max-width: 1979px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1980px) {
+      #compare .table-wrap { width: min(2000px, calc(100vw - 40px)); margin-left: calc(50% - min(2000px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -955,8 +985,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 제주 중문·애월·제주시 오션뷰 호텔 4곳, 어디가 싸고 어떤 곳을 골라야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">제주신라호텔·롯데호텔 제주·그랜드 하얏트 제주·다인오세아노 호텔 — ‘오션뷰 호텔’의 4사 최저가는 대부분 산·마운틴·시티·저층 객실이고, 클룩 롯데호텔 제주는 이 날짜에 오션뷰 객실이 없습니다. 2026년 12월 24일 22시 기준, 2027년 1월 16일(토)~17일(일) 1박·성인 2인·세금 포함입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-24 22:00 기준</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">중문 럭셔리 리조트</span>
+            <p class="qa-pick"><strong>제주신라호텔</strong> <span class="qa-price">2인 1박 312,967원~</span></p>
+            <p>클룩 최저(환불 불가) · 무료 취소 최저 클룩 316,128원(1/9 21:59) · KKday 320,407원 · 트립닷컴 380,164원 · 마이리얼트립 407,000원 · 산 전망 스탠다드 40㎡·룸 온리 · 오션뷰는 KKday 372,356원 · 중문 색달해변 도보 5분·1990년 개관 429실.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최저가는 산 전망(오션뷰 +59,389~71,531원) · 클룩 312,967원은 환불 불가 · 마이리얼트립 무료 취소는 1/7 00:00으로 가장 이름 · 조식 1인 80,000원 별도 · KKday 평점·후기 표시 없음.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">중문 온수풀·가족</span>
+            <p class="qa-pick"><strong>롯데호텔 제주 (KKday)</strong> <span class="qa-price">2인 1박 274,105원~</span></p>
+            <p>샤롯데 패밀리 트윈 - 비전망·무료 취소 1/9 00:00·잔여 3개 · 트립닷컴 302,500원 · 마이리얼트립·클룩 326,700원 · 4사 최저가 모두 무료 취소 · 해온 온수풀·워터슬라이드·무료 키즈 클럽 · 4곳 중 두 번째로 저렴.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최저가는 전망 없음·마운틴(오션뷰 +106,455원, 38.8%로 4곳 중 최대) · 클룩은 이 날짜 오션뷰 객실 없음 · 오션뷰 최저 KKday 380,560원 · 조식 1인 85,000원(트립)·70,000원(클룩) 별도 · 엑스트라 베드 불가.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">제주시 도심·공항 10분</span>
+            <p class="qa-pick"><strong>그랜드 하얏트 제주 (마이리얼트립)</strong> <span class="qa-price">2인 1박 347,579원~</span></p>
+            <p>킹 룸 65㎡·룸 온리·무료 취소 1/13 23:59 · 클룩 374,944원 · KKday 375,956원 · 트립닷컴 376,200원 · 전 객실 65㎡·온수 인피니티 풀·14개 레스토랑 · 오션뷰 최저 마이리얼트립 388,231원 · 트립 9.1/10.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최저가 객실은 ‘킹 룸·시내 뷰’ — 오션뷰 +40,652원(11.7%) · 조식 1인 60,000원 별도 · 보증금 100,000원/박(트립 표기) · 트립닷컴 표기 만 20세 이상 체크인.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">애월 오션뷰 가성비</span>
+            <p class="qa-pick"><strong>다인오세아노 호텔 (클룩)</strong> <span class="qa-price">2인 1박 132,979원~</span></p>
+            <p>테라스 트윈(저층)·시티 뷰 49㎡·무료 취소 1/2 22:00·잔여 2개 · KKday 133,981원 · 트립닷컴 134,457원 · 마이리얼트립 136,443원 · 4곳 중 가장 저렴 · 오션뷰 최저 클룩 141,047원(부분 환불)·142,146원(무료 취소) · 루프탑 미온수 인피니티 풀.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최저가 객실은 ‘테라스 트윈(저층)·시티 뷰’(오션뷰 +8,068원, 6.1%) · 클룩 무료 취소 마감 1/2 22:00으로 가장 빠름 · 클룩 141,047원 오션뷰는 부분 환불(수수료 84,623원) · 조식 1인 29,900원 별도 · 시설 노후·대중교통 불편 지적.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4곳 핵심 수치 — 2026년 12월 24일 22시 기준 (2027-01-16~17 1박·성인 2인·세금 포함)</caption>
+            <thead>
+              <tr>
+                <th scope="col">호텔</th>
+                <th scope="col">최저가 (플랫폼)</th>
+                <th scope="col">평점 · 후기</th>
+                <th scope="col">객실 · 조식 · 취소</th>
+                <th scope="col">꼭 확인할 조건</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">제주신라호텔</th>
+                <td><span class="price-main">312,967원</span><br><span class="price-sub">클룩 · KKday 320,407원 · 트립 380,164원</span></td>
+                <td>★4.7 · 1K+건<br><span class="price-sub">트립 9.5·579건</span></td>
+                <td>산 전망 스탠다드 40㎡ · 조식 불포함 · 환불 불가</td>
+                <td>무료 취소 316,128원 · 오션뷰 KKday 372,356원 · 조식 80,000원</td>
+              </tr>
+              <tr>
+                <th scope="row">롯데호텔 제주</th>
+                <td><span class="price-main">274,105원</span><br><span class="price-sub">KKday · 트립 302,500원 · 마이리얼트립·클룩 326,700원</span></td>
+                <td>★4.7 · 1K+건<br><span class="price-sub">트립 9.3·712건</span></td>
+                <td>샤롯데 패밀리 트윈 비전망 · 룸 온리 · 무료 취소 1/9 00:00</td>
+                <td>클룩 오션뷰 없음 · 오션뷰 KKday 380,560원 · 엑스트라 베드 불가</td>
+              </tr>
+              <tr>
+                <th scope="row">그랜드 하얏트 제주</th>
+                <td><span class="price-main">347,579원</span><br><span class="price-sub">마이리얼트립 · 클룩 374,944원 · KKday 375,956원</span></td>
+                <td>★4.6 · 1,069건<br><span class="price-sub">트립 9.1·3,868건</span></td>
+                <td>킹 룸 65㎡ · 룸 온리 · 무료 취소 1/13 23:59</td>
+                <td>시내 뷰(오션뷰 +40,652원) · 조식 60,000원 별도 · 보증금 100,000원</td>
+              </tr>
+              <tr>
+                <th scope="row">다인오세아노 호텔</th>
+                <td><span class="price-main">132,979원</span><br><span class="price-sub">클룩 · KKday 133,981원 · 트립 134,457원</span></td>
+                <td>★4.2 · 487건<br><span class="price-sub">트립 8.6·301건</span></td>
+                <td>테라스 트윈(저층) 49㎡ · 조식 불포함 · 무료 취소 1/2 22:00</td>
+                <td>시티 뷰(오션뷰 +8,068원) · 부분 환불 141,047원 · 조식 29,900원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 2026년 12월 24일 22시에 마이리얼트립·클룩·트립닷컴·KKday 한국어 페이지에서 직접 확인한 2027년 1월 16일(토)~17일(일) 1박·성인 2인·세금 포함 최저가이며, 쿠폰·회원가·앱 할인 적용 전 금액입니다. 마이리얼트립은 세금 별도 표시가라 ‘1박 세금 포함’ 금액을 적었고, 클룩 롯데호텔 제주는 이 날짜에 오션뷰 객실이 없어 ‘오션뷰 없음’으로 두었으며 KKday 호텔 상품은 평점·후기가 표시 없음입니다. 클룩 다인오세아노 일부 요금은 로그인 회원가로만 보여 비회원 표시가만 적었고, 원문에 없는 스펙·수치는 ‘표기 없음’으로 두었습니다. 객실 전망·조식·부대시설은 판매처·호텔 표기 기준이며 직접 실측하지 않았습니다. 이 페이지는 특정 업체의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 적었습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1055,7 +1165,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴·KKday 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 24일 22시 기준 제주 중문·애월·제주시 오션뷰 호텔 4곳 4사 비교표 (2027년 1월 16일(토)~17일(일) 1박 · 성인 2인 · 세금 포함 최저가 · 4개 플랫폼 한국어 페이지 직접 확인)</caption>
+          <caption>2026년 12월 24일 22시 기준 제주 중문·애월·제주시 오션뷰 호텔 4곳 4사 비교표 (2027년 1월 16일(토)~17일(일) 1박 · 성인 2인 · 세금 포함 최저가 · 4개 플랫폼 한국어 페이지 직접 확인 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">호텔</th>
@@ -1065,6 +1175,7 @@
               <th scope="col">KKday<br><span class="th-sub">판매가 · 평점 · 취소</span></th>
               <th scope="col">오션뷰 · 조식 · 기본 정보</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1149,6 +1260,14 @@
                   <li>제주도 대표 5성급 리조트의 럭셔리와 오션뷰를 원하는 분</li>
                   <li>무료 취소가 필요하면 클룩 316,128원(1/9 21:59)이 가장 저렴</li>
                   <li>4곳 중 플랫폼별 가격 차가 가장 커서 비교가 꼭 필요한 분(312,967~407,000원)</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>4사 최저가(312,967~407,000원)는 모두 ‘산 전망 스탠다드 더블·트윈 룸 40㎡’ — 오션뷰 ‘바다 전망 디럭스 더블 룸’ KKday 372,356원 · 클룩 384,498원 · 트립닷컴 441,813원 · 마이리얼트립 473,000원(차액 59,389~71,531원)</li>
+                  <li>클룩 312,967원은 환불 불가(무료 취소 316,128원은 1/9 21:59) · 마이리얼트립 무료 취소는 1/7 00:00으로 가장 이름 · 트립닷컴 380,164원은 25% 타임세일·단 3개 남음</li>
+                  <li>조식 1인 80,000원(트립닷컴 표기·별도) · 조식 포함 클룩 483,536원 · 만 19세 이상 체크인 · 제주공항 차량 약 40분(601번 버스 70~90분)</li>
+                  <li>마이리얼트립은 표시가 370,000원(세금 별도)→세금 포함 407,000원 · KKday 평점·후기 표시 없음 · 시설 노후·가격 대비 식사 지적</li>
                 </ul>
               </td>
             </tr>
@@ -1236,6 +1355,14 @@
                   <li>오션뷰보다 가격과 수영장·키즈 시설을 우선하는 분</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>4사 최저가(274,105~326,700원)는 ‘샤롯데 패밀리 트윈 비전망’(KKday)·‘디럭스 패밀리 트윈룸 전망 없음’(트립)·‘디럭스 마운틴’(마이리얼트립·클룩) — 오션뷰 +106,455원(38.8%)으로 4곳 중 차액 최대</li>
+                  <li>클룩은 이 날짜 오션뷰 객실 없음(노출 11종 모두 마운틴·가든·온돌·노뷰·헬로키티) — 오션뷰 최저는 KKday ‘샤롯데 더블 테라스 오션’ 380,560원 · 트립닷컴 447,700원 · 마이리얼트립 459,800원</li>
+                  <li>조식 1인 85,000원(트립)·70,000원(클룩) 별도 · 엑스트라 베드 불가 · 반려동물 불가 · 클룩 Charlotte Family Twin - No View는 무료 취소 12/31 11:00·잔여 3개</li>
+                  <li>무료 취소 마감 KKday 1/9 00:00·클룩 1/9 16:00·트립닷컴 1/9 18:00·마이리얼트립 1/10 00:00 · 트립닷컴 ‘프리미어 패밀리 트윈룸(오션 전망)’ 350,900원은 성인 3명 기준 · 4사 최저가 모두 무료 취소</li>
+                </ul>
+              </td>
             </tr>
 
             <tr>
@@ -1321,6 +1448,14 @@
                   <li>렌터카 없이 제주시 도심 여행을 하려는 분</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>4사 최저가(347,579~376,200원)는 ‘킹 룸·시내 뷰’ — 오션뷰 ‘바다 전망’ 마이리얼트립 388,231원 · 클룩 418,800원 · KKday 419,930원 · 트립닷컴 420,200원(+40,652원, 11.7%)</li>
+                  <li>조식 1인 60,000원 별도(트립닷컴·클룩 표기) · 보증금 100,000원/박(트립닷컴 표기) · 트립닷컴 표기 만 20세 이상 체크인 · 트립닷컴 리뷰 3,868건</li>
+                  <li>무료 취소 마감 KKday 1/13 00:00·클룩 1/13 21:59·트립닷컴·마이리얼트립 1/13 23:59 · 클룩은 이용후기 1K+건에 5.0/5 표시</li>
+                  <li>마이리얼트립은 표시가 313,379원(세금 별도)→세금 포함 347,579원 · KKday 평점·후기 표시 없음 · 체크인 혼잡·서비스 응대 편차 지적</li>
+                </ul>
+              </td>
             </tr>
 
             <tr>
@@ -1404,6 +1539,14 @@
                   <li>루프탑 미온수 인피니티 풀과 객실 스파 욕조를 이용하려는 분</li>
                   <li>4곳 중 가장 저렴한 1박(13만 원대)을 찾는 분</li>
                   <li>반려동물(10kg 미만 1마리)과 함께 묵으려는 분 — 펫룸 별도</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>4사 최저가(132,979~136,443원)는 ‘테라스 트윈(저층)·시티 뷰’ — 오션뷰 ‘TWIN DELUXE OCEAN VIEW’ 클룩 141,047원(1/7 22:00 전 부분 환불·수수료 84,623원)·142,146원(1/3 22:00 전 무료 취소) · 트립닷컴 142,596원 · KKday 150,869원 · 마이리얼트립 152,870원</li>
+                  <li>클룩 최저 132,979원의 무료 취소 마감은 1/2 22:00으로 가장 빠름·잔여 2개 · 클룩 일부 요금은 로그인 회원가로 가림 · KKday ‘테라스 더블(펫룸)’ 142,198원은 반려동물 동반 전용</li>
+                  <li>조식 1인 29,900원 별도(07:00~10:00) · 루프탑 인피니티 풀은 투숙객 무료(09:00~22:00, 20시 이후 성인 전용) · 만 18세 이상(클룩)·만 19세 이상(트립 표기 만 20세)</li>
+                  <li>시설 노후·조식 가격·대중교통 불편 지적 · 객실 수 83실·258실(트립닷컴 표기) 차이 · KKday 평점·후기 표시 없음 · 마이리얼트립 표시가 123,281원(세금 별도)→세금 포함 136,443원</li>
                 </ul>
               </td>
             </tr>

@@ -187,7 +187,7 @@
     },
     "inLanguage": "ko",
     "datePublished": "2026-12-25T09:04:24+09:00",
-    "dateModified": "2026-12-25",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Organization",
       "name": "비교 가이드 (A2A Labs)",
@@ -911,6 +911,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 4B 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1700px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 235px; }
+    @media (max-width: 1739px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1740px) {
+      #compare .table-wrap { width: min(1760px, calc(100vw - 40px)); margin-left: calc(50% - min(1760px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -955,8 +985,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 여수 오션뷰·리조트 호텔 4곳, 어디가 가장 쌀까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">라마다프라자 바이 윈덤 여수·여수 베네치아 호텔&스위트·소노캄 여수·유탑 마리나 호텔&리조트 — 세금 포함 1박 최저가와 오션뷰 객실·무료 취소 기한을 같은 기준으로 맞춰 정리했습니다. 가격은 2026년 12월 25일 08시 기준, 2027년 1월 16일(토)~17일(일) 1박·성인 2인·세금 포함입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-25 08:00 기준 (2027-01-16~17 1박·성인 2인·세금 포함)</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">돌산 오션뷰·짚라인 1픽</span>
+            <p class="qa-pick"><strong>라마다프라자 바이 윈덤 여수</strong> <span class="qa-price">트립닷컴 127,901원~</span></p>
+            <p>4곳 중 가장 저렴 · 마이리얼트립 155,000원 · 클룩·KKday 매진 · 루프탑 짚라인·야외 인피니티 풀·무료 셔틀.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최저가 객실은 마운틴뷰(오션뷰 확정은 트립닷컴 148,730원·+20,829원) · 클룩·KKday 이 날짜 매진 · 야외 수영장 비수기 유료 15,000원 · 조식 1인 29,500원 별도.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">엑스포·가족 오션뷰 1픽</span>
+            <p class="qa-pick"><strong>여수 베네치아 호텔&스위트</strong> <span class="qa-price">마이리얼트립 166,750원~</span></p>
+            <p>트립닷컴 167,870원 · 클룩 175,042원 · KKday 177,788원 · 전 객실 바다·부분 바다 전망 · 18층 루프탑 온수풀·키즈존.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 루프탑 풀 1/4~1/31 휴장(트립닷컴 표기) · 4사 가격 차 11,038원(6.6%) · 조식 1인 34,000원 별도 · 클룩 일부 요금은 실버 회원가로 가림.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">오동도·5성급 1픽</span>
+            <p class="qa-pick"><strong>소노캄 여수</strong> <span class="qa-price">클룩 339,005원~</span></p>
+            <p>KKday 358,045원 · 트립닷컴 362,921원 · 마이리얼트립 380,000원 · 오동도·해상케이블카·아쿠아플라넷 도보권 · 26층 라운지·사우나.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최저가 객실은 부분 바다 전망 — 오션뷰는 클룩 375,804원(+36,799원) · 수영장 없음·사우나 별도 · 조식 1인 50,000원 별도 · 클룩 ‘잔여 1개’.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">전 객실 오션뷰 테라스 1픽</span>
+            <p class="qa-pick"><strong>유탑 마리나 호텔&리조트</strong> <span class="qa-price">클룩 153,682원~</span></p>
+            <p>클룩 최저(부분 환불) · 무료 취소 클룩 155,057원 · 트립닷컴 163,614원 · 마이리얼트립 169,390원 · KKday 매진 · 전 객실 오션뷰 테라스·루프탑 전망대.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 클룩 153,682원은 1/7 21:00 전 부분 환불(수수료 92,207원) · 무료 취소는 클룩 155,057원(12/31 04:00) · 인피니티 풀 동절기 휴장(12월~3월) · 반려견 10kg 미만만·별도 요금.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4곳 핵심 수치 — 2026년 12월 25일 08시 기준 · 2027-01-16(토)~17(일) 1박·성인 2인·세금 포함</caption>
+            <thead>
+              <tr>
+                <th scope="col">호텔</th>
+                <th scope="col">1박 최저가 · 플랫폼</th>
+                <th scope="col">다른 플랫폼 표시가</th>
+                <th scope="col">오션뷰 객실 최저</th>
+                <th scope="col">무료 취소 최저 · 평점</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">라마다프라자 바이 윈덤 여수</th>
+                <td><span class="price-main">127,901원</span> · 트립닷컴</td>
+                <td>마이리얼트립 155,000원 · 클룩 매진 · KKday 매진</td>
+                <td>트립닷컴 148,730원 · 마이리얼트립 179,000원</td>
+                <td>트립 1/13 23:59 · 트립 8.9/10(697) · 클룩 4.2(1K+)</td>
+              </tr>
+              <tr>
+                <th scope="row">여수 베네치아 호텔&스위트</th>
+                <td><span class="price-main">166,750원</span> · 마이리얼트립</td>
+                <td>트립닷컴 167,870원 · 클룩 175,042원 · KKday 177,788원</td>
+                <td>마이리얼트립 166,750원(전 객실 오션뷰)</td>
+                <td>마이리얼 1/13 17:00 · 트립 9.2/10(769) · 클룩 4.5(1K+)</td>
+              </tr>
+              <tr>
+                <th scope="row">소노캄 여수</th>
+                <td><span class="price-main">339,005원</span> · 클룩</td>
+                <td>KKday 358,045원 · 트립닷컴 362,921원 · 마이리얼트립 380,000원</td>
+                <td>클룩 375,804원(오션뷰)</td>
+                <td>클룩 1/9 22:00 · 트립 9.2/10(207) · 클룩 4.6(1K+)</td>
+              </tr>
+              <tr>
+                <th scope="row">유탑 마리나 호텔&리조트</th>
+                <td><span class="price-main">153,682원</span> · 클룩(부분 환불)</td>
+                <td>트립닷컴 163,614원 · 마이리얼트립 169,390원 · KKday 매진</td>
+                <td>클룩 153,682원(전 객실 오션뷰)</td>
+                <td>클룩 155,057원(12/31 04:00) · 트립 9.0/10(690) · 클룩 4.3(1K+)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 2026년 12월 25일 08시 KST 마이리얼트립·클룩·트립닷컴·KKday 한국어 페이지에서 직접 확인한 2027년 1월 16일(토)~17일(일) 1박·성인 2인·세금 포함 최저가(원화 표시가)이며 쿠폰·회원가·앱 할인 적용 전 금액입니다. 직접 예약·결제·실측하지 않았습니다. 마이리얼트립은 세금 별도 표시가라 ‘1박 세금 포함’ 금액을 적었습니다. 클룩 라마다프라자 바이 윈덤 여수는 매진, KKday 라마다프라자 바이 윈덤 여수·유탑 마리나 호텔&리조트는 ‘선택한 날짜 객실판매 완료’라 가격 없이 표기했고, KKday 호텔 상품은 평점·후기가 표시되지 않았습니다. 클룩 여수 베네치아·소노캄의 일부 요금은 로그인 ‘실버’ 회원가로만 보여 비로그인 상태에서는 확인할 수 없습니다(미확인). 원문에 없는 수수료·재고 수치는 ‘표기 없음’으로 두었습니다. 이 페이지는 특정 플랫폼의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 있습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1055,7 +1165,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴·KKday 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 25일 8시 기준 여수 오션뷰·리조트 호텔 4곳 4사 비교표 (2027년 1월 16일(토)~17일(일) 1박 · 성인 2인 · 세금 포함 최저가 · 4개 플랫폼 한국어 페이지 직접 확인)</caption>
+          <caption>2026년 12월 25일 8시 기준 여수 오션뷰·리조트 호텔 4곳 4사 비교표 (2027년 1월 16일(토)~17일(일) 1박 · 성인 2인 · 세금 포함 최저가 · 4개 플랫폼 한국어 페이지 직접 확인 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">호텔</th>
@@ -1065,6 +1175,7 @@
               <th scope="col">KKday<br><span class="th-sub">판매가 · 평점 · 취소</span></th>
               <th scope="col">오션뷰 · 조식 · 기본 정보</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1145,6 +1256,14 @@
                   <li>4곳 중 가장 저렴한 1박(12만 원대)을 찾는 분</li>
                   <li>오션뷰 확정 객실을 15만 원 이하(트립닷컴 148,730원)로 잡으려는 분</li>
                   <li>차량으로 여수 전역을 돌아다닐 계획인 분(엑스포역에서 차 8~10분)</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>최저가 객실은 ‘슈페리어 더블(마운틴뷰)’·‘체크인 시 랜덤 배정’ — 오션뷰 아님(확정 오션뷰 트립닷컴 148,730원)</li>
+                  <li>클룩 매진 · KKday ‘선택한 날짜 객실판매 완료’</li>
+                  <li>야외 인피니티 풀·파크 풀 비수기 유료(성인 15,000원·14:00~19:00) · 조식 1인 29,500원 별도</li>
+                  <li>만 20세 이상 체크인(트립닷컴 표기) · 엘리베이터 대기·방음·객실 냄새 지적</li>
                 </ul>
               </td>
             </tr>
@@ -1232,6 +1351,14 @@
                   <li>4사 가격 차가 1만 원 안쪽이라 무료 취소 마감이 늦은 플랫폼을 고르려는 분(KKday 1/14 00:00)</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>최저가 객실도 전 객실 바다·부분 바다 전망(오션뷰)</li>
+                  <li>루프탑 풀 1/4~1/31 휴장(트립닷컴 표기) · 야외 풀 2곳 일시 휴무</li>
+                  <li>조식 1인 34,000원 별도 · 클룩 일부 요금은 실버 회원가로 가림</li>
+                  <li>4사 가격 차 11,038원(6.6%) · 트립닷컴 최저가 ‘단 1개 남음’</li>
+                </ul>
+              </td>
             </tr>
 
             <tr>
@@ -1317,6 +1444,14 @@
                   <li>겨울에 수영장이 필요 없고 조용한 오션뷰를 원하는 분</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>최저가 객실은 ‘스탠다드(부분 바다 전망)’ — 오션뷰는 클룩 375,804원(+36,799원)</li>
+                  <li>수영장 없음 · 사우나·욕탕 별도 · 조식 1인 50,000원 별도</li>
+                  <li>클룩 최저가 ‘잔여 1개’ · 트립닷컴 362,921원은 온라인 결제·‘단 1개 남음’</li>
+                  <li>주차 시설 외(트립닷컴 표기) · 새벽 어선 소음·일회용품 미제공 지적</li>
+                </ul>
+              </td>
             </tr>
 
             <tr>
@@ -1398,6 +1533,14 @@
                   <li>엑스포역·아쿠아플라넷·스카이플라이 주변을 도보로 다니려는 분</li>
                   <li>야시장·루프탑 전망대 등 호텔 내 즐길 거리를 원하는 분</li>
                   <li>반려견과 함께 묵으려는 분(10kg 미만·별도 요금)</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>클룩 153,682원은 1/7 21:00 전 부분 환불(수수료 92,207원) · 무료 취소 155,057원(12/31 04:00)</li>
+                  <li>KKday ‘선택한 날짜 객실판매 완료’ · 클룩 무료 취소 마감이 12/31 04:00으로 가장 빠름</li>
+                  <li>인피니티 풀 동절기 휴장(2026-12~2027-03) · 풀빌라 풀장 1~3월 사용 불가</li>
+                  <li>반려견 10kg 미만만(별도 요금) · 만 19세 이상 · 체크인 대기·엘리베이터 혼잡 지적</li>
                 </ul>
               </td>
             </tr>

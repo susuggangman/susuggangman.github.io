@@ -917,6 +917,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 4B 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1700px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 235px; }
+    @media (max-width: 1739px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1740px) {
+      #compare .table-wrap { width: min(1760px, calc(100vw - 40px)); margin-left: calc(50% - min(1760px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -978,8 +1008,88 @@
 
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다. 아래 4곳은 4사 최저가가 낮은 순서입니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 대전 유성온천·도심 호텔 4곳, 어디가 가장 쌀까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">호텔 오노마 대전·롯데시티호텔 대전·호텔 인터시티·토요코인 대전정부청사앞 — 세금 포함 1박 최저가와 조식·무료 취소 기한·체크아웃 시간을 같은 기준으로 맞춰 정리했습니다. 가격은 2026년 12월 29일 07시 KST 기준, 2027년 1월 16일(토)~17일(일) 1박·성인 2인·세금 포함입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-29 07:00 KST 기준 (2027-01-16~17 1박·성인 2인·세금 포함)</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">둔산 도심·무료 조식 1픽</span>
+            <p class="qa-pick"><strong>토요코인 대전정부청사앞</strong> <span class="qa-price">마이리얼트립 110,627원~</span></p>
+            <p>4곳 통틀어 최저 · 트립닷컴 153,886원 · 클룩 160,124원 · KKday 169,521원 · 정부청사역 610m · 무료 조식(06:30~09:00) 포함.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 체크아웃 10:00으로 4곳 중 가장 이른 편 · 트립닷컴 153,886원만 환불 불가(무료 취소 최저 177,875원) · 객실 12~25㎡로 아담·시설 노후 지적 · 무료 주차 공간 제한(선착순).</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">유성온천지구·4성급 1픽</span>
+            <p class="qa-pick"><strong>호텔 인터시티</strong> <span class="qa-price">클룩 200,175원~</span></p>
+            <p>4사 최저이자 무료 취소(1/13 22:00) · KKday 202,847원 · 마이리얼트립 207,000원(조식 1인+웰컴굿즈) · 트립닷컴 208,896원 · 4성급 198실·2023년 리모델링.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 4사 최저가 모두 조식 불포함(조식 39,000원 별도) · 클룩 ‘잔여 1개’ · 수영장 없음(헬스장 무료) · 객실 28~36㎡로 큰 편 아님·시설 노후 지적.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">DCC·엑스포 맞은편 1픽</span>
+            <p class="qa-pick"><strong>롯데시티호텔 대전</strong> <span class="qa-price">마이리얼트립 232,452원~</span></p>
+            <p>4사 최저이자 무료 취소 · 트립닷컴 232,705원(차이 253원) · KKday 235,022원 · 클룩 253,000원 · DCC 130~140m·4성급 306실.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 4사 최저가 모두 조식 불포함(조식 30,000원) · 주차장 협소·사전 예약 불가(추가 차량 최대 20,000원) · 트립닷컴 ‘단 3개 남음’ · 정부청사역 2.3km로 먼 편·시설 노후 지적.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">5성급 럭셔리·신세계 연결 1픽</span>
+            <p class="qa-pick"><strong>호텔 오노마 대전</strong> <span class="qa-price">트립닷컴 418,000원~</span></p>
+            <p>4사 최저이자 무료 취소 · 마이리얼트립 486,854원(조식 2인 포함) · KKday 505,419원(조식 2인분) · 클룩 736,637원(스위트 Onoma 73㎡) · 신세계백화점 실내 연결·26층 실내 수영장 무료.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 플랫폼별 최저가 차이 318,637원(클룩은 스위트 73㎡ 한 유형만 판매) · 4사 최저가 모두 조식 불포함(조식 55,000원) · 수영장·사우나 매월 셋째 주 수요일 휴관·12:00~13:00 수질 정비 · 4곳 중 가장 비쌈.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4곳 핵심 수치 — 2026년 12월 29일 07:00 KST 기준 · 2027-01-16(토)~17(일) 1박·성인 2인·세금 포함</caption>
+            <thead>
+              <tr>
+                <th scope="col">호텔</th>
+                <th scope="col">1박 최저가 · 플랫폼</th>
+                <th scope="col">다른 플랫폼 표시가</th>
+                <th scope="col">조식 · 체크아웃</th>
+                <th scope="col">무료 취소 · 평점</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">토요코인 대전정부청사앞</th>
+                <td><span class="price-main">110,627원</span> · 마이리얼트립</td>
+                <td>트립닷컴 153,886원 · 클룩 160,124원 · KKday 169,521원</td>
+                <td>무료 조식 06:30~09:00 · 체크아웃 10:00</td>
+                <td>마이리얼 1/15 00:00 · 트립 9.2/10(946) · 클룩 4.6(1K+)</td>
+              </tr>
+              <tr>
+                <th scope="row">호텔 인터시티</th>
+                <td><span class="price-main">200,175원</span> · 클룩</td>
+                <td>KKday 202,847원 · 마이리얼트립 207,000원 · 트립닷컴 208,896원</td>
+                <td>조식 39,000원 별도 · 체크아웃 11:00</td>
+                <td>클룩 1/13 22:00 · 트립 9.2/10(210) · 클룩 4.7(576)</td>
+              </tr>
+              <tr>
+                <th scope="row">롯데시티호텔 대전</th>
+                <td><span class="price-main">232,452원</span> · 마이리얼트립</td>
+                <td>트립닷컴 232,705원 · KKday 235,022원 · 클룩 253,000원</td>
+                <td>조식 30,000원 별도 · 체크아웃 11:00</td>
+                <td>마이리얼 1/13 23:59 · 트립 9.2/10(711) · 클룩 4.6(1K+)</td>
+              </tr>
+              <tr>
+                <th scope="row">호텔 오노마 대전</th>
+                <td><span class="price-main">418,000원</span> · 트립닷컴</td>
+                <td>마이리얼트립 486,854원 · KKday 505,419원 · 클룩 736,637원</td>
+                <td>조식 55,000원 별도 · 체크아웃 11:00</td>
+                <td>트립 1/15 23:59 · 트립 9.4/10(157) · 클룩 4.6(924)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 2026년 12월 29일 07시 KST 마이리얼트립·클룩·트립닷컴·KKday 한국어 페이지에서 직접 확인한 2027년 1월 16일(토)~17일(일) 1박·성인 2인·세금 포함 최저가(원화 표시가)이며 쿠폰·회원가·할인코드 적용 전 금액입니다. 직접 예약·결제·실측하지 않았습니다. 마이리얼트립은 세금 별도 표시가라 ‘1박 세금 포함’ 금액을 적었습니다. 성인 1명 전용 요금인 트립닷컴 토요코인 ‘싱글룸(금연)’ 81,150원과 트립닷컴 인터시티 ‘스위트 컨퍼런스 더블’ 394,252원은 대표가에서 제외했습니다. KKday 호텔 상품은 평점·후기가 표시되지 않았고, 클룩 호텔 오노마 대전은 이 날짜에 스위트(Onoma) 73㎡ 한 가지 객실 유형만 판매합니다. 수영장·사우나·피트니스의 사전예약 여부는 상품 페이지 표기만 확인되어 ‘미확인’이고, 원문에 없는 수수료·재고 수치는 ‘표기 없음’으로 두었습니다. 이 페이지는 특정 플랫폼의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 있습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1077,7 +1187,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴·KKday 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 29일 07시 00분 KST 기준 대전 유성온천·도심 호텔 4곳 4사 비교표 (2027년 1월 16일(토)~17일(일) 1박 · 성인 2인 · 세금 포함 최저가 · 4개 플랫폼 한국어 페이지 직접 확인)</caption>
+          <caption>2026년 12월 29일 07시 00분 KST 기준 대전 유성온천·도심 호텔 4곳 4사 비교표 (2027년 1월 16일(토)~17일(일) 1박 · 성인 2인 · 세금 포함 최저가 · 4개 플랫폼 한국어 페이지 직접 확인 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">호텔</th>
@@ -1087,6 +1197,7 @@
               <th scope="col">KKday<br><span class="th-sub">판매가 · 평점 · 취소</span></th>
               <th scope="col">객실 · 조식 · 기본 정보</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1177,6 +1288,14 @@
                   <li>10:00 체크아웃이 이른 대신 이른 일정을 잡는 분</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>체크아웃 10:00으로 4곳 중 가장 이른 시각 — 나머지 3곳은 11:00</li>
+                  <li>트립닷컴 153,886원만 환불 불가 — 무료 취소 최저 177,875원(1/14 23:59)</li>
+                  <li>객실 12~25㎡로 아담(일본식 비즈니스 호텔) · 신용카드 전용·하우스키핑 4일마다</li>
+                  <li>무료 주차 공간 제한(선착순) · 시설 노후·방음·복도 담배 냄새 지적 · 트립닷컴 ‘단 1개 남음’</li>
+                </ul>
+              </td>
             </tr>
 
             <tr>
@@ -1262,6 +1381,14 @@
                   <li>4성급 객실을 1박 20만 원대(클룩 200,175원)로 잡으려는 분</li>
                   <li>조식 1인 포함 ‘꿈스테이’ 패키지 207,000원(마이리얼트립·1개 남음)으로 아침까지 챙기려는 분</li>
                   <li>갑천 산책·유성온천역에서 대전 도심·충남대 주변을 오가려는 분</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>4사 최저가 모두 조식 불포함 — 조식 1인 39,000원 별도</li>
+                  <li>클룩 200,175원 ‘잔여 1개’ · 트립닷컴 ‘단 2개 남음’ · 무료 취소 마감 플랫폼별 차이</li>
+                  <li>수영장 없음(헬스장 무료) · 객실 28~36㎡로 큰 편 아님</li>
+                  <li>시설 노후·청소 지적 · 일회용품 일부 무상 제공 불가 · 마이리얼트립 ‘꿈스테이’ 1개 남음</li>
                 </ul>
               </td>
             </tr>
@@ -1351,6 +1478,14 @@
                   <li>한밭수목원·대전시립미술관·국립중앙과학관이 가까운 위치를 원하는 분</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>4사 최저가 모두 조식 불포함 — 조식 1인 30,000원 별도</li>
+                  <li>주차장 협소·사전 예약 불가(체크인 당일 입차 차량만, 추가 차량 1일 최대 20,000원)</li>
+                  <li>트립닷컴 ‘단 3개 남음’ · 클룩 무료 취소 1/9 21:00 전 마감으로 가장 빠름</li>
+                  <li>정부청사역 2.3km로 먼 편 · 디럭스(리버뷰) 객실 지정 33,000원 추가 · 시설 노후 지적</li>
+                </ul>
+              </td>
             </tr>
 
             <tr>
@@ -1437,6 +1572,14 @@
                   <li>신세계백화점과 실내로 연결되고 실내 수영장·피트니스·사우나를 쓰려는 분</li>
                   <li>트립닷컴 418,000원(무료 취소 1/15 23:59 전)으로 4성급보다 조금 더 내고 5성급을 잡으려는 분</li>
                   <li>스위트(60~73㎡)·코너룸 등 넓은 객실을 원하는 분</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>플랫폼별 최저가 차이 318,637원 — 클룩은 스위트 Onoma 73㎡ 한 유형만 판매(736,637원)</li>
+                  <li>4사 최저가 모두 조식 불포함 — 조식 1인 55,000원 별도</li>
+                  <li>수영장·사우나 매월 셋째 주 수요일 휴관 · 수질 정비 12:00~13:00 입장 제한 · 사우나 별도 요금</li>
+                  <li>4곳 중 가장 비쌈 · 일회용품 무상 제공 불가 · 비즈니스 디럭스룸 26㎡는 가장 작음</li>
                 </ul>
               </td>
             </tr>

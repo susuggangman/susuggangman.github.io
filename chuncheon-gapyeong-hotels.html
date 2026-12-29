@@ -915,6 +915,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 4A 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1940px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 235px; }
+    @media (max-width: 1979px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1980px) {
+      #compare .table-wrap { width: min(2000px, calc(100vw - 40px)); margin-left: calc(50% - min(2000px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -976,8 +1006,88 @@
 
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다. 아래 4곳은 4사 최저가가 낮은 순서입니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 춘천·가평 겨울 호캉스·리조트 호텔 4곳, 어디가 싸고 어떤 곳을 골라야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">남이섬 호텔정관루·켄싱턴리조트 가평·마이다스 호텔&리조트·레고랜드 코리아 호텔 — 켄싱턴리조트 가평 최저가는 환불 불가, 레고랜드 클룩 최저가는 부분 환불이고 KKday는 2곳이 매진입니다. 2026년 12월 29일 06시 50분 KST 기준, 2027년 1월 16일(토)~17일(일) 1박·성인 2인·세금 포함입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-29 06:50 기준</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">남이섬 섬 안·최저가</span>
+            <p class="qa-pick"><strong>남이섬 호텔정관루 (클룩)</strong> <span class="qa-price">2인 1박 155,820원~</span></p>
+            <p>본관 정관재 Twin Room 13㎡·싱글 베드 2개·조식 불포함·무료 취소 1/9 22:00 전·잔여 1객실 · 트립닷컴 164,333원(무료 취소 1/9 23:59) · 마이리얼트립 174,000원(무료 취소 1/10 00:00) · KKday 매진 · 4곳 통틀어 최저가 · 3사 최저가 모두 무료 취소.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 남이섬 입장권(왕복 도선 포함)·주차비 6,000원 별도 · 객실 13~17㎡로 좁고 방음 약함 지적 · 체크인 마감 21:00 · 조식 21,000원 별도 · 2007년 개업으로 시설 연식.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">산속 25평 리조트</span>
+            <p class="qa-pick"><strong>켄싱턴리조트 가평 (클룩)</strong> <span class="qa-price">2인 1박 160,428원~</span></p>
+            <p>Deluxe plus Room 82.2㎡·싱글 베드 2개+저상형 침대 2개·조식 불포함·환불 불가·잔여 1객실 · 트립닷컴 168,195원(환불 불가) · 마이리얼트립 189,900원(무료 취소 1/9 18:00) · KKday 200,464원(조식 2인·무료 취소 1/9 00:00) · 무료 취소 최저 트립닷컴 182,293원.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 클룩 160,428원·트립 168,195원 모두 환불 불가 · 클룩에서 무료 취소로 바꾸면 398,447원 · 조식 19,900원 별도(KKday만 조식 2인 포함) · 시설 노후·청결 지적(클룩 3.6/5) · 4인 기준 객실 요금.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">강변 전 객실 레이크뷰</span>
+            <p class="qa-pick"><strong>마이다스 호텔&amp;리조트 (트립닷컴)</strong> <span class="qa-price">2인 1박 252,000원~</span></p>
+            <p>디럭스 더블룸 29㎡·레이크 뷰·발코니·룸 온리·10% 홀리데이 할인·무료 취소 1/13 18:00 전·단 5개 남음 · 클룩 257,535원 · KKday 261,533원 · 마이리얼트립 280,000원 · 4사 최저가 모두 무료 취소 · 전 객실 레이크뷰.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 4사 최저가 모두 조식 불포함(성인 22,000~29,000원·조식 2인 포함 트립 301,500원) · 객실 29~30㎡로 크지 않음 · 마이리얼트립은 28,000원 비쌈 · 주소 표기 갈림(북한강로 2245/삼회리 74-1).</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">레고 테마·조식 포함</span>
+            <p class="qa-pick"><strong>레고랜드 코리아 호텔 (클룩)</strong> <span class="qa-price">2인 1박 319,500원~</span></p>
+            <p>조식패키지 프리미엄 룸(테마 랜덤)·조식 2인 포함·부분 환불 1/12 00:00 전(수수료 191,697원)·잔여 1객실 · 무료 취소 최저 클룩 320,967원(1/9 06:00) · 마이리얼트립 324,773원 · 트립닷컴 361,250원 · KKday 매진 · 체크인 16:00.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 클룩 319,500원은 부분 환불(수수료 191,697원) · KKday 매진 · 4곳 중 가장 비쌈(트립 대비 +41,750원) · 파크 입장권 불포함 · 주차장이 멀어 셔틀 필요(트립 30,000원/출입당 표기 vs 공식 무료).</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4곳 핵심 수치 — 2026년 12월 29일 06시 50분 KST 기준 (2027-01-16~17 1박·성인 2인·세금 포함)</caption>
+            <thead>
+              <tr>
+                <th scope="col">호텔</th>
+                <th scope="col">최저가 (플랫폼)</th>
+                <th scope="col">평점 · 후기</th>
+                <th scope="col">객실 · 조식 · 취소</th>
+                <th scope="col">꼭 확인할 조건</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">남이섬 호텔정관루</th>
+                <td><span class="price-main">155,820원</span><br><span class="price-sub">클룩 · 트립 164,333원 · 마이리얼트립 174,000원</span></td>
+                <td>★5.0 · 2건<br><span class="price-sub">트립 9.1·49건</span></td>
+                <td>본관 정관재 트윈룸 13㎡ · 조식 불포함 · 무료 취소 1/9 22:00</td>
+                <td>KKday 매진 · 입장권·주차비 6,000원 별도 · 조식 21,000원 · 방음 약함</td>
+              </tr>
+              <tr>
+                <th scope="row">켄싱턴리조트 가평</th>
+                <td><span class="price-main">160,428원</span><br><span class="price-sub">클룩 · 트립 168,195원 · KKday 200,464원</span></td>
+                <td>★3.6 · 450건<br><span class="price-sub">트립 7.2·45건</span></td>
+                <td>디럭스 플러스룸 82.2㎡ · 조식 불포함 · 환불 불가</td>
+                <td>무료 취소 182,293원(트립) · 클룩 무료 취소 398,447원 · 시설 노후 지적</td>
+              </tr>
+              <tr>
+                <th scope="row">마이다스 호텔&amp;리조트</th>
+                <td><span class="price-main">252,000원</span><br><span class="price-sub">트립닷컴 · 클룩 257,535원 · KKday 261,533원</span></td>
+                <td>★4.5 · 242건<br><span class="price-sub">트립 9.1·52건</span></td>
+                <td>디럭스 더블룸 29㎡ 레이크뷰 · 조식 불포함 · 무료 취소 1/13 18:00</td>
+                <td>조식 22,000~29,000원 별도 · 객실 29~30㎡ · 마이리얼트립 280,000원</td>
+              </tr>
+              <tr>
+                <th scope="row">레고랜드 코리아 호텔</th>
+                <td><span class="price-main">319,500원</span><br><span class="price-sub">클룩 · 마이리얼트립 324,773원 · 트립 361,250원</span></td>
+                <td>★4.6 · 528건<br><span class="price-sub">트립 9.0·294건</span></td>
+                <td>프리미엄 룸 · 조식 2인 포함 · 부분 환불 1/12 00:00</td>
+                <td>KKday 매진 · 수수료 191,697원 · 체크인 16:00 · 파크 입장권 별도</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 2026년 12월 29일 06시 50분 KST에 마이리얼트립·클룩·트립닷컴·KKday 한국어 페이지의 객실 목록을 열어 확인한 2027년 1월 16일(토)~17일(일) 1박·성인 2인·세금 포함 최저가이며, 쿠폰·회원가·앱 할인 적용 전 금액입니다. 마이리얼트립은 세금 별도 표시가라 ‘1박 세금 포함’ 금액을 적었고, KKday는 남이섬 호텔정관루·레고랜드 코리아 호텔이 매진이어서 금액·버튼을 넣지 않았으며 KKday는 평점·후기가 표시 없음입니다. 클룩 실버 회원가는 가려져 있어 비회원 공개 표시가로 비교했고, 레고랜드 워터플레이·어드벤처 플레이 운영시간·현장 예약 방식은 ‘표기 없음·미확인’으로 두었습니다. 원문에 없는 스펙·수치는 적지 않았고, 객실·조식·부대시설은 판매처·호텔 표기 기준이며 직접 실측하지 않았습니다. 이 페이지는 특정 업체의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 적었습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1076,7 +1186,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴·KKday 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 29일 06시 50분 KST 기준 춘천·가평 겨울 호캉스·리조트 호텔 4곳 4사 비교표 (2027년 1월 16일(토)~17일(일) 1박 · 성인 2인 · 세금 포함 최저가 · 4개 플랫폼 한국어 페이지 직접 확인)</caption>
+          <caption>2026년 12월 29일 06시 50분 KST 기준 춘천·가평 겨울 호캉스·리조트 호텔 4곳 4사 비교표 (2027년 1월 16일(토)~17일(일) 1박 · 성인 2인 · 세금 포함 최저가 · 4개 플랫폼 한국어 페이지 직접 확인 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">호텔</th>
@@ -1086,6 +1196,7 @@
               <th scope="col">KKday<br><span class="th-sub">판매가 · 평점 · 취소</span></th>
               <th scope="col">객실 · 조식 · 기본 정보</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1163,6 +1274,14 @@
                   <li>클룩 155,820원(무료 취소 1/9 22:00 전)으로 4곳 통틀어 가장 낮은 1박 가격을 잡으려는 분</li>
                   <li>3개 플랫폼 최저가가 모두 무료 취소라 날씨·일정 변동에 대비하려는 분</li>
                   <li>아이·부모와 함께 정관재 일러스트 객실·별관 독채를 원하는 분(남이섬 입장권은 별도)</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>남이섬 입장권(왕복 도선 포함)과 주차비 6,000원은 숙박료에 별도 · 객실이 13~17㎡로 좁고 방음 약함·침대 딱딱함 지적 · 2007년 개업으로 시설 연식</li>
+                  <li>KKday 매진(숙박권 #102980 품절) · 체크인 마감 21:00(트립·클룩 표기) · 전 구역 금연 · 조식 21,000원 별도(3사 최저가 모두 조식 불포함)</li>
+                  <li>3사 최저가가 모두 본관 정관재 트윈룸 13㎡(더블·온돌룸은 이 날짜 표시 없음) · 클룩 155,820원 잔여 1객실 · 트립닷컴 164,333원 단 3개 남음</li>
+                  <li>무료 취소 마감 클룩 1/9 22:00·트립닷컴 1/9 23:59·마이리얼트립 1/10 00:00 · 마이리얼트립은 표시가 158,182원(세금 별도)→세금 포함 174,000원 · 클룩은 별점 없음</li>
                 </ul>
               </td>
             </tr>
@@ -1250,6 +1369,14 @@
                   <li>조식 2인 포함(KKday 200,464원·무료 취소 1/9 00:00 전)으로 아침까지 챙기려는 분</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>4사 최저가(클룩 160,428원)와 트립닷컴 최저가 168,195원 모두 환불 불가 — 무료 취소 최저는 트립닷컴 182,293원(1/9 23:59 전), 클룩에서 무료 취소로 바꾸면 398,447원</li>
+                  <li>조식 19,900원 별도(KKday 200,464원만 조식 2인 포함·무료 취소 1/9 00:00 전) · 시설 노후·청결 지적(클룩 3.6/5·청결 3.3, 트립닷컴 7.2/10) · 성급·객실 수 표기 갈림(트립 3성급·176실 / 클룩 139실)</li>
+                  <li>마이리얼트립·트립닷컴은 4인 기준/최대 6인 객실 요금(성인 2명 검색에도 같은 객실 단위 가격) · 온돌 또는 침대는 현장 선착순</li>
+                  <li>마이리얼트립은 표시가 172,637원(세금 별도)→세금 포함 189,900원 · 만 19세 이상(트립)·만 18세 이상(클룩) · KKday 평점·후기 표시 없음</li>
+                </ul>
+              </td>
             </tr>
 
             <tr>
@@ -1335,6 +1462,14 @@
                   <li>4사 최저가가 모두 무료 취소라 안전하게 예약하려는 분</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>4사 최저가가 모두 조식 불포함(성인 22,000~29,000원, 트립닷컴 조식 2인 포함 301,500원·클룩 306,192원) · 객실이 29~30㎡로 크지 않음 · 주소 표기 갈림(북한강로 2245 / 삼회리 74-1)</li>
+                  <li>마이리얼트립 280,000원은 트립닷컴보다 28,000원 비쌈 · 호텔 내 편의점 시설은 트립닷컴 목록에서 확인되지 않음(방문 전 확인) · 성급은 트립닷컴 4성급 표기</li>
+                  <li>무료 취소 마감 클룩 1/9 16:00·KKday 1/13 00:00·트립닷컴·마이리얼트립 1/13 18:00 · 클룩 ‘잔여 1객실’·트립닷컴 ‘단 5개 남음’</li>
+                  <li>클룩 디럭스 더블룸 259,654원은 부분 환불(수수료 155,790원) · 마이리얼트립은 표시가 254,546원(세금 별도)→세금 포함 280,000원 · 체크인 대기·비품 관리 지적</li>
+                </ul>
+              </td>
             </tr>
 
             <tr>
@@ -1412,6 +1547,14 @@
                   <li>실내 워터플레이·어드벤처 플레이·보물찾기 등 호텔 프로그램을 이용하려는 분</li>
                   <li>클룩 319,500원(부분 환불 1/12 00:00 전)으로 4사 최저가를 잡으려는 분</li>
                   <li>조식 2인 포함을 기본으로 원하는 분(3사 최저가 모두 조식 포함)</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>클룩 319,500원은 부분 환불(1/12 00:00 전·수수료 191,697원)·잔여 1객실 — 무료 취소 최저는 클룩 320,967원(1/9 06:00 전) · 마이리얼트립 324,773원·트립닷컴 361,250원은 무료 취소</li>
+                  <li>KKday 매진(#313675, 2027-01-16~17 판매 객실 없음) · 체크인 16:00으로 4곳 중 가장 늦음 · 파크 입장권은 숙박료에 불포함</li>
+                  <li>4곳 중 가장 비쌈(트립닷컴 361,250원은 클룩 대비 +41,750원) · 주차장이 멀어 셔틀 필요(트립닷컴 30,000원/출입당 표기 vs 공식 안내 투숙객 무료 주차)</li>
+                  <li>3사 최저가 모두 조식 2인 포함 · 테마(킹덤·해적·레고 닌자고)는 랜덤 배정(지정은 공식 홈페이지만) · 마이리얼트립은 표시가 294,173원(세금 별도)→세금 포함 324,773원</li>
                 </ul>
               </td>
             </tr>
