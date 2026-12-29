@@ -1818,22 +1818,72 @@ def classify_category(disclosure, title, chips_text, page_id):
 AMOUNT_RE = re.compile(
     r"(?:US\$|\$|₩)\s*([0-9][0-9,]*(?:\.[0-9]+)?)|([0-9][0-9,]*(?:\.[0-9]+)?)\s*원"
 )
-MASKED_PRICE_RE = re.compile(r"\d[\d,]*\s*X{2,}|끝자리\s*가림|끝자리가\s*가려")
+# 가림 문자(X/x/*/＊)와 '끝자리 가림' 문구. 통화 기호(₩·$·원)·쉼표 유무와 관계없이 감지합니다.
+# (곱셈·치수 표기 기호 '×'와 '1.25x'·'3x' 같은 소문자 배수 표기는 마스킹이 아니므로 제외)
+MASK_CHARS = "Xx*＊"
+MASKED_PRICE_RE = re.compile(r"\d[\d,]*\s*(?:[Xx*＊]{2,}|[X＊])|끝자리\s*가림|끝자리가\s*가려")
+
+
+def _mask_run_right(text, i):
+    j = i
+    while j < len(text) and text[j] in MASK_CHARS:
+        j += 1
+    return j - i
+
+
+def _mask_run_left(text, i):
+    j = i
+    while j >= 0 and text[j] in MASK_CHARS:
+        j -= 1
+    return i - j
+
+
+def _masked_amount_match(text, m):
+    """AMOUNT_RE 첫 매치가 끝자리 가림 금액인지 판별합니다(예: ₩11XXXX·₩11,XXX·70,XXX원·11**원)."""
+    num_start = m.start(1) if m.group(1) is not None else m.start(2)
+    # 금액 숫자 바로 뒤(공백 허용)에 가림 문자가 이어지면 금액 자체가 가려진 것
+    # (예: ₩11XXXX 는 AMOUNT_RE 가 '₩11' 까지만 읽으므로 매치 끝의 다음 문자를 본다).
+    # 공백 뒤 한 글자짜리 x/* 는 '1,000원 x 2박' 같은 배수 표기일 수 있어 두 글자 이상(
+    # 대문자 X·＊ 는 한 글자도 허용)일 때만 가림으로 본다.
+    i = m.end()
+    gap = False
+    while i < len(text) and text[i].isspace():
+        gap = True
+        i += 1
+    if i < len(text) and text[i] in MASK_CHARS:
+        run = _mask_run_right(text, i)
+        if not gap or run >= 2 or text[i] in "X＊":
+            return True
+    # 금액 숫자 바로 앞에 가림 문자가 있으면 앞자리가 가려진 것(예: ₩X11,000원).
+    j = num_start - 1
+    gap = False
+    while j >= 0 and text[j].isspace():
+        gap = True
+        j -= 1
+    if j >= 0 and text[j] in MASK_CHARS:
+        run = _mask_run_left(text, j)
+        if not gap or run >= 2 or text[j] in "X＊":
+            return True
+    return False
 
 
 def parse_first_amount(text):
     """문자열에서 첫 번째 통화 금액을 숫자로 반환합니다.
 
-    금액 자체가 끝자리 가림(예: 70,XXX원·₩11XXXX)이거나, 첫 금액보다 앞에 가림 표기가 있으면
-    None(추측 금지). 문장 뒤쪽의 회원가 가림(20XXXX원 등)은 첫 표시가(비회원 공개가)를 막지 않습니다.
+    금액 자체가 끝자리 가림(예: 70,XXX원·₩11XXXX·₩11,XXX·₩21X·11**원)이거나,
+    첫 금액보다 앞에 가림 표기가 있으면 None(추측 금지).
+    문장 뒤쪽의 회원가 가림(20XXXX원 등)은 첫 표시가(비회원 공개가)를 막지 않습니다.
     """
     if not text:
         return None
     m = AMOUNT_RE.search(text)
     if not m:
         return None
+    num_start = m.start(1) if m.group(1) is not None else m.start(2)
     mk = MASKED_PRICE_RE.search(text)
-    if mk and mk.start() < m.start():
+    if mk and mk.start() < num_start:
+        return None
+    if _masked_amount_match(text, m):
         return None
     raw = (m.group(1) or m.group(2) or "").replace(",", "")
     try:
