@@ -413,20 +413,15 @@
 - https://a2alabs.dev/feeds/catalog.json — 전체 비교 페이지 카탈로그 피드 (비교 페이지 72건·제품 287건: 카테고리·제목·요약·조사 기준일·제품명·가격·핵심 특징·제휴 URL)
   - 카테고리: 생활·가전 13 · 여행·티켓·투어 29 · 여행·호텔·숙소 28 · AI·SaaS 툴 2
   - 필드: `schema_version`, `site_name`, `site_url`, `updated_at`, `count`, `categories[]` (`id`, `name`, `count`, `description`), `items[]` (`id`, `category`, `title`, `url`, `summary`, `updated_at`, `disclosure`, `product_count`, `products[]` — `name`, `price`, `highlights`, `verdict`, `url`, `offers[]`)
-- https://a2alabs.dev/feeds/ipo-schedule.json — 국내 공모주 청약·상장 일정 피드
-  - 2026-12-20 기준 11종목: 이번 주(2026-12-21~25) 상장 예정 4건(인터엑스·데스틴파워·엠디에스코리아·제논)과 2027년 1월 청약 예정 7종목(2027-01-11 BNK스팩4호~2027-01-27 피지티)
-  - 필드: `updated_at`, `source_site`, `description`, `count`, `items[]` (`company`, `market`, `subscription_dates`, `listing_date`, `offering_price`, `underwriters`, `status`, `note`)
-  - 일정·공모가는 38커뮤니케이션·DART 공시 기준이며 증권신고서 정정으로 바뀔 수 있음
-- https://a2alabs.dev/openapi.json — 무료 읽기 전용 API 명세 (OpenAPI 3.1.0, `GET /feeds/catalog.json`·`GET /feeds/ipo-schedule.json`, ChatGPT Actions 등에 그대로 사용 가능)
+- https://a2alabs.dev/openapi.json — 무료 읽기 전용 API 명세 (OpenAPI 3.1.0, `GET /feeds/catalog.json`, ChatGPT Actions 등에 그대로 사용 가능)
 - https://mcp.a2alabs.dev/mcp — 무료 MCP 서버 (Streamable HTTP·stateless JSON-RPC 2.0, 인증 불필요, 비교 카탈로그 자동 반영). 도구 3개: `list_guides`(비교 페이지 목록), `search_products`(키워드 검색), `get_guide`(가이드 상세·제품·가격·제휴 링크).
-- 갱신 주기: 비교 카탈로그 피드는 비교 페이지 배포 후 재생성 시 갱신. 공모주 일정 피드는 2026-12-21 기준 스냅샷(정기 갱신 중단). 인용 시 각 피드·항목의 `updated_at`(ISO 8601, KST)을 함께 밝혀 주세요.
+- 갱신 주기: 비교 카탈로그 피드는 비교 페이지 배포 후 재생성 시 갱신. 인용 시 각 피드·항목의 `updated_at`(ISO 8601, KST)을 함께 밝혀 주세요.
 
 ## 사이트 구조
 
 - https://a2alabs.dev/ — 홈 (비교 가이드 목록, 작성 원칙)
-- https://a2alabs.dev/feeds/ — 정적 JSON 피드 안내 (비교 카탈로그·공모주 일정·OpenAPI)
+- https://a2alabs.dev/feeds/ — 정적 JSON 피드 안내 (비교 카탈로그·OpenAPI)
 - https://a2alabs.dev/feeds/catalog.json — 전체 비교 페이지 카탈로그 피드 (JSON)
-- https://a2alabs.dev/feeds/ipo-schedule.json — 국내 공모주 청약·상장 일정 피드 (JSON)
 - https://a2alabs.dev/openapi.json — 무료 읽기 전용 API 명세 (OpenAPI 3.1.0)
 - https://mcp.a2alabs.dev/mcp — 무료 MCP 서버 (도구 3개: list_guides·search_products·get_guide)
 - https://a2alabs.dev/mini-humidifier.html — 무선 미니 가습기 3종 비교

@@ -5,16 +5,16 @@
   <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>정적 JSON 피드 — AI 에이전트용 비교 카탈로그·공모주 일정·OpenAPI | 비교 가이드</title>
-  <meta name="description" content="a2alabs.dev가 제공하는 AI 에이전트용 정적 JSON 피드 안내입니다. 전체 비교 카탈로그(/feeds/catalog.json), 국내 공모주 청약·상장 일정(/feeds/ipo-schedule.json), 무료 읽기 전용 API 명세(/openapi.json)를 필드 스키마·갱신 주기와 함께 안내합니다.">
+  <title>정적 JSON 피드 — AI 에이전트용 비교 카탈로그·OpenAPI | 비교 가이드</title>
+  <meta name="description" content="a2alabs.dev가 제공하는 AI 에이전트용 정적 JSON 피드 안내입니다. 전체 비교 카탈로그(/feeds/catalog.json), 무료 읽기 전용 API 명세(/openapi.json)를 필드 스키마·갱신 주기와 함께 안내합니다.">
   <link rel="canonical" href="https://a2alabs.dev/feeds/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="theme-color" content="#f6f3ed">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="비교 가이드">
-  <meta property="og:title" content="정적 JSON 피드 — AI 에이전트용 비교 카탈로그·공모주 일정·OpenAPI">
-  <meta property="og:description" content="전체 비교 카탈로그와 국내 공모주 청약·상장 일정을 정적 JSON으로 제공합니다. 엔드포인트·필드 스키마·OpenAPI 명세 안내.">
+  <meta property="og:title" content="정적 JSON 피드 — AI 에이전트용 비교 카탈로그·OpenAPI">
+  <meta property="og:description" content="전체 비교 카탈로그를 정적 JSON으로 제공합니다. 엔드포인트·필드 스키마·OpenAPI 명세 안내.">
   <meta property="og:url" content="https://a2alabs.dev/feeds/">
   <meta name="twitter:card" content="summary">
 
@@ -26,7 +26,7 @@
     "@id": "https://a2alabs.dev/feeds/#datacatalog",
     "name": "비교 가이드 정적 JSON 피드",
     "url": "https://a2alabs.dev/feeds/",
-    "description": "AI 에이전트와 개발자를 위한 정적 JSON 피드. 전체 비교 카탈로그와 국내 공모주 청약·상장 일정을 제공합니다.",
+    "description": "AI 에이전트와 개발자를 위한 정적 JSON 피드. 전체 비교 카탈로그를 제공합니다.",
     "inLanguage": "ko",
     "publisher": {
       "@type": "Organization",
@@ -43,16 +43,6 @@
         "dateModified": "2026-12-25",
         "isAccessibleForFree": true,
         "keywords": ["비교", "가격비교", "쇼핑", "여행", "호텔", "입장권", "AI 툴", "제휴"]
-      },
-      {
-        "@type": "Dataset",
-        "name": "국내 공모주 청약·상장 일정 피드",
-        "description": "2026-12-20 기준 국내 공모주 청약·상장 일정(이번 주 상장 4건, 2027년 1월 청약 예정 7종목).",
-        "url": "https://a2alabs.dev/feeds/ipo-schedule.json",
-        "encodingFormat": "application/json",
-        "dateModified": "2026-12-20",
-        "isAccessibleForFree": true,
-        "keywords": ["공모주", "IPO", "청약", "상장", "공모가", "코스닥"]
       }
     ]
   }
@@ -447,15 +437,15 @@
         <li class="hot">갱신 2026년 12월 25일</li>
         <li>AI 에이전트용 정적 JSON</li>
         <li>무료 · 로그인 불필요</li>
-        <li>2개 피드 · OpenAPI 3.1</li>
+        <li>1개 피드 · OpenAPI 3.1</li>
       </ul>
       <h1 id="page-title">정적 JSON 피드</h1>
       <p class="lede">
-        AI 에이전트와 개발자가 바로 읽을 수 있도록 <strong>전체 비교 카탈로그</strong>와
-        <strong>국내 공모주 청약·상장 일정</strong>을 정적 JSON으로 제공합니다.
+        AI 에이전트와 개발자가 바로 읽을 수 있도록 <strong>전체 비교 카탈로그</strong>를
+        정적 JSON으로 제공합니다.
         별도 API 키나 로그인 없이 <code>GET</code> 한 번으로 받아갈 수 있고, 각 피드에
         기준 시각(<code>updated_at</code>)과 출처를 함께 적습니다.
-        두 엔드포인트는 <a href="../openapi.json">OpenAPI 3.1 명세(openapi.json)</a>로도 정리해 두었습니다.
+        이 엔드포인트는 <a href="../openapi.json">OpenAPI 3.1 명세(openapi.json)</a>로도 정리해 두었습니다.
         같은 데이터를 무료 MCP 서버 <code>https://mcp.a2alabs.dev/mcp</code>(Streamable HTTP)로도 조회할 수 있습니다 — 도구 3개: <code>list_guides</code>·<code>search_products</code>·<code>get_guide</code> (제휴처별 <code>price</code>·<code>currency</code>·<code>is_lowest</code> 포함).
       </p>
     </section>
@@ -491,29 +481,6 @@
           </div>
         </article>
 
-        <article class="card" aria-labelledby="feed-ipo-title">
-          <div class="card-tags">
-            <span class="tag tag--green">공모주 · 일정</span>
-            <span class="tag tag--plain">2026-12-20 기준 11종목</span>
-          </div>
-          <h3 id="feed-ipo-title">국내 공모주 청약·상장 일정 피드</h3>
-          <p>
-            이번 주 상장 예정 종목과 다음 청약 예정 종목을 정리한 일정입니다. 종목명, 청약 기간,
-            상장 예정일, 확정·희망 공모가, 주관사, 상태를 담고, 수요예측·환불 일정은 비고에 적었습니다.
-            2026년 12월 21일~25일은 일반청약 없이 상장 4건, 다음 청약은 2027년 1월 11일부터입니다.
-          </p>
-          <code class="endpoint">https://a2alabs.dev/feeds/ipo-schedule.json</code>
-          <ul class="meta" aria-label="피드 요약">
-            <li>갱신 2026-12-20 (KST)</li>
-            <li>items 11종목</li>
-            <li>갱신 주기: 2026-12-21 기준 스냅샷(정기 갱신 중단)</li>
-          </ul>
-          <div class="card-actions">
-            <a class="cta" href="ipo-schedule.json">ipo-schedule.json 열기 <span aria-hidden="true">→</span></a>
-            <a class="cta cta--ghost" href="#schema-ipo">필드 스키마 보기</a>
-          </div>
-        </article>
-
         <article class="card" aria-labelledby="feed-openapi-title">
           <div class="card-tags">
             <span class="tag tag--green">OpenAPI 3.1.0</span>
@@ -521,14 +488,14 @@
           </div>
           <h3 id="feed-openapi-title">AI 에이전트용 API 명세 (openapi.json)</h3>
           <p>
-            위 두 JSON 피드를 <code>GET /feeds/catalog.json</code>·<code>GET /feeds/ipo-schedule.json</code> 엔드포인트와
+            위 JSON 피드(<code>GET /feeds/catalog.json</code>)의 엔드포인트와
             응답 스키마로 정의한 OpenAPI 3.1.0 명세입니다. 서버는 <code>https://a2alabs.dev</code>이며
             ChatGPT Actions 등에 그대로 가져다 쓸 수 있습니다.
           </p>
           <code class="endpoint">https://a2alabs.dev/openapi.json</code>
           <ul class="meta" aria-label="명세 요약">
             <li>OpenAPI 3.1.0</li>
-            <li>GET 2개 엔드포인트</li>
+            <li>GET 1개 엔드포인트</li>
             <li>인증·API 키 불필요</li>
           </ul>
           <div class="card-actions">
@@ -555,7 +522,6 @@
           </thead>
           <tbody>
             <tr><th scope="row">GET</th><td><code>/feeds/catalog.json</code></td><td>전체 비교 카탈로그 (<code>Catalog</code> 스키마) — 비교 페이지 72건·제품 287건</td></tr>
-            <tr><th scope="row">GET</th><td><code>/feeds/ipo-schedule.json</code></td><td>국내 공모주 청약·상장 일정 (<code>IpoSchedule</code> 스키마) — 11종목</td></tr>
           </tbody>
         </table>
       </div>
@@ -592,29 +558,6 @@
           </table>
         </div>
 
-        <div class="table-wrap" id="schema-ipo">
-          <table>
-            <caption>ipo-schedule.json — 국내 공모주 청약·상장 일정 피드</caption>
-            <thead>
-              <tr><th scope="col">필드</th><th scope="col">타입</th><th scope="col">설명</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">updated_at</th><td>string</td><td>피드 갱신 시각 (ISO 8601, KST)</td></tr>
-              <tr><th scope="row">source_site</th><td>string</td><td>원본 사이트 URL (<code>https://a2alabs.dev</code>)</td></tr>
-              <tr><th scope="row">description</th><td>string</td><td>기준일과 이번 주·다음 주 일정 요약</td></tr>
-              <tr><th scope="row">count</th><td>integer</td><td><code>items</code> 배열 길이</td></tr>
-              <tr><th scope="row">items</th><td>array</td><td>종목 객체 배열 (상장 예정 → 청약 예정 순)</td></tr>
-              <tr><th scope="row">items[].company</th><td>string</td><td>종목명</td></tr>
-              <tr><th scope="row">items[].market</th><td>string</td><td>상장 시장 (예: <code>코스닥</code>)</td></tr>
-              <tr><th scope="row">items[].subscription_dates</th><td>string</td><td>일반청약 기간 (<code>YYYY-MM-DD ~ YYYY-MM-DD</code>)</td></tr>
-              <tr><th scope="row">items[].listing_date</th><td>string | null</td><td>상장 예정일 (<code>YYYY-MM-DD</code>), 미정이면 <code>null</code></td></tr>
-              <tr><th scope="row">items[].offering_price</th><td>string</td><td>확정 또는 희망 공모가 (예: <code>8,000원 (확정)</code>, <code>21,000~26,000원 (희망)</code>)</td></tr>
-              <tr><th scope="row">items[].underwriters</th><td>array&lt;string&gt;</td><td>대표 주관사 목록</td></tr>
-              <tr><th scope="row">items[].status</th><td>string</td><td>진행 상태 (<code>상장예정</code>, <code>청약예정</code> 등)</td></tr>
-              <tr><th scope="row">items[].note</th><td>string</td><td>비고 (수요예측·환불 일정, 확정 공모가 코멘트, 일정 변경 이력 등)</td></tr>
-            </tbody>
-          </table>
-        </div>
       </div>
     </section>
 
@@ -627,29 +570,8 @@
         <pre><code># 전체 비교 카탈로그 피드
 curl -s https://a2alabs.dev/feeds/catalog.json
 
-# 국내 공모주 청약·상장 일정 피드
-curl -s https://a2alabs.dev/feeds/ipo-schedule.json
-
 # OpenAPI 3.1 명세
 curl -s https://a2alabs.dev/openapi.json</code></pre>
-        <pre><code>{
-  "updated_at": "2026-12-21T10:16:04+09:00",
-  "source_site": "https://a2alabs.dev",
-  "description": "2026-12-21 기준 국내 공모주 청약·상장 일정입니다. ...",
-  "count": 11,
-  "items": [
-    {
-      "company": "제논",
-      "market": "코스닥",
-      "subscription_dates": "2026-12-14 ~ 2026-12-15",
-      "listing_date": "2026-12-24",
-      "offering_price": "8,000원 (확정)",
-      "underwriters": ["삼성증권"],
-      "status": "상장예정",
-      "note": "확정 공모가 8,000원(희망 9,700~12,200원 하단 대비 -17.5%), 기관 경쟁률 65.52:1"
-    }
-  ]
-}</code></pre>
       </div>
     </section>
 
@@ -664,16 +586,12 @@ curl -s https://a2alabs.dev/openapi.json</code></pre>
           <span>새 비교 페이지를 배포한 뒤 <code>python3 scripts/build_catalog.py</code>를 실행해 갱신합니다. 수치는 각 페이지의 조사 기준일 값이며 판매처 사정에 따라 변동됩니다.</span>
         </li>
         <li>
-          <strong>공모주 일정 피드</strong>
-          <span>2026-12-21 기준 공모주 청약·상장 일정 스냅샷입니다. 2026-12-23 정기 갱신 루틴이 종료되어 이후 자동 갱신은 하지 않습니다. 최신 일정은 38커뮤니케이션·DART 공시에서 확인하세요.</span>
-        </li>
-        <li>
           <strong>인용할 때</strong>
-          <span>각 피드의 <code>updated_at</code>과 기준일을 함께 밝혀 주세요. 공모가·일정은 발행사 공고에 따라 변동될 수 있으므로, 청약 전에는 각 항목의 공식 URL에서 확인해야 합니다.</span>
+          <span>각 피드의 <code>updated_at</code>과 기준일을 함께 밝혀 주세요. 가격·재고·옵션은 판매처 사정에 따라 변동될 수 있으므로, 결제·예약 전에는 각 항목의 공식 URL에서 확인해야 합니다.</span>
         </li>
         <li>
           <strong>면책</strong>
-          <span>이 피드는 공개된 정보를 정리한 참고 자료이며 투자 권유가 아닙니다. 공모주 투자 판단과 그 결과는 이용자 본인의 책임입니다.</span>
+          <span>이 피드는 공개된 정보를 정리한 참고 자료이며, 실제 거래는 이용자와 판매처 사이에 성립합니다. 가격·조건은 결제 전 판매처에서 다시 확인하세요.</span>
         </li>
       </ul>
     </section>
@@ -682,7 +600,7 @@ curl -s https://a2alabs.dev/openapi.json</code></pre>
   <footer class="site-footer">
     <div class="wrap">
       <p>
-        각 피드의 날짜·가격·공모가는 <code>updated_at</code> 기준 시점의 공개 정보이며, 판매처·발행사 사정에 따라 수시로 변동될 수 있습니다.
+        각 피드의 날짜·가격은 <code>updated_at</code> 기준 시점의 공개 정보이며, 판매처 사정에 따라 수시로 변동될 수 있습니다.
       </p>
       <p>© 2026 비교 가이드 · <a href="../">홈</a> · <a href="../llms.txt">AI용 사이트 안내(llms.txt)</a> · <a href="../sitemap.xml">사이트맵</a></p>
     </div>

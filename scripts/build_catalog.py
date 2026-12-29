@@ -69,6 +69,12 @@ EN_DRIVE_SCRIPT = (
 LLMS_PATH = ROOT / "llms.txt"
 EN_GUIDES_HEADING = "## English Guides"
 
+# MCP Registry 공개 버전 동기화 — mcp-worker/server.json 의 version 을 기준으로
+# llms.txt·about.html·media-kit.html 의 `bigyo-guide-mcp@X.Y.Z` 표기를 맞춥니다.
+MCP_SERVER_JSON_PATH = ROOT / "mcp-worker" / "server.json"
+MCP_REGISTRY_VERSION_FILES = [LLMS_PATH, ROOT / "about.html", ROOT / "media-kit.html"]
+MCP_REGISTRY_REF_RE = re.compile(r"(bigyo-guide-mcp@)\d+\.\d+\.\d+")
+
 # Cloudflare Web Analytics (a2alabs.dev, 쿠키 없음) JS 비콘 — scripts/inject_cf_analytics.py 와 동일 토큰.
 # 카테고리 허브·영문 홈은 이 스크립트가 다시 생성하므로 템플릿에도 함께 넣습니다.
 CF_ANALYTICS_SNIPPET = (
@@ -3322,6 +3328,25 @@ def sync_openapi(catalog):
     return True
 
 
+def sync_mcp_registry_version():
+    """mcp-worker/server.json 의 공개 버전을 `bigyo-guide-mcp@X.Y.Z` 표기와 동기화합니다."""
+    if not MCP_SERVER_JSON_PATH.exists():
+        return None, 0
+    version = str(json.loads(MCP_SERVER_JSON_PATH.read_text(encoding="utf-8")).get("version", "")).strip()
+    if not version:
+        return None, 0
+    changed = 0
+    for path in MCP_REGISTRY_VERSION_FILES:
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8")
+        new_text = MCP_REGISTRY_REF_RE.sub(lambda m: m.group(1) + version, text)
+        if new_text != text:
+            path.write_text(new_text, encoding="utf-8")
+            changed += 1
+    return version, changed
+
+
 # --------------------------------------------------------------------------
 # llms.txt — `## English Guides` 섹션 자동 동기화
 # --------------------------------------------------------------------------
@@ -3682,6 +3707,9 @@ def main():
             f"synced {OPENAPI_PATH.relative_to(ROOT)} — count={catalog['count']}, "
             f"products={product_total}"
         )
+    mcp_version, mcp_changed = sync_mcp_registry_version()
+    if mcp_version:
+        print(f"synced MCP Registry version @{mcp_version} — files_changed={mcp_changed}")
 
 
 if __name__ == "__main__":
