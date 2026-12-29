@@ -2073,7 +2073,7 @@ def extract_offers(card):
 #   article.card 파싱·enrich_offer_prices 와 분리해, 일치하는 제품의 offers 끝에
 #   네이버 offer 를 덧붙입니다(기존 카드 offer·다른 가이드 데이터는 건드리지 않음).
 #   - 제품 매칭: CTA data-product(_naver 제거) 일치 → 없으면 브랜드+모델 토큰 유일 일치만 채택.
-#   - is_lowest: compare_group(single / bundle_1plus1 …)이 같은 offer 끼리만 계산합니다.
+#   - is_lowest: compare_group(single / bundle_1plus1 / gift_set …)이 같은 offer 끼리만 계산합니다.
 #     예: 1+1 구성(109,800원)은 단품(54,900원)과 다른 그룹, 단품 79,000원은
 #     쿠팡 단품 68,990원과 같은 그룹에서 is_lowest=false.
 #   - 표에 없는 제외 모델(예: 홈플래닛·한경희)은 행이 없거나 매칭 실패 시 그냥 건너뜁니다.
@@ -2084,6 +2084,7 @@ NAVER_KOR_DATE_RE = re.compile(r"(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일\s*기�
 NAVER_BUNDLE_PLUS_RE = re.compile(r"(?<!\d)(\d+)\s*\+\s*(\d+)(?!\d)")
 NAVER_PACK_RE = re.compile(r"(?<!\d)(\d+)\s*개\s*(?:묶음|세트|팩|입)")
 NAVER_UNIT_PRICE_RE = re.compile(r"단품\s*환산(?:가)?\s*[:：]?\s*([0-9][0-9,]*)\s*원")
+NAVER_GIFT_SET_RE = re.compile(r"선물\s*세트")
 
 
 def _naver_section(dom):
@@ -2176,6 +2177,10 @@ def _naver_compare_group(text):
     if m:
         n = m.group(1)
         return f"bundle_{n}pack", f"{n}개 묶음"
+    # 선물세트 구성은 단품("single")과 섞지 않습니다.
+    # 문구에 '가이드 단품과 구성 다름'처럼 '단품'이 함께 들어가도 선물세트를 먼저 잡습니다.
+    if NAVER_GIFT_SET_RE.search(t):
+        return "gift_set", "선물세트 구성"
     if "단품" in t:
         return "single", "단품"
     return "unknown", None
