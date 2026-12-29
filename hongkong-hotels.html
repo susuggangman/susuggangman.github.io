@@ -178,7 +178,7 @@
   },
   "inLanguage": "ko",
   "datePublished": "2026-12-27T07:10+09:00",
-  "dateModified": "2026-12-27T07:10+09:00",
+  "dateModified": "2026-12-29",
   "author": {
     "@type": "Organization",
     "name": "A2A Labs 비교 가이드",
@@ -909,6 +909,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 3B 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1480px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 235px; }
+    @media (max-width: 1519px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1520px) {
+      #compare .table-wrap { width: min(1540px, calc(100vw - 40px)); margin-left: calc(50% - min(1540px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -959,8 +989,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 어떤 홍콩 침사추이·센트럴 호텔을 골라야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">침사추이 5성 최저가, 2025년 신축 4성, 옥상 수영장 5성, 센트럴 럭셔리 — 주말 프리미엄이 4곳 모두 붙습니다. 가격은 2026년 12월 27일 07시 10분 기준 성인 2명·1박·세금 포함·조식 미포함이며 평일은 2027-01-14(목)·주말은 2027-01-16(토) 체크인입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-27 07:10 기준 (성인 2명·1박·세금 포함·조식 미포함)</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">평일 최저가 · 하버시티 5성</span>
+            <p class="qa-pick"><strong>마르코 폴로 홍콩 호텔</strong> <span class="qa-price">평일 282,589원 · 주말 403,703원</span></p>
+            <p>하버시티 직결·이스트침사추이역 290m · 1969년 개업 585~603실 · 평일·주말 둘 다 KKday 최저(평일 4곳 중 최저) · 슈페리어 25㎡.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 야외 수영장 2027-01-11~30 휴장 · 최저가 4사 모두 조식 불포함·환불 불가 · 트립 평점 8.6/10으로 4곳 중 가장 낮음 · 보증금 HKD 800/박.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">가성비 4성 · 2025년 신축</span>
+            <p class="qa-pick"><strong>모토 바이 힐튼 홍콩 소호</strong> <span class="qa-price">평일 290,844원 · 주말 349,613원</span></p>
+            <p>셩완역 220m·소호·센트럴 도보권 · 2025년 개업 274실 · 둘 다 클룩 최저, 4사 가격차 1,500~1,800원 · 스탠다드 20㎡.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 객실 20㎡로 좁고 최저가 객실은 창이 열리지 않음(트립 표기) · 체크아웃 11:00·엑스트라 베드 불가 · 최저가 4사 모두 환불 불가.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">침사추이 5성 · 옥상 수영장</span>
+            <p class="qa-pick"><strong>더 랭함, 홍콩</strong> <span class="qa-price">평일 358,396원 · 주말 516,577원</span></p>
+            <p>침사추이역 도보 6분·옥상 수영장·뷔페 The Food Gallery · 1989년 개업 498실 · 트립 9.2/10(5,203건) · 슈페리어 32㎡.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 마이리얼트립 표시가에는 현장 별도 금액 9,828원·14,165원이 별도(합계 약 368,224원·530,742원) → 실질 최저는 클룩 362,052원·522,028원 · 엑스트라 베드 불가 · 주말 상승폭 4곳 중 최대(+44.1%).</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">센트럴 럭셔리 · 트립 9.4</span>
+            <p class="qa-pick"><strong>더 머레이, 홍콩, 어 니콜로 호텔</strong> <span class="qa-price">평일 691,820원 · 주말 719,414원</span></p>
+            <p>피크 트램 120m·홍콩 공원 120m · 실내 수영장·루프탑 바 Popinjays · 2017년 개업 336실 · 둘 다 클룩 최저 · 트립 9.4/10(2,413건).</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 4곳 중 가장 비쌈 · 최저가 조식 불포함·환불 불가, 무료취소는 84만~113만원대 · KKday 833,696원·801,003원과 최대 약 14.2만원 차 · 보증금 HKD 1,000/박.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4곳 핵심 수치 — 2026년 12월 27일 07시 10분 기준 · 평일 2027-01-14 / 주말 2027-01-16 체크인</caption>
+            <thead>
+              <tr>
+                <th scope="col">호텔</th>
+                <th scope="col">평일 1박 · 최저 플랫폼</th>
+                <th scope="col">주말 1박 · 최저 플랫폼</th>
+                <th scope="col">객실 · 평점</th>
+                <th scope="col">무료취소 · 체크아웃</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">마르코 폴로 홍콩 호텔</th>
+                <td><span class="price-main">282,589원</span> · KKday</td>
+                <td><span class="price-main">403,703원</span> · KKday</td>
+                <td>25㎡ · 트립 8.6/10(6,423건)</td>
+                <td>환불 불가 · 무료취소 클룩 337,791원 · 아웃 12:00</td>
+              </tr>
+              <tr>
+                <th scope="row">모토 바이 힐튼 홍콩 소호</th>
+                <td><span class="price-main">290,844원</span> · 클룩</td>
+                <td><span class="price-main">349,613원</span> · 클룩</td>
+                <td>20㎡ · 트립 9.1/10(827건)</td>
+                <td>환불 불가 · 무료취소 마이리얼 312,265원 · 아웃 11:00</td>
+              </tr>
+              <tr>
+                <th scope="row">더 랭함, 홍콩</th>
+                <td><span class="price-main">358,396원</span> · 마이리얼트립<br><span class="price-sub">현장 별도 9,828원 · 클룩 362,052원</span></td>
+                <td><span class="price-main">516,577원</span> · 마이리얼트립<br><span class="price-sub">현장 별도 14,165원 · 클룩 522,028원</span></td>
+                <td>32㎡ · 트립 9.2/10(5,203건)</td>
+                <td>환불 불가 · 무료취소 클룩 402,280원 · 아웃 12:00</td>
+              </tr>
+              <tr>
+                <th scope="row">더 머레이, 홍콩, 어 니콜로 호텔</th>
+                <td><span class="price-main">691,820원</span> · 클룩</td>
+                <td><span class="price-main">719,414원</span> · 클룩</td>
+                <td>47㎡ · 트립 9.4/10(2,413건)</td>
+                <td>환불 불가 · 무료취소 마이리얼 848,939원 · 아웃 12:00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 4곳 모두 성인 2명·1박·세금 포함·조식 미포함(룸 온리) 최저가 기준이고, 평일은 2027-01-14(목)·주말은 2027-01-16(토) 체크인입니다. 가격·평점·조건은 2026년 12월 27일 07시 10분 KST 각 플랫폼 페이지 표기값이며 직접 예약·실측하지 않았습니다. KKday 4곳 평점·후기 수 미표시, 클룩·KKday 더 랭함 조식 포함 요금 미확인, 마이리얼트립 더 랭함 표시가의 ‘현장 별도 금액’(9,828원·14,165원)은 원문 표기 그대로이며, 원문에 없는 수수료·재고 수치는 ‘표기 없음’·‘미확인’으로 두었습니다. 이 페이지는 특정 플랫폼의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 있습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1050,7 +1160,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴·KKday 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 27일 기준 홍콩 침사추이·센트럴 인기 호텔 4곳 4사 비교표 (성인 2명·1박·세금 포함, 체크인 평일 2027-01-14 / 주말 2027-01-16)</caption>
+          <caption>2026년 12월 27일 기준 홍콩 침사추이·센트럴 인기 호텔 4곳 4사 비교표 (성인 2명·1박·세금 포함, 체크인 평일 2027-01-14 / 주말 2027-01-16 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">호텔</th>
@@ -1060,6 +1170,7 @@
               <th scope="col">KKday<br><span class="th-sub">평일·주말 1박 · 무료취소</span></th>
               <th scope="col">접근성 · 객실 · 조식 · 체크인/아웃</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1170,6 +1281,14 @@
                   <li>수영장은 2027-01-11~30 휴장 · 트립 평점 8.6/10으로 4곳 중 낮은 편</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>야외 수영장 2027-01-11~30 유지보수 휴장</li>
+                  <li>최저가 4사 모두 조식 불포함·환불 불가(무료취소 337,791원~)</li>
+                  <li>주말 KKday 403,703원 vs 트립닷컴 497,318원 약 9.4만원 차</li>
+                  <li>트립 평점 8.6/10으로 4곳 중 가장 낮음 · 보증금 HKD 800/박</li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th scope="row" class="prod">
@@ -1276,6 +1395,14 @@
                   <li>2025년 신축 4성을 가성비로 원할 때</li>
                   <li>4사 최저가 비교: 평일·주말 둘 다 클룩 290,844원·349,613원 (4사 차 1,500~1,800원)</li>
                   <li>객실 20㎡·엑스트라 베드 불가·체크아웃 11:00은 감수</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>객실 20㎡로 좁고 최저가 객실은 창이 열리지 않음(트립 표기)</li>
+                  <li>최저가 4사 모두 조식 불포함·환불 불가(마이리얼트립 취소 규정은 예약 화면에서 확인)</li>
+                  <li>체크아웃 11:00 · 엑스트라 베드 불가 · 보증금 HKD 500/박</li>
+                  <li>주말이 평일보다 +20.2% · 조식 별도 성인 HKD 162.8</li>
                 </ul>
               </td>
             </tr>
@@ -1386,6 +1513,14 @@
                   <li>침사추이역 도보 6분 · 엑스트라 베드 불가</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>마이리얼트립 표시가에 현장 별도 9,828원·14,165원 별도 — 합계 약 368,224원·530,742원</li>
+                  <li>실질 최저는 클룩 362,052원·522,028원 · KKday 362,193원·522,242원</li>
+                  <li>최저가 4사 모두 조식 불포함·환불 불가 · 엑스트라 베드 불가</li>
+                  <li>주말 상승폭 4곳 중 최대(+44.1%) · 보증금 HKD 500/박</li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th scope="row" class="prod">
@@ -1492,6 +1627,14 @@
                   <li>피크 트램·홍콩 공원·센트럴 도보권, 트립 9.4/10(2,413건) 최고 평점</li>
                   <li>4사 최저가 비교: 평일·주말 둘 다 클룩 691,820원·719,414원</li>
                   <li>KKday 833,696원·801,003원과 최대 약 14.2만원 차 · 공항 25.5~35.6km</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>4곳 중 최고가 · 최저가 조식 불포함·환불 불가</li>
+                  <li>KKday 833,696원·801,003원과 최대 약 14.2만원 차</li>
+                  <li>무료취소는 84만~113만원대 · 보증금 HKD 1,000/박(트립 표기)</li>
+                  <li>클룩 보증금 안내 미확인 · 엑스트라 베드 HKD 770</li>
                 </ul>
               </td>
             </tr>

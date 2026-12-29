@@ -178,7 +178,7 @@
   },
   "inLanguage": "ko",
   "datePublished": "2026-12-26T07:30:00+09:00",
-  "dateModified": "2026-12-26T07:30:00+09:00",
+  "dateModified": "2026-12-29",
   "author": {
     "@type": "Organization",
     "name": "비교 가이드 (A2A Labs)",
@@ -219,6 +219,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 3B 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1480px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 235px; }
+    @media (max-width: 1519px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1520px) {
+      #compare .table-wrap { width: min(1540px, calc(100vw - 40px)); margin-left: calc(50% - min(1540px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
 <style>
@@ -943,8 +973,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 어떤 싱가포르 마리나베이·오차드·부기스 호텔을 골라야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">최저가 예산형, 시청역 직결 중상급, 오차드 쇼핑권, 57층 인피니티풀 럭셔리 — 우선순위부터 고르세요. 가격은 2026년 12월 26일 07시 30분 기준 성인 2명·1박·세금 포함·조식 미포함이며 평일은 2027-01-14(목)·주말은 2027-01-16(토) 체크인입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-26 07:30 기준 (성인 2명·1박·세금 포함·조식 미포함)</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">평일·주말 최저가</span>
+            <p class="qa-pick"><strong>호텔 보스</strong> <span class="qa-price">평일 141,345원 · 주말 136,973원</span></p>
+            <p>라벤더역 도보 350m·술탄 모스크 440m · 2015년 개관 1,500실 · 평일·주말 모두 트립닷컴 최저(4곳 중 최저) · 야외 수영장·헬스장.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 객실 14㎡로 4곳 중 가장 좁고 최저가는 창문이 열리지 않는 객실 · 체크아웃 11:00 · 최저가 환불 불가(무료취소 최저 클룩 226,853원).</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">시청역 직결 · 40㎡ 발코니</span>
+            <p class="qa-pick"><strong>스위소텔 더 스탬퍼드, 싱가포르</strong> <span class="qa-price">평일 500,358원 · 주말 355,837원</span></p>
+            <p>MRT 시청역 도보 1분·래플스 시티 직결 · 72층 1,252실 · 전 객실 발코니 40㎡ · 둘 다 마이리얼트립 최저.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최저가 환불 불가(무료취소 최저 568,112원·423,015원) · 1986년 건물로 욕실·시설 노후 지적 · 주말(1/16)이 평일보다 약 29% 저렴한 역전 구조.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">오차드 쇼핑권 · 32㎡</span>
+            <p class="qa-pick"><strong>보코 오차드 싱가포르, 바이 IHG</strong> <span class="qa-price">평일 280,307원 · 주말 271,121원</span></p>
+            <p>오차드 MRT 도보 4~6분·ION 오차드 도보 약 10분 · 24층 루프탑 수영장 · 디럭스 32㎡ · 둘 다 마이리얼트립 최저.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 클룩 1/14(목) 미판매 · 최저가 환불 불가(무료취소 최저 295,667원·285,432원) · 구 힐튼(1969년) 리브랜딩으로 노후 지적 · 보증금 SGD 50/박.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">럭셔리 · 57층 인피니티풀</span>
+            <p class="qa-pick"><strong>마리나 베이 샌즈</strong> <span class="qa-price">평일 1,169,410원 · 주말 1,600,140원</span></p>
+            <p>베이프런트역 도보 5분·더 샵스 직접 연결 · 45㎡ Sands Premier · 57층 인피니티풀 · 평일 클룩·주말 KKday 최저(두 날짜 모두 무료취소인 유일한 곳).</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 4곳 중 최고가 · 주말이 평일보다 약 37% 비쌈 · KKday 1/14 미판매 · 2027-01-06부터 로비·프런트 리노베이션(임시 통로·소음 가능) · 조식 별도 SGD 106.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4곳 핵심 수치 — 2026년 12월 26일 07시 30분 기준 · 평일 2027-01-14 / 주말 2027-01-16 체크인</caption>
+            <thead>
+              <tr>
+                <th scope="col">호텔</th>
+                <th scope="col">평일 1박 · 최저 플랫폼</th>
+                <th scope="col">주말 1박 · 최저 플랫폼</th>
+                <th scope="col">객실 · 평점</th>
+                <th scope="col">무료취소 · 체크아웃</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">호텔 보스</th>
+                <td><span class="price-main">141,345원</span> · 트립닷컴</td>
+                <td><span class="price-main">136,973원</span> · 트립닷컴</td>
+                <td>14㎡ · 트립 8.5/10(8,009건)</td>
+                <td>최저가 환불 불가 · 무료취소 클룩 226,853원 · 아웃 11:00</td>
+              </tr>
+              <tr>
+                <th scope="row">스위소텔 더 스탬퍼드, 싱가포르</th>
+                <td><span class="price-main">500,358원</span> · 마이리얼트립</td>
+                <td><span class="price-main">355,837원</span> · 마이리얼트립</td>
+                <td>40㎡ 발코니 · 트립 9.2/10(4,226건)</td>
+                <td>환불 불가 · 무료취소 568,112원 · 아웃 12:00</td>
+              </tr>
+              <tr>
+                <th scope="row">보코 오차드 싱가포르, 바이 IHG</th>
+                <td><span class="price-main">280,307원</span> · 마이리얼트립</td>
+                <td><span class="price-main">271,121원</span> · 마이리얼트립</td>
+                <td>32㎡ · 트립 8.7/10(629건)</td>
+                <td>환불 불가 · 무료취소 295,667원 · 아웃 12:00</td>
+              </tr>
+              <tr>
+                <th scope="row">마리나 베이 샌즈</th>
+                <td><span class="price-main">1,169,410원</span> · 클룩</td>
+                <td><span class="price-main">1,600,140원</span> · KKday</td>
+                <td>45㎡ · 트립 9.7/10(1,638건)</td>
+                <td>두 날짜 모두 무료취소 · 아웃 11:00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 4곳 모두 성인 2명·1박·세금 포함·조식 미포함(룸 온리) 최저가 기준이고, 평일은 2027-01-14(목)·주말은 2027-01-16(토) 체크인입니다. 가격·평점·조건은 2026년 12월 26일 07시 30분 KST 각 플랫폼 페이지 표기값이며 직접 예약·실측하지 않았습니다. KKday 리뷰 표시 없음, 마이리얼트립 별점 미표시(마리나 베이 샌즈·보코 오차드)는 원문에 적힌 그대로이며, 원문에 없는 조식 포함가·수수료·재고 수치는 ‘표기 없음’·‘미확인’으로 두었습니다. KKday 마리나 베이 샌즈 1/14와 클룩 보코 오차드 1/14는 미판매입니다. 이 페이지는 특정 플랫폼의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 있습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1033,7 +1143,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴·KKday 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 26일 07시 30분 기준 싱가포르 인기 호텔 4곳 4사 비교표 (성인 2명·1박·세금 포함, 체크인 평일 2027-01-14 / 주말 2027-01-16)</caption>
+          <caption>2026년 12월 26일 07시 30분 기준 싱가포르 인기 호텔 4곳 4사 비교표 (성인 2명·1박·세금 포함, 체크인 평일 2027-01-14 / 주말 2027-01-16 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">호텔</th>
@@ -1043,6 +1153,7 @@
               <th scope="col">KKday<br><span class="th-sub">평일·주말 1박 · 무료취소</span></th>
               <th scope="col">접근성 · 객실 · 조식 · 체크인/아웃</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1142,6 +1253,14 @@
                     <li>예산이 중요하면 평일 117만원대 — 주말은 약 1.37배(160만원대)로 오름</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>KKday 1/14(목) 미판매 — 1/16만 판매(1,600,140원)</li>
+                  <li>2027-01-06부터 로비·프런트 리노베이션(임시 통로·공사 소음 가능)</li>
+                  <li>4곳 중 최고가 · 주말이 평일보다 약 37% 비쌈</li>
+                  <li>조식 룸 온리 별도 SGD 106 · 보증금 SGD 200/박 · 체크아웃 11:00</li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th scope="row" class="prod">
@@ -1237,6 +1356,14 @@
                     <li>40㎡ 발코니 객실을 4곳 중 가장 낮은 가격에(평일 50만원·주말 35.6만원)</li>
                     <li>주말(1/16)이 평일(1/14)보다 29% 저렴한 역전 요금 구조</li>
                     <li>수영장 2곳·테니스장 등 리조트형 부대시설을 원할 때</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>최저가 환불 불가 — 무료취소 최저 평일 568,112원·주말 423,015원</li>
+                  <li>1986년 개관(2018년 리모델링)으로 욕실·시설 노후 지적</li>
+                  <li>주말(1/16)이 평일보다 약 29% 저렴한 역전 요금 · 보증금 SGD 100/박</li>
+                  <li>체크아웃 12:00 · 조식 별도 SGD 41.97</li>
                 </ul>
               </td>
             </tr>
@@ -1336,6 +1463,14 @@
                     <li>클룩 1/14 미판매 → 마이리얼트립·KKday·트립닷컴으로 비교</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>클룩 1/14(목) 미판매 — 1/16만 326,171원</li>
+                  <li>최저가 환불 불가 — 무료취소 최저 평일 295,667원·주말 285,432원</li>
+                  <li>구 힐튼(1969년) 리브랜딩으로 욕실·객실 노후 지적</li>
+                  <li>보증금 SGD 50/박 · 공항 셔틀 SGD 90.95/편도 · 조식 별도 SGD 35.98</li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th scope="row" class="prod">
@@ -1431,6 +1566,14 @@
                     <li>캄퐁글람·술탄 모스크·하지레인·리틀 인디아 도보 여행</li>
                     <li>수영장·헬스장을 갖춘 가성비 숙소</li>
                     <li>14㎡ 좁은 객실·열리지 않는 창문은 감수</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>최저가는 14㎡·열리지 않는 창문 객실 — 4곳 중 가장 좁음</li>
+                  <li>최저가 환불 불가 — 무료취소 최저 클룩 226,853원</li>
+                  <li>트립 리뷰 방음·청결·혼잡 지적 · 마이리얼트립 후기 2건(2.5)</li>
+                  <li>체크아웃 11:00 · 클룩 1/16 조식 포함 옵션 없음</li>
                 </ul>
               </td>
             </tr>

@@ -177,7 +177,7 @@
     },
     "inLanguage": "ko",
     "datePublished": "2026-12-24T21:47:09+09:00",
-    "dateModified": "2026-12-24",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Organization",
       "name": "비교 가이드 (A2A Labs)",
@@ -891,6 +891,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 3A 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1440px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 235px; }
+    @media (max-width: 1479px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1480px) {
+      #compare .table-wrap { width: min(1500px, calc(100vw - 40px)); margin-left: calc(50% - min(1500px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -935,8 +965,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 나트랑 쩐푸 해변 호텔·리조트 4곳, 어떤 곳을 골라야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">40층 루프탑 가성비, 쩐푸 비치프론트, 혼째섬 리조트, 럭셔리 5성 — 날짜마다 최저 플랫폼이 바뀝니다. 가격·조건은 2026년 12월 24일 21시 30분 기준 성인 2명·1박·세금 포함 최저가입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-24 21:30 기준</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">최저가 · 루프탑 풀</span>
+            <p class="qa-pick"><strong>나트랑 레갈리아 골드 호텔</strong> <span class="qa-price">평일 54,695원 · 주말 54,966원</span></p>
+            <p>평일 마이리얼트립 · 주말 클룩 최저(4곳 중 최저) · 2019년 개관 40층 643실 · 루프탑 인피니티 풀 · 해변 도보 7~12분·야시장 300m · 슈페리어 25㎡·조식 포함.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> KKday 미판매(매진 표시) · 평일·주말 최저가 환불 불가 · 비치프론트 아님(도보 7~12분) · 25㎡ 객실·소음 지적.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">비치프론트 · 지하터널</span>
+            <p class="qa-pick"><strong>프리미어 하바나 나트랑 호텔</strong> <span class="qa-price">평일 77,150원 · 주말 85,971원</span></p>
+            <p>둘 다 트립닷컴 최저 · 쩐푸 해변 바로 앞·전용 지하 터널 · 1,000실 이상 41~43층 · 루프탑 스카이덱 · 디럭스 40㎡·조식 포함.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 최저가 환불 불가·취소 불가 · 대형 호텔 엘리베이터 대기·시설 노후 지적 · 클룩 회원가는 로그인 후 확인(82XXX원 마스킹).</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">혼째섬 리조트</span>
+            <p class="qa-pick"><strong>빈펄 리조트 &amp; 스파 나트랑 베이</strong> <span class="qa-price">평일 137,340원 · 주말 137,340원</span></p>
+            <p>둘 다 KKday 최저 · 4사 최저가 모두 무료취소 · 혼째섬 프라이빗 비치·수영장·키즈클럽 · 디럭스 45㎡·조식 포함 · ★4.4·후기 1,018건.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 혼째섬(케이블카·보트 이동) · 빈원더스 입장권 미포함(호텔에서 구매) · 외부 음식 반입 금지(VND 1,175,000 벌금) · 보증금 VND 1,000,000.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">럭셔리 비치프론트</span>
+            <p class="qa-pick"><strong>인터컨티넨탈 나트랑</strong> <span class="qa-price">평일 167,717원 · 주말 188,268원</span></p>
+            <p>평일 KKday · 주말 마이리얼트립 최저 · 277실·해변 310m · 수영장 3개·키즈클럽 · 트립 9.3/10 · 클래식 40㎡·발코니.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 평일 4사 최저가 환불 불가·취소 불가(KKday 167,717원은 장애인 지원 객실) · 주말 마이리얼트립 188,268원 무료취소 마감 2026-12-26 02:00 · 최저가는 룸 온리.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4곳 핵심 수치 — 2026년 12월 24일 21시 30분 기준 (성인 2명·1박·세금 포함, 체크인 평일 2027-01-14 / 주말 2027-01-16)</caption>
+            <thead>
+              <tr>
+                <th scope="col">숙소</th>
+                <th scope="col">최저가 (평일 · 주말)</th>
+                <th scope="col">평점 · 후기</th>
+                <th scope="col">조식 · 취소 조건</th>
+                <th scope="col">위치 · 객실</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">나트랑 레갈리아 골드 호텔</th>
+                <td><span class="price-main">54,695원 · 54,966원</span><br><span class="price-sub">평일 마이리얼트립 · 주말 클룩</span></td>
+                <td>★4.4 · 55건<br><span class="price-sub">마이리얼트립 · 클룩 4.4·358건 · 트립 8.6/10·1,652건</span></td>
+                <td>조식 2인 포함·환불 불가 / KKday 미판매</td>
+                <td>40층 643실 · 슈페리어 25㎡ · 해변 도보 7~12분 · 야시장 300m</td>
+              </tr>
+              <tr>
+                <th scope="row">프리미어 하바나 나트랑 호텔</th>
+                <td><span class="price-main">77,150원 · 85,971원</span><br><span class="price-sub">둘 다 트립닷컴</span></td>
+                <td>★4.5 · 592건<br><span class="price-sub">마이리얼트립 · 클룩 4.4·534건 · 트립 9.0/10·2,547건</span></td>
+                <td>조식 2인 포함·환불 불가 / 무료취소 트립 89,000원~</td>
+                <td>쩐푸 해변 바로 앞 · 지하 터널 · 디럭스 40㎡ · 루프탑 스카이덱</td>
+              </tr>
+              <tr>
+                <th scope="row">빈펄 리조트 &amp; 스파 나트랑 베이</th>
+                <td><span class="price-main">137,340원 · 137,340원</span><br><span class="price-sub">둘 다 KKday</span></td>
+                <td>★4.4 · 1,018건<br><span class="price-sub">마이리얼트립 · 클룩 4.5·1K+건 · 트립 9.2/10·1,005건</span></td>
+                <td>조식 2인 포함·무료취소 1/7·1/9 00:00 전 / 4사 모두 무료취소</td>
+                <td>혼째섬 프라이빗 비치 · 디럭스 45㎡ · 빈원더스 입장권 별도</td>
+              </tr>
+              <tr>
+                <th scope="row">인터컨티넨탈 나트랑</th>
+                <td><span class="price-main">167,717원 · 188,268원</span><br><span class="price-sub">평일 KKday · 주말 마이리얼트립</span></td>
+                <td>★4.7 · 1,014건<br><span class="price-sub">마이리얼트립 · 클룩 4.7·1K+건 · 트립 9.3/10·541건</span></td>
+                <td>평일 룸 온리·취소 불가 / 주말 조식 포함·무료취소 12/26 02:00</td>
+                <td>해변 310m · 클래식 40㎡ 발코니 · 수영장 3개 · 277실</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 2026년 12월 24일 21시 30분 기준 성인 2명·1박·세금 포함 최저가(조식 포함 여부 표기)이며, 평일은 2027-01-14(목)·주말은 2027-01-16(토) 체크인 기준입니다. 레갈리아 골드 호텔은 KKday에서 2027-01-14·01-16 모두 매진 표시여서 ‘KKday 미판매’로 두었고, 클룩 회원가는 ‘82XXX원’처럼 마스킹돼 비회원 표시가만 기재했습니다. 조식 별도 요금·객실 크기·평점은 각 판매처·호텔 표기 기준이며 페이지에 없는 스펙·수치는 ‘표기 없음’으로 적었고, 직접 실측하지 않았습니다. 조건별 요금·재고는 결제 직전 변동될 수 있습니다. 이 페이지는 특정 업체의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 적었습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1027,7 +1137,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴·KKday 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 24일 기준 나트랑 쩐푸 해변 호텔·리조트 4곳 4사 비교표 (성인 2명·1박·세금 포함, 체크인 평일 2027-01-14 / 주말 2027-01-16)</caption>
+          <caption>2026년 12월 24일 기준 나트랑 쩐푸 해변 호텔·리조트 4곳 4사 비교표 (성인 2명·1박·세금 포함, 체크인 평일 2027-01-14 / 주말 2027-01-16 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">호텔</th>
@@ -1037,6 +1147,7 @@
               <th scope="col">KKday<br><span class="th-sub">평일·주말 1박 · 무료취소</span></th>
               <th scope="col">접근성 · 객실 · 조식 · 체크인/아웃</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1133,6 +1244,14 @@
                   <li>40층 루프탑 인피니티 풀 전망을 가성비로 원할 때</li>
                   <li>야시장·시내 맛집·해변을 도보권으로 묶는 일정</li>
                   <li>비치프론트가 아닌 도보 7~12분 거리·25㎡ 객실·소음 지적은 감수</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>KKday 미판매(2027-01-14·01-16 모두 매진 표시)</li>
+                  <li>마이리얼트립·클룩·트립닷컴 최저가 모두 환불 불가 · 무료취소는 클룩 부분환불 55,083원·트립닷컴 80,291원</li>
+                  <li>비치프론트 아님(해변 도보 7~12분) · 슈페리어 25㎡ · 소음 지적</li>
+                  <li>조식 포함이 룸 온리보다 쌈(마이리얼트립 54,695원 vs 룸 온리 78,891원) · 조식 별도 성인 VND 200,000</li>
                 </ul>
               </td>
             </tr>
@@ -1242,6 +1361,14 @@
                   <li>1,000실 대형 호텔·단체·엘리베이터 대기·시설 노후 지적은 감수</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>트립닷컴 77,150원·85,971원과 KKday 80,720원·87,438원 모두 환불 불가·취소 불가</li>
+                  <li>클룩 회원가는 로그인 후 확인(평일 82XXX원·주말 87XXX원 마스킹)</li>
+                  <li>1,000실 대형 호텔 · 엘리베이터 대기·시설 노후 지적</li>
+                  <li>보증금 VND 1,000,000 · 조식 별도 성인 VND 462,000 · 공항 셔틀 편도 VND 480,000</li>
+                </ul>
+              </td>
             </tr>
 
             <tr>
@@ -1345,6 +1472,14 @@
                   <li>가족 여행·빈원더스와 함께 묶을 때(입장권 별도)</li>
                   <li>45㎡ 넓은 객실·4사 중 가장 저렴한 13만원대(KKday 137,340원)</li>
                   <li>섬 이동(케이블카·보트)과 시내 접근성(약 6km)은 감수</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>혼째섬(Hòn Tre) — 나트랑 시내 약 6.3km, 케이블카·보트 이동 · 깜라인 공항 25.3km</li>
+                  <li>빈원더스 입장권 미포함(호텔에서 구매) · 외부 음식 반입 금지(VND 1,175,000 벌금)</li>
+                  <li>보증금 1박 VND 1,000,000 · 조식 별도 성인 VND 1,700,000</li>
+                  <li>최저가 객실은 가든·산 뷰(오션뷰는 KKday 171,893원·199,754원)</li>
                 </ul>
               </td>
             </tr>
@@ -1454,6 +1589,14 @@
                   <li>서비스·위치 평점 최상위(트립 9.3·클룩 4.7)를 원할 때</li>
                   <li>오션뷰 발코니 객실·전 객실 발코니·욕조</li>
                   <li>4곳 중 가장 높은 요금(평일 16만원대~·주말 19만원대~)은 감수</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>평일 4사 최저가 모두 환불 불가·취소 불가(KKday 167,717원은 장애인 지원 객실, 마이리얼트립 172,606원은 룸 온리)</li>
+                  <li>주말 마이리얼트립 188,268원은 무료취소 마감 2026-12-26 02:00으로 빠름</li>
+                  <li>평일 최저가(KKday 167,717원)는 룸 온리 · 조식 2인은 171,237원</li>
+                  <li>4곳 중 가장 높은 요금(주말 19만원대~) · 클룩 평일 최저 203,416원은 장애인 지원 객실</li>
                 </ul>
               </td>
             </tr>

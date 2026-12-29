@@ -186,7 +186,7 @@
     },
     "inLanguage": "ko",
     "datePublished": "2026-12-25T09:04:24+09:00",
-    "dateModified": "2026-12-24",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Organization",
       "name": "비교 가이드 (A2A Labs)",
@@ -911,6 +911,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 3B 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1680px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 235px; }
+    @media (max-width: 1719px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1720px) {
+      #compare .table-wrap { width: min(1740px, calc(100vw - 40px)); margin-left: calc(50% - min(1740px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -955,8 +985,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다. 가격은 성인 1인 기준, 각 상품의 대표 조건(지정일 1일권·왕복+428·편도·편도 일반석)으로 맞춘 표시가입니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 홍콩·마카오 인기 티켓·패스, 어떤 걸 골라야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">디즈니랜드 1일권, 피크 트램 왕복+스카이 테라스 428, AEL 공항철도, 코타이 워터젯 페리 — 같은 날짜·구간·인원으로 맞춰야 진짜 가격이 보입니다. 가격은 2026년 12월 24일 22시 기준 성인 1인·대표 조건 표시가입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-24 22:00 기준 (성인 1인·표시가)</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">디즈니랜드 최저가</span>
+            <p class="qa-pick"><strong>홍콩 디즈니랜드 파크 1일권</strong> <span class="qa-price">마이리얼트립 76,841원~</span></p>
+            <p>7% 쿠폰(82,625원→)·★4.7·후기 5,246건 · 트립닷컴 96,850원~·KKday 98,890원~·클룩 102,000원.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 지정일(날짜) 티어제로 날짜별 가격 차이 큼 · 12/28~30 마이리얼트립 성인 특가 매진 안내 · 클룩 102,000원만 이용일 전 무료 취소(예약 필수 96,500원은 취소 불가).</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">피크 트램 최저가</span>
+            <p class="qa-pick"><strong>피크 트램 왕복 + 스카이 테라스 428</strong> <span class="qa-price">마이리얼트립 19,167원~</span></p>
+            <p>지정일·e-티켓 QR 입장 · 클룩 25,900원·KKday 28,864원·트립닷컴 28,943원~.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 마이리얼트립은 평점·후기 미표시 · 4사 모두 사실상 취소 불가·지정일 사용 · 16:00~19:00·주말 대기 2시간 이상 가능 · 12,000~14,000원대는 전망대 단독·편도 옵션.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">AEL 공항철도 최저가</span>
+            <p class="qa-pick"><strong>홍콩 AEL 공항철도 티켓(편도)</strong> <span class="qa-price">마이리얼트립 5,486원~</span></p>
+            <p>5% 쿠폰(5,775원→)·★4.8·후기 475건 · 클룩 8,700원~·트립닷컴 8,729원·KKday 9,052원~.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 표시 최저가는 칭이역 등 최저 구간 기준(홍콩역 정상가 HK$120·구룡 HK$105·칭이 HK$73) · 할인 티켓 유효기간 KKday 2027-1-4·트립닷컴 2027-2-15 · 사용 후 환불 불가.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">코타이 페리 최저가</span>
+            <p class="qa-pick"><strong>코타이 워터젯 페리 (셩완↔타이파)</strong> <span class="qa-price">클룩 25,175원~</span></p>
+            <p>정가 26,500원·★4.8·18.2K건·900K+ 선택 · KKday 31,084원(2인 26,473원~)·마이리얼트립 32,222원~·트립닷컴 33,234원.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 2인 동반 할인은 같은 날짜·같은 배편 필수 · 4사 중 트립닷컴만 조건부 취소(1일 전 5,111원 수수료) · 출항 30분 전 게이트 입장·10분 전 마감 · 여권 필수.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4종 핵심 수치 — 2026년 12월 24일 22시 기준 (성인 1인·대표 조건 표시가)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상품</th>
+                <th scope="col">최저가 · 플랫폼</th>
+                <th scope="col">평점 · 후기</th>
+                <th scope="col">포함 · 별도 비용</th>
+                <th scope="col">유효기간 · 취소</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">홍콩 디즈니랜드 파크 1일권</th>
+                <td><span class="price-main">76,841원~</span><br><span class="price-sub">마이리얼 7% 쿠폰 · 트립 96,850원~ · 클룩 102,000원</span></td>
+                <td>클룩 ★4.8·193.7K건<br><span class="price-sub">트립 ★4.7·94,750건 · KKday ★4.8·13,532건</span></td>
+                <td>1일 파크 입장 · 식사·교통 불포함</td>
+                <td>지정일 · 클룩 무료취소 외 사실상 취소 불가</td>
+              </tr>
+              <tr>
+                <th scope="row">피크 트램 왕복 + 스카이 테라스 428</th>
+                <td><span class="price-main">19,167원~</span><br><span class="price-sub">마이리얼트립 · 클룩 25,900원 · KKday 28,864원</span></td>
+                <td>클룩 ★4.6·42.6K건<br><span class="price-sub">트립 ★4.7·60건 · 마이리얼 평점 미표시</span></td>
+                <td>왕복 트램+428 1회 입장 · 마담투소 별도</td>
+                <td>지정일 · 4사 모두 사실상 취소 불가</td>
+              </tr>
+              <tr>
+                <th scope="row">홍콩 AEL 공항철도 티켓(편도)</th>
+                <td><span class="price-main">5,486원~</span><br><span class="price-sub">마이리얼 5% 쿠폰 · 클룩 8,700원~ · 트립 8,729원</span></td>
+                <td>클룩 ★4.9·354.5K건<br><span class="price-sub">KKday ★4.9·38,490건 · 트립 ★4.9·13,710건</span></td>
+                <td>공항↔도심 편도 1회 · 아시아월드엑스포역 불가</td>
+                <td>KKday 2027-1-4·트립 2027-2-15까지 · 사용 후 환불 불가</td>
+              </tr>
+              <tr>
+                <th scope="row">코타이 워터젯 페리 (셩완↔타이파)</th>
+                <td><span class="price-main">25,175원~</span><br><span class="price-sub">클룩 · KKday 31,084원(2인 26,473원~)</span></td>
+                <td>클룩 ★4.8·18.2K건<br><span class="price-sub">KKday ★4.7·5,900건 · 트립 ★4.7·914건</span></td>
+                <td>셩완↔타이파 편도 일반석 · 초과 수하물 별도</td>
+                <td>트립만 1일 전 5,111원 수수료 취소 · 나머지 환불 불가</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 2026년 12월 24일 22시 마이리얼트립·클룩·트립닷컴·KKday 상품 페이지에서 확인한 성인 1인·대표 조건 표시가(원화)이며 직접 예약·실측하지 않았습니다. 마이리얼트립 피크 트램은 평점 미표시, 마이리얼트립·트립닷컴 디즈니랜드 취소 규정은 ‘예약 화면에서 확인’으로만 표기되어 있고, 원문에 없는 수수료·재고 수치는 ‘표기 없음’·‘미확인’으로 두었습니다. 날짜(티어)·구간·2인 동반 여부에 따라 가격이 달라지므로 결제 전 다시 확인하세요. 이 페이지는 특정 플랫폼의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 있습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1049,7 +1159,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴·KKday 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 24일 22시 기준 홍콩·마카오 티켓·패스 4종 4사 비교표 (성인 1인, 대표 조건 기준)</caption>
+          <caption>2026년 12월 24일 22시 기준 홍콩·마카오 티켓·패스 4종 4사 비교표 (성인 1인, 대표 조건 기준 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">상품</th>
@@ -1059,6 +1169,7 @@
               <th scope="col">KKday<br><span class="th-sub">1인 가격 · 평점 · 취소</span></th>
               <th scope="col">포함 · 조건 · 유효기간</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1139,6 +1250,14 @@
                   <li>일정 변경 가능성이 있을 때(클룩 무료 취소 티켓 102,000원)</li>
                   <li>평일(수요일) 방문이면 KKday 96,841원~</li>
                   <li>후기 19만 건 이상 플랫폼을 신뢰할 때(클룩)</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>2026-11-11부터 지정일 입장권 — 날짜(티어)별 가격 차이 큼</li>
+                  <li>12/28~30 마이리얼트립 성인 특가 매진 안내</li>
+                  <li>예약 필수 할인 티켓 96,500원·미드위크는 취소 불가</li>
+                  <li>태풍·폭우 시 일부 어트랙션·불꽃놀이 취소(환불 불가)</li>
                 </ul>
               </td>
             </tr>
@@ -1222,6 +1341,14 @@
                   <li>혼잡 시간대를 피해 오전 방문할 수 있을 때</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>4사 모두 사실상 취소 불가·지정일 사용</li>
+                  <li>16:00~19:00·주말 혼잡(2시간 이상 대기 가능)</li>
+                  <li>마이리얼트립 19,167원~은 평점·후기 미표시(신규 지정일 상품)</li>
+                  <li>하산 시 ‘이지 큐’ 대기 번호표 필요 · 악천후·점검 시 대체 교통</li>
+                </ul>
+              </td>
             </tr>
 
             <!-- 3. AEL 공항철도 -->
@@ -1303,6 +1430,14 @@
                   <li>왕복을 한 번에 사면 KKday 16,225원~</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>표시 최저가는 칭이역 등 최저 구간 할인 티켓 기준</li>
+                  <li>홍콩역 HK$120·구룡역 HK$105·칭이역 HK$73(편도 정상가)</li>
+                  <li>할인 티켓 유효기간 확인 — KKday 2027-1-4·트립닷컴 2027-2-15</li>
+                  <li>사용 후 환불 불가 · 공항역은 개찰구 없어 도착역에서 QR 스캔</li>
+                </ul>
+              </td>
             </tr>
 
             <!-- 4. 코타이 워터젯 페리 -->
@@ -1382,6 +1517,14 @@
                   <li>2명이 같은 배편이면 KKday 1인 26,473원~·트립닷컴 1인 26,476원~</li>
                   <li>취소 가능성이 조금이라도 있으면 트립닷컴(1일 전 5,111원 수수료)</li>
                   <li>후기·선택 수가 많은 곳은 클룩(900K+)</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>2인 동반 할인(KKday 26,473원~·트립 26,476원~)은 같은 날짜·배편 필수</li>
+                  <li>4사 중 트립닷컴만 조건부 취소(이용일 1일 전 23:30 전 5,111원 수수료)</li>
+                  <li>출항 30분 전 게이트 입장·10분 전 마감 · 여권 필수</li>
+                  <li>마카오 외항(터보젯)과 다른 타이파 터미널 · 평일/주말/공휴일/야간 요금 차이</li>
                 </ul>
               </td>
             </tr>

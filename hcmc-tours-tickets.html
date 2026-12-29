@@ -178,7 +178,7 @@
     "@id": "https://a2alabs.dev/hcmc-tours-tickets.html"
   },
   "datePublished": "2026-12-29T07:00+09:00",
-  "dateModified": "2026-12-29T07:00+09:00",
+  "dateModified": "2026-12-29",
   "author": {
     "@type": "Organization",
     "name": "A2A Labs 비교 가이드",
@@ -934,6 +934,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 3A 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1960px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 235px; }
+    @media (max-width: 1999px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 2000px) {
+      #compare .table-wrap { width: min(2020px, calc(100vw - 40px)); margin-left: calc(50% - min(2020px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -984,8 +1014,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다. 가격은 각 플랫폼 상품 페이지의 표시 최저가(성인 1인)이며, 플랫폼마다 기준 옵션(대형버스 그룹, 교통편 불포함 크루즈, 평일 VR 콤보, 야간 1회전 버스 등)이 달라 같은 조건으로 맞춘 가격을 함께 적었습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 호치민 인기 투어·티켓 4종, 어느 플랫폼이 가장 쌀까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">꾸찌·메콩 델타 투어·사이공 프린세스 디너 크루즈·랜드마크 81 스카이뷰·시티투어 2층 버스 — 차량 등급·픽업 지역·교통편·자유 승하차 조건까지 맞춰 비교했습니다. 가격·조건은 2026년 12월 29일 07시 기준입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-29 07:00 기준</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">꾸찌·메콩 최저가</span>
+            <p class="qa-pick"><strong>꾸찌 터널 &amp; 메콩 델타 일일 투어 (트립닷컴)</strong> <span class="qa-price">35,912원</span></p>
+            <p>15% 타임 특가(정가 42,250원) · 12시간·한국어·조인 투어 · ★4.8·후기 878건·5,799명 예약 · 1군 지정 호텔 07:20~07:45 픽업 · 1일 전 08:00까지 무료 취소 · 클룩 38,500원.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 픽업은 1군 지정 호텔만(지정 외 지역은 07:20까지 사무실 직접) · VAT·보험·팁·실탄 사격 별도 · KKday 50,248원~은 대형버스 22인 그룹.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">디너 크루즈 최저가</span>
+            <p class="qa-pick"><strong>호치민 프린세스 다이닝 크루즈 &amp; 교통편 (클룩)</strong> <span class="qa-price">38,700원</span></p>
+            <p>★4.6·후기 2.5K건·60K+ 선택 · 호텔 픽업(선택)·3코스 메뉴·공연 포함 · 약 2시간 · 24시간 전 무료 취소 · 만 0~5세 무료.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> KKday 44,881원~·마이리얼트립 46,646원~·트립닷컴 50,870원~은 4군 사이공 선착장 직접 집결 · 트립닷컴은 1월 2일부터 사용 · 음료·주류·팁 별도.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">스카이뷰 최저가</span>
+            <p class="qa-pick"><strong>랜드마크 81 사이공 스카이뷰 전망대 (마이리얼트립 / KKday)</strong> <span class="qa-price">11,488원~ · 21,553원~</span></p>
+            <p>마이리얼트립 11,488원~(★5.0·후기 5건·VR+포토 콤보 옵션별 가격 미확인) · KKday 21,553원~(VR·사진 포함·★4.5·후기 126건) · 클룩 22,700원~.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 마이리얼트립은 후기 5건·공급사 상품 · 클룩 22,700원~은 평일 취소 불가(주말 25,800원, 무료 취소 24,300원~) · 100cm 이하 무료·100~140cm 아동.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">시티투어 최저가</span>
+            <p class="qa-pick"><strong>호치민 시티투어 2층 버스 — 클룩 / KKday</strong> <span class="qa-price">7,000원~ · 7,200원~</span></p>
+            <p>클룩 표시가는 시내 야간 1회전(45분·중도 승하차 불가) · KKday 표시가는 나이트 투어(45분) · 클룩 4시간 7,600원~ · KKday 노선 1 패스 12,663원~ · 트립닷컴 7,800원~.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 표시 최저가 3사 모두 1회전·야간(중도 승하차 불가) · 자유 승하차는 4시간 7,600원~(클룩)부터 · 차이나타운은 별도 노선 2.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4종 핵심 수치 — 2026년 12월 29일 07시 기준 (성인 1인·대표 옵션 표시가)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상품</th>
+                <th scope="col">최저가 (플랫폼)</th>
+                <th scope="col">평점 · 후기</th>
+                <th scope="col">포함</th>
+                <th scope="col">꼭 확인할 조건</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">꾸찌 터널 &amp; 메콩 델타 일일 투어</th>
+                <td><span class="price-main">35,912원</span><br><span class="price-sub">트립닷컴 · 클룩 38,500원 · MRT 40,873원~</span></td>
+                <td>★4.8 · 878건<br><span class="price-sub">트립 · 클룩 4.8·5.0K건 · KKday 4.8·392건</span></td>
+                <td>왕복 차량·영어/한국어 가이드·점심·입장료·보트 탑승</td>
+                <td>1군 지정 호텔 픽업만 · VAT·실탄 사격·팁 불포함 · KKday 50,248원~은 22인 그룹</td>
+              </tr>
+              <tr>
+                <th scope="row">사이공 프린세스 디너 크루즈</th>
+                <td><span class="price-main">38,700원</span><br><span class="price-sub">클룩 · KKday 44,881원~ · MRT 46,646원~</span></td>
+                <td>★4.6 · 2.5K건<br><span class="price-sub">클룩 · KKday 4.5·279건 · MRT 4.7·23건</span></td>
+                <td>2시간 크루즈·세트 디너(3~4코스)·공연·봉사료·세금</td>
+                <td>클룩만 호텔 픽업 옵션 · 음료·주류·팁 별도 · 트립닷컴 1/2부터 사용</td>
+              </tr>
+              <tr>
+                <th scope="row">랜드마크 81 스카이뷰</th>
+                <td><span class="price-main">11,488원~</span><br><span class="price-sub">MRT · KKday 21,553원~ · 클룩 22,700원~</span></td>
+                <td>★5.0 · 5건<br><span class="price-sub">MRT · 클룩 4.6·1.8K건 · KKday 4.5·126건</span></td>
+                <td>79~81층 전망대·스카이 터치 유리 다리·VR·포토(옵션)</td>
+                <td>MRT 최저가는 후기 5건·옵션별 가격 미확인 · 클룩 평일 옵션 취소 불가</td>
+              </tr>
+              <tr>
+                <th scope="row">호치민 시티투어 2층 버스</th>
+                <td><span class="price-main">7,000원~</span><br><span class="price-sub">클룩 · KKday 7,200원~ · 트립 7,800원~</span></td>
+                <td>★4.5 · 6.1K건<br><span class="price-sub">클룩 · KKday 4.6·658건 · 트립 4.3·832건</span></td>
+                <td>2층 버스·다국어 오디오 가이드(한국어 포함)·노선 지도</td>
+                <td>표시가는 1회전·야간(중도 승하차 불가) · 4시간 7,600원~부터 자유 승하차</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 2026년 12월 29일 07시 마이리얼트립·클룩·트립닷컴·KKday 상품·명소 페이지에서 확인한 성인 1인·대표 옵션 표시가(원화)입니다. 표시 최저가가 서로 다른 옵션(대형버스 그룹, 교통편 불포함 크루즈, 평일 VR 콤보, 야간 1회전 버스 등) 기준이라 같은 조건에 가까운 가격을 함께 적었습니다. 마이리얼트립 4개 상품의 옵션별 세부 가격, 클룩 VIP 이동 서비스·교통편 콤보 세부 가격, 트립닷컴 22,000원 티켓의 VR·사진 포함 여부는 표시되지 않아 ‘미확인’(표기 없음)으로 두었고, 예약 날짜별 재고·실시간 환율은 확인하지 않았습니다. 원문에 없는 스펙·수치는 ‘표기 없음’으로 적었고, 운영시간·환불 조건은 판매처 표기 기준이며 직접 실측하지 않았습니다. 이 페이지는 특정 업체의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 적었습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1078,7 +1188,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴·KKday 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 29일 07시 00분 기준 호치민 투어·티켓 4종 4사 비교표 (성인 1인, 대표 옵션 표시가 기준)</caption>
+          <caption>2026년 12월 29일 07시 00분 기준 호치민 투어·티켓 4종 4사 비교표 (성인 1인, 대표 옵션 표시가 기준 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">상품</th>
@@ -1088,6 +1198,7 @@
               <th scope="col">KKday<br><span class="th-sub">1인 가격 · 평점 · 조건</span></th>
               <th scope="col">포함 · 불포함 · 운영시간</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1170,6 +1281,14 @@
                   <li>리무진·프라이빗: KKday 96,865원~ / 클룩 프라이빗 옵션</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>픽업은 1군 지정 호텔만(07:20~07:45) — 지정 외 지역은 07:20까지 113 Ky Con St 사무실 직접 방문</li>
+                  <li>VAT·여행자보험·추가 음료·팁·실탄 사격(18세 이상·유료) 불포함</li>
+                  <li>KKday 50,248원~은 대형버스 22인 그룹·영어 가이드, Dcar 리무진 96,865원~·프라이빗 75,675원~ 등으로 상승</li>
+                  <li>클룩 38,500원은 1군 중심 호텔 픽업·벤탄시장 또는 사무실 하차 · 조인/프라이빗·영어</li>
+                </ul>
+              </td>
             </tr>
             <!-- 2. 사이공 프린세스 디너 크루즈 -->
             <tr>
@@ -1248,6 +1367,14 @@
                   <li>코스 선택 자유: KKday 44,881원~(3/4/5코스·즉시 확정)</li>
                   <li>리뷰 최다(명소 페이지): 트립닷컴 4.6·291건 / 클룩 4.6·2.5K건</li>
                   <li>현지 직거래형: 마이리얼트립 46,646원~(선착장 집결)</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>클룩만 상품명에 ‘교통편’이 붙어 호텔 픽업 옵션 있음 — KKday·마이리얼트립·트립닷컴은 4군 사이공 선착장 직접 집결</li>
+                  <li>클룩 3코스 / KKday 3·4·5코스 선택 / 마이리얼트립 성인 4코스(코스별 1종 결제 시 요청사항 기재) / 트립닷컴 40여 가지 요리</li>
+                  <li>트립닷컴 50,870원~은 1월 2일부터 사용 가능(언제든지 취소) · 클룩은 24시간 전 무료 취소·지정일 유효</li>
+                  <li>음료·주류·팁 별도 · 비즈니스 캐주얼 권장(반바지·슬리퍼 불가) · 외부 음식 반입 불가</li>
                 </ul>
               </td>
             </tr>
@@ -1330,6 +1457,14 @@
                   <li>유연한 취소: 클룩 24시간 전 무료 취소 24,300원~ / 트립닷컴 23,294원(2일 전)</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>마이리얼트립 11,488원~은 후기 5건뿐인 공급사 상품이고 옵션별 세부 가격 미확인</li>
+                  <li>클룩 22,700원~은 평일 취소 불가 · 주말·공휴일 25,800원 · 24시간 전 무료 취소는 주중 24,300원~</li>
+                  <li>KKday 21,553원~은 마지막 입장 21:00, 클룩·트립닷컴은 입장 마감 20:30 · 방문 2시간 전 예약 필요</li>
+                  <li>신장 100cm 이하 무료·100~140cm 아동·141cm 이상 성인(매표소 엄격 적용) · B1 매표소 교환</li>
+                </ul>
+              </td>
             </tr>
             <!-- 4. 호치민 시티투어 2층 버스 티켓 (홉온홉오프) -->
             <tr>
@@ -1408,6 +1543,14 @@
                   <li>후기·선택 1위: 클룩 4.5·6.1K건·300K+ / KKday 4.6·658건·10K+</li>
                   <li>평점 최고: KKday 4.6·658건 / 클룩 4.5·6.1K건</li>
                   <li>자유 승하차 4시간: 클룩 7,600원~ / KKday 12,663원~ / 트립닷컴 18,200원</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>클룩 7,000원(시내 야간 1회전)·KKday 7,200원(나이트 투어)·트립닷컴 7,800원(45분 주간·중도 승하차 불가)은 재탑승 불가</li>
+                  <li>자유 승하차는 클룩 4시간 7,600원~ · KKday 노선 1 시티투어 패스 12,663원~ · 트립닷컴 4시간 18,200원</li>
+                  <li>차이나타운은 별도 노선(노선 2) — 1일권·복합권 아니면 갈 수 없음</li>
+                  <li>호텔 픽업·관광지 입장료·식음료·팁 불포함 · 마이리얼트립 3443016 5,300원은 확정 후 취소·환불 불가</li>
                 </ul>
               </td>
             </tr>

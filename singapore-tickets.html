@@ -186,7 +186,7 @@
     },
     "inLanguage": "ko",
     "datePublished": "2026-12-25T09:04:24+09:00",
-    "dateModified": "2026-12-25",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Organization",
       "name": "비교 가이드 (A2A Labs)",
@@ -912,6 +912,36 @@
     gtag('js', new Date());
     gtag('config', 'G-CMKTTQT491');
   </script>
+  <style>
+    /* Batch 3B 보강: 비교표 '구매 전 함정·주의' 열 추가 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1720px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 235px; }
+    @media (max-width: 1759px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1760px) {
+      #compare .table-wrap { width: min(1780px, calc(100vw - 40px)); margin-left: calc(50% - min(1780px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 960px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -956,8 +986,88 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다. 가격은 같은 입장 범위·시간대·성인 1인으로 맞춘 표시가입니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 싱가포르 인기 티켓·어트랙션 4종, 어떤 걸 골라야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">유니버설 스튜디오 최저가, 가든스 2돔, 스카이파크 시간대, 나이트 사파리 — 같은 조건으로 맞춰야 가격이 보입니다. 가격은 2026년 12월 25일 07시 10분 기준 성인 1인·대표 옵션 표시가입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-25 07:10 기준 (성인 1인·표시가)</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">USS 최저가</span>
+            <p class="qa-pick"><strong>유니버설 스튜디오 싱가포르 1일권</strong> <span class="qa-price">클룩 73,100원~</span></p>
+            <p>일반가 78,100원·★4.8·109.0K건·예약 즉시 확정 · 트립닷컴 77,000원·KKday 77,055원~·마이리얼트립 77,236원~.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 4사 모두 지정일 입장권·사실상 취소 불가 · KKday는 12/25~31 83,219원~으로 상승 · 어드벤처 코브 워터파크 2027년 휴장.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">가든스 2돔 최저가</span>
+            <p class="qa-pick"><strong>가든스 바이 더 베이 — 플라워 돔+클라우드 포레스트</strong> <span class="qa-price">KKday 28,442원</span></p>
+            <p>영문 옵션·40% 할인·★4.7·3,697건 · 트립닷컴 29,047원·클룩 29,100원·마이리얼트립 30,311원~.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> KKday 28,442원은 영문 상품명 옵션(한글 옵션 47,260원) · 표시 최저가 13,100원~은 플로럴 판타지 단독 · 2027년 매월 1회 휴관.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">스카이파크 최저가</span>
+            <p class="qa-pick"><strong>마리나 베이 샌즈 스카이파크 전망대</strong> <span class="qa-price">마이리얼트립 32,367원~</span></p>
+            <p>16:00 이전 입장·QR 바로 입장·★4.5·151건 · 트립닷컴 32,873원·클룩 33,900원~·KKday 35,959원.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 17:00 이후(야경)는 클룩 36,700원~·트립닷컴 37,989원·KKday 40,068원 · 2027-01-06~7월 말 타워 3 로비 공사(전망대 정상 운영) · 비·번개로 폐쇄돼도 환불 불가.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">나이트 사파리 최저가</span>
+            <p class="qa-pick"><strong>나이트 사파리 (만다이 야생동물 보호구역)</strong> <span class="qa-price">클룩 50,600원</span></p>
+            <p>입장권+트램·일반가 59,600원·★4.4·10.7K건 · 트립닷컴 52,000원·KKday 52,489원·마이리얼트립 56,798원~.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 클룩 50,600원은 ‘예약 필수’ 옵션(당일 예약 52,000원~) · 크리처스 오브 더 나이트 쇼 좌석은 공연 2시간 전 만다이 포털 예약 · 4사 모두 취소·환불 불가.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4종 핵심 수치 — 2026년 12월 25일 07시 10분 기준 (성인 1인·대표 옵션 표시가)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상품</th>
+                <th scope="col">최저가 · 플랫폼</th>
+                <th scope="col">평점 · 후기</th>
+                <th scope="col">포함 · 별도 비용</th>
+                <th scope="col">시간대 · 취소</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">유니버설 스튜디오 싱가포르 1일권 (USS)</th>
+                <td><span class="price-main">73,100원~</span><br><span class="price-sub">클룩 · 트립닷컴 77,000원 · KKday 77,055원~</span></td>
+                <td>클룩 ★4.8·109.0K건<br><span class="price-sub">트립 ★4.6·3.6만개 · KKday ★4.7·5,750건</span></td>
+                <td>지정일 1일 입장 · 익스프레스 패스·식음료 별도</td>
+                <td>10:00~19:00 · 4사 모두 취소·환불 불가</td>
+              </tr>
+              <tr>
+                <th scope="row">가든스 바이 더 베이 2돔 (플라워 돔+클라우드 포레스트)</th>
+                <td><span class="price-main">28,442원</span><br><span class="price-sub">KKday 영문 옵션 · 트립닷컴 29,047원 · 클룩 29,100원</span></td>
+                <td>클룩 ★4.8·58.2K건<br><span class="price-sub">트립 ★4.7·1.4만개 · KKday ★4.7·3,697건</span></td>
+                <td>두 온실 입장 · 슈퍼트리·플로럴 판타지 별도</td>
+                <td>09:00~21:00 · 취소 불가 · 2027년 월 1회 휴관</td>
+              </tr>
+              <tr>
+                <th scope="row">마리나 베이 샌즈 스카이파크 전망대</th>
+                <td><span class="price-main">32,367원~</span><br><span class="price-sub">마이리얼트립 · 트립닷컴 32,873원 · 클룩 33,900원~</span></td>
+                <td>트립 ★4.8·6,041건<br><span class="price-sub">클룩 ★4.7·10.2K건 · 마이리얼 ★4.5·151건</span></td>
+                <td>16:00 이전 입장 · 1회 입장·재입장 불가</td>
+                <td>09:30~16:30 / 17:00~22:00 · 취소 불가</td>
+              </tr>
+              <tr>
+                <th scope="row">나이트 사파리 (만다이)</th>
+                <td><span class="price-main">50,600원</span><br><span class="price-sub">클룩 · 트립닷컴 52,000원 · KKday 52,489원</span></td>
+                <td>클룩 ★4.4·10.7K건<br><span class="price-sub">트립 ★4.3·6,733개 · KKday ★4.3·3,012건</span></td>
+                <td>입장+트램(영어 오디오) · 크리처스 쇼 좌석 별도</td>
+                <td>19:15~00:00(입장 마감 23:15) · 취소 불가</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 2026년 12월 25일 07시 10분 마이리얼트립·클룩·트립닷컴·KKday 상품 페이지 표시가(성인 1인·원화) 기준이며 직접 예약·실측하지 않았습니다. 클룩 USS 73,100원~은 일반가 78,100원의 할인 표시가, KKday 가든스 28,442원은 영문 상품명 옵션(한글 옵션 47,260원)이고, 마이리얼트립 가격은 표시 최저가(~)입니다. 마이리얼트립 나이트 사파리는 신규 상품으로 평점·후기가 미표시이고, 원문에 없는 수수료·재고 수치는 ‘표기 없음’·‘미확인’으로 두었습니다. 이 페이지는 특정 플랫폼의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 있습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1047,7 +1157,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 마이리얼트립·클룩·트립닷컴·KKday 열을 모두 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 25일 07시 10분 기준 싱가포르 티켓·어트랙션 4종 4사 비교표 (성인 1인, 같은 입장 범위·시간대 옵션 기준)</caption>
+          <caption>2026년 12월 25일 07시 10분 기준 싱가포르 티켓·어트랙션 4종 4사 비교표 (성인 1인, 같은 입장 범위·시간대 옵션 기준 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">상품</th>
@@ -1057,6 +1167,7 @@
               <th scope="col">KKday<br><span class="th-sub">1인 가격 · 평점 · 조건</span></th>
               <th scope="col">포함 · 불포함 · 운영시간</th>
               <th scope="col">이런 분께</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1139,6 +1250,14 @@
                   <li>시즌별 가격이 명확한 지정일 티켓(KKday 77,055원~, 12월 말 83,219원~)</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>4사 모두 날짜 지정(지정일) 입장권 · 취소·환불 사실상 불가</li>
+                  <li>KKday 12/25~31은 83,219원~으로 오름 · 시즌별 가격 차이</li>
+                  <li>어드벤처 코브 워터파크 2027-01-01~12-31 휴장</li>
+                  <li>마이리얼트립 77,236원~은 신규 프로모션 상품(후기 1건)</li>
+                </ul>
+              </td>
             </tr>
             <!-- 2. 가든스 바이 더 베이 — 플라워 돔 + 클라우드 포레스트 (쥬라기 월드) -->
             <tr>
@@ -1217,6 +1336,14 @@
                   <li>후기·선택 수 1위(클룩 4.8·58.2K건)</li>
                   <li>슈퍼트리 전망대 콤보를 함께(KKday 36,220원·트립닷컴 40,000원·클룩 40,500원)</li>
                   <li>플로럴 판타지(디즈니 가든 오브 원더) 단독 입장(4사 13,100~24,642원)</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>KKday 28,442원은 영문 상품명 옵션 — 한글 상품명 2돔은 47,260원</li>
+                  <li>표시 최저가 13,100원~은 플로럴 판타지 단독 · 8,800원은 트램 옵션</li>
+                  <li>두 온실 같은 날 모두 관람·재입장 불가 · 음식·음료 반입 금지</li>
+                  <li>2027년 휴관일(플라워 돔 1/12·2/2…, 클라우드 포레스트 1/19·2/23…) 환불 불가</li>
                 </ul>
               </td>
             </tr>
@@ -1299,6 +1426,14 @@
                   <li>예약 없이 바로 입장(트립닷컴 16:00 전·17:00 후 모두 예약 불필요)</li>
                 </ul>
               </td>
+              <td>
+                <ul class="plain catch">
+                  <li>16:00 이전은 마이리얼 32,367원~ / 17:00 이후(야경)는 클룩 36,700원~ 필요</li>
+                  <li>2027-01-06~7월 말 타워 3 로비 공사 — 타워 1 옆 외부 보행로 이용</li>
+                  <li>비·번개로 폐쇄돼도 환불 불가 · 1회 입장·재입장 불가</li>
+                  <li>클룩 페이지 최저가 12,300원은 팀랩·11,300원은 삼판보트(다른 상품)</li>
+                </ul>
+              </td>
             </tr>
             <!-- 4. 나이트 사파리 (만다이 야생동물 보호구역) -->
             <tr>
@@ -1377,6 +1512,14 @@
                   <li>트램 포함 지정일 티켓(트립닷컴 52,000원·KKday 52,489원)</li>
                   <li>후기·선택 수 1위(클룩 4.4·10.7K건·900K+)</li>
                   <li>크리처스 쇼·다국어 트램까지 한 번에(KKday 60,262원)</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>클룩 50,600원은 ‘예약 필수’ 옵션 — 당일 예약은 52,000원~</li>
+                  <li>크리처스 오브 더 나이트 쇼 좌석은 공연 2시간 전 만다이 포털 예약</li>
+                  <li>입장 19:15~21:45(마지막 23:15) · 지각 시 입장 제한 가능</li>
+                  <li>마이리얼트립 56,798원~은 신규 상품(후기 없음)</li>
                 </ul>
               </td>
             </tr>
