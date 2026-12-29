@@ -119,6 +119,14 @@
         "@type": "Answer",
         "text": "이 글의 쿠팡 비교표는 2026년 12월 26일 06:40 기준이고, 네이버 가격은 판매처(네이버 쇼핑커넥트)와 기준일(2026년 12월 29일)을 따로 둔 ‘04. 네이버 최저가’ 블록에 분리해 적었습니다. 네이버에서 같은 모델을 확인한 것은 2종입니다. 한일전기 HEF-101MINI는 1+1 구성 109,800원으로 쿠팡 단품(54,900원)과 구성이 다르며 단품 환산 54,900원입니다. 루메나 WARMER POT PRO는 어반 그레이(쿠팡 표의 STONEGRAY 해당) 79,000원으로, 쿠팡 STONEGRAY 68,990원(12월 26일 기준)보다 10,010원 비쌉니다. 홈플래닛 DQ2133R과 한경희 PTC-2280AY는 네이버에서 동일 모델을 찾지 못해 제외했습니다. 네이버 링크의 배송비·쿠폰·재고는 확인하지 못했고 가격은 변동될 수 있습니다."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "원룸·책상·침실에는 어떤 온풍기를 골라야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "쓰는 곳으로 고르면 됩니다. 원룸·거실 보조난방에는 3만 원대에 리모컨·최대 7시간 타이머·좌우 회전을 갖춘 홈플래닛 DQ2133R(34,990원)이 맞지만 소음 응답 최다가 ‘보통’(40%)이라 침실 밤새 사용은 신중해야 합니다. 책상 밑·현관·1~2평 한 자리만 데운다면 1단 500W·2단 1,000W 미니형 한일전기 HEF-101MINI(54,900원)가 맞고 리모컨·타이머는 없습니다. 5평 이하 서재·침실에서 500W 저전력과 전도·과열·자동 전원 차단을 원하면 루메나 WARMER POT PRO(68,990원·리모컨 없음·회전 없음)가, 거실·침실에서 오래 켜 둘 저소음을 원하면 한경희 PTC-2280AY(99,000원·소음 만족 81%·1단 1,200W)가 맞습니다. 기준일은 2026년 12월 26일 06:40 쿠팡 기준입니다."
+      }
     }
   ]
 }
@@ -166,7 +174,7 @@
   },
   "inLanguage": "ko",
   "datePublished": "2026-12-26T06:40:00+09:00",
-  "dateModified": "2026-12-26T06:40:00+09:00",
+  "dateModified": "2026-12-29",
   "author": {
     "@type": "Organization",
     "name": "비교 가이드 (A2A Labs)",
@@ -789,11 +797,38 @@
     }
   </style>
   <style>
-    /* 온풍기 비교표: 6열 구성에서 스펙·특징 열이 좁아지지 않도록 최소 폭 확보 */
-    #compare table { min-width: 1030px; }
+    /* 온풍기 비교표: 7열(구매 전 함정·주의 열 추가) 구성에서 열이 좁아지지 않도록 최소 폭 확보 */
+    #compare table { min-width: 1180px; }
     #compare th:nth-child(2), #compare td:nth-child(2) { min-width: 158px; }
     #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 190px; }
     #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 190px; }
+    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 235px; }
+    /* 넓은 화면(≥1220px)에서는 7열 비교표가 가로 스크롤 없이 한 번에 보이도록 비교표 래퍼를 살짝 넓힙니다 */
+    @media (max-width: 1219px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1220px) {
+      #compare .table-wrap { width: min(1240px, calc(100vw - 40px)); margin-left: calc(50% - min(1240px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 680px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 1100px) { .qa-situations { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .qa-situations { grid-template-columns: 1fr; } }
     /* 4종 비교에 맞춰 1픽 카드 4열 배치 (921px 미만은 템플릿의 2열·1열 규칙 유지) */
     @media (min-width: 921px) { .picks { grid-template-columns: repeat(4, 1fr); } }
     /* 확인 범위 박스 안 목록 */
@@ -898,8 +933,86 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 어떤 온풍기를 사야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">원룸·거실 보조, 책상·현관 미니, 서재·침실 500W, 저소음 거실 — 쓰는 곳부터 고르세요. 가격은 2026년 12월 26일 06:40 쿠팡 기준입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-26 06:40 가격 기준</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">원룸 · 거실 보조 (3만원대)</span>
+            <p class="qa-pick"><strong>홈플래닛 DQ2133R</strong> <span class="qa-price">34,990원</span></p>
+            <p>2,000W 강·약 2단·리모컨·최대 7시간 타이머·좌우 회전. ★4.5·리뷰 7,341건으로 4종 중 최다.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 소음 응답 최다가 ‘보통’ 40%라 침실 밤새 사용은 신중 · 고시 소비전력은 ‘컨텐츠 참조’ 표기 · 위아래 각도 조절 없음(타워형).</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">책상 · 현관 (1,000W 미니)</span>
+            <p class="qa-pick"><strong>한일전기 HEF-101MINI</strong> <span class="qa-price">54,900원</span></p>
+            <p>1단 500W·2단 1,000W·160×225×110mm·좌우 회전·2년 보증. ★4.5·리뷰 1,681건.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 리모컨·타이머 없음(다이얼 조작) · 방수 등급 표기 없음(욕실 안 비권장) · 무게 미표기 · 1~2평 한 자리용.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">서재 · 침실 (500W 저전력)</span>
+            <p class="qa-pick"><strong>루메나 WARMER POT PRO</strong> <span class="qa-price">68,990원</span></p>
+            <p>1단 500W·2단 1,500W·1.6kg·타이머 2·4·8시간·전도·과열·자동 전원 차단. ★4.5·리뷰 1,143건.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 리모컨 없음·좌우 회전 없음(상하 0~90°만) · 품질보증 1년 · 제조사 표기가 판매처마다 다름.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">거실 · 침실 (저소음 장시간)</span>
+            <p class="qa-pick"><strong>한경희 PTC-2280AY</strong> <span class="qa-price">99,000원</span></p>
+            <p>1단 1,200W·2단 2,000W·리모컨·최대 8시간 타이머·좌우 회전. 소음 만족 응답 81%. ★4.5·리뷰 2,620건.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 크기·무게·출시월 고시 미표기 · 접지 단자 없는 플러그(판매자 답변) · 12/25 21:44 추적 129,000원 → 12/26 99,000원.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">온풍기 4종 핵심 수치 — 2026년 12월 26일 06:40 쿠팡 기준 (배송비 포함 실구매가)</caption>
+            <thead>
+              <tr>
+                <th scope="col">모델</th>
+                <th scope="col">소비전력</th>
+                <th scope="col">리모컨 · 타이머 · 회전</th>
+                <th scope="col">가격<br><span class="th-sub">2026-12-26 기준</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">홈플래닛 DQ2133R</th>
+                <td>2,000W 강·약 2단</td>
+                <td>리모컨 · 최대 7시간 · 좌우 회전</td>
+                <td><span class="price-main">34,990원</span></td>
+              </tr>
+              <tr>
+                <th scope="row">한일전기 HEF-101MINI</th>
+                <td>1단 500W / 2단 1,000W</td>
+                <td>리모컨·타이머 없음(다이얼) · 좌우 회전</td>
+                <td><span class="price-main">54,900원</span></td>
+              </tr>
+              <tr>
+                <th scope="row">루메나 WARMER POT PRO</th>
+                <td>1단 500W / 2단 1,500W</td>
+                <td>리모컨 없음 · 타이머 2·4·8시간 · 회전 없음(상하 0~90°)</td>
+                <td><span class="price-main">68,990원</span></td>
+              </tr>
+              <tr>
+                <th scope="row">한경희 PTC-2280AY</th>
+                <td>1단 1,200W / 2단 2,000W</td>
+                <td>리모컨 · 최대 8시간 · 좌우 회전</td>
+                <td><span class="price-main">99,000원</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 쿠팡 배송비 포함 실구매가 · 2026년 12월 26일 06:40 기준이며, 정가 할인율과 쿠폰·와우·카드 할인은 조건부로 달라집니다.
+          쿠팡 상품 상세페이지 개별 접속은 차단돼 상세 구성품·색상별 재고는 미확인이고, 소음 dB 수치·실측 사용면적은 미표기(직접 실측 안 함)입니다.
+          홈플래닛 DQ2133R의 고시 소비전력은 ‘컨텐츠 참조’ 표기이고, 한경희 PTC-2280AY의 크기·무게·출시월은 고시 미표기, 한일전기 HEF-101MINI의 무게는 표기 미확인입니다.
+          네이버 최저가(2026-12-29 기준)는 <a href="#naver-best">04. 네이버 최저가</a>에 판매처를 나눠 따로 적었습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -998,7 +1111,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 내용을 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 기준 온풍기 4종 비교표 (쿠팡 실구매가·평점·리뷰 수·소비전력·풍량·리모컨·안전장치·추천 대상)</caption>
+          <caption>2026년 12월 기준 온풍기 4종 비교표 (쿠팡 실구매가·평점·리뷰 수·소비전력·풍량·리모컨·안전장치·추천 대상·구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">제품명</th>
@@ -1006,6 +1119,7 @@
               <th scope="col">평점 / 리뷰 수<br><span class="th-sub">쿠팡 판매 페이지 12/26</span></th>
               <th scope="col">소비전력 · 풍량 · 조작</th>
               <th scope="col">특징 · 안전 · 추천 대상</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
               <th scope="col">최저가 보러가기</th>
             </tr>
           </thead>
@@ -1038,6 +1152,13 @@
                   <li>안전망·전도 자동 차단·과열 차단 · KC HU07772-21025</li>
                   <li>소음 ‘보통’ 40% · 이동 편의 73% · 위아래 각도 고정</li>
                   <li>추천: 원룸·거실 보조, 리모컨, 3만 원대</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>소음 응답 최다 ‘보통’ 40% — 침실에서 밤새 사용 신중</li>
+                  <li>고시 소비전력 ‘컨텐츠 참조’ 표기(2,000W는 판매 페이지 표기)</li>
+                  <li>위아래 각도 조절 없음(타워형)</li>
                 </ul>
               </td>
               <td>
@@ -1075,6 +1196,13 @@
                 </ul>
               </td>
               <td>
+                <ul class="plain catch">
+                  <li>리모컨·타이머 없음(다이얼 조작)</li>
+                  <li>방수 등급 표기 없음 — 욕실 안 사용 비권장</li>
+                  <li>1~2평 한 자리용 · 무게 미표기</li>
+                </ul>
+              </td>
+              <td>
                 <a class="cta-sm" href="https://link.coupang.com/a/jMz2ORod8S" data-product="한일전기_HEF101MINI" target="_blank" rel="sponsored noopener noreferrer" aria-label="한일전기 HEF-101MINI 최저가 보러가기">최저가 보러가기</a>
               </td>
             </tr>
@@ -1109,6 +1237,13 @@
                 </ul>
               </td>
               <td>
+                <ul class="plain catch">
+                  <li>리모컨 없음 · 좌우 회전 없음(상하 0~90°만)</li>
+                  <li>품질보증 1년 · 제조사 표기 판매처마다 다름</li>
+                  <li>제휴몰 30일 최저 69,000~79,000원 · 냄새·초기 불량 후기(표본 한계)</li>
+                </ul>
+              </td>
+              <td>
                 <a class="cta-sm" href="https://link.coupang.com/a/jMz5aj6gVg" data-product="루메나_WARMERPOTPRO" target="_blank" rel="sponsored noopener noreferrer" aria-label="루메나 WARMER POT PRO 최저가 보러가기">최저가 보러가기</a>
               </td>
             </tr>
@@ -1140,6 +1275,13 @@
                   <li>3초 발열·AI 온도조절 표기 · KC HU072876-23020A</li>
                   <li>소음 만족 81% · 접지 단자 없는 플러그(판매자 답변)</li>
                   <li>추천: 거실·침실 저소음, 장시간 사용</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>크기·무게·출시월 고시 미표기</li>
+                  <li>접지 단자 없는 플러그(판매자 답변) — 접지 콘센트 권장</li>
+                  <li>12/25 21:44 추적 129,000원 → 12/26 99,000원 · 낮은 별점 후기 약한 난방감 7건·고장/A/S 4건·딱딱 소리 4건</li>
                 </ul>
               </td>
               <td>
@@ -1445,6 +1587,11 @@
         <article class="qa">
           <h3><span class="q-mark" aria-hidden="true">Q.</span><span>네이버 최저가(쇼핑커넥트) 가격은 쿠팡 가격과 무엇이 다른가요?</span></h3>
           <p>이 글의 쿠팡 비교표는 2026년 12월 26일 06:40 기준이고, 네이버 가격은 판매처(네이버 쇼핑커넥트)와 기준일(2026년 12월 29일)을 따로 둔 ‘04. 네이버 최저가’ 블록에 분리해 적었습니다. 네이버에서 같은 모델을 확인한 것은 2종입니다. 한일전기 HEF-101MINI는 1+1 구성 109,800원으로 쿠팡 단품(54,900원)과 구성이 다르며 단품 환산 54,900원입니다. 루메나 WARMER POT PRO는 어반 그레이(쿠팡 표의 STONEGRAY 해당) 79,000원으로, 쿠팡 STONEGRAY 68,990원(12월 26일 기준)보다 10,010원 비쌉니다. 홈플래닛 DQ2133R과 한경희 PTC-2280AY는 네이버에서 동일 모델을 찾지 못해 제외했습니다. 네이버 링크의 배송비·쿠폰·재고는 확인하지 못했고 가격은 변동될 수 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>원룸·책상·침실에는 어떤 온풍기를 골라야 하나요?</span></h3>
+          <p>쓰는 곳으로 고르면 됩니다. 원룸·거실 보조난방에는 3만 원대에 리모컨·최대 7시간 타이머·좌우 회전을 갖춘 홈플래닛 DQ2133R(34,990원)이 맞지만 소음 응답 최다가 ‘보통’(40%)이라 침실 밤새 사용은 신중해야 합니다. 책상 밑·현관·1~2평 한 자리만 데운다면 1단 500W·2단 1,000W 미니형 한일전기 HEF-101MINI(54,900원)가 맞고 리모컨·타이머는 없습니다. 5평 이하 서재·침실에서 500W 저전력과 전도·과열·자동 전원 차단을 원하면 루메나 WARMER POT PRO(68,990원·리모컨 없음·회전 없음)가, 거실·침실에서 오래 켜 둘 저소음을 원하면 한경희 PTC-2280AY(99,000원·소음 만족 81%·1단 1,200W)가 맞습니다. 기준일은 2026년 12월 26일 06:40 쿠팡 기준입니다.</p>
         </article>
       </div>
     </section>

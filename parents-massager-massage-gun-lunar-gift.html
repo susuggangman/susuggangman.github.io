@@ -120,6 +120,14 @@
         "@type": "Answer",
         "text": "이 글의 쿠팡 비교표는 2026년 12월 28일 06시 30분 기준이고, 네이버 가격은 판매처(네이버 쇼핑커넥트)와 기준일(2026년 12월 29일)을 따로 둔 ‘04. 네이버 최저가’ 블록에 분리해 적었습니다. 네이버에서 같은 모델을 확인한 것은 풀리오 종아리 마사지기 V3 선물세트 1종으로 169,000원입니다. 이 페이지의 쿠팡 비교표는 단품(113,990원) 기준이라 선물세트와 구성이 다르며 단품 가격과 직접 비교하지 않았습니다. 홈플래닛 LC-001·릴렉스파 J230·제스파 ZP2425는 네이버에서 동일 모델을 찾지 못해 제외했습니다. 네이버 링크의 배송비·쿠폰·재고는 확인하지 못했고 가격은 변동될 수 있습니다."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "부모님 사용 부위별로 어떤 안마기·마사지건을 골라야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "목·어깨가 결리는 부모님께는 릴렉스파 목어깨 마사지기 3D텐션 J230(38,930원·온열·3D 지압·약 1.3kg)이, 오래 서서 다리가 붓는 부모님께는 풀리오 종아리 마사지기 V3(113,990원·공기압 5모드·5단계·한 쌍 1,250g)가 맞습니다. 가족이 함께 허리·허벅지 같은 큰 근육에 쓰려면 제스파 바디코어 ZP2425(105,000원·10mm 진폭·20단계·약 1kg)가, 어르신이 혼자 가볍게 쓰거나 1만원대 선물을 찾으면 430g 홈플래닛 미니 마사지건 LC-001(11,890원·6단계·헤드 4종·15분 자동 정지)이 맞습니다. 1.3kg·1kg·한 쌍 1,250g 제품은 기대어 쓰는 용도이고, 마사지건은 목 앞쪽·척추 뼈·상처에 쓰지 말아야 합니다. 기준일은 2026년 12월 28일 06:30 쿠팡 기준입니다."
+      }
     }
   ]
 }
@@ -167,7 +175,7 @@
   },
   "inLanguage": "ko",
   "datePublished": "2026-12-28T06:30:00+09:00",
-  "dateModified": "2026-12-28T06:30:00+09:00",
+  "dateModified": "2026-12-29",
   "author": {
     "@type": "Organization",
     "name": "A2A Labs 비교 가이드",
@@ -804,11 +812,38 @@
     .basis-box p { margin: 0; }
     .basis-box .basis-line { font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
     .basis-box .basis-disclosure { margin-top: 6px; font-size: .84rem; color: var(--muted); }
-    /* 안마기·마사지건 비교표: 6열 구성에서 스펙·특징 열이 좁아지지 않도록 최소 폭 확보 */
-    #compare table { min-width: 1030px; }
+    /* 안마기·마사지건 비교표: 7열(구매 전 함정·주의 열 추가) 구성에서 열이 좁아지지 않도록 최소 폭 확보 */
+    #compare table { min-width: 1180px; }
     #compare th:nth-child(2), #compare td:nth-child(2) { min-width: 158px; }
     #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 200px; }
     #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 190px; }
+    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 235px; }
+    /* 넓은 화면(≥1220px)에서는 7열 비교표가 가로 스크롤 없이 한 번에 보이도록 비교표 래퍼를 살짝 넓힙니다 */
+    @media (max-width: 1219px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1220px) {
+      #compare .table-wrap { width: min(1240px, calc(100vw - 40px)); margin-left: calc(50% - min(1240px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 720px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 1100px) { .qa-situations { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .qa-situations { grid-template-columns: 1fr; } }
     /* 4종 비교에 맞춰 1픽 카드 4열 배치 (921px 미만은 템플릿의 2열·1열 규칙 유지) */
     @media (min-width: 921px) { .picks { grid-template-columns: repeat(4, 1fr); } }
     /* 확인 범위 박스 안 목록 */
@@ -915,8 +950,91 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 가격대·용도별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 부모님께 어떤 안마기·마사지건을 사야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">1만원대 가성비, 3만원대 목어깨, 10만원대 프리미엄 마사지건, 10만원대 종아리 — 사용 부위와 무게부터 고르세요. 가격은 2026년 12월 28일 06:30 쿠팡 기준입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-28 06:30 가격 기준</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">1만원대 · 가벼운 미니</span>
+            <p class="qa-pick"><strong>홈플래닛 LC-001</strong> <span class="qa-price">11,890원</span></p>
+            <p>430g·6단계(2,100~3,300rpm 표기)·헤드 4종·15분 자동 정지. ★4.5·리뷰 11,211건.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 진폭(mm)·보증기간 미표기 · 강하게 누르면 모터 스톨 · C to C 케이블 충전 불가(어댑터 미포함).</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">목 · 어깨 (온열 지압)</span>
+            <p class="qa-pick"><strong>릴렉스파 J230</strong> <span class="qa-price">38,930원</span></p>
+            <p>3D텐션 회전 지압·온열·강도 3단계·10분 자동 종료·구매일부터 100일 무상교환. ★4.5·리뷰 5,572건.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 약 1.3kg으로 무거워 기대어 사용 · 인조가죽 커버 분리 세탁 불가 · 충전 중 사용 불가.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">큰 근육 · 전신 (가족 공용)</span>
+            <p class="qa-pick"><strong>제스파 ZP2425</strong> <span class="qa-price">105,000원</span></p>
+            <p>10mm 진폭·최대 3,300rpm·20단계·헤드 8종·최대 5시간. ★4.7·리뷰 9,089건.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 약 1kg·굵은 손잡이(고령·손이 작은 분 부담) · 3주 평균 96,047원보다 9% 높음(12/26 +6,000원) · 최고 단계 소음.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">다리 · 종아리 (붓기)</span>
+            <p class="qa-pick"><strong>풀리오 V3</strong> <span class="qa-price">113,990원</span></p>
+            <p>공기압 3중 에어셀·5모드·5단계·최대 220분·5,000mAh. ★5·리뷰 3,661건.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 현행 P006 신형은 온열 없음 · 한 쌍 1,250g으로 무거움 · 맨살 사용 금지(긴 바지 위 1단계부터).</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">부모님 안마기·마사지건 4종 핵심 수치 — 2026년 12월 28일 06:30 쿠팡 기준 (배송비 포함 실구매가)</caption>
+            <thead>
+              <tr>
+                <th scope="col">모델</th>
+                <th scope="col">무게</th>
+                <th scope="col">강도 · 모드</th>
+                <th scope="col">온열 · 자동 종료</th>
+                <th scope="col">가격<br><span class="th-sub">2026-12-28 기준</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">홈플래닛 LC-001</th>
+                <td>430g</td>
+                <td>6단계(2,100~3,300rpm 표기) · 헤드 4종</td>
+                <td>온열 없음 · 15분 자동 정지</td>
+                <td><span class="price-main">11,890원</span></td>
+              </tr>
+              <tr>
+                <th scope="row">릴렉스파 J230</th>
+                <td>약 1.3kg</td>
+                <td>3D 회전 지압 · 강도 3단계</td>
+                <td>온열 · 10분 자동 종료</td>
+                <td><span class="price-main">38,930원</span></td>
+              </tr>
+              <tr>
+                <th scope="row">제스파 ZP2425</th>
+                <td>약 1kg</td>
+                <td>10mm 진폭 · 20단계 · 헤드 8종</td>
+                <td>온열 없음 · 자동 종료 표기 없음</td>
+                <td><span class="price-main">105,000원</span></td>
+              </tr>
+              <tr>
+                <th scope="row">풀리오 V3</th>
+                <td>한 쌍 1,250g(한쪽 약 625g)</td>
+                <td>공기압 5모드 · 5단계</td>
+                <td>온열 없음(현행 P006) · 타이머 10~30분</td>
+                <td><span class="price-main">113,990원</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 가격은 쿠팡 배송비 포함 실구매가 · 2026년 12월 28일 06:30 기준이고 쿠폰·와우회원가(릴렉스파 12/21 35,760원)·카드 할인은 조건부입니다.
+          쿠팡 상품 상세페이지 개별 접속은 차단돼 상세 이미지·옵션별 재고·제조일은 미확인이며, 릴렉스파 J230의 무게(약 1.3kg)는 제조사 고시가 아닌 기사·후기 정리값입니다.
+          안마기는 의료기기가 아니고, 이 페이지의 제스파 ZP2425 링크 1종은 제휴 링크가 아닌 일반 직링크(비제휴)입니다.
+          네이버 최저가(2026-12-29 기준)의 풀리오 V3 선물세트 169,000원은 쿠팡 단품(113,990원)과 구성이 달라 직접 비교하지 않았습니다 — <a href="#naver-best">04. 네이버 최저가</a>.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -1028,7 +1146,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 내용을 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 기준 부모님 안마기·마사지건 설 선물 4종 비교표 (가격대·실구매가·평점·리뷰 수·유형·구성·추천 대상)</caption>
+          <caption>2026년 12월 기준 부모님 안마기·마사지건 설 선물 4종 비교표 (가격대·실구매가·평점·리뷰 수·유형·구성·추천 대상·구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">제품명</th>
@@ -1036,6 +1154,7 @@
               <th scope="col">평점 / 리뷰 수<br><span class="th-sub">쿠팡 판매 페이지 12/28</span></th>
               <th scope="col">유형 · 구성 · 핵심 스펙</th>
               <th scope="col">특징 · 추천 대상</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
               <th scope="col">최저가 보러가기</th>
             </tr>
           </thead>
@@ -1068,6 +1187,13 @@
                   <li>최대 595원 적립 · 1만원대 가성비 · 가볍고 혼자 손이 잘 닿음</li>
                   <li>강하게 누르면 모터 정지 · 두꺼운 근육엔 약함 · 소음 있음</li>
                   <li>추천: 마사지건 입문, 1만원대 선물</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>진폭(mm)·보증기간 미표기 · 강하게 누르면 모터 스톨</li>
+                  <li>두꺼운 근육엔 약함 · 소음 있음 · 헤드 오염·배터리 불량 후기 일부</li>
+                  <li>USB-A to C 충전(어댑터 미포함, C to C 케이블 충전 불가)</li>
                 </ul>
               </td>
               <td>
@@ -1105,6 +1231,13 @@
                 </ul>
               </td>
               <td>
+                <ul class="plain catch">
+                  <li>약 1.3kg으로 무거움(기대어 사용) · 어깨가 마르면 강하게 느낄 수 있음</li>
+                  <li>인조가죽 커버 분리 세탁 불가 · 충전 중 사용 불가</li>
+                  <li>그레이 옵션 일시품절 이력(12/21) · 의료기기 아님</li>
+                </ul>
+              </td>
+              <td>
                 <a class="cta-sm" href="https://link.coupang.com/a/jQraJv5RcW" data-product="릴렉스파_목어깨마사지기_J230" target="_blank" rel="nofollow sponsored noopener" aria-label="릴렉스파 목어깨 마사지기 3D텐션 J230 최저가 보러가기">최저가 보러가기 <span aria-hidden="true">→</span></a>
               </td>
             </tr>
@@ -1139,6 +1272,13 @@
                 </ul>
               </td>
               <td>
+                <ul class="plain catch">
+                  <li>약 1kg·굵은 손잡이(고령·손이 작은 분 부담)</li>
+                  <li>3주 평균 96,047원보다 9% 높음(12/26 +6,000원) · 역대 최저 89,000원(11/30)</li>
+                  <li>최고 단계 소음 · 일부 새 제품·구성품 누락 후기 · 목 앞쪽·척추·뼈 사용 금지</li>
+                </ul>
+              </td>
+              <td>
                 <a class="cta-sm" href="https://www.coupang.com/vp/products/1200621912" data-product="제스파_바디코어_ZP2425" target="_blank" rel="nofollow noopener" aria-label="제스파 바디코어 전신 마사지건 ZP2425 최저가 보러가기">최저가 보러가기 <span aria-hidden="true">→</span></a>
               </td>
             </tr>
@@ -1170,6 +1310,13 @@
                   <li>최대 5,700원 적립 · 3주 평균 119,684원보다 4% 저렴(12/21 최저 113,000원) · 공기압 5모드·5단계</li>
                   <li>한 쌍 1,250g으로 무거움 · 맨살 사용 금지 · 강한 압박 후기</li>
                   <li>추천: 오래 서 있는 분, 다리 붓는 부모님</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>현행 P006 신형은 온열 없음(구성·생산 시기별 표기 차이)</li>
+                  <li>한 쌍 1,250g으로 무거움(기대어 사용)</li>
+                  <li>맨살 사용 금지·긴 바지 위 1단계부터 · 강한 압박 통증 후기</li>
                 </ul>
               </td>
               <td>
@@ -1451,6 +1598,11 @@
         <article class="qa">
           <h3><span class="q-mark" aria-hidden="true">Q.</span><span>네이버 최저가(쇼핑커넥트) 가격은 쿠팡 가격과 무엇이 다른가요?</span></h3>
           <p>이 글의 쿠팡 비교표는 2026년 12월 28일 06시 30분 기준이고, 네이버 가격은 판매처(네이버 쇼핑커넥트)와 기준일(2026년 12월 29일)을 따로 둔 ‘04. 네이버 최저가’ 블록에 분리해 적었습니다. 네이버에서 같은 모델을 확인한 것은 풀리오 종아리 마사지기 V3 선물세트 1종으로 169,000원입니다. 이 페이지의 쿠팡 비교표는 단품(113,990원) 기준이라 선물세트와 구성이 다르며 단품 가격과 직접 비교하지 않았습니다. 홈플래닛 LC-001·릴렉스파 J230·제스파 ZP2425는 네이버에서 동일 모델을 찾지 못해 제외했습니다. 네이버 링크의 배송비·쿠폰·재고는 확인하지 못했고 가격은 변동될 수 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>부모님 사용 부위별로 어떤 안마기·마사지건을 골라야 하나요?</span></h3>
+          <p>목·어깨가 결리는 부모님께는 릴렉스파 목어깨 마사지기 3D텐션 J230(38,930원·온열·3D 지압·약 1.3kg)이, 오래 서서 다리가 붓는 부모님께는 풀리오 종아리 마사지기 V3(113,990원·공기압 5모드·5단계·한 쌍 1,250g)가 맞습니다. 가족이 함께 허리·허벅지 같은 큰 근육에 쓰려면 제스파 바디코어 ZP2425(105,000원·10mm 진폭·20단계·약 1kg)가, 어르신이 혼자 가볍게 쓰거나 1만원대 선물을 찾으면 430g 홈플래닛 미니 마사지건 LC-001(11,890원·6단계·헤드 4종·15분 자동 정지)이 맞습니다. 1.3kg·1kg·한 쌍 1,250g 제품은 기대어 쓰는 용도이고, 마사지건은 목 앞쪽·척추 뼈·상처에 쓰지 말아야 합니다. 기준일은 2026년 12월 28일 06:30 쿠팡 기준입니다.</p>
         </article>
       </div>
     </section>
