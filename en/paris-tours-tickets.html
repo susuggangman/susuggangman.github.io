@@ -188,7 +188,7 @@
   "url": "https://a2alabs.dev/en/paris-tours-tickets.html",
   "inLanguage": "en",
   "datePublished": "2026-12-27",
-  "dateModified": "2026-12-27",
+  "dateModified": "2026-12-29",
   "author": {
     "@type": "Organization",
     "name": "A2A Labs Comparison Guide",
@@ -846,14 +846,37 @@
     }
   </style>
   <style>
-    /* 4-platform comparison table: keep a minimum width for seller columns in the 7-column layout */
-    #compare table { min-width: 1700px; }
+    /* 4-platform comparison table: keep a minimum width for seller columns in the 8-column layout (Trap / Catch column added after the 4 platform columns) */
+    #compare table { min-width: 1970px; }
     #compare th:nth-child(2), #compare td:nth-child(2),
     #compare th:nth-child(3), #compare td:nth-child(3),
     #compare th:nth-child(4), #compare td:nth-child(4),
     #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 250px; }
     #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 270px; }
-    #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 210px; }
+    #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 270px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 210px; }
+    #compare td.trap-cell { background: #fffaf2; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+
+    /* Quick Answer — which platform to book for each Paris pick (top of section 01) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 195px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 215px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
     /* 4-pick cards in 4 columns for this page (below 921px the template's 2-column and 1-column rules apply) */
     @media (min-width: 921px) { .picks { grid-template-columns: repeat(4, 1fr); } }
   </style>
@@ -932,8 +955,65 @@
 
     <!-- 01. TL;DR + picks -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> At a Glance — Best Pick for Each Situation</h2>
-      <p class="section-lead">Short on time? This block is enough to choose. Prices are the lowest listed adult price in USD on each platform's English page for 1 adult; where a platform splits prices by residency we use the non-EU/EEA rate and say so.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which platform has the cheapest ticket for each of the 4 Paris picks? — Quick Answer</h2>
+      <p class="section-lead">Match each pick to the platform first — guided vs ticket-only, stairs vs elevator, EU vs non-EU residency, afternoon entry, open-date vs fixed-date — then read the full terms below.</p>
+      <!-- Quick Answer: situation-based pick + Trap / Catch, before the long TL;DR -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by trip priority">
+        <p class="qa-label">QUICK ANSWER · WHICH PLATFORM TO BOOK FOR EACH PARIS PICK · CHECKED 27 DECEMBER 2026 · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — the lowest listed platform for each of the 4 Paris picks (USD, 1 adult ticket, non-EU/EEA resident rate where split; option types differ — see Trap / Catch)</caption>
+            <thead>
+              <tr>
+                <th scope="col">What you want to book</th>
+                <th scope="col">Pick (platform · option)</th>
+                <th scope="col">Price<br><span class="th-sub">USD adult · lowest listed</span></th>
+                <th scope="col">What you get<br><span class="th-sub">Option · key detail</span></th>
+                <th scope="col">Trap / Catch<br><span class="th-sub">What the “from” price hides</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Louvre Museum — Timed-Entry Ticket</th>
+                <td><strong>Trip.com</strong><br>Ticket + Fast Access to Mona Lisa Gallery · 15% off</td>
+                <td><span class="price-main">$44.65</span></td>
+                <td>Book now for today · must meet with group to use · conditional cancellation · 3K+ booked</td>
+                <td class="qa-trap">Trip.com's $44.65 must be used with a group and its cancellation is conditional; that page's $41.82 “from” price is a Big Bus hop-on hop-off pass, not a Louvre ticket; KKday's $46.37 is ticket only (no cancellation, booking starts 3 Jan 2027); Tiqets' $80.42 is a guided tour</td>
+              </tr>
+              <tr>
+                <th scope="row">Eiffel Tower — 2nd Floor or Summit</th>
+                <td><strong>Trip.com</strong><br>2nd-Floor Via Stairs + 2nd-Floor Guided Tour in English</td>
+                <td><span class="price-main">$23.42</span></td>
+                <td>5% off · immediate access · must meet with group to use · 100+ booked</td>
+                <td class="qa-trap">$23.42 is by stairs only and non-refundable — by elevator it is Klook $32.15 (guided) or Tiqets $32.17; KKday's $24.63 is stairs entry with no cancellation; summit by lift runs $52.55 (Klook) to $106.03 (KKday), and Tiqets sells summit separately</td>
+              </tr>
+              <tr>
+                <th scope="row">Palace of Versailles — Passport (Palace + Gardens + Trianon)</th>
+                <td><strong>Trip.com</strong><br>Afternoon Entry Passport (Low Season) · Adult (Non EEA Residents)</td>
+                <td><span class="price-main">$14.48</span></td>
+                <td>10% off from $16.09 · book now for 5 Jan · non-refundable · 1K+ booked</td>
+                <td class="qa-trap">$14.48 is an afternoon-entry, low-season, non-EEA passport and non-refundable; the standard 1-Day Passport (non-EEA) is $26.05 on Trip.com; Klook's $16.09 headline is the EU resident price (non-EU: $19.29 late entrance · $21.45 all-access); KKday's $28.92 is non-EEA only with no cancellation</td>
+              </tr>
+              <tr>
+                <th scope="row">Seine River — 1-Hour Sightseeing Cruise</th>
+                <td><strong>Trip.com</strong><br>Bateaux-Mouches 1-Hour Cruise Ticket (Open Date) + Audio Guide</td>
+                <td><span class="price-main">$10.93</span></td>
+                <td>43% off from $19.30 · immediate access · valid until 24 Sep 2027 · 43K+ booked</td>
+                <td class="qa-trap">$10.93 is an open-date, non-refundable Bateaux-Mouches ticket; KKday's $10.71 headline is per person in a COUPLE DEAL for 2 adults — the single adult ticket is $13.92 with free cancellation until 2 days before; Klook's $18.25 has free cancellation 24 h before redemption</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          <strong>How to read this:</strong> prices are the lowest listed adult price in USD for 1 adult on each platform's English product page (Klook, Trip.com, KKday, Tiqets), checked on 27 December 2026 (14:06–14:21 KST). Where a platform splits prices by residency, the non-EU/EEA resident price is used and the EU headline is noted in Trap / Catch. Option types differ (guided vs ticket-only, stairs vs elevator) — match the ticket before comparing.
+          <strong>Not disclosed</strong> means the platform's page published no figure at check time (final checkout totals including taxes and fees; availability for your dates) — these remain unconfirmed in section 06.
+          <strong>Verification:</strong> we did not book a ticket or join a tour, and the experience was not field-tested — ratings and review counts are as displayed on each platform and are not directly comparable.
+          <strong>Links:</strong> the booking buttons on this page are affiliate links — if you book through them, A2A Labs Comparison Guide may earn a commission at no extra cost to you.
+        </p>
+      </div>
+
+
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · The short answer</p>
@@ -1026,10 +1106,10 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> The 4-Platform Comparison Table</h2>
       <p class="section-lead">Prices are the lowest listed adult price in USD for 1 adult on each platform's English product page, checked on 27 December 2026 (14:06–14:21 KST). The currency selector was switched to USD on Klook, Trip.com, KKday and Tiqets before reading. Where a platform splits prices by residency, the non-EU/EEA resident price is used and the EU headline noted.</p>
-      <p class="scroll-hint" aria-hidden="true">← Swipe the table sideways to see the Klook, Trip.com, KKday and Tiqets columns.</p>
+      <p class="scroll-hint" aria-hidden="true">← Swipe the table sideways to see the Klook, Trip.com, KKday and Tiqets columns plus the Trap / Catch column.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>Paris tours and attraction tickets — 4 picks compared across Klook, Trip.com, KKday and Tiqets, checked 27 December 2026 (USD, lowest listed adult price per platform; option types differ — see notes)</caption>
+          <caption>Paris tours and attraction tickets — 4 picks compared across Klook, Trip.com, KKday and Tiqets, checked 27 December 2026 (USD, lowest listed adult price per platform; option types differ — see notes) · Trap / Catch column flags guided vs ticket-only, stairs vs elevator, EU vs non-EU residency and refund terms</caption>
           <thead>
             <tr>
               <th scope="col">Product</th>
@@ -1037,6 +1117,7 @@
               <th scope="col">Trip.com<br><span class="th-sub">price · rating · cancellation</span></th>
               <th scope="col">KKday<br><span class="th-sub">price · rating · cancellation</span></th>
               <th scope="col">Tiqets<br><span class="th-sub">price · rating · cancellation</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">Option, residency &amp; refund catch</span></th>
               <th scope="col">What's included · not included · hours</th>
               <th scope="col">Best for</th>
             </tr>
@@ -1107,6 +1188,13 @@
                   </div>
                   <span class="cta-cell"><a class="cta-sm cta-sm--tiqets" href="https://tp.media/r?campaign_id=89&amp;marker=828803&amp;p=2074&amp;sub_id=en-paris-tours-tickets&amp;trs=623957&amp;u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fthings-to-do-in-paris-c66746%2Ftickets-for-louvre-museum-dedicated-entry-guided-evening-tour-p1130223%2F" data-product="louvre-museum" target="_blank" rel="sponsored noopener noreferrer" aria-label="Louvre Museum ticket — Tiqets, check price">Check Price</a></span>
                 </div>
+              </td>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Trip.com's $44.65 must be used with a group (“must meet with group to use”) and its cancellation is conditional</li>
+                  <li>That page's $41.82 “from” price is a Big Bus hop-on hop-off pass, not a Louvre ticket</li>
+                  <li>KKday's $46.37 is ticket only, no cancellation, booking starts 3 Jan 2027 (EU $35.33 is EU citizens/residents only); Tiqets $80.42 is a guided tour</li>
+                </ul>
               </td>
               <td>
                 <ul class="plain">
@@ -1193,6 +1281,13 @@
                   <span class="cta-cell"><a class="cta-sm cta-sm--tiqets" href="https://tp.media/r?campaign_id=89&amp;marker=828803&amp;p=2074&amp;sub_id=en-paris-tours-tickets&amp;trs=623957&amp;u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fthings-to-do-in-paris-c66746%2Ftickets-for-eiffel-tower-2nd-floor-access-tour-p1111387%2F" data-product="eiffel-tower" target="_blank" rel="sponsored noopener noreferrer" aria-label="Eiffel Tower 2nd floor or summit access — Tiqets, check price">Check Price</a></span>
                 </div>
               </td>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>$23.42 is by stairs only and non-refundable, and you must meet the group to use it; by elevator: Klook $32.15 (guided) or Tiqets $32.17</li>
+                  <li>KKday's $24.63 is stairs entry and has no cancellation; booking starts 27 Dec 2026</li>
+                  <li>Summit by lift: Klook $52.55 (guided) · Trip.com $84.91 · KKday $106.03; Tiqets sells summit as a separate product</li>
+                </ul>
+              </td>
               <td>
                 <ul class="plain">
                   <li>2nd floor by elevator: Klook $32.15 (guided, Group of 25), Tiqets $32.17 (guided, 1–2 h) · by stairs: Trip.com $23.42 (guided, English), KKday $24.63 (reserved entry via stairs)</li>
@@ -1276,6 +1371,13 @@
                   </div>
                   <span class="cta-cell"><a class="cta-sm cta-sm--tiqets" href="https://tp.media/r?campaign_id=89&amp;marker=828803&amp;p=2074&amp;sub_id=en-paris-tours-tickets&amp;trs=623957&amp;u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fversailles-attractions-c66594%2Ftickets-for-palace-of-versailles-access-all-areas-audio-guide-p974127%2F" data-product="palace-of-versailles" target="_blank" rel="sponsored noopener noreferrer" aria-label="Palace of Versailles Passport ticket — Tiqets, check price">Check Price</a></span>
                 </div>
+              </td>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>$14.48 is the Afternoon Entry Passport (Low Season), non-EEA rate, non-refundable, book now for 5 Jan — the standard 1-Day Passport (non-EEA) is $26.05 on Trip.com</li>
+                  <li>Klook's $16.09 EU headline is for EU residents only — non-EU visitors pay $19.29 (late entrance) or $21.45 (all-access)</li>
+                  <li>KKday's $28.92 is non-EEA only, no cancellation, booking starts 5 Jan 2027; Tiqets' $23.59 is nonrefundable — latecomers not admitted 30 min after the slot</li>
+                </ul>
               </td>
               <td>
                 <ul class="plain">
@@ -1361,6 +1463,13 @@
                   <span class="cta-cell"><a class="cta-sm cta-sm--tiqets" href="https://tp.media/r?campaign_id=89&amp;marker=828803&amp;p=2074&amp;sub_id=en-paris-tours-tickets&amp;trs=623957&amp;u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fthings-to-do-in-paris-c66746%2Ftickets-for-seine-river-cruise-by-bateaux-mouches-p982823%2F" data-product="seine-river-cruise" target="_blank" rel="sponsored noopener noreferrer" aria-label="Seine River 1-hour sightseeing cruise — Tiqets, check price">Check Price</a></span>
                 </div>
               </td>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>$10.93 is an open-date, non-refundable Bateaux-Mouches ticket valid until 24 Sep 2027 (immediate access)</li>
+                  <li>KKday's $10.71 headline is per person in a COUPLE DEAL for 2 adults (non-refundable) — the single adult ticket is $13.92, free cancellation until 2 days before</li>
+                  <li>Klook $18.25 has free cancellation 24 h before redemption; Tiqets $18.23 is Bateaux-Mouches (1 h 10 min), cancel until 23:59 the day before</li>
+                </ul>
+              </td>
               <td>
                 <ul class="plain">
                   <li>1-hour sightseeing cruise past the Eiffel Tower, Louvre, Musée d'Orsay, Notre-Dame and Pont Neuf; audio commentary included</li>
@@ -1381,6 +1490,7 @@
           </tbody>
         </table>
       </div>
+          <p class="table-note">The Trap / Catch column gathers each pick's catch at a glance; a figure marked “Not disclosed” there means the platform's page published no figure at check time (see section 06).</p>
     </section>
 
     <!-- 04. Details by product -->

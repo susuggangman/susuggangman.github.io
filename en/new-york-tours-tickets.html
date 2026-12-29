@@ -187,7 +187,7 @@
   "url": "https://a2alabs.dev/en/new-york-tours-tickets.html",
   "inLanguage": "en",
   "datePublished": "2026-12-28",
-  "dateModified": "2026-12-28",
+  "dateModified": "2026-12-29",
   "author": {
     "@type": "Organization",
     "name": "A2A Labs Comparison Guide",
@@ -845,14 +845,37 @@
     }
   </style>
   <style>
-    /* 4-platform comparison table: keep a minimum width for seller columns in the 7-column layout */
-    #compare table { min-width: 1700px; }
+    /* 4-platform comparison table: keep a minimum width for seller columns in the 8-column layout (Trap / Catch column added after the 4 platform columns) */
+    #compare table { min-width: 1970px; }
     #compare th:nth-child(2), #compare td:nth-child(2),
     #compare th:nth-child(3), #compare td:nth-child(3),
     #compare th:nth-child(4), #compare td:nth-child(4),
     #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 250px; }
     #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 270px; }
-    #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 210px; }
+    #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 270px; }
+    #compare th:nth-child(8), #compare td:nth-child(8) { min-width: 210px; }
+    #compare td.trap-cell { background: #fffaf2; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+
+    /* Quick Answer — which platform to book for each New York pick (top of section 01) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 195px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 215px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
     /* 4-pick cards in 4 columns for this page (below 921px the template's 2-column and 1-column rules apply) */
     @media (min-width: 921px) { .picks { grid-template-columns: repeat(4, 1fr); } }
   </style>
@@ -935,8 +958,65 @@
 
     <!-- 01. TL;DR + picks -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> At a Glance — Best Pick for Each Situation</h2>
-      <p class="section-lead">Short on time? This block is enough to choose. Prices are the lowest listed adult single-ticket price in USD on each platform's English page for 1 adult, for the standard entry tier; where a platform's cheapest listing is a different tier (a 102nd-floor combo, Express, Flex, Champagne or Sunset), a date-limited promotion, or a pass, we say so.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which platform has the cheapest ticket for each of the 4 New York picks? — Quick Answer</h2>
+      <p class="section-lead">Match each pick to the platform first — 86th or 102nd floor, timed or Flex, a promo rate, The Beam and SKYLIFT add-ons, or a pass instead of a single ticket — then read the full terms below.</p>
+      <!-- Quick Answer: situation-based pick + Trap / Catch, before the long TL;DR -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by trip priority">
+        <p class="qa-label">QUICK ANSWER · WHICH PLATFORM TO BOOK FOR EACH NEW YORK PICK · CHECKED 28 DECEMBER 2026 · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — the lowest listed single-ticket platform for each of the 4 New York picks (USD, 1 adult ticket; Go City is a pass, not a single ticket — see Trap / Catch)</caption>
+            <thead>
+              <tr>
+                <th scope="col">What you want to book</th>
+                <th scope="col">Pick (platform · option)</th>
+                <th scope="col">Price<br><span class="th-sub">USD adult · lowest listed</span></th>
+                <th scope="col">What you get<br><span class="th-sub">Option · key detail</span></th>
+                <th scope="col">Trap / Catch<br><span class="th-sub">What the “from” price hides</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Empire State Building — 86th Floor Observation Deck</th>
+                <td><strong>Klook</strong><br>86th Floor General Admission Ticket</td>
+                <td><span class="price-main">$45.09</span></td>
+                <td>Retail $50.09 · 86th floor + 2nd-floor museum · free cancellation 24 h before · ★ 4.8 (587 reviews)</td>
+                <td class="qa-trap">All three single-ticket lows are the 86th-floor standard entry — the 102nd-floor Top Deck is separate (Klook $64.70 · KKday $88.19 · Tiqets $89.82) and Express/Flex cost more (Klook Express $66.95); Tiqets' $50.08 is a from price — $54.44 for 28 Dec–3 Jan</td>
+              </tr>
+              <tr>
+                <th scope="row">Top of the Rock — Observation Deck</th>
+                <td><strong>Klook</strong><br>Top of the Rock Admission · Timed Admission</td>
+                <td><span class="price-main">$38.89</span></td>
+                <td>Retail $45.75 · indoor and outdoor decks · free cancellation 24 h before · ★ 4.7 (1.0K reviews)</td>
+                <td class="qa-trap">The Beam and SKYLIFT are add-ons ($58.39 each on Klook); Klook's “from $29.40” search card is the Rockefeller Center Tour — a guided tour, not the deck; KKday's $45.73 requires exchanging an e-voucher for a timed ticket at the box office</td>
+              </tr>
+              <tr>
+                <th scope="row">Edge — Immersive Observation Deck</th>
+                <td><strong>Tiqets</strong><br>Edge NYC: Entry Ticket · timed entry</td>
+                <td><span class="price-main">$43.12</span></td>
+                <td>10% promotion (regular from $47.91) · cancel until your selected timeslot · ★ 4.6 (2,559 reviews)</td>
+                <td class="qa-trap">The 10% promotion is the discounted price shown for today's date; regular price is from $47.91; KKday $47.91 is 14% off $55.53 with free cancellation up to 2 days; Flex ($81.66–$81.69), Priority/Express ($97.99) and Champagne ($59.00–$72.79) are separate tiers</td>
+              </tr>
+              <tr>
+                <th scope="row">One World Observatory — Entry Ticket</th>
+                <td><strong>Tiqets</strong><br>Entry Ticket · all 3 floors · SkyPod elevators</td>
+                <td><span class="price-main">$43.11</span></td>
+                <td>10% promotion (regular from $47.91; $43.11 from 1 Jan 2027) · cancel free until 24 h before · ★ 4.8 (3.2K reviews)</td>
+                <td class="qa-trap">Tiqets' $43.11 applies from 1 Jan 2027 — on 28 December it is $47, so Klook's $44.00 is cheapest today; KKday's $47.00 has no cancellation and booking starts 30 Dec; KKday's other listing “from $30.49” is the Late Saver Night Package (after 8 pm only)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          <strong>How to read this:</strong> prices in the Klook, KKday and Tiqets columns are the lowest listed adult single-ticket price in USD on each platform's English product page, checked on 28 December 2026 (14:09–14:26 KST; 05:09–05:26 UTC). Go City sells passes, not single tickets — the Go City column shows pass inclusion and a per-attraction reference only. Tiers (86th vs 102nd floor, timed vs Flex, promotion vs regular) change the price — match the ticket before comparing.
+          <strong>Not disclosed</strong> means the platform's page published no figure at check time (final checkout totals including taxes and fees; availability for your dates) — these remain unconfirmed in section 06.
+          <strong>Verification:</strong> we did not book a ticket or visit, and the experience was not field-tested — ratings and review counts are as displayed on each platform and are not directly comparable.
+          <strong>Links:</strong> the Klook, KKday and Tiqets booking buttons on this page are affiliate links; Go City links directly to its own site.
+        </p>
+      </div>
+
+
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · The short answer</p>
@@ -1031,10 +1111,10 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> The 4-Platform Comparison Table</h2>
       <p class="section-lead">Prices in the Klook, KKday and Tiqets columns are the lowest listed adult single-ticket price in USD for 1 adult on each platform's English product page, checked on 28 December 2026 (14:09–14:26 KST; 05:09–05:26 UTC). Each platform's currency was set to USD before reading. The Go City column is not a single-ticket price: Go City sells passes, so it shows pass inclusion and a per-attraction reference rate (4-choice Explorer Pass $149 → $37.25 per attraction), plus Go City's own single-ticket price for reference only.</p>
-      <p class="scroll-hint" aria-hidden="true">← Swipe the table sideways to see the Klook, KKday, Tiqets and Go City columns.</p>
+      <p class="scroll-hint" aria-hidden="true">← Swipe the table sideways to see the Klook, KKday, Tiqets and Go City columns plus the Trap / Catch column.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>New York observation decks — 4 picks compared across Klook, KKday and Tiqets (single tickets) and Go City (pass), checked 28 December 2026 (USD, lowest listed adult single-ticket price per platform; Go City is a pass, not a single ticket; tiers differ — see notes)</caption>
+          <caption>New York observation decks — 4 picks compared across Klook, KKday and Tiqets (single tickets) and Go City (pass), checked 28 December 2026 (USD, lowest listed adult single-ticket price per platform; Go City is a pass, not a single ticket; tiers differ — see notes) · Trap / Catch column flags floor tiers, timed vs Flex, promotion dates, add-on prices and refund terms</caption>
           <thead>
             <tr>
               <th scope="col">Product</th>
@@ -1042,6 +1122,7 @@
               <th scope="col">KKday<br><span class="th-sub">price · rating · cancellation</span></th>
               <th scope="col">Tiqets<br><span class="th-sub">price · rating · cancellation</span></th>
               <th scope="col">Go City (pass)<br><span class="th-sub">pass inclusion · reference rate</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">Tier, promo, add-ons &amp; refund catch</span></th>
               <th scope="col">What's included · not included · hours</th>
               <th scope="col">Best for</th>
             </tr>
@@ -1112,6 +1193,13 @@
                   </div>
                   <span class="cta-cell"><a class="cta-sm cta-sm--gocity" href="https://gocity.com/en/new-york/passes/explorer" data-product="empire-state-building" target="_blank" rel="noopener noreferrer" aria-label="Empire State Building — Go City pass, check price">Check Price</a></span>
                 </div>
+              </td>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>All three single-ticket lows are the 86th-floor standard entry — the 102nd-floor Top Deck is separate (Klook $64.70 · KKday $88.19 · Tiqets $89.82)</li>
+                  <li>Tiqets' $50.08 is a from price — $54.44 for 28 Dec–3 Jan; Express/Flex tickets cost more (Klook Express $66.95 · Flex $71.89)</li>
+                  <li>Go City includes the 86th floor only — the 102nd floor is an in-app add-on</li>
+                </ul>
               </td>
               <td>
                 <ul class="plain">
@@ -1198,6 +1286,13 @@
                   <span class="cta-cell"><a class="cta-sm cta-sm--gocity" href="https://gocity.com/en/new-york/passes/explorer" data-product="top-of-the-rock" target="_blank" rel="noopener noreferrer" aria-label="Top of the Rock — Go City pass, check price">Check Price</a></span>
                 </div>
               </td>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>The Beam and SKYLIFT are add-ons ($58.39 each on Klook); VIP Pass $181.29</li>
+                  <li>Klook's “from $29.40” search card is the Rockefeller Center Tour — a guided tour, not the deck</li>
+                  <li>KKday's $45.73 requires exchanging an e-voucher for a timed ticket at the box office (10:00–21:00)</li>
+                </ul>
+              </td>
               <td>
                 <ul class="plain">
                   <li>Access to the 67th-floor indoor deck with floor-to-ceiling windows, the 69th-floor deck, and the 70th-floor open-air deck without glass barriers (850 ft) — 9,500 sq ft of outdoor space</li>
@@ -1282,6 +1377,13 @@
                   </div>
                   <span class="cta-cell"><a class="cta-sm cta-sm--gocity" href="https://gocity.com/en/new-york/passes/explorer" data-product="edge" target="_blank" rel="noopener noreferrer" aria-label="Edge observation deck — Go City pass, check price">Check Price</a></span>
                 </div>
+              </td>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>The 10% promotion is the price shown for today's date — regular price is from $47.91</li>
+                  <li>Flex ($81.66–$81.69), Priority/Express ($97.99) and Champagne ($59.00–$72.79) are separate tiers</li>
+                  <li>Go City single ticket $68.51 (not compared); booking required in the Go City app</li>
+                </ul>
               </td>
               <td>
                 <ul class="plain">
@@ -1368,6 +1470,13 @@
                   <span class="cta-cell"><a class="cta-sm cta-sm--gocity" href="https://gocity.com/en/new-york/passes/explorer" data-product="one-world-observatory" target="_blank" rel="noopener noreferrer" aria-label="One World Observatory — Go City pass, check price">Check Price</a></span>
                 </div>
               </td>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Tiqets' $43.11 applies from 1 Jan 2027 — on 28 December it is $47, so Klook's $44.00 is cheapest today</li>
+                  <li>KKday's $47.00 has no cancellation and booking starts 30 Dec; its other listing “from $30.49” is the Late Saver Night Package (after 8 pm only)</li>
+                  <li>Skip All Lines costs $58.79 (Klook and Tiqets); priority access to SkyPod elevators is not included in standard tickets</li>
+                </ul>
+              </td>
               <td>
                 <ul class="plain">
                   <li>Admission to Levels 100, 101 and 102 of One World Trade Center: SkyPod elevators (102 floors in 47 seconds), Sky Portal glass floor, Horizon Grid, City Pulse and See Forever Theater</li>
@@ -1389,6 +1498,7 @@
           </tbody>
         </table>
       </div>
+          <p class="table-note">The Trap / Catch column gathers each pick's catch at a glance; a figure marked “Not disclosed” there means the platform's page published no figure at check time (see section 06).</p>
     </section>
 
     <!-- 04. Details by product -->

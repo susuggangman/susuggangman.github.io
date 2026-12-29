@@ -840,14 +840,36 @@
     }
   </style>
   <style>
-    /* 4-platform comparison table: keep a minimum width for seller columns in the 7-column layout */
-    #compare table { min-width: 1700px; }
+    /* 4-platform comparison table: keep a minimum width for seller columns in the 7-column layout (Trap / Catch column added after the 3 platform columns) */
+    #compare table { min-width: 1970px; }
     #compare th:nth-child(2), #compare td:nth-child(2),
     #compare th:nth-child(3), #compare td:nth-child(3),
-    #compare th:nth-child(4), #compare td:nth-child(4),
-    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 250px; }
+    #compare th:nth-child(4), #compare td:nth-child(4) { min-width: 250px; }
+    #compare th:nth-child(5), #compare td:nth-child(5) { min-width: 270px; }
     #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 270px; }
     #compare th:nth-child(7), #compare td:nth-child(7) { min-width: 210px; }
+    #compare td.trap-cell { background: #fffaf2; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+
+    /* Quick Answer — which platform to book for each Bali pick (top of section 01) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 195px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 215px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
     /* 4-pick cards in 4 columns for this page (below 921px the template's 2-column and 1-column rules apply) */
     @media (min-width: 921px) { .picks { grid-template-columns: repeat(4, 1fr); } }
   </style>
@@ -926,8 +948,65 @@
 
     <!-- 01. TL;DR + picks -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> At a Glance — Best Pick for Each Situation</h2>
-      <p class="section-lead">Short on time? This block is enough to choose. Prices are the lowest listed adult single-ticket price in USD on each platform's English page for 1 adult, for the standard entry tier and a non-resident (tourist) ticket; where a platform's cheapest listing sits in a different season, belongs to Indonesian residents only, is a higher tier (Ultimate Package, Breakfast with Orangutans, a private tour), is a test listing or is sold out, we say so.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which platform has the cheapest ticket for each of the 4 Bali picks? — Quick Answer</h2>
+      <p class="section-lead">Match each pick to the platform first — season and residency pricing, show-only vs temple entry, sold-out or glitch listings — then read the full terms below.</p>
+      <!-- Quick Answer: situation-based pick + Trap / Catch, before the long TL;DR -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by trip priority">
+        <p class="qa-label">QUICK ANSWER · WHICH PLATFORM TO BOOK FOR EACH BALI PICK · CHECKED 29 DECEMBER 2026 · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — the lowest listed platform for each of the 4 Bali picks (USD, 1 adult non-resident ticket, lowest listed price; tiers and seasons differ — see Trap / Catch)</caption>
+            <thead>
+              <tr>
+                <th scope="col">What you want to book</th>
+                <th scope="col">Pick (platform · option)</th>
+                <th scope="col">Price<br><span class="th-sub">USD adult · lowest listed</span></th>
+                <th scope="col">What you get<br><span class="th-sub">Option · key detail</span></th>
+                <th scope="col">Trap / Catch<br><span class="th-sub">What the “from” price hides</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Waterbom Bali — lowest single ticket</th>
+                <td><strong>Tiqets</strong><br>Entry Ticket · High and Peak Season</td>
+                <td><span class="price-main">$33.87</span></td>
+                <td>Non-resident adult · all 26 slides · 09:00–18:00, last entry 17:00 · ★ 4.7 (15 reviews)</td>
+                <td class="qa-trap">Tiqets' $33.87 is the High and Peak Season ticket and is nonrefundable ($33.99 on 1 Jan 2027); KKday's $34.13 is the same price in all three seasons with free cancellation; Klook's $33.95 is the Low Season price (High/Peak from $34.15); KKday's headline “from $0.22” is a Family Pass pricing glitch</td>
+              </tr>
+              <tr>
+                <th scope="row">GWK Cultural Park — lowest admission</th>
+                <td><strong>KKday</strong><br>Admission Ticket · general admission</td>
+                <td><span class="price-main">$8.13</span></td>
+                <td>Use instantly · free beverage at Jendela Bali Restaurant · performances and family cinema included · ★ 4.2 (40 reviews)</td>
+                <td class="qa-trap">No cancellation on KKday or Klook; KKday's own page disagrees on hours (09:00–19:30, last entry 18:30 vs 09:00–20:00); buggy shuttle (IDR 40,000) and the statue viewing gallery are not included; Klook's $8.15 is valid until 31 Aug 2027 and its Ultimate Package (Top of the Statue) is $21.70 — a different ticket</td>
+              </tr>
+              <tr>
+                <th scope="row">Uluwatu Kecak & Fire Dance — lowest show ticket</th>
+                <td><strong>Klook</strong><br>Kecak & Fire Dance Show Ticket · adult</td>
+                <td><span class="price-main">$7.05</span></td>
+                <td>60-minute sunset show · valid on the selected date · ★ 4.5 (4.7K reviews, 200K+ booked)</td>
+                <td class="qa-trap">Show-only on all three platforms — Uluwatu Temple entrance is not included (IDR 50,000–60,000 extra per foreign adult); Klook has no cancellation and is sold out on 29–30 Dec (next date 31 Dec); KKday's $7.31 has free cancellation up to 2 days before</td>
+              </tr>
+              <tr>
+                <th scope="row">Bali Zoo — lowest entry ticket</th>
+                <td><strong>Tiqets</strong><br>Bali Zoo: Entry Ticket · non-Indonesian passport holders</td>
+                <td><span class="price-main">$19.12</span></td>
+                <td>600+ animals · Jungle Splash waterplay · animal &amp; bird presentation · last check-in 16:00</td>
+                <td class="qa-trap">Tiqets' $19.12 is nonrefundable and rescheduling is not possible; Klook's $19.15 is valid until 31 Mar 2027 with free cancellation before redemption; KKday is SOLD OUT (29 Dec 2026); Klook's “from $17.15” search card is a [Test Do Not Book] package</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          <strong>How to read this:</strong> prices are the lowest listed adult single-ticket price in USD for a non-resident (tourist) ticket, 1 adult, on each platform's English page (Klook, KKday, Tiqets), checked on 29 December 2026 (06:25–07:15 KST; 21:25–22:15 UTC on 28 December). Go City has no Bali pass, so there is no Go City column. Season, residency and option type change the price — match the ticket before comparing.
+          <strong>Not disclosed</strong> means the platform's page published no figure at check time (final checkout totals including taxes and fees; availability and prices for dates beyond the examples quoted) — these remain unconfirmed in section 06.
+          <strong>Verification:</strong> we did not book a ticket or visit, and the experience was not field-tested — ratings and review counts are as displayed on each platform and are not directly comparable.
+          <strong>Links:</strong> the booking buttons on this page are affiliate links — if you book through them, A2A Labs Comparison Guide may earn a commission at no extra cost to you.
+        </p>
+      </div>
+
+
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · The short answer</p>
@@ -1025,16 +1104,17 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> The 3-Platform Comparison Table</h2>
       <p class="section-lead">Prices in the Klook, KKday and Tiqets columns are the lowest listed adult single-ticket price in USD for 1 adult, non-resident (tourist) ticket, on each platform's English product page, checked on 29 December 2026 (06:25–07:15 KST; 21:25–22:15 UTC on 28 December). Each platform's currency was set to USD before reading. Go City has no Bali pass, so there is no Go City column and no Go City button on this page (see section 06). KKday's Bali Zoo listing is sold out, so its cell is marked Not sold and has no price or button.</p>
-      <p class="scroll-hint" aria-hidden="true">← Swipe the table sideways to see the Klook, KKday and Tiqets columns.</p>
+      <p class="scroll-hint" aria-hidden="true">← Swipe the table sideways to see the Klook, KKday and Tiqets columns plus the Trap / Catch column.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>Bali activities — 4 picks compared across Klook, KKday and Tiqets (single tickets), checked 29 December 2026 (USD, lowest listed adult single-ticket price per platform for a non-resident; tiers, seasons and availability differ — see notes)</caption>
+          <caption>Bali activities — 4 picks compared across Klook, KKday and Tiqets (single tickets), checked 29 December 2026 (USD, lowest listed adult single-ticket price per platform for a non-resident; tiers, seasons and availability differ — see notes) · Trap / Catch column flags season and residency pricing, glitch listings, sold-out dates and non-refundable tickets</caption>
           <thead>
             <tr>
               <th scope="col">Product</th>
               <th scope="col">Klook<br><span class="th-sub">price · rating · cancellation</span></th>
               <th scope="col">KKday<br><span class="th-sub">price · rating · cancellation</span></th>
               <th scope="col">Tiqets<br><span class="th-sub">price · rating · cancellation</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">Season, residency, option &amp; refund catch</span></th>
               <th scope="col">What's included · not included · hours</th>
               <th scope="col">Best for</th>
             </tr>
@@ -1090,6 +1170,13 @@
                   </div>
                   <span class="cta-cell"><a class="cta-sm cta-sm--tiqets" href="https://tp.media/r?campaign_id=89&amp;marker=828803&amp;p=2074&amp;sub_id=en-bali-tours-tickets&amp;trs=623957&amp;u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbali-attractions-c267738%2Ftickets-for-waterbom-bali-entry-ticket-for-high-and-peak-season-p1135854%2F" data-product="waterbom-bali" target="_blank" rel="sponsored noopener noreferrer" aria-label="Waterbom Bali ticket — Tiqets, check price">Check Price</a></span>
                 </div>
+              </td>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Tiqets' $33.87 is the High and Peak Season ticket and is nonrefundable; adult $33.99 on 1 Jan 2027</li>
+                  <li>KKday's headline “from $0.22” is a Peak Family Pass pricing glitch (Low/High $119.18); its non-resident adult pass is $34.13 with free cancellation</li>
+                  <li>Indonesian resident passes ($20.04–$20.05) are excluded; Klook's Low Season $33.95 rises to from $34.15 in High/Peak; KKday is closed on Nyepi Day</li>
+                </ul>
               </td>
               <td>
                 <ul class="plain">
@@ -1161,6 +1248,13 @@
                   <span class="cta-cell"><a class="cta-sm cta-sm--tiqets" href="https://tp.media/r?campaign_id=89&amp;marker=828803&amp;p=2074&amp;sub_id=en-bali-tours-tickets&amp;trs=623957&amp;u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbali-attractions-c267738%2Ftickets-for-garuda-wisnu-kencana-cultural-park-p1089252%2F" data-product="gwk-cultural-park" target="_blank" rel="sponsored noopener noreferrer" aria-label="GWK Cultural Park ticket — Tiqets, check price">Check Price</a></span>
                 </div>
               </td>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>No cancellation on KKday ($8.13) or Klook ($8.15); Tiqets $8.98 is nonrefundable but includes a dessert</li>
+                  <li>KKday's own page disagrees on hours (09:00–19:30, last entry 18:30 vs 09:00–20:00); buggy shuttle (IDR 40,000) and the statue viewing gallery are not included</li>
+                  <li>Klook's Ultimate Package (Top of the Statue) is $21.70 — a different ticket; Tiqets is unavailable on 30–31 Dec</li>
+                </ul>
+              </td>
               <td>
                 <ul class="plain">
                   <li>Entry to GWK Cultural Park: the 121 m Garuda Wisnu Kencana statue, Plaza Wisnu, Lotus Pond and the cultural performances (Amphitheater 11:00–15:00, Parade 16:00, Joged Bumbung 17:00, Kecak 18:00)</li>
@@ -1231,6 +1325,13 @@
                   <span class="cta-cell"><a class="cta-sm cta-sm--tiqets" href="https://tp.media/r?campaign_id=89&amp;marker=828803&amp;p=2074&amp;sub_id=en-bali-tours-tickets&amp;trs=623957&amp;u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fsouth-kuta-attractions-c261236%2Ftickets-for-bali-uluwatu-kecak-and-fire-dance-show-p1089233%2F" data-product="uluwatu-kecak" target="_blank" rel="sponsored noopener noreferrer" aria-label="Uluwatu Kecak and Fire Dance show ticket — Tiqets, check price">Check Price</a></span>
                 </div>
               </td>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Show-only on all three — Uluwatu Temple entrance is not included (foreign adult IDR 50,000–60,000 extra)</li>
+                  <li>Klook $7.05 has no cancellation and is sold out on 29–30 Dec (next date 31 Dec); Tiqets $8.74 is 31 Dec 7:00 PM only</li>
+                  <li>KKday $7.31 has free cancellation up to 2 days before; its 6 PM session booking starts 5 Jan 2027 and the 7 PM session on 31 Dec 2026</li>
+                </ul>
+              </td>
               <td>
                 <ul class="plain">
                   <li>The Kecak and fire dance at the open-air amphitheatre at Uluwatu Temple — a 50-strong male chorus, the Ramayana story and the fire finale — timed to the sunset</li>
@@ -1300,6 +1401,13 @@
                   <span class="cta-cell"><a class="cta-sm cta-sm--tiqets" href="https://tp.media/r?campaign_id=89&amp;marker=828803&amp;p=2074&amp;sub_id=en-bali-tours-tickets&amp;trs=623957&amp;u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbali-attractions-c267738%2Ftickets-for-bali-zoo-entry-ticket-p1134798%2F" data-product="bali-zoo" target="_blank" rel="sponsored noopener noreferrer" aria-label="Bali Zoo ticket — Tiqets, check price">Check Price</a></span>
                 </div>
               </td>
+              <td class="trap-cell">
+                <ul class="trap-list">
+                  <li>Tiqets $19.12 is nonrefundable, rescheduling is not possible and it excludes Indonesian passport holders; last check-in 16:00</li>
+                  <li>KKday is SOLD OUT on 29 Dec 2026 (struck $6.50 from $7.58); only add-on packages are live</li>
+                  <li>Klook's “from $17.15” search card is a [Test Do Not Book] package — the live ticket is $19.15; add-ons (Breakfast with Orangutans $33.19, Elephant Mud Fun $73.19) are separate products</li>
+                </ul>
+              </td>
               <td>
                 <ul class="plain">
                   <li>Entry to Bali Zoo in Sukawati: 600+ animals, animal encounters and feeding, animal and bird presentations, and the Jungle Splash Waterplay area; operator insurance</li>
@@ -1322,6 +1430,7 @@
         </table>
       </div>
       <p class="fineprint"><strong>Totals from this table</strong> — the four lowest single-ticket prices add up to <strong>$68.17</strong> ($33.87 Tiqets Waterbom + $8.13 KKday GWK + $7.05 Klook Kecak + $19.12 Tiqets Bali Zoo; the first two add up to $42.00). All four on one platform: Klook $33.95 + $8.15 + $7.05 + $19.15 = <strong>$68.30</strong> (+$0.13); Tiqets $33.87 + $8.98 + $8.74 + $19.12 = <strong>$70.71</strong> (+$2.54). KKday: $34.13 + $8.13 + $7.31 = <strong>$49.57</strong> for three (Bali Zoo sold out); with Tiqets' $19.12 Bali Zoo ticket it is $68.69 (+$0.52). Go City: no Bali pass, so no pass total.</p>
+          <p class="table-note">The Trap / Catch column gathers each pick's catch at a glance; a figure marked “Not disclosed” there means the platform's page published no figure at check time (see section 06).</p>
     </section>
 
     <!-- 04. Details by product -->
