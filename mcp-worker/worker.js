@@ -1,7 +1,7 @@
 // bigyo-guide-mcp — 비교 가이드 무료 MCP 서버 (Cloudflare Worker, stateless Streamable HTTP / JSON-RPC 2.0)
 // 데이터 소스: https://a2alabs.dev/feeds/catalog.json (매 요청 fetch, cf.cacheTtl 300s)
 // 1.1.0: list_guides locale 필터·compact(기본) / search_products AND 검색·한영 동의어 / MCP 링크 mcp- 추적(sub_id·trip_sub1)
-// 1.1.1: search_products 검색 정밀화(슬러그 가중치 8·제목 5, 강한 필드(name·badge·slug) 최소 1개 필수) / list_guides 전체·필터 건수 분리 / get_guide 없는 id → 도구 레벨 isError:true
+// 1.1.1: search_products 검색 정밀화(슬러그 가중치 8·제목 5, 검색어별 최소 점수 5 — highlights·verdict 부수 언급만으로는 매치 안 함) / list_guides 전체·필터 건수 분리 / get_guide 없는 id → 도구 레벨 isError:true
 
 const CATALOG_URL = "https://a2alabs.dev/feeds/catalog.json";
 const SERVER_NAME = "bigyo-guide-mcp";
@@ -424,7 +424,6 @@ function runSearchProducts(args, catalog) {
   // 추가 규칙: 검색어(동의어 포함)마다 최고 점수가 MIN_TERM_SCORE(5) 이상이어야 그 상품이 후보가 됩니다.
   //   → 호텔 편의시설 highlights 의 '가습기'(4점), 결론 문장 속 'eSIM'(3점) 같은 부수 언급만으로는
   //     다른 카테고리 상품이 섞이지 않고, 제품명·배지·슬러그·제목에 실제로 걸린 상품만 남습니다.
-  const STRONG_FIELDS = { name: 10, badge: 5, slug: 8 };
   const MIN_TERM_SCORE = 5;
   const scored = [];
   items.forEach(function (it) {
@@ -441,15 +440,13 @@ function runSearchProducts(args, catalog) {
       const productBlob = [name, badge, highlights, verdict, price].join(" ");
       let score = 0;
       let matchedAll = true;
-      let strongHit = false;
       for (const t of expanded) {
         let termScore = 0;
-        let termStrong = false;
         for (const alt of t.alternatives) {
           let s = 0;
-          const nameScore = termHitScore(name, alt, STRONG_FIELDS.name);
-          const badgeScore = termHitScore(badge, alt, STRONG_FIELDS.badge);
-          const slugScore = termHitScore(itId, alt, STRONG_FIELDS.slug);
+          const nameScore = termHitScore(name, alt, 10);
+          const badgeScore = termHitScore(badge, alt, 5);
+          const slugScore = termHitScore(itId, alt, 8);
           s += nameScore;
           s += badgeScore;
           s += termHitScore(highlights, alt, 4);
@@ -459,11 +456,9 @@ function runSearchProducts(args, catalog) {
           const titleScore = termHitScore(itTitle, alt, 5);
           s += titleScore;
           if (titleScore === 0 && slugScore === 0) s += termHitScore(itMeta, alt, 1);
-          if (nameScore > 0 || badgeScore > 0 || slugScore > 0) termStrong = true;
           if (s > termScore) termScore = s;
         }
         if (termScore < MIN_TERM_SCORE) { matchedAll = false; break; }
-        if (termStrong) strongHit = true;
         score += termScore;
       }
       if (!matchedAll) return;
