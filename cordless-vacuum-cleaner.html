@@ -159,7 +159,7 @@
     },
     "inLanguage": "ko",
     "datePublished": "2026-12-25T09:04:24+09:00",
-    "dateModified": "2026-12-25",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Organization",
       "name": "비교 가이드 (A2A Labs)",
@@ -816,6 +816,36 @@
     }
 
   </style>
+  <style>
+    /* Batch 1 보강: 7열 비교표(구매 전 함정·주의 열 추가) 폭 보정 + 상단 Quick Answer */
+    #compare table { min-width: 1200px; }
+    #compare th:nth-child(6), #compare td:nth-child(6) { min-width: 235px; }
+    @media (max-width: 1239px) { #compare .scroll-hint { display: block; } }
+    @media (min-width: 1240px) {
+      #compare .table-wrap { width: min(1260px, calc(100vw - 40px)); margin-left: calc(50% - min(1260px, calc(100vw - 40px)) / 2); }
+      #compare table { min-width: 100%; }
+    }
+    ul.plain.catch li::before { background: #b45309; }
+    /* 상단 Quick Answer (상황별 1줄 추천 + 핵심 수치) */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-situations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qa-sit { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .qa-where { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .76rem; font-weight: 800; }
+    .qa-sit p { margin: 0; font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
+    .qa-sit p.qa-pick { margin-top: 2px; font-size: 1.04rem; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .qa-price { margin-left: 4px; font-size: .95rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .qa-sit p.qa-catch { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); color: #6b4200; font-size: .84rem; }
+    .qa-catch strong { color: #4a2c00; }
+    .qa-nums-wrap { margin-top: 14px; box-shadow: none; }
+    table.qa-nums { min-width: 820px; font-size: .86rem; }
+    .qa-nums thead th:first-child { position: static; box-shadow: none; }
+    .qa-nums tbody th { white-space: nowrap; font-weight: 800; }
+    .qa-nums tbody td, .qa-nums tbody th { padding-top: 10px; padding-bottom: 10px; }
+    .qa-nums .price-sub { display: block; margin-top: 2px; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    @media (max-width: 860px) { .qa-situations { grid-template-columns: 1fr; } }
+  </style>
   <style id="crumbs-css">
     /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
     .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
@@ -879,8 +909,93 @@
   <main id="main" class="wrap">
     <!-- 01. TL;DR + 상황별 1픽 -->
     <section class="section" id="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한눈에 보기 — 상황별 1픽</h2>
-      <p class="section-lead">바쁘면 이 블록만 읽어도 고를 수 있게 정리했습니다.</p>
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 어떤 무선청소기를 사야 할까? — 상황별 빠른 답변</h2>
+      <p class="section-lead">원룸·입문, 리뷰 많은 10만 원대, 초경량 물걸레, 먼지 자동 비움 — 무게·배터리·물걸레 포함 여부부터 고르세요. 가격·스펙은 2026년 12월 25일 06:30 조사 기준입니다.</p>
+
+      <!-- Quick Answer: 상황별 1줄 추천 + 핵심 수치 -->
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">QUICK ANSWER · 상황별 1줄 추천 · 2026-12-25 06:30 조사 기준</p>
+        <div class="qa-situations">
+          <article class="qa-sit">
+            <span class="qa-where">원룸 · 10만 원 이하</span>
+            <p class="qa-pick"><strong>차이슨 AST009 PLUS MAX</strong> <span class="qa-price">98,000원</span></p>
+            <p>1.89kg·13,000Pa·최대 40분·2,200mAh. 평점 5.0·리뷰 24,259건.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 물걸레 없음(흡입 전용)·먼지통 수동 · 13,000Pa은 LG의 W 표기와 직접 비교 불가 · 평점 5.0은 공개 정리글 기준.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">10만 원대 · 리뷰 최다</span>
+            <p class="qa-pick"><strong>비브르 스톰파워 V25000</strong> <span class="qa-price">138,000원</span></p>
+            <p>20,000Pa·BLDC 250W·2.3kg·최대 40분·먼지통 600ml·HEPA H13. 평점 4.7·리뷰 31,882건.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 물걸레키트 별매(옵션 168,000원) · 2.3kg으로 차이슨(1.89kg)·LG A5(1.97kg)보다 무거움 · 거치대 별매·안정성 후기.</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">초경량 · 물걸레</span>
+            <p class="qa-pick"><strong>LG 코드제로 A5 AS527WA</strong> <span class="qa-price">576,360원</span></p>
+            <p>1.97kg·최대 150W·표준 40분(흡입구 30분)·물걸레 흡입구 포함. 평점 4.9·리뷰 364건(다나와·에누리).</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 자동 먼지 비움 없음·먼지통 물세척 불가 · 연장관 길이 조절 없음·침구 흡입구 미호환 · 타 판매처 최저 534,000원(쿠팡보다 약 4만 원 저렴).</p>
+          </article>
+          <article class="qa-sit">
+            <span class="qa-where">먼지 자동 비움</span>
+            <p class="qa-pick"><strong>LG 코드제로 A9S AX920BWE</strong> <span class="qa-price">705,280원</span></p>
+            <p>280W·2.49kg·올인원타워 30초 자동 비움·먼지봉투 2.5L. 평점 4.9·리뷰 2,146건.</p>
+            <p class="qa-catch"><strong>구매 전 함정</strong> 물걸레 없음(흡입 전용·스팀물걸레 옵션 +317,210원) · 배터리 1개·터보 6분 · 타워 먼지 비움 소리 큼·단종 표시.</p>
+          </article>
+        </div>
+
+        <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 수치를 확인하세요.</p>
+        <div class="table-wrap qa-nums-wrap" role="region" aria-labelledby="qa-nums-title" tabindex="0">
+          <table class="qa-nums">
+            <caption id="qa-nums-title">상황별 추천 4종 핵심 수치 — 2026년 12월 25일 06:30 조사 기준 (쿠팡 실구매가)</caption>
+            <thead>
+              <tr>
+                <th scope="col">모델</th>
+                <th scope="col">무게</th>
+                <th scope="col">흡입력 표기</th>
+                <th scope="col">배터리 · 사용시간</th>
+                <th scope="col">물걸레 · 먼지 비움</th>
+                <th scope="col">가격<br><span class="th-sub">2026-12-25 기준</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">차이슨 AST009 PLUS MAX</th>
+                <td>1.89kg</td>
+                <td>13,000Pa(에누리) · 소비전력 160W</td>
+                <td>최대 40분 · 충전 4시간 · 배터리 1개</td>
+                <td>물걸레 없음 · 먼지통 수동</td>
+                <td><span class="price-main">98,000원</span></td>
+              </tr>
+              <tr>
+                <th scope="row">비브르 스톰파워 V25000</th>
+                <td>2.3kg</td>
+                <td>최대 20,000Pa · BLDC 250W</td>
+                <td>최대 40분 · 충전 4~5시간 · 배터리 1개</td>
+                <td>물걸레 별매(키트 옵션 168,000원) · 먼지통 수동</td>
+                <td><span class="price-main">138,000원</span><br><span class="price-sub">쿠폰 131,100원</span></td>
+              </tr>
+              <tr>
+                <th scope="row">LG 코드제로 A5 AS527WA</th>
+                <td>1.97kg</td>
+                <td>최대 150W(KTL)</td>
+                <td>표준 40분(흡입구 30분)·터보 6~7분 · 충전 4시간 · 배터리 1개</td>
+                <td>물걸레 흡입구 포함 · 먼지통 수동</td>
+                <td><span class="price-main">576,360원</span></td>
+              </tr>
+              <tr>
+                <th scope="row">LG 코드제로 A9S AX920BWE</th>
+                <td>2.49kg</td>
+                <td>최대 280W(KTL)</td>
+                <td>표준 30분·터보 6분 · 충전 240분 · 배터리 1개</td>
+                <td>흡입 전용 · 올인원타워 30초 자동 비움</td>
+                <td><span class="price-main">705,280원</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">
+          ※ 흡입력은 LG 코드제로 A5(150W)·A9S(280W)가 공기 흡입 일률(W, KTL 시험), 차이슨(13,000Pa)·비브르(20,000Pa)가 진공도(Pa) 표기라 같은 자로 줄 세울 수 없습니다. 4종 모두 배터리 1개·충전 약 4시간(비브르 4~5시간)입니다. 가격은 쿠팡 배송비 포함 실구매가 · 2026년 12월 25일 06:30 조사 기준이며 쿠팡 직접 페이지 접근 제한으로 가격 추적 서비스·가격비교·LG 공식 스펙에서 교차 확인했습니다. 표의 수치는 판매처·가격비교 표기 기준이며, ‘미표기’·‘미확인’은 공개 자료에 해당 수치가 없다는 뜻이고 직접 실측하지 않았습니다. 조건부 쿠폰·카드가·옵션가(물걸레키트 168,000원·스팀물걸레 +317,210원)는 별도입니다. 이 페이지는 특정 브랜드의 후원·광고 없이 공개 정보로 정리한 비제휴 비교이며, 제휴 링크 고지는 하단에 적었습니다.
+        </p>
+      </div>
 
       <div class="tldr">
         <p class="tldr-label">TL;DR · 결론 먼저</p>
@@ -969,7 +1084,7 @@
       <p class="scroll-hint" aria-hidden="true">← 표를 좌우로 밀어서 전체 내용을 확인하세요.</p>
       <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
-          <caption>2026년 12월 기준 무선청소기 4종 비교표 (쿠팡 실구매가·평점·리뷰 수·흡입력·무게·물걸레·먼지 비움·추천 대상)</caption>
+          <caption>2026년 12월 기준 무선청소기 4종 비교표 (쿠팡 실구매가·평점·리뷰 수·흡입력·무게·물걸레·먼지 비움·추천 대상 · 구매 전 함정·주의)</caption>
           <thead>
             <tr>
               <th scope="col">제품명</th>
@@ -977,6 +1092,7 @@
               <th scope="col">평점 / 리뷰 수<br><span class="th-sub">쿠팡 추적 · 가격비교</span></th>
               <th scope="col">흡입력 · 무게 · 사용시간</th>
               <th scope="col">물걸레 · 먼지 비움 · 추천 대상</th>
+              <th scope="col">구매 전 함정 · 주의<br><span class="th-sub">상세페이지에서 확인할 항목</span></th>
               <th scope="col">최저가 보러가기</th>
             </tr>
           </thead>
@@ -1009,6 +1125,14 @@
                   <li>물걸레 없음(흡입 전용) · 먼지통 수동</li>
                   <li>스탠드거치대·2년 보증(배터리 1년)</li>
                   <li>추천: 원룸·입문, 10만 원 이하 가성비</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>물걸레 없음(흡입 전용) · 먼지통 수동 비움 · 자동 먼지 비움 없음</li>
+                  <li>흡입력 13,000Pa(에누리)는 W 표기와 직접 비교 불가 · 일부 판매정보 200W 표기</li>
+                  <li>평점 5.0은 공개 정리글(12/7~12/9) 기준 · 배터리 내장형 1개·충전 4시간</li>
+                  <li>정가 149,000원·약 34% 할인 표기</li>
                 </ul>
               </td>
               <td>
@@ -1046,6 +1170,14 @@
                 </ul>
               </td>
               <td>
+                <ul class="plain catch">
+                  <li>물걸레 별매(키트 옵션 168,000원) · 먼지통 수동</li>
+                  <li>무게 2.3kg — 차이슨(1.89kg)·LG A5(1.97kg)보다 무거움</li>
+                  <li>거치대 별매·안정성 후기 · 카펫 머리카락 뭉침 후기 · 강모드 배터리 소모 빠름</li>
+                  <li>쿠폰 적용 131,100원은 조건부 · 정가 260,000원</li>
+                </ul>
+              </td>
+              <td>
                 <a class="cta-sm" href="https://link.coupang.com/a/jK58az0Evc" data-product="비브르_V25000" target="_blank" rel="sponsored noopener noreferrer" aria-label="비브르 V25000 최저가 보러가기">최저가 보러가기</a>
               </td>
             </tr>
@@ -1080,6 +1212,14 @@
                 </ul>
               </td>
               <td>
+                <ul class="plain catch">
+                  <li>자동 먼지 비움 없음 · 먼지통 물세척 불가</li>
+                  <li>연장관 길이 조절 없음 · 침구 흡입구 미호환</li>
+                  <li>배터리 1개로 넓은 집은 부족할 수 있음</li>
+                  <li>타 판매처 최저 534,000원 — 쿠팡 576,360원보다 약 4만 원 저렴</li>
+                </ul>
+              </td>
+              <td>
                 <a class="cta-sm" href="https://link.coupang.com/a/jK6bm2jUVo" data-product="LG_코드제로A5" target="_blank" rel="sponsored noopener noreferrer" aria-label="LG 코드제로 A5 최저가 보러가기">최저가 보러가기</a>
               </td>
             </tr>
@@ -1111,6 +1251,14 @@
                   <li>올인원타워 먼지 자동 비움 30초 · 봉투 2.5L</li>
                   <li>흡입 전용(물걸레 없음) · ThinQ · 단종 표시</li>
                   <li>추천: 먼지통 비우기가 싫은 집·반려동물 가정</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="plain catch">
+                  <li>물걸레 없음(흡입 전용) · 스팀물걸레 옵션 +317,210원</li>
+                  <li>배터리 1개·터보 6분·표준 30분 · 충전 240분</li>
+                  <li>타워 먼지 비움 소리 큼 · 타워 자리(폭 256·깊이 298·높이 1,009mm) 필요</li>
+                  <li>LG 공식 페이지 단종 표시 · 먼지봉투 2.5L 소모품</li>
                 </ul>
               </td>
               <td>
