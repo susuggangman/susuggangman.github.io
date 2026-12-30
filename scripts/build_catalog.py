@@ -33,6 +33,8 @@ SITEMAP_PATH = ROOT / "sitemap.xml"
 OPENAPI_PATH = ROOT / "openapi.json"
 # 신선도(freshness) — 선택 입력 파일과 출력 큐
 LINK_STATUS_PATH = ROOT / "feeds" / "link_status.json"            # 자동 링크 체크 결과 캐시(선택)
+AUTO_CHECK_STATE_PATH = ROOT / "feeds" / "auto_check_state.json"   # 07:00 KST 자동 링크 체크 URL별 결과(선택)
+AUTO_CHECK_REPORT_PATH = ROOT / "feeds" / "auto_check_report.json"  # 같은 점검의 요약 리포트(선택)
 FRESHNESS_OVERRIDES_PATH = ROOT / "feeds" / "freshness_overrides.json"  # 수동 등급 오버라이드(선택)
 GSC_SIGNALS_PATH = ROOT / "feeds" / "gsc_signals.json"            # GSC 노출/클릭 신호(선택)
 REVIEW_QUEUE_PATH = ROOT / "feeds" / "review_queue.json"
@@ -69,9 +71,12 @@ EN_DRIVE_SCRIPT = (
 LLMS_PATH = ROOT / "llms.txt"
 EN_GUIDES_HEADING = "## English Guides"
 
-# MCP Registry 공개 버전 동기화 — mcp-worker/server.json 의 version 을 기준으로
-# llms.txt·about.html·media-kit.html 의 `bigyo-guide-mcp@X.Y.Z` 표기를 맞춥니다.
+# MCP Registry 공개 버전 동기화 — 공식 레지스트리에 **실제 게시되어 라이브로 조회되는** 버전
+# (mcp-worker/registry_live.json 의 published_version)을 기준으로 llms.txt·about.html·media-kit.html 의
+# `bigyo-guide-mcp@X.Y.Z` 표기를 맞춥니다. mcp-worker/server.json 은 다음 게시용 버전이라
+# 게시가 성공하기 전에는 이 표기에 쓰지 않습니다(라이브보다 앞선 버전을 표기하지 않음).
 MCP_SERVER_JSON_PATH = ROOT / "mcp-worker" / "server.json"
+MCP_REGISTRY_LIVE_PATH = ROOT / "mcp-worker" / "registry_live.json"
 MCP_REGISTRY_VERSION_FILES = [LLMS_PATH, ROOT / "about.html", ROOT / "media-kit.html"]
 MCP_REGISTRY_REF_RE = re.compile(r"(bigyo-guide-mcp@)\d+\.\d+\.\d+")
 
@@ -102,7 +107,12 @@ GA4_SNIPPET = (
 #     1. last_checked_at  : 가이드에서 확인된 최신 날짜. price_basis.checked_at → updated_at → dateModified
 #     2. price_checked_at : 가격 확인일. price_basis.checked_at → 본문 <time datetime> → updated_at, 확인 불가면 null
 #                           (임의 추정 금지 — 페이지에 적힌 값만 사용)
-#     3. link_status      : 기본 "unknown". feeds/link_status.json 캐시가 있으면 반영
+#     3. link_status      : feeds/link_status.json 캐시(있으면 최우선) → 없으면 07:00 KST 자동 점검
+#                            (feeds/auto_check_state.json + auto_check_report.json)의 URL별 HTTP 결과를 요약:
+#                            ok(점검한 링크 모두 2xx 정상) / redirect(2xx 리다이렉트 있음) / blocked(401·403·429·451) /
+#                            broken(404·410·5xx·연결 오류) / unchecked(실제 점검한 링크 없음 — 차단 몰 스킵 호스트·미점검).
+#                            차단 몰(tp.media·클룩·트립닷컴·마이리얼트립·쿠팡·네이버·KKday 등)은 요청하지 않으므로
+#                            blocked 가 아니라 unchecked 로 두고, 가이드별 점검 건수는 link_status_counts 에 함께 남깁니다.
 #                           형식 {"links": {"<guide_id> 또는 <url>": "ok" | "broken" | {"status": "..."}}}
 #     4. freshness_tier   : 아래 등급 분류 규칙으로 자동 분류
 #     5. next_review_at   : last_checked_at 날짜 + 등급별 재점검 주기(ISO 날짜 YYYY-MM-DD)
@@ -126,7 +136,11 @@ GA4_SNIPPET = (
 #   "fresh"   : 아직 기한 전 (경과 < 0)
 #   "due"     : 기한 당일 ~ 6일 경과 (0 <= 경과 < 7)
 #   "overdue" : 7일 이상 경과 (경과 >= 7)
+#   "expired" : SEASON_SCHEDULE 에 등록된 시즌성 가이드의 시즌 종료일이 지남(시즌 종료 표기 — 예: lotteworld-everland-christmas)
 #   "unknown" : last_checked_at 을 확인할 수 없어 기한을 계산하지 못한 경우(현재 0건)
+#
+# 시즌 종료 추적(선택) — SEASON_SCHEDULE(가이드 id별)에 종료일을 등록하면 season_ends_at·season_status
+#   ("expired" / "active")·season_note 필드를 덧붙입니다. 시즌이 끝난 가이드는 freshness_status="expired" 로 둡니다.
 #
 # 점검 큐: overdue → due → fresh 순, 같은 무리 안에서는 가장 오래된 last_checked_at 순 상위 5개를
 #   catalog.json 최상단 review_queue_top5 와 feeds/review_queue.json 에 함께 출력합니다.
@@ -170,6 +184,22 @@ PROMO_SCHEDULE = {
             "Ubigi 15%-off code SNOWY for one-off plans — page states “offer clock about 8 days 19 hours left” "
             "on 2026-12-27 (checked 12:20 KST); derived expiry ≈ 2027-01-05 07:20 KST "
             "(the page shows no calendar date)"
+        ),
+    },
+}
+
+# 시즌 종료 추적(선택) — 시즌성 가이드의 종료일을 등록하면 catalog.json 각 items[] 에 아래 필드를 덧붙입니다(가산적 변경).
+#   · season_ends_at : 시즌 종료일 ISO 날짜 YYYY-MM-DD (미등록이면 null)
+#   · season_status  : 오늘(KST) 기준 "expired"(종료일 경과) / "active"(진행 중) / null(미등록)
+#   · season_note    : 종료 안내 근거 (미등록이면 null)
+#   season_status == "expired" 이면 freshness_status 를 "expired" 로 두고(시즌 종료를 사실대로 표기),
+#   점검 큐(review_queue.json) 맨 앞 무리에 넣습니다.
+SEASON_SCHEDULE = {
+    "lotteworld-everland-christmas": {
+        "season_ends_at": "2026-12-25",
+        "season_note": (
+            "2026 크리스마스 시즌(2026-12-25) 경과 — 페이지 상단에 시즌 종료 안내를 표기함. "
+            "조사 기준일 2026-12-20, 페이지 본문의 가격·일정은 시즌 종료 후 달라질 수 있음."
         ),
     },
 }
@@ -764,6 +794,21 @@ OFFER_OPTION_NOTES = {
             "평일 스카이뷰 콤보+VR+디지털 사진·취소 불가 옵션."
         ),
         "verify": ["클룩트래블테크놀로지", "테크놀로지 포토 콤보", "후기 5건", "스카이뷰 + VR"],
+    },
+    ("kuala-lumpur-tours-tickets", "petronas"): {
+        "provider": "트립닷컴",
+        "compare_group": "other_grade",
+        "note": (
+            "트립닷컴 표시 최저가 11,488원은 ‘성인(말레이시아 국적 관광객)’ 가격(13,496원 14% 할인)으로 "
+            "외국인 성인 스탠다드(스카이브리지+86층) 입장권 가격이 아님. 외국인 성인(비말레이시아 국적) "
+            "스탠다드 입장권은 40,808원에서 14% 할인된 34,732원입니다. 클룩 15,000원도 MyKad 소지자 "
+            "전용이라 같은 조건 비교가 아님."
+        ),
+        "verify": [
+            "최저 11,488원(13,496원 14% 할인)은 성인(말레이시아 국적 관광객)",
+            "성인(비말레이시아 국적) 40,808원→34,732원",
+            "클룩 15,000원은 MyKad 소지자 전용",
+        ],
     },
     ("nhatrang-tours-tickets", "iresort"): {
         "provider": "마이리얼트립",
@@ -2099,7 +2144,8 @@ def classify_category(disclosure, title, chips_text, page_id):
 #   · other_pass_type   = 다른 권종(익스프레스 패스 4·5·7·8 전 권종 최저 표시가 등)
 #   · entry_only        = 입장권 단독(세트 상품 아님)
 #   · substitute_product = 판매처에 해당 상품이 없어 안내한 대체 상품
-NON_LOWEST_COMPARE_GROUPS = {"unknown", "lowest_option", "other_pass_type", "entry_only", "substitute_product"}
+#   · other_grade       = 내국인(MyKad·말레이시아 국적)·다른 대상 등 등급이 달라 외국인 성인 스탠다드 최저가가 아님
+NON_LOWEST_COMPARE_GROUPS = {"unknown", "lowest_option", "other_pass_type", "entry_only", "substitute_product", "other_grade"}
 
 # 페이지 카드의 <dt>제휴처</dt><dd>가격 문장</dd> 행에서 첫 금액을 읽습니다(추측 금지: 금액이 없으면 null).
 AMOUNT_RE = re.compile(
@@ -3150,6 +3196,110 @@ def load_link_status(path: Path = LINK_STATUS_PATH) -> dict:
     return out
 
 
+def _normalize_url_key(url):
+    """auto_check.py normalize_url 과 같은 규칙 — 스킴·호스트 소문자, 조각(#) 제거."""
+    if not isinstance(url, str):
+        return None
+    text = url.strip()
+    if not text.startswith(("http://", "https://")):
+        return None
+    parts = urlparse(text)
+    if not parts.netloc:
+        return None
+    base = f"{parts.scheme.lower()}://{parts.netloc.lower()}{parts.path or '/'}"
+    return base + (f"?{parts.query}" if parts.query else "")
+
+
+def _canonical_url_key(url):
+    """auto_check.py canonical_for_redirect 와 같은 규칙 — www.·끝 슬래시·조각 차이는 무시."""
+    parts = urlparse(url)
+    host = parts.netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    path = parts.path.rstrip("/") or "/"
+    return f"{parts.scheme.lower()}://{host}{path}" + (f"?{parts.query}" if parts.query else "")
+
+
+def _guide_check_urls(page):
+    """가이드 카탈로그 항목에서 외부 점검 대상 URL 을 모음(auto_check.py 의 카탈로그 URL 수집과 동일 범위)."""
+    urls = []
+    for src in page.get("sources") or []:
+        if isinstance(src, dict) and src.get("url"):
+            urls.append(src["url"])
+    for prod in page.get("products") or []:
+        if isinstance(prod, dict):
+            if prod.get("url"):
+                urls.append(prod["url"])
+            for offer in prod.get("offers") or []:
+                if isinstance(offer, dict) and offer.get("url"):
+                    urls.append(offer["url"])
+    return urls
+
+
+def build_link_status_details(pages):
+    """07:00 KST 자동 점검(feeds/auto_check_state.json + auto_check_report.json)의 URL별 HTTP 결과를
+    가이드별 link_status 로 요약합니다(가이드 id → {status, checked_at, counts}).
+
+    - ok        : 실제 HTTP 점검한 외부 링크가 모두 2xx 정상(리다이렉트 없음)
+    - redirect  : 점검한 링크 중 다른 주소로 리다이렉트된 2xx 링크가 있음
+    - blocked   : 점검한 링크 중 401/403/429/451 차단 응답이 있음(실제로 요청해 차단된 링크)
+    - broken    : 점검한 링크 중 404/410/5xx/연결 오류가 있음
+    - unchecked : 실제 HTTP 점검한 링크가 없음(전부 스킵 호스트·자체 링크 또는 점검 기록 없음)
+    우선순위: broken > blocked > redirect > ok. 차단 몰(tp.media·클룩·트립닷컴·마이리얼트립·
+    쿠팡·네이버·KKday 등)은 auto_check 가 요청하지 않고 건너뛰므로 blocked 가 아니라 unchecked 로 남깁니다.
+    가격·링크는 건드리지 않고 상태 필드만 채웁니다.
+    """
+    state = _load_optional_json(AUTO_CHECK_STATE_PATH, "자동 링크 체크 상태")
+    report = _load_optional_json(AUTO_CHECK_REPORT_PATH, "자동 링크 체크 리포트")
+    if not isinstance(state, dict) or not isinstance(report, dict):
+        return {}
+    links = state.get("links")
+    if not isinstance(links, dict) or not links:
+        return {}
+    checked_at = state.get("last_run_at_kst") or report.get("checked_at_kst")
+    details = {}
+    for page in pages:
+        counts = {"ok": 0, "redirect": 0, "blocked": 0, "broken": 0, "unchecked": 0}
+        seen = set()
+        for url in _guide_check_urls(page):
+            key = _normalize_url_key(url)
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            host = urlparse(key).netloc.lower()
+            if host == "a2alabs.dev" or host.endswith(".a2alabs.dev"):
+                continue  # 자체 사이트 링크 — 점검 범위 외
+            entry = links.get(key)
+            if not isinstance(entry, dict):
+                counts["unchecked"] += 1  # 스킵 호스트(차단 몰·제휴 리다이렉트) 또는 점검 기록 없음
+                continue
+            bucket = str(entry.get("bucket") or "").lower()
+            if bucket == "ok":
+                final_url = entry.get("final_url") or key
+                if _canonical_url_key(final_url) != _canonical_url_key(key):
+                    counts["redirect"] += 1
+                else:
+                    counts["ok"] += 1
+            elif bucket == "broken":
+                counts["broken"] += 1
+            elif bucket == "blocked":
+                counts["blocked"] += 1
+            else:
+                counts["unchecked"] += 1
+        if counts["broken"]:
+            status = "broken"
+        elif counts["blocked"]:
+            status = "blocked"
+        elif counts["redirect"]:
+            status = "redirect"
+        elif counts["ok"]:
+            status = "ok"
+        else:
+            status = "unchecked"
+        details[page.get("id")] = {"status": status, "checked_at": checked_at, "counts": counts}
+    return details
+
+
 def load_freshness_overrides(path: Path = FRESHNESS_OVERRIDES_PATH) -> dict:
     """수동 오버라이드 JSON(선택) → {guide_id 또는 url: {"tier", "reason"}}."""
     data = _load_optional_json(path, "신선도 오버라이드")
@@ -3240,6 +3390,23 @@ def _promo_meta(guide_id):
     return expires, (str(note).strip() if note else None)
 
 
+def _season_meta(guide_id, as_of_date):
+    """SEASON_SCHEDULE[guide_id] → (season_ends_at, season_status, season_note). 미등록이면 (None, None, None)."""
+    entry = SEASON_SCHEDULE.get(guide_id) if guide_id else None
+    if not isinstance(entry, dict) or not entry.get("season_ends_at"):
+        return None, None, None
+    raw = str(entry["season_ends_at"]).strip()
+    try:
+        ends = date.fromisoformat(raw)
+    except ValueError as exc:
+        raise ValueError(
+            f"시즌 종료일({guide_id}): YYYY-MM-DD 형식이 아닙니다: {raw!r}"
+        ) from exc
+    status = "expired" if as_of_date > ends else "active"
+    note = entry.get("season_note")
+    return ends.isoformat(), status, (str(note).strip() if note else None)
+
+
 def build_freshness_fields(page: dict, as_of_date: date, link_cache: dict, overrides: dict, gsc_signals: dict) -> dict:
     """가이드 1건의 신선도 6개 필드(+프로모션 만료 추적 필드)를 계산합니다(확인된 값만 사용 — 임의 추정 금지)."""
     price_basis = page.get("price_basis") if isinstance(page.get("price_basis"), dict) else {}
@@ -3291,6 +3458,11 @@ def build_freshness_fields(page: dict, as_of_date: date, link_cache: dict, overr
         if promo_days_left <= PROMO_EXPIRY_NOTICE_DAYS or effective_review_at == promo_expires_at:
             review_reason = "promo_expiry"
 
+    # 8) 시즌 종료 추적(선택) — SEASON_SCHEDULE 에 등록된 가이드만 값이 들어갑니다.
+    season_ends_at, season_status, season_note = _season_meta(page.get("id"), as_of_date)
+    if season_status == "expired":
+        freshness_status = "expired"
+
     return {
         "last_checked_at": last_checked_at,
         "price_checked_at": price_checked_at,
@@ -3302,6 +3474,9 @@ def build_freshness_fields(page: dict, as_of_date: date, link_cache: dict, overr
         "review_reason": review_reason,
         "promo_expires_at": promo_expires_at,
         "promo_note": promo_note,
+        "season_ends_at": season_ends_at,
+        "season_status": season_status,
+        "season_note": season_note,
     }
 
 
@@ -3332,6 +3507,11 @@ def _review_reason(item: dict, days_past_due, promo_days_left=None) -> str:
     status = item.get("freshness_status")
     tier = item.get("freshness_tier")
     next_review_at = item.get("next_review_at")
+    if status == "expired":
+        ends = item.get("season_ends_at")
+        note = item.get("season_note")
+        head = f"시즌 종료({ends}) — freshness_status=expired"
+        return f"{head} — {note}" if note else head
     if status == "overdue":
         return f"재점검 기한 {next_review_at} 경과 {days_past_due}일 (등급 {tier})"
     if status == "due":
@@ -3349,7 +3529,7 @@ def build_review_queue_document(catalog: dict, as_of_date: date, size: int = REV
     같은 무리에서는 가장 오래된 last_checked_at 순 상위 N개."""
     items = catalog.get("items", [])
     counts_by_tier = {t: 0 for t in FRESHNESS_TIER_ORDER}
-    counts_by_status = {"fresh": 0, "due": 0, "overdue": 0, "unknown": 0}
+    counts_by_status = {"fresh": 0, "due": 0, "overdue": 0, "expired": 0, "unknown": 0}
     counts_by_review_reason = {"promo_expiry": 0, "scheduled_refresh": 0}
     promo_watch = []
     rows = []
@@ -3394,7 +3574,7 @@ def build_review_queue_document(catalog: dict, as_of_date: date, size: int = REV
                 item.get("id") or "",
             )
         else:
-            group = {"overdue": 0, "due": 1, "fresh": 2}.get(status, 3)
+            group = {"expired": 0, "overdue": 1, "due": 2, "fresh": 3}.get(status, 4)
             sort_key = (
                 group,
                 item.get("last_checked_at") or "",
@@ -3483,14 +3663,26 @@ def build_catalog():
     pages.sort(key=lambda p: (category_index.get(p["category"], len(CATEGORY_ORDER)), p["id"]))
 
     # 신선도 6개 필드 자동 부여 (오늘 KST 날짜 기준, 선택 입력: 링크 캐시·오버라이드·GSC 신호)
+    # link_status: feeds/link_status.json 캐시가 있으면 그것을, 없으면 07:00 KST 자동 점검 결과를 요약해 채웁니다.
     now_dt = datetime.now(KST).replace(microsecond=0)
+    link_cache = load_link_status()
+    auto_link_details = {}
+    if not link_cache:
+        auto_link_details = build_link_status_details(pages)
+        link_cache = {gid: d["status"] for gid, d in auto_link_details.items()}
     apply_freshness(
         pages,
         now_dt.date(),
-        load_link_status(),
+        link_cache,
         load_freshness_overrides(),
         load_gsc_signals(),
     )
+    if auto_link_details:
+        for p in pages:
+            detail = auto_link_details.get(p.get("id"))
+            if detail:
+                p["link_status_checked_at"] = detail["checked_at"]
+                p["link_status_counts"] = detail["counts"]
 
     counts = {}
     for p in pages:
@@ -4144,10 +4336,15 @@ def sync_openapi(catalog):
 
 
 def sync_mcp_registry_version():
-    """mcp-worker/server.json 의 공개 버전을 `bigyo-guide-mcp@X.Y.Z` 표기와 동기화합니다."""
-    if not MCP_SERVER_JSON_PATH.exists():
-        return None, 0
-    version = str(json.loads(MCP_SERVER_JSON_PATH.read_text(encoding="utf-8")).get("version", "")).strip()
+    """공식 MCP Registry 에 실제 게시된 버전(mcp-worker/registry_live.json)을 `bigyo-guide-mcp@X.Y.Z` 표기와 동기화합니다.
+
+    registry_live.json 이 없으면 예전처럼 mcp-worker/server.json 의 version 을 씁니다.
+    """
+    version = ""
+    if MCP_REGISTRY_LIVE_PATH.exists():
+        version = str(json.loads(MCP_REGISTRY_LIVE_PATH.read_text(encoding="utf-8")).get("published_version", "")).strip()
+    elif MCP_SERVER_JSON_PATH.exists():
+        version = str(json.loads(MCP_SERVER_JSON_PATH.read_text(encoding="utf-8")).get("version", "")).strip()
     if not version:
         return None, 0
     changed = 0
@@ -4531,6 +4728,10 @@ def _sync_stats_feeds_index(st):
     text = re.sub(
         r"비교 페이지 \d+건과 제품 \d+건의",
         lambda m: f"비교 페이지 {st['total_guides']}건과 제품 {st['total_products']}건의", text, count=1,
+    )
+    text = re.sub(
+        r'<li class="hot">갱신 \d{4}년 \d{1,2}월 \d{1,2}일</li>',
+        lambda m: f'<li class="hot">갱신 {st["latest_date_ko"]}</li>', text, count=1,
     )
     text = re.sub(
         r'<span class="tag tag--plain">\d{4}-\d{2}-\d{2} 기준 \d+개 페이지 · 제품 \d+건</span>',

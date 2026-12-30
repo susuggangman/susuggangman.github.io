@@ -3,11 +3,13 @@
 // 1.1.0: list_guides locale 필터·compact(기본) / search_products AND 검색·한영 동의어 / MCP 링크 mcp- 추적(sub_id·trip_sub1)
 // 1.1.1: search_products 검색 정밀화(슬러그 가중치 8·제목 5, 검색어별 최소 점수 5 — highlights·verdict 부수 언급만으로는 매치 안 함) / list_guides 전체·필터 건수 분리 / get_guide 없는 id → 도구 레벨 isError:true
 // 1.1.2: search_products 검색어에서 추천·가격·요금·비교·후기 같은 일반어(노이즈)·한글 조사 제거(전부 일반어면 원문 유지) / 메이크↔make·오푸스클립↔opusclip 등 한글 음차 동의어 추가 / 한글 3글자 이상 복합어 부분 일치(가중치 60%) 허용
-// 1.1.3: search_products — 한국어 조사(로·이·도·은·는·가·을·를…)로 끝나는 토큰은 원문을 그대로 보존하고 조사를 뗀 형태는 보조 대안으로만 시도(삿포로·하노이·영종도·손난로 등 고유명사·명사 끝글자를 자르지 않음) / 모든 검색어 AND 일치가 0건일 때만 부분 일치(fallback, matched_terms·missing_terms) 반환 / list_guides 에 limit·offset 페이지네이션(total·has_more·next_offset) 추가
+// 1.1.3: search_products — 한국어 조사(로·이·도·은·는·가·을·를…)로 끝나는 토큰은 원문을 그대로 보존하고 조사를 뗀 형태는 보조 대안으로만 시도(삿포로·하노이·영종도·손난로 등 고유명사·명사 끝글자를 자르지 않음) / 모든 검색어 AND 일치가 0건일 때만 부분 일치(fallback, matched_terms·missing_terms) 반환 / list_guides 에 limit·offset 페이지네이션(total·has_more·next_offset) 추가 — limit 생략 시 기본 30개(최대 200), limit=200 이면 전체 한 번에 조회 가능
 
 const CATALOG_URL = "https://a2alabs.dev/feeds/catalog.json";
 const SERVER_NAME = "bigyo-guide-mcp";
 const SERVER_VERSION = "1.1.3";
+const DEFAULT_LIST_LIMIT = 30;
+const MAX_LIST_LIMIT = 200;
 const DEFAULT_PROTOCOL = "2025-03-26";
 const SITE_URL = "https://a2alabs.dev/";
 const MCP_TRACK_PREFIX = "mcp-";
@@ -22,7 +24,7 @@ const CORS = {
 const TOOLS = [
   {
     name: "list_guides",
-    description: "비교 가이드(a2alabs.dev)에 공개된 전체 비교 페이지 목록과 카테고리별 요약을 반환합니다. category(카테고리)와 locale(ko/en)로 필터링할 수 있습니다. 기본은 compact 목록(요약 140자)이며 full:true 로 전체 요약·제품명을 받습니다. limit·offset 으로 쪽 단위로 나눠 받을 수 있고, 응답의 total·has_more·next_offset 으로 다음 쪽을 확인합니다(limit 생략 시 기존처럼 전체 목록). / List all comparison guides with per-category summaries; filter by category and locale (ko/en). Compact by default; set full:true for full summaries and product names. Use limit/offset to page through results (total, has_more, next_offset).",
+    description: "비교 가이드(a2alabs.dev)에 공개된 전체 비교 페이지 목록과 카테고리별 요약을 반환합니다. category(카테고리)와 locale(ko/en)로 필터링할 수 있습니다. 기본은 compact 목록(요약 140자)이며 full:true 로 전체 요약·제품명을 받습니다. limit·offset 으로 쪽 단위로 나눠 받으며, limit 을 생략하면 기본 30개(최대 200)를 반환하고 응답의 total·has_more·next_offset 으로 다음 쪽을 확인합니다. 전체를 한 번에 받으려면 limit:200 을 주세요. / List all comparison guides with per-category summaries; filter by category and locale (ko/en). Compact by default; set full:true for full summaries and product names. limit defaults to 30 (max 200); use limit/offset with total, has_more, next_offset to page through results, or limit:200 to get all at once.",
     inputSchema: {
       type: "object",
       properties: {
@@ -42,7 +44,8 @@ const TOOLS = [
         },
         limit: {
           type: "number",
-          description: "한 번에 반환할 가이드 수 (선택, 1~200). 생략하면 필터에 맞는 전체 가이드를 반환합니다(기존 동작과 동일)."
+          description: "한 번에 반환할 가이드 수 (선택, 1~200, 기본 30). 생략하면 30개만 반환하고 has_more·next_offset 으로 다음 쪽을 안내합니다. 전체는 limit:200 으로 조회합니다.",
+          default: 30
         },
         offset: {
           type: "number",
@@ -285,23 +288,23 @@ function runListGuides(args, catalog) {
       return c.includes(q) || q.includes(c);
     });
   }
-  // 페이지네이션(1.1.3): limit 이 있으면 offset 부터 limit 개만 반환합니다.
-  // limit 이 없으면 기존과 동일하게 필터에 맞는 전체 목록을 반환합니다(하위 호환).
+  // 페이지네이션(1.1.3): limit 을 생략하면 기본 30개(최대 200)만 반환합니다.
+  // 전체를 한 번에 받으려면 limit:200 처럼 명시하세요(가이드 수가 200 이하이면 전체 반환).
   const matchedTotal = items.length;
-  let limit = null;
+  let limit = DEFAULT_LIST_LIMIT;
   if (args && args.limit !== undefined && args.limit !== null && args.limit !== "") {
     const n = Number(args.limit);
-    if (isFinite(n) && n >= 1) limit = Math.min(200, Math.floor(n));
+    if (isFinite(n) && n >= 1) limit = Math.min(MAX_LIST_LIMIT, Math.floor(n));
   }
   let offset = 0;
   if (args && args.offset !== undefined && args.offset !== null && args.offset !== "") {
     const o = Number(args.offset);
     if (isFinite(o) && o > 0) offset = Math.floor(o);
   }
-  const start = limit === null ? 0 : Math.min(offset, matchedTotal);
-  const pageItems = limit === null ? items : items.slice(start, start + limit);
+  const start = Math.min(offset, matchedTotal);
+  const pageItems = items.slice(start, start + limit);
   const end = start + pageItems.length;
-  const hasMore = limit !== null && end < matchedTotal;
+  const hasMore = end < matchedTotal;
   const nextOffset = hasMore ? end : null;
   const filter = {};
   if (raw) filter.category = raw;
@@ -323,7 +326,7 @@ function runListGuides(args, catalog) {
     count_note: (filtered
       ? "total_guides = 카탈로그 전체 가이드 수(필터 적용 전) · matched_guides(및 total) = filter(locale/category)에 맞는 가이드 수 · count = 이번 응답의 guides 배열 길이"
       : "total_guides = 카탈로그 전체 가이드 수 · matched_guides(및 total) = 이번 응답에 담긴 가이드 수(필터 없음) · count = 이번 응답의 guides 배열 길이")
-      + (limit !== null ? " · limit/offset 페이지네이션 적용 중: has_more=true 이면 next_offset 을 offset 으로 다시 호출하세요." : " · limit 을 주면 쪽 단위로 받을 수 있습니다(total·has_more·next_offset)."),
+      + " · limit 생략 시 기본 " + DEFAULT_LIST_LIMIT + "개(최대 " + MAX_LIST_LIMIT + "): has_more=true 이면 next_offset 을 offset 으로 다시 호출하세요(전체는 limit:200).",
     categories: cats,
     compact: !full,
     guides: pageItems.map(function (it) { return guideSummary(it, full); })
@@ -336,7 +339,7 @@ function runListGuides(args, catalog) {
       result.note = "해당 필터에 맞는 비교 페이지가 없습니다. categories와 locale(ko/en)을 확인하세요.";
     }
   }
-  if (limit !== null && matchedTotal > 0 && pageItems.length === 0) {
+  if (matchedTotal > 0 && pageItems.length === 0) {
     result.note = (result.note ? result.note + " " : "") + "offset(" + offset + ")이 total(" + matchedTotal + ")보다 커서 이번 쪽에는 가이드가 없습니다.";
   }
   if (!full) {
@@ -763,7 +766,7 @@ async function handleRpc(msg) {
       protocolVersion: protocolVersion,
       capabilities: { tools: {} },
       serverInfo: { name: SERVER_NAME, version: SERVER_VERSION },
-      instructions: "비교 가이드(무료 비교·추천 가이드)의 비교 페이지를 조회하는 무료 MCP 서버(v1.1.3)입니다. list_guides로 목록을 보고(locale: ko/en, full:true로 전체 요약, limit·offset으로 쪽 단위 조회 — total·has_more·next_offset 반환), search_products로 키워드 검색(모든 검색어 AND·한영 동의어 자동, AND 일치가 없으면 부분 일치 fallback과 matched_terms), get_guide로 전체 제품·가격·제휴 링크를 확인하세요. offers에는 제휴처별 price·currency·is_lowest가 들어 있습니다. 가격은 조사 기준일 기준이며 결과에는 제휴 링크와 대가성 고지가 포함됩니다."
+      instructions: "비교 가이드(무료 비교·추천 가이드)의 비교 페이지를 조회하는 무료 MCP 서버(v1.1.3)입니다. list_guides로 목록을 보고(locale: ko/en, full:true로 전체 요약, limit·offset으로 쪽 단위 조회 — limit 생략 시 기본 30개·최대 200, total·has_more·next_offset 반환), search_products로 키워드 검색(모든 검색어 AND·한영 동의어 자동, AND 일치가 없으면 부분 일치 fallback과 matched_terms), get_guide로 전체 제품·가격·제휴 링크를 확인하세요. offers에는 제휴처별 price·currency·is_lowest가 들어 있습니다. 가격은 조사 기준일 기준이며 결과에는 제휴 링크와 대가성 고지가 포함됩니다."
     });
   }
 
@@ -863,7 +866,8 @@ export default {
           initialize: { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: DEFAULT_PROTOCOL, capabilities: {}, clientInfo: { name: "client", version: "1.0.0" } } },
           tools_list: { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
           tools_call: { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "search_products", arguments: { query: "전자레인지", limit: 5 } } },
-          list_guides_paged: { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "list_guides", arguments: { limit: 30, offset: 0 } } }
+          list_guides_default: { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "list_guides", arguments: {} } },
+          list_guides_paged: { jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "list_guides", arguments: { limit: 30, offset: 30 } } }
         }
       }, 200);
     }

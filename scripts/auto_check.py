@@ -60,6 +60,8 @@ USER_AGENT = (
 )
 
 AI_CATEGORIES = {"AI·SaaS 툴", "AI & SaaS Tools"}
+# is_lowest=null 이 정상인 '비교 불가' compare_group (build_catalog.py 의 NON_LOWEST_COMPARE_GROUPS 와 동일)
+NON_LOWEST_COMPARE_GROUPS = {"unknown", "lowest_option", "other_pass_type", "entry_only", "substitute_product", "other_grade"}
 DEFAULT_TIER_INTERVALS = {"S": 7, "A": 14, "B": 30, "C": 60}
 DEFAULT_PROMO_NOTICE_DAYS = 14
 DEFAULT_OVERDUE_DAYS = 7
@@ -616,7 +618,7 @@ def scan_catalog(catalog: dict, review_queue: dict, run_now: dt.datetime) -> lis
                     item=item,
                     details={"freshness_tier": tier, "next_review_at": next_review.isoformat()},
                 )
-        if status_flag not in ("fresh", "due", "overdue"):
+        if status_flag not in ("fresh", "due", "overdue", "expired"):
             if last_checked is not None:
                 _new_anomaly(
                     anomalies, "freshness_unknown", "warn",
@@ -747,6 +749,17 @@ def scan_catalog(catalog: dict, review_queue: dict, run_now: dt.datetime) -> lis
             for offer in offers:
                 groups[str(offer.get("compare_group") or "_default")].append(offer)
             for group_name, group_offers in groups.items():
+                if group_name in NON_LOWEST_COMPARE_GROUPS:
+                    # 비교 불가 그룹(미끼 최저 옵션·다른 권종·대체 상품·다른 등급 등) — is_lowest=null 이 정상
+                    for offer in group_offers:
+                        if offer.get("is_lowest") is True:
+                            _new_anomaly(
+                                anomalies, "is_lowest_in_compare_excluded_group", "error",
+                                f"비교 불가 그룹 '{group_name}' 의 offer 에 is_lowest=true",
+                                item=item, product=product, offer=offer,
+                                details={"compare_group": group_name, "price": offer.get("price")},
+                            )
+                    continue
                 priced = [
                     o for o in group_offers
                     if isinstance(o.get("price"), (int, float)) and not isinstance(o.get("price"), bool)

@@ -434,10 +434,10 @@
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="page-title">
       <ul class="chips" aria-label="피드 정보">
-        <li class="hot">갱신 2026년 12월 25일</li>
+        <li class="hot">갱신 2026년 12월 30일</li>
         <li>AI 에이전트용 정적 JSON</li>
         <li>무료 · 로그인 불필요</li>
-        <li>1개 피드 · OpenAPI 3.1</li>
+        <li>전체 피드 1개 + 분할 피드 9개 · OpenAPI 3.1</li>
       </ul>
       <h1 id="page-title">정적 JSON 피드</h1>
       <p class="lede">
@@ -446,6 +446,7 @@
         별도 API 키나 로그인 없이 <code>GET</code> 한 번으로 받아갈 수 있고, 각 피드에
         기준 시각(<code>updated_at</code>)과 출처를 함께 적습니다.
         이 엔드포인트는 <a href="../openapi.json">OpenAPI 3.1 명세(openapi.json)</a>로도 정리해 두었습니다.
+        전체 카탈로그가 2MB를 넘어서면서, 같은 스키마를 유지한 경량 분할 피드 9개(<code>index.json</code>·<code>catalog-ko.json</code>·<code>catalog-en.json</code>·<code>cat-*.json</code> 6개)도 함께 제공합니다.
         같은 데이터를 무료 MCP 서버 <code>https://mcp.a2alabs.dev/mcp</code>(Streamable HTTP)로도 조회할 수 있습니다 — 도구 3개: <code>list_guides</code>·<code>search_products</code>·<code>get_guide</code> (제휴처별 <code>price</code>·<code>currency</code>·<code>is_lowest</code> 포함).
       </p>
     </section>
@@ -503,6 +504,42 @@
             <a class="cta cta--ghost" href="#openapi">명세 요약 보기</a>
           </div>
         </article>
+
+        <article class="card" aria-labelledby="feed-split-title">
+          <div class="card-tags">
+            <span class="tag tag--accent">경량 분할 피드</span>
+            <span class="tag tag--plain">9개 파일 · 전체 피드와 같은 스키마</span>
+          </div>
+          <h3 id="feed-split-title">분할 피드 인덱스 (index.json) 및 언어별·카테고리별 분할 피드 9개</h3>
+          <p>
+            전체 <code>catalog.json</code>(약 2.05 MB)이 커서, 같은 최상위 키(<code>schema_version</code>·<code>site_name</code>·<code>site_url</code>·<code>updated_at</code>·<code>description</code>·<code>count</code>·<code>locale_counts</code>·<code>categories</code>·<code>items</code>·<code>review_queue_top5</code>)를 그대로 유지한 채
+            언어별(<code>catalog-ko.json</code>·<code>catalog-en.json</code>)과 카테고리별(<code>cat-*.json</code> 6개)로 나눈 경량 피드입니다.
+            어느 파일에 무엇이 들었는지는 <code>index.json</code>의 <code>files[]</code>(파일명·URL·개수·제품 수·바이트)에서 기계적으로도 확인할 수 있습니다.
+          </p>
+          <code class="endpoint">https://a2alabs.dev/feeds/index.json</code>
+          <div class="card-actions">
+            <a class="cta" href="index.json">index.json 열기 <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption>분할 피드 9개 — 링크·크기·설명</caption>
+              <thead>
+                <tr><th scope="col">파일</th><th scope="col">크기(약)</th><th scope="col">내용</th><th scope="col">설명</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><a href="index.json">index.json</a></th><td>약 6 KB</td><td>메타 + 파일 목록</td><td>분할 피드 인덱스 — 전체 요약과 9개 분할 파일의 이름·URL·개수·제품 수·바이트</td></tr>
+                <tr><th scope="row"><a href="catalog-ko.json">catalog-ko.json</a></th><td>약 1.61 MB</td><td>99페이지 · 392제품</td><td>한국어 가이드만 담은 언어별 분할 카탈로그(전체 스키마 동일)</td></tr>
+                <tr><th scope="row"><a href="catalog-en.json">catalog-en.json</a></th><td>약 439 KB</td><td>25페이지 · 97제품</td><td>영문 <code>/en/</code> 가이드만 담은 언어별 분할 카탈로그(USD)</td></tr>
+                <tr><th scope="row"><a href="cat-home-appliances.json">cat-home-appliances.json</a></th><td>약 336 KB</td><td>31페이지 · 123제품</td><td>카테고리 생활·가전 분할 피드</td></tr>
+                <tr><th scope="row"><a href="cat-travel-tickets.json">cat-travel-tickets.json</a></th><td>약 526 KB</td><td>29페이지 · 116제품</td><td>카테고리 여행·티켓·투어 분할 피드</td></tr>
+                <tr><th scope="row"><a href="cat-hotels.json">cat-hotels.json</a></th><td>약 635 KB</td><td>30페이지 · 120제품</td><td>카테고리 여행·호텔·숙소 분할 피드</td></tr>
+                <tr><th scope="row"><a href="cat-ai-tools.json">cat-ai-tools.json</a></th><td>약 114 KB</td><td>9페이지 · 33제품</td><td>카테고리 AI·SaaS 툴 분할 피드</td></tr>
+                <tr><th scope="row"><a href="cat-ai-tools-en.json">cat-ai-tools-en.json</a></th><td>약 125 KB</td><td>9페이지 · 33제품</td><td>카테고리 AI &amp; SaaS Tools(영문) 분할 피드</td></tr>
+                <tr><th scope="row"><a href="cat-travel-tickets-en.json">cat-travel-tickets-en.json</a></th><td>약 314 KB</td><td>16페이지 · 64제품</td><td>카테고리 Travel &amp; Tickets(영문) 분할 피드</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -522,6 +559,10 @@
           </thead>
           <tbody>
             <tr><th scope="row">GET</th><td><code>/feeds/catalog.json</code></td><td>전체 비교 카탈로그 (<code>Catalog</code> 스키마) — 비교 페이지 124건·제품 489건</td></tr>
+            <tr><th scope="row">GET</th><td><code>/feeds/index.json</code></td><td>분할 피드 인덱스 — 메타 + 분할 파일 목록(파일명·URL·개수·제품 수·바이트)</td></tr>
+            <tr><th scope="row">GET</th><td><code>/feeds/catalog-ko.json</code></td><td>한국어 가이드만 담은 분할 카탈로그 (<code>Catalog</code> 스키마)</td></tr>
+            <tr><th scope="row">GET</th><td><code>/feeds/catalog-en.json</code></td><td>영문 <code>/en/</code> 가이드만 담은 분할 카탈로그 (USD)</td></tr>
+            <tr><th scope="row">GET</th><td><code>/feeds/cat-{slug}.json</code></td><td>카테고리별 분할 카탈로그 — slug: home-appliances·travel-tickets·hotels·ai-tools·ai-tools-en·travel-tickets-en</td></tr>
           </tbody>
         </table>
       </div>
@@ -553,7 +594,9 @@
               <tr><th scope="row">categories[]</th><td>array</td><td>카테고리 요약 (<code>id</code>, <code>name</code>, <code>count</code>, <code>description</code>)</td></tr>
               <tr><th scope="row">items[]</th><td>array</td><td>비교 페이지 목록 (<code>id</code>, <code>category</code>, <code>title</code>, <code>url</code>, <code>summary</code>, <code>updated_at</code>, <code>disclosure</code>, <code>product_count</code>, <code>products[]</code>)</td></tr>
               <tr><th scope="row">items[].products[]</th><td>array</td><td>제품·옵션 (<code>name</code>, <code>anchor</code>, <code>badge</code>, <code>price</code>, <code>price_note</code>, <code>price_detail</code>, <code>highlights[]</code>, <code>verdict</code>, <code>url</code>, <code>offers[]</code>)</td></tr>
-              <tr><th scope="row">items[].products[].offers[]</th><td>array</td><td>제휴·판매처별 링크 (<code>provider</code>, <code>url</code>)</td></tr>
+              <tr><th scope="row">items[].products[].offers[]</th><td>array</td><td>제휴·판매처별 링크 (<code>provider</code>, <code>url</code>, <code>price</code>, <code>currency</code>, <code>is_lowest</code>, <code>compare_group</code>, <code>option_note</code>)</td></tr>
+              <tr><th scope="row">items[].link_status</th><td>string</td><td>07:00 KST 자동 링크 점검 결과 요약 — <code>ok</code> / <code>redirect</code> / <code>blocked</code> / <code>broken</code> / <code>unchecked</code>(실제 HTTP 점검 대상 없음 — 차단 몰 스킵 호스트·미점검)</td></tr>
+              <tr><th scope="row">items[].freshness_status</th><td>string</td><td>재점검 기한 상태 — <code>fresh</code> / <code>due</code> / <code>overdue</code> / <code>expired</code>(시즌 종료: <code>season_status</code>·<code>season_ends_at</code> 참고) / <code>unknown</code></td></tr>
             </tbody>
           </table>
         </div>
@@ -569,6 +612,11 @@
       <div class="stack">
         <pre><code># 전체 비교 카탈로그 피드
 curl -s https://a2alabs.dev/feeds/catalog.json
+
+# 경량 분할 피드 (인덱스 / 한국어 / 카테고리)
+curl -s https://a2alabs.dev/feeds/index.json
+curl -s https://a2alabs.dev/feeds/catalog-ko.json
+curl -s https://a2alabs.dev/feeds/cat-hotels.json
 
 # OpenAPI 3.1 명세
 curl -s https://a2alabs.dev/openapi.json</code></pre>
