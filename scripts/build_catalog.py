@@ -5416,7 +5416,7 @@ def render_en_index(catalog):
         <li><a href="../terms.html"><strong>Terms</strong><span>Terms of use and disclaimer.</span></a></li>
         <li><a href="../media-kit.html"><strong>Media Kit</strong><span>Brand and citation information for editors and AI agents.</span></a></li>
       </ul>
-      <p class="section-lead" style="margin-top:14px">Korean guides (한국어): <a href="../index.html" lang="ko">A2A Labs 비교 가이드</a> · Machine-readable catalog: <a href="../feeds/catalog.json">/feeds/catalog.json</a> · <a href="../llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a></p>
+      <p class="section-lead" style="margin-top:14px">Korean guides (한국어): <a href="../" lang="ko">A2A Labs 비교 가이드</a> · Machine-readable catalog: <a href="../feeds/catalog.json">/feeds/catalog.json</a> · <a href="../llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a></p>
     </section>
   </main>
 

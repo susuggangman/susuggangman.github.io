@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import datetime as dt
 import gzip
 import html as html_lib
@@ -34,6 +35,7 @@ import re
 import socket
 import ssl
 import sys
+import threading
 import time
 import zlib
 from decimal import Decimal, InvalidOperation
@@ -66,13 +68,16 @@ DEFAULT_TIER_INTERVALS = {"S": 7, "A": 14, "B": 30, "C": 60}
 DEFAULT_PROMO_NOTICE_DAYS = 14
 DEFAULT_OVERDUE_DAYS = 7
 
-REQUEST_TIMEOUT_S = 15.0
-REQUEST_ATTEMPTS = 3
-RETRY_BACKOFF_S = 1.5
+REQUEST_TIMEOUT_S = 8.0
+REQUEST_ATTEMPTS = 2
+RETRY_BACKOFF_S = 1.0
 RETRY_HTTP_STATUS = {429, 500, 502, 503, 504}
 BLOCKED_HTTP_STATUS = {401, 403, 429, 451}
 POLITE_DELAY_S = 0.25
 MAX_BODY_BYTES = 3 * 1024 * 1024
+# 호스트별로는 한 번에 1개 요청(+0.25초 간격)만 보내고, 서로 다른 호스트는 병렬로 점검한다.
+# (가이드가 561편으로 늘어 점검 URL 이 773개가 되어도 몇 분 안에 끝나도록)
+MAX_WORKERS = 16
 
 SSL_CONTEXT = ssl.create_default_context()
 
@@ -445,6 +450,47 @@ def probe_url(
         "truncated": False,
         "html": None,
     }
+
+
+_HOST_STATE_LOCK = threading.Lock()
+_HOST_LOCKS: dict[str, threading.Lock] = {}
+_HOST_LAST_HIT: dict[str, float] = {}
+
+
+def _host_lock(host: str) -> threading.Lock:
+    with _HOST_STATE_LOCK:
+        lock = _HOST_LOCKS.get(host)
+        if lock is None:
+            lock = threading.Lock()
+            _HOST_LOCKS[host] = lock
+        return lock
+
+
+def probe_target(target: dict) -> dict:
+    """URL 하나를 점검한다. 같은 호스트 요청은 직렬화하고 호스트별 최소 간격(POLITE_DELAY_S)을 지킨다."""
+    host = target["host"]
+    with _host_lock(host):
+        with _HOST_STATE_LOCK:
+            last = _HOST_LAST_HIT.get(host, 0.0)
+        wait = POLITE_DELAY_S - (time.monotonic() - last)
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            res = probe_url(target["url"], want_body=is_pricing_page(target["url"]))
+        except Exception as exc:  # 안전망 — 한 URL 의 예기치 않은 오류가 전체 점검을 멈추지 않게
+            res = {
+                "status": None,
+                "final_url": target["url"],
+                "error": f"{type(exc).__name__}: {str(exc)[:200]}",
+                "attempts": 0,
+                "elapsed_s": 0.0,
+                "truncated": False,
+                "html": None,
+            }
+        finally:
+            with _HOST_STATE_LOCK:
+                _HOST_LAST_HIT[host] = time.monotonic()
+        return res
 
 
 def classify_probe(res: dict) -> tuple[str, str]:
@@ -1184,11 +1230,24 @@ def main(argv=None) -> int:
             if is_pricing_page(t["url"]):
                 price_snapshot_skipped.append({"url": t["url"], "reason": "no_network_mode", "http_status": None})
     else:
+        # 1) 호스트별 직렬 + 호스트 간 병렬로 모든 대상 URL 을 먼저 점검한다.
+        workers = max(1, min(MAX_WORKERS, len(targets)))
+        print(f"INFO: URL {len(targets)}개 병렬 점검 시작 (workers={workers}, host별 직렬·간격 {POLITE_DELAY_S}s)", flush=True)
+        results: list[dict | None] = [None] * len(targets)
+        with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="autocheck") as pool:
+            future_to_idx = {pool.submit(probe_target, t): i for i, t in enumerate(targets)}
+            for fut in as_completed(future_to_idx):
+                results[future_to_idx[fut]] = fut.result()
+
+        # 2) 결과 리포트는 대상 순서 그대로 결정적으로 만든다.
         for idx, t in enumerate(targets):
             url = t["url"]
             key = t["key"]
             pricing = is_pricing_page(url)
-            res = probe_url(url, want_body=pricing)
+            res = results[idx] or {
+                "status": None, "final_url": url, "error": "probe_result_missing",
+                "attempts": 0, "elapsed_s": 0.0, "truncated": False, "html": None,
+            }
             bucket, reason = classify_probe(res)
             status = res.get("status")
             final_url = res.get("final_url") or url
@@ -1197,7 +1256,7 @@ def main(argv=None) -> int:
 
             if not args.quiet:
                 flag = f" -> {final_url}" if final_url != url else ""
-                print(f"[{status if status is not None else 'ERR'}] {url}{flag} ({res.get('elapsed_s')}s, {bucket})")
+                print(f"[{status if status is not None else 'ERR'}] {url}{flag} ({res.get('elapsed_s')}s, {bucket})", flush=True)
 
             links_state[key] = {
                 "bucket": bucket,
@@ -1262,9 +1321,6 @@ def main(argv=None) -> int:
                     price_snapshot_skipped.append({
                         "url": url, "reason": f"blocked_http_{status}", "http_status": status,
                     })
-
-            if idx < len(targets) - 1:
-                time.sleep(POLITE_DELAY_S)
 
     recovered_links: list[dict] = []
     for key, entry in links_state.items():
