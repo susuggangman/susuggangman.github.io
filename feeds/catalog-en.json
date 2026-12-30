@@ -2,18 +2,18 @@
   "schema_version": "1.0",
   "site_name": "A2A Labs 비교 가이드",
   "site_url": "https://a2alabs.dev/",
-  "updated_at": "2026-12-30T21:56:13+09:00",
-  "description": "A2A Labs 비교 가이드 영문 가이드 분할 피드 — 48개 페이지. 전체 피드 feeds/catalog.json 과 같은 스키마이며 이 언어(locale)의 가이드만 담았습니다.",
-  "count": 48,
+  "updated_at": "2026-12-30T22:00:16+09:00",
+  "description": "A2A Labs 비교 가이드 영문 가이드 분할 피드 — 53개 페이지. 전체 피드 feeds/catalog.json 과 같은 스키마이며 이 언어(locale)의 가이드만 담았습니다.",
+  "count": 53,
   "locale_counts": {
-    "en": 48
+    "en": 53
   },
   "categories": [
     {
       "id": "AI & SaaS Tools",
       "name": "AI & SaaS Tools",
       "locale": "en",
-      "count": 29,
+      "count": 34,
       "description": "English-language (USD) AI software comparisons: AI video clipping and workflow automation tools, checked in USD on each tool's official pricing page — prices, billing units, free tiers and refunds."
     },
     {
@@ -1706,6 +1706,153 @@
         "blocked": 3,
         "broken": 0,
         "unchecked": 0
+      }
+    },
+    {
+      "id": "en-algolia-vs-meilisearch-vs-typesense",
+      "locale": "en",
+      "currency": "USD",
+      "category": "AI & SaaS Tools",
+      "title": "Algolia vs Meilisearch vs Typesense Pricing 2027: Free Tier Limits, Request Caps and the Real Cost per 100K Searches",
+      "url": "https://a2alabs.dev/en/algolia-vs-meilisearch-vs-typesense.html",
+      "summary": "Comparing hosted search APIs for a site, shop or app? We opened the official pricing pages of Algolia, Meilisearch Cloud and Typesense Cloud in USD on 2026-12-30 and read the free tiers, pay-as-you-go rates, instance ladders and disk and bandwidth charges line by line. The headline: Algolia's Free plan includes 10K search requests and 50K records a month, but its Grow plan bills $0.50 per extra 1K requests (Grow Plus $1.75). Meilisearch Cloud has no free tier — a 14-day trial, then $0.0207/hour for the smallest XS instance (about $15.11/mo) plus a 32 GiB disk minimum ($5.28/mo). Typesense Cloud gives 720 cluster hours and 10 GB bandwidth once per account, then charges $0.03/hour ($21.60/mo) for its smallest node.",
+      "updated_at": "2026-12-30T21:15:00+09:00",
+      "disclosure": "No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.",
+      "product_count": 3,
+      "products": [
+        {
+          "name": "Algolia — the best free tier, then pay per 1K requests",
+          "anchor": "algolia",
+          "badge": "Free $0 · Grow $0.50/1K · Grow Plus $1.75/1K",
+          "price": "$0–$1,732.50",
+          "price_note": "Free · Grow · Grow Plus · Elevate (custom)",
+          "price_detail": "Official pricing page: algolia.com/pricing · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Price: Free $0; Grow and Grow Plus start at $0/month and meter usage: $0.50 or $1.75 per additional 1K search requests above 10K, $0.40 per additional 1K records above 100K; Elevate is custom with an annual contract and volume discounts.",
+            "Free plan: 10K search requests, 50K records, 5K recommendation requests and 5K crawls a month; no credit card; 1 application, 20 indices per application, 1 GB index size.",
+            "Request and record metering: A search request is one exchange with the API; in autocomplete or search-as-you-type a new request is sent on every keystroke. Records are summed across all indices, pre-sort copies count, and over-quota is charged on the maximum reached in the month (Algolia ignores th…",
+            "Other meters: Recommendations 10K a month included then $0.60 per additional 1K on Grow and Grow Plus (5K on Free); crawler 10,000 crawls a month then $0.80 per additional 1K; Grow Plus adds AI Synonyms, AI Ranking, Advanced Personalization, Query Categorization and 10,000 rules per index.",
+            "Our arithmetic: 100K searches on Grow = 90 × $0.50 = $45; on Grow Plus 90 × $1.75 = $157.50. 1,000,000 searches = $495 (Grow) or $1,732.50 (Grow Plus), before record overage. 1M records = 900 × $0.40 = $360 in record overage on either plan."
+          ],
+          "verdict": "Start on Free for anything under 10K requests and 50K records; beyond that Grow at $0.50 per extra 1K requests is cheap for small volumes, while Grow Plus at $1.75 only makes sense when you need its AI ranking and personalization features.",
+          "url": "https://www.algolia.com/pricing",
+          "offers": [
+            {
+              "provider": "Algolia",
+              "url": "https://www.algolia.com/pricing",
+              "price": 0.0,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        },
+        {
+          "name": "Meilisearch Cloud — no free tier, but no per-search metering",
+          "anchor": "meilisearch",
+          "badge": "XS $0.0207/hr · XL $0.3602/hr · 14-day trial",
+          "price": "$0.0207–$0.3602/hr",
+          "price_note": "XS 0.5 vCPU/1 GB → XL 4 vCPU/16 GB, billed hourly",
+          "price_detail": "Official pricing page: meilisearch.com/pricing · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Price: Billed by the hour per instance: XS (0.5 vCPU, 1 GB RAM) $0.0207/hr, S $0.0407/hr, M $0.0807/hr, L $0.1607/hr, XL $0.3602/hr in US East (N. Virginia), instance only. Partial months cost less; 2XL and larger go through Enterprise sales.",
+            "Monthly estimate: Our arithmetic at 730 hours: XS $15.11, S $29.71, M $58.91, L $117.31, XL $262.95 before disk. Disk is $0.165 per GiB with a 32 GiB minimum ($5.28), so XS is about $20.39 a month including disk.",
+            "What is not metered: Pay for the instance size no matter how many searches you run; full-text, vector and hybrid search; unlimited team members with no per-seat fees; 9 regions; one bill for all projects.",
+            "Extras: Outbound bandwidth $0.15 per GB; disk grows automatically with your data at $0.165/GiB beyond 32 GiB; faster disk tiers as an add-on from $52/month; Enterprise adds SSO, up to 99.999% SLA and volume discounts.",
+            "Verdict: The most predictable bill here: about $20.39 a month for the smallest production instance with disk, with no request overage. There is no free tier — only a 14-day trial with no credit card."
+          ],
+          "verdict": "Pick Meilisearch Cloud if you want a flat, predictable bill and your search volume is high; budget from about $20.39/mo for XS with the 32 GiB disk minimum, and check the price for your region.",
+          "url": "https://www.meilisearch.com/pricing",
+          "offers": [
+            {
+              "provider": "Meilisearch Cloud",
+              "url": "https://www.meilisearch.com/pricing",
+              "price": 0.02,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        },
+        {
+          "name": "Typesense Cloud — dedicated nodes, a one-time free month, no record limits",
+          "anchor": "typesense",
+          "badge": "0.5 GB $0.03/hr · 720 free hours once",
+          "price": "$0.03–$0.77/hr",
+          "price_note": "0.5 GB $21.60/mo → 32 GB $554.40/mo (Oregon, 1 node)",
+          "price_detail": "Official pricing calculator: cloud.typesense.org · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Price: $0.03/hr for 0.5 GB RAM with 2 vCPU (1 hr burst/day) and one node in Oregon, about $21.60/month; 1 GB $0.04/hr ($28.80), 2 GB $0.06/hr ($43.20), 4 GB $0.10/hr ($72.00), 8 GB $0.21/hr ($151.20, 2 vCPU) or $0.34/hr ($244.80, 4 vCPU), 16 GB $0.39/hr ($280.80, 4 vCPU), 32 GB $0.77/hr ($554.40, 8…",
+            "Free tier: Select configurations get the first 720 hours and 10 GB of outbound bandwidth free, once for the lifetime of the account — not monthly. 720 hours is 30 days of one node; after that running clusters incur charges.",
+            "What is not metered: No limits on records or operations and no per-search or per-record charges; full-text, vector and hybrid search; dedicated cluster; Critical Production Support included.",
+            "Extras: Bandwidth $0.09/GB in Oregon after the first 10 GB (varies by region); high availability needs 3–7 nodes and multiplies the node-hours; idle clusters still bill by the hour; prioritized support plans are extra (price Not disclosed).",
+            "Verdict: No per-search meter at $0.03/hr, and the first 720 hours are free once. Count nodes carefully: a 3-node HA cluster is three times the hourly rate."
+          ],
+          "verdict": "Pick Typesense Cloud for a small dedicated cluster: the first 720 hours are free once, then $0.03/hr ($21.60/mo) with no record or search limits — but count nodes carefully if you enable high availability.",
+          "url": "https://cloud.typesense.org/pricing/calculator",
+          "offers": [
+            {
+              "provider": "Typesense Cloud",
+              "url": "https://cloud.typesense.org/pricing/calculator",
+              "price": 0.03,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        }
+      ],
+      "price_basis": {
+        "type": "listed_price",
+        "currency": "USD",
+        "conditions": "Search API pricing · 1 free tier and 4 pay-as-you-go options · USD list price before tax",
+        "checked_at": "2026-12-30T21:15:00+09:00",
+        "checked_at_kst": "2026-12-30 21:15 KST",
+        "checked_at_utc": "2026-12-30T12:15Z",
+        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+        "basis_line": "Checked 2026-12-30 21:15 KST · USD · Search API pricing · free tiers, request caps, instance and disk rates · Sources: algolia.com, meilisearch.com, cloud.typesense.org · official pricing pages · Prices may change"
+      },
+      "sources": [
+        {
+          "provider": "Algolia",
+          "url": "https://www.algolia.com/pricing",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Meilisearch Cloud",
+          "url": "https://www.meilisearch.com/pricing",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Typesense Cloud",
+          "url": "https://cloud.typesense.org/pricing/calculator",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        }
+      ],
+      "last_checked_at": "2026-12-30T21:15:00+09:00",
+      "price_checked_at": "2026-12-30T21:15:00+09:00",
+      "link_status": "unchecked",
+      "freshness_tier": "A",
+      "next_review_at": "2027-01-13",
+      "freshness_status": "fresh",
+      "effective_review_at": "2027-01-13",
+      "review_reason": "scheduled_refresh",
+      "promo_expires_at": null,
+      "promo_note": null,
+      "season_ends_at": null,
+      "season_status": null,
+      "season_note": null,
+      "link_status_checked_at": "2026-12-30T16:28:36+09:00",
+      "link_status_counts": {
+        "ok": 0,
+        "redirect": 0,
+        "blocked": 0,
+        "broken": 0,
+        "unchecked": 3
       }
     },
     {
@@ -3517,6 +3664,153 @@
       }
     },
     {
+      "id": "en-chatbase-vs-botpress-vs-chatling",
+      "locale": "en",
+      "currency": "USD",
+      "category": "AI & SaaS Tools",
+      "title": "Chatbase vs Botpress vs Chatling Pricing 2027: Message Credits vs Conversations, Free Plan Limits and Overage Traps",
+      "url": "https://a2alabs.dev/en/chatbase-vs-botpress-vs-chatling.html",
+      "summary": "Comparing AI chatbot builders for a website or support desk? We opened the official pricing pages of Chatbase, Botpress and Chatling in USD on 2026-12-30 and read the plan cards, credit definitions, conversation counting rules and add-on prices line by line. The headline: Chatbase has no free plan — Hobby is $40/month ($32/month billed yearly) for 700 message credits, and one user request can burn two or more credits when an Action runs. Botpress counts conversations: its Free plan has 100 conversations that the page calls a one-time allotment, and Plus is $189/month ($150 billed annually) for 250 conversations plus packs of 100 at $65. Chatling has the only monthly free tier — 200 AI credits — and Growth is $75/month ($750/year) for 6,000 credits.",
+      "updated_at": "2026-12-30T21:15:00+09:00",
+      "disclosure": "No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.",
+      "product_count": 3,
+      "products": [
+        {
+          "name": "Chatbase — no free plan, and one answer can cost several message credits",
+          "anchor": "chatbase",
+          "badge": "Hobby $40 · Basic $150 · Business $500",
+          "price": "$40–$500",
+          "price_note": "per month · $32–$400 billed yearly · 700–15,000 message credits",
+          "price_detail": "Official pricing page: chatbase.co/pricing · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Price: Hobby $40/month or $32/month billed yearly (save $96 a year); Basic $150 or $120 (save $360); Business $500 or $400 (save $1,200); Enterprise custom based on a commitment to message credits, conversations or resolutions.",
+            "Credits: Hobby 700 message credits and 200 test credits a month; Basic 4,000; Business 15,000. Every request to the AI model costs credits depending on the model, and an Action can trigger several requests (a calendar Action makes 2 requests = 2× credits). Missions cost 2 credits per step; image ge…",
+            "Renewal and overage: Subscription credits renew at the start of every calendar month regardless of subscription date and do not carry over. Auto-recharge credits cost $40 per 1,000, never expire, and are added when credits fall below your threshold.",
+            "Add-ons and limits: Remove “Powered by Chatbase” $99/month; extra AI agent $25 per agent/month; extra storage $25 per 10 MB/month; training content 40 MB per agent (up to 40 MB more in 10 MB increments); 7-day trial on all paid plans.",
+            "Our arithmetic: Hobby yearly $32 × 12 = $384 (vs $480 monthly). Per-credit cost: Hobby 700 credits at $32 is about $0.046; Basic 4,000 at $120 is $0.03; Business 15,000 at $400 is about $0.027. Auto-recharge at $40 per 1,000 is $0.04 per credit."
+          ],
+          "verdict": "Start with Hobby at $40 ($32 yearly) only if you send well under 700 requests a month; because an Action can double the requests, teams with real support traffic usually land on Basic at $120/month billed yearly ($150 monthly), where unlimited members are included.",
+          "url": "https://www.chatbase.co/pricing",
+          "offers": [
+            {
+              "provider": "Chatbase",
+              "url": "https://www.chatbase.co/pricing",
+              "price": 40.0,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        },
+        {
+          "name": "Botpress — conversation pricing, $0.10 AI usage per conversation, auto-recharge you cannot turn off",
+          "anchor": "botpress",
+          "badge": "Free 100 convos · Plus $150/yr · Team $750/yr annual",
+          "price": "$150–$750",
+          "price_note": "per month billed annually · monthly $189 (Plus) and $939 (Team)",
+          "price_detail": "Official pricing page: botpress.com/pricing · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Price: Free $0 (100 conversations, no top-ups or overages, 3 seats, 3 AI agents, 1K table rows, 100 MB vector, 100 MB file). Plus $150/month billed annually ($189 monthly): 250 conversations, $25 AI usage, 3 seats. Team $750/month billed annually ($939 monthly): 1,500 conversations, $150 AI usage,…",
+            "What counts as a conversation: Any exchange with at least two messages from the end user in the billing month; a conversation spanning two months counts in both; each anonymous session counts separately; for voice, 3 minutes counts as 1 conversation; AI-only, human-assisted and emulator conversatio…",
+            "Overage: At 95% of the quota a pack of 100 conversations is added automatically: $65 on Plus ($0.65 per conversation) or $50 on Team ($0.50). Notifications at 75% and 100%. Packs persist month to month until removed; unused pack conversations expire at month end; auto-recharge cannot be turned off.",
+            "AI usage: Every conversation includes $0.10 of AI usage (Plus $25, Team $150, matching 250 and 1,500 conversations). At 95% of the AI spend limit a $10 credit grant is auto-purchased at cost and carries over for up to 12 months; credit grant auto-recharge is not available on Free.",
+            "Storage: Free: 1K table rows, 100 MB vector, 100 MB file (hard cap). Plus: 100K rows, 1 GB vector, 10 GB file. Team: 500K rows, 5 GB vector, 50 GB file. Storage add-on $40/month adds 100K rows, 1 GB vector and 10 GB file."
+          ],
+          "verdict": "Pick Botpress if you bill by conversation: 250 conversations at $150/month annually, unlimited AI agents and whitelabel chat. But remember the Free plan’s 100 conversations are one-time, and packs auto-add at $65 per 100 with no way to switch auto-recharge off.",
+          "url": "https://botpress.com/pricing",
+          "offers": [
+            {
+              "provider": "Botpress",
+              "url": "https://botpress.com/pricing",
+              "price": 150.0,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        },
+        {
+          "name": "Chatling — the only monthly free tier, with cheap seats and credit add-ons",
+          "anchor": "chatling",
+          "badge": "Free 200 credits · Starter $25 · Growth $75 · Scale $295",
+          "price": "$0–$295",
+          "price_note": "per month · yearly $250, $750, $2,950 · 200–35,000 AI credits",
+          "price_detail": "Official pricing page: chatling.ai/pricing · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Price: Free $0; Starter $25/month or $250/year; Growth $75/month or $750/year; Scale $295/month or $2,950/year. Yearly billing works out to about 10 months for those three: about $20.83, $62.50 and $245.83 a month. Custom plans on request.",
+            "Credits and limits: Free 200 AI credits, 1 agent, 1 seat, 500,000 characters; Starter 1,750 credits, 2 agents, 2 seats, 10,000,000 characters; Growth 6,000 credits, 5 agents, 5 seats, 30,000,000 characters; Scale 35,000 credits, 7 agents, 10 seats, 100,000,000 characters. Chats are unlimited on all…",
+            "Credit rules: AI credits are consumed when the chatbot generates an AI response and the amount varies by the model used; credits, email action credits, voice input and resync credits reset every month. Email action credits are 1 per recipient (Free 25, Starter 1,000, Growth 4,000, Scale 15,000 a mo…",
+            "Add-ons and refunds: Extra AI credits +$10 per 1,000/month; extra knowledge base characters +$2 per 1,000,000/month; extra AI agent +$3/month; extra seat +$10/month; remove “Powered by Chatling” +$35/month; custom domain +$10/month. 7-day money-back guarantee on the first purchase; no user limit on…",
+            "Our arithmetic: Cost per AI credit on the monthly price: Starter $25/1,750 ≈ $0.014; Growth $75/6,000 = $0.0125; Scale $295/35,000 ≈ $0.0084. Extra credits at +$10 per 1,000 cost $0.01 each, so the next pack up is cheaper than add-ons once you need more than 1,000 extra credits."
+          ],
+          "verdict": "Chatling is the cheapest way to get a real monthly free tier (200 credits) and the lowest cost per AI credit at mid volume: Growth at $75/month ($750/year) gives 6,000 credits, 5 agents and 5 seats. Watch the model-dependent credit cost and the missing overage rule.",
+          "url": "https://chatling.ai/pricing",
+          "offers": [
+            {
+              "provider": "Chatling",
+              "url": "https://chatling.ai/pricing",
+              "price": 0.0,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        }
+      ],
+      "price_basis": {
+        "type": "listed_price",
+        "currency": "USD",
+        "conditions": "AI chatbot builder pricing · credits, conversations and free plans · USD list price before tax",
+        "checked_at": "2026-12-30T21:15:00+09:00",
+        "checked_at_kst": "2026-12-30 21:15 KST",
+        "checked_at_utc": "2026-12-30T12:15Z",
+        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+        "basis_line": "Checked 2026-12-30 21:15 KST · USD · AI chatbot builder pricing · message credits, conversations, free plans and add-ons · Sources: chatbase.co, botpress.com, chatling.ai · official pricing pages · Prices may change"
+      },
+      "sources": [
+        {
+          "provider": "Chatbase",
+          "url": "https://www.chatbase.co/pricing",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Botpress",
+          "url": "https://botpress.com/pricing",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Chatling",
+          "url": "https://chatling.ai/pricing",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        }
+      ],
+      "last_checked_at": "2026-12-30T21:15:00+09:00",
+      "price_checked_at": "2026-12-30T21:15:00+09:00",
+      "link_status": "unchecked",
+      "freshness_tier": "A",
+      "next_review_at": "2027-01-13",
+      "freshness_status": "fresh",
+      "effective_review_at": "2027-01-13",
+      "review_reason": "scheduled_refresh",
+      "promo_expires_at": null,
+      "promo_note": null,
+      "season_ends_at": null,
+      "season_status": null,
+      "season_note": null,
+      "link_status_checked_at": "2026-12-30T16:28:36+09:00",
+      "link_status_counts": {
+        "ok": 0,
+        "redirect": 0,
+        "blocked": 0,
+        "broken": 0,
+        "unchecked": 3
+      }
+    },
+    {
       "id": "en-cloud-storage-pricing-comparison",
       "locale": "en",
       "currency": "USD",
@@ -4469,6 +4763,153 @@
       }
     },
     {
+      "id": "en-google-document-ai-vs-aws-textract-vs-mindee",
+      "locale": "en",
+      "currency": "USD",
+      "category": "AI & SaaS Tools",
+      "title": "Google Document AI vs Amazon Textract vs Mindee Pricing 2027: Per-Page OCR Rates, Free Tiers and the Hidden Per-Document Parsers",
+      "url": "https://a2alabs.dev/en/google-document-ai-vs-aws-textract-vs-mindee.html",
+      "summary": "Comparing OCR and document-extraction APIs for invoices, forms or ID checks? We opened the official pricing pages of Google Document AI, Amazon Textract and Mindee in USD on 2026-12-30 and read the per-1,000-page rates, free tiers, credit mechanics and surcharges line by line. The headline: Google Document AI’s Enterprise Document OCR is free for the first 1,000 pages a month, then $1.50 per 1,000 pages — but Form Parser is $30.00 per 1,000 pages and an invoice parser is $0.10 per document up to 10 pages. Amazon Textract charges $0.0015 per page for Detect Document Text and $0.05 + $0.015 for Forms and Tables. Mindee is not a per-page price at all: a platform fee ($29/month Starter, $119/month Pro) is added to prepaid credits ($30 for 500), and overage carries a 20% surcharge.",
+      "updated_at": "2026-12-30T21:15:00+09:00",
+      "disclosure": "No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.",
+      "product_count": 3,
+      "products": [
+        {
+          "name": "Google Document AI — the cheapest OCR per page, with a separate price list for structured parsers",
+          "anchor": "google-document-ai",
+          "badge": "OCR $1.50/1,000 · Form Parser $30.00/1,000",
+          "price": "$0.60–$30.00",
+          "price_note": "per 1,000 pages · 1,000 OCR pages free a month · savings plans",
+          "price_detail": "Official pricing page: cloud.google.com/document-ai/pricing · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Price: Enterprise Document OCR: 0–1,000 pages $0, 1,000–5,000,000 pages $1.50 per 1,000, above 5,000,000 $0.60; 1-year savings plan $1.35 and $0.54, 3-year $1.20 and $0.48; OCR add-ons $6.00 per 1,000 ($5.40 / $4.80).",
+            "Structured processors: Form Parser and Custom extractor $30.00 per 1,000 pages up to 1,000,000, $20.00 above (1-year $27.00 / $18.00); Layout Parser $10.00 per 1,000; Custom splitter and classifier $5.00 per 1,000 up to 1M, $3.00 above; Summarizer $0.025; re-chunking $0.02 per 1,000.",
+            "Per-document parsers: Invoice, Expense and Utility parsers $0.10 per count where 1 count equals up to 10 pages (1–10 pages $0.10, 11–20 $0.20, 91–100 $1); bank statement $0.75 per document; pay slip and W2 $0.30 per document; US driver license and passport $0.10 per count.",
+            "Other charges: Custom processor hosting $0.05 per hour (~$438 a year per deployed version); Provisioned $0.410958904 per hour; failed requests (4xx or 5xx) are not billed; 1 count = 1 page for images and each PDF page, 3,000 characters for DOCX/HTML.",
+            "Our arithmetic: 100,000 OCR pages = 1,000 free + 99,000 × $1.50/1,000 = $148.50. Form Parser 100,000 pages = 100 × $30.00 = $3,000. 100,000 one-page invoices on the Invoice parser = 100,000 counts × $0.10 = $10,000."
+          ],
+          "verdict": "Use Enterprise Document OCR for plain text — $1.50 per 1,000 pages is the cheapest here. Budget separately for Form Parser ($30.00 per 1,000) and for per-document invoice parsers ($0.10 per count up to 10 pages).",
+          "url": "https://cloud.google.com/document-ai/pricing",
+          "offers": [
+            {
+              "provider": "Google Document AI",
+              "url": "https://cloud.google.com/document-ai/pricing",
+              "price": 0.6,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        },
+        {
+          "name": "Amazon Textract — cheap text, stacked per-page features, no minimum fees",
+          "anchor": "amazon-textract",
+          "badge": "Text $0.0015/page · Forms + Tables $0.065/page",
+          "price": "$0.0014–$0.070",
+          "price_note": "per page · US West (Oregon) · 3-month Free Tier for new customers",
+          "price_detail": "Official pricing page: aws.amazon.com/textract/pricing · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Price: Detect Document Text $0.0015 per page for the first 1,000,000 pages a month, $0.0006 after; no minimum fees or upfront commitments; OCR is included in Analyze Document, Analyze Expense and Analyze ID output.",
+            "Analyze Document: Per page, first 1,000,000 / above: Forms $0.05 / $0.04, Tables $0.015 / $0.010, Queries $0.015, Tables + Queries $0.020 / $0.015, Forms + Tables + Queries $0.070 / $0.055, Signatures $0.0035 / $0.0014. Layout is free with Forms, Tables or Queries; Signatures is free with any combi…",
+            "Ready-made APIs: Analyze Expense $0.01 per page ($0.008 above 1,000,000); Analyze ID $0.025 per page up to 100,000, $0.01 after; Analyze Lending $0.07 per page up to 1,000,000, $0.055 after, charged only for supported pages; Custom Queries $0.025 then $0.015 (adapter training free).",
+            "Free Tier: New AWS customers, three months: Detect Document Text 1,000 pages/month; Analyze Document 1,000 pages/month with Signatures only and 100 pages/month for Forms, Tables and Layout; Analyze Expense 100 pages/month; Analyze ID 100 pages/month; Analyze Lending 2,000 pages/month; no free tier…",
+            "Our arithmetic: 100,000 pages: Detect Document Text $150; Forms + Tables $6,500; Forms + Tables + Queries $7,000; Analyze Expense $1,000. 5,000 pages Forms + Tables = $325 ($75 + $250); 2,000,000 pages of text = $2,100."
+          ],
+          "verdict": "For text and invoices Textract is the cheapest per page — $0.0015 and $0.01. For forms and tables add up the features first: Forms + Tables + Queries is $0.070 per page, seven times the text rate.",
+          "url": "https://aws.amazon.com/textract/pricing/",
+          "offers": [
+            {
+              "provider": "Amazon Textract",
+              "url": "https://aws.amazon.com/textract/pricing/",
+              "price": 0.0,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        },
+        {
+          "name": "Mindee — a platform fee plus prepaid credits that expire",
+          "anchor": "mindee",
+          "badge": "Starter $29/mo · Pro $119/mo · credits on top",
+          "price": "$29–$12960",
+          "price_note": "platform fee $29 or $119 a month + credits from $30 for 500 to $12,648 for 300,000 a year",
+          "price_detail": "Official pricing page: mindee.com/pricing · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Price: Starter $29/month or $312/year; Pro $119/month or $1,284/year. Credits are added on top: monthly 500 $30 ($0.06 each), 2,500 $141 ($0.0564), 5,000 $265 ($0.053), 10,000 $498 ($0.0498), 25,000 $1,171 ($0.0468); annual 6,000 $324 ($0.054), 30,000 $1,523 ($0.0508), 60,000 $2,863 ($0.0477), 120,…",
+            "Credit rules: 1 processed page = 1 credit; 1 page with a confidence score = 1.5 credits; utilities 0.25 credits per page; credits are valid for the subscription period and expire at its end; unused credits do not roll over.",
+            "Overage: Additional credits are charged automatically at the plan’s unit rate with a 20% overage surcharge; upgrades take effect immediately and are pro-rated; transitions take effect at the next renewal.",
+            "Plans: Starter: 1 full seat, unlimited models, classification and extraction, confidence scores, bounding boxes, RAG unlimited, community support. Pro adds unlimited seats, live chat support and data processing localization. Enterprise: annual contract, 500,000+ credits a year, custom pricing.",
+            "Our arithmetic: Starter 500 credits = $29 + $30 = $59/month; 2,500 credits = $29 + $141 = $170/month; 10,000 credits = $29 + $498 = $527/month. Starter annual 6,000 credits = $312 + $324 = $636/year ($53/month). Pro annual 30,000 credits = $1,284 + $1,523 = $2,807/year ($233.92/month)."
+          ],
+          "verdict": "Pick Mindee when you want one platform with confidence scores and bounding boxes. Count credits at 1.5 per page if you use confidence scores, and check that the pack covers the whole month — unused credits expire and overage adds 20%.",
+          "url": "https://www.mindee.com/pricing",
+          "offers": [
+            {
+              "provider": "Mindee",
+              "url": "https://www.mindee.com/pricing",
+              "price": 29.0,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        }
+      ],
+      "price_basis": {
+        "type": "listed_price",
+        "currency": "USD",
+        "conditions": "Document AI / OCR API pricing · free tiers and per-page rates · USD list price before tax",
+        "checked_at": "2026-12-30T21:15:00+09:00",
+        "checked_at_kst": "2026-12-30 21:15 KST",
+        "checked_at_utc": "2026-12-30T12:15Z",
+        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+        "basis_line": "Checked 2026-12-30 21:15 KST · USD · Document AI and OCR API pricing · free tiers, per-page rates, credits and surcharges · Sources: cloud.google.com, aws.amazon.com, mindee.com · official pricing pages · Prices may change"
+      },
+      "sources": [
+        {
+          "provider": "Google Document AI",
+          "url": "https://cloud.google.com/document-ai/pricing",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Amazon Textract",
+          "url": "https://aws.amazon.com/textract/pricing/",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Mindee",
+          "url": "https://www.mindee.com/pricing",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        }
+      ],
+      "last_checked_at": "2026-12-30T21:15:00+09:00",
+      "price_checked_at": "2026-12-30T21:15:00+09:00",
+      "link_status": "unchecked",
+      "freshness_tier": "A",
+      "next_review_at": "2027-01-13",
+      "freshness_status": "fresh",
+      "effective_review_at": "2027-01-13",
+      "review_reason": "scheduled_refresh",
+      "promo_expires_at": null,
+      "promo_note": null,
+      "season_ends_at": null,
+      "season_status": null,
+      "season_note": null,
+      "link_status_checked_at": "2026-12-30T16:28:36+09:00",
+      "link_status_counts": {
+        "ok": 0,
+        "redirect": 0,
+        "blocked": 0,
+        "broken": 0,
+        "unchecked": 3
+      }
+    },
+    {
       "id": "en-hcaptcha-vs-turnstile-vs-recaptcha",
       "locale": "en",
       "currency": "USD",
@@ -5135,6 +5576,153 @@
         "blocked": 0,
         "broken": 0,
         "unchecked": 15
+      }
+    },
+    {
+      "id": "en-launchdarkly-vs-unleash-vs-flagsmith",
+      "locale": "en",
+      "currency": "USD",
+      "category": "AI & SaaS Tools",
+      "title": "LaunchDarkly vs Unleash vs Flagsmith Pricing 2027: Service Connections, MAU and Seat Caps Compared",
+      "url": "https://a2alabs.dev/en/launchdarkly-vs-unleash-vs-flagsmith.html",
+      "summary": "Comparing feature flag platforms for a team of five or fifty engineers? We opened the official pricing pages of LaunchDarkly, Unleash and Flagsmith in USD on 2026-12-30 and read the free tiers, metered rates, seat rules and request allowances line by line. The headline: LaunchDarkly Developer is $0 forever with 5 service connections, 1K client-side MAU, 5K AI runs and 10M trace spans a month, and Foundation meters past that — $10 per connection and $8.33 per 1K MAU billed yearly. Unleash Pay-As-You-Go is $75 per seat per month with 53M API requests included ($5 per million after). Flagsmith Free covers 50,000 requests a month; Start-Up is $45/month ($40 billed yearly) for 1M requests and Scale-Up $300/month ($250 yearly) for 5M+ with 5 seats included.",
+      "updated_at": "2026-12-30T21:15:00+09:00",
+      "disclosure": "No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.",
+      "product_count": 3,
+      "products": [
+        {
+          "name": "LaunchDarkly — the most generous free tier, then metered by connection and MAU",
+          "anchor": "launchdarkly",
+          "badge": "Developer $0 · Foundation pay as you go",
+          "price": "$0–$70",
+          "price_note": "Developer free forever · Foundation from $5 per 1K AI runs · Enterprise custom",
+          "price_detail": "Official pricing page: launchdarkly.com/pricing · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Price: Developer $0/month forever, no credit card. Foundation is pay as you go past the free limits, with Foundation usage rates discounted 17% when billed yearly. Enterprise is custom pricing with volume discounts.",
+            "Developer limits: Unlimited seats and flags, unlimited experiments; 5 service connections, 1K client-side MAU, 5K AI runs, 5K session replays, 5K errors captured, 10M trace spans and 10M log lines a month; 1 project and 3 environments. Never billed — you upgrade when you hit a limit.",
+            "Foundation rates: Connections: 5 free, then $10 each billed yearly ($12 monthly). Client-side MAU: 1K free, then $8.33 per 1K yearly ($10 monthly). AI runs: 5K free, then $5 per 1K. Session replays: 5K free, then $2.92 per 1K ($3.50 monthly). Errors: 5K free, then $0.25 per 1K ($0.30). Trace spans…",
+            "Definitions and example: A service connection is one server-side SDK connected to one environment, averaged over the month — every replica, worker and dev or staging environment counts. The page’s example: 10 connections and 2K MAU = $58.33/mo billed yearly ($70/mo monthly). Foundation adds approva…",
+            "Our arithmetic: 5 extra connections × $10 = $50 plus 1K extra MAU × $8.33 = $58.33 a month billed yearly; monthly, 5 × $12 = $60 plus 1K × $10 = $70. A 5K-MAU team with 5 connections pays 4 × $8.33 = $33.32/mo billed yearly."
+          ],
+          "verdict": "Stay on Developer ($0) while you fit in 5 connections and 1K client-side MAU. On Foundation, budget by connection and MAU: 10 connections + 2K MAU is $58.33/mo billed yearly ($70 monthly), and annual billing saves 17%.",
+          "url": "https://launchdarkly.com/pricing/",
+          "offers": [
+            {
+              "provider": "LaunchDarkly",
+              "url": "https://launchdarkly.com/pricing/",
+              "price": 0.0,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        },
+        {
+          "name": "Unleash — a flat seat price with unlimited MAU, and 53M API requests included",
+          "anchor": "unleash",
+          "badge": "Pay-As-You-Go $75/seat/mo · 53M API requests",
+          "price": "$75–$375",
+          "price_note": "per seat per month · 5 seats = $375/mo · Enterprise custom",
+          "price_detail": "Official pricing page: getunleash.io/pricing · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Price: Pay-As-You-Go $75 per seat per month, billed by credit card; 14-day trial with no credit card; 5-seat minimum for self-hosted PAYG. Custom Enterprise is guided onboarding with an annual contract (Cloud, self-hosted or hybrid).",
+            "What is included: Unlimited client-side MAU and service connections; 53M API requests a month on Cloud ($5 per million thereafter); 90-day feature flag metrics; unlimited flags, projects and environments; unlimited experiments; A/B/n testing; custom strategies; 25+ SDKs.",
+            "Governance and security: Four-eyes approvals, change request workflows with comments, notifications, flag lifecycle and stale-flag tracking; SSO with SAML 2.0 or OIDC (Azure AD, Okta); RBAC and custom project roles; audit logs up to 2 years; data residency US or EU; SOC 2 Type II and GDPR.",
+            "Support and SLA: Standard support with a 1-business-day response SLA and 99.9% uptime commitment on PAYG. Custom Enterprise adds 99.99% uptime, tiered response SLAs, premium support, a dedicated CSM, invoice payment and add-ons (hosted private instance, multi-region Enterprise Edge).",
+            "Our arithmetic: 5 seats × $75 = $375 a month (the self-hosted minimum); 10 seats = $750 a month. 54M API requests = 53M included + $5 for the extra million. Billed monthly by card; annual contracts only on Custom Enterprise (price Not disclosed)."
+          ],
+          "verdict": "Pick Unleash if client-side MAU is large and the team is small: $75 per seat a month with unlimited MAU, connections and flags, plus 53M API requests. Five seats is $375/mo — check that self-hosted PAYG’s 5-seat minimum fits before you choose.",
+          "url": "https://www.getunleash.io/pricing",
+          "offers": [
+            {
+              "provider": "Unleash",
+              "url": "https://www.getunleash.io/pricing",
+              "price": 75.0,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        },
+        {
+          "name": "Flagsmith — request-based plans with cheap entry, but seats cost extra above five",
+          "anchor": "flagsmith",
+          "badge": "Free 50K requests · Start-Up $45 · Scale-Up $300",
+          "price": "$0–$300",
+          "price_note": "per month · yearly $40 and $250 · 50K to 5M+ requests",
+          "price_detail": "Official pricing page: flagsmith.com/pricing · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Price: Free $0; Start-Up $45/month or $40/month billed yearly ($480 a year); Scale-Up $300/month or $250/month billed yearly ($3,000 a year); Enterprise contact sales. Start-Up and Scale-Up include a 14-day free trial.",
+            "Free plan: Up to 50,000 requests a month, 100,000 users in experiments, 1 team member, unlimited feature flags, environments, identities and segments (fair usage policy applies), API access. Additional API calls start at $50 per million per month.",
+            "Start-Up and Scale-Up: Start-Up: 1,000,000 requests, 500,000 experiment users, 3 team members, unlimited projects, email support, scheduled flags, 2FA, A/B and MVT testing. Scale-Up: 5,000,000+ requests, 2,000,000+ experiment users, 5 members included up to 20, BYO experimentation warehouse, SAML/S…",
+            "Seats and overage: Scale-Up extra members $60 per member/month ($50 billed yearly), up to 20: 10 members = $300 + 5 × $50 = $500/mo billed yearly ($600 monthly); 20 members is the cap. Additional API calls $50 per million per month and decrease with volume.",
+            "Our arithmetic: Yearly Start-Up saves $60 a year ($480 vs $540). At 1M requests on Free, 950,000 requests over the 50,000 allowance at $50 per million ≈ $47.50 — more than Start-Up at $40/mo billed yearly, which includes 1M requests and 3 members. Scale-Up yearly $250 × 12 = $3,000."
+          ],
+          "verdict": "Flagsmith is the cheapest paid entry at $45/month ($40 yearly) for 1M requests, but the Free plan is one seat and 50,000 requests. Above five members on Scale-Up, seats at $60/month ($50 yearly) raise the bill fast.",
+          "url": "https://www.flagsmith.com/pricing",
+          "offers": [
+            {
+              "provider": "Flagsmith",
+              "url": "https://www.flagsmith.com/pricing",
+              "price": 0.0,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        }
+      ],
+      "price_basis": {
+        "type": "listed_price",
+        "currency": "USD",
+        "conditions": "Feature flag platform pricing · connections, MAU, seats and requests · USD list price before tax",
+        "checked_at": "2026-12-30T21:15:00+09:00",
+        "checked_at_kst": "2026-12-30 21:15 KST",
+        "checked_at_utc": "2026-12-30T12:15Z",
+        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+        "basis_line": "Checked 2026-12-30 21:15 KST · USD · Feature flag platform pricing · service connections, MAU, seats and API requests · Sources: launchdarkly.com, getunleash.io, flagsmith.com · official pricing pages · Prices may change"
+      },
+      "sources": [
+        {
+          "provider": "LaunchDarkly",
+          "url": "https://launchdarkly.com/pricing/",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Unleash",
+          "url": "https://www.getunleash.io/pricing",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Flagsmith",
+          "url": "https://www.flagsmith.com/pricing",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        }
+      ],
+      "last_checked_at": "2026-12-30T21:15:00+09:00",
+      "price_checked_at": "2026-12-30T21:15:00+09:00",
+      "link_status": "unchecked",
+      "freshness_tier": "A",
+      "next_review_at": "2027-01-13",
+      "freshness_status": "fresh",
+      "effective_review_at": "2027-01-13",
+      "review_reason": "scheduled_refresh",
+      "promo_expires_at": null,
+      "promo_note": null,
+      "season_ends_at": null,
+      "season_status": null,
+      "season_note": null,
+      "link_status_checked_at": "2026-12-30T16:28:36+09:00",
+      "link_status_counts": {
+        "ok": 0,
+        "redirect": 0,
+        "blocked": 0,
+        "broken": 0,
+        "unchecked": 3
       }
     },
     {
@@ -7055,6 +7643,153 @@
       ],
       "last_checked_at": "2026-12-30T19:30:00+09:00",
       "price_checked_at": "2026-12-30T19:30:00+09:00",
+      "link_status": "unchecked",
+      "freshness_tier": "A",
+      "next_review_at": "2027-01-13",
+      "freshness_status": "fresh",
+      "effective_review_at": "2027-01-13",
+      "review_reason": "scheduled_refresh",
+      "promo_expires_at": null,
+      "promo_note": null,
+      "season_ends_at": null,
+      "season_status": null,
+      "season_note": null,
+      "link_status_checked_at": "2026-12-30T16:28:36+09:00",
+      "link_status_counts": {
+        "ok": 0,
+        "redirect": 0,
+        "blocked": 0,
+        "broken": 0,
+        "unchecked": 3
+      }
+    },
+    {
+      "id": "en-railway-vs-render-vs-fly-io",
+      "locale": "en",
+      "currency": "USD",
+      "category": "AI & SaaS Tools",
+      "title": "Railway vs Render vs Fly.io Pricing 2027: Minimum Usage, Free Plan Limits and What a 24/7 App Really Costs",
+      "url": "https://a2alabs.dev/en/railway-vs-render-vs-fly-io.html",
+      "summary": "Comparing PaaS hosting for a small app or side project? We opened the official pricing pages of Railway, Render and Fly.io in USD on 2026-12-30 and read the plan minimums, per-second usage rates, free plan limits and a few worked app costs line by line. The headline: Railway Free gives $5 of monthly usage credits, 3 services and 1 vCPU / 0.5 GB per service, while Hobby is a $5 minimum and Pro a $20 minimum; CPU runs $0.00000772 per vCPU per second (about $20.01 per vCPU-month) and memory $0.00000386 per GB per second (about $10.00 per GB-month). Render has no mandatory workspace fee on Hobby ($0 + compute; Starter instance $7/month, Standard $25) and Pro is $25/month with 25 GB bandwidth. Fly.io has no platform fee at all: a 256 MB shared-cpu-1x Machine is $2.19/month, 512 MB $3.69, and its Free plan covers $5 of usage a month once you add a card.",
+      "updated_at": "2026-12-30T21:15:00+09:00",
+      "disclosure": "No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.",
+      "product_count": 3,
+      "products": [
+        {
+          "name": "Railway — $5 of free credits, then a $5 or $20 minimum and per-second usage",
+          "anchor": "railway",
+          "badge": "Free $5 credits · Hobby $5 min · Pro $20 min",
+          "price": "$0–$30.01",
+          "price_note": "per month · CPU about $20.01/vCPU-month · RAM about $10.00/GB-month",
+          "price_detail": "Official pricing page: railway.com/pricing · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Plans: Free $0: $5 of monthly usage credits, 3 services, 1 project, up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume, 1 replica, services sleep when idle, no credit card; trial: higher limits and $5 credits for the first 30 days. Hobby $5 minimum usage ($5 credits included). Pro $20 minimum usa…",
+            "Usage rates: Memory $0.00000386 per GB per second; CPU $0.00000772 per vCPU per second; volumes $0.00000006 per GB per second; egress $0.05 per GB for services; object storage $0.015 per GB-month with free egress. VMs: memory $20/GB-month, CPU $40/vCPU-month, egress $0.05/GB.",
+            "Limits: Hobby: up to 48 vCPU / 48 GB RAM per service, 5 replicas at 8 vCPU / 8 GB, 5 GB storage, 50 projects, 50 services per project, 7-day logs, 99.9% availability target, single developer workspace. Pro: up to 1,000 vCPU / 1 TB RAM, 42 replicas at 24 vCPU / 24 GB, 1 TB storage, unlimited seats,…",
+            "Our arithmetic: 30 days = 2,592,000 seconds: RAM $0.00000386 × 2,592,000 = about $10.00 per GB-month; CPU $0.00000772 × 2,592,000 = about $20.01 per vCPU-month; volumes $0.00000006 × 2,592,000 = about $0.16 per GB-month. 1 vCPU + 1 GB always-on = about $30.01 a month, plus volumes at $0.16/GB-month…",
+            "Minimums: Hobby’s $5 and Pro’s $20 are minimum usage charges: usage below the minimum is still billed at the minimum, and the included credits are applied first."
+          ],
+          "verdict": "Railway Free is generous for sleeping hobby services ($5 credits, 3 services). For an always-on app, budget from about $30.01 a month for 1 vCPU + 1 GB — Hobby’s $5 minimum only matters for very small usage — plus $0.16 per GB-month of volume and $0.05 per GB of egress.",
+          "url": "https://railway.com/pricing",
+          "offers": [
+            {
+              "provider": "Railway",
+              "url": "https://railway.com/pricing",
+              "price": 0.0,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        },
+        {
+          "name": "Render — fixed-price instances on a $0 workspace, with metered bandwidth and build minutes",
+          "anchor": "render",
+          "badge": "Hobby $0 + compute · Pro $25 + compute · Scale $499",
+          "price": "$0–$1,500",
+          "price_note": "workspace + instance: Starter $7, Standard $25, disks $0.25/GB/month",
+          "price_detail": "Official pricing page: render.com/pricing · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Workspaces: Hobby $0/month + compute (5 GB bandwidth, 25 services, 2 custom domains, 500 build minutes); Pro $25/month + compute (unlimited users and services, 25 GB bandwidth, full-stack previews, autoscaling, audit logs); Scale $499/month + compute (1 TB bandwidth, multiple workspaces, SAML SSO a…",
+            "Compute: Free $0 (512 MB RAM, less than 1 CPU, limitations apply); Starter $7 (512 MB, 0.5 CPU); Standard $25 (2 GB, 1 CPU); $85 (4 GB, 2 CPU); $135 (8 GB, 2 CPU); $175 (8 GB, 4 CPU); $225 (16 GB, 4 CPU); $350 (32 GB, 4 CPU); $1,000 (64 GB, 8 CPU); $1,500 (96 GB, 12 CPU). Billed per second, prorate…",
+            "Databases and disks: Render Postgres: Free $0 (256 MB RAM, 100 connections); $6 (256 MB); $19 (1 GB); $40 (2 GB); $75 (4 GB, 2 CPU); $100 (8 GB, 2 CPU); $160 (16 GB, 2 CPU); $350 (32 GB, 4 CPU); $750 (64 GB, 8 CPU); $1,500 (128 GB, 16 CPU). Disks $0.25/GB per month; Postgres storage $0.30/GB (expan…",
+            "Metered extras: Bandwidth beyond the allowance $0.15/GB; custom domains beyond 2 (Hobby) or 15 (Pro) $0.25/domain/month; build minutes beyond 500 (Hobby), 1,000 (Pro) or 5,000 (Scale) $5 per 1,000; Performance build pipeline $25 per 1,000 minutes; dedicated IPs $100/month per IP set; AWS Private Li…",
+            "Example: Starter instance $7 + Postgres $6 = $13/month plus $0.25/GB/month of disk; Standard $25 + Postgres 1 GB $19 = $44/month. A $1 card-authorisation charge is refunded."
+          ],
+          "verdict": "Render is the easiest bill to predict: $0 Hobby workspace, Starter $7 or Standard $25 instances, and Postgres from $6. Watch the 5 GB bandwidth allowance and $0.15/GB overage, and remember Pro’s $25 is workspace only — the instance is extra.",
+          "url": "https://render.com/pricing",
+          "offers": [
+            {
+              "provider": "Render",
+              "url": "https://render.com/pricing",
+              "price": 0.0,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        },
+        {
+          "name": "Fly.io — no platform fee, per-second Machines and a personal-only free plan",
+          "anchor": "flyio",
+          "badge": "No platform fee · 256 MB $2.19/mo · 512 MB $3.69",
+          "price": "$2.19–$66.00",
+          "price_note": "per Machine per month (30 days) · Team $250/month includes $150 usage",
+          "price_detail": "Official pricing page: fly.io/docs/about/pricing · checked 2026-12-30 21:15 KST",
+          "highlights": [
+            "Machines: shared-cpu-1x: 256 MB $2.19/month, 512 MB $3.69, 1 GB $6.70; shared-cpu-2x 2 GB $13.39; performance-1x 2 GB $33.00; performance-2x 4 GB $66.00; extra RAM $6.00/GB/month. Billed by the second while running; stopped or suspended Machines bill $0.15/GB/month of rootfs.",
+            "Storage and network: Volumes $0.15/GB/month (provisioned capacity, even detached); volume snapshots $0.08/GB/month with the first 10 GB free each month; outbound internet $0.02/GB in North America and Europe, $0.04/GB in Asia Pacific, Oceania and South America, $0.12/GB in Africa and India; inbound…",
+            "Small charges: Dedicated IPv4 $2/month (shared IPv4 and IPv6 free); static egress IP $0.005/hour (about $3.60/month); SSL certificates $0.10/month per single hostname with the first 10 free, $1/month per wildcard, not prorated.",
+            "Plans: Free $0 (personal org only): $5 of usage a month with a card, up to 3 Machines (no performance Machines), 3 Sprites, 5 GB volumes, 1 member, Managed Postgres Developer only; $1 credit without a card expires after 7 days. Developer $0/month + usage, 100 active Sprites. Team $250/month include…",
+            "Databases, support and examples: Managed Postgres $4/month (Developer) to $1,922/month (Performance); storage $0.28/GB/month on non-Developer plans; Developer is a two-node cluster with up to 5 GB storage and 20 connections that pauses when it has no client connections; Basic is $38/month plus $0.2…"
+          ],
+          "verdict": "Fly.io has the lowest floor for a tiny always-on app: $2.19 a month for 256 MB, $3.69 for 512 MB, and no platform fee. Watch stopped-Machine rootfs ($0.15/GB/month), volumes, dedicated IPv4 ($2/month) and egress outside North America and Europe, and note the Free plan is personal-org only.",
+          "url": "https://fly.io/docs/about/pricing/",
+          "offers": [
+            {
+              "provider": "Fly.io",
+              "url": "https://fly.io/docs/about/pricing/",
+              "price": 2.19,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        }
+      ],
+      "price_basis": {
+        "type": "listed_price",
+        "currency": "USD",
+        "conditions": "Cloud app hosting pricing · usage rates, minimums and free plans · USD list price before tax",
+        "checked_at": "2026-12-30T21:15:00+09:00",
+        "checked_at_kst": "2026-12-30 21:15 KST",
+        "checked_at_utc": "2026-12-30T12:15Z",
+        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+        "basis_line": "Checked 2026-12-30 21:15 KST · USD · Cloud app hosting pricing · usage rates, minimums, free plans and databases · Sources: railway.com, render.com, fly.io · official pricing pages · Prices may change"
+      },
+      "sources": [
+        {
+          "provider": "Railway",
+          "url": "https://railway.com/pricing",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Render",
+          "url": "https://render.com/pricing",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Fly.io",
+          "url": "https://fly.io/docs/about/pricing/",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T21:15:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        }
+      ],
+      "last_checked_at": "2026-12-30T21:15:00+09:00",
+      "price_checked_at": "2026-12-30T21:15:00+09:00",
       "link_status": "unchecked",
       "freshness_tier": "A",
       "next_review_at": "2027-01-13",
