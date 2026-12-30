@@ -4171,7 +4171,7 @@ def _sync_stats_llms(st):
         text = re.sub(
             rf"^(- {re.escape(name)}: https://a2alabs\.dev/category/{re.escape(hub['slug'])}\.html — 가이드 )\d+(개·제품 )\d+(건)",
             lambda m, n=name: f"{m.group(1)}{st['cat_guides'].get(n, 0)}{m.group(2)}{st['cat_products'].get(n, 0)}{m.group(3)}",
-            text,
+            text, flags=re.M,
         )
     text = re.sub(
         r"^## 카테고리별 비교 가이드 \(.*\)$",
