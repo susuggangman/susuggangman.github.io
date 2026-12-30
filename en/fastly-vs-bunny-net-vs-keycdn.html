@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Travelpayouts Drive (site ownership verification) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fastly vs Bunny.net vs KeyCDN Pricing 2027: Egress per GB, Request Fees and Regional Traps</title>
+  <meta name="description" content="Checked 2026-12-30 22:50 KST in USD on fastly.com/pricing, bunny.net/pricing and keycdn.com/pricing: Fastly includes 100 GB and 1 million requests free, then bills bandwidth per GB per region per month ($0.12 North America and Europe for 100 GB to 10 TB, $0.19 Asia, $0.28 South Korea, Africa and India) and $0.01 per 10,000 requests after 1 million; Network Services packages start at $1,500 and $6,000 a month. Bunny.net CDN is $0.01/GB in Europe and North America, $0.03/GB in Asia and Oceania, $0.045/GB in South America, $0.06/GB in the Middle East and Africa, with a $1 monthly minimum and no request fees. KeyCDN is $0.04/GB for the first 10 TB in North America and Europe, $0.08/GB in Asia and Oceania, $0.10/GB in Africa and Latin America, no request charges and a $4 monthly minimum.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/fastly-vs-bunny-net-vs-keycdn.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/fastly-vs-bunny-net-vs-keycdn.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/fastly-vs-bunny-net-vs-keycdn.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/fastly-vs-bunny-net-vs-keycdn.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/fastly-vs-bunny-net-vs-keycdn.html">
+  <meta property="og:title" content="Fastly vs Bunny.net vs KeyCDN Pricing 2027: Egress per GB, Request Fees and Regional Traps">
+  <meta property="og:description" content="Fastly: 100 GB + 1M requests free, then $0.12/GB (NA/EU), $0.19/GB (Asia), $0.28/GB (South Korea/Africa/India), $0.01 per 10,000 requests; packages from $1,500/mo. Bunny: $0.01/GB EU/NA, $0.03 Asia, $0.045 SA, $0.06 MEA, $1 min, no request fees. KeyCDN: $0.04/GB first 10 TB NA/EU, $0.08 Asia, $0.10 Africa/LatAm, $4 min. Checked 2026-12-30, USD.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/fastly-vs-bunny-net-vs-keycdn.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fastly vs Bunny.net vs KeyCDN pricing 2027 — egress per GB, request fees and regional traps, checked 2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fastly vs Bunny.net vs KeyCDN Pricing 2027: Egress per GB, Request Fees and Regional Traps">
+  <meta name="twitter:description" content="Fastly 100 GB + 1M requests free then $0.12/GB NA/EU, $0.19 Asia, $0.28 South Korea/Africa/India + $0.01 per 10,000 requests · Bunny $0.01/GB EU/NA, $0.03 Asia, $0.045 SA, $0.06 MEA, no request fees · KeyCDN $0.04/GB NA/EU, $0.08 Asia, $0.10 Africa/LatAm, no request charges · Checked 2026-12-30, USD.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/fastly-vs-bunny-net-vs-keycdn.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Fastly vs Bunny.net vs KeyCDN Pricing 2027: Egress per GB, Request Fees and Regional Traps",
+  "url": "https://a2alabs.dev/en/fastly-vs-bunny-net-vs-keycdn.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2026-12-30 22:50 KST in USD on fastly.com/pricing, bunny.net/pricing and keycdn.com/pricing: Fastly includes 100 GB and 1 million requests free, then bills bandwidth per GB per region per month ($0.12 North America and Europe for 100 GB to 10 TB, $0.19 Asia, $0.28 South Korea, Africa and India) and $0.01 per 10,000 requests after 1 million; Network Services packages start at $1,500 and $6,000 a month. Bunny.net CDN is $0.01/GB in Europe and North America, $0.03/GB in Asia and Oceania, $0.045/GB in South America, $0.06/GB in the Middle East and Africa, with a $1 monthly minimum and no request fees. KeyCDN is $0.04/GB for the first 10 TB in North America and Europe, $0.08/GB in Asia and Oceania, $0.10/GB in Africa and Latin America, no request charges and a $4 monthly minimum.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Fastly — free tier with 100 GB bandwidth and 1 million requests free; then $0.12 per GB per region per month in North America and Europe (100 GB to 10 TB), $0.19 in Asia, Australia, Saudi Arabia and South America, $0.28 in South Korea, Africa and India; $0.01 per 10,000 requests after 1 million; Network Services packages Basic $1,500/month and Starter $6,000/month",
+      "description": "Fastly pricing checked 2026-12-30 on fastly.com/pricing: Free tier usage-based (100 GB bandwidth free a month; 1 million requests free; 5 TLS domains free; 100,000 image requests free); Full Site Delivery bandwidth per GB per region per month: 100 GB to 10 TB North America $0.12, Europe $0.12, Asia $0.19, Australia $0.19, Saudi Arabia $0.19, South America $0.19, Mexico $0.16, Africa $0.28, India $0.28, South Korea $0.28; next 10 TB North America and Europe $0.08, Asia and Australia $0.14, Mexico $0.12, Africa and India $0.24; requests 1 million free, $0.01 per 10,000 requests from 1 million to 100 million, $0.0095 per 10,000 beyond; TLS 5 domains free then $20 per domain per month (Managed TLS Commercial CA $275 per domain per month; mutual TLS 2 domains free then $500 flat); Network Services packages Basic $1,500/month (100 million requests, 20 TLS domains, 30 million image requests) and Starter $6,000/month (500 million requests, 40 TLS domains, 150 million image requests), Advantage and Ultimate contact sales; Compute Starter $500/month; Security packages contact sales; package requirement: no more than 10% of traffic may originate in African, Indian or South Korean billing regions and not for streaming.",
+      "url": "https://www.fastly.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Bunny.net CDN — Standard network $0.01/GB in Europe and North America, $0.03/GB in Asia and Oceania, $0.045/GB in South America, $0.06/GB in the Middle East and Africa; Volume network from $0.005/GB for the first 500 TB; $1 monthly minimum, no request fees, 14-day free trial",
+      "description": "Bunny.net pricing checked 2026-12-30 on bunny.net/pricing: CDN Standard network (119 PoPs) Europe and North America $0.01/GB, South America $0.045/GB, Asia and Oceania $0.03/GB, Middle East and Africa $0.06/GB; Volume network (10 PoPs) first 500 TB $0.005/GB, 500 TB to 1 PB $0.004/GB, 1 PB to 2 PB $0.002/GB, from 2 PB contact us; $1 monthly minimum; no request fees; all features included (replication zones, overcharge protection monthly bandwidth limits); payment by PayPal, major credit cards and crypto; 14-day free trial with no credit card required; comparison on the page: 5 TB Europe and North America bunny.net $50 vs Fastly $600+ (CDNPerf data March 2025).",
+      "url": "https://bunny.net/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "KeyCDN — first 10 TB per month $0.04/GB in North America and Europe, $0.08/GB in Asia and Oceania, $0.10/GB in Africa and Latin America; no request charges; $4 monthly minimum; $49 minimum payment; 14-day free trial with no credit card",
+      "description": "KeyCDN pricing checked 2026-12-30 on keycdn.com/pricing: bandwidth per GB per month: North America and Europe first 10 TB $0.04, next 40 TB $0.03, next 50 TB $0.02, over 100 TB $0.01; Asia and Oceania first 10 TB $0.08, next 40 TB $0.06, next 50 TB $0.04, over 100 TB $0.02; Africa and Latin America first 10 TB $0.10, next 40 TB $0.08, next 50 TB $0.06, over 100 TB $0.04; no request charges (unlimited HTTP and HTTPS requests); minimum charge $4 a month; minimum payment $49; first 3 zones free then $1 per zone per month; push zone storage first 500 GB $0.12/GB, next 500 GB $0.08/GB, above 1 TB $0.04/GB (pull zone storage no extra cost); log forwarding $1 a day; image processing $0.40 per 1,000 operations; TLS certificates no additional cost; 24/7 support included; payment by credit card, PayPal or bank wire; 14-day free trial from the homepage.",
+      "url": "https://www.keycdn.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/fastly-vs-bunny-net-vs-keycdn.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much do Fastly, Bunny.net and KeyCDN cost in 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fastly includes 100 GB and 1 million requests free, then charges $0.12 per GB in North America and Europe for 100 GB to 10 TB, $0.19 in Asia and $0.28 in South Korea, Africa and India, plus $0.01 per 10,000 requests above 1 million; its Network Services packages are $1,500 and $6,000 a month. Bunny.net CDN is $0.01/GB in Europe and North America, $0.03/GB in Asia and Oceania, $0.045/GB in South America and $0.06/GB in the Middle East and Africa, with a $1 monthly minimum and no request fees. KeyCDN is $0.04/GB for the first 10 TB in North America and Europe, $0.08/GB in Asia and Oceania and $0.10/GB in Africa and Latin America, with no request charges, a $4 monthly minimum charge and a $49 minimum payment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does 10 TB a month cost on each CDN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In North America and Europe: Bunny.net about $100 a month (10,000 GB × $0.01), KeyCDN $400 a month (first 10 TB × $0.04) and Fastly about $1,237 a month calculated ((10,000 − 100) GB × $0.12 plus 49 million requests at $0.01 per 10,000). For a mixed audience of 5,000 GB North America and Europe, 2,500 GB Asia and 2,500 GB South America, our calculation gives Bunny $237.50, KeyCDN $650.00 and Fastly $1,587.00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Fastly charge per request?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Fastly includes 1 million requests a month free, then bills $0.01 per 10,000 requests from 1 million to 100 million and $0.0095 per 10,000 beyond that, per region per month. That is $100 per 10 million requests at the first paid tier. Bunny.net and KeyCDN do not charge per request."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which regions are cheapest and most expensive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fastly’s 100 GB–10 TB rate is $0.12/GB in North America and Europe, $0.16 in Mexico, $0.19 in Asia, Australia, Saudi Arabia and South America, and $0.28 in South Korea, Africa and India. Bunny.net is $0.01 in Europe and North America, $0.03 in Asia and Oceania, $0.045 in South America and $0.06 in the Middle East and Africa. KeyCDN is $0.04 in North America and Europe, $0.08 in Asia and Oceania and $0.10 in Africa and Latin America for the first 10 TB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free trial or free tier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fastly has a permanent free tier with 100 GB bandwidth and 1 million requests a month free, plus 5 TLS domains and 100,000 image requests free. Bunny.net offers a 14-day free trial with no credit card required. KeyCDN offers a 14-day free trial with no credit card required on its homepage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What hidden fees should I check?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At Fastly: TLS beyond 5 domains costs $20/domain/month, Managed TLS Commercial CA is $275/domain/month, mutual TLS beyond 2 domains is a $500 flat rate, and Network Services packages cap traffic from African, Indian and South Korean billing regions at 10% and exclude streaming. At KeyCDN: zones beyond 3 cost $1/month each, push zone storage starts at $0.12/GB, log forwarding is $1/day and image processing $0.40 per 1,000 operations; the minimum payment is $49. At Bunny.net: no request fees and all features included, with a $1 monthly minimum."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Bunny’s Standard and Volume networks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Standard network has 119 PoPs with regional pricing ($0.01/GB Europe and North America, $0.03 Asia and Oceania, $0.045 South America, $0.06 Middle East and Africa). The Volume network has 10 PoPs and one global rate: $0.005/GB for the first 500 TB, $0.004/GB from 500 TB to 1 PB and $0.002/GB from 1 PB to 2 PB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a flat monthly package instead of usage billing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fastly sells Network Services packages: Basic at $1,500 a month with 100 million requests and 20 TLS domains, and Starter at $6,000 a month with 500 million requests and 40 TLS domains; Advantage and Ultimate are contact sales. Compute Starter is $500 a month and Observability Starter $1,500 a month. Bunny.net and KeyCDN publish usage-based rates only on their CDN pricing pages."
+      }
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Fastly vs Bunny.net vs KeyCDN: CDN Pricing Compared",
+      "item": "https://a2alabs.dev/en/fastly-vs-bunny-net-vs-keycdn.html"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Fastly vs Bunny.net vs KeyCDN Pricing 2027: Egress per GB, Request Fees and Regional Traps",
+  "description": "Checked 2026-12-30 22:50 KST in USD on fastly.com/pricing, bunny.net/pricing and keycdn.com/pricing: Fastly includes 100 GB and 1 million requests free, then bills bandwidth per GB per region per month ($0.12 North America and Europe for 100 GB to 10 TB, $0.19 Asia, $0.28 South Korea, Africa and India) and $0.01 per 10,000 requests after 1 million; Network Services packages start at $1,500 and $6,000 a month. Bunny.net CDN is $0.01/GB in Europe and North America, $0.03/GB in Asia and Oceania, $0.045/GB in South America, $0.06/GB in the Middle East and Africa, with a $1 monthly minimum and no request fees. KeyCDN is $0.04/GB for the first 10 TB in North America and Europe, $0.08/GB in Asia and Oceania, $0.10/GB in Africa and Latin America, no request charges and a $4 monthly minimum.",
+  "url": "https://a2alabs.dev/en/fastly-vs-bunny-net-vs-keycdn.html",
+  "image": "https://a2alabs.dev/en/og/fastly-vs-bunny-net-vs-keycdn.png",
+  "inLanguage": "en",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+
+  
+<style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+</style>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+</head>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2026-12-30 22:50 KST · USD</li>
+      <li>CDN pricing · 3 vendors · egress per GB by region, requests, packages</li>
+      <li>Fastly · Bunny.net · KeyCDN</li>
+    </ul>
+    <h1>
+      Fastly vs Bunny.net vs KeyCDN Pricing 2027: Egress per GB, Request Fees and Regional Traps
+      <span class="h1-sub">Why Fastly’s $0.12/GB is only the North America and Europe rate, why $0.01 per 10,000 requests can outweigh bandwidth on an API, and why Bunny’s $0.01/GB hides a $1 minimum with no request fees</span>
+    </h1>
+    <p class="lede">
+      <p>Budgeting CDN egress for 2027? We opened the official pricing pages of <strong>Fastly, Bunny.net and KeyCDN</strong> in USD on 2026-12-30 and read every regional per-GB tier, request rate, minimum charge, zone fee and package line by line.</p>      <p>The headline: <strong>Fastly</strong> includes <strong>100 GB of bandwidth and 1 million requests free</strong> each month, then charges <strong>$0.12/GB in North America and Europe</strong> (100 GB to 10 TB), <strong>$0.19/GB in Asia</strong>, <strong>$0.28/GB in South Korea, Africa and India</strong>, and <strong>$0.01 per 10,000 requests</strong> above 1 million; its Network Services packages start at <strong>$1,500/month</strong>. <strong>Bunny.net</strong> is <strong>$0.01/GB in Europe and North America</strong>, $0.03/GB in Asia and Oceania, $0.045/GB in South America and $0.06/GB in the Middle East and Africa, with a <strong>$1 monthly minimum and no request fees</strong>. <strong>KeyCDN</strong> is <strong>$0.04/GB for the first 10 TB</strong> in North America and Europe ($0.08 Asia and Oceania, $0.10 Africa and Latin America), with <strong>no request charges</strong> and a <strong>$4 minimum charge / $49 minimum payment</strong>.</p>
+    </p>
+    <ul class="meta-row" aria-label="Basis">
+      <li><strong>Checked</strong><time datetime="2026-12-30T22:50+09:00">2026-12-30 22:50 KST</time> (13:50 UTC)</li>
+      <li><strong>Basis</strong>10 TB egress a month (10,000 GB, North America and Europe) · 50 million requests</li>
+      <li><strong>Currency</strong>USD list price · before taxes</li>
+      <li><strong>Plans</strong>Fastly · Bunny.net · KeyCDN</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2026-12-30 22:50 KST · USD · CDN pricing · egress per GB by region, requests, packages · official pricing pages · Prices may change</p>
+        <p>Disclosure: No affiliate or sponsored links on this page. Every outbound link goes directly to the provider’s official pricing page or documentation; we earn no commission. We did not buy or test any plan, and the figures are the providers’ published list prices in USD before tax.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which CDN is actually cheapest for 10 TB of egress and 50 million requests a month? — Quick Answer</h2>
+      <p class="section-lead">Start with two numbers: where your users are and how many requests you serve. Fastly meters bandwidth by region and charges per 10,000 requests after the first million; Bunny.net and KeyCDN charge bandwidth only, but their regional rates differ by up to 6×.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by situation">
+        <p class="qa-label">QUICK ANSWER · FASTLY VS BUNNY.NET VS KEYCDN · CHECKED 2026-12-30 22:50 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by traffic region and request volume (USD list price, before tax; checked 2026-12-30 22:50 KST)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Prototyping or a small site under 100 GB and 1 million requests a month</th>
+                <td><strong>Fastly — Free</strong><br>usage based, no base fee</td>
+                <td><span class="price-main">$0</span></td>
+                <td>100 GB bandwidth free a month, 1 million requests free, 5 TLS domains free, 100,000 image requests free, 2 mutual TLS domains free, 10 million compute requests free, 100 million compute vCPU ms free; sign up free</td>
+                <td class="qa-trap">Everything above the free allowances is billed at the usage rates: $0.12/GB in North America and Europe, $0.19 Asia, $0.28 in South Korea, Africa and India, and $0.01 per 10,000 requests; the free tier is described for prototyping, learning and smaller workloads; 5 TLS domains free then $20 per domain per month</td>
+              </tr>
+              <tr>
+                <th scope="row">10 TB a month of egress, all in North America and Europe, with 50 million requests</th>
+                <td><strong>Bunny.net — Standard network</strong><br>$0.01/GB, no request fees</td>
+                <td><span class="price-main">$0.01/GB</span></td>
+                <td>Europe and North America $0.01/GB → 10,000 GB × $0.01 = $100/month (calculated); no request fees; $1 monthly minimum; all features included; 14-day free trial with no credit card</td>
+                <td class="qa-trap">The $0.01/GB rate is only for Europe and North America on the 119-PoP Standard network; Asia and Oceania is $0.03/GB (3×), South America $0.045/GB (4.5×), Middle East and Africa $0.06/GB (6×); the cheaper Volume network ($0.005/GB for the first 500 TB) runs on just 10 PoPs</td>
+              </tr>
+              <tr>
+                <th scope="row">10 TB a month in North America and Europe with a flat $4 minimum and no per-request meter</th>
+                <td><strong>KeyCDN — Pay as you go</strong><br>first 10 TB at $0.04/GB</td>
+                <td><span class="price-main">$0.04/GB</span></td>
+                <td>North America and Europe first 10 TB $0.04/GB → 10,000 GB × $0.04 = $400/month (calculated); unlimited HTTP and HTTPS requests at no charge; $4 monthly minimum; first 3 zones free; TLS certificates free; 24/7 support included; 14-day free trial</td>
+                <td class="qa-trap">The $0.04 first-tier rate is doubled in Asia and Oceania ($0.08) and 2.5× in Africa and Latin America ($0.10); there is a $49 minimum payment even though the minimum charge is $4; over 100 TB rates drop only to $0.01–$0.04 depending on region; push zone storage is $0.12/GB and log forwarding $1/day</td>
+              </tr>
+              <tr>
+                <th scope="row">10 TB a month in North America and Europe with 50 million requests on Fastly</th>
+                <td><strong>Fastly — Growth (pay as you go)</strong><br>100 GB free, then per-GB and per-request</td>
+                <td><span class="price-main">$0.12/GB</span></td>
+                <td>North America and Europe $0.12/GB for 100 GB to 10 TB: (10,000 − 100) × $0.12 = $1,188.00; 50 million requests: first 1 million free, 49 million / 10,000 × $0.01 = $49.00 → $1,237.00/month (calculated)</td>
+                <td class="qa-trap">Bandwidth is billed per GB per region per month, so the 100 GB free allowance applies in each region separately; requests are $0.01 per 10,000 from 1 million to 100 million and $0.0095 per 10,000 beyond; automatic volume discounts apply to eligible services; the 100 GB free tier does not mean a free CDN</td>
+              </tr>
+              <tr>
+                <th scope="row">A global audience split across NA/EU, Asia and South America</th>
+                <td><strong>Bunny.net — Standard network</strong><br>regional per-GB rates</td>
+                <td><span class="price-main">$0.01/GB</span></td>
+                <td>10 TB split 50% NA/EU (5,000 GB × $0.01 = $50.00), 25% Asia/Oceania (2,500 × $0.03 = $75.00), 25% South America (2,500 × $0.045 = $112.50) → $237.50/month (calculated)</td>
+                <td class="qa-trap">Compare: Fastly same split = $588.00 + $475.00 + $475.00 = $1,538.00 bandwidth plus $49.00 requests = $1,587.00 (calculated); KeyCDN = $200 + $200 + $250 = $650.00 (calculated); Bunny’s cheap $0.005/GB Volume network has only 10 PoPs and is aimed at 500 TB-plus high-bandwidth projects</td>
+              </tr>
+              <tr>
+                <th scope="row">An enterprise that wants one bill, predictable pricing and support</th>
+                <td><strong>Fastly — Network Services package</strong><br>Basic $1,500/mo · Starter $6,000/mo</td>
+                <td><span class="price-main">$1,500</span></td>
+                <td>Basic $1,500/month: 100 million requests, 20 TLS domains, 30 million image requests, 2 mutual TLS domains, 100 million WebSocket minutes, Standard support; Starter $6,000/month: 500 million requests, 40 TLS domains, 150 million image requests, unlimited mutual TLS, Gold support; Advantage and Ultimate contact sales</td>
+                <td class="qa-trap">Packages are for web pages and web APIs and not for streaming, and no more than 10% of traffic may originate in the African, Indian or South Korean billing regions; Enterprise, Compute Advantage/Ultimate and every Security package are quote-only; Compute Starter is $500/month and Observability Starter $1,500/month as separate packages</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">All prices are USD list prices before tax from fastly.com/pricing, bunny.net/pricing and keycdn.com/pricing, checked 2026-12-30 22:50 KST. Calculations assume 10 TB = 10,000 GB. Fastly’s $1,237.00 at 10 TB NA/EU and 50 million requests is (10,000 − 100) × $0.12 + (49,000,000 / 10,000) × $0.01. Bunny $100 and KeyCDN $400 are 10,000 GB × the North America and Europe rate. We did not sign up for trials or buy any plan.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">
+For <strong>10 TB a month in North America and Europe with 50 million requests</strong>, <strong>Bunny.net is the cheapest published option at about $100/month</strong> (10,000 GB × $0.01/GB, no request fees), followed by <strong>KeyCDN at $400/month</strong> (first 10 TB × $0.04/GB, no request charges). <strong>Fastly costs about $1,237/month</strong> (calculated: 9,900 GB × $0.12 + 49 million requests at $0.01 per 10,000). If a quarter of the traffic goes to Asia and a quarter to South America, Bunny is about $237.50, KeyCDN $650.00 and Fastly $1,587.00 (calculated) — the regional multiplier matters more than the headline rate.
+        </p>
+        <ul class="tldr-points">
+          
+<li><strong>Fastly free tier:</strong> 100 GB bandwidth and 1 million requests a month free; 5 TLS domains free; 100,000 image requests free; then usage rates.</li>          <li><strong>Fastly bandwidth (100 GB–10 TB):</strong> North America and Europe $0.12/GB; Mexico $0.16; Asia, Australia, Saudi Arabia and South America $0.19; South Korea, Africa and India $0.28; next 10 TB drops to $0.08 (NA/EU) to $0.24 (Africa/India).</li>          <li><strong>Fastly requests:</strong> 1 million free; $0.01 per 10,000 from 1 million to 100 million; $0.0095 per 10,000 beyond; billed per region per month.</li>          <li><strong>Fastly packages:</strong> Network Services Basic $1,500/month (100 million requests, 20 TLS domains), Starter $6,000/month (500 million requests, 40 TLS domains); Compute Starter $500/month; Security and Enterprise quote-only; no more than 10% of traffic from Africa, India or South Korea.</li>          <li><strong>Bunny.net CDN:</strong> Europe and North America $0.01/GB, Asia and Oceania $0.03/GB, South America $0.045/GB, Middle East and Africa $0.06/GB; Volume network first 500 TB $0.005/GB; $1 monthly minimum; no request fees; 14-day free trial with no credit card.</li>          <li><strong>KeyCDN:</strong> North America and Europe first 10 TB $0.04/GB, next 40 TB $0.03, next 50 TB $0.02, over 100 TB $0.01; Asia and Oceania $0.08/$0.06/$0.04/$0.02; Africa and Latin America $0.10/$0.08/$0.06/$0.04; no request charges; $4 minimum charge and $49 minimum payment.</li>          <li><strong>KeyCDN extras:</strong> first 3 zones free then $1/month each; push zone storage $0.12/GB for the first 500 GB; log forwarding $1/day; image processing $0.40 per 1,000 operations; TLS free.</li>          <li><strong>Fastly TLS extras:</strong> 5 domains free then $20 per domain per month for managed/BYO certificates; Managed TLS Commercial CA $275 per domain per month; mutual TLS 2 domains free then $500 flat rate.</li>          <li><strong>Stress test:</strong> on Fastly, 50 million requests add $49 (49 million at $0.01 per 10,000); on an API with 500 million requests, request metering alone is about $474 (calculated) — Bunny.net and KeyCDN charge nothing per request.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Cheapest at 10 TB NA/EU · ~$100/mo calc</span>
+          <h3>Bunny.net CDN (Standard network)</h3>
+          <p class="pick-price">$0.01/GB <small>Europe and North America $0.01/GB · Asia and Oceania $0.03 · South America $0.045 · Middle East and Africa $0.06 · $1 monthly minimum · no request fees</small></p>
+          <p>Ten terabytes a month in Europe and North America works out to about $100 (calculated) with no request fees and a $1 minimum; the $0.01 rate is only for those two regions, though.</p>
+          <a class="pick-link" href="#bunny">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--accent2">Flat regional tiers · $4 minimum</span>
+          <h3>KeyCDN</h3>
+          <p class="pick-price">$0.04/GB <small>North America and Europe first 10 TB $0.04/GB · next 40 TB $0.03 · next 50 TB $0.02 · over 100 TB $0.01 · no request charges</small></p>
+          <p>No request charges, a $4 monthly minimum and automatic volume tiers as you pass 10 TB, 50 TB and 100 TB; Asia and Africa are $0.08 and $0.10 in the first tier.</p>
+          <a class="pick-link" href="#keycdn">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--accent3">Most features free · per-request meter</span>
+          <h3>Fastly</h3>
+          <p class="pick-price">$0.12/GB <small>100 GB + 1 million requests free · NA/EU $0.12/GB · Asia $0.19 · South Korea/Africa/India $0.28 · $0.01 per 10,000 requests · packages from $1,500/mo</small></p>
+          <p>The most generous free tier and the widest set of edge services, but per-GB rates are 12× Bunny in NA/EU and every request above 1 million is metered.</p>
+          <a class="pick-link" href="#fastly">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Where do CDN pricing pages hide the real cost?</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Six catches the CDN pricing pages keep out of the headline rate</p>
+            <p><strong>Fastly’s $0.12/GB is a North America and Europe rate.</strong> The same 100 GB–10 TB tier is $0.16/GB in Mexico, $0.19/GB in Asia, Australia, Saudi Arabia and South America, and <strong>$0.28/GB in South Korea, Africa and India</strong>. Bandwidth is billed per GB per region per month, so the 100 GB free allowance applies inside each region.</p>
+            <p><strong>Fastly meters requests separately.</strong> 1 million requests are free, then $0.01 per 10,000 up to 100 million and $0.0095 per 10,000 beyond — that is $100 per 10 million requests. On API-heavy workloads the request meter can rival bandwidth, and Bunny.net and KeyCDN charge nothing per request.</p>
+            <p><strong>Fastly’s packages carry rules.</strong> Network Services Basic ($1,500/month) and Starter ($6,000/month) are for web pages and web APIs, not streaming, and <strong>no more than 10% of traffic may originate in the African, Indian or South Korean billing regions</strong>. TLS is only free for 5 domains, then $20 per domain per month; Managed TLS Commercial CA is $275 per domain per month; mutual TLS beyond 2 domains is a $500 flat rate.</p>
+            <p><strong>Bunny’s $0.01/GB is Europe and North America only, and the $0.005/GB Volume network is not the same product.</strong> Asia and Oceania is $0.03/GB, South America $0.045/GB and the Middle East and Africa $0.06/GB on the 119-PoP Standard network; the Volume network at $0.005/GB for the first 500 TB runs on 10 PoPs. There is a $1 monthly minimum.</p>
+          <p class="quote">
+            Fastly package requirement on fastly.com/pricing: “Packages are intended for web pages (including HTML) and web APIs, and are not intended for streaming services. No more than 10% of traffic may originate in the African, Indian, or South Korean billing regions.” A global audience in those regions pushes you out of the flat package.
+          </p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span>Split your monthly egress by region before comparing rates: Fastly has 10 regional columns, Bunny has 4 region groups and KeyCDN has 3. A global 10 TB month produced $1,587 (Fastly), $237.50 (Bunny) and $650 (KeyCDN) in our calculation.</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span>Count requests: Fastly bills $0.01 per 10,000 after 1 million ($1 per million, dropping to $0.95 per million above 100 million); Bunny and KeyCDN charge nothing per request.</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span>Add TLS domains: Fastly gives 5 free then $20/domain/month, $275/domain/month for Managed TLS Commercial CA, and $500 flat beyond 2 mutual TLS domains; KeyCDN says all supported TLS certificates have no additional cost; Bunny includes features at no extra charge.</span></li>
+            <li><span class="step" aria-hidden="true">4</span><span>Check minimums and payment terms: Bunny $1 monthly minimum; KeyCDN $4 monthly minimum charge and $49 minimum payment; Fastly has no stated minimum on usage-based plans but packages start at $1,500/month.</span></li>
+            <li><span class="step" aria-hidden="true">5</span><span>Check the extras: KeyCDN push zone storage $0.12/GB (first 500 GB), $1 per zone after 3, log forwarding $1/day, image processing $0.40 per 1,000 operations; Fastly image optimizer 100,000 free then per-10,000 pricing; Bunny replication zones and overcharge protection included.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do Fastly, Bunny.net and KeyCDN compare plan by plan?</h2>
+      <p class="section-lead">Eight plans and rate cards across the three CDNs, in free-to-paid order, with the price drivers and the limit that stops each option — all USD list prices checked on 2026-12-30.</p>
+      <p class="scroll-hint" aria-hidden="true">← Swipe the table sideways on a phone to see the trap column.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>CDN plans and rate cards compared — USD list price before tax (checked 2026-12-30 22:50 KST)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Vendor · Plan<br><span class="th-sub">free → paid order</span></th>
+              <th scope="col">Price (USD)<br><span class="th-sub">per month · per GB · per request</span></th>
+              <th scope="col">Free allowance<br><span class="th-sub">what $0 gets you</span></th>
+              <th scope="col">Paid allowance<br><span class="th-sub">what the entry paid plan includes</span></th>
+              <th scope="col">Extra fees<br><span class="th-sub">requests · TLS · storage · log forwarding</span></th>
+              <th scope="col">Billing · term<br><span class="th-sub">monthly · minimum · contract</span></th>
+              <th scope="col">Limits<br><span class="th-sub">bandwidth · requests · regions</span></th>
+              <th scope="col">Cut-off<br><span class="th-sub">where the plan stops</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price page hides</span></th>
+              <th scope="col">Best fit<br><span class="th-sub">who should pick it</span></th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Fastly</span>
+                <span class="prod-name">Free tier — usage based</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">$0 base · 100 GB bandwidth free · 1 million requests free · 5 TLS domains free · 100,000 image requests free</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fastly">Check pricing</a></span></td>
+              <td>Free tier: 100 GB bandwidth a month free, 1 million requests free, 5 managed/BYO TLS domains free, 5 Certainly domains free, 100,000 image requests free, 2 mutual TLS domains free, 10 million compute requests free, 100 million compute vCPU ms free</td>
+              <td>—</td>
+              <td>Above the free allowances: bandwidth $0.12–$0.28/GB by region; requests $0.01 per 10,000; TLS beyond 5 domains $20/domain/month; Managed TLS Commercial CA $275/domain/month; mutual TLS beyond 2 domains $500 flat</td>
+              <td>Usage-based, pay-as-you-go; no base fee on the free tier</td>
+              <td>100 GB and 1 million requests free; bandwidth billed per GB per region per month</td>
+              <td>Anything above 100 GB, 1 million requests or 5 TLS domains is billed at usage rates</td>
+              <td class="trap-cell">“Free” is an allowance, not a plan: the 100 GB is per region and the $0.12/GB NA/EU rate is 12× Bunny’s $0.01</td>
+              <td>Prototyping, learning and small workloads under the free allowances</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">Fastly</span>
+                <span class="prod-name">Growth — pay as you go</span>
+              </th>
+              <td><span class="price-main">$0.12/GB</span><span class="price-sub">NA/EU $0.12/GB (100 GB–10 TB) · Asia/Australia/Saudi/South America $0.19 · Mexico $0.16 · South Korea/Africa/India $0.28 · requests $0.01 per 10,000 after 1M</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fastly">Check pricing</a></span></td>
+              <td>100 GB bandwidth and 1 million requests free every month</td>
+              <td>Usage-based with automatic volume discounts: bandwidth per GB per region per month; 100 GB–10 TB NA/EU $0.12, next 10 TB $0.08; requests 1M–100M $0.01 per 10,000, next 100M $0.0095 per 10,000</td>
+              <td>TLS beyond 5 domains $20/domain/month; Managed TLS Commercial CA $275/domain/month; mutual TLS beyond 2 domains $500 flat; image optimizer 100,000 free then per 10,000; compute requests and vCPU ms billed separately</td>
+              <td>Pay-as-you-go, usage-based</td>
+              <td>10 regional bandwidth columns; request tiers change at 1 million and 100 million; 100 GB free per region</td>
+              <td>High-volume pricing is “contact us”; enterprise packages start at $1,500/month</td>
+              <td class="trap-cell">At 10 TB NA/EU and 50 million requests the bill is about $1,237/month (calculated); request fees add $49 and are $100 per 10 million</td>
+              <td>Teams that want usage-based pricing with regional granularity and a free start</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">Fastly</span>
+                <span class="prod-name">Network Services Basic package</span>
+              </th>
+              <td><span class="price-main">$1,500</span><span class="price-sub">per month · 100 million requests · 20 TLS domains · 30 million image requests · 2 mutual TLS domains · Standard support</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fastly">Check pricing</a></span></td>
+              <td>—</td>
+              <td>Basic $1,500/month: 100 million requests, 20 TLS domains, 30 million image requests, 2 mutual TLS domains, 100 million WebSocket minutes, Standard support; for web pages and web APIs, not streaming</td>
+              <td>No more than 10% of traffic may originate in the African, Indian or South Korean billing regions; overage and add-ons via sales</td>
+              <td>Monthly package</td>
+              <td>100 million requests; 20 TLS domains; 30 million image requests</td>
+              <td>Advantage and Ultimate packages are contact sales; streaming traffic is excluded</td>
+              <td class="trap-cell">Package pricing is not a bandwidth bundle — the page lists requests, domains and features, and the regional 10% rule disqualifies traffic-heavy Africa, India or South Korea audiences</td>
+              <td>Mid-size sites that want a fixed monthly bill and Standard support</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">Fastly</span>
+                <span class="prod-name">Network Services Starter package</span>
+              </th>
+              <td><span class="price-main">$6,000</span><span class="price-sub">per month · 500 million requests · 40 TLS domains · 150 million image requests · unlimited mutual TLS · Gold support</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fastly">Check pricing</a></span></td>
+              <td>—</td>
+              <td>Starter $6,000/month: 500 million requests, 40 TLS domains, 150 million image requests, unlimited mutual TLS domains, 100 million WebSocket minutes, Gold support; for web pages and web APIs, not streaming</td>
+              <td>Same 10% traffic cap for Africa, India and South Korea billing regions; more via sales</td>
+              <td>Monthly package</td>
+              <td>500 million requests; 40 TLS domains; 150 million image requests</td>
+              <td>Advantage and Ultimate contact sales; Compute Starter ($500/month) and Observability Starter ($1,500/month) are separate packages</td>
+              <td class="trap-cell">$6,000/month is the last published network package price; beyond it every package is a quote</td>
+              <td>Growing sites needing Gold support and 500 million requests</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">Fastly</span>
+                <span class="prod-name">Enterprise — custom</span>
+              </th>
+              <td><span class="price-main">Not disclosed</span><span class="price-sub">custom pricing · contact sales · quote only · every Security package is also quote only</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fastly">Check pricing</a></span></td>
+              <td>—</td>
+              <td>Enterprise: custom pricing, expert guidance and enterprise support; Network Services Advantage and Ultimate, Compute Advantage and Ultimate, all Security packages (Security Core, Security Core Plus, Security Total) and AI platform products are quote only</td>
+              <td>Volume discounts negotiated; high-volume pricing via contact</td>
+              <td>Custom contract</td>
+              <td>Not published</td>
+              <td>No public price for Enterprise, Advantage, Ultimate or Security packages</td>
+              <td class="trap-cell">Quote only — and security packages (Next-Gen WAF, DDoS, bot management, API security) are not in the published network package prices</td>
+              <td>Enterprises with complex compliance, security and support requirements</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">6</span>
+                <span class="prod-brand">Bunny.net</span>
+                <span class="prod-name">CDN Standard network — pay as you go</span>
+              </th>
+              <td><span class="price-main">$0.01/GB</span><span class="price-sub">EU & North America $0.01/GB · Asia & Oceania $0.03 · South America $0.045 · Middle East & Africa $0.06 · $1 monthly minimum · no request fees</span><span class="cta-cell"><a class="cta-sm" href="https://bunny.net/pricing/" data-tool="bunny" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Bunny.net">Check pricing</a></span></td>
+              <td>14-day free trial with no credit card required; no permanent free tier</td>
+              <td>Standard network (119 PoPs) regional per-GB pricing: Europe and North America $0.01/GB; Asia and Oceania $0.03/GB; South America $0.045/GB; Middle East and Africa $0.06/GB; no request fees; all features included; replication zones; overcharge protection with monthly bandwidth limits; PayPal, major credit cards and crypto</td>
+              <td>Only bandwidth is billed; $1 monthly minimum; no request fees; all features included at no extra charge</td>
+              <td>Pay as you go, $1 monthly minimum</td>
+              <td>Standard network 119 PoPs; regional rate applies by delivery region; bandwidth limits can be set for overcharge protection</td>
+              <td>Cheaper $0.005/GB volume rate requires the 10-PoP Volume network</td>
+              <td class="trap-cell">The $0.01/GB rate is Europe and North America only — Asia is 3× ($0.03), South America 4.5× ($0.045), Middle East and Africa 6× ($0.06)</td>
+              <td>Websites, downloads and streaming with mostly NA/EU traffic</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">7</span>
+                <span class="prod-brand">Bunny.net</span>
+                <span class="prod-name">CDN Volume network</span>
+              </th>
+              <td><span class="price-main">$0.005/GB</span><span class="price-sub">10 PoPs · single global rate · first 500 TB $0.005/GB · 500 TB–1 PB $0.004 · 1–2 PB $0.002 · 2 PB+ contact</span><span class="cta-cell"><a class="cta-sm" href="https://bunny.net/pricing/" data-tool="bunny" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Bunny.net">Check pricing</a></span></td>
+              <td>14-day free trial with no credit card required</td>
+              <td>Volume network (10 PoPs), one global rate: first 500 TB $0.005/GB; 500 TB to 1 PB $0.004/GB; 1 PB to 2 PB $0.002/GB; from 2 PB contact us</td>
+              <td>No request fees; $1 monthly minimum applies</td>
+              <td>Pay as you go</td>
+              <td>Volume network has 10 PoPs instead of 119</td>
+              <td>Above 2 PB contact sales</td>
+              <td class="trap-cell">“$0.005/GB” is a 10-PoP network, not the same 119-PoP Standard network; suitable for high-bandwidth single-region-ish projects</td>
+              <td>High-bandwidth projects willing to trade PoPs for price</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">8</span>
+                <span class="prod-brand">KeyCDN</span>
+                <span class="prod-name">Pay as you go — regional tiers</span>
+              </th>
+              <td><span class="price-main">$0.04/GB</span><span class="price-sub">NA & Europe first 10 TB $0.04/GB · next 40 TB $0.03 · next 50 TB $0.02 · over 100 TB $0.01 · no request charges · $4 minimum charge</span><span class="cta-cell"><a class="cta-sm" href="https://www.keycdn.com/pricing" data-tool="keycdn" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — KeyCDN">Check pricing</a></span></td>
+              <td>14-day free trial with no credit card required (homepage); no permanent free tier</td>
+              <td>North America and Europe: first 10 TB $0.04/GB, next 40 TB $0.03/GB, next 50 TB $0.02/GB, over 100 TB $0.01/GB; Asia and Oceania $0.08/$0.06/$0.04/$0.02; Africa and Latin America $0.10/$0.08/$0.06/$0.04; unlimited HTTP and HTTPS requests at no charge; first 3 zones free; TLS certificates free; 24/7 support included</td>
+              <td>Zones beyond 3: $1/month each; push zone storage $0.12/GB (first 500 GB), $0.08 (next 500 GB), $0.04 (above 1 TB); log forwarding $1/day; image processing $0.40 per 1,000 operations; $4 monthly minimum charge; $49 minimum payment; payment by card, PayPal or bank wire</td>
+              <td>Pay as you go, billed daily for push storage; $4 minimum charge; $49 minimum payment</td>
+              <td>Traffic measured as exact outbound bandwidth from edge servers in bytes; tiers change at 10 TB, 50 TB and 100 TB per region group</td>
+              <td>Over 100 TB discounted volume pricing by contact; volume pricing above 100,000 image operations by contact</td>
+              <td class="trap-cell">The $0.04 headline doubles to $0.08 in Asia and Oceania and 2.5× to $0.10 in Africa and Latin America; the minimum payment is $49 even though the minimum charge is $4</td>
+              <td>Teams with steady traffic that value no request fees and simple tiers</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">All figures are USD list prices before tax from the official pages on 2026-12-30 22:50 KST. Fastly bandwidth rates are per GB per region per month from the Full Site Delivery calculator: 100 GB to 10 TB Africa $0.28, Asia $0.19, Australia $0.19, Europe $0.12, India $0.28, Mexico $0.16, North America $0.12, Saudi Arabia $0.19, South America $0.19, South Korea $0.28; next 10 TB Africa $0.24, Asia $0.14, Australia $0.14, Europe $0.08, India $0.24, Mexico $0.12, North America $0.08, Saudi Arabia $0.14, South America $0.14, South Korea $0.24. “Calculated” totals use 10 TB = 10,000 GB and 50 million requests: Fastly (10,000 − 100) × $0.12 + 49,000,000 / 10,000 × $0.01 = $1,237.00; Bunny 10,000 × $0.01 = $100.00; KeyCDN 10,000 × $0.04 = $400.00. Mixed-region example: 5,000 GB NA/EU, 2,500 GB Asia, 2,500 GB South America → Fastly $1,538.00 bandwidth + $49.00 requests = $1,587.00; Bunny $50.00 + $75.00 + $112.50 = $237.50; KeyCDN $200.00 + $200.00 + $250.00 = $650.00. Plans marked “Not disclosed” publish no USD price. We did not request quotes or start trials.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What exactly does each CDN include at each price?</h2>
+      <p class="section-lead">Three cards, one per vendor: the list price at the top, the rates and inclusions you actually get, and the ceiling where the option stops.</p>
+
+      <div class="cards">
+
+        <article class="card" id="fastly" aria-labelledby="card-fastly-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent3">Free tier 100 GB + 1M requests · Growth usage-based · Network Services Basic $1,500/mo · Starter $6,000/mo · Enterprise quote</span>
+          </div>
+          <h3 id="card-fastly-title">Fastly — regional per-GB egress plus a per-request meter, with $1,500+ packages for fixed pricing</h3>
+          <p class="card-price">$0–$6,000 <small>Free tier (100 GB + 1 million requests free) · Growth pay as you go: NA/EU $0.12/GB, Asia $0.19, South Korea/Africa/India $0.28, $0.01 per 10,000 requests · Network Services Basic $1,500/month · Starter $6,000/month · Enterprise custom</small><span class="coupon">Official pricing page: fastly.com/pricing · checked 2026-12-30 22:50 KST</span></p>
+          <dl class="specs">
+            <dt>Free tier and Growth (usage-based)</dt><dd>Free tier: 100 GB bandwidth a month free, 1 million requests free, 5 TLS domains free, 100,000 image requests free, 2 mutual TLS domains free, 10 million compute requests free; described for prototyping, learning and smaller workloads. Growth: pay only for what you use with automatic volume discounts.</dd>
+            <dt>Bandwidth rates (per GB per region per month)</dt><dd>0–100 GB free; 100 GB–10 TB: Africa $0.28, Asia $0.19, Australia $0.19, Europe $0.12, India $0.28, Mexico $0.16, North America $0.12, Saudi Arabia $0.19, South America $0.19, South Korea $0.28; next 10 TB: Africa $0.24, Asia $0.14, Australia $0.14, Europe $0.08, India $0.24, Mexico $0.12, North America $0.08, Saudi Arabia $0.14, South America $0.14, South Korea $0.24. High-volume pricing by contact.</dd>
+            <dt>Requests and TLS</dt><dd>Requests: 1 million free; $0.01 per 10,000 requests from 1 million to 100 million; $0.0095 per 10,000 beyond, per region per month. TLS: Managed TLS (non-profit CA) and Bring Your Own Certificates 5 domains free then $20 per domain per month; Certainly 5 domains free then $20; Managed TLS Commercial CA $275 per domain per month; mutual TLS 2 domains free then $500 flat rate.</dd>
+            <dt>Packages (Network Services)</dt><dd>Basic $1,500/month: 100 million requests, 20 TLS domains, 30 million image requests, 2 mutual TLS domains, 100 million WebSocket minutes, Standard support. Starter $6,000/month: 500 million requests, 40 TLS domains, 150 million image requests, unlimited mutual TLS, Gold support. Advantage and Ultimate contact sales. Requirement: for web pages and web APIs, not streaming; no more than 10% of traffic may originate in the African, Indian or South Korean billing regions. Compute Starter $500/month; Observability Starter $1,500/month; all Security packages contact sales.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The strongest free tier and the broadest regional rate card, but Fastly is the most expensive per GB in every non-NA/EU region and the only one that meters every request above 1 million. Worth it when you need its edge platform and fixed packages; expensive for pure bulk egress.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Fastly</span>
+                <a class="cta" href="https://www.fastly.com/pricing" data-tool="fastly" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Fastly">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="bunny" aria-labelledby="card-bunny-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--accent">Standard network $0.01/GB (EU/NA) · $0.03 Asia · $0.045 South America · $0.06 MEA · $1 minimum · no request fees · 14-day trial</span>
+          </div>
+          <h3 id="card-bunny-title">Bunny.net — the lowest published per-GB rate with no request fees</h3>
+          <p class="card-price">$0.01/GB <small>Standard network (119 PoPs): Europe and North America $0.01/GB · Asia and Oceania $0.03/GB · South America $0.045/GB · Middle East and Africa $0.06/GB · Volume network (10 PoPs) first 500 TB $0.005/GB · $1 monthly minimum · no request fees</small><span class="coupon">Official pricing page: bunny.net/pricing · checked 2026-12-30 22:50 KST</span></p>
+          <dl class="specs">
+            <dt>CDN Standard network (119 PoPs)</dt><dd>Regional per-GB pricing: Europe and North America $0.01/GB; South America $0.045/GB; Asia and Oceania $0.03/GB; Middle East and Africa $0.06/GB. $1 monthly minimum. No request fees — only bandwidth. All features included at no extra charge. Payment by PayPal, major credit cards and crypto.</dd>
+            <dt>CDN Volume network (10 PoPs)</dt><dd>One global rate for high-bandwidth projects: first 500 TB $0.005/GB; 500 TB to 1 PB $0.004/GB; 1 PB to 2 PB $0.002/GB; from 2 PB contact us.</dd>
+            <dt>Included features and control</dt><dd>Replication zones for geo-replicated reliability; overcharge protection with monthly bandwidth limits; no request fees; all features included. The page’s own comparison (CDNPerf data, March 2025) shows 5 TB in Europe and North America at bunny.net $50 vs CDN77 $165, BytePlus $220, CacheFly $125, CloudFront $425+ and Fastly $600+.</dd>
+            <dt>Trial and other products</dt><dd>14-day free trial, no credit card required, setup in 2 minutes. Bunny Stream, Storage, Optimizer, DNS, Edge Scripting, Database, Magic Containers and Shield are separate products with their own pricing tabs and were not priced on this CDN page.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The clear winner on price for Europe and North America traffic: about $100 a month for 10 TB with no request fees. Check where your users are — Asia is 3× the rate, South America 4.5× and the Middle East and Africa 6× — and do not confuse the 119-PoP Standard network with the 10-PoP Volume network.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Bunny.net</span>
+                <a class="cta" href="https://bunny.net/pricing/" data-tool="bunny" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Bunny.net">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="keycdn" aria-labelledby="card-keycdn-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--accent2">NA/EU first 10 TB $0.04/GB · Asia/Oceania $0.08 · Africa/Latin America $0.10 · no request charges · $4 minimum charge · $49 minimum payment</span>
+          </div>
+          <h3 id="card-keycdn-title">KeyCDN — simple regional tiers, no request charges and a $49 minimum payment</h3>
+          <p class="card-price">$0.04/GB <small>North America and Europe first 10 TB $0.04/GB (next 40 TB $0.03, next 50 TB $0.02, over 100 TB $0.01) · Asia and Oceania $0.08/$0.06/$0.04/$0.02 · Africa and Latin America $0.10/$0.08/$0.06/$0.04 · no request charges · $4 monthly minimum charge · $49 minimum payment</small><span class="coupon">Official pricing page: keycdn.com/pricing · checked 2026-12-30 22:50 KST</span></p>
+          <dl class="specs">
+            <dt>Bandwidth tiers (per GB per month)</dt><dd>North America and Europe: first 10 TB $0.04, next 40 TB $0.03, next 50 TB $0.02, over 100 TB $0.01. Asia and Oceania: $0.08, $0.06, $0.04, $0.02. Africa and Latin America: $0.10, $0.08, $0.06, $0.04. Over 100 TB per month: contact for discounted volume pricing.</dd>
+            <dt>No request charges and minimums</dt><dd>Unlimited HTTP and HTTPS requests are included at no charge. Minimum charge is $4 a month based on combined account traffic and other services; minimum payment is $49. 24/7 technical support is included for all customers at no additional cost. TLS certificates have no additional cost. Payment: credit card, PayPal, bank wire. 14-day free trial, no credit card (homepage).</dd>
+            <dt>Zones, storage and add-ons</dt><dd>First 3 zones free, each additional zone $1 a month. Pull zone storage has no extra cost; push zone storage is billed daily at $0.12/GB for the first 500 GB, $0.08/GB for the next 500 GB and $0.04/GB above 1 TB. Log forwarding $1 a day; image processing $0.40 per 1,000 operations (first operation per image).</dd>
+            <dt>How traffic is measured</dt><dd>Traffic is the exact outbound bandwidth from KeyCDN’s edge servers measured in bytes. Included features: instant purge, HTTP/2, TLS certificate, Origin Shield, secure token, DDoS protection.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> A straightforward no-request-fee CDN with automatic volume tiers and free TLS. The first-tier rate is lower than Fastly’s in every region and higher than Bunny’s, and the $49 minimum payment is worth knowing before you start a trial.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">KeyCDN</span>
+                <a class="cta" href="https://www.keycdn.com/pricing" data-tool="keycdn" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — KeyCDN">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What is not published on these CDN pricing pages?</h2>
+      <p class="section-lead">Items that were absent from the official pages on 2026-12-30 22:50 KST are listed as not disclosed rather than estimated.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">What we could not confirm on the official pricing pages</p>
+          <ul class="plain">
+              <li>Fastly Enterprise, Network Services Advantage and Ultimate prices — contact sales.</li>
+              <li>Fastly Security packages (Security Core, Security Core Plus, Security Total) and AI platform prices — contact sales for pricing.</li>
+              <li>Fastly Compute Advantage and Ultimate, and Observability Advantage and Ultimate prices — contact sales.</li>
+              <li>Bunny.net Stream, Storage, Optimizer, DNS, Edge Scripting, Database, Magic Containers and Shield prices — separate product tabs, not on the CDN pricing page.</li>
+              <li>KeyCDN volume pricing above 100 TB per month and above 100,000 image processing operations — contact only.</li>
+              <li>Fastly’s exact bandwidth allowances inside the Network Services packages — the page lists requests, domains and features but not included GB.</li>
+          </ul>
+          <p>None of these were estimated. Where a number does not appear here, it was not on the official page at check time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What did we verify, and what remains unconfirmed?</h2>
+      <p class="section-lead">A short record of what the vendor pages actually showed and what we could not check.</p>
+      <div class="tldr">
+        <p class="tldr-label">What We Verified · What Remains Unconfirmed · 2026-12-30 22:50 KST (13:50 UTC)</p>
+        <p class="tldr-answer">
+ We opened fastly.com/pricing, bunny.net/pricing and keycdn.com/pricing on 2026-12-30 and read the rate cards, packages and FAQ answers in USD. We did not create accounts, start trials or buy any plan. 
+        </p>
+        <ul class="tldr-points">
+          <li>Verified: Fastly’s full bandwidth table by region (100 GB–10 TB and next 10 TB), request tiers, TLS and mutual TLS prices, package prices and the 10% regional traffic rule.</li>
+          <li>Verified: Bunny.net’s four Standard network regional rates, the Volume network tiers, $1 monthly minimum, no request fees and 14-day trial terms.</li>
+          <li>Verified: KeyCDN’s three regional tier tables, no request charges, $4 minimum charge, $49 minimum payment, zone/storage/add-on prices and 14-day trial.</li>
+          <li>Unconfirmed: Enterprise and Security package prices at Fastly, Bunny’s non-CDN product prices, KeyCDN’s >100 TB and >100,000 image operation quotes, and taxes in your country.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before choosing a CDN plan?</h2>
+      <p class="section-lead">A five-step pre-purchase checklist built from the pricing pages we read.</p>
+      <ol class="steps">
+        <li>Split your last month of egress by region before comparing rates: Fastly has 10 regional columns, Bunny 4 region groups and KeyCDN 3; the same 10 TB global month cost $1,587 on Fastly, $237.50 on Bunny and $650 on KeyCDN in our calculation.</li>
+        <li>Count requests: Fastly charges $0.01 per 10,000 above 1 million; Bunny and KeyCDN charge nothing per request, which matters for APIs and small-object workloads.</li>
+        <li>Check TLS domain limits: Fastly gives 5 domains free then $20/domain/month and $275/domain/month for Managed TLS Commercial CA; KeyCDN and Bunny do not charge extra for TLS.</li>
+        <li>Check minimums: Bunny $1 monthly minimum; KeyCDN $4 monthly minimum charge and $49 minimum payment; Fastly has no stated minimum on usage-based plans but fixed packages start at $1,500/month.</li>
+        <li>Read the package rules: Fastly Network Services packages are not for streaming and cap African, Indian and South Korean billing-region traffic at 10%; KeyCDN charges for zones beyond 3, push storage and log forwarding.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> FAQ: Fastly, Bunny.net and KeyCDN pricing</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much do Fastly, Bunny.net and KeyCDN cost in 2027?</span></h3>
+          <p>Fastly includes 100 GB and 1 million requests free, then charges $0.12 per GB in North America and Europe for 100 GB to 10 TB, $0.19 in Asia and $0.28 in South Korea, Africa and India, plus $0.01 per 10,000 requests above 1 million; its Network Services packages are $1,500 and $6,000 a month. Bunny.net CDN is $0.01/GB in Europe and North America, $0.03/GB in Asia and Oceania, $0.045/GB in South America and $0.06/GB in the Middle East and Africa, with a $1 monthly minimum and no request fees. KeyCDN is $0.04/GB for the first 10 TB in North America and Europe, $0.08/GB in Asia and Oceania and $0.10/GB in Africa and Latin America, with no request charges, a $4 monthly minimum charge and a $49 minimum payment.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does 10 TB a month cost on each CDN?</span></h3>
+          <p>In North America and Europe: Bunny.net about $100 a month (10,000 GB × $0.01), KeyCDN $400 a month (first 10 TB × $0.04) and Fastly about $1,237 a month calculated ((10,000 − 100) GB × $0.12 plus 49 million requests at $0.01 per 10,000). For a mixed audience of 5,000 GB North America and Europe, 2,500 GB Asia and 2,500 GB South America, our calculation gives Bunny $237.50, KeyCDN $650.00 and Fastly $1,587.00.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does Fastly charge per request?</span></h3>
+          <p>Yes. Fastly includes 1 million requests a month free, then bills $0.01 per 10,000 requests from 1 million to 100 million and $0.0095 per 10,000 beyond that, per region per month. That is $100 per 10 million requests at the first paid tier. Bunny.net and KeyCDN do not charge per request.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which regions are cheapest and most expensive?</span></h3>
+          <p>Fastly’s 100 GB–10 TB rate is $0.12/GB in North America and Europe, $0.16 in Mexico, $0.19 in Asia, Australia, Saudi Arabia and South America, and $0.28 in South Korea, Africa and India. Bunny.net is $0.01 in Europe and North America, $0.03 in Asia and Oceania, $0.045 in South America and $0.06 in the Middle East and Africa. KeyCDN is $0.04 in North America and Europe, $0.08 in Asia and Oceania and $0.10 in Africa and Latin America for the first 10 TB.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is there a free trial or free tier?</span></h3>
+          <p>Fastly has a permanent free tier with 100 GB bandwidth and 1 million requests a month free, plus 5 TLS domains and 100,000 image requests free. Bunny.net offers a 14-day free trial with no credit card required. KeyCDN offers a 14-day free trial with no credit card required on its homepage.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What hidden fees should I check?</span></h3>
+          <p>At Fastly: TLS beyond 5 domains costs $20/domain/month, Managed TLS Commercial CA is $275/domain/month, mutual TLS beyond 2 domains is a $500 flat rate, and Network Services packages cap traffic from African, Indian and South Korean billing regions at 10% and exclude streaming. At KeyCDN: zones beyond 3 cost $1/month each, push zone storage starts at $0.12/GB, log forwarding is $1/day and image processing $0.40 per 1,000 operations; the minimum payment is $49. At Bunny.net: no request fees and all features included, with a $1 monthly minimum.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is the difference between Bunny’s Standard and Volume networks?</span></h3>
+          <p>The Standard network has 119 PoPs with regional pricing ($0.01/GB Europe and North America, $0.03 Asia and Oceania, $0.045 South America, $0.06 Middle East and Africa). The Volume network has 10 PoPs and one global rate: $0.005/GB for the first 500 TB, $0.004/GB from 500 TB to 1 PB and $0.002/GB from 1 PB to 2 PB.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Can I get a flat monthly package instead of usage billing?</span></h3>
+          <p>Fastly sells Network Services packages: Basic at $1,500 a month with 100 million requests and 20 TLS domains, and Starter at $6,000 a month with 500 million requests and 40 TLS domains; Advantage and Ultimate are contact sales. Compute Starter is $500 a month and Observability Starter $1,500 a month. Bunny.net and KeyCDN publish usage-based rates only on their CDN pricing pages.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">The official pages we read on 2026-12-30 22:50 KST, and the figures each one shows.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Fastly pricing</span></h3>
+          <p>Pricing page: <a href="https://www.fastly.com/pricing" rel="noopener">https://www.fastly.com/pricing</a> (Free tier 100 GB bandwidth + 1 million requests + 5 TLS domains + 100,000 image requests free; Full Site Delivery bandwidth per GB per region per month 100 GB–10 TB: Africa $0.28, Asia $0.19, Australia $0.19, Europe $0.12, India $0.28, Mexico $0.16, North America $0.12, Saudi Arabia $0.19, South America $0.19, South Korea $0.28; next 10 TB $0.24/$0.14/$0.14/$0.08/$0.24/$0.12/$0.08/$0.14/$0.14/$0.24; requests 1 million free, $0.01 per 10,000 (1M–100M), $0.0095 per 10,000 beyond; TLS 5 domains free then $20/domain/month, Managed TLS Commercial CA $275/domain/month, mutual TLS 2 domains free then $500 flat; Network Services Basic $1,500/month (100M requests, 20 TLS domains, 30M image requests), Starter $6,000/month (500M requests, 40 TLS domains, 150M image requests), Advantage/Ultimate contact sales; package rule: no more than 10% of traffic from African, Indian or South Korean billing regions, not for streaming; Compute Starter $500/month; Security contact sales; checked 2026-12-30 22:50 KST)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Bunny.net pricing</span></h3>
+          <p>Pricing page: <a href="https://bunny.net/pricing/" rel="noopener">https://bunny.net/pricing/</a> (CDN Standard network (119 PoPs): Europe and North America $0.01/GB, South America $0.045/GB, Asia and Oceania $0.03/GB, Middle East and Africa $0.06/GB; Volume network (10 PoPs): first 500 TB $0.005/GB, 500 TB–1 PB $0.004/GB, 1 PB–2 PB $0.002/GB, 2 PB+ contact; $1 monthly minimum; no request fees; all features included; overcharge protection; PayPal, credit cards, crypto; 14-day free trial no credit card; page comparison 5 TB EU/NA bunny $50 vs Fastly $600+ (CDNPerf March 2025); checked 2026-12-30 22:50 KST)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>KeyCDN pricing</span></h3>
+          <p>Pricing page: <a href="https://www.keycdn.com/pricing" rel="noopener">https://www.keycdn.com/pricing</a> (North America and Europe first 10 TB $0.04/GB, next 40 TB $0.03, next 50 TB $0.02, over 100 TB $0.01; Asia and Oceania $0.08/$0.06/$0.04/$0.02; Africa and Latin America $0.10/$0.08/$0.06/$0.04; no request charges; $4 monthly minimum charge; $49 minimum payment; first 3 zones free then $1/month each; push zone storage $0.12/GB first 500 GB, $0.08 next 500 GB, $0.04 above 1 TB; log forwarding $1/day; image processing $0.40 per 1,000 operations; TLS no additional cost; 24/7 support included; credit card, PayPal, bank wire; 14-day free trial (homepage); checked 2026-12-30 22:50 KST)</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+CDN bandwidth rates, request charges, TLS, zone, storage and add-on prices, minimum charges and package terms are as listed on 2026-12-30 22:50 KST (13:50 UTC) on the official Fastly, Bunny.net and KeyCDN pages in USD before taxes, and can change at any time. Figures marked “calculated” are our own arithmetic and rounded. “Not disclosed” items were absent from the official pages at check time, and we did not purchase or test any plan. No affiliate links: every outbound link goes directly to the official page.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All comparison guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

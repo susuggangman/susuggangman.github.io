@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Travelpayouts Drive (site ownership verification) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fastly vs Bunny.net vs KeyCDN 요금 비교 2027: 전송 GB 단가·요청 과금·지역 함정</title>
+  <meta name="description" content="2026-12-30 22:50 KST에 fastly.com/pricing, bunny.net/pricing, keycdn.com/pricing에서 USD로 확인: Fastly는 월 100 GB와 요청 100만 건을 무료로 주고 이후 지역별 GB당 월 $0.12(북미·유럽, 100 GB~10 TB), $0.19(아시아), $0.28(한국·아프리카·인도), 요청 100만 건 초과 시 1만 건당 $0.01을 받습니다. Network Services 패키지는 월 $1,500·$6,000부터입니다. Bunny.net CDN은 유럽·북미 $0.01/GB, 아시아·오세아니아 $0.03/GB, 남미 $0.045/GB, 중동·아프리카 $0.06/GB, 월 최소 $1, 요청 요금 없음. KeyCDN은 북미·유럽 첫 10 TB $0.04/GB, 아시아·오세아니아 $0.08/GB, 아프리카·중남미 $0.10/GB, 요청 요금 없음, 월 최소 $4입니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/fastly-vs-bunny-net-vs-keycdn.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/fastly-vs-bunny-net-vs-keycdn.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/fastly-vs-bunny-net-vs-keycdn.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/fastly-vs-bunny-net-vs-keycdn.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/fastly-vs-bunny-net-vs-keycdn.html">
+  <meta property="og:title" content="Fastly vs Bunny.net vs KeyCDN 요금 비교 2027: 전송 GB 단가·요청 과금·지역 함정">
+  <meta property="og:description" content="Fastly: 100 GB + 요청 100만 건 무료, 이후 $0.12/GB(북미·유럽), $0.19/GB(아시아), $0.28/GB(한국·아프리카·인도), 1만 건당 $0.01; 패키지 월 $1,500부터. Bunny: 유럽·북미 $0.01/GB, 아시아 $0.03, 남미 $0.045, 중동·아프리카 $0.06, 최소 $1, 요청 무료. KeyCDN: 북미·유럽 첫 10 TB $0.04/GB, 아시아 $0.08, 아프리카·중남미 $0.10, 최소 $4. 2026-12-30 확인, USD.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/fastly-vs-bunny-net-vs-keycdn.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fastly vs Bunny.net vs KeyCDN 요금 비교 2027 — 전송 GB 단가, 요청 과금, 지역 함정, 2026-12-30 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fastly vs Bunny.net vs KeyCDN 요금 비교 2027: 전송 GB 단가·요청 과금·지역 함정">
+  <meta name="twitter:description" content="Fastly 100 GB + 100만 요청 무료 후 $0.12/GB 북미·유럽, $0.19 아시아, $0.28 한국·아프리카·인도 + 1만 건당 $0.01 · Bunny 유럽·북미 $0.01/GB, 아시아 $0.03, 남미 $0.045, 중동·아프리카 $0.06, 요청 무료 · KeyCDN 북미·유럽 $0.04/GB, 아시아 $0.08, 아프리카·중남미 $0.10, 요청 무료 · 2026-12-30 확인, USD.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/fastly-vs-bunny-net-vs-keycdn.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Fastly vs Bunny.net vs KeyCDN 요금 비교 2027: 전송 GB 단가·요청 과금·지역 함정",
+  "url": "https://a2alabs.dev/fastly-vs-bunny-net-vs-keycdn.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2026-12-30 22:50 KST에 fastly.com/pricing, bunny.net/pricing, keycdn.com/pricing에서 USD로 확인: Fastly는 월 100 GB와 요청 100만 건을 무료로 주고 이후 지역별 GB당 월 $0.12(북미·유럽, 100 GB~10 TB), $0.19(아시아), $0.28(한국·아프리카·인도), 요청 100만 건 초과 시 1만 건당 $0.01을 받습니다. Network Services 패키지는 월 $1,500·$6,000부터입니다. Bunny.net CDN은 유럽·북미 $0.01/GB, 아시아·오세아니아 $0.03/GB, 남미 $0.045/GB, 중동·아프리카 $0.06/GB, 월 최소 $1, 요청 요금 없음. KeyCDN은 북미·유럽 첫 10 TB $0.04/GB, 아시아·오세아니아 $0.08/GB, 아프리카·중남미 $0.10/GB, 요청 요금 없음, 월 최소 $4입니다.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Fastly — 무료 티어 월 100 GB 대역폭·요청 100만 건 무료. 이후 북미·유럽 $0.12/GB(100 GB~10 TB), 아시아·호주·사우디·남미 $0.19/GB, 한국·아프리카·인도 $0.28/GB, 요청 100만 건 초과 시 1만 건당 $0.01. Network Services 패키지 Basic 월 $1,500·Starter 월 $6,000",
+      "description": "2026-12-30 fastly.com/pricing 확인: 무료 티어 사용량 과금(월 100 GB 대역폭 무료, 요청 100만 건 무료, TLS 도메인 5개 무료, 이미지 요청 10만 회 무료); Full Site Delivery 대역폭 GB당·리전당·월: 100 GB~10 TB 북미 $0.12, 유럽 $0.12, 아시아 $0.19, 호주 $0.19, 사우디 $0.19, 남미 $0.19, 멕시코 $0.16, 아프리카 $0.28, 인도 $0.28, 한국 $0.28; 다음 10 TB 북미·유럽 $0.08, 아시아·호주 $0.14, 멕시코 $0.12, 아프리카·인도 $0.24; 요청 100만 건 무료, 100만~1억 건 1만 건당 $0.01, 그 이상 1만 건당 $0.0095; TLS 5개 도메인 무료 후 도메인당 월 $20(Managed TLS Commercial CA 도메인당 월 $275, 상호 TLS 2개 무료 후 정액 $500); Network Services 패키지 Basic 월 $1,500(요청 1억 건, TLS 도메인 20개, 이미지 요청 3,000만 회), Starter 월 $6,000(요청 5억 건, TLS 도메인 40개, 이미지 요청 1억 5,000만 회), Advantage·Ultimate 별도 견적; Compute Starter 월 $500; 보안 패키지 별도 견적; 패키지 조건: 아프리카·인도·한국 결제 리전 트래픽이 10%를 넘지 않아야 하고 스트리밍용이 아님.",
+      "url": "https://www.fastly.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Bunny.net CDN — Standard 네트워크 유럽·북미 $0.01/GB, 아시아·오세아니아 $0.03/GB, 남미 $0.045/GB, 중동·아프리카 $0.06/GB; Volume 네트워크 첫 500 TB $0.005/GB부터; 월 최소 $1, 요청 요금 없음, 14일 무료 체험",
+      "description": "2026-12-30 bunny.net/pricing 확인: CDN Standard 네트워크(119 PoP) 유럽·북미 $0.01/GB, 남미 $0.045/GB, 아시아·오세아니아 $0.03/GB, 중동·아프리카 $0.06/GB; Volume 네트워크(10 PoP) 첫 500 TB $0.005/GB, 500 TB~1 PB $0.004/GB, 1~2 PB $0.002/GB, 2 PB 이상 문의; 월 최소 $1; 요청 요금 없음; 모든 기능 무료 포함(복제 존, 월 대역폭 한도 초과 보호); PayPal·주요 신용카드·암호화폐 결제; 카드 없는 14일 무료 체험; 페이지 비교: 유럽·북미 5 TB bunny.net $50 vs Fastly $600+(CDNPerf 2025년 3월 데이터).",
+      "url": "https://bunny.net/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "KeyCDN — 첫 10 TB 기준 북미·유럽 $0.04/GB, 아시아·오세아니아 $0.08/GB, 아프리카·중남미 $0.10/GB; 요청 요금 없음; 월 최소 $4; 최소 결제 $49; 카드 없는 14일 무료 체험",
+      "description": "2026-12-30 keycdn.com/pricing 확인: 대역폭 GB당·월: 북미·유럽 첫 10 TB $0.04, 다음 40 TB $0.03, 다음 50 TB $0.02, 100 TB 초과 $0.01; 아시아·오세아니아 첫 10 TB $0.08, 다음 40 TB $0.06, 다음 50 TB $0.04, 100 TB 초과 $0.02; 아프리카·중남미 첫 10 TB $0.10, 다음 40 TB $0.08, 다음 50 TB $0.06, 100 TB 초과 $0.04; 요청 요금 없음(HTTP·HTTPS 요청 무제한); 월 최소 $4; 최소 결제 $49; 존 3개 무료 후 존당 월 $1; 푸시 존 저장 첫 500 GB $0.12/GB, 다음 500 GB $0.08/GB, 1 TB 초과 $0.04/GB(풀 존 저장 무료); 로그 포워딩 1일 $1; 이미지 처리 1,000회당 $0.40; TLS 인증서 추가 비용 없음; 24/7 지원 포함; 신용카드·PayPal·은행 송금; 홈페이지 14일 무료 체험.",
+      "url": "https://www.keycdn.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/fastly-vs-bunny-net-vs-keycdn.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2027년 Fastly, Bunny.net, KeyCDN 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fastly는 월 100 GB와 요청 100만 건을 무료로 주고, 이후 북미·유럽 100 GB~10 TB $0.12/GB, 아시아 $0.19/GB, 한국·아프리카·인도 $0.28/GB, 요청 100만 건 초과 시 1만 건당 $0.01을 받습니다. Network Services 패키지는 월 $1,500·$6,000입니다. Bunny.net CDN은 유럽·북미 $0.01/GB, 아시아·오세아니아 $0.03/GB, 남미 $0.045/GB, 중동·아프리카 $0.06/GB이고 월 최소 $1, 요청 요금이 없습니다. KeyCDN은 북미·유럽 첫 10 TB $0.04/GB, 아시아·오세아니아 $0.08/GB, 아프리카·중남미 $0.10/GB이고 요청 요금 없음, 월 최소 충전 $4, 최소 결제 $49입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월 10 TB는 각 CDN에서 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "북미·유럽 기준으로 Bunny.net은 월 약 $100(10,000 GB × $0.01), KeyCDN은 월 $400(첫 10 TB × $0.04), Fastly는 자체 계산으로 월 약 $1,237((10,000 − 100) GB × $0.12 + 요청 4,900만 건 × 1만 건당 $0.01)입니다. 북미·유럽 5,000 GB, 아시아 2,500 GB, 남미 2,500 GB로 섞이면 자체 계산으로 Bunny $237.50, KeyCDN $650.00, Fastly $1,587.00입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Fastly는 요청마다 요금을 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. Fastly는 월 요청 100만 건까지 무료이고 이후 100만~1억 건 1만 건당 $0.01, 그 이상 1만 건당 $0.0095를 리전별·월별로 받습니다. 첫 유료 구간 기준 1,000만 건당 $100입니다. Bunny.net과 KeyCDN은 요청 요금이 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어느 지역이 가장 싸고 가장 비싼가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fastly 100 GB~10 TB 단가는 북미·유럽 $0.12/GB, 멕시코 $0.16, 아시아·호주·사우디·남미 $0.19, 한국·아프리카·인도 $0.28입니다. Bunny.net은 유럽·북미 $0.01, 아시아·오세아니아 $0.03, 남미 $0.045, 중동·아프리카 $0.06입니다. KeyCDN은 첫 10 TB 기준 북미·유럽 $0.04, 아시아·오세아니아 $0.08, 아프리카·중남미 $0.10입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료 체험이나 무료 티어가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fastly는 월 100 GB 대역폭과 요청 100만 건, TLS 도메인 5개, 이미지 요청 10만 회가 무료인 영구 무료 티어가 있습니다. Bunny.net은 카드 없는 14일 무료 체험을 제공합니다. KeyCDN은 홈페이지 기준 카드 없는 14일 무료 체험을 제공합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 숨은 요금을 확인해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fastly는 TLS 도메인 5개 초과 시 도메인당 월 $20, Managed TLS Commercial CA 도메인당 월 $275, 상호 TLS 2개 초과 정액 $500이고, Network Services 패키지는 아프리카·인도·한국 결제 리전 트래픽 10% 상한과 스트리밍 제외 조건이 있습니다. KeyCDN은 존 4개째부터 개당 월 $1, 푸시 존 저장 첫 500 GB $0.12/GB, 로그 포워딩 1일 $1, 이미지 처리 1,000회당 $0.40이고 최소 결제가 $49입니다. Bunny.net은 요청 요금 없이 기능이 모두 포함되고 월 최소 $1입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bunny의 Standard 네트워크와 Volume 네트워크는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard 네트워크는 119 PoP이고 지역별 요금(유럽·북미 $0.01/GB, 아시아·오세아니아 $0.03, 남미 $0.045, 중동·아프리카 $0.06)입니다. Volume 네트워크는 10 PoP에 단일 글로벌 요금으로 첫 500 TB $0.005/GB, 500 TB~1 PB $0.004/GB, 1~2 PB $0.002/GB입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사용량 과금 대신 월 고정 패키지를 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fastly가 Network Services 패키지를 팝니다. Basic 월 $1,500에 요청 1억 건·TLS 도메인 20개, Starter 월 $6,000에 요청 5억 건·TLS 도메인 40개이며 Advantage·Ultimate는 별도 견적입니다. Compute Starter 월 $500, Observability Starter 월 $1,500은 별도 패키지입니다. Bunny.net과 KeyCDN은 CDN 요금 페이지에 사용량 과금만 공개합니다."
+      }
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Fastly vs Bunny.net vs KeyCDN CDN 요금 비교",
+      "item": "https://a2alabs.dev/fastly-vs-bunny-net-vs-keycdn.html"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Fastly vs Bunny.net vs KeyCDN 요금 비교 2027: 전송 GB 단가·요청 과금·지역 함정",
+  "description": "2026-12-30 22:50 KST에 fastly.com/pricing, bunny.net/pricing, keycdn.com/pricing에서 USD로 확인: Fastly는 월 100 GB와 요청 100만 건을 무료로 주고 이후 지역별 GB당 월 $0.12(북미·유럽, 100 GB~10 TB), $0.19(아시아), $0.28(한국·아프리카·인도), 요청 100만 건 초과 시 1만 건당 $0.01을 받습니다. Network Services 패키지는 월 $1,500·$6,000부터입니다. Bunny.net CDN은 유럽·북미 $0.01/GB, 아시아·오세아니아 $0.03/GB, 남미 $0.045/GB, 중동·아프리카 $0.06/GB, 월 최소 $1, 요청 요금 없음. KeyCDN은 북미·유럽 첫 10 TB $0.04/GB, 아시아·오세아니아 $0.08/GB, 아프리카·중남미 $0.10/GB, 요청 요금 없음, 월 최소 $4입니다.",
+  "url": "https://a2alabs.dev/fastly-vs-bunny-net-vs-keycdn.html",
+  "image": "https://a2alabs.dev/en/og/fastly-vs-bunny-net-vs-keycdn.png",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+
+  
+<style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+</style>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="./">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">구매 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Fastly vs Bunny.net vs KeyCDN CDN 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2026-12-30 22:50 KST 확인 · USD</li>
+      <li>CDN 요금 · 3개 업체 · 지역별 GB 단가·요청 수·패키지</li>
+      <li>Fastly · Bunny.net · KeyCDN</li>
+    </ul>
+    <h1>
+      Fastly vs Bunny.net vs KeyCDN 요금 비교 2027: 전송 GB 단가·요청 과금·지역 함정
+      <span class="h1-sub">Fastly의 $0.12/GB가 왜 북미·유럽 요금뿐인지, 1만 건당 $0.01 요청비가 왜 API에서 대역폭보다 커질 수 있는지, Bunny의 $0.01/GB 뒤에 왜 $1 최소선과 요청 무료가 있는지</span>
+    </h1>
+    <p class="lede">
+      <p>2027년 CDN 전송비를 잡는데 $0.01/GB 같은 첫 숫자만 보면 지역에 따라 몇 배 차이가 납니다. 2026-12-30 <strong>Fastly, Bunny.net, KeyCDN</strong> 공식 요금 페이지를 USD로 직접 열어 지역별 GB 단가, 요청 요금, 최소 결제액, 존·저장 요금, 패키지 조건을 한 줄씩 읽었습니다.</p>      <p>결론부터: <strong>Fastly</strong>는 <strong>월 100 GB 대역폭과 요청 100만 건을 무료</strong>로 주고, 이후 <strong>북미·유럽 $0.12/GB</strong>(100 GB~10 TB), <strong>아시아 $0.19/GB</strong>, <strong>한국·아프리카·인도 $0.28/GB</strong>, 요청 100만 건 초과 시 <strong>1만 건당 $0.01</strong>을 받습니다. Network Services 패키지는 <strong>월 $1,500부터</strong>입니다. <strong>Bunny.net</strong>은 <strong>유럽·북미 $0.01/GB</strong>, 아시아·오세아니아 $0.03/GB, 남미 $0.045/GB, 중동·아프리카 $0.06/GB이고 <strong>월 최소 $1·요청 요금 없음</strong>입니다. <strong>KeyCDN</strong>은 <strong>북미·유럽 첫 10 TB $0.04/GB</strong>(아시아·오세아니아 $0.08, 아프리카·중남미 $0.10)이고 <strong>요청 요금 없음, 월 최소 충전 $4·최소 결제 $49</strong>입니다.</p>
+    </p>
+    <ul class="meta-row" aria-label="기준">
+      <li><strong>확인</strong><time datetime="2026-12-30T22:50+09:00">2026-12-30 22:50 KST</time> (13:50 UTC)</li>
+      <li><strong>기준</strong>월 전송 10 TB(10,000 GB, 북미·유럽) · 월 요청 5,000만 건</li>
+      <li><strong>통화</strong>USD 정가 · 세전</li>
+      <li><strong>플랜</strong>Fastly · Bunny.net · KeyCDN</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">2026-12-30 22:50 KST 확인 · USD · CDN 요금 · 지역별 GB 단가·요청 수·패키지 · 공식 요금 페이지 · 가격은 바뀔 수 있음</p>
+        <p>고지: 이 페이지에는 제휴·협찬 링크가 없습니다. 모든 외부 링크는 사업자 공식 요금 페이지나 문서로 바로 연결되며 수수료를 받지 않습니다. 어떤 플랜도 구매·실측하지 않았고, 수치는 사업자가 공개한 USD 세전 정가입니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 월 전송 10 TB·요청 5,000만 건이면 어디가 진짜 쌀까? — 한눈에 요약</h2>
+      <p class="section-lead">숫자 두 개를 먼저 정하세요. 사용자가 어느 지역에 있는지와 한 달에 몇 건의 요청을 처리하는지입니다. Fastly는 대역폭을 지역별로 나눠 받고 요청 100만 건 이후 1만 건당 과금하며, Bunny.net과 KeyCDN은 대역폭만 받지만 지역 단가가 최대 6배 차이 납니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답">
+        <p class="qa-label">빠른 답 · FASTLY VS BUNNY.NET VS KEYCDN · 2026-12-30 22:50 KST 확인 · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 밀면 모든 열이 보입니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">상황별 추천 — 트래픽 지역과 요청량 기준 (USD 정가, 세전, 2026-12-30 22:50 KST 확인)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상황</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격 (USD)</th>
+                <th scope="col">포함·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">월 100 GB·요청 100만 건 이하로 시험 운영하거나 작은 사이트</th>
+                <td><strong>Fastly — Free</strong><br>사용량 과금, 기본료 없음</td>
+                <td><span class="price-main">$0</span></td>
+                <td>월 100 GB 대역폭 무료, 요청 100만 건 무료, TLS 도메인 5개 무료, 이미지 요청 10만 회 무료, 상호 TLS 도메인 2개 무료, 컴퓨트 요청 1,000만 건·vCPU 1억 ms 무료; 무료 가입</td>
+                <td class="qa-trap">무료 한도를 넘으면 즉시 사용량 요금입니다. 북미·유럽 $0.12/GB, 아시아 $0.19, 한국·아프리카·인도 $0.28, 요청 1만 건당 $0.01. 무료 티어는 프로토타입·학습·작은 워크로드용으로 설명됩니다. TLS 도메인은 5개까지 무료이고 이후 도메인당 월 $20입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 10 TB 전송이 전부 북미·유럽이고 요청은 5,000만 건</th>
+                <td><strong>Bunny.net — Standard 네트워크</strong><br>$0.01/GB, 요청 요금 없음</td>
+                <td><span class="price-main">$0.01/GB</span></td>
+                <td>유럽·북미 $0.01/GB → 10,000 GB × $0.01 = 월 $100(자체 계산); 요청 요금 없음; 월 최소 $1; 모든 기능 포함; 카드 없는 14일 무료 체험</td>
+                <td class="qa-trap">$0.01/GB는 119 PoP Standard 네트워크의 유럽·북미 요금뿐입니다. 아시아·오세아니아 $0.03/GB(3배), 남미 $0.045/GB(4.5배), 중동·아프리카 $0.06/GB(6배)입니다. 더 싼 Volume 네트워크($0.005/GB)는 거점이 10곳뿐입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 10 TB를 북미·유럽에서 쓰고 월 최소선은 낮게, 요청당 과금은 없이</th>
+                <td><strong>KeyCDN — 사용량 과금</strong><br>첫 10 TB $0.04/GB</td>
+                <td><span class="price-main">$0.04/GB</span></td>
+                <td>북미·유럽 첫 10 TB $0.04/GB → 10,000 GB × $0.04 = 월 $400(자체 계산); HTTP·HTTPS 요청 무제한·무료; 월 최소 충전 $4; 존 3개 무료; TLS 인증서 무료; 24/7 지원 포함; 14일 무료 체험</td>
+                <td class="qa-trap">$0.04 첫 구간 단가는 아시아·오세아니아에서 $0.08(2배), 아프리카·중남미에서 $0.10(2.5배)입니다. 최소 충전은 $4인데 최소 결제가 $49입니다. 100 TB 초과 시 단가도 지역별 $0.01~$0.04까지만 내려갑니다. 푸시 존 저장 $0.12/GB, 로그 포워딩 1일 $1은 별도입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 10 TB·요청 5,000만 건을 Fastly 사용량 과금으로 돌릴 때</th>
+                <td><strong>Fastly — Growth(사용량 과금)</strong><br>100 GB 무료 후 GB·요청 과금</td>
+                <td><span class="price-main">$0.12/GB</span></td>
+                <td>북미·유럽 100 GB~10 TB $0.12/GB: (10,000 − 100) × $0.12 = $1,188.00; 요청 5,000만 건: 100만 건 무료, 4,900만 건 / 1만 × $0.01 = $49.00 → 월 $1,237.00(자체 계산)</td>
+                <td class="qa-trap">대역폭은 GB당·리전당·월 과금이라 100 GB 무료 한도가 리전마다 각각 적용됩니다. 요청은 100만~1억 건 1만 건당 $0.01, 그 이상 $0.0095입니다. 대상 서비스에는 자동 볼륨 할인이 적용되지만 무료 티어가 무료 CDN을 뜻하지는 않습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">북미·유럽·아시아·남미에 사용자가 섞여 있을 때</th>
+                <td><strong>Bunny.net — Standard 네트워크</strong><br>지역별 GB 단가</td>
+                <td><span class="price-main">$0.01/GB</span></td>
+                <td>10 TB를 북미·유럽 50%(5,000 GB × $0.01 = $50.00), 아시아·오세아니아 25%(2,500 × $0.03 = $75.00), 남미 25%(2,500 × $0.045 = $112.50)로 나누면 월 $237.50(자체 계산)</td>
+                <td class="qa-trap">같은 배분에서 Fastly는 $588.00 + $475.00 + $475.00 = 대역폭 $1,538.00에 요청 $49.00을 더해 $1,587.00(자체 계산), KeyCDN은 $200 + $200 + $250 = $650.00(자체 계산)입니다. Bunny의 초저가 $0.005/GB Volume 네트워크는 10 PoP이고 500 TB급 대용량 프로젝트용입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">청구서 하나와 예측 가능한 요금, 지원이 필요한 기업</th>
+                <td><strong>Fastly — Network Services 패키지</strong><br>Basic 월 $1,500 · Starter 월 $6,000</td>
+                <td><span class="price-main">$1,500</span></td>
+                <td>Basic 월 $1,500: 요청 1억 건, TLS 도메인 20개, 이미지 요청 3,000만 회, 상호 TLS 2개, WebSocket 1억 분, Standard 지원. Starter 월 $6,000: 요청 5억 건, TLS 도메인 40개, 이미지 요청 1억 5,000만 회, 상호 TLS 무제한, Gold 지원. Advantage·Ultimate는 별도 견적</td>
+                <td class="qa-trap">패키지는 웹 페이지·웹 API용이고 스트리밍용이 아니며 아프리카·인도·한국 결제 리전 트래픽이 10%를 넘을 수 없습니다. Enterprise, Compute Advantage·Ultimate, 모든 보안 패키지는 견적 전용입니다. Compute Starter 월 $500, Observability Starter 월 $1,500은 별도 패키지입니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">모든 가격은 2026-12-30 22:50 KST에 fastly.com/pricing, bunny.net/pricing, keycdn.com/pricing에서 확인한 USD 세전 정가입니다. 계산은 10 TB = 10,000 GB 기준입니다. Fastly의 10 TB 북미·유럽·5,000만 요청 $1,237.00은 (10,000 − 100) × $0.12 + (4,900만 / 1만) × $0.01입니다. Bunny $100과 KeyCDN $400은 10,000 GB × 북미·유럽 단가입니다. 체험 가입이나 구매는 하지 않았습니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">
+<strong>월 10 TB를 북미·유럽에서 보내고 요청 5,000만 건</strong>이면 공개 가격 중 가장 싼 선택은 <strong>Bunny.net 약 월 $100</strong>(10,000 GB × $0.01, 요청 요금 없음)이고, 그다음이 <strong>KeyCDN 월 $400</strong>(첫 10 TB × $0.04, 요청 요금 없음)입니다. <strong>Fastly는 약 월 $1,237</strong>(자체 계산: 9,900 GB × $0.12 + 요청 4,900만 건 × 1만 건당 $0.01)입니다. 트래픽의 25%가 아시아, 25%가 남미라면 Bunny 약 $237.50, KeyCDN $650.00, Fastly $1,587.00(자체 계산)으로 첫 화면 단가보다 지역 배수가 더 중요합니다.
+        </p>
+        <ul class="tldr-points">
+          
+<li><strong>Fastly 무료 티어:</strong> 월 100 GB 대역폭·요청 100만 건 무료, TLS 도메인 5개 무료, 이미지 요청 10만 회 무료, 이후 사용량 요금.</li>          <li><strong>Fastly 대역폭(100 GB~10 TB):</strong> 북미·유럽 $0.12/GB, 멕시코 $0.16, 아시아·호주·사우디·남미 $0.19, 한국·아프리카·인도 $0.28. 다음 10 TB는 북미·유럽 $0.08~아프리카·인도 $0.24.</li>          <li><strong>Fastly 요청:</strong> 100만 건 무료, 100만~1억 건 1만 건당 $0.01, 그 이상 1만 건당 $0.0095. 리전별·월별 과금.</li>          <li><strong>Fastly 패키지:</strong> Network Services Basic 월 $1,500(요청 1억 건, TLS 20개), Starter 월 $6,000(요청 5억 건, TLS 40개). Compute Starter 월 $500. 보안·Enterprise는 견적 전용. 아프리카·인도·한국 트래픽 10% 상한.</li>          <li><strong>Bunny.net CDN:</strong> 유럽·북미 $0.01/GB, 아시아·오세아니아 $0.03/GB, 남미 $0.045/GB, 중동·아프리카 $0.06/GB. Volume 네트워크 첫 500 TB $0.005/GB. 월 최소 $1, 요청 요금 없음, 카드 없는 14일 무료 체험.</li>          <li><strong>KeyCDN:</strong> 북미·유럽 첫 10 TB $0.04/GB, 다음 40 TB $0.03, 다음 50 TB $0.02, 100 TB 초과 $0.01. 아시아·오세아니아 $0.08/$0.06/$0.04/$0.02. 아프리카·중남미 $0.10/$0.08/$0.06/$0.04. 요청 요금 없음, 월 최소 충전 $4, 최소 결제 $49.</li>          <li><strong>KeyCDN 부가 요금:</strong> 존 3개 무료 후 존당 월 $1, 푸시 존 저장 첫 500 GB $0.12/GB, 로그 포워딩 1일 $1, 이미지 처리 1,000회당 $0.40, TLS 무료.</li>          <li><strong>Fastly TLS 부가 요금:</strong> 도메인 5개 무료 후 관리형·BYO 인증서 도메인당 월 $20, Managed TLS Commercial CA 도메인당 월 $275, 상호 TLS 2개 무료 후 정액 $500.</li>          <li><strong>부하 계산:</strong> Fastly에서 요청 5,000만 건은 $49(4,900만 건 × 1만 건당 $0.01), API처럼 요청 5억 건이면 요청 과금만 약 $474(자체 계산)입니다. Bunny.net과 KeyCDN은 요청당 과금이 없습니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">북미·유럽 10 TB 최저가 · 약 $100/월(계산)</span>
+          <h3>Bunny.net CDN (Standard 네트워크)</h3>
+          <p class="pick-price">$0.01/GB <small>유럽·북미 $0.01/GB · 아시아·오세아니아 $0.03 · 남미 $0.045 · 중동·아프리카 $0.06 · 월 최소 $1 · 요청 요금 없음</small></p>
+          <p>유럽·북미 월 10 TB가 약 $100(자체 계산), 요청 요금 없음, 최소선 $1입니다. 단 $0.01은 그 두 지역 요금뿐입니다.</p>
+          <a class="pick-link" href="#bunny">상세 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--accent2">평평한 지역 구간 · 최소 $4</span>
+          <h3>KeyCDN</h3>
+          <p class="pick-price">$0.04/GB <small>북미·유럽 첫 10 TB $0.04/GB · 다음 40 TB $0.03 · 다음 50 TB $0.02 · 100 TB 초과 $0.01 · 요청 요금 없음</small></p>
+          <p>요청 요금 없이 10 TB·50 TB·100 TB를 넘으면 단가가 자동으로 내려가고 최소 충전은 월 $4입니다. 첫 구간 아시아 $0.08, 아프리카·중남미 $0.10입니다.</p>
+          <a class="pick-link" href="#keycdn">상세 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--accent3">무료 기능 최다 · 요청 계량</span>
+          <h3>Fastly</h3>
+          <p class="pick-price">$0.12/GB <small>100 GB + 요청 100만 건 무료 · 북미·유럽 $0.12/GB · 아시아 $0.19 · 한국·아프리카·인도 $0.28 · 1만 건당 $0.01 · 패키지 월 $1,500부터</small></p>
+          <p>무료 티어와 엣지 기능이 가장 넓지만 GB 단가는 북미·유럽에서도 Bunny의 12배이고 요청 100만 건을 넘으면 모든 요청이 계량됩니다.</p>
+          <a class="pick-link" href="#fastly">상세 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> CDN 요금 페이지에서 진짜 비용은 어디에 숨어 있을까?</h2>
+      <div class="callout" role="note" aria-label="구매 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">CDN 요금 페이지가 첫 화면 단가 아래 숨긴 여섯 가지</p>
+            <p><strong>Fastly의 $0.12/GB는 북미·유럽 요금입니다.</strong> 같은 100 GB~10 TB 구간이 멕시코 $0.16/GB, 아시아·호주·사우디·남미 $0.19/GB, <strong>한국·아프리카·인도 $0.28/GB</strong>입니다. 대역폭은 GB당·리전당·월 과금이라 100 GB 무료 한도가 리전마다 따로 적용됩니다.</p>
+            <p><strong>Fastly는 요청을 따로 계량합니다.</strong> 요청 100만 건까지 무료, 이후 1만 건당 $0.01(1억 건까지), 그 이상 1만 건당 $0.0095로 1,000만 건당 $100입니다. 요청이 많은 API에서는 요청 과금이 대역폭을 위협하고, Bunny.net과 KeyCDN은 요청 요금이 없습니다.</p>
+            <p><strong>Fastly 패키지에는 조건이 있습니다.</strong> Network Services Basic(월 $1,500)·Starter(월 $6,000)는 웹 페이지·웹 API용이고 스트리밍용이 아니며 <strong>아프리카·인도·한국 결제 리전 트래픽이 10%를 넘을 수 없습니다</strong>. TLS는 5개 도메인까지 무료이고 이후 도메인당 월 $20, Managed TLS Commercial CA는 도메인당 월 $275, 상호 TLS는 2개 초과 시 정액 $500입니다.</p>
+            <p><strong>Bunny의 $0.01/GB는 유럽·북미 요금뿐이고 $0.005/GB Volume 네트워크는 다른 상품입니다.</strong> 119 PoP Standard 네트워크에서는 아시아·오세아니아 $0.03/GB, 남미 $0.045/GB, 중동·아프리카 $0.06/GB입니다. Volume 네트워크(첫 500 TB $0.005/GB)는 거점이 10곳뿐이고 월 최소 $1이 있습니다.</p>
+          <p class="quote">
+            fastly.com/pricing 패키지 조건 원문: “Packages are intended for web pages (including HTML) and web APIs, and are not intended for streaming services. No more than 10% of traffic may originate in the African, Indian, or South Korean billing regions.” 이 지역 사용자가 많은 글로벌 서비스는 정액 패키지를 쓸 수 없습니다.
+          </p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span>비교 전에 지난달 전송량을 지역별로 나누세요. Fastly는 지역 열 10개, Bunny는 권역 4개, KeyCDN은 3개입니다. 자체 계산에서 글로벌 10 TB 한 달은 Fastly $1,587, Bunny $237.50, KeyCDN $650이었습니다.</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span>요청 수를 세세요. Fastly는 100만 건 초과 후 1만 건당 $0.01(100만 건당 $1, 1억 건 초과 시 100만 건당 $0.95)이고 Bunny·KeyCDN은 요청 요금이 없습니다.</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span>TLS 도메인을 더하세요. Fastly는 5개 무료 후 도메인당 월 $20, Managed TLS Commercial CA 도메인당 월 $275, 상호 TLS 2개 초과 정액 $500입니다. KeyCDN은 지원 TLS 인증서 추가 비용이 없고 Bunny는 기능이 모두 포함입니다.</span></li>
+            <li><span class="step" aria-hidden="true">4</span><span>최소 금액과 결제 조건을 보세요. Bunny 월 최소 $1, KeyCDN 월 최소 충전 $4·최소 결제 $49, Fastly 사용량 플랜은 최소선이 없지만 패키지는 월 $1,500부터입니다.</span></li>
+            <li><span class="step" aria-hidden="true">5</span><span>부가 요금을 보세요. KeyCDN 푸시 존 저장 첫 500 GB $0.12/GB, 존 3개 초과 시 개당 월 $1, 로그 포워딩 1일 $1, 이미지 처리 1,000회당 $0.40. Fastly 이미지 옵티마이저 10만 회 무료 후 1만 회당 과금. Bunny 복제 존·초과 보호 포함.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> Fastly·Bunny.net·KeyCDN을 플랜별로 비교하면?</h2>
+      <p class="section-lead">무료에서 유료 순으로 세 CDN 8개 플랜·요금표의 USD 정가, 요금을 올리는 항목, 옵션이 멈추는 지점을 2026-12-30 확인 기준으로 정리했습니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 휴대폰에서는 표를 옆으로 밀면 함정 열까지 보입니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>CDN 플랜·요금표 비교 — USD 정가, 세전 (2026-12-30 22:50 KST 확인)</caption>
+          <thead>
+            <tr>
+              <th scope="col">업체 · 플랜<br><span class="th-sub">무료 → 유료 순</span></th>
+              <th scope="col">가격 (USD)<br><span class="th-sub">월 · GB · 요청</span></th>
+              <th scope="col">무료 제공량<br><span class="th-sub">$0으로 받는 것</span></th>
+              <th scope="col">유료 제공량<br><span class="th-sub">첫 유료 옵션 포함</span></th>
+              <th scope="col">추가 요금<br><span class="th-sub">요청 · TLS · 저장 · 로그 포워딩</span></th>
+              <th scope="col">결제 · 기간<br><span class="th-sub">월 · 최소 금액 · 계약</span></th>
+              <th scope="col">한도<br><span class="th-sub">대역폭 · 요청 · 지역</span></th>
+              <th scope="col">중단 지점<br><span class="th-sub">옵션이 멈추는 곳</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격 페이지가 숨기는 것</span></th>
+              <th scope="col">추천 대상<br><span class="th-sub">누가 고르면 좋은가</span></th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Fastly</span>
+                <span class="prod-name">무료 티어 — 사용량 과금</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">기본료 $0 · 월 100 GB 대역폭 무료 · 요청 100만 건 무료 · TLS 도메인 5개 무료 · 이미지 요청 10만 회 무료</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Fastly">요금 확인</a></span></td>
+              <td>무료 티어: 월 100 GB 대역폭 무료, 요청 100만 건 무료, 관리형·BYO TLS 도메인 5개 무료, Certainly 도메인 5개 무료, 이미지 요청 10만 회 무료, 상호 TLS 도메인 2개 무료, 컴퓨트 요청 1,000만 건·vCPU 1억 ms 무료</td>
+              <td>—</td>
+              <td>무료 한도 초과 시 대역폭 지역별 $0.12~$0.28/GB; 요청 1만 건당 $0.01; TLS 5개 도메인 초과 시 도메인당 월 $20; Managed TLS Commercial CA 도메인당 월 $275; 상호 TLS 2개 초과 정액 $500</td>
+              <td>사용량 과금(페이고), 무료 티어 기본료 없음</td>
+              <td>100 GB·요청 100만 건 무료; 대역폭은 GB당·리전당·월 과금</td>
+              <td>100 GB, 요청 100만 건, TLS 도메인 5개를 넘으면 사용량 요금</td>
+              <td class="trap-cell">“무료”는 허용량이지 플랜이 아님 — 100 GB는 리전별이고, $0.12/GB 북미·유럽 단가는 Bunny $0.01의 12배</td>
+              <td>무료 한도 안의 프로토타입·학습·작은 워크로드</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">Fastly</span>
+                <span class="prod-name">Growth — 사용량 과금</span>
+              </th>
+              <td><span class="price-main">$0.12/GB</span><span class="price-sub">북미·유럽 $0.12/GB(100 GB~10 TB) · 아시아·호주·사우디·남미 $0.19 · 멕시코 $0.16 · 한국·아프리카·인도 $0.28 · 요청 100만 건 초과 후 1만 건당 $0.01</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Fastly">요금 확인</a></span></td>
+              <td>매월 100 GB 대역폭·요청 100만 건 무료</td>
+              <td>자동 볼륨 할인이 있는 사용량 과금: 대역폭 GB당·리전당·월; 100 GB~10 TB 북미·유럽 $0.12, 다음 10 TB $0.08; 요청 100만~1억 건 1만 건당 $0.01, 다음 1억 건 1만 건당 $0.0095</td>
+              <td>TLS 5개 도메인 초과 시 도메인당 월 $20; Managed TLS Commercial CA 도메인당 월 $275; 상호 TLS 2개 초과 정액 $500; 이미지 옵티마이저 10만 회 무료 후 1만 회당 과금; 컴퓨트 요청·vCPU ms 별도 과금</td>
+              <td>사용량 과금(페이고)</td>
+              <td>지역별 대역폭 열 10개; 요청 구간은 100만·1억 건에서 변경; 리전별 100 GB 무료</td>
+              <td>고용량 요금은 “contact us”; 엔터프라이즈 패키지는 월 $1,500부터</td>
+              <td class="trap-cell">북미·유럽 10 TB·5,000만 요청이면 약 월 $1,237(자체 계산), 요청 과금 $49 추가, 1,000만 요청당 $100</td>
+              <td>지역별 세분화된 사용량 과금과 무료 시작을 원하는 팀</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">Fastly</span>
+                <span class="prod-name">Network Services Basic 패키지</span>
+              </th>
+              <td><span class="price-main">$1,500</span><span class="price-sub">월 $1,500 · 요청 1억 건 · TLS 도메인 20개 · 이미지 요청 3,000만 회 · 상호 TLS 2개 · Standard 지원</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Fastly">요금 확인</a></span></td>
+              <td>—</td>
+              <td>Basic 월 $1,500: 요청 1억 건, TLS 도메인 20개, 이미지 요청 3,000만 회, 상호 TLS 2개, WebSocket 1억 분, Standard 지원; 웹 페이지·웹 API용, 스트리밍용 아님</td>
+              <td>아프리카·인도·한국 결제 리전 트래픽 10% 상한; 초과분·애드온은 영업 문의</td>
+              <td>월 패키지</td>
+              <td>요청 1억 건, TLS 도메인 20개, 이미지 요청 3,000만 회</td>
+              <td>Advantage·Ultimate는 별도 견적, 스트리밍 트래픽 제외</td>
+              <td class="trap-cell">패키지가 대역폭 묶음은 아님 — 페이지에는 요청·도메인·기능만 있고, 아프리카·인도·한국 트래픽이 많은 서비스는 10% 조건에 걸림</td>
+              <td>월 고정 청구서와 Standard 지원을 원하는 중견 사이트</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">Fastly</span>
+                <span class="prod-name">Network Services Starter 패키지</span>
+              </th>
+              <td><span class="price-main">$6,000</span><span class="price-sub">월 $6,000 · 요청 5억 건 · TLS 도메인 40개 · 이미지 요청 1억 5,000만 회 · 상호 TLS 무제한 · Gold 지원</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Fastly">요금 확인</a></span></td>
+              <td>—</td>
+              <td>Starter 월 $6,000: 요청 5억 건, TLS 도메인 40개, 이미지 요청 1억 5,000만 회, 상호 TLS 무제한, WebSocket 1억 분, Gold 지원; 웹 페이지·웹 API용, 스트리밍용 아님</td>
+              <td>아프리카·인도·한국 10% 조건 동일, 추가분은 영업 문의</td>
+              <td>월 패키지</td>
+              <td>요청 5억 건, TLS 도메인 40개, 이미지 요청 1억 5,000만 회</td>
+              <td>Advantage·Ultimate 별도 견적, Compute Starter(월 $500)·Observability Starter(월 $1,500)는 별도 패키지</td>
+              <td class="trap-cell">$6,000이 마지막 공개 네트워크 패키지 가격이고 그 이상은 모두 견적</td>
+              <td>Gold 지원과 요청 5억 건이 필요한 성장 사이트</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">Fastly</span>
+                <span class="prod-name">Enterprise — 별도 견적</span>
+              </th>
+              <td><span class="price-main">Not disclosed</span><span class="price-sub">별도 견적 · 영업 문의 · 견적 전용 · 모든 보안 패키지도 견적 전용</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Fastly">요금 확인</a></span></td>
+              <td>—</td>
+              <td>Enterprise: 별도 가격, 전문 가이드, 엔터프라이즈 지원; Network Services Advantage·Ultimate, Compute Advantage·Ultimate, 모든 보안 패키지(Security Core·Core Plus·Total), AI 플랫폼 제품은 견적 전용</td>
+              <td>볼륨 할인 협상, 고용량 가격 문의</td>
+              <td>맞춤 계약</td>
+              <td>미공개</td>
+              <td>Enterprise·Advantage·Ultimate·보안 패키지 가격 미공개</td>
+              <td class="trap-cell">견적 전용 — 보안 패키지(Next-Gen WAF, DDoS, 봇 관리, API 보안)는 공개 네트워크 패키지 가격에 없음</td>
+              <td>복잡한 규제·보안·지원 요구가 있는 대기업</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">6</span>
+                <span class="prod-brand">Bunny.net</span>
+                <span class="prod-name">CDN Standard 네트워크 — 사용량 과금</span>
+              </th>
+              <td><span class="price-main">$0.01/GB</span><span class="price-sub">유럽·북미 $0.01/GB · 아시아·오세아니아 $0.03 · 남미 $0.045 · 중동·아프리카 $0.06 · 월 최소 $1 · 요청 요금 없음</span><span class="cta-cell"><a class="cta-sm" href="https://bunny.net/pricing/" data-tool="bunny" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Bunny.net">요금 확인</a></span></td>
+              <td>카드 없는 14일 무료 체험, 영구 무료 티어 없음</td>
+              <td>Standard 네트워크(119 PoP) 지역별 GB 단가: 유럽·북미 $0.01/GB, 아시아·오세아니아 $0.03/GB, 남미 $0.045/GB, 중동·아프리카 $0.06/GB; 요청 요금 없음; 모든 기능 포함; 복제 존; 월 대역폭 한도 초과 보호; PayPal·주요 신용카드·암호화폐</td>
+              <td>대역폭만 과금, 월 최소 $1, 요청 요금 없음, 모든 기능 추가 비용 없음</td>
+              <td>사용량 과금, 월 최소 $1</td>
+              <td>Standard 네트워크 119 PoP, 전송 지역에 따라 단가 적용, 초과 보호 대역폭 한도 설정 가능</td>
+              <td>더 싼 $0.005/GB 요금은 10 PoP Volume 네트워크</td>
+              <td class="trap-cell">$0.01/GB는 유럽·북미 요금뿐 — 아시아 3배($0.03), 남미 4.5배($0.045), 중동·아프리카 6배($0.06)</td>
+              <td>대부분 북미·유럽 사용자인 웹사이트·다운로드·스트리밍</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">7</span>
+                <span class="prod-brand">Bunny.net</span>
+                <span class="prod-name">CDN Volume 네트워크</span>
+              </th>
+              <td><span class="price-main">$0.005/GB</span><span class="price-sub">10 PoP · 단일 글로벌 요금 · 첫 500 TB $0.005/GB · 500 TB~1 PB $0.004 · 1~2 PB $0.002 · 2 PB 이상 문의</span><span class="cta-cell"><a class="cta-sm" href="https://bunny.net/pricing/" data-tool="bunny" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Bunny.net">요금 확인</a></span></td>
+              <td>카드 없는 14일 무료 체험</td>
+              <td>Volume 네트워크(10 PoP) 단일 글로벌 요금: 첫 500 TB $0.005/GB, 500 TB~1 PB $0.004/GB, 1~2 PB $0.002/GB, 2 PB 이상 문의</td>
+              <td>요청 요금 없음, 월 최소 $1 적용</td>
+              <td>사용량 과금</td>
+              <td>Volume 네트워크는 119 PoP가 아니라 10 PoP</td>
+              <td>2 PB 이상은 영업 문의</td>
+              <td class="trap-cell">“$0.005/GB”는 119 PoP Standard 네트워크가 아닌 10 PoP 네트워크 — 고대역폭 프로젝트가 거점을 줄이고 가격을 얻는 상품</td>
+              <td>거점 수를 줄여도 괜찮은 대용량 프로젝트</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">8</span>
+                <span class="prod-brand">KeyCDN</span>
+                <span class="prod-name">사용량 과금 — 지역 구간</span>
+              </th>
+              <td><span class="price-main">$0.04/GB</span><span class="price-sub">북미·유럽 첫 10 TB $0.04/GB · 다음 40 TB $0.03 · 다음 50 TB $0.02 · 100 TB 초과 $0.01 · 요청 요금 없음 · 월 최소 $4</span><span class="cta-cell"><a class="cta-sm" href="https://www.keycdn.com/pricing" data-tool="keycdn" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — KeyCDN">요금 확인</a></span></td>
+              <td>홈페이지 기준 카드 없는 14일 무료 체험, 영구 무료 티어 없음</td>
+              <td>북미·유럽: 첫 10 TB $0.04/GB, 다음 40 TB $0.03/GB, 다음 50 TB $0.02/GB, 100 TB 초과 $0.01/GB; 아시아·오세아니아 $0.08/$0.06/$0.04/$0.02; 아프리카·중남미 $0.10/$0.08/$0.06/$0.04; HTTP·HTTPS 요청 무제한 무료; 존 3개 무료; TLS 인증서 무료; 24/7 지원 포함</td>
+              <td>존 4개째부터 개당 월 $1; 푸시 존 저장 첫 500 GB $0.12/GB, 다음 500 GB $0.08/GB, 1 TB 초과 $0.04/GB; 로그 포워딩 1일 $1; 이미지 처리 1,000회당 $0.40; 월 최소 충전 $4; 최소 결제 $49; 신용카드·PayPal·은행 송금</td>
+              <td>사용량 과금(푸시 저장은 일 단위), 최소 충전 $4, 최소 결제 $49</td>
+              <td>트래픽은 엣지 서버의 실제 아웃바운드 바이트로 측정; 권역별로 10 TB·50 TB·100 TB에서 구간 변경</td>
+              <td>100 TB 초과 볼륨 할인·이미지 처리 10만 회 초과 볼륨 할인은 문의</td>
+              <td class="trap-cell">$0.04 첫 단가는 아시아·오세아니아 $0.08(2배), 아프리카·중남미 $0.10(2.5배); 최소 충전은 $4여도 최소 결제는 $49</td>
+              <td>요청 요금 없이 꾸준한 트래픽을 단순 구간으로 관리하려는 팀</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">모든 수치는 2026-12-30 22:50 KST 공식 페이지의 USD 세전 정가입니다. Fastly 대역폭 단가는 Full Site Delivery 계산기의 GB당·리전당·월 요금입니다: 100 GB~10 TB 아프리카 $0.28, 아시아 $0.19, 호주 $0.19, 유럽 $0.12, 인도 $0.28, 멕시코 $0.16, 북미 $0.12, 사우디 $0.19, 남미 $0.19, 한국 $0.28; 다음 10 TB 아프리카 $0.24, 아시아 $0.14, 호주 $0.14, 유럽 $0.08, 인도 $0.24, 멕시코 $0.12, 북미 $0.08, 사우디 $0.14, 남미 $0.14, 한국 $0.24. “계산”은 10 TB = 10,000 GB, 요청 5,000만 건 기준입니다: Fastly (10,000 − 100) × $0.12 + 4,900만 / 1만 × $0.01 = $1,237.00; Bunny 10,000 × $0.01 = $100.00; KeyCDN 10,000 × $0.04 = $400.00. 혼합 지역 예: 북미·유럽 5,000 GB, 아시아 2,500 GB, 남미 2,500 GB → Fastly 대역폭 $1,538.00 + 요청 $49.00 = $1,587.00; Bunny $50.00 + $75.00 + $112.50 = $237.50; KeyCDN $200.00 + $200.00 + $250.00 = $650.00. “Not disclosed” 플랜은 USD 가격을 공개하지 않습니다. 견적 요청·체험 가입은 하지 않았습니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 CDN은 이 가격에 정확히 무엇을 주나?</h2>
+      <p class="section-lead">업체별 카드 세 장에 목록 가격, 실제 포함되는 요금·기능, 옵션이 멈추는 상한을 담았습니다.</p>
+
+      <div class="cards">
+
+        <article class="card" id="fastly" aria-labelledby="card-fastly-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent3">무료 티어 100 GB + 요청 100만 건 · Growth 사용량 과금 · Network Services Basic 월 $1,500 · Starter 월 $6,000 · Enterprise 견적</span>
+          </div>
+          <h3 id="card-fastly-title">Fastly — 지역별 GB 단가와 요청 계량, 고정 가격은 월 $1,500 패키지부터</h3>
+          <p class="card-price">$0–$6,000 <small>무료 티어(100 GB + 요청 100만 건 무료) · Growth 사용량 과금: 북미·유럽 $0.12/GB, 아시아 $0.19, 한국·아프리카·인도 $0.28, 1만 건당 $0.01 · Network Services Basic 월 $1,500 · Starter 월 $6,000 · Enterprise 별도 견적</small><span class="coupon">공식 요금 페이지: fastly.com/pricing · 2026-12-30 22:50 KST 확인</span></p>
+          <dl class="specs">
+            <dt>무료 티어와 Growth(사용량 과금)</dt><dd>무료 티어: 월 100 GB 대역폭 무료, 요청 100만 건 무료, TLS 도메인 5개 무료, 이미지 요청 10만 회 무료, 상호 TLS 도메인 2개 무료, 컴퓨트 요청 1,000만 건 무료; 프로토타입·학습·작은 워크로드용으로 설명. Growth: 사용한 만큼만 지불하고 자동 볼륨 할인 적용.</dd>
+            <dt>대역폭 단가(GB당·리전당·월)</dt><dd>0~100 GB 무료; 100 GB~10 TB: 아프리카 $0.28, 아시아 $0.19, 호주 $0.19, 유럽 $0.12, 인도 $0.28, 멕시코 $0.16, 북미 $0.12, 사우디 $0.19, 남미 $0.19, 한국 $0.28; 다음 10 TB: 아프리카 $0.24, 아시아 $0.14, 호주 $0.14, 유럽 $0.08, 인도 $0.24, 멕시코 $0.12, 북미 $0.08, 사우디 $0.14, 남미 $0.14, 한국 $0.24. 고용량 가격은 문의.</dd>
+            <dt>요청과 TLS</dt><dd>요청: 100만 건 무료, 100만~1억 건 1만 건당 $0.01, 그 이상 1만 건당 $0.0095, 리전별·월별. TLS: Managed TLS(비영리 CA)·BYO 인증서 5개 도메인 무료 후 도메인당 월 $20; Certainly 5개 무료 후 $20; Managed TLS Commercial CA 도메인당 월 $275; 상호 TLS 2개 무료 후 정액 $500.</dd>
+            <dt>패키지(Network Services)</dt><dd>Basic 월 $1,500: 요청 1억 건, TLS 도메인 20개, 이미지 요청 3,000만 회, 상호 TLS 2개, WebSocket 1억 분, Standard 지원. Starter 월 $6,000: 요청 5억 건, TLS 도메인 40개, 이미지 요청 1억 5,000만 회, 상호 TLS 무제한, Gold 지원. Advantage·Ultimate 견적. 조건: 웹 페이지·웹 API용, 스트리밍 제외; 아프리카·인도·한국 결제 리전 트래픽 10% 이하. Compute Starter 월 $500, Observability Starter 월 $1,500, 보안 패키지 전부 견적.</dd>
+          </dl>
+          <p class="verdict"><strong>총평:</strong> 무료 티어와 엣지 기능은 가장 넓지만 북미·유럽 외 모든 지역에서 GB 단가가 가장 비싸고 요청 100만 건을 넘으면 모든 요청을 계량하는 유일한 업체입니다. 엣지 플랫폼과 고정 패키지가 필요할 때 값을 하고, 순수 대용량 전송에는 비쌉니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Fastly</span>
+                <a class="cta" href="https://www.fastly.com/pricing" data-tool="fastly" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Fastly">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="bunny" aria-labelledby="card-bunny-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--accent">Standard 네트워크 $0.01/GB(유럽·북미) · 아시아 $0.03 · 남미 $0.045 · 중동·아프리카 $0.06 · 최소 $1 · 요청 요금 없음 · 14일 체험</span>
+          </div>
+          <h3 id="card-bunny-title">Bunny.net — 요청 요금 없이 공개 GB 단가가 가장 낮은 CDN</h3>
+          <p class="card-price">$0.01/GB <small>Standard 네트워크(119 PoP): 유럽·북미 $0.01/GB · 아시아·오세아니아 $0.03/GB · 남미 $0.045/GB · 중동·아프리카 $0.06/GB · Volume 네트워크(10 PoP) 첫 500 TB $0.005/GB · 월 최소 $1 · 요청 요금 없음</small><span class="coupon">공식 요금 페이지: bunny.net/pricing · 2026-12-30 22:50 KST 확인</span></p>
+          <dl class="specs">
+            <dt>CDN Standard 네트워크(119 PoP)</dt><dd>지역별 GB 단가: 유럽·북미 $0.01/GB, 남미 $0.045/GB, 아시아·오세아니아 $0.03/GB, 중동·아프리카 $0.06/GB. 월 최소 $1. 요청 요금 없이 대역폭만. 모든 기능 추가 비용 없이 포함. PayPal·주요 신용카드·암호화폐 결제.</dd>
+            <dt>CDN Volume 네트워크(10 PoP)</dt><dd>고대역폭 프로젝트용 단일 글로벌 요금: 첫 500 TB $0.005/GB, 500 TB~1 PB $0.004/GB, 1~2 PB $0.002/GB, 2 PB 이상 문의.</dd>
+            <dt>포함 기능과 제어</dt><dd>복제 존으로 지역 복제 안정성 제공, 월 대역폭 한도로 초과 보호, 요청 요금 없음, 모든 기능 포함. 페이지 자체 비교(CDNPerf 2025년 3월 데이터): 유럽·북미 5 TB bunny.net $50 vs CDN77 $165, BytePlus $220, CacheFly $125, CloudFront $425+, Fastly $600+.</dd>
+            <dt>체험과 다른 상품</dt><dd>카드 없는 14일 무료 체험, 2분 만에 설정 완료. Bunny Stream·Storage·Optimizer·DNS·Edge Scripting·Database·Magic Containers·Shield는 별도 상품으로 각자의 요금 탭이 있고 이 CDN 요금 페이지에서는 가격을 싣지 않았습니다.</dd>
+          </dl>
+          <p class="verdict"><strong>총평:</strong> 유럽·북미 트래픽에서는 확실한 최저가입니다. 월 10 TB가 약 $100이고 요청 요금이 없습니다. 사용자 지역을 꼭 확인하세요. 아시아 3배, 남미 4.5배, 중동·아프리카 6배이며 119 PoP Standard 네트워크와 10 PoP Volume 네트워크를 혼동하면 안 됩니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Bunny.net</span>
+                <a class="cta" href="https://bunny.net/pricing/" data-tool="bunny" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Bunny.net">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="keycdn" aria-labelledby="card-keycdn-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--accent2">북미·유럽 첫 10 TB $0.04/GB · 아시아·오세아니아 $0.08 · 아프리카·중남미 $0.10 · 요청 요금 없음 · 월 최소 $4 · 최소 결제 $49</span>
+          </div>
+          <h3 id="card-keycdn-title">KeyCDN — 단순한 지역 구간, 요청 요금 없음, 최소 결제 $49</h3>
+          <p class="card-price">$0.04/GB <small>북미·유럽 첫 10 TB $0.04/GB(다음 40 TB $0.03, 다음 50 TB $0.02, 100 TB 초과 $0.01) · 아시아·오세아니아 $0.08/$0.06/$0.04/$0.02 · 아프리카·중남미 $0.10/$0.08/$0.06/$0.04 · 요청 요금 없음 · 월 최소 $4 · 최소 결제 $49</small><span class="coupon">공식 요금 페이지: keycdn.com/pricing · 2026-12-30 22:50 KST 확인</span></p>
+          <dl class="specs">
+            <dt>대역폭 구간(GB당·월)</dt><dd>북미·유럽: 첫 10 TB $0.04, 다음 40 TB $0.03, 다음 50 TB $0.02, 100 TB 초과 $0.01. 아시아·오세아니아: $0.08, $0.06, $0.04, $0.02. 아프리카·중남미: $0.10, $0.08, $0.06, $0.04. 월 100 TB 초과는 할인 볼륨 가격 문의.</dd>
+            <dt>요청 요금 없음과 최소 금액</dt><dd>HTTP·HTTPS 요청 무제한이 추가 비용 없이 포함됩니다. 최소 충전은 계정 트래픽과 다른 서비스 사용량 합산 기준 월 $4, 최소 결제는 $49입니다. 24/7 기술 지원이 모든 고객에게 추가 비용 없이 제공되며 TLS 인증서도 추가 비용이 없습니다. 결제: 신용카드·PayPal·은행 송금. 홈페이지 기준 카드 없는 14일 무료 체험.</dd>
+            <dt>존·저장·애드온</dt><dd>존 3개 무료, 추가 존은 개당 월 $1. 풀 존 저장은 추가 비용 없음, 푸시 존 저장은 일 단위로 첫 500 GB $0.12/GB, 다음 500 GB $0.08/GB, 1 TB 초과 $0.04/GB. 로그 포워딩 1일 $1, 이미지 처리 1,000회당 $0.40(이미지당 최소 1회).</dd>
+            <dt>트래픽 측정 방식</dt><dd>트래픽은 KeyCDN 엣지 서버의 실제 아웃바운드 대역폭을 바이트로 측정합니다. 즉시 퍼지, HTTP/2, TLS 인증서, Origin Shield, 보안 토큰, DDoS 보호가 포함됩니다.</dd>
+          </dl>
+          <p class="verdict"><strong>총평:</strong> 요청 요금 없이 구간이 자동으로 내려가고 TLS가 무료인 단순한 CDN입니다. 첫 구간 단가는 모든 지역에서 Fastly보다 낮고 Bunny보다 높습니다. 체험 전에 최소 결제 $49를 알아 두면 좋습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">KeyCDN</span>
+                <a class="cta" href="https://www.keycdn.com/pricing" data-tool="keycdn" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — KeyCDN">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 이 CDN 요금 페이지에서 공개하지 않은 것은?</h2>
+      <p class="section-lead">2026-12-30 22:50 KST 공식 페이지에 없던 항목은 추정하지 않고 미공개로 적었습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">공식 요금 페이지에서 확인할 수 없었던 것</p>
+          <ul class="plain">
+              <li>Fastly Enterprise, Network Services Advantage·Ultimate 가격 — 영업 문의.</li>
+              <li>Fastly 보안 패키지(Security Core·Core Plus·Total)와 AI 플랫폼 가격 — “Contact sales for pricing”.</li>
+              <li>Fastly Compute Advantage·Ultimate, Observability Advantage·Ultimate 가격 — 영업 문의.</li>
+              <li>Bunny.net Stream·Storage·Optimizer·DNS·Edge Scripting·Database·Magic Containers·Shield 가격 — 별도 상품 탭이며 CDN 요금 페이지에 없음.</li>
+              <li>KeyCDN 월 100 TB 초과 볼륨 가격, 이미지 처리 월 10만 회 초과 볼륨 가격 — 문의 전용.</li>
+              <li>Fastly Network Services 패키지에 포함된 정확한 대역폭 GB — 페이지는 요청·도메인·기능만 나열.</li>
+          </ul>
+          <p>이 항목들은 추정하지 않았습니다. 여기에 없는 숫자는 확인 시점에 공식 페이지에 없었습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 무엇을 확인했고, 무엇이 아직 확인되지 않았나?</h2>
+      <p class="section-lead">사업자 페이지가 실제로 보여준 것과 확인하지 못한 것을 짧게 정리했습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인한 것 · 확인하지 못한 것 · 2026-12-30 22:50 KST (13:50 UTC)</p>
+        <p class="tldr-answer">
+ 2026-12-30 fastly.com/pricing, bunny.net/pricing, keycdn.com/pricing을 직접 열어 요금표·패키지·FAQ 답변을 USD로 읽었습니다. 계정 생성, 체험 시작, 구매는 하지 않았습니다. 
+        </p>
+        <ul class="tldr-points">
+          <li>확인: Fastly 지역별 대역폭 전체 표(100 GB~10 TB, 다음 10 TB), 요청 구간, TLS·상호 TLS 가격, 패키지 가격, 아프리카·인도·한국 10% 규칙.</li>
+          <li>확인: Bunny.net Standard 네트워크 4개 권역 단가, Volume 네트워크 구간, 월 최소 $1, 요청 요금 없음, 14일 체험 조건.</li>
+          <li>확인: KeyCDN 3개 권역 구간표, 요청 요금 없음, 월 최소 충전 $4, 최소 결제 $49, 존·저장·애드온 가격, 14일 체험.</li>
+          <li>미확인: Fastly Enterprise·보안 패키지 가격, Bunny 비CDN 상품 가격, KeyCDN 100 TB 초과·이미지 10만 회 초과 견적, 국가별 세금.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> CDN 플랜을 고르기 전에 무엇을 확인해야 할까?</h2>
+      <p class="section-lead">읽어 본 요금 페이지를 바탕으로 만든 구매 전 5단계 체크리스트입니다.</p>
+      <ol class="steps">
+        <li>지난달 전송량을 지역별로 나눠 보세요. Fastly 지역 열 10개, Bunny 권역 4개, KeyCDN 3개입니다. 자체 계산에서 글로벌 10 TB 한 달은 Fastly $1,587, Bunny $237.50, KeyCDN $650이었습니다.</li>
+        <li>요청 수를 세세요. Fastly는 100만 건 초과 후 1만 건당 $0.01, Bunny·KeyCDN은 요청 요금이 없어 API·작은 객체 워크로드에서 차이가 큽니다.</li>
+        <li>TLS 도메인 한도를 확인하세요. Fastly는 5개 무료 후 도메인당 월 $20, Managed TLS Commercial CA 도메인당 월 $275, KeyCDN·Bunny는 TLS 추가 비용이 없습니다.</li>
+        <li>최소 금액을 확인하세요. Bunny 월 최소 $1, KeyCDN 월 최소 충전 $4·최소 결제 $49, Fastly 사용량 플랜은 최소선이 없지만 고정 패키지는 월 $1,500부터입니다.</li>
+        <li>패키지 조건을 읽으세요. Fastly Network Services 패키지는 스트리밍 제외, 아프리카·인도·한국 결제 리전 트래픽 10% 상한이 있고, KeyCDN은 존 4개째부터·푸시 저장·로그 포워딩이 별도입니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> FAQ: Fastly·Bunny.net·KeyCDN 요금</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 썼습니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>2027년 Fastly, Bunny.net, KeyCDN 요금은 얼마인가요?</span></h3>
+          <p>Fastly는 월 100 GB와 요청 100만 건을 무료로 주고, 이후 북미·유럽 100 GB~10 TB $0.12/GB, 아시아 $0.19/GB, 한국·아프리카·인도 $0.28/GB, 요청 100만 건 초과 시 1만 건당 $0.01을 받습니다. Network Services 패키지는 월 $1,500·$6,000입니다. Bunny.net CDN은 유럽·북미 $0.01/GB, 아시아·오세아니아 $0.03/GB, 남미 $0.045/GB, 중동·아프리카 $0.06/GB이고 월 최소 $1, 요청 요금이 없습니다. KeyCDN은 북미·유럽 첫 10 TB $0.04/GB, 아시아·오세아니아 $0.08/GB, 아프리카·중남미 $0.10/GB이고 요청 요금 없음, 월 최소 충전 $4, 최소 결제 $49입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>월 10 TB는 각 CDN에서 얼마인가요?</span></h3>
+          <p>북미·유럽 기준으로 Bunny.net은 월 약 $100(10,000 GB × $0.01), KeyCDN은 월 $400(첫 10 TB × $0.04), Fastly는 자체 계산으로 월 약 $1,237((10,000 − 100) GB × $0.12 + 요청 4,900만 건 × 1만 건당 $0.01)입니다. 북미·유럽 5,000 GB, 아시아 2,500 GB, 남미 2,500 GB로 섞이면 자체 계산으로 Bunny $237.50, KeyCDN $650.00, Fastly $1,587.00입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Fastly는 요청마다 요금을 받나요?</span></h3>
+          <p>네. Fastly는 월 요청 100만 건까지 무료이고 이후 100만~1억 건 1만 건당 $0.01, 그 이상 1만 건당 $0.0095를 리전별·월별로 받습니다. 첫 유료 구간 기준 1,000만 건당 $100입니다. Bunny.net과 KeyCDN은 요청 요금이 없습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>어느 지역이 가장 싸고 가장 비싼가요?</span></h3>
+          <p>Fastly 100 GB~10 TB 단가는 북미·유럽 $0.12/GB, 멕시코 $0.16, 아시아·호주·사우디·남미 $0.19, 한국·아프리카·인도 $0.28입니다. Bunny.net은 유럽·북미 $0.01, 아시아·오세아니아 $0.03, 남미 $0.045, 중동·아프리카 $0.06입니다. KeyCDN은 첫 10 TB 기준 북미·유럽 $0.04, 아시아·오세아니아 $0.08, 아프리카·중남미 $0.10입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>무료 체험이나 무료 티어가 있나요?</span></h3>
+          <p>Fastly는 월 100 GB 대역폭과 요청 100만 건, TLS 도메인 5개, 이미지 요청 10만 회가 무료인 영구 무료 티어가 있습니다. Bunny.net은 카드 없는 14일 무료 체험을 제공합니다. KeyCDN은 홈페이지 기준 카드 없는 14일 무료 체험을 제공합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>어떤 숨은 요금을 확인해야 하나요?</span></h3>
+          <p>Fastly는 TLS 도메인 5개 초과 시 도메인당 월 $20, Managed TLS Commercial CA 도메인당 월 $275, 상호 TLS 2개 초과 정액 $500이고, Network Services 패키지는 아프리카·인도·한국 결제 리전 트래픽 10% 상한과 스트리밍 제외 조건이 있습니다. KeyCDN은 존 4개째부터 개당 월 $1, 푸시 존 저장 첫 500 GB $0.12/GB, 로그 포워딩 1일 $1, 이미지 처리 1,000회당 $0.40이고 최소 결제가 $49입니다. Bunny.net은 요청 요금 없이 기능이 모두 포함되고 월 최소 $1입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Bunny의 Standard 네트워크와 Volume 네트워크는 어떻게 다른가요?</span></h3>
+          <p>Standard 네트워크는 119 PoP이고 지역별 요금(유럽·북미 $0.01/GB, 아시아·오세아니아 $0.03, 남미 $0.045, 중동·아프리카 $0.06)입니다. Volume 네트워크는 10 PoP에 단일 글로벌 요금으로 첫 500 TB $0.005/GB, 500 TB~1 PB $0.004/GB, 1~2 PB $0.002/GB입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>사용량 과금 대신 월 고정 패키지를 쓸 수 있나요?</span></h3>
+          <p>Fastly가 Network Services 패키지를 팝니다. Basic 월 $1,500에 요청 1억 건·TLS 도메인 20개, Starter 월 $6,000에 요청 5억 건·TLS 도메인 40개이며 Advantage·Ultimate는 별도 견적입니다. Compute Starter 월 $500, Observability Starter 월 $1,500은 별도 패키지입니다. Bunny.net과 KeyCDN은 CDN 요금 페이지에 사용량 과금만 공개합니다.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2026-12-30 22:50 KST에 직접 읽은 공식 페이지와 각 페이지의 수치입니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Fastly 요금</span></h3>
+          <p>요금 페이지: <a href="https://www.fastly.com/pricing" rel="noopener">https://www.fastly.com/pricing</a> (무료 티어 100 GB 대역폭·요청 100만 건·TLS 도메인 5개·이미지 요청 10만 회 무료; Full Site Delivery 대역폭 GB당·리전당·월 100 GB~10 TB: 아프리카 $0.28, 아시아 $0.19, 호주 $0.19, 유럽 $0.12, 인도 $0.28, 멕시코 $0.16, 북미 $0.12, 사우디 $0.19, 남미 $0.19, 한국 $0.28; 다음 10 TB $0.24/$0.14/$0.14/$0.08/$0.24/$0.12/$0.08/$0.14/$0.14/$0.24; 요청 100만 건 무료, 1만 건당 $0.01(100만~1억 건), 그 이상 1만 건당 $0.0095; TLS 5개 무료 후 도메인당 월 $20, Managed TLS Commercial CA 도메인당 월 $275, 상호 TLS 2개 무료 후 정액 $500; Network Services Basic 월 $1,500(요청 1억·TLS 20개·이미지 3,000만), Starter 월 $6,000(요청 5억·TLS 40개·이미지 1억 5,000만), Advantage·Ultimate 견적; 패키지 조건: 아프리카·인도·한국 결제 리전 트래픽 10% 이하, 스트리밍 제외; Compute Starter 월 $500; 보안 견적; 확인 2026-12-30 22:50 KST)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Bunny.net 요금</span></h3>
+          <p>요금 페이지: <a href="https://bunny.net/pricing/" rel="noopener">https://bunny.net/pricing/</a> (CDN Standard 네트워크(119 PoP): 유럽·북미 $0.01/GB, 남미 $0.045/GB, 아시아·오세아니아 $0.03/GB, 중동·아프리카 $0.06/GB; Volume 네트워크(10 PoP): 첫 500 TB $0.005/GB, 500 TB~1 PB $0.004/GB, 1~2 PB $0.002/GB, 2 PB 이상 문의; 월 최소 $1; 요청 요금 없음; 모든 기능 포함; 초과 보호; PayPal·신용카드·암호화폐; 카드 없는 14일 무료 체험; 페이지 비교 유럽·북미 5 TB bunny $50 vs Fastly $600+(CDNPerf 2025년 3월); 확인 2026-12-30 22:50 KST)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>KeyCDN 요금</span></h3>
+          <p>요금 페이지: <a href="https://www.keycdn.com/pricing" rel="noopener">https://www.keycdn.com/pricing</a> (북미·유럽 첫 10 TB $0.04/GB, 다음 40 TB $0.03, 다음 50 TB $0.02, 100 TB 초과 $0.01; 아시아·오세아니아 $0.08/$0.06/$0.04/$0.02; 아프리카·중남미 $0.10/$0.08/$0.06/$0.04; 요청 요금 없음; 월 최소 충전 $4; 최소 결제 $49; 존 3개 무료 후 개당 월 $1; 푸시 존 저장 첫 500 GB $0.12/GB, 다음 500 GB $0.08/GB, 1 TB 초과 $0.04/GB; 로그 포워딩 1일 $1; 이미지 처리 1,000회당 $0.40; TLS 추가 비용 없음; 24/7 지원 포함; 신용카드·PayPal·은행 송금; 홈페이지 14일 무료 체험; 확인 2026-12-30 22:50 KST)</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+CDN 대역폭 단가, 요청 요금, TLS·존·저장·애드온 가격, 최소 금액, 패키지 조건은(는) 2026-12-30 22:50 KST(13:50 UTC)에 Fastly·Bunny.net·KeyCDN 공식 페이지에서 확인한 USD 세전 기준이며 언제든 바뀔 수 있습니다. “계산”으로 표시한 수치는 자체 산술이며 반올림했습니다. “미공개” 항목은 확인 시점에 공식 페이지에 없었고, 어떤 플랜도 구매·실측하지 않았습니다. 제휴 링크 없음: 모든 외부 링크는 공식 페이지로 바로 연결됩니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 비교 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP 서버: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>
