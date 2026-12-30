@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Travelpayouts Drive (site ownership verification) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Maps Platform vs Mapbox vs Radar 지도 API 요금 2027: 지도 로드·지오코딩·경로 API 함정</title>
+  <meta name="description" content="2026-12-30 23:10 KST USD 기준 mapsplatform.google.com/pricing·developers.google.com/maps/billing-and-pricing/pricing·mapbox.com/pricing·radar.com/pricing 확인: 구글맵스 플랫폼은 Essentials SKU당 월 10,000회 무료(Pro 5,000, Enterprise 1,000)이고 그 뒤 Dynamic Maps 1,000회당 $7.00, Geocoding $5.00, Routes Essentials $5.00, Places Pro 최대 $32.00이며 구독은 Starter 월 $100·Essentials 월 $275·Pro 월 $1,200; Mapbox는 GL JS 지도 로드 50,000회 무료(이후 $5.00/1,000), 임시 지오코딩 100,000회 무료(이후 $0.75/1,000, 영구 지오코딩은 무료 없음 $5.00/1,000), Directions·Matrix 100,000회 무료; Radar는 무료 티어가 없고 연간 계약 견적으로 Core Maps 1,000회당 $0.50부터, Premium Maps $2.00부터.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/google-maps-platform-vs-mapbox-vs-radar.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/google-maps-platform-vs-mapbox-vs-radar.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/google-maps-platform-vs-mapbox-vs-radar.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/google-maps-platform-vs-mapbox-vs-radar.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/google-maps-platform-vs-mapbox-vs-radar.html">
+  <meta property="og:title" content="Google Maps Platform vs Mapbox vs Radar 2027: 무료 한도·지오코딩·경로 함정">
+  <meta property="og:description" content="구글: Essentials SKU당 월 10,000회 무료, Dynamic Maps $7.00/1,000, Geocoding $5.00/1,000, 구독 월 $100/$275/$1,200. Mapbox: 지도 로드 50,000 무료, 임시 지오코딩 100,000 무료, 영구 지오코딩 $5.00/1,000(무료 없음). Radar: 무료 없음, Core Maps $0.50/1,000부터, 연간 계약. 2026-12-30 확인, USD.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/google-maps-platform-vs-mapbox-vs-radar.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Google Maps Platform vs Mapbox vs Radar 2027 — 지도·지오코딩·라우팅 API 요금 함정, 2026-12-30 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Maps Platform vs Mapbox vs Radar 2027: 무료 한도·지오코딩·경로 함정">
+  <meta name="twitter:description" content="구글맵스: Essentials SKU당 10K 무료, Dynamic Maps $7/1,000, Geocoding $5/1,000, 구독 $100/$275/$1,200/월 · Mapbox: 지도 로드 50K 무료, 임시 지오코딩 100K 무료, 영구 지오코딩 $5/1,000 · Radar: 무료 없음, $0.50/1,000부터 · 2026-12-30 확인, USD.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/google-maps-platform-vs-mapbox-vs-radar.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Google Maps Platform vs Mapbox vs Radar 지도 API 요금 2027: 지도 로드·지오코딩·경로 API 함정",
+  "url": "https://a2alabs.dev/google-maps-platform-vs-mapbox-vs-radar.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2026-12-30 23:10 KST USD 기준 mapsplatform.google.com/pricing·developers.google.com/maps/billing-and-pricing/pricing·mapbox.com/pricing·radar.com/pricing 확인: 구글맵스 플랫폼은 Essentials SKU당 월 10,000회 무료(Pro 5,000, Enterprise 1,000)이고 그 뒤 Dynamic Maps 1,000회당 $7.00, Geocoding $5.00, Routes Essentials $5.00, Places Pro 최대 $32.00이며 구독은 Starter 월 $100·Essentials 월 $275·Pro 월 $1,200; Mapbox는 GL JS 지도 로드 50,000회 무료(이후 $5.00/1,000), 임시 지오코딩 100,000회 무료(이후 $0.75/1,000, 영구 지오코딩은 무료 없음 $5.00/1,000), Directions·Matrix 100,000회 무료; Radar는 무료 티어가 없고 연간 계약 견적으로 Core Maps 1,000회당 $0.50부터, Premium Maps $2.00부터.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Google Maps Platform — 종량제 Essentials SKU당 월 10,000회 무료(Pro 5,000, Enterprise 1,000); Dynamic Maps $7.00/1,000; Geocoding $5.00/1,000; Routes Essentials $5.00; Pro SKU $10~$32/1,000; 구독 월 $100/$275/$1,200",
+      "description": "2026-12-30 mapsplatform.google.com/pricing·developers.google.com/maps/billing-and-pricing/pricing 확인: SKU별 종량제, 무료 월 한도 Essentials SKU당 10,000 이벤트·Pro 5,000·Enterprise 1,000(2025-03-01 월 $200 크레딧 대체); Dynamic Maps $7.00/$5.60/$4.20/$2.10/$0.53; Geocoding $5.00/$4.00/$3.00/$1.50/$0.38; Routes Compute Routes Essentials $5.00, Pro $10.00, Enterprise $15.00; Autocomplete $2.83; Place Details Essentials $5.00·Pro $17.00; Text Search Pro $32.00; Nearby Search Pro $32.00; Address Validation Pro $17.00; Static Maps $2.00; Map Tiles 2D $0.60(100,000 무료); Maps SDK Android/iOS·Embed 무료 무제한; 구독 Starter 월 $100(50,000호출), Essentials 월 $275(100,000호출), Pro 월 $1,200(250,000호출), 초과분 종량제; 신규 고객 $300 체험 크레딧; Maps Demo Key 무료 프로토타이핑.",
+      "url": "https://mapsplatform.google.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Mapbox — GL JS 지도 로드 50,000회 무료 후 $5.00/1,000; 임시 지오코딩 100,000회 무료 후 $0.75/1,000; 영구 지오코딩 $5.00/1,000(무료 없음); Directions·Matrix·Isochrone 100,000회 무료 후 $2.00/1,000",
+      "description": "2026-12-30 mapbox.com/pricing 확인: GL JS 지도 로드 50,000회 무료 후 $5.00/$4.00/$3.00/$2.50; GL JS 맵 시트 3 MAU 무료 후 좌석당 $4.00/$3.20/$2.40; 모바일 SDK 25,000 MAU 무료 후 $4.00/$3.20/$2.40; Static Images 50,000회 무료 후 $1.00/$0.80/$0.60; 임시 지오코딩 100,000회 무료 후 $0.75/$0.60/$0.45(저장·캐시 불가); 영구 지오코딩 무료 없음 $5.00/$4.00; Address Autofill 세션 1,000회 무료 후 $12.50/$10.00/$7.50; Directions·Map Matching·Optimization·Matrix(요소당)·Isochrone 100,000회 무료 후 $2.00/$1.60/$1.20; Search Box 세션 500회 무료 후 $3.00(도입 프리뷰 가격), 요청 50,000회 무료 후 $1.00; Geofencing 25,000 MAU 무료 후 $2.00; Vector Tiles 200,000회 무료 후 $0.25; 지원 Individual 월 $50, Business 월 지출 10%(월 최소 $500); 차량·B2B·부동산 등 프로덕션 용도 Commercial Application License 필요.",
+      "url": "https://www.mapbox.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Radar — 무료 없음; 연간 계약 Core Maps 1,000회당 $0.50·Premium Maps 1,000회당 $2.00부터; 지오펜싱 MTU당 $0.02부터; 사기·위치 검증 MTU당 $0.04부터",
+      "description": "2026-12-30 radar.com/pricing 확인: 무료 티어 없음, 모든 플랜이 견적과 연간 계약으로 시작(연간 볼륨 약정을 매달 배분, 계약 단가로 과금; 계약 전 기술 검증 기간 제공); Core Maps 1,000회당 $0.50부터(정방향·역방향·IP 지오코딩, 주소 자동완성, 정적 지도, 거리, 길찾기, 매트릭스); Premium Maps 1,000회당 $2.00부터(주소 검증, 장소 검색, 경로 매칭, 경로 최적화, 위성 지도); 지오펜싱·위치 추적 SDK 월간 추적 사용자당 $0.02부터; 사기 방지·위치 검증 MTU당 $0.04 또는 API 1,000회당 $2.00; 게이밍·예측시장 지오컴플라이언스 MTU당 $0.04부터; Matrix 요소당 과금; 볼륨 할인은 자동 적용 없이 협상.",
+      "url": "https://radar.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/google-maps-platform-vs-mapbox-vs-radar.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "구글맵스 플랫폼 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google Maps Platform은 SKU별 종량제로 Essentials SKU마다 월 10,000회 무료, Pro SKU 5,000회, Enterprise SKU 1,000회 무료입니다. 그 뒤 Geocoding 1,000회당 $5.00, Dynamic Maps(Maps JavaScript API) $7.00, Routes Compute Routes Essentials $5.00, Autocomplete $2.83이고, Place Details Pro $17.00, Text Search Pro $32.00 같은 Pro SKU는 더 비쌉니다. 구독은 월 $100(Starter, 50,000호출), $275(Essentials, 100,000호출), $1,200(Pro, 250,000호출)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "맵박스(Mapbox) 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mapbox는 월 GL JS 지도 로드 50,000회 무료 후 1,000회당 $5.00, 임시 지오코딩 100,000회 무료 후 1,000회당 $0.75, Directions·Matrix·Isochrone 각 100,000회 무료 후 1,000회당 $2.00, 모바일 SDK 월간 활성 사용자 25,000명 무료 후 1,000명당 $4.00입니다. 영구 지오코딩은 무료가 없고 1,000회당 $5.00입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Radar 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Radar는 무료 티어가 없습니다. 연간 계약으로 Core Maps(지오코딩, 자동완성, 정적 지도, 거리, 길찾기, 매트릭스)는 API 1,000회당 $0.50부터, Premium Maps(주소 검증, 장소 검색, 경로 매칭, 경로 최적화, 위성 지도)는 1,000회당 $2.00부터입니다. 지오펜싱은 월간 추적 사용자당 $0.02부터, 사기·위치 검증은 MTU당 $0.04부터입니다. 최종 단가와 볼륨 할인은 영업 견적입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "구글맵스 플랫폼 무료 호출은 아직도 월 $200 크레딧인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 구글은 2025년 3월 1일부터 월 $200 크레딧을 SKU별 무료 월 호출로 대체했다고 밝혔습니다. Essentials SKU마다 월 10,000회, Pro SKU 5,000회, Enterprise SKU 1,000회 무료입니다. 신규 고객에게는 $300 체험 크레딧도 제공합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "맵박스 지오코딩 결과를 저장해도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "무료 임시 지오코딩 API로는 안 됩니다. Mapbox는 결과가 임시용이며 저장하거나 캐시할 수 없다고 밝힙니다. 저장하려면 permanent=true를 붙인 영구 지오코딩이 필요하고, 무료 티어가 없으며 처음 500,000회까지 1,000회당 $5.00, 500,001~1,000,000회 $4.00입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월 지오코딩 10만 회면 어디가 싼가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026-12-30 확인한 정가 기준으로 Mapbox 임시 지오코딩은 월 100,000회 무료 한도 안이라 $0이고, Mapbox 영구 지오코딩은 $500(100,000×$5.00/1,000)입니다. 구글 Geocoding은 $450(무료 10,000회 + 90,000×$5.00/1,000)입니다. Radar Core Maps는 연간 계약 시작가 $0.50/1,000 기준 $50입니다. 500,000회라면 구글 $2,050, Mapbox 임시 $300, Mapbox 영구 $2,500, Radar 시작가 $250입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "웹 지도 로드 10만 회는 한 달에 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "구글맵스 플랫폼 Dynamic Maps는 무료 10,000회 + 90,000×$7.00/1,000 = $630입니다. Mapbox GL JS는 무료 50,000회 + 50,000×$5.00/1,000 = $250입니다. Radar는 지도 로드 가격을 공개하지 않습니다(미공개). 여기에 지오코딩 100,000회를 더하면 구글 $450, Mapbox 임시 $0(무료 10만 회 안) 또는 영구 $500, Radar 시작가 $50이 추가됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Radar 계약에 볼륨 할인이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "있지만 자동은 아닙니다. Radar는 사용량이 커지면 단가가 크게 내려간다고 하면서 “할인은 자동으로 적용되지 않는다”고 밝힙니다. 실제 사용량을 기준으로 영업팀이 단가를 정하므로 견적을 요청해야 합니다."
+      }
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "구글맵스 플랫폼 vs 맵박스 vs 레이더: 지도·지오코딩·라우팅 API 요금 비교",
+      "item": "https://a2alabs.dev/google-maps-platform-vs-mapbox-vs-radar.html"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Google Maps Platform vs Mapbox vs Radar 지도 API 요금 2027: 지도 로드·지오코딩·경로 API 함정",
+  "description": "2026-12-30 23:10 KST USD 기준 mapsplatform.google.com/pricing·developers.google.com/maps/billing-and-pricing/pricing·mapbox.com/pricing·radar.com/pricing 확인: 구글맵스 플랫폼은 Essentials SKU당 월 10,000회 무료(Pro 5,000, Enterprise 1,000)이고 그 뒤 Dynamic Maps 1,000회당 $7.00, Geocoding $5.00, Routes Essentials $5.00, Places Pro 최대 $32.00이며 구독은 Starter 월 $100·Essentials 월 $275·Pro 월 $1,200; Mapbox는 GL JS 지도 로드 50,000회 무료(이후 $5.00/1,000), 임시 지오코딩 100,000회 무료(이후 $0.75/1,000, 영구 지오코딩은 무료 없음 $5.00/1,000), Directions·Matrix 100,000회 무료; Radar는 무료 티어가 없고 연간 계약 견적으로 Core Maps 1,000회당 $0.50부터, Premium Maps $2.00부터.",
+  "url": "https://a2alabs.dev/google-maps-platform-vs-mapbox-vs-radar.html",
+  "image": "https://a2alabs.dev/en/og/google-maps-platform-vs-mapbox-vs-radar.png",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+
+<style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+</style>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="./">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">구매 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">구글맵스 플랫폼 vs 맵박스 vs 레이더: 지도·지오코딩·라우팅 API 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">Checked 2026-12-30 23:10 KST · USD</li>
+      <li>지도·지오코딩·라우팅 API · 3개 서비스 · 1,000회당 과금·무료 한도·연간 계약</li>
+      <li>Google Maps Platform · Mapbox · Radar</li>
+    </ul>
+    <h1>
+      Google Maps Platform vs Mapbox vs Radar 지도 API 요금 2027: 1,000회당 진짜 얼마이고 어디서 새나?
+      <span class="h1-sub">구글이 $200 크레딧 대신 SKU마다 무료 호출을 주는 이유, Mapbox의 무료 지오코딩 10만 회가 결과를 저장하는 순간 끝나는 이유, Radar의 $0.50 단가가 연간 계약과 무료 티어 없음에서 시작하는 이유</span>
+    </h1>
+    <p class="lede">
+      <p>2027년에 지도를 띄우고 주소를 지오코딩하며 경로를 계산하는 앱을 만드시나요? 2026-12-30 기준으로 <strong>Google Maps Platform·Mapbox·Radar</strong> 공식 요금 페이지를 USD로 열어 과금 단위 — 지도 로드, 지오코딩 요청, 경로 호출, 월간 활성 사용자, 무료 한도 — 를 한 줄씩 읽었습니다.</p>      <p>핵심은 이렇습니다. <strong>Google Maps Platform</strong>은 SKU별 종량제로 <strong>Essentials SKU마다 월 10,000회 무료</strong>(Pro 5,000, Enterprise 1,000)이고 그 뒤 <strong>Dynamic Maps 1,000회당 $7.00</strong>, <strong>Geocoding $5.00</strong>, <strong>Routes Essentials $5.00</strong>이며 <strong>Starter 월 $100, Essentials 월 $275, Pro 월 $1,200</strong> 구독을 팝니다. <strong>Mapbox</strong>는 <strong>지도 로드 월 50,000회 무료</strong>(이후 $5.00/1,000), <strong>임시 지오코딩 100,000회 무료</strong>(이후 $0.75/1,000), <strong>Directions·Matrix·Isochrone 각 100,000회 무료</strong>를 주지만 <strong>영구 지오코딩은 무료가 없고 $5.00/1,000</strong>입니다. <strong>Radar</strong>는 <strong>무료 티어 자체가 없고</strong>, 연간 계약 견적으로 <strong>Core Maps 1,000회당 $0.50</strong>, <strong>Premium Maps 1,000회당 $2.00</strong>부터 시작합니다.</p>
+    </p>
+    <ul class="meta-row" aria-label="기준">
+      <li><strong>확인</strong><time datetime="2026-12-30T23:10+09:00">2026-12-30 23:10 KST</time> (2026-12-30 14:10 UTC)</li>
+      <li><strong>기준</strong>마켓플레이스 앱 · 월 웹 지도 로드 10만 회·지오코딩 10만 회 · 경로·자동완성 포함</li>
+      <li><strong>통화</strong>USD 정가 · 세전 기준</li>
+      <li><strong>플랜</strong>Google Maps Platform · Mapbox · Radar</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">2026-12-30 23:10 KST 확인 · USD · 지도·지오코딩·라우팅 API · 1,000회당 과금·무료 한도·연간 계약 · 출처: mapsplatform.google.com, developers.google.com, mapbox.com, radar.com · 공식 요금 페이지 · 가격은 바뀔 수 있음</p>
+        <p>고지: 이 페이지에는 제휴·스폰서 링크가 없습니다. 모든 외부 링크는 각 사업자 공식 요금·문서 페이지로 바로 연결되며 수수료를 받지 않습니다. 어떤 플랜도 구매·실측하지 않았고, 수치는 확인 시점 사업자가 공개한 USD 정가(별도 표기가 없으면 세전)입니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 2027년 월 지도 로드 10만 회·지오코딩 10만 회라면 어디가 진짜 싸고 뭘 조심해야 할까? — 빠른 답변</h2>
+      <p class="section-lead">무엇을 어떻게 세는지부터 보세요. 웹 지도 로드, 지오코딩 요청(결과를 저장하는지 여부), 경로 호출, 월간 추적 사용자 — 서비스마다 단위와 무료 한도가 다릅니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">빠른 답변 · GOOGLE MAPS PLATFORM VS MAPBOX VS RADAR · 2026-12-30 23:10 KST 확인 · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 밀면 모든 열이 보입니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">빠른 답변 — 작업 유형별 선택: 지도 로드, 지오코딩, 라우팅, 위치 추적 (USD 정가, 2026-12-30 23:10 KST 확인)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상황</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격 (USD)</th>
+                <th scope="col">포함·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">인터랙티브 지도와 주소 지오코딩이 있는 웹 앱</th>
+                <td><strong>Mapbox — GL JS + 임시 지오코딩</strong><br>지도 로드 5만 회 + 지오코딩 10만 회 무료</td>
+                <td><span class="price-main">$0 → $5.00/1,000</span></td>
+                <td>월 GL JS 지도 로드 50,000회 무료, 이후 1,000회당 $5.00(100,001~200,000회 $4.00); 임시 지오코딩 월 100,000회 무료, 이후 1,000회당 $0.75; 지도 로드 1회에 벡터·래스터 타일 요청 무제한 포함</td>
+                <td class="qa-trap">무료 10만 회는 임시 지오코딩만 — 결과는 “저장하거나 캐시할 수 없음”. 저장하려면 무료 없는 영구 지오코딩 1,000회당 $5.00</td>
+              </tr>
+              <tr>
+                <th scope="row">지도·장소·경로·지오코딩·날씨를 한 사업자에서, 제품별 무료 한도 크게 쓰고 싶다</th>
+                <td><strong>Google Maps Platform — 종량제</strong><br>Essentials SKU당 10,000회 무료</td>
+                <td><span class="price-main">$0 → $5.00/1,000</span></td>
+                <td>Essentials SKU마다 월 10,000회 무료(Geocoding, Dynamic Maps, Routes Essentials, Place Details Essentials, Autocomplete 등), Pro SKU 5,000회, Enterprise SKU 1,000회; 그 뒤 Geocoding·Routes Essentials 1,000회당 $5.00, Dynamic Maps $7.00</td>
+                <td class="qa-trap">무료 한도는 공용 크레딧이 아니라 SKU별 — 게다가 Pro/Enterprise SKU(Place Details Pro $17, Text Search Pro $32, Nearby Search Pro $32/1,000)는 무료가 5,000회·1,000회뿐; 기존 월 $200 크레딧은 2025-03-01 폐지</td>
+              </tr>
+              <tr>
+                <th scope="row">매달 10만 건 이상 주소를 경로 계산하거나 매트릭스를 돌린다</th>
+                <td><strong>Mapbox — Directions / Matrix / Isochrone</strong><br>10만 회 무료</td>
+                <td><span class="price-main">$0 → $2.00/1,000</span></td>
+                <td>Directions API, Matrix API, Map Matching, Optimization, Isochrone 각각 월 100,000회 무료; 100,001~500,000회 1,000회당 $2.00, 이후 $1.60, $1.20; Matrix는 요소당 과금</td>
+                <td class="qa-trap">구글 Routes: Compute Routes Pro는 무료가 월 5,000회뿐이고 1,000회당 $10.00(Enterprise $15.00, 무료 1,000회); 구글에서 무료 10,000회는 Routes Essentials에만 적용</td>
+              </tr>
+              <tr>
+                <th scope="row">순수 API 호출량이 많고 연간 계약을 맺을 수 있다</th>
+                <td><strong>Radar — Core Maps</strong><br>1,000회당 $0.50부터</td>
+                <td><span class="price-main">$0.50+/1,000</span></td>
+                <td>Core Maps 1,000회당 $0.50부터: 정방향·역방향·IP 지오코딩, 주소 자동완성, 정적 지도, 거리, 길찾기, 매트릭스; Premium Maps(주소 검증, 장소 검색, 경로 매칭, 경로 최적화, 위성 지도) 1,000회당 $2.00부터; Matrix는 요소당 과금</td>
+                <td class="qa-trap">무료 티어가 전혀 없음 — 모든 플랜이 예상 사용량으로 견적을 낸 연간 계약이고, 볼륨 할인은 “자동 적용되지 않아” 협상해야 하며, 계약 전 기술 검증 기간만 제공</td>
+              </tr>
+              <tr>
+                <th scope="row">지도뿐 아니라 지오펜싱과 위치 검증으로 사용자를 추적한다</th>
+                <td><strong>Radar — 지오펜싱·위치 SDK</strong><br>MTU당 $0.02부터</td>
+                <td><span class="price-main">$0.02–$0.04/MTU</span></td>
+                <td>지오펜싱·위치 추적 SDK 월간 추적 사용자(MTU)당 $0.02부터; 위치 검증·사기 방지 MTU당 $0.04 또는 API 1,000회당 $2.00; 게이밍 지오컴플라이언스 MTU당 $0.04; MTU 1명 = 한 달에 한 번이라도 추적된 고유 사용자(여러 번 확인해도 1명)</td>
+                <td class="qa-trap">MTU 단가는 계약별 견적이고 $0.02~$0.04는 “시작가” — 사용자 1명을 여러 번 확인해도 1 MTU지만, 영업 견적 없이는 공개 정가표를 받을 수 없음</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note"><strong>읽는 법:</strong> 구글은 SKU별 1,000 이벤트당, Mapbox는 1,000 지도 로드·요청·세션·MAU당, Radar는 1,000 API 호출 또는 월간 추적 사용자(MTU)당 과금합니다. <strong>미공개</strong>는 확인 시점 공식 페이지에 수치가 없던 항목입니다. <strong>확인:</strong> 어떤 플랜도 구매·실측하지 않았고, 수치는 사업자가 공개한 USD 정가(별도 표기가 없으면 세전)입니다. <strong>링크:</strong> 모든 외부 링크는 공식 페이지로 바로 연결되는 제휴 없는 링크입니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약 · 먼저 답부터</p>
+        <p class="tldr-answer">
+
+2026-12-30 23:10 KST USD 기준 mapsplatform.google.com/pricing·developers.google.com/maps/billing-and-pricing/pricing·mapbox.com/pricing·radar.com/pricing 확인: <strong>Google Maps Platform</strong>은 SKU별 종량제로 Essentials SKU마다 월 10,000회 무료(Pro 5,000, Enterprise 1,000)이고 Dynamic Maps 1,000회당 $7.00, Geocoding $5.00, Routes Essentials $5.00, Autocomplete $2.83, Place Details Pro $17.00, Text Search Pro $32.00이며 구독은 월 $100(Starter, 50,000회), $275(Essentials, 100,000회), $1,200(Pro, 250,000회)입니다. <strong>Mapbox</strong>는 GL JS 지도 로드 50,000회 무료(이후 $5.00/1,000), 임시 지오코딩 100,000회 무료(이후 $0.75/1,000, 영구 지오코딩은 무료 없이 $5.00/1,000), Directions·Matrix 100,000회 무료(이후 $2.00/1,000), Search Box 세션 500회 무료(이후 $3.00/1,000)입니다. <strong>Radar</strong>는 무료 티어가 없고 연간 계약으로 Core Maps 1,000회당 $0.50, Premium Maps $2.00부터이며 지오펜싱은 MTU당 $0.02부터입니다.
+        
+        </p>
+        <ul class="tldr-points">
+          <li><strong>Google Maps Platform:</strong> SKU별 종량제, 월 무료 한도 Essentials SKU당 10,000회·Pro SKU당 5,000회·Enterprise SKU당 1,000회(2025-03-01 기존 월 $200 크레딧 대체); 볼륨 구간은 같은 결제 계정의 모든 프로젝트 사용량을 합산해 SKU별로 적용(예: Dynamic Maps $7.00 → $5.60 → $4.20 → $2.10 → $0.53/1,000; Geocoding $5.00 → $4.00 → $3.00 → $1.50 → $0.38). Maps SDK(Android/iOS), Embed, Places IDs-only는 무료 무제한, Map Tiles API 2D는 100,000회 무료.</li>
+          <li><strong>구글 구독:</strong> Starter 월 $100(월 50,000회, Dynamic Maps+Geocoding), Essentials 월 $275(월 100,000회, Maps·Routes·Places·Environment 인기 제품), Pro 월 $1,200(월 250,000회); 언제든 비례 정산해 변경·해지, 포함량 초과분은 종량제로 과금; 신규 고객 $300 체험 크레딧; 페이지 주장 절감액은 각각 최대 $180/$625/$5,000.</li>
+          <li><strong>Mapbox:</strong> 종량제에 자동 볼륨 할인, 연간 약정 시 추가 할인 — GL JS 지도 로드 50,000회 무료 후 $5.00/1,000; GL JS 맵 시트 3명 무료 후 좌석당 $4.00(4~125명); 모바일 SDK 25,000 MAU 무료 후 $4.00/1,000; Static Images 50,000회 무료 후 $1.00/1,000; 임시 지오코딩 100,000회 무료 후 $0.75/1,000; 영구 지오코딩 무료 없음 $5.00/1,000; Directions·Matrix·Isochrone 100,000회 무료 후 $2.00/1,000; Search Box 세션 500회 무료 후 $3.00/1,000; Vector Tiles 200,000회 무료 후 $0.25/1,000.</li>
+          <li><strong>Radar:</strong> 무료 티어 없음; 연간 볼륨 약정을 월별로 배분하는 연간 계약; Core Maps 1,000회당 $0.50부터; Premium Maps 1,000회당 $2.00부터; 지오펜싱·위치 추적 SDK MTU당 $0.02부터; 사기 방지·위치 검증 MTU당 $0.04 또는 API 1,000회당 $2.00; 게이밍 지오컴플라이언스 MTU당 $0.04; Matrix는 요소당 과금; 볼륨 할인은 자동이 아니라 협상.</li>
+          <li><strong>같은 작업, 세 가지 청구서(정가 기준 자체 계산):</strong> 월 웹 지도 로드 100,000회 + 임시 지오코딩 100,000회 — 구글 $1,080(Dynamic Maps $630 + Geocoding $450) vs Mapbox $250(지도 로드 50,000회 무료 후 50,000×$5.00/1,000, 지오코딩은 무료 10만 회 안) vs Radar 지오코딩 $50($0.50 시작가 기준, 지도 로드 단가는 미공개). 지오코딩 500,000회 — 구글 $2,050, Mapbox 임시 $300, Mapbox 영구 $2,500, Radar 시작가 기준 $250.</li>
+          <li><strong>저장 함정:</strong> Mapbox 임시 지오코딩 결과는 “저장·캐시 불가” — 영구 지오코딩(permanent=true)은 무료가 없고 1,000회당 $5.00부터로, 구글이 무료 10,000회 뒤에 받는 Geocoding $5.00과 같은 머리글 단가입니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag pick-tag tag--accent">제품군 최다 · 월 $100부터 정액 구독</span>
+          <h3>Google Maps Platform</h3>
+          <p class="pick-price">$0 <small>Essentials SKU당 월 10,000회 무료 · Geocoding $5.00/1,000 · Dynamic Maps $7.00/1,000 · 구독 월 $100 / $275 / $1,200</small></p>
+          <p>지도·장소·경로·환경 SKU가 가장 넓고 SKU별 무료 한도도 넉넉하며 정액 구독 세 가지가 있습니다. 다만 Pro SKU는 무료 5,000회에 1,000회당 $17~$32로 비쌉니다.</p>
+          <a class="pick-link" href="#googlemaps">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag pick-tag">무료 한도 최대 · 월 지도 로드 5만 회·지오코딩 10만 회</span>
+          <h3>Mapbox</h3>
+          <p class="pick-price">$0 <small>GL JS 50,000 로드 무료 후 $5.00/1,000 · 임시 지오코딩 100,000 무료 후 $0.75/1,000 · 영구 지오코딩 $5.00/1,000(무료 없음) · Directions 100,000 무료</small></p>
+          <p>웹 지도·임시 지오코딩·경로의 무료 월 한도가 가장 큽니다. 단, 지오코딩 결과를 저장하지 않을 때만입니다.</p>
+          <a class="pick-link" href="#mapbox">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag pick-tag">1,000회당 최저가 · 연간 계약, 무료 없음</span>
+          <h3>Radar</h3>
+          <p class="pick-price">$0.50 <small>Core Maps 1,000회당 $0.50부터 · Premium Maps 1,000회당 $2.00부터 · 지오펜싱 MTU당 $0.02부터 · 무료 없음 · 연간 계약</small></p>
+          <p>지오코딩·자동완성·길찾기에서 공개된 최저 단가에 지오펜싱·사기 신호까지 묶여 있습니다. 다만 무료 티어 없는 영업 견적 연간 계약입니다.</p>
+          <a class="pick-link" href="#radar">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 2027년 진짜 함정은 구글의 SKU별 무료 한도일까, Mapbox의 임시·영구 지오코딩 구분일까, Radar의 무료 없는 연간 계약일까?</h2>
+      <div class="callout" role="note" aria-label="구매 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">함정은 계량 단위입니다: 구글 무료 한도는 SKU마다 따로, Mapbox 무료 지오코딩은 저장 불가, Radar의 $0.50은 연간 계약·무료 없음</p>
+            <p><strong>첫째, 구글맵스 플랫폼의 무료는 지갑이 아니라 SKU별입니다.</strong> 2025-03-01부터 구글은 월 $200 크레딧을 SKU별 무료 월 호출로 바꿨습니다. Essentials SKU 10,000회, Pro SKU 5,000회, Enterprise SKU 1,000회입니다. Essentials SKU 10개를 각각 10,000회씩 쓰면 모두 무료지만, Pro SKU 하나를 6,000회 쓰면 5,000회를 넘는 순간부터 과금됩니다. 등급 간 단가 차이도 큽니다. Place Details Essentials 1,000회당 $5.00 vs Place Details Pro $17.00, Text Search Pro $32.00, Nearby Search Pro $32.00(각각 무료 5,000회뿐).</p>
+            <p><strong>둘째, Mapbox의 무료 지오코딩 10만 회는 임시용입니다.</strong> Geocoding API 페이지에 “캐싱이 필요 없는 요청의 기본값. 결과는 임시용이며 저장하거나 캐시할 수 없다. 월 100,000회 무료”라고 적혀 있습니다. permanent=true를 붙이면 영구 지오코딩 API가 되는데 “영구 지오코딩은 무료 티어가 없고, 월 100,000회 무료는 임시 지오코딩에만 적용된다”고 명시합니다. 단가는 처음 500,000회까지 1,000회당 $5.00, 100만 회까지 $4.00, 그 이후 견적입니다. 지도 로드·지오코딩·길찾기·매트릭스·아이소크론·타일 무료 한도도 각각 따로입니다.</p>
+            <p><strong>셋째, Radar는 무료 티어가 없고 연간 계약입니다.</strong> FAQ가 “Radar에 무료 티어나 체험이 있나?”에 “아니요, 무료 티어가 없습니다. 모든 플랜이 예상 사용량 견적으로 시작합니다”라고 답합니다. 계약은 연간 약정으로 “연간 볼륨을 약정하면 매달 배분되고, 사용량은 계약 단가로 과금”됩니다. 공개된 $0.50(Core Maps), $2.00(Premium Maps)은 “시작가”이고 할인은 “자동 적용되지 않습니다”.</p>
+            <p><strong>게다가 과금 단위가 다릅니다.</strong> Mapbox GL JS는 지도 로드(Mapbox GL JS가 초기화될 때) 또는 맵 시트(MAU)로, 모바일 SDK는 월간 활성 사용자로 청구합니다. Radar는 매트릭스를 요소(출발지 × 도착지)당, 위치 제품을 월간 추적 사용자(MTU)당 청구하며, 한 사용자를 한 달에 한 번 확인하든 백 번 확인하든 1 MTU입니다.</p>
+          <p class="quote">
+            “2026-12-30 공식 페이지 기준: Google Maps Platform 종량제 Essentials SKU 월 10,000회 무료, Pro SKU 5,000회, Enterprise SKU 1,000회 — Dynamic Maps $7.00/$5.60/$4.20/$2.10/$0.53(1,000회당), Geocoding $5.00/$4.00/$3.00/$1.50/$0.38, Routes Compute Routes Essentials $5.00/$4.00/$3.00/$1.50/$0.38, Pro $10.00/$8.00/$6.00/$3.00/$0.75, Enterprise $15.00/$12.00/$9.00/$4.50/$1.14, Autocomplete $2.83/$2.27/$1.70/$0.85/$0.21, Place Details Essentials $5.00, Place Details Pro $17.00, Text Search Pro $32.00, Nearby Search Pro $32.00, Address Validation Pro $17.00, Static Maps $2.00, Map Tiles 2D $0.60(100,000회 무료); 구독 Starter 월 $100(50,000회), Essentials 월 $275(100,000회), Pro 월 $1,200(250,000회); Mapbox GL JS 로드 50,000회 무료 후 $5.00/$4.00/$3.00/$2.50, 임시 지오코딩 100,000회 무료 후 $0.75/$0.60/$0.45, 영구 지오코딩 무료 없이 $5.00/$4.00, Directions·Matrix·Isochrone 100,000회 무료 후 $2.00/$1.60/$1.20, Static Images 50,000회 무료 후 $1.00, Search Box 세션 500회 무료 후 $3.00, 모바일 SDK 25,000 MAU 무료 후 $4.00/$3.20/$2.40; Radar Core Maps $0.50/1,000부터, Premium Maps $2.00/1,000부터, 지오펜싱 MTU당 $0.02부터, 사기·위치 검증 MTU당 $0.04 또는 1,000회당 $2.00, 지오컴플라이언스 MTU당 $0.04부터.”
+          </p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><strong>작업량을 각 사의 계량 단위로 바꾸세요.</strong> 구글: SKU별 이벤트(지도 로드, 지오코딩, 경로 호출, 장소 검색). Mapbox: 지도 로드, 지오코딩 요청(임시/영구), Directions·Matrix 요소, 맵 시트 또는 MAU. Radar: 등급별 API 호출(Core/Premium) 또는 월간 추적 사용자. “주소 조회가 있는 지도 화면” 하나가 구글·Mapbox에서는 서로 다른 두 가지 과금 이벤트입니다.</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><strong>지오코딩 결과를 저장하는지 정하세요.</strong> 좌표를 데이터베이스에 캐시한다면 Mapbox 임시 지오코딩은 허용되지 않습니다 — 영구 지오코딩은 첫 요청부터 1,000회당 $5.00입니다. 구글은 Geocoding 1,000회당 $5.00(무료 10,000회 뒤). Radar는 계약 견적입니다.</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><strong>같은 한 달을 세 가지로 계산해 보세요(정가 기준 자체 계산).</strong> 지도 로드 100,000회 + 임시 지오코딩 100,000회: 구글 $630+$450=$1,080(또는 Essentials 월 $275 구독으로 100,000호출 커버 후 초과분 종량제 검토); Mapbox $250+$0=$250; Radar 지오코딩 $50($0.50 시작가, 지도 로드 단가 미공개). 지오코딩 500,000회: 구글 $2,050, Mapbox 임시 $300(영구 $2,500), Radar 시작가 $250.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> Google Maps Platform·Mapbox·Radar의 무료 한도, 지오코딩, 라우팅, 과금 단위는 어떻게 다를까?</h2>
+      <p class="section-lead">2026-12-30 23:10 KST에 mapsplatform.google.com/pricing, developers.google.com/maps/billing-and-pricing/pricing, mapbox.com/pricing, radar.com/pricing에서 읽은 USD 정가입니다. 작업량 비교는 자체 계산입니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 밀면 10개 열이 모두 보입니다: 가격, 무료 제공량, 유료 포함량, 추가 요금, 결제·약정, 한도, 상한·중단, 결제 전 함정·주의, 추천 대상.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Google Maps Platform·Mapbox·Radar — 무료 한도, 지오코딩, 라우팅, 1,000회당 가격 2026-12-30 23:10 KST 확인</caption>
+          <thead>
+            <tr>
+              <th scope="col">서비스 · 플랜/SKU<br><span class="th-sub">무료 → 유료 순</span></th>
+              <th scope="col">가격 (USD)<br><span class="th-sub">1,000회당 · 월</span></th>
+              <th scope="col">무료 제공량<br><span class="th-sub">$0으로 받는 것</span></th>
+              <th scope="col">유료 포함량<br><span class="th-sub">유료 첫 구간에 포함되는 것</span></th>
+              <th scope="col">추가 요금<br><span class="th-sub">초과 · 애드온 · 구독</span></th>
+              <th scope="col">결제 · 약정<br><span class="th-sub">종량제 · 월 · 연</span></th>
+              <th scope="col">한도<br><span class="th-sub">캡 · 단위 · 만료</span></th>
+              <th scope="col">상한·중단<br><span class="th-sub">무료 한도가 끝나는 지점</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">요금 페이지가 숨기는 것</span></th>
+              <th scope="col">추천 대상<br><span class="th-sub">누가 고르면 좋은가</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Google Maps Platform</span>
+                <span class="prod-name">종량제 Essentials SKU — 월 10,000회 무료</span>
+              </th>
+              <td><span class="price-main">$0 → $5.00/1,000</span><span class="price-sub">Geocoding 10,000회 무료 후 $5.00/1,000(→$4.00→$3.00→$1.50→$0.38) · Routes Essentials $5.00 · Place Details Essentials $5.00 · Autocomplete $2.83 · Static Maps $2.00</span><span class="cta-cell"><a class="cta-sm" href="https://mapsplatform.google.com/pricing/" data-tool="googlemaps" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Google Maps Platform">요금 확인</a></span></td>
+              <td>Essentials SKU마다 월 무료 이벤트 10,000회(Geocoding, Autocomplete, Geolocation, Time Zone, Routes: Compute Routes Essentials, Route Matrix Essentials, Place Details Essentials, Places UI Kit Query, Static Maps, Static Street View); Maps SDK Android/iOS, Embed, Places IDs-only, Street View 메타데이터는 무료 무제한</td>
+              <td>Geocoding 1,000회당 $5.00(0~100,000 구간), $4.00(100,001~500,000), $3.00(500,001~100만), $1.50(100만~500만), $0.38(500만 초과); Routes Essentials $5.00; Dynamic Maps $7.00; Static Maps $2.00</td>
+              <td>초과 벌칙 없음 — 종량제가 다음 구간 단가로 청구; Maps Demo Key로 핵심 API 무료 프로토타이핑(일일 한도, 개인 Google 계정 필요); 신규 고객 $300 체험 크레딧</td>
+              <td>월 종량제; SKU별 볼륨 구간</td>
+              <td>캡은 SKU별이며 결제 계정의 모든 프로젝트 합산; Essentials는 SKU당 월 10,000 이벤트</td>
+              <td>Essentials SKU 한 달 10,000회 초과 → Geocoding $5.00/1,000 또는 Dynamic Maps $7.00/1,000부터 과금</td>
+              <td class="trap-cell">무료 한도는 공용 $200 크레딧이 아니라 SKU별(2025-03-01 폐지); SKU마다 무료 캡과 구간표가 따로</td>
+              <td>여러 구글 API를 쓰고 제품별 무료 한도를 활용하려는 앱</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">Google Maps Platform</span>
+                <span class="prod-name">Dynamic Maps(Maps JavaScript API) — 10,000회 무료, 이후 $7.00/1,000</span>
+              </th>
+              <td><span class="price-main">$0 → $7.00/1,000</span><span class="price-sub">월 10,000 로드 무료 · 0~100,000 $7.00 · 100,001~500,000 $5.60 · 500,001~100만 $4.20 · 100만~500만 $2.10 · 500만+ $0.53</span><span class="cta-cell"><a class="cta-sm" href="https://mapsplatform.google.com/pricing/" data-tool="googlemaps" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Google Maps Platform">요금 확인</a></span></td>
+              <td>월 Dynamic Maps 로드 10,000회 무료; 확대·축소 같은 사용자 상호작용은 과금 없음</td>
+              <td>월 100,000 로드까지 1,000회당 $7.00, 500만 회 초과 시 $0.53까지 단계 인하</td>
+              <td>클라우드 기반 지도 스타일링 포함; Maps SDK Android/iOS와 Embed는 무료 무제한</td>
+              <td>월 종량제</td>
+              <td>결제 계정당 월 지도 로드 10,000회 무료</td>
+              <td>10,000회 → 10,001번째 로드부터 1,000회당 $7.00</td>
+              <td class="trap-cell">머리글 $7.00은 첫 100,000회까지의 최고 구간 단가 — 볼륨 할인은 100,000회 초과부터이고 마지막 $0.53은 월 500만 회가 넘어야 적용</td>
+              <td>Google Maps JavaScript API를 많이 쓰는 웹 앱</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">Google Maps Platform</span>
+                <span class="prod-name">Pro·Enterprise SKU — 월 5,000회 또는 1,000회 무료</span>
+              </th>
+              <td><span class="price-main">$0 → $10+/1,000</span><span class="price-sub">Routes Pro $10.00/1,000(무료 5,000) · Place Details Pro $17.00 · Text Search Pro $32.00 · Nearby Search Pro $32.00 · Address Validation Pro $17.00 · Routes Enterprise $15.00(무료 1,000) · Navigation $25.00(무료 1,000)</span><span class="cta-cell"><a class="cta-sm" href="https://mapsplatform.google.com/pricing/" data-tool="googlemaps" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Google Maps Platform">요금 확인</a></span></td>
+              <td>Pro SKU마다 월 5,000 이벤트 무료(Place Details Pro, Text Search Pro, Nearby Search Pro, Address Validation Pro, Routes Pro, Roads, Elevation, Aerial View); Enterprise SKU는 1,000회 무료(Routes Enterprise, Route Optimization, Navigation SDK, Photorealistic 3D Tiles)</td>
+              <td>Place Details Pro $17.00/1,000; Text Search Pro·Nearby Search Pro $32.00/1,000; Address Validation Pro $17.00; Routes Compute Routes Pro $10.00; Routes Enterprise $15.00; Navigation Request $25.00</td>
+              <td>월 이벤트에 따라 볼륨 구간 인하; 추가 할인은 서명된 주문서로만(예: 한 SKU 월 1,000만 이벤트 이상)</td>
+              <td>월 종량제</td>
+              <td>Pro SKU당 월 5,000 무료; Enterprise SKU당 월 1,000 무료</td>
+              <td>Pro 5,000회 초과 → 1,000회당 $10.00~$32.00부터 과금</td>
+              <td class="trap-cell">Pro SKU는 Essentials의 3~6배 단가에 무료 캡도 절반; 같은 요청이 Essentials인지 Pro인지는 요청하는 필드에 따라 갈림(Place Details essentials vs Pro 필드)</td>
+              <td>장소 검색, 주소 검증, 고급 경로, 내비게이션이 필요한 앱</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">Google Maps Platform</span>
+                <span class="prod-name">구독 — 월 $100 Starter / $275 Essentials / $1,200 Pro</span>
+              </th>
+              <td><span class="price-main">$100–$1,200/mo</span><span class="price-sub">Starter 월 $100: 50,000호출(Dynamic Maps+Geocoding) · Essentials 월 $275: 100,000호출(Maps·Routes·Places·Environment 인기 제품) · Pro 월 $1,200: 250,000호출</span><span class="cta-cell"><a class="cta-sm" href="https://mapsplatform.google.com/pricing/" data-tool="googlemaps" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Google Maps Platform">요금 확인</a></span></td>
+              <td>신규 고객은 $300 체험 크레딧 추가; 구독은 포함 제품에 대해 종량제 무료 캡을 대체</td>
+              <td>정액 월 호출 묶음 50,000(Starter), 100,000(Essentials), 250,000(Pro); 언제든 비례 정산해 변경·해지; 포함량 초과분은 종량제로 과금</td>
+              <td>페이지 주장 절감액 Starter 최대 $180, Essentials 최대 $625, Pro 최대 $5,000; 초과분은 종량제 단가</td>
+              <td>월 구독; 언제든 변경·해지</td>
+              <td>Starter는 Dynamic Maps+Geocoding 두 제품만; Essentials/Pro는 더 넓은 제품 목록이지만 월 호출 수는 공용</td>
+              <td>묶음 호출 소진 → 추가 사용은 종량제</td>
+              <td class="trap-cell">Starter는 두 제품(Dynamic Maps+Geocoding)만 — Routes·Places는 포함되지 않아 따로 계산; 묶음은 “월 호출 수”이지 달러 크레딧이 아님</td>
+              <td>Maps·Routes·Places를 걸쳐 예측 가능한 월 청구서를 원하는 팀</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">Mapbox</span>
+                <span class="prod-name">GL JS 지도 로드 — 50,000회 무료, 이후 $5.00/1,000</span>
+              </th>
+              <td><span class="price-main">$0 → $5.00/1,000</span><span class="price-sub">월 50,000 로드 무료 · 50,001~100,000 $5.00 · 100,001~200,000 $4.00 · 200,001~100만 $3.00 · 100만~500만 $2.50 · 500만+ 문의</span><span class="cta-cell"><a class="cta-sm" href="https://www.mapbox.com/pricing" data-tool="mapbox" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Mapbox">요금 확인</a></span></td>
+              <td>월 Mapbox GL JS 지도 로드 50,000회 무료; 로드 1회에 Vector Tiles API·Raster Tiles API 요청 무제한 포함; 사용자 상호작용은 과금 없음</td>
+              <td>다음 50,000회까지 1,000회당 $5.00; 볼륨 할인 자동 적용</td>
+              <td>대안 맵 시트: 월간 활성 사용자 3명까지 무료, 4~125명 좌석당 $4.00, 126~250 $3.20, 251~1,250 $2.40, 1,251명+ 문의</td>
+              <td>월 종량제; 연간 약정 시 추가 할인</td>
+              <td>월 지도 로드 50,000회 무료; 맵 시트 플랜은 MAU로 셈</td>
+              <td>50,000회 → 50,001번째 로드부터 1,000회당 $5.00</td>
+              <td class="trap-cell">Mapbox GL JS는 지도 로드와 맵 시트 두 모델 — 시트는 3 MAU만 무료라 무료 소비자 앱은 로드가 유리하고 소규모 로그인 팀은 시트가 나을 수 있음</td>
+              <td>타일 요청이 많은 웹 지도(타일이 로드에 포함)</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">6</span>
+                <span class="prod-brand">Mapbox</span>
+                <span class="prod-name">임시 지오코딩 — 100,000회 무료, 이후 $0.75/1,000</span>
+              </th>
+              <td><span class="price-main">$0 → $0.75/1,000</span><span class="price-sub">월 100,000 요청 무료 · 100,001~500,000 $0.75 · 500,001~100만 $0.60 · 100만~500만 $0.45 · 500만+ 문의 · 임시용만</span><span class="cta-cell"><a class="cta-sm" href="https://www.mapbox.com/pricing" data-tool="mapbox" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Mapbox">요금 확인</a></span></td>
+              <td>월 임시 지오코딩 API 요청 100,000회 무료(정·역방향 지오코딩, 기본 모드); Address Autofill: 세션 1,000회 무료 후 1,000회당 $12.50</td>
+              <td>100,001~500,000회 1,000회당 $0.75; 페이지 예시: 임시 지오코딩 1,000,000회 = 100,000 무료 + 400,000×$0.75 + 500,000×$0.60 = $600</td>
+              <td>임시 지오코딩 결과는 “저장하거나 캐시할 수 없음”; 저장하려면 영구 지오코딩 필요</td>
+              <td>월 종량제</td>
+              <td>월 100,000 요청 무료, 임시 사용만</td>
+              <td>100,000회 → 1,000회당 $0.75</td>
+              <td class="trap-cell">무료 10만 회는 가격이자 라이선스 제한 — 좌표를 자체 DB에 캐시하면 임시 전용 규정 위반</td>
+              <td>결과를 즉시 쓰고 버리는 주소 조회·체크아웃</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">7</span>
+                <span class="prod-brand">Mapbox</span>
+                <span class="prod-name">영구 지오코딩 — 무료 없음, $5.00/1,000</span>
+              </th>
+              <td><span class="price-main">$5.00/1,000</span><span class="price-sub">1~500,000 $5.00/1,000 · 500,001~100만 $4.00 · 100만+ 문의 · 무료 티어 없음</span><span class="cta-cell"><a class="cta-sm" href="https://www.mapbox.com/pricing" data-tool="mapbox" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Mapbox">요금 확인</a></span></td>
+              <td>없음 — “영구 지오코딩은 무료 티어가 없고, 월 100,000회 무료는 임시 지오코딩에만 적용”</td>
+              <td>처음 500,000회까지 1,000회당 $5.00(요청에 permanent=true 추가); 결과 저장·배치 요청 가능; 개인 또는 사업용만, 재배포·재라이선스 불가</td>
+              <td>적용할 무료 월 한도 없음; 볼륨 할인은 500,001회부터</td>
+              <td>월 종량제</td>
+              <td>1번째 요청부터 과금; 월 500,000회까지 $5.00/1,000</td>
+              <td>무료 캡 없음 — 모든 요청 과금</td>
+              <td class="trap-cell">무료 없이 1,000회당 $5.00이라 50만 주소 저장은 월 $2,500 — 구글 Geocoding이 무료 10,000회 뒤 받는 $5.00과 같은 단가지만 구글은 무료가 먼저 있음</td>
+              <td>주소를 저장하거나 배치 지오코딩해야 하는 앱</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">8</span>
+                <span class="prod-brand">Mapbox</span>
+                <span class="prod-name">Directions / Matrix / Isochrone — 100,000회 무료, 이후 $2.00/1,000</span>
+              </th>
+              <td><span class="price-main">$0 → $2.00/1,000</span><span class="price-sub">월 100,000 요청 무료 · 100,001~500,000 $2.00 · 500,001~100만 $1.60 · 100만~500만 $1.20 · 500만+ 문의 · Matrix는 요소당 과금</span><span class="cta-cell"><a class="cta-sm" href="https://www.mapbox.com/pricing" data-tool="mapbox" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Mapbox">요금 확인</a></span></td>
+              <td>Directions API, Map Matching API, Optimization API, Matrix API(매트릭스 요소당), Isochrone API 각각 월 100,000 요청 무료</td>
+              <td>월 500,000회까지 1,000회당 $2.00, 이후 $1.60·$1.20; Search Box API: 세션 500회 무료 후 1,000회당 $3.00(도입 프리뷰 가격), 요청 50,000회 무료 후 1,000회당 $1.00</td>
+              <td>Search Box 단가는 “도입 프리뷰 가격”으로 사전 통지 후 변경 가능; Navigation SDK는 MAU·트립별 별도 판매</td>
+              <td>월 종량제</td>
+              <td>API마다 월 100,000회 무료; Matrix는 출발지×도착지 요소당</td>
+              <td>100,000회 → 1,000회당 $2.00</td>
+              <td class="trap-cell">출발지 100 × 도착지 100 매트릭스는 요소 10,000개 — “무료 10만 요청”은 매트릭스 호출 10만 번이 아니라 요소 10만 개</td>
+              <td>대규모 라우팅, 배송 ETA, 아이소크론 검색</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">9</span>
+                <span class="prod-brand">Mapbox</span>
+                <span class="prod-name">모바일 SDK·맵 시트 — 25,000 MAU 무료, 이후 $4.00/1,000</span>
+              </th>
+              <td><span class="price-main">$0 → $4.00/1,000</span><span class="price-sub">모바일 SDK: 25,000 MAU 무료 후 $4.00/$3.20/$2.40(1,000당) · GL JS 맵 시트: 3명 무료 후 좌석당 $4.00/$3.20/$2.40 · 지오펜싱 25,000 MAU 무료 후 $2.00/1,000</span><span class="cta-cell"><a class="cta-sm" href="https://www.mapbox.com/pricing" data-tool="mapbox" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Mapbox">요금 확인</a></span></td>
+              <td>Maps SDK iOS·Android: 월간 활성 사용자 25,000명 무료; Mapbox Geofencing: 25,000 MAU 무료; Mapbox GL JS 맵 시트: MAU 3명까지 무료</td>
+              <td>모바일 SDK 25,001~125,000 1,000 MAU당 $4.00, 125,001~250,000 $3.20, 250,001~1,250,000 $2.40; 맵 시트 4~125 좌석당 $4.00, 126~250 $3.20, 251~1,250 $2.40; 지오펜싱 $2.00/$1.60/$1.20(1,000 MAU당)</td>
+              <td>지도를 보거나 Maps SDK 기능을 쓰는 순간 사용자로 집계; Navigation SDK는 MAU·트립 요금 별도</td>
+              <td>월 종량제</td>
+              <td>모바일 SDK 무료 25,000 MAU; GL JS 맵 시트 무료 3명</td>
+              <td>25,000 MAU → 1,000 MAU당 $4.00</td>
+              <td class="trap-cell">GL JS 맵 시트는 사용자 3명까지만 무료 — 공개 웹사이트는 보통 맵 로드 모델(50,000회 무료)이 훨씬 저렴</td>
+              <td>모바일 앱, 사용자 수가 정해진 B2B 도구</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Radar</span>
+                <span class="prod-name">Core Maps — API 1,000회당 $0.50부터</span>
+              </th>
+              <td><span class="price-main">$0.50+/1,000</span><span class="price-sub">정방향 지오코딩 · 역방향 지오코딩 · IP 지오코딩 · 주소 자동완성 · 정적 지도 · 거리 · 길찾기 · 매트릭스 · 1,000회당 $0.50부터 · 연간 계약</span><span class="cta-cell"><a class="cta-sm" href="https://radar.com/pricing" data-tool="radar" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Radar">요금 확인</a></span></td>
+              <td>무료 티어 없음 — Radar FAQ: “아니요, Radar는 무료 티어를 제공하지 않습니다. 모든 플랜이 예상 사용량에 따른 견적으로 시작합니다”; 계약 전 기술 검증 기간 제공</td>
+              <td>Core Maps 1,000회당 $0.50부터(등급 내 모든 엔드포인트가 같은 단가); 공개 단가는 “시작가”; 계약은 연간 약정으로 연간 볼륨을 매달 배분</td>
+              <td>볼륨 할인 폭은 크지만 “자동 적용되지 않음” — 영업 협상; Matrix는 요소(출발지×도착지)당 과금; 계약 전 기술 검증 기간</td>
+              <td>연간 약정, 약정 볼륨에 대해 월별 청구</td>
+              <td>연간 볼륨 약정을 월별 배분; 단가는 계약으로 정함</td>
+              <td>무료 캡 없음 — 계약 시점부터 과금</td>
+              <td class="trap-cell">$0.50 단가는 연간 계약과 영업 견적이 필요하고, 협상하지 않으면 볼륨 할인이 자동 적용되지 않음</td>
+              <td>구글·Mapbox를 더 낮은 호출 단가로 바꾸려는 팀, 연간 계약 가능</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Radar</span>
+                <span class="prod-name">Premium Maps — API 1,000회당 $2.00부터</span>
+              </th>
+              <td><span class="price-main">$2.00+/1,000</span><span class="price-sub">주소 검증 · 장소 검색 · 경로 매칭 · 경로 최적화 · 위성 지도 · 1,000회당 $2.00부터</span><span class="cta-cell"><a class="cta-sm" href="https://radar.com/pricing" data-tool="radar" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Radar">요금 확인</a></span></td>
+              <td>무료 티어 없음</td>
+              <td>Premium Maps 1,000회당 $2.00부터; 등급 내 모든 엔드포인트가 같은 단가; 계약별 견적</td>
+              <td>Matrix 요소당 과금; 경로 매칭·최적화는 Premium Maps 안에서 과금</td>
+              <td>연간 약정, 약정 볼륨 기준 청구</td>
+              <td>단가·볼륨은 계약으로 정함</td>
+              <td>무료 캡 없음 — 계약 시점부터 과금</td>
+              <td class="trap-cell">Premium Maps 1,000회당 $2.00은 구글 Place Details Pro($17)·Text Search Pro($32)보다 싸지만, Radar는 무료 티어도 “시작가” 이상의 공개 정가표도 없음</td>
+              <td>주소 검증·경로 최적화를 대량으로 쓰는 앱</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Radar</span>
+                <span class="prod-name">지오펜싱·검증·MTU 제품 — MTU당 $0.02부터</span>
+              </th>
+              <td><span class="price-main">$0.02–$0.04/MTU</span><span class="price-sub">지오펜싱·위치 추적 SDK MTU당 $0.02부터 · 사기 방지·위치 검증 MTU당 $0.04 또는 API 1,000회당 $2.00 · 지오컴플라이언스 MTU당 $0.04부터</span><span class="cta-cell"><a class="cta-sm" href="https://radar.com/pricing" data-tool="radar" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Radar">요금 확인</a></span></td>
+              <td>무료 티어 없음</td>
+              <td>지오펜싱·위치 추적 SDK 월간 추적 사용자(MTU)당 $0.02부터; 사기 방지·위치 검증 MTU당 $0.04 또는 기기 인텔리전스 API 1,000회당 $2.00; 게이밍·예측시장 지오컴플라이언스 MTU당 $0.04부터; MTU 1명 = 한 달에 한 번이라도 추적·검증된 고유 사용자(여러 번 확인해도 1명)</td>
+              <td>모두 계약별 견적; 볼륨 할인 협상</td>
+              <td>연간 약정, 약정 볼륨 기준 청구</td>
+              <td>MTU는 달력 월 기준 집계</td>
+              <td>무료 캡 없음 — 계약 시점부터 과금</td>
+              <td class="trap-cell">“시작가” MTU 단가는 견적에 달려 있음; 한 사용자를 여러 번 확인해도 1 MTU지만 두 달에 걸쳐 한 번씩 확인하면 두 달 모두 집계</td>
+              <td>배달, 게이밍, 핀테크, 지오컴플라이언스 앱</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">모든 가격은 2026-12-30 23:10 KST에 mapsplatform.google.com/pricing, developers.google.com/maps/billing-and-pricing/pricing, mapbox.com/pricing, radar.com/pricing에서 읽은 USD 정가입니다. 구글은 모든 가격을 USD로 표시하고 결제 시 현지 통화로 환산한다고 밝히며, Mapbox와 Radar는 대표 금액의 세금 기준을 따로 밝히지 않아 모두 세전으로 봅니다. 작업량 비교는 자체 계산입니다. “Custom”·“미공개”는 확인 시점 공식 페이지에 수치가 없던 항목입니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 지도 플랜마다 실제로 무엇이 포함되고, 각 숫자는 어디서 나왔을까?</h2>
+      <p class="section-lead">2026-12-30 23:10 KST에 공식 요금 페이지에서 읽은 플랜 이름, 무료 한도, 1,000회당 단가, 과금 단위를 그대로 정리했습니다. 합계는 자체 계산으로 표시했습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="googlemaps" aria-labelledby="card-googlemaps-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Essentials SKU당 10,000회 무료 · Geocoding $5/1,000 · Dynamic Maps $7/1,000 · 구독 월 $100~$1,200</span>
+          </div>
+          <h3 id="card-googlemaps-title">Google Maps Platform — SKU별 무료 한도, 구간 종량제, 월 $100부터 정액 구독</h3>
+          <p class="card-price">$0–$1,200/mo <small>종량제: Essentials SKU당 월 10,000회 무료(Pro 5,000, Enterprise 1,000); Dynamic Maps $7.00/1,000, Geocoding $5.00/1,000, Routes Essentials $5.00/1,000, Place Details Pro $17.00, Text Search Pro $32.00; 구독 Starter 월 $100(50,000회), Essentials 월 $275(100,000회), Pro 월 $1,200(250,000회)</small><span class="coupon">공식 요금: mapsplatform.google.com/pricing · 단가표: developers.google.com/maps/billing-and-pricing/pricing · 2026-12-30 23:10 KST 확인</span></p>
+          <dl class="specs">
+            <dt>무료 한도(종량제)</dt><dd>Essentials SKU마다 월 무료 이벤트 10,000회; Pro SKU 5,000회; Enterprise SKU 1,000회. Maps SDK Android/iOS, Embed, Places IDs-only, Street View 메타데이터는 무료 무제한. Map Tiles API 2D 100,000회 무료(이후 $0.60/1,000). 기존 월 $200 크레딧은 2025-03-01 SKU별 무료 호출로 대체.</dd>
+            <dt>Essentials 단가(1,000회당)</dt><dd>Geocoding $5.00 → $4.00 → $3.00 → $1.50 → $0.38; Dynamic Maps $7.00 → $5.60 → $4.20 → $2.10 → $0.53; Routes Compute Routes Essentials $5.00 → $4.00 → $3.00 → $1.50 → $0.38; Static Maps $2.00 → $1.60 → $1.20 → $0.60 → $0.15; Autocomplete $2.83 → $2.27 → $1.70 → $0.85 → $0.21; Place Details Essentials $5.00 → $4.00 → $3.00 → $1.50 → $0.38; Places UI Kit Query $1.00 → $0.80 → $0.60 → $0.30 → $0.08.</dd>
+            <dt>Pro·Enterprise 단가(1,000회당)</dt><dd>Place Details Pro $17.00; Text Search Pro·Nearby Search Pro $32.00; Address Validation Pro $17.00; Routes Compute Routes Pro $10.00(무료 5,000), Route Matrix Pro $10.00; Routes Enterprise $15.00(무료 1,000); Navigation Request $25.00; Aerial View $16.00; Dynamic Street View $14.00; Elevation $5.00; Immersive Maps $7.00; Photorealistic 3D Tiles $6.00; RouteOptimization FleetRouting $30.00.</dd>
+            <dt>구독</dt><dd>Starter 월 $100: 월 50,000호출(Dynamic Maps+Geocoding), “종량제 대비 최대 $180 절감”; Essentials 월 $275: 월 100,000호출, Maps·Routes·Places·Environment 인기 제품, “최대 $625 절감”; Pro 월 $1,200: 월 250,000호출과 고급 기능, “최대 $5,000 절감”. 언제든 비례 정산해 변경·해지; 초과분은 종량제로 과금; 신규 고객 $300 체험 크레딧.</dd>
+            <dt>프로토타이핑·과금</dt><dd>Maps Demo Key로 핵심 API(Maps JavaScript, Places API (New), Places UI Kit, Routes computeRoutes, Geocoding v4, Weather, Maps Experience 에이전트 도구)를 일일 한도 내에서 결제 계정 없이 무료 프로토타이핑 가능(개인 Google 계정 로그인 필요). 볼륨 구간은 결제 계정의 모든 프로젝트 사용량을 합산하며, API 호출 또는 지도 로드 시 집계(확대·축소는 과금 없음).</dd>
+          </dl>
+          <p class="verdict"><strong>평가:</strong> 제품 범위가 가장 넓고 SKU별 무료 한도가 명확합니다. Dynamic Maps와 Geocoding을 많이 쓰면 정액 구독으로 청구서를 다스릴 수 있습니다. 다만 장소 검색·검증·고급 경로 같은 Pro SKU는 무료 5,000회에 단가가 3~6배입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Google Maps Platform</span>
+                <a class="cta" href="https://mapsplatform.google.com/pricing/" data-tool="googlemaps" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Google Maps Platform">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="mapbox" aria-labelledby="card-mapbox-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--mid">지도 로드 50,000회 무료 · 임시 지오코딩 100,000회 무료 · 영구 지오코딩 $5/1,000 무료 없음</span>
+          </div>
+          <h3 id="card-mapbox-title">Mapbox — 무료 한도는 최대지만, 지오코딩 결과 저장과 큰 매트릭스에서 계산이 달라짐</h3>
+          <p class="card-price">$0–$5.00/1,000 <small>GL JS 지도 로드 50,000회 무료 후 $5.00/1,000 · 임시 지오코딩 100,000회 무료 후 $0.75/1,000 · 영구 지오코딩 $5.00/1,000(무료 없음) · Directions·Matrix·Isochrone 100,000회 무료 후 $2.00/1,000 · 모바일 SDK 25,000 MAU 무료 후 $4.00/1,000 · Search Box 세션 500회 무료 후 $3.00/1,000 · 지원 월 $50부터</small><span class="coupon">공식 요금: mapbox.com/pricing · 2026-12-30 23:10 KST 확인</span></p>
+          <dl class="specs">
+            <dt>지도</dt><dd>GL JS 지도 로드: 50,000회 무료, 이후 1,000회당 $5.00 / $4.00 / $3.00 / $2.50; 로드 1회에 Vector Tiles·Raster Tiles 요청 무제한 포함. GL JS 맵 시트: 3 MAU 무료, 4~125명 좌석당 $4.00, 126~250 $3.20, 251~1,250 $2.40. 모바일 SDK: 25,000 MAU 무료, 이후 1,000 MAU당 $4.00 / $3.20 / $2.40. Static Images: 50,000회 무료, 이후 $1.00 / $0.80 / $0.60. Vector Tiles: 200,000회 무료, 이후 $0.25 / $0.20 / $0.15. Raster Tiles: 750,000회 무료.</dd>
+            <dt>지오코딩</dt><dd>임시 지오코딩 API: 월 100,000회 무료, 이후 1,000회당 $0.75 / $0.60 / $0.45 — 결과는 임시용이며 저장·캐시 불가. 영구 지오코딩 API(permanent=true): 무료 없음, 1,000회당 $5.00(1~500,000), $4.00(500,001~100만), 100만+ 문의; 결과 저장·배치 가능, 개인·사업용만. Address Autofill: 세션 1,000회 무료, 이후 1,000회당 $12.50 / $10.00 / $7.50.</dd>
+            <dt>라우팅·검색</dt><dd>Directions API, Map Matching, Optimization, Matrix API(요소당), Isochrone API: 각각 월 100,000회 무료, 이후 1,000회당 $2.00 / $1.60 / $1.20. Search Box API: 세션 500회 무료 후 1,000회당 $3.00(도입 프리뷰 가격); 요청 50,000회 무료 후 1,000회당 $1.00 / $0.85 / $0.70. Geofencing: 25,000 MAU 무료 후 1,000 MAU당 $2.00 / $1.60 / $1.20.</dd>
+            <dt>지원·라이선스</dt><dd>지원: Individual 월 $50; Business 월 지출의 10%(월 최소 $500, 연 $6,000); Premium 별도 문의. 차량·비즈니스 인텔리전스·분석·부동산 등 일부 프로덕션 용도는 Commercial Application License 필요(연 구독 + 좌석별, 영업 문의); 인쇄·영상 사용은 별도 권리 필요; Atlas 자체 호스팅은 견적. 연간 약정 시 추가 할인.</dd>
+          </dl>
+          <p class="verdict"><strong>평가:</strong> 웹 지도·임시 지오코딩·라우팅의 무료 월 한도는 최고 수준입니다. 단 지오코딩 결과를 캐시하지 않고 매트릭스가 과도하지 않을 때만 그렇습니다. 영구 지오코딩($5/1,000, 무료 없음)과 맵 시트(3명 무료)에서 가치가 빠르게 뒤집힙니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Mapbox</span>
+                <a class="cta" href="https://www.mapbox.com/pricing" data-tool="mapbox" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Mapbox">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="radar" aria-labelledby="card-radar-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--plain">무료 없음 · Core Maps $0.50/1,000부터 · Premium Maps $2.00/1,000부터 · 연간 계약</span>
+          </div>
+          <h3 id="card-radar-title">Radar — 지오코딩·라우팅 최저 단가, 하지만 무료 없는 연간 계약으로만 판매</h3>
+          <p class="card-price">$0.02–$2.00 <small>Core Maps API 1,000회당 $0.50부터(지오코딩, IP 지오코딩, 자동완성, 정적 지도, 거리, 길찾기, 매트릭스) · Premium Maps 1,000회당 $2.00부터(주소 검증, 장소 검색, 경로 매칭, 경로 최적화, 위성 지도) · 지오펜싱 MTU당 $0.02부터 · 사기·위치 검증 MTU당 $0.04 또는 1,000회당 $2.00 · 지오컴플라이언스 MTU당 $0.04부터</small><span class="coupon">공식 요금: radar.com/pricing · 2026-12-30 23:10 KST 확인</span></p>
+          <dl class="specs">
+            <dt>무료 티어</dt><dd>없음. FAQ: “아니요, Radar는 무료 티어를 제공하지 않습니다. 모든 플랜이 예상 사용량에 따른 견적으로 시작하며, 팀은 계약 전에 자사 앱에서 Radar를 시험하는 기술 검증 기간으로 시작할 수 있습니다.”</dd>
+            <dt>계약</dt><dd>연간 계약: “연간 볼륨을 약정하면 매달 배분되고, 사용량은 계약한 단가로 과금됩니다.” 볼륨이 커질수록 단가가 크게 내려가지만 “자동으로 적용되지 않으며” 영업이 정합니다.</dd>
+            <dt>Core Maps(1,000회당 $0.50부터)</dt><dd>정방향 지오코딩, 역방향 지오코딩, IP 지오코딩, 주소 자동완성, 정적 지도, 거리, 길찾기, 매트릭스. 등급 내 모든 엔드포인트가 같은 단가.</dd>
+            <dt>Premium Maps(1,000회당 $2.00부터)</dt><dd>주소 검증, 장소 검색, 경로 매칭, 경로 최적화, 위성 지도.</dd>
+            <dt>MTU 제품</dt><dd>지오펜싱·위치 추적 SDK MTU당 $0.02부터; 사기 방지·위치 검증 MTU당 $0.04(기기 인텔리전스는 API 1,000회당 $2.00); 게이밍·예측시장 지오컴플라이언스 MTU당 $0.04부터. MTU 1명 = 한 달에 한 번이라도 추적·검증된 고유 사용자이며 더 자주 확인해도 청구가 늘지 않음. Matrix는 요소(출발지×도착지)당 과금.</dd>
+          </dl>
+          <p class="verdict"><strong>평가:</strong> 공개된 호출 단가($0.50/1,000 Core Maps)가 매우 낮고 위치 사기 도구도 강하지만, 무료 티어 없이 영업을 통한 연간 계약이 필요해 견적 없이는 비교가 어렵고 “시작가” 단가는 자동 적용되지 않습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Radar</span>
+                <a class="cta" href="https://radar.com/pricing" data-tool="radar" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Radar">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 어떤 가격과 수치가 공개되지 않았고, 왜 표에서 빠졌을까?</h2>
+      <p class="section-lead">존재하지만 공식 요금 페이지에 공개된 가격·수치가 없어 위 비교에 넣지 않은 항목입니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">공식 페이지가 공개하지 않는 가격과 수치</p>
+          <ul class="plain">
+              <li><strong>Radar 실제 계약 단가·볼륨 구간</strong> — “시작가”(Core Maps $0.50, Premium Maps $2.00, MTU당 $0.02~$0.04)만 공개되고, 실제 단가와 할인은 연간 계약마다 영업이 정합니다(미공개).</li>
+              <li><strong>Radar 지도 로드·맵 시트 가격</strong> — 공개 Maps API 목록은 지오코딩·자동완성·정적 지도·거리·길찾기·매트릭스·주소 검증·장소 검색·경로 매칭·최적화·위성 지도이고, 지도 렌더링 로드나 MAU 단가는 없습니다(미공개).</li>
+              <li><strong>구글맵스 플랫폼 추가 할인</strong> — 공개 볼륨 구간을 넘는 할인은 서명된 주문서가 필요하고 구글 재량입니다(예: 유료 핵심 SKU 하나에서 월 1,000만 이벤트 이상)(미공개).</li>
+              <li><strong>대부분 SKU의 월 500만 이벤트 초과 가격</strong> — “문의하기”로 가려져 있거나 핵심 가격표에 없습니다(미공개).</li>
+              <li><strong>Mapbox Navigation SDK v3 트립·MAU 단가, Atlas 자체 호스팅, Commercial Application License 가격</strong> — 영업 문의 판매이며 인쇄·영상 권리도 견적입니다(미공개).</li>
+              <li><strong>Mapbox·Radar 세금 기준</strong> — 두 페이지 모두 USD 금액이 세금 포함인지 제외인지 밝히지 않습니다(미공개).</li>
+              <li><strong>Radar 지원 조건·SLA</strong> — 요금 페이지에 별도 지원 가격이 없습니다(미공개).</li>
+          </ul>
+          <p>이 항목들은 위 합계에 포함하지 않았습니다. 표의 “Custom”·“미공개”는 확인 시점에 공식 페이지에 수치가 없었다는 뜻입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 이 요금 페이지에서 무엇을 확인했고, 무엇은 확인하지 못했을까?</h2>
+      <p class="section-lead">이 가이드의 숫자가 기대는 근거, 확인하지 못한 것, 구매 전에 바뀔 수 있는 것을 정리했습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인한 것 · 확인 못 한 것 · 2026-12-30 23:10 KST (2026-12-30 14:10 UTC)</p>
+        <p class="tldr-answer">
+ 2026-12-30에 Google Maps Platform(요금 개요와 핵심 서비스 가격표), Mapbox, Radar의 공식 요금 페이지를 HTTP로 읽었습니다. 어떤 서비스도 구매하거나 실측하지 않았습니다. 
+        </p>
+        <ul class="tldr-points">
+          <li><strong>확인 시각과 방법</strong> — 2026-12-30 22:55~23:10 KST(13:55~14:10 UTC); mapsplatform.google.com/pricing, developers.google.com/maps/billing-and-pricing/pricing, mapbox.com/pricing, radar.com/pricing을 직접 받아 읽었습니다. 구글의 1,000회당 구간은 핵심 서비스 가격표에서 확인했습니다.</li>
+          <li><strong>Google Maps Platform 수치</strong> — 무료 한도(Essentials 10K/Pro 5K/Enterprise 1K, SKU별), SKU별 구간표, 구독(월 $100/$275/$1,200, 50,000/100,000/250,000 호출), 2025-03-01 $200 월 크레딧 대체 사실은 구글 자체 요금 페이지와 FAQ 문구에서 읽었습니다.</li>
+          <li><strong>Mapbox·Radar 수치</strong> — Mapbox 공개 요금 페이지 탭(Maps, Search, Navigation, Data, Support)에서 무료 한도와 1,000회당 구간을, Radar 요금 페이지와 FAQ에서 “시작가” 단가·무료 티어 없음·연간 계약 조건을 읽었습니다.</li>
+          <li><strong>확인 못 한 것</strong> — 구글의 별도 협상 할인; Mapbox Navigation SDK·Atlas·Commercial Application License 견적; Radar 실제 계약 단가·볼륨 구간·지도 로드 가격; Mapbox·Radar 세금. 가격과 조건은 언제든 바뀔 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 지도·지오코딩·라우팅 API를 계약하기 전에 무엇을 확인해야 할까?</h2>
+      <p class="section-lead">SKU별 캡, 임시 지오코딩, 매트릭스 요소, 연간 계약에서 흔히 놓치는 함정을 막는 다섯 가지 확인입니다.</p>
+      <ol class="steps">
+        <li><strong>앱 동작을 각 사의 과금 단위로 바꾸세요.</strong> 지도 화면 한 번은 구글 Dynamic Maps 로드(무료 10,000회 뒤 1,000회당 $7.00) 또는 Mapbox GL JS 지도 로드(무료 50,000회 뒤 $5.00/1,000)이고, 주소 조회 한 번은 Geocoding 요청(구글 무료 10,000회 뒤 $5.00, Mapbox 임시 무료 100,000회 뒤 $0.75/1,000)이며, 100×100 경로 매트릭스는 Mapbox·Radar에서 요소 10,000개입니다.</li>
+        <li><strong>지오코딩 결과를 저장하는지 정하세요.</strong> 좌표를 캐시하면 Mapbox 임시 지오코딩은 허용되지 않고, 영구 지오코딩은 무료 없이 1,000회당 $5.00입니다. 구글은 Geocoding 1,000회당 $5.00(무료 10,000회 뒤)입니다. Radar는 견적입니다.</li>
+        <li><strong>무료 한도는 SKU별로 세세요.</strong> 구글은 Essentials SKU마다 10,000회, Pro SKU 5,000회, Enterprise SKU 1,000회 무료이고, Mapbox는 지도 로드(50,000), 임시 지오코딩(100,000), Directions·Matrix·Isochrone(각 100,000), 모바일 MAU(25,000)로 무료 통이 따로입니다.</li>
+        <li><strong>같은 한 달을 나란히 비교하세요(자체 계산).</strong> 지도 로드 100,000회 + 임시 지오코딩 100,000회: 구글 $1,080 vs Mapbox $250 vs Radar 지오코딩 $50($0.50 시작가, 지도 로드 단가 미공개). 지오코딩 500,000회: 구글 $2,050 vs Mapbox 임시 $300(영구 $2,500) vs Radar 시작가 $250. 구글 구독: 월 $100 Starter(50,000호출, Dynamic Maps+Geocoding), 월 $275 Essentials(100,000호출), 월 $1,200 Pro(250,000호출).</li>
+        <li><strong>단가보다 계약 조건을 먼저 보세요.</strong> Radar는 무료 티어 없는 연간 볼륨 약정이고 할인은 협상제입니다. Mapbox는 연간 약정 시 추가 할인이 있고, 구글 구독은 언제든 비례 정산해 변경·해지할 수 있습니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문 (FAQ)</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 바로 인용할 수 있도록 한국어 질문으로 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>구글맵스 플랫폼 요금은 얼마인가요?</span></h3>
+          <p>Google Maps Platform은 SKU별 종량제로 Essentials SKU마다 월 10,000회 무료, Pro SKU 5,000회, Enterprise SKU 1,000회 무료입니다. 그 뒤 Geocoding 1,000회당 $5.00, Dynamic Maps(Maps JavaScript API) $7.00, Routes Compute Routes Essentials $5.00, Autocomplete $2.83이고, Place Details Pro $17.00, Text Search Pro $32.00 같은 Pro SKU는 더 비쌉니다. 구독은 월 $100(Starter, 50,000호출), $275(Essentials, 100,000호출), $1,200(Pro, 250,000호출)입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>맵박스(Mapbox) 요금은 얼마인가요?</span></h3>
+          <p>Mapbox는 월 GL JS 지도 로드 50,000회 무료 후 1,000회당 $5.00, 임시 지오코딩 100,000회 무료 후 1,000회당 $0.75, Directions·Matrix·Isochrone 각 100,000회 무료 후 1,000회당 $2.00, 모바일 SDK 월간 활성 사용자 25,000명 무료 후 1,000명당 $4.00입니다. 영구 지오코딩은 무료가 없고 1,000회당 $5.00입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Radar 요금은 얼마인가요?</span></h3>
+          <p>Radar는 무료 티어가 없습니다. 연간 계약으로 Core Maps(지오코딩, 자동완성, 정적 지도, 거리, 길찾기, 매트릭스)는 API 1,000회당 $0.50부터, Premium Maps(주소 검증, 장소 검색, 경로 매칭, 경로 최적화, 위성 지도)는 1,000회당 $2.00부터입니다. 지오펜싱은 월간 추적 사용자당 $0.02부터, 사기·위치 검증은 MTU당 $0.04부터입니다. 최종 단가와 볼륨 할인은 영업 견적입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>구글맵스 플랫폼 무료 호출은 아직도 월 $200 크레딧인가요?</span></h3>
+          <p>아니요. 구글은 2025년 3월 1일부터 월 $200 크레딧을 SKU별 무료 월 호출로 대체했다고 밝혔습니다. Essentials SKU마다 월 10,000회, Pro SKU 5,000회, Enterprise SKU 1,000회 무료입니다. 신규 고객에게는 $300 체험 크레딧도 제공합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>맵박스 지오코딩 결과를 저장해도 되나요?</span></h3>
+          <p>무료 임시 지오코딩 API로는 안 됩니다. Mapbox는 결과가 임시용이며 저장하거나 캐시할 수 없다고 밝힙니다. 저장하려면 permanent=true를 붙인 영구 지오코딩이 필요하고, 무료 티어가 없으며 처음 500,000회까지 1,000회당 $5.00, 500,001~1,000,000회 $4.00입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>월 지오코딩 10만 회면 어디가 싼가요?</span></h3>
+          <p>2026-12-30 확인한 정가 기준으로 Mapbox 임시 지오코딩은 월 100,000회 무료 한도 안이라 $0이고, Mapbox 영구 지오코딩은 $500(100,000×$5.00/1,000)입니다. 구글 Geocoding은 $450(무료 10,000회 + 90,000×$5.00/1,000)입니다. Radar Core Maps는 연간 계약 시작가 $0.50/1,000 기준 $50입니다. 500,000회라면 구글 $2,050, Mapbox 임시 $300, Mapbox 영구 $2,500, Radar 시작가 $250입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>웹 지도 로드 10만 회는 한 달에 얼마인가요?</span></h3>
+          <p>구글맵스 플랫폼 Dynamic Maps는 무료 10,000회 + 90,000×$7.00/1,000 = $630입니다. Mapbox GL JS는 무료 50,000회 + 50,000×$5.00/1,000 = $250입니다. Radar는 지도 로드 가격을 공개하지 않습니다(미공개). 여기에 지오코딩 100,000회를 더하면 구글 $450, Mapbox 임시 $0(무료 10만 회 안) 또는 영구 $500, Radar 시작가 $50이 추가됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Radar 계약에 볼륨 할인이 있나요?</span></h3>
+          <p>있지만 자동은 아닙니다. Radar는 사용량이 커지면 단가가 크게 내려간다고 하면서 “할인은 자동으로 적용되지 않는다”고 밝힙니다. 실제 사용량을 기준으로 영업팀이 단가를 정하므로 견적을 요청해야 합니다.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">이 가이드에서 읽은 모든 공식 페이지, 2026-12-30 23:10 KST(14:10 UTC) 확인. 가격과 조건은 바뀔 수 있습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Google Maps Platform — Pricing 개요</span></h3>
+          <p>요금 페이지: <a href="https://mapsplatform.google.com/pricing/" rel="noopener">https://mapsplatform.google.com/pricing/</a> (구독 Starter 월 $100 50,000호출, Essentials 월 $275 100,000호출, Pro 월 $1,200 250,000호출; 종량제 무료 한도 Essentials 10K/Pro 5K/Enterprise 1K SKU별; $200 월 크레딧 2025-03-01 대체; 신규 고객 $300 체험 크레딧; 모든 가격 USD 표시; 2026-12-30 23:10 KST 확인)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Google Maps Platform — 핵심 서비스 가격표</span></h3>
+          <p>가격표: <a href="https://developers.google.com/maps/billing-and-pricing/pricing" rel="noopener">https://developers.google.com/maps/billing-and-pricing/pricing</a> (Dynamic Maps $7.00/$5.60/$4.20/$2.10/$0.53; Geocoding $5.00/$4.00/$3.00/$1.50/$0.38; Routes Essentials $5.00; Routes Pro $10.00; Routes Enterprise $15.00; Autocomplete $2.83; Place Details Essentials $5.00; Place Details Pro $17.00; Text Search Pro $32.00; Nearby Search Pro $32.00; Address Validation Pro $17.00; Static Maps $2.00; Map Tiles 2D $0.60; Maps Demo Key; 2026-12-30 23:10 KST 확인)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Mapbox — Pricing</span></h3>
+          <p>요금 페이지: <a href="https://www.mapbox.com/pricing" rel="noopener">https://www.mapbox.com/pricing</a> (GL JS 로드 50,000회 무료 후 $5.00/$4.00/$3.00/$2.50; 임시 지오코딩 100,000회 무료 후 $0.75/$0.60/$0.45; 영구 지오코딩 $5.00/$4.00, 무료 없음; Directions·Matrix·Isochrone 100,000회 무료 후 $2.00/$1.60/$1.20; Search Box 세션 500회 무료 후 $3.00; 모바일 SDK 25,000 MAU 무료 후 $4.00/$3.20/$2.40; Static Images 50,000회 무료 후 $1.00; Vector Tiles 200,000회 무료 후 $0.25; 지원 Individual 월 $50, Business 월 지출 10% 최소 $500; 2026-12-30 23:10 KST 확인)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Radar — Pricing</span></h3>
+          <p>요금 페이지: <a href="https://radar.com/pricing" rel="noopener">https://radar.com/pricing</a> (무료 티어 없음; 연간 볼륨 약정 계약; Core Maps $0.50/1,000부터; Premium Maps $2.00/1,000부터; 지오펜싱 MTU당 $0.02부터; 사기·위치 검증 MTU당 $0.04 또는 1,000회당 $2.00; 지오컴플라이언스 MTU당 $0.04부터; Matrix 요소당 과금; 볼륨 할인 협상; 2026-12-30 23:10 KST 확인)</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>이 페이지에는 제휴·스폰서 링크가 없습니다. 모든 외부 링크는 각 사업자 공식 요금·문서 페이지로 바로 연결되며 수수료를 받지 않습니다. 어떤 플랜도 구매·실측하지 않았고, 수치는 사업자가 공개한 USD 세전 정가입니다.</p>
+      </div>
+      <p class="fineprint">
+무료 한도, 1,000회당 구간, 구독 가격, 계약 조건은 <time datetime="2026-12-30">2026-12-30</time> 23:10 KST(14:10 UTC)에 Google Maps Platform, Mapbox, Radar 공식 페이지에 표시된 USD 값(별도 표기가 없으면 세전)이며 언제든 바뀔 수 있습니다. ‘자체 계산’ 수치는 단순 계산을 반올림한 것입니다. ‘Custom’·‘미공개’ 항목은 확인 시점 공식 페이지에 없었고, 어떤 서비스도 구매·실측하지 않았습니다. 제휴 링크 없음: 모든 외부 링크는 공식 페이지로 바로 연결됩니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="about.html">소개</a> · <a href="methodology.html">조사 방법</a> · <a href="terms.html">이용약관</a> · <a href="media-kit.html">미디어 키트</a> · <a href="./">전체 비교 가이드</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

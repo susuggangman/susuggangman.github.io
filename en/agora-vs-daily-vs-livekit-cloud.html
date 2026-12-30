@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Travelpayouts Drive (site ownership verification) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agora vs Daily vs LiveKit Cloud 2027: Per-Minute Video Call SDK Pricing, Free Minutes and Overage Traps</title>
+  <meta name="description" content="Checked 2026-12-30 23:10 KST in USD on agora.io/en/pricing, docs.agora.io/en/realtime-media/rtc/reference/pricing, daily.co/pricing/video-sdk and livekit.com/pricing: Agora RTC gives 10,000 standard minutes a month free (audio $0.99 per 1,000 standard minutes; Video HD uses 4× = $3.99 per 1,000) and sells packages Starter $45.99 (50,000 min), Pro $133.99 (150,000), Business $339.99 (400,000); Daily gives 10,000 participant-minutes a month free, then $0.004 per participant-minute for video/audio or $0.00099 audio-only; LiveKit Cloud Build $0 (5,000 WebRTC participant minutes, 1,000 agent minutes), Ship $50/month (150,000 WebRTC minutes, 5,000 agent minutes), Scale $500/month (1.5M WebRTC minutes, 50,000 agent minutes).">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/agora-vs-daily-vs-livekit-cloud.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/agora-vs-daily-vs-livekit-cloud.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/agora-vs-daily-vs-livekit-cloud.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/agora-vs-daily-vs-livekit-cloud.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/agora-vs-daily-vs-livekit-cloud.html">
+  <meta property="og:title" content="Agora vs Daily vs LiveKit Cloud 2027: Per-Minute Video SDK Pricing and Free-Minute Traps">
+  <meta property="og:description" content="Agora: 10,000 standard minutes/month free, audio $0.99/1,000, Video HD $3.99/1,000, Starter $45.99/mo for 50,000 min, Business $339.99 for 400,000. Daily: 10,000 participant-minutes free, video $0.004/min, audio-only $0.00099/min, no hard cap. LiveKit Cloud: Build $0 (5,000 min), Ship $50/mo (150,000 WebRTC min), Scale $500/mo (1.5M). Checked 2026-12-30, USD.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/agora-vs-daily-vs-livekit-cloud.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Agora vs Daily vs LiveKit Cloud 2027 — real-time video and voice SDK per-minute pricing, free minutes and overage traps, checked 2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Agora vs Daily vs LiveKit Cloud 2027: Per-Minute Video SDK Pricing and Free-Minute Traps">
+  <meta name="twitter:description" content="Agora 10K standard min/mo free, audio $0.99/1,000, Video HD $3.99/1,000 (4×), Starter $45.99/mo 50K · Daily 10K participant-min free, video $0.004/min, audio-only $0.00099/min, no cap · LiveKit Build $0, Ship $50/mo 150K min, Scale $500/mo 1.5M · Checked 2026-12-30, USD.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/agora-vs-daily-vs-livekit-cloud.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Agora vs Daily vs LiveKit Cloud 2027: Per-Minute Video Call SDK Pricing, Free Minutes and Overage Traps",
+  "url": "https://a2alabs.dev/en/agora-vs-daily-vs-livekit-cloud.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2026-12-30 23:10 KST in USD on agora.io/en/pricing, docs.agora.io/en/realtime-media/rtc/reference/pricing, daily.co/pricing/video-sdk and livekit.com/pricing: Agora RTC gives 10,000 standard minutes a month free (audio $0.99 per 1,000 standard minutes; Video HD uses 4× = $3.99 per 1,000) and sells packages Starter $45.99 (50,000 min), Pro $133.99 (150,000), Business $339.99 (400,000); Daily gives 10,000 participant-minutes a month free, then $0.004 per participant-minute for video/audio or $0.00099 audio-only; LiveKit Cloud Build $0 (5,000 WebRTC participant minutes, 1,000 agent minutes), Ship $50/month (150,000 WebRTC minutes, 5,000 agent minutes), Scale $500/month (1.5M WebRTC minutes, 50,000 agent minutes).",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Agora — free 10,000 standard minutes/month; audio $0.99 per 1,000 standard minutes; Video HD $3.99 (1:4), Full HD $8.99, 2K $15.99, 2K+ $35.99; Starter $45.99/month (50,000 min), Pro $133.99 (150,000), Business $339.99 (400,000); top-ups 25,000 min $23.50 to 1,000,000 min $891",
+      "description": "Agora RTC pricing checked 2026-12-30 on agora.io/en/pricing and docs.agora.io/en/realtime-media/rtc/reference/pricing: new prepaid model for new customers since 2025-08-29; standard minutes audio 1:1 $0.99, Video HD 1:4 $3.99, Full HD 1:9 $8.99, 2K 1:16 $15.99, 2K+ 1:36 $35.99, broadcast audience audio 1:0.57 $0.59, audience Video HD 1:2 $1.99, Full HD 1:4.57 $4.59, 2K 1:8 $7.99, 2K+ 1:18 $17.99 per 1,000; Free package 10,000 standard minutes a month, overuse = service suspension; Starter $45.99/month (list $49.50) 50,000 min, Pro $133.99 (list $148.50) 150,000, Business $339.99 (list $396) 400,000, Business Advanced $659.99 (list $792) 800,000, Business Plus $1,217.99 (list $1,485) 1,500,000, Enterprise custom; overage billed weekly; top-ups 25,000 min $23.50, 250,000 $230, 1,000,000 $891 valid 12 months; Signaling $0.0015/1,000 messages, Chat $0.05/MAU, Voice Agents $0.10/min, Recording $1.49/1,000 audio minutes.",
+      "url": "https://www.agora.io/en/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Daily — 10,000 free participant-minutes/month; video and audio $0.004 per participant-minute; audio-only $0.00099 per participant-minute; no hard cap; cloud video recording $0.01349 per recorded minute (+$0.003/min storage)",
+      "description": "Daily Video SDK pricing checked 2026-12-30 on daily.co/pricing/video-sdk: 10,000 free participant-minutes every month; video and audio $0.004 per participant-minute; audio-only $0.00099 per participant-minute applied automatically when a session has no video tracks (any video track sent once → whole session at $0.004); no hard cap after the free minutes; cloud video recording $0.01349 per recorded minute plus $0.003/min storage; audio-only recording $0.005; RTMP $0.015 per encoded minute; HLS $0.03; realtime transcription $0.0059 per unmuted participant-minute; post-call $0.0043 per recorded minute; SIP $0.003–$0.02; PSTN $0.018–$0.03; phone number $2/month; SIP Refer $0.20 per event; HIPAA + BAA $500/month; Advanced Firewall Control $500/month; Advanced Insights $500/month for 5 seats; Krisp noise cancellation $0.0002 per participant-minute; HD included; up to 100,000 simultaneous calls with a card on file.",
+      "url": "https://www.daily.co/pricing/video-sdk/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "LiveKit Cloud — Build $0 (5,000 WebRTC min, 1,000 agent min); Ship $50/month starting at (150,000 WebRTC min, 5,000 agent min); Scale $500/month starting at (1.5M WebRTC min, 50,000 agent min, HIPAA); Enterprise custom",
+      "description": "LiveKit Cloud pricing checked 2026-12-30 on livekit.com/pricing: Build $0 — 1,000 agent session minutes, 5 concurrent agent sessions, 1 deployment, 5,000 WebRTC minutes, 100 concurrent connections, 50 GB downstream, 1 free US number + 50 inbound minutes, $2.50 inference credits (~50 min), 1,000 agent recording minutes, 100,000 observability events, community support; Ship $50/month starting at — 5,000 agent session minutes (then $0.01/min), 20 concurrent agent sessions, 150,000 WebRTC minutes (then $0.0005/min), 1,000 concurrent connections, 250 GB downstream (then $0.12/GB), $5 inference credits (~100 min), 20 custom voices, email support; Scale $500/month starting at — 50,000 agent session minutes, up to 600 concurrent agent sessions, 1.5M WebRTC minutes (then $0.0004/min), 5,000 concurrent connections, 3 TB downstream (then $0.10/GB), $50 inference credits (~1,000 min), HIPAA, RBAC, region pinning, security reports; Enterprise custom; 99.99% uptime; end-to-end encryption.",
+      "url": "https://livekit.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/agora-vs-daily-vs-livekit-cloud.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Agora RTC cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Agora RTC gives 10,000 standard minutes a month free (service suspends on overuse). Standard-minute list prices per 1,000: audio $0.99, Video HD $3.99 (4 standard minutes), Full HD $8.99 (9), 2K $15.99 (16), 2K+ $35.99 (36). Packages: Starter $45.99/month for 50,000 minutes, Pro $133.99 for 150,000, Business $339.99 for 400,000, Business Advanced $659.99 for 800,000, Business Plus $1,217.99 for 1.5 million; top-ups 25,000 minutes $23.50, 250,000 $230, 1,000,000 $891."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Daily cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Daily gives 10,000 free participant-minutes every month. After that, video and audio calls cost $0.004 per participant-minute, and audio-only calls cost $0.00099 per participant-minute when a session has no video tracks at all. There is no hard cap — calls keep running and you are billed. Cloud video recording is $0.01349 per recorded minute plus $0.003/min storage; HIPAA + BAA is a $500/month add-on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does LiveKit Cloud cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LiveKit Cloud Build is $0 with 5,000 WebRTC minutes, 100 concurrent connections and 1,000 agent session minutes. Ship starts at $50/month with 150,000 WebRTC minutes (then $0.0005/min), 1,000 concurrent connections, 5,000 agent session minutes (then $0.01/min) and 250 GB downstream. Scale starts at $500/month with 1.5 million WebRTC minutes, 5,000 concurrent connections, 50,000 agent session minutes and HIPAA. Enterprise is custom."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many minutes does a 1:1 video call use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every vendor counts each participant separately. A 10-minute 1:1 call is 20 participant-minutes: on Daily that is $0.08 (video) or $0.0198 (audio-only); on LiveKit Cloud it is 20 WebRTC minutes; on Agora an HD video call uses 4 standard minutes per participant per minute, so 80 standard minutes ($0.3192 at the $3.99 per 1,000 video rate, or $0.0792 at the audio standard rate)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the cheapest option for 120,000 participant-minutes of HD video a month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At list prices checked 2026-12-30: LiveKit Cloud Ship $50/month includes 150,000 WebRTC minutes. Daily costs $440 (10,000 free + 110,000 × $0.004). Agora costs $419.19 (480,000 standard minutes: Business $339.99 for 400,000 + 80,000 overage × $0.99 per 1,000). For audio-only 120,000 participant-minutes: Daily $108.90, Agora $115.29 (Starter $45.99 + 70,000 overage), LiveKit Cloud Ship $50."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Agora’s pricing page showing $0.59 per 1,000 minutes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is the Broadcast Streaming Audience Audio rate (0.57 standard minutes per audio minute) on Agora’s pricing overview. The standard (host) audio minute is $0.99 per 1,000 standard minutes, and video consumes multiple standard minutes: Video HD 4, Full HD 9, 2K 16, 2K+ 36. Agora bills minutes per participant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Daily really have no cap after the free minutes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Correct. Daily says: “Daily Video is pay-as-you-go, so after your 10,000 free participant minutes for the month, there is no hard cap that stops your calls.” A spend limit exists only on Pipecat Cloud (Settings → Billing → Spend limit), not on Daily Video."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is LiveKit Cloud’s $50 plan enough for a production video app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ship includes 150,000 WebRTC participant-minutes a month, 1,000 concurrent connections, 250 GB downstream data, 5,000 agent session minutes and email support. Above that: WebRTC $0.0005/min, agent sessions $0.01/min, downstream $0.12/GB. HIPAA is not included on Ship — it starts on Scale ($500/month), and SSO only on Enterprise."
+      }
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Agora vs Daily vs LiveKit Cloud: Real-Time Video & Voice SDK Pricing Compared",
+      "item": "https://a2alabs.dev/en/agora-vs-daily-vs-livekit-cloud.html"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Agora vs Daily vs LiveKit Cloud 2027: Per-Minute Video Call SDK Pricing, Free Minutes and Overage Traps",
+  "description": "Checked 2026-12-30 23:10 KST in USD on agora.io/en/pricing, docs.agora.io/en/realtime-media/rtc/reference/pricing, daily.co/pricing/video-sdk and livekit.com/pricing: Agora RTC gives 10,000 standard minutes a month free (audio $0.99 per 1,000 standard minutes; Video HD uses 4× = $3.99 per 1,000) and sells packages Starter $45.99 (50,000 min), Pro $133.99 (150,000), Business $339.99 (400,000); Daily gives 10,000 participant-minutes a month free, then $0.004 per participant-minute for video/audio or $0.00099 audio-only; LiveKit Cloud Build $0 (5,000 WebRTC participant minutes, 1,000 agent minutes), Ship $50/month (150,000 WebRTC minutes, 5,000 agent minutes), Scale $500/month (1.5M WebRTC minutes, 50,000 agent minutes).",
+  "url": "https://a2alabs.dev/en/agora-vs-daily-vs-livekit-cloud.html",
+  "image": "https://a2alabs.dev/en/og/agora-vs-daily-vs-livekit-cloud.png",
+  "inLanguage": "en",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+
+<style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+</style>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2026-12-30 23:10 KST · USD</li>
+      <li>Real-time video & voice call SDK · 3 services · per-minute, per-participant, package minutes</li>
+      <li>Agora · Daily · LiveKit Cloud</li>
+    </ul>
+    <h1>
+      Agora vs Daily vs LiveKit Cloud 2027: What a Video Call SDK Really Costs per 1,000 Participant-Minutes
+      <span class="h1-sub">Why Agora counts a video minute as 4 standard minutes, why Daily bills a whole session at the video rate if one video frame is ever sent, and why LiveKit’s $50 Ship plan includes 150,000 WebRTC minutes</span>
+    </h1>
+    <p class="lede">
+      <p>Shipping a video call, voice room or AI voice agent in 2027? We opened the official pricing pages of <strong>Agora, Daily and LiveKit Cloud</strong> in USD on 2026-12-30 and read how each one counts minutes — standard minutes, participant-minutes, package minutes and agent session minutes — line by line.</p>      <p>The headline: <strong>Agora RTC</strong> gives <strong>10,000 standard minutes a month free</strong> (service suspension if you run past them), with a list rate of <strong>$0.99 per 1,000 audio minutes</strong> and <strong>Video HD at a 1:4 ratio — $3.99 per 1,000 video minutes</strong>; packages run <strong>Starter $45.99/month (50,000 minutes), Pro $133.99 (150,000), Business $339.99 (400,000)</strong>. <strong>Daily</strong> gives <strong>10,000 free participant-minutes every month</strong>, then <strong>$0.004 per participant-minute</strong> for video or audio, or <strong>$0.00099 audio-only</strong> — with <strong>no hard cap</strong> after the free minutes. <strong>LiveKit Cloud</strong> is free on <strong>Build</strong> (<strong>5,000 WebRTC participant-minutes</strong> and 1,000 agent minutes), <strong>Ship starts at $50/month</strong> with <strong>150,000 WebRTC minutes</strong> (then $0.0005/min) and 5,000 agent minutes, and <strong>Scale starts at $500/month</strong> with 1.5 million WebRTC minutes.</p>
+    </p>
+    <ul class="meta-row" aria-label="Basis">
+      <li><strong>Checked</strong><time datetime="2026-12-30T23:10+09:00">2026-12-30 23:10 KST</time> (2026-12-30 14:10 UTC)</li>
+      <li><strong>Basis</strong>Consumer app · 120,000 participant-minutes of HD video a month · 2 partners · 1:1 calls</li>
+      <li><strong>Currency</strong>USD list price · before taxes</li>
+      <li><strong>Plans</strong>Agora · Daily · LiveKit Cloud</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2026-12-30 23:10 KST · USD · real-time video & voice call SDK · per-minute, per-participant, package minutes · Sources: agora.io, docs.agora.io, daily.co, livekit.com · official pricing pages · Prices may change</p>
+        <p>Disclosure: No affiliate or sponsored links on this page. Every outbound link goes directly to the provider's official pricing page or documentation; we earn no commission. We did not buy or test any plan, and the figures are the providers' published list prices in USD before tax.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which real-time video SDK is actually cheapest for 120,000 participant-minutes a month in 2027? — Quick Answer</h2>
+      <p class="section-lead">Start with the unit: Agora bills standard minutes where HD video costs 4 and 2K+ costs 36; Daily bills participant-minutes ($0.004 video, $0.00099 audio-only); LiveKit Cloud bills WebRTC participant-minutes inside a monthly plan plus agent session minutes.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by situation">
+        <p class="qa-label">QUICK ANSWER · AGORA VS DAILY VS LIVEKIT CLOUD · CHECKED 2026-12-30 23:10 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by call type and volume: 1:1 video, audio-only, or AI voice agents (USD list price, checked 2026-12-30 23:10 KST)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Free prototype of 1:1 video calls up to about 10,000 minutes a month</th>
+                <td><strong>Daily — Free</strong><br>10,000 participant-minutes/month</td>
+                <td><span class="price-main">$0</span></td>
+                <td>10,000 free participant-minutes every month (1 participant × 1 minute = 1 minute; a 1:1 call burns 2 per minute); HD video at no extra charge; 100,000 concurrent calls with a card on file; $0.004 per additional participant-minute</td>
+                <td class="qa-trap">No hard cap after 10,000 minutes — calls keep running and you are billed $0.004 per participant-minute (2 participants = $0.008 per minute); a spend cap exists only on Pipecat Cloud, not Daily Video</td>
+              </tr>
+              <tr>
+                <th scope="row">Volume video calls, 120,000+ participant-minutes a month</th>
+                <td><strong>LiveKit Cloud — Ship</strong><br>$50/month starting at</td>
+                <td><span class="price-main">$50/mo</span></td>
+                <td>150,000 WebRTC participant-minutes included, then $0.0005 per minute; 1,000 concurrent connections; 5,000 agent session minutes; 250 GB downstream data; 1 free US local number; 20 concurrent agent sessions; email support</td>
+                <td class="qa-trap">“Starting at” $50/month: overage is billed — WebRTC minutes $0.0005 each above 150,000, agent sessions $0.01 each above 5,000, data $0.12 per GB above 250 GB; HIPAA and SSO are not in Ship (HIPAA starts on Scale, SSO only on Enterprise)</td>
+              </tr>
+              <tr>
+                <th scope="row">Audio-only calls or voice rooms at 100,000+ minutes a month</th>
+                <td><strong>Daily — Audio-only</strong><br>$0.00099 per participant-minute</td>
+                <td><span class="price-main">$0.00099/min</span></td>
+                <td>Audio-only rate applies automatically when a session has no video tracks at all; 10,000 free participant-minutes a month still apply; 1,000 audio participant-minutes cost $0.99 after the free allowance</td>
+                <td class="qa-trap">If any video track (camera or screenshare) is sent even once in a session, the whole session bills at the video rate $0.004 instead of $0.00099 — a 4× jump</td>
+              </tr>
+              <tr>
+                <th scope="row">You already run on Agora’s legacy pricing or need packages with top-ups</th>
+                <td><strong>Agora RTC — Starter / Pro / Business</strong><br>$45.99 to $339.99 a month</td>
+                <td><span class="price-main">$45.99–$339.99/mo</span></td>
+                <td>Free package 10,000 standard minutes/month; Starter $45.99 (50,000 min, list $49.50), Pro $133.99 (150,000, list $148.50), Business $339.99 (400,000, list $396), Business Advanced $659.99 (800,000), Business Plus $1,217.99 (1.5M); top-ups 25,000 min $23.50, 250,000 $230, 1,000,000 $891 (valid 12 months)</td>
+                <td class="qa-trap">HD video consumes 4 standard minutes (Full HD 9, 2K 16, 2K+ 36) — one participant-minute of HD video costs $3.99 per 1,000, not $0.99; the Free package suspends service instead of billing overage</td>
+              </tr>
+              <tr>
+                <th scope="row">Building an AI voice agent that talks to callers</th>
+                <td><strong>LiveKit Cloud — Ship or Scale</strong><br>agent session minutes included</td>
+                <td><span class="price-main">$50/mo</span></td>
+                <td>Build: 1,000 agent session minutes free, 5 concurrent; Ship: 5,000 agent session minutes (then $0.01/min), 20 concurrent; Scale: 50,000 minutes, up to 600 concurrent; inference credits $2.50 (Build), $5 (Ship), $50 (Scale) then model rates; I/O: Agora Voice Agents $0.10 per minute (first 300 minutes free), Daily Pipecat Cloud priced separately</td>
+                <td class="qa-trap">LiveKit’s included inference credits are tiny ($5 ≈ 100 minutes on Ship; $50 ≈ 1,000 minutes on Scale) and model usage is billed on top at per-model rates — a full stack (LLM + STT + TTS + observability) comes to roughly $0.048/min in LiveKit’s own calculator example</td>
+              </tr>
+              <tr>
+                <th scope="row">Cheapest way to test one-to-one video in a browser for a small project</th>
+                <td><strong>Agora — Free package</strong><br>10,000 standard minutes/month</td>
+                <td><span class="price-main">$0</span></td>
+                <td>10,000 standard minutes a month free, 1 million Signaling messages free a month ($0.0015 per 1,000 after), 300 conversational AI minutes, 10,000 free AI noise suppression minutes, 10,000 free 3D spatial audio minutes; new projects are auto-subscribed to RTC Free since 2025-08-29</td>
+                <td class="qa-trap">Hours count per participant: a 2-person HD video call burns 8 standard minutes per minute (2 × 4), so 10,000 free standard minutes is only 1,250 call-minutes of HD video — then service suspends, it does not bill</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note"><strong>How to read this:</strong> Agora sounds in standard minutes (audio 1:1, Video HD 1:4, Full HD 1:9, 2K 1:16, 2K+ 1:36); Daily and LiveKit Cloud count participant-minutes (each participant in the call × minutes). <strong>Not disclosed</strong> marks a figure the official page did not publish at check time. <strong>Verification:</strong> we did not buy or test any plan; figures are the providers' published USD list prices, before taxes unless stated. <strong>Links:</strong> all outbound links are direct official links — no affiliate links, no commission.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR · The answer first</p>
+        <p class="tldr-answer">
+
+Checked 2026-12-30 23:10 KST in USD on agora.io/en/pricing, docs.agora.io/en/realtime-media/rtc/reference/pricing, daily.co/pricing/video-sdk and livekit.com/pricing: <strong>Agora RTC</strong> gives 10,000 standard minutes a month free (overuse = service suspension), audio $0.99 per 1,000 standard minutes, Video HD 1:4 ($3.99 per 1,000), Full HD 1:9 ($8.99), 2K 1:16 ($15.99), 2K+ 1:36 ($35.99); packages Starter $45.99/month (50,000 min, list $49.50), Pro $133.99 (150,000), Business $339.99 (400,000), Business Advanced $659.99 (800,000), Business Plus $1,217.99 (1,500,000); top-ups 25,000 min $23.50, 250,000 $230, 1,000,000 $891. <strong>Daily</strong> gives 10,000 free participant-minutes every month, then $0.004 per participant-minute video/audio or $0.00099 audio-only; no hard cap; cloud video recording $0.01349 per recorded minute (+$0.003 storage), audio-only recording $0.005, RTMP $0.015, HLS $0.03. <strong>LiveKit Cloud</strong> Build $0 (5,000 WebRTC min, 100 concurrent, 1,000 agent session min), Ship $50/month starting at (150,000 WebRTC min, then $0.0005/min; 1,000 concurrent; 5,000 agent min, then $0.01/min), Scale $500/month starting at (1.5M WebRTC min, then $0.0004/min; 5,000 concurrent; 50,000 agent min; HIPAA), Enterprise custom.
+        
+        </p>
+        <ul class="tldr-points">
+          <li><strong>Agora RTC:</strong> new prepaid model for new customers since 2025-08-29 (existing customers keep legacy pricing unless they switch). Standard-minute list prices per 1,000: audio $0.99; Video HD $3.99 (4 standard minutes); Video Full HD $8.99 (9); Video 2K $15.99 (16); Video 2K+ $35.99 (36); broadcast audience audio $0.59 (0.57); audience Video HD $1.99 (2), Full HD $4.59 (4.57), 2K $7.99 (8), 2K+ $17.99 (18). Packages: Free 10,000 min (suspension on overuse), Starter $45.99 (50,000; list $49.50), Pro $133.99 (150,000; list $148.50), Business $339.99 (400,000; list $396), Business Advanced $659.99 (800,000; list $792), Business Plus $1,217.99 (1,500,000; list $1,485), Enterprise custom. Overage is billed weekly to your prepaid balance or card.</li>
+          <li><strong>Agora add-ons:</strong> Recording $1.49 per 1,000 audio minutes (billed from the first minute, not covered by the 10,000 free RTC minutes); Media Gateway $0.99, Cloud Transcoding $1.99, Media Push $1.99, Media Pull $1.15 per 1,000 minutes; Signaling $0.0015 per 1,000 messages (first 1M free/month); Chat $0.05 per monthly active user (first 500 free); Voice Agents $0.10 per minute (first 300 minutes free); AI Noise Suppression $0.59 per 1,000 minutes and 3D Spatial Audio $0.99 (first 10,000 free each); Interactive Whiteboard $1.40 (first 10,000 free); Analytics $449/month; Support from $1,200/month billed annually.</li>
+          <li><strong>Daily:</strong> 10,000 free participant-minutes every month; video and audio $0.004 per participant-minute; audio-only $0.00099 per participant-minute (applied automatically only when a session has no video tracks — one video track ever and the whole session bills at the video rate); no hard cap after the free minutes; HD is not charged extra and there is no resolution-based pricing; cloud video recording $0.01349 per recorded minute plus $0.003/min storage, audio-only recording $0.005, RTMP $0.015 per encoded minute, HLS $0.03; realtime transcription $0.0059 per unmuted participant-minute, post-call $0.0043 per recorded minute.</li>
+          <li><strong>Daily add-ons:</strong> Hipaa (HIPAA + BAA) $500/month; Advanced Firewall Control $500/month; Advanced Insights $500/month for 5 seats; Krisp noise cancellation $0.0002 per participant-minute; regional media zones and IP allowlist free; SIP dial $0.003–$0.02; PSTN dial $0.018–$0.03; phone number $2/month; SIP Refer $0.20 per event; call transfers keep the original call anchored to Daily so minutes keep accruing; up to 100,000 simultaneous calls with a card on file; logs kept 1 day unpaid, 3 days with a card.</li>
+          <li><strong>LiveKit Cloud:</strong> Build $0 — 1,000 agent session minutes, 5 concurrent agent sessions, 1 deployment (0 non-production), 5,000 WebRTC participant-minutes, 100 concurrent connections, 50 GB downstream, 1 free US local number + 50 inbound minutes, $2.50 inference credits (~50 min), 100 voice-isolation minutes, 1,000 agent recording minutes, 100,000 observability events, community support only. Ship $50/month starting at — 5,000 agent session minutes (then $0.01/min), 20 concurrent agent sessions, 2 deployments + 2 non-prod, 150,000 WebRTC minutes (then $0.0005/min), 1,000 concurrent connections, 250 GB downstream (then $0.12/GB), 1 free US number (then $1.00/month), 100 inbound minutes (then $0.01), $5 inference credits (~100 min), 20 custom voices, email support. Scale $500/month starting at — 50,000 agent session minutes, up to 600 concurrent agent sessions (starts at 50), 4 deployments + 5 non-prod, 1.5M WebRTC minutes (then $0.0004/min), 5,000 concurrent connections, 3 TB downstream (then $0.10/GB), $50 inference credits (~1,000 min), HIPAA, RBAC, region pinning; private links $50 each plus $0.10/GB; SSO only on Enterprise. All plans show 99.99% uptime and end-to-end encryption.</li>
+          <li><strong>Same workload, three bills (our arithmetic at list prices):</strong> 120,000 participant-minutes of HD video a month — Agora: 480,000 standard minutes = Business $339.99 (400,000 min) + 80,000 overage × $0.99/1,000 = $419.19; Daily: 120,000 − 10,000 free = 110,000 × $0.004 = $440; LiveKit Cloud: Ship $50 covers 150,000 WebRTC minutes. 120,000 participant-minutes audio-only — Agora: Starter $45.99 (50,000) + 70,000 overage × $0.99/1,000 = $115.29; Daily: 110,000 × $0.00099 = $108.90; LiveKit Cloud: Ship $50.</li>
+          <li><strong>The counting traps:</strong> Agora’s “$0.59 per 1,000 minutes” headline on its pricing overview is the broadcast-audience audio rate (0.57 standard minutes); the host audio standard minute is $0.99 and an HD video minute is 4 standard minutes ($3.99). Daily’s audio-only rate disappears the moment any video track is sent once. LiveKit’s included inference credits are only $2.50–$50 and the per-model LLM, STT and TTS rates are billed on top.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag pick-tag tag--accent">Cheapest at WebRTC scale · $50 for 150,000 minutes</span>
+          <h3>LiveKit Cloud</h3>
+          <p class="pick-price">$0 <small>Build $0: 5,000 WebRTC min + 1,000 agent min · Ship $50/mo: 150,000 WebRTC min (then $0.0005/min) + 5,000 agent min · Scale $500/mo: 1.5M WebRTC min + 50,000 agent min · HIPAA on Scale</small></p>
+          <p>By far the lowest per-minute price for plain WebRTC calls once you outgrow 10,000–150,000 minutes, with the strongest AI-agent tooling — but read the “starting at” tiers and overage rates carefully.</p>
+          <a class="pick-link" href="#livekit">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag pick-tag">Simplest per-participant pricing · no hard cap</span>
+          <h3>Daily</h3>
+          <p class="pick-price">$0 <small>10,000 free participant-minutes/month · video $0.004 per participant-minute · audio-only $0.00099 · cloud recording $0.01349 per recorded minute (+$0.003 storage) · HIPAA add-on $500/mo</small></p>
+          <p>The easiest pricing to model: one rate per participant-minute, no resolution tiers, HD included and no overage wall. Audio-only is 4× cheaper than video — if no video is ever sent.</p>
+          <a class="pick-link" href="#daily">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag pick-tag">Broadest platform · packages with top-ups from $23.50</span>
+          <h3>Agora</h3>
+          <p class="pick-price">$0 <small>10,000 free standard minutes/month · audio $0.99/1,000 · Video HD $3.99/1,000 (1:4) · Starter $45.99/mo 50,000 min · Business $339.99/mo 400,000 min · top-ups 25,000 min $23.50</small></p>
+          <p>A full real-time platform (RTC, signaling, chat, recording, voice agents) with published standard-minute ratios and prepaid packages — the standard-minute conversion makes video calls cost 4–36× the audio rate.</p>
+          <a class="pick-link" href="#agora">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> What is the real catch in 2027 — Agora’s standard-minute ratios, Daily’s video-rate trigger or LiveKit’s “starting at” tiers?</h2>
+      <div class="callout" role="note" aria-label="Buying cautions">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">The trap is the minute: Agora counts HD video as 4 standard minutes, Daily switches a whole session to the video rate if any video frame is ever sent, and LiveKit’s $50 is a starting price with small inference credits</p>
+            <p><strong>First, Agora’s $0.59 headline is not the rate you will pay.</strong> The pricing overview lists “Agora RTC — $0.59 per 1,000 minutes — First 10,000 combined RTC minutes free every month”, but in the RTC pricing table $0.59 is the Broadcast Streaming Audience Audio rate (0.57 standard minutes). A host audio minute is 1 standard minute at $0.99 per 1,000; Video HD is 1:4 ($3.99 per 1,000); Full HD 1:9 ($8.99); 2K 1:16 ($15.99); 2K+ 1:36 ($35.99). One participant-minute of HD video therefore costs $0.00399, not $0.00099. And the Free package does not bill overage — it suspends service when the 10,000 standard minutes are gone.</p>
+            <p><strong>Second, Daily’s audio-only rate has a hair trigger.</strong> $0.00099 per participant-minute applies “automatically when a session has no video tracks. If any video track (camera or screenshare) is sent even once, the session bills at the video rate” — $0.004, four times more. There is also no hard cap on Daily Video: “after your 10,000 free participant minutes for the month, there is no hard cap that stops your calls.” You keep the same rate and track usage in the dashboard; a spend limit exists only on Pipecat Cloud.</p>
+            <p><strong>Third, LiveKit Cloud’s $50 and $500 are “starting at” prices with small included inference credits.</strong> Build includes only 1,000 agent session minutes, 5 concurrent agent sessions, 5,000 WebRTC minutes and 100 concurrent connections — and no email support. Ship ($50/month) includes 5,000 agent session minutes, 150,000 WebRTC minutes, 250 GB downstream and $5 of inference credits (about 100 minutes); Scale ($500/month) includes 50,000 agent session minutes, 1.5M WebRTC minutes, 3 TB and $50 of inference credits (~1,000 minutes). Beyond those: agent sessions $0.01/min, WebRTC $0.0005/min (Ship) or $0.0004/min (Scale), downstream $0.12/GB (Ship) or $0.10/GB (Scale), observability $0.00003/entry, recordings $0.005/min, and LLM/STT/TTS at per-model rates — LiveKit’s own calculator example totals $0.0479/min for a phone agent with LLM, STT, TTS and observability.</p>
+            <p><strong>And the fine print on extras:</strong> Agora bills recording from the first minute and it is not covered by the 10,000 free RTC minutes ($1.49 per 1,000 audio minutes); Daily bills recording per recorded (wall-clock) minute, not per participant, and charges $500/month for HIPAA (BAA) or the advanced firewall; LiveKit puts HIPAA on Scale and SSO only on Enterprise.</p>
+          <p class="quote">
+            “On 2026-12-30 the published prices were: Agora RTC free package 10,000 standard minutes/month (overuse = service suspension), audio $0.99, Video HD $3.99 (1:4), Full HD $8.99 (1:9), 2K $15.99 (1:16), 2K+ $35.99 (1:36), audience audio $0.59, audience Video HD $1.99, Full HD $4.59, 2K $7.99, 2K+ $17.99 per 1,000; Starter $45.99/month (list $49.50) 50,000 min, Pro $133.99 (list $148.50) 150,000, Business $339.99 (list $396) 400,000, Business Advanced $659.99 (list $792) 800,000, Business Plus $1,217.99 (list $1,485) 1,500,000, Enterprise custom; top-ups 25,000 min $23.50, 250,000 $230, 1,000,000 $891 (valid 12 months); Daily 10,000 free participant-minutes/month, video and audio $0.004 per participant-minute, audio-only $0.00099, cloud video recording $0.01349 per recorded minute + $0.003/min storage, audio-only recording $0.005, RTMP $0.015, HLS $0.03, HIPAA + BAA $500/month; LiveKit Cloud Build $0 (1,000 agent session min, 5 concurrent, 5,000 WebRTC min, 100 concurrent, 50 GB), Ship $50/month starting at (5,000 agent session min then $0.01/min, 20 concurrent, 150,000 WebRTC min then $0.0005/min, 1,000 concurrent, 250 GB then $0.12/GB, $5 inference credits), Scale $500/month starting at (50,000 agent session min, up to 600 concurrent, 1.5M WebRTC min then $0.0004/min, 5,000 concurrent, 3 TB then $0.10/GB, $50 inference credits, HIPAA), Enterprise custom.”
+          </p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><strong>Convert your calls into each vendor’s minute.</strong> Agora: participant minutes × ratio (audio 1, Video HD 4, Full HD 9, 2K 16, 2K+ 36). Daily: participants × minutes at $0.004 (or $0.00099 audio-only if no video track ever). LiveKit Cloud: WebRTC participant-minutes inside the plan, then $0.0005 (Ship) or $0.0004 (Scale); agent session minutes separately at $0.01/min above the plan.</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><strong>Price the same month three ways (our arithmetic at list prices).</strong> 120,000 participant-minutes of HD video: Agora 480,000 standard minutes = Business $339.99 (400,000) + 80,000 × $0.99/1,000 = $419.19 (or $478.80 at the $3.99 per 1,000 list rate with no package); Daily 110,000 × $0.004 = $440; LiveKit Cloud Ship $50 covers 150,000 WebRTC minutes. Audio-only 120,000 participant-minutes: Agora Starter $45.99 + 70,000 × $0.99/1,000 = $115.29; Daily 110,000 × $0.00099 = $108.90; LiveKit Cloud Ship $50.</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><strong>Check what the free tiers really include.</strong> Agora: 10,000 standard minutes a month — only 1,250 call-minutes of 1:1 HD video (2 participants × 4 standard minutes each) — then service suspension, no overage. Daily: 10,000 participant-minutes — 5,000 call-minutes of a 1:1 call — then automatic $0.004 billing with no cap. LiveKit Build: 5,000 WebRTC minutes, 100 concurrent connections, 1,000 agent minutes, community support only.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do Agora, Daily and LiveKit Cloud compare on free minutes, per-minute rates, packages and overage?</h2>
+      <p class="section-lead">USD list prices read on agora.io/en/pricing, docs.agora.io/en/realtime-media/rtc/reference/pricing, daily.co/pricing/video-sdk and livekit.com/pricing on 2026-12-30 23:10 KST. Monthly totals marked “calculated” are our own arithmetic.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 10 columns: price, free allowance, paid allowance, extra fees, billing, limits, cut-off, Trap / Catch, best fit.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Agora, Daily and LiveKit Cloud — free minutes, per-minute rates, packages and overage checked 2026-12-30 23:10 KST</caption>
+          <thead>
+            <tr>
+              <th scope="col">Service · Plan<br><span class="th-sub">free → paid order</span></th>
+              <th scope="col">Price (USD)<br><span class="th-sub">per minute · per package</span></th>
+              <th scope="col">Free allowance<br><span class="th-sub">what $0 gets you</span></th>
+              <th scope="col">Paid allowance<br><span class="th-sub">what the entry paid plan includes</span></th>
+              <th scope="col">Extra fees<br><span class="th-sub">overage · add-ons · credits</span></th>
+              <th scope="col">Billing · term<br><span class="th-sub">monthly · annual · prepaid</span></th>
+              <th scope="col">Limits<br><span class="th-sub">minutes · participants · concurrency</span></th>
+              <th scope="col">Cut-off<br><span class="th-sub">where the plan stops</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price page hides</span></th>
+              <th scope="col">Best fit<br><span class="th-sub">who should pick it</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Agora</span>
+                <span class="prod-name">Free package — 10,000 standard minutes/month</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">10,000 standard minutes/month · audio 1:1 · Video HD 1:4 · Full HD 1:9 · 2K 1:16 · 2K+ 1:36 · overuse = service suspension</span><span class="cta-cell"><a class="cta-sm" href="https://www.agora.io/en/pricing/" data-tool="agora" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Agora">Check pricing</a></span></td>
+              <td>10,000 standard minutes a month; 1 million Signaling messages a month; 300 conversational AI minutes to start; 10,000 free AI noise suppression minutes and 3D spatial audio minutes a month; media encryption; analytics starter plan</td>
+              <td>—</td>
+              <td>No overage on Free — service is suspended when the 10,000 standard minutes run out; top-up packages can be added to any package including Free</td>
+              <td>Monthly; free</td>
+              <td>Minutes are per participant; HD video = 4 standard minutes per minute</td>
+              <td>10,000 standard minutes used → service suspension (not billed)</td>
+              <td class="trap-cell">The pricing overview headline says Agora RTC “$0.59 per 1,000 minutes”, which is the broadcast audience audio rate (0.57); host audio is $0.99 per 1,000 standard minutes and HD video is $3.99</td>
+              <td>Small prototypes on the new prepaid model</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">Agora</span>
+                <span class="prod-name">Starter to Business packages — 50,000 to 400,000 minutes</span>
+              </th>
+              <td><span class="price-main">$45.99–$339.99/mo</span><span class="price-sub">Starter $45.99 (list $49.50) 50,000 min · Pro $133.99 (list $148.50) 150,000 · Business $339.99 (list $396) 400,000 · overage billed weekly</span><span class="cta-cell"><a class="cta-sm" href="https://www.agora.io/en/pricing/" data-tool="agora" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Agora">Check pricing</a></span></td>
+              <td>—</td>
+              <td>Starter 50,000 min, Pro 150,000, Business 400,000 standard minutes; overage protection keeps service running with charges billed weekly to your prepaid balance or card; list prices $49.50/$148.50/$396.00 with 7%/10%/14% package discounts</td>
+              <td>Overage at the standard rate ($0.99 per 1,000 standard minutes for audio) — e.g. Business 400,000 + 80,000 overage = $339.99 + $79.20 (calculated); top-ups: 25,000 min $23.50 (5% off), 250,000 $230 (7% off), 1,000,000 $891 (10% off), valid 12 months</td>
+              <td>Monthly package; overage billed weekly</td>
+              <td>Minutes per participant; 1 HD video minute = 4 standard minutes</td>
+              <td>Package minutes used → overage billed weekly at standard rates</td>
+              <td class="trap-cell">The discount percentages are calculated on the audio standard minute ($0.99) — they are not a discount on video minutes, which consume 4–36 standard minutes each</td>
+              <td>Apps on Agora’s new prepaid model at moderate volume</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">Agora</span>
+                <span class="prod-name">Business Advanced to Enterprise — 800,000 to 1.5M+ minutes</span>
+              </th>
+              <td><span class="price-main">$659.99–$1,217.99/mo</span><span class="price-sub">Business Advanced $659.99 (list $792) 800,000 min · Business Plus $1,217.99 (list $1,485) 1,500,000 · Enterprise custom (minimum usage required)</span><span class="cta-cell"><a class="cta-sm" href="https://www.agora.io/en/pricing/" data-tool="agora" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Agora">Check pricing</a></span></td>
+              <td>—</td>
+              <td>800,000 and 1,500,000 standard minutes a month with overage protection, media encryption, analytics starter plan, advanced audio processing; Enterprise custom contract (minimum usage required)</td>
+              <td>Overage billed weekly; top-up packages up to 1,000,000 minutes $891 valid 12 months; add-ons: Recording $1.49 per 1,000 audio minutes (not covered by the 10,000 free RTC minutes), Cloud Transcoding $1.99, Media Push $1.99, Media Pull $1.15, Signaling $0.0015 per 1,000 messages, Chat $0.05 per MAU, Voice Agents $0.10/min, Analytics $449/month, Support from $1,200/month billed annually</td>
+              <td>Monthly package; Enterprise by contract</td>
+              <td>Minutes per participant; package discounts 16% and 18% off list</td>
+              <td>Package minutes used → overage billed weekly</td>
+              <td class="trap-cell">Enterprise is “custom with minimum usage required” — no public price; and existing Agora customers who signed before 2025-08-29 stay on legacy pricing unless they switch</td>
+              <td>High-volume RTC apps and enterprises</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">Daily</span>
+                <span class="prod-name">Free — 10,000 participant-minutes/month</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">10,000 free participant-minutes every month · video and audio $0.004/min after · audio-only $0.00099/min · no hard cap</span><span class="cta-cell"><a class="cta-sm" href="https://www.daily.co/pricing/video-sdk/" data-tool="daily" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Daily">Check pricing</a></span></td>
+              <td>10,000 free participant-minutes every month; HD video at no extra charge; up to 100,000 simultaneous calls with a card on file; metrics and logs stored 1 day for unpaid users (3 days with a card); free developer support (email & Discord, best effort)</td>
+              <td>—</td>
+              <td>No hard cap — after 10,000 free participant-minutes calls continue at $0.004 per participant-minute (video/audio) or $0.00099 audio-only; a spend limit exists only on Pipecat Cloud</td>
+              <td>Monthly; pay-as-you-go after free minutes</td>
+              <td>Participant-minutes (participants × minutes); no resolution-based pricing</td>
+              <td>10,000 participant-minutes → automatic billing at $0.004/min, no stop</td>
+              <td class="trap-cell">One-to-one video burns 2 participant-minutes per minute, so the free 10,000 minutes is 5,000 call-minutes; audio-only $0.00099 only if no video track is ever sent</td>
+              <td>Prototypes and low-volume 1:1 video</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">Daily</span>
+                <span class="prod-name">Video and audio — $0.004 per participant-minute</span>
+              </th>
+              <td><span class="price-main">$0.004/min</span><span class="price-sub">Per participant-minute · volume discounts by sales · HD included · cloud video recording $0.01349 per recorded minute (+$0.003/min storage)</span><span class="cta-cell"><a class="cta-sm" href="https://www.daily.co/pricing/video-sdk/" data-tool="daily" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Daily">Check pricing</a></span></td>
+              <td>First 10,000 participant-minutes free every month</td>
+              <td>Video and audio calls $0.004 per participant-minute; HD quality at no extra charge; recording billed per recorded (wall-clock) minute, not per participant; audio-only recording $0.005 per recorded minute; RTMP live streaming $0.015 per encoded minute; HLS $0.03; realtime transcription $0.0059 per unmuted participant-minute; post-call transcription $0.0043 per recorded minute</td>
+              <td>Add-ons: HIPAA + BAA $500/month; Advanced Firewall Control $500/month; Advanced Insights $500/month for 5 seats; Krisp noise cancellation $0.0002 per participant-minute; SIP dial $0.003–$0.02; PSTN dial $0.018–$0.03; phone number $2/month; SIP Refer $0.20 per event</td>
+              <td>Monthly pay-as-you-go; volume discounts by sales</td>
+              <td>Participant-minutes; up to 100,000 simultaneous calls with a card on file; logs 1 day unpaid / 3 days with a card</td>
+              <td>No hard cap — billing continues at $0.004 per participant-minute</td>
+              <td class="trap-cell">A single video track sent even once in a session flips the whole session from the audio-only $0.00099 rate to $0.004 per participant-minute; call transfers keep the original call anchored to Daily so minutes keep accruing</td>
+              <td>Video apps that want one simple per-participant rate</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">6</span>
+                <span class="prod-brand">Daily</span>
+                <span class="prod-name">Audio-only — $0.00099 per participant-minute</span>
+              </th>
+              <td><span class="price-main">$0.00099/min</span><span class="price-sub">Applied automatically when a session has no video tracks · if any video track (camera or screenshare) is sent even once, the session bills at $0.004</span><span class="cta-cell"><a class="cta-sm" href="https://www.daily.co/pricing/video-sdk/" data-tool="daily" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Daily">Check pricing</a></span></td>
+              <td>First 10,000 participant-minutes free every month</td>
+              <td>$0.00099 per participant-minute for audio-only sessions; 1,000 audio participant-minutes cost $0.99 after the free allowance (calculated)</td>
+              <td>Noise cancellation (Krisp) $0.0002 per participant-minute; realtime transcription $0.0059 per unmuted participant-minute — transcription can cost 6× the audio call minute</td>
+              <td>Monthly pay-as-you-go</td>
+              <td>Audio-only sessions only — no video track at any point in the session</td>
+              <td>No hard cap — billing continues at $0.00099 per participant-minute</td>
+              <td class="trap-cell">Transcription ($0.0059/unmuted participant-minute) is six times the audio-only call rate — a transcribed voice call costs more in transcription than in minutes</td>
+              <td>Voice rooms, audio calls, podcasts</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">7</span>
+                <span class="prod-brand">Daily</span>
+                <span class="prod-name">Recording, streaming & telephony — $0.003 to $0.03 per minute</span>
+              </th>
+              <td><span class="price-main">$0.003–$0.03/min</span><span class="price-sub">Cloud video recording $0.01349/recorded min + $0.003/min storage · audio-only recording $0.005 · RTMP $0.015 · HLS $0.03 · SIP $0.003–$0.02 · PSTN $0.018–$0.03 · number $2/mo</span><span class="cta-cell"><a class="cta-sm" href="https://www.daily.co/pricing/video-sdk/" data-tool="daily" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Daily">Check pricing</a></span></td>
+              <td>No separate free allowance for recording or telephony; free developer support; regional media zones and IP allowlist free</td>
+              <td>Cloud video recording $0.01349 per recorded minute plus $0.003/min storage; audio-only recording $0.005 per recorded minute; RTMP live streaming $0.015 per encoded minute; HLS $0.03; SIP dial-in/out $0.003–$0.02; PSTN $0.018–$0.03; phone number $2/month; SIP Refer $0.20 per event; realtime transcription $0.0059 per unmuted participant-minute; post-call transcription $0.0043 per recorded minute</td>
+              <td>HIPAA + BAA $500/month; Advanced Firewall Control $500/month; Advanced Insights $500/month for 5 seats; Krisp noise cancellation $0.0002 per participant-minute; transcoding may add charges; Twilio dial billed by Twilio</td>
+              <td>Monthly pay-as-you-go</td>
+              <td>Recording per wall-clock recorded minute, not per participant; storage $0.003/min</td>
+              <td>No free allowance; billed from the first recorded or dialed minute</td>
+              <td class="trap-cell">Recording a 10-minute call with 5 people is 10 recorded minutes (not 50) — but storage adds $0.003/min every month the recording is kept, and HIPAA is a $500/month add-on</td>
+              <td>Apps that record calls, stream or connect phone calls</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">8</span>
+                <span class="prod-brand">LiveKit Cloud</span>
+                <span class="prod-name">Build — $0 (5,000 WebRTC minutes, 1,000 agent minutes)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">5,000 WebRTC participant minutes · 100 concurrent connections · 50 GB downstream · 1,000 agent session minutes · 5 concurrent agent sessions · 1 free US number + 50 inbound min · $2.50 inference credits</span><span class="cta-cell"><a class="cta-sm" href="https://livekit.com/pricing" data-tool="livekit" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — LiveKit Cloud">Check pricing</a></span></td>
+              <td>5,000 WebRTC minutes a month; 100 concurrent connections; 50 GB downstream data; 1,000 agent session minutes; 5 concurrent agent sessions; 1 agent deployment (0 non-production); 1 free US local phone number and 50 inbound minutes; $2.50 inference credits (~50 minutes); 100 voice-isolation minutes; 1,000 agent recording minutes; 100,000 observability events; 350 text simulation turns; 60 audio simulation turns; 60 shared transcode minutes; end-to-end encryption; community support only</td>
+              <td>—</td>
+              <td>No email support on Build; no HIPAA; no custom voices; 1 deployment only; overage not available on Build for some items — upgrade to Ship</td>
+              <td>Monthly; free</td>
+              <td>5,000 WebRTC minutes; 100 concurrent connections; 5 concurrent agent sessions</td>
+              <td>Included minutes used → upgrade to Ship ($50/month starting at)</td>
+              <td class="trap-cell">Build gives only 1,000 agent session minutes and 5 concurrent agents with community support only — production voice agents outgrow it in days; self-hosted agents count against WebRTC participant minutes</td>
+              <td>Prototypes and side projects</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">9</span>
+                <span class="prod-brand">LiveKit Cloud</span>
+                <span class="prod-name">Ship — $50/month starting at (150,000 WebRTC minutes)</span>
+              </th>
+              <td><span class="price-main">$50/mo</span><span class="price-sub">150,000 WebRTC min then $0.0005/min · 1,000 concurrent · 5,000 agent session min then $0.01/min · 250 GB then $0.12/GB · $5 inference credits (~100 min)</span><span class="cta-cell"><a class="cta-sm" href="https://livekit.com/pricing" data-tool="livekit" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — LiveKit Cloud">Check pricing</a></span></td>
+              <td>—</td>
+              <td>150,000 WebRTC minutes included; 1,000 concurrent connections; 5,000 agent session minutes; 20 concurrent agent sessions; 2 deployments + 2 non-production; 250 GB downstream data; 1 free US number (then $1.00/month), 100 inbound minutes (then $0.01/min); 5,000 agent recording minutes (then $0.005/min); 500,000 observability events (then $0.00003/entry); $5 inference credits (~100 min); 20 custom voices; email support; team collaboration; 600 shared transcode minutes (then $0.02/min video, $0.005 audio-only)</td>
+              <td>WebRTC overage $0.0005/min; agent session overage $0.01/min; downstream $0.12/GB over 250 GB; observability $0.00003/entry over 500,000; voice isolation $0.0012/min over 1,000; recordings $0.005/min over 5,000; evaluations free through 2027-01-31 then $0.0045/min; multimodal turn detection $0.50 per 1,000 requests; adaptive interruption $1.20 per 1,000 requests</td>
+              <td>Monthly, starting at $50</td>
+              <td>150,000 WebRTC minutes; 1,000 concurrent; 20 concurrent agent sessions; 250 GB</td>
+              <td>150,000 WebRTC minutes → $0.0005/min; 5,000 agent minutes → $0.01/min; 250 GB → $0.12/GB</td>
+              <td class="trap-cell">“Starting at $50” includes only $5 of inference credits (~100 minutes) — a voice agent’s LLM, STT and TTS are billed on top at per-model rates; no HIPAA and no SSO on Ship</td>
+              <td>Apps in production with 10,000–150,000+ WebRTC minutes a month</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">LiveKit Cloud</span>
+                <span class="prod-name">Scale — $500/month starting at (1.5M WebRTC minutes)</span>
+              </th>
+              <td><span class="price-main">$500/mo</span><span class="price-sub">1.5M WebRTC min then $0.0004/min · 5,000 concurrent · 50,000 agent session min · up to 600 concurrent agents · 3 TB then $0.10/GB · $50 inference credits (~1,000 min) · HIPAA</span><span class="cta-cell"><a class="cta-sm" href="https://livekit.com/pricing" data-tool="livekit" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — LiveKit Cloud">Check pricing</a></span></td>
+              <td>—</td>
+              <td>1.5M WebRTC minutes included (then $0.0004/min); 5,000 concurrent connections; 50,000 agent session minutes (then $0.01/min); up to 600 concurrent agent sessions (starts at 50, request more); 4 deployments + 5 non-production; 3 TB downstream (then $0.10/GB); $50 inference credits (~1,000 min); 10,000 voice-isolation minutes; 50,000 agent recording minutes; 5,000,000 observability events; HIPAA compliance; RBAC; region pinning; security reports (SOC 2 Type II, network pentest); private links $50 each plus $0.10/GB (limit 3 per project per region); role-based access; 99.99% uptime</td>
+              <td>Overages: WebRTC $0.0004/min, agent sessions $0.01/min, downstream $0.10/GB, observability $0.00003/entry, recordings $0.005/min, voice isolation $0.0012/min, transcode $0.015/min video and $0.004/min audio-only; private links $50 per link; SSO only on Enterprise; Enterprise adds volume pricing, shared Slack, designated solutions engineer and support SLA</td>
+              <td>Monthly, starting at $500; Enterprise custom</td>
+              <td>1.5M WebRTC minutes; 5,000 concurrent; up to 600 concurrent agent sessions; 3 TB</td>
+              <td>1.5M WebRTC minutes → $0.0004/min; 50,000 agent minutes → $0.01/min; 3 TB → $0.10/GB</td>
+              <td class="trap-cell">SSO is not included on Scale (Enterprise only), and private links cost $50 each plus $0.10/GB; the 600 concurrent agent sessions “start at 50” and must be requested via dashboard</td>
+              <td>Large real-time apps and AI voice agent platforms with compliance needs</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">All prices are USD list prices on agora.io/en/pricing, docs.agora.io/en/realtime-media/rtc/reference/pricing, daily.co/pricing/video-sdk and livekit.com/pricing checked 2026-12-30 23:10 KST. None of the pages states a tax basis for the headline USD figures; treat them as before tax. Agora counts standard minutes (audio 1:1, Video HD 1:4, Full HD 1:9, 2K 1:16, 2K+ 1:36); Daily and LiveKit Cloud count participant-minutes. Monthly totals marked calculated are our own arithmetic. “Custom” and “Not disclosed” mean the official page had no figure at check time.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What does each real-time SDK plan actually include — and where did each number come from?</h2>
+      <p class="section-lead">Plan names, included minutes, overage rates and add-ons exactly as listed on the official pricing pages read on 2026-12-30 23:10 KST. Calculated totals are marked as such.</p>
+
+      <div class="cards">
+        <article class="card" id="livekit" aria-labelledby="card-livekit-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Build $0 · Ship $50/mo (150,000 WebRTC min) · Scale $500/mo (1.5M WebRTC min) · HIPAA on Scale</span>
+          </div>
+          <h3 id="card-livekit-title">LiveKit Cloud — the lowest per-minute WebRTC price at scale, with AI agent minutes billed separately</h3>
+          <p class="card-price">$0–$500/mo <small>Build $0: 5,000 WebRTC min, 100 concurrent, 1,000 agent session min, 5 concurrent agents · Ship $50/month starting at: 150,000 WebRTC min (then $0.0005/min), 1,000 concurrent, 5,000 agent session min (then $0.01/min), 250 GB (then $0.12/GB), $5 inference credits · Scale $500/month starting at: 1.5M WebRTC min (then $0.0004/min), 5,000 concurrent, 50,000 agent session min, up to 600 concurrent agents, 3 TB (then $0.10/GB), $50 inference credits, HIPAA · Enterprise custom</small><span class="coupon">Official pricing: livekit.com/pricing · checked 2026-12-30 23:10 KST</span></p>
+          <dl class="specs">
+            <dt>Build ($0)</dt><dd>1,000 agent session minutes; 5 concurrent agent sessions; 1 agent deployment (0 non-production); 5,000 WebRTC minutes; 100 concurrent connections; 50 GB downstream; 1 free US local number + 50 inbound minutes; $2.50 inference credits (~50 min); 100 voice-isolation minutes; 1,000 agent recording minutes; 100,000 observability events; 350 text / 60 audio simulation turns; 1,000 evaluation minutes; 60 shared transcode minutes; end-to-end encryption; community support.</dd>
+            <dt>Ship ($50/month starting at)</dt><dd>5,000 agent session minutes (then $0.01/min); 20 concurrent agent sessions; 2 deployments + 2 non-production; 150,000 WebRTC minutes (then $0.0005/min); 1,000 concurrent connections; 250 GB downstream (then $0.12/GB); 1 free US number (then $1.00/month), 100 inbound minutes (then $0.01/min); $5 inference credits (~100 min); 20 custom voices; 1,000 voice-isolation minutes (then $0.0012/min); 5,000 agent recording minutes (then $0.005/min); 500,000 observability events (then $0.00003/entry); 600 shared transcode minutes; email support; team collaboration.</dd>
+            <dt>Scale ($500/month starting at)</dt><dd>50,000 agent session minutes (then $0.01/min); up to 600 concurrent agent sessions (starts at 50, request more via dashboard); 4 deployments + 5 non-production; 1.5M WebRTC minutes (then $0.0004/min); 5,000 concurrent connections; 3 TB downstream (then $0.10/GB); 1 free US number (then $1.00/month), 1,000 inbound minutes (then $0.01/min); $50 inference credits (~1,000 min); 50 custom voices; 10,000 voice-isolation minutes; 50,000 agent recording minutes; 5,000,000 observability events; 8,000 shared transcode minutes; HIPAA; RBAC; region pinning; security reports (SOC 2 Type II, network pentest); private links $50 each + $0.10/GB.</dd>
+            <dt>AI / inference</dt><dd>Inference credits: $2.50 (Build), $5 (Ship), $50 (Scale), then per-model rates — e.g. LLM from $0.0003/min (Google Gemini Decision 2, Meta Muse Ember 1.1) to $0.0310/min (GPT-6.2/6.3 Astra), STT from $0.002/min (Fish Audio) to $0.017/min (GPT-Live Transcribe), TTS from $9 to $50 per 1M characters depending on plan; multimodal turn detection $0.50 per 1,000 requests (Ship/Scale), adaptive interruption $1.20 per 1,000 requests; LiveKit’s calculator example: agent session $0.01 + telephony $0.01 + LLM $0.0014 + STT $0.0075 + TTS $0.0090 + observability $0.01 = $0.0479/min.</dd>
+            <dt>Platform</dt><dd>All plans: 99.99% uptime, end-to-end encryption, dashboard, CLI, noise suppression; team collaboration from Ship; metrics export APIs, RBAC and region pinning from Scale; SSO only on Enterprise; Enterprise adds volume pricing, shared Slack, designated solutions engineer and support SLA; evaluations free through 2027-01-31 then $0.0045/min.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> At 100,000+ participant-minutes a month LiveKit Cloud is far cheaper for plain WebRTC calls ($50 for 150,000 minutes on Ship) than Agora or Daily — but it is a developer platform: voice agents add per-minute LLM/STT/TTS costs on top, HIPAA starts at $500/month Scale and SSO only at Enterprise.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">LiveKit Cloud</span>
+                <a class="cta" href="https://livekit.com/pricing" data-tool="livekit" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — LiveKit Cloud">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="daily" aria-labelledby="card-daily-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--mid">10,000 free participant-minutes/mo · video $0.004/min · audio-only $0.00099/min · no hard cap</span>
+          </div>
+          <h3 id="card-daily-title">Daily — one per-participant rate, HD included, no overage wall; audio-only is a quarter of the price if no video is ever sent</h3>
+          <p class="card-price">$0–$0.004/min <small>10,000 free participant-minutes every month · video and audio $0.004 per participant-minute (volume discounts by sales) · audio-only $0.00099 per participant-minute · cloud video recording $0.01349 per recorded minute (+$0.003/min storage) · RTMP $0.015 · HLS $0.03 · HIPAA + BAA $500/month</small><span class="coupon">Official pricing: daily.co/pricing/video-sdk · checked 2026-12-30 23:10 KST</span></p>
+          <dl class="specs">
+            <dt>Free</dt><dd>10,000 free participant-minutes every month for every customer; HD quality at no extra charge; free developer support (email & Discord, best effort); up to 100,000 simultaneous calls with a card on file; metrics and logs kept 1 day for unpaid users, 3 days with a card.</dd>
+            <dt>Video and audio</dt><dd>$0.004 per participant-minute (participants × minutes); volume discounts by sales; no resolution-based pricing; no hard cap after the free minutes — you keep the same rate and track usage in the dashboard; a spend limit exists only on Pipecat Cloud.</dd>
+            <dt>Audio-only</dt><dd>$0.00099 per participant-minute, applied automatically when a session has no video tracks; if any video track (camera or screenshare) is sent even once, the session bills at the video rate $0.004.</dd>
+            <dt>Recording, streaming, transcription</dt><dd>Cloud video recording $0.01349 per recorded minute plus $0.003/min storage; audio-only recording $0.005 per recorded minute; RTMP live streaming $0.015 per encoded minute; HLS $0.03; realtime transcription $0.0059 per unmuted participant-minute; post-call transcription $0.0043 per recorded minute. Recording is billed per wall-clock recorded minute, not per participant.</dd>
+            <dt>Telephony & add-ons</dt><dd>SIP dial-in/out $0.003–$0.02 (volume dependent); PSTN dial-in/out $0.018–$0.03; phone number $2/month; SIP Refer $0.20 per event; call transfers keep the original call anchored to Daily so minutes keep accruing; Twilio dial billed by the provider. HIPAA + BAA $500/month; Advanced Firewall Control $500/month; Advanced Insights $500/month for 5 seats; Krisp noise cancellation $0.0002 per participant-minute; regional media zones and IP allowlist free.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The simplest bill of the three and the only one with no hard cap after the free minutes; audio-only is $0.00099/min, but one video frame ever turns the whole session into $0.004/min. Costlier than LiveKit Cloud at high WebRTC volume.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Daily</span>
+                <a class="cta" href="https://www.daily.co/pricing/video-sdk/" data-tool="daily" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Daily">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="agora" aria-labelledby="card-agora-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--plain">10,000 free standard minutes/mo · audio $0.99/1,000 · Video HD $3.99/1,000 (1:4) · Starter $45.99/mo</span>
+          </div>
+          <h3 id="card-agora-title">Agora — standard-minute ratios make HD video 4× the audio price, with prepaid packages and top-ups</h3>
+          <p class="card-price">$0–$339.99/mo <small>Free package 10,000 standard minutes/month (overuse = service suspension) · audio $0.99 per 1,000 standard minutes · Video HD $3.99 (1:4), Full HD $8.99 (1:9), 2K $15.99 (1:16), 2K+ $35.99 (1:36) · Starter $45.99/month 50,000 min · Pro $133.99 150,000 · Business $339.99 400,000 · Business Advanced $659.99 800,000 · Business Plus $1,217.99 1.5M · top-ups 25,000 min $23.50, 250,000 $230, 1,000,000 $891</small><span class="coupon">Official pricing: agora.io/en/pricing · RTC rate table: docs.agora.io/en/realtime-media/rtc/reference/pricing · checked 2026-12-30 23:10 KST</span></p>
+          <dl class="specs">
+            <dt>New prepaid model</dt><dd>Since 2025-08-29 new Agora customers are auto-subscribed to the RTC Free package; existing customers before that date keep the legacy billing model unless they switch in the Agora Console. Billing uses “standard minutes” — audio 1:1, Video HD 1:4, Video Full HD 1:9, Video 2K 1:16, Video 2K+ 1:36, broadcast audience audio 1:0.57 ($0.59), audience Video HD 1:2 ($1.99), Full HD 1:4.57 ($4.59), 2K 1:8 ($7.99), 2K+ 1:18 ($17.99). Minutes are per participant.</dd>
+            <dt>Packages</dt><dd>Free: 10,000 standard minutes a month, overuse = service suspension (no overage). Starter $45.99/month (list $49.50, 7% off, 50,000 minutes); Pro $133.99 (list $148.50, 10% off, 150,000); Business $339.99 (list $396.00, 14% off, 400,000); Business Advanced $659.99 (list $792.00, 16% off, 800,000); Business Plus $1,217.99 (list $1,485.00, 18% off, 1,500,000); Enterprise custom (minimum usage required). Overage protection on paid packages bills weekly to your prepaid balance or card.</dd>
+            <dt>Top-ups</dt><dd>25,000 minutes $23.50 (5% discount from the $0.99 standard rate); 250,000 minutes $230.00 (7%); 1,000,000 minutes $891.00 (10%); valid 12 months; cover usage after the monthly package balance, before overage is billed; can be added to any RTC package including Free.</dd>
+            <dt>Other products</dt><dd>Agora Signaling $0.0015 per 1,000 messages (first 1 million free/month); Agora Chat $0.05 per monthly active user (first 500 free); Agora Voice Agents $0.10 per minute (first 300 minutes free); Recording $1.49 per 1,000 audio minutes (billed from the first minute, not covered by the 10,000 free RTC minutes); Media Gateway $0.99, Cloud Transcoding $1.99, Media Push $1.99, Media Pull $1.15 per 1,000 minutes; AI Noise Suppression $0.59 and 3D Spatial Audio $0.99 per 1,000 minutes (first 10,000 free each); Interactive Whiteboard $1.40 (first 10,000 free); Analytics $449/month; Support from $1,200/month billed annually.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> A full real-time platform with transparent standard-minute ratios and prepaid packages — but video calls cost 4–36 standard minutes per minute, the Free package suspends service rather than billing overage, and the “$0.59 per 1,000 minutes” headline on the overview page is the broadcast audience audio rate, not a host video call.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Agora</span>
+                <a class="cta" href="https://www.agora.io/en/pricing/" data-tool="agora" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Agora">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> Which prices and figures are not published — and why are they left out of the tables?</h2>
+      <p class="section-lead">Items that exist but have no public price or figure on the official pricing pages, so they are not included in the comparisons above.</p>
+      <div class="callout" role="note" aria-label="Not published items">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Prices and figures the official pages do not publish</p>
+          <ul class="plain">
+              <li><strong>Agora Enterprise price</strong> — “Custom (minimum usage required), Contact Sales”; no rate card is published (Not disclosed).</li>
+              <li><strong>Agora legacy pricing for pre-2025-08-29 customers</strong> — the page says legacy customers keep the old model and links to a separate legacy pricing page; we did not read legacy per-minute rates for this guide (Not disclosed here).</li>
+              <li><strong>Agora Cloud Proxy price</strong> — “View Cloud Proxy pricing” for end-users behind firewalls; no figure on the RTC pricing page (Not disclosed).</li>
+              <li><strong>Daily volume discount rates</strong> — the page says volume discounts are available “for both video and audio-only” and gives no tiers; only $0.004 / $0.00099 list rates are published (Not disclosed).</li>
+              <li><strong>Daily Enterprise support price</strong> — “Talk to us” for enterprise support packages and SLAs (Not disclosed).</li>
+              <li><strong>Daily transcription provider pass-through prices</strong> — “Transcription powered by Deepgram” with a link; the rate shown is Daily’s $0.0059/$0.0043, Deepgram’s own pricing is separate (Not disclosed here).</li>
+              <li><strong>LiveKit Cloud Enterprise price</strong> — custom with volume pricing, shared Slack, designated solutions engineer and support SLA (Not disclosed).</li>
+              <li><strong>LiveKit Cloud inference model prices beyond the published list</strong> — the pricing page publishes a long per-model table for Build/Ship/Scale, but Enterprise inference discounts are contract-only (Not disclosed).</li>
+              <li><strong>LiveKit Cloud private link surcharge on Enterprise</strong> — $50 per link + $0.10/GB is published for Scale; Enterprise is custom (Not disclosed).</li>
+          </ul>
+          <p>None of these are included in the totals above. “Custom” or “Not disclosed” in the tables means the official page had no figure at check time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What did we verify on these pricing pages, and what remains unconfirmed?</h2>
+      <p class="section-lead">What the numbers in this guide rest on, what we could not confirm, and what can change before you buy.</p>
+      <div class="tldr">
+        <p class="tldr-label">What We Verified · What Remains Unconfirmed · Checked 2026-12-30 23:10 KST (2026-12-30 14:10 UTC)</p>
+        <p class="tldr-answer">
+ We read the official pricing pages of Agora (overview and RTC pricing documentation), Daily (Video SDK pricing) and LiveKit Cloud (pricing and markdown pricing sheet) over HTTP on 2026-12-30. We did not purchase or test any service. 
+        </p>
+        <ul class="tldr-points">
+          <li><strong>When and how we checked</strong> — 2026-12-30, 22:55–23:10 KST (13:55–14:10 UTC): agora.io/en/pricing, agora.io/en/pricing/agora-rtc, docs.agora.io/en/realtime-media/rtc/reference/pricing, daily.co/pricing/video-sdk and livekit.com/pricing (plus its pricing.md sheet) were fetched directly and read.</li>
+          <li><strong>Agora figures</strong> — the standard-minute list (audio $0.99, Video HD $3.99 1:4, Full HD $8.99 1:9, 2K $15.99 1:16, 2K+ $35.99 1:36, audience rates), the free package 10,000 standard minutes with service suspension, the package prices with list prices and discounts, top-up prices and the add-on prices come from the RTC pricing documentation and the pricing overview. The overview’s “$0.59 per 1,000 minutes” headline is the audience audio rate; both figures are shown.</li>
+          <li><strong>Daily figures</strong> — the $0.004 participant-minute video/audio rate, $0.00099 audio-only rate and its no-video-track condition, the 10,000 free participant-minutes, no-hard-cap statement, recording/streaming/telephony/transcription rates and add-on prices come from daily.co/pricing/video-sdk.</li>
+          <li><strong>LiveKit Cloud figures</strong> — Build/Ship/Scale prices and every included allowance and overage rate come from livekit.com/pricing’s feature matrix (also served as a plain-text pricing sheet); per-model inference rates come from the same page’s inference model table; the $0.0479/min calculator example is LiveKit’s own.</li>
+          <li><strong>Not confirmed</strong> — Agora Enterprise and Cloud Proxy prices, legacy customer rates; Daily volume-discount tiers and enterprise support prices; LiveKit Enterprise pricing and inference discounts. Prices and terms can change at any time.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before you commit to a real-time video or voice SDK?</h2>
+      <p class="section-lead">Five checks that prevent the usual standard-minute, video-track, overage, inference-credit and compliance-add-on surprises before you sign.</p>
+      <ol class="steps">
+        <li><strong>Convert your calls into each vendor’s minute.</strong> Agora: participant minutes × ratio (audio 1, Video HD 4, Full HD 9, 2K 16, 2K+ 36). Daily: participants × minutes at $0.004 (or $0.00099 audio-only if no video track ever). LiveKit Cloud: WebRTC participant-minutes inside the plan, then $0.0005 (Ship) or $0.0004 (Scale), plus agent session minutes at $0.01/min above the plan.</li>
+        <li><strong>Price the same month three ways (our arithmetic at list prices).</strong> 120,000 participant-minutes of HD video: Agora 480,000 standard minutes = Business $339.99 (400,000) + 80,000 × $0.99/1,000 = $419.19; Daily 110,000 × $0.004 = $440; LiveKit Cloud Ship $50 covers 150,000 WebRTC minutes. Audio-only 120,000 participant-minutes: Agora Starter $45.99 + 70,000 × $0.99/1,000 = $115.29; Daily 110,000 × $0.00099 = $108.90; LiveKit Cloud Ship $50.</li>
+        <li><strong>Check what happens when the free minutes run out.</strong> Agora Free suspends service after 10,000 standard minutes (no overage). Daily keeps billing automatically at $0.004 per participant-minute with no hard cap. LiveKit Build stops at its included limits — upgrade to Ship ($50/month starting at) to continue.</li>
+        <li><strong>Check whether you send video at all.</strong> On Daily one video track ever flips the whole session from $0.00099 to $0.004 per participant-minute. On Agora any video raises the standard-minute ratio to 4–36. On LiveKit WebRTC minutes are the same regardless of video, but downstream data is capped (50 GB Build, 250 GB Ship, 3 TB Scale) with $0.12/GB or $0.10/GB overage.</li>
+        <li><strong>Check the compliance and AI costs before you sign.</strong> HIPAA: Daily +$500/month; LiveKit only from Scale ($500/month starting at); Agora Enterprise. SSO: LiveKit Enterprise only. AI voice agents: LiveKit’s included inference credits are $2.50–$50 and LLM/STT/TTS are billed per model; Agora Voice Agents $0.10/min (first 300 minutes free); Daily transcription $0.0059 per unmuted participant-minute.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions (FAQ)</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Agora RTC cost?</span></h3>
+          <p>Agora RTC gives 10,000 standard minutes a month free (service suspends on overuse). Standard-minute list prices per 1,000: audio $0.99, Video HD $3.99 (4 standard minutes), Full HD $8.99 (9), 2K $15.99 (16), 2K+ $35.99 (36). Packages: Starter $45.99/month for 50,000 minutes, Pro $133.99 for 150,000, Business $339.99 for 400,000, Business Advanced $659.99 for 800,000, Business Plus $1,217.99 for 1.5 million; top-ups 25,000 minutes $23.50, 250,000 $230, 1,000,000 $891.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Daily cost?</span></h3>
+          <p>Daily gives 10,000 free participant-minutes every month. After that, video and audio calls cost $0.004 per participant-minute, and audio-only calls cost $0.00099 per participant-minute when a session has no video tracks at all. There is no hard cap — calls keep running and you are billed. Cloud video recording is $0.01349 per recorded minute plus $0.003/min storage; HIPAA + BAA is a $500/month add-on.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does LiveKit Cloud cost?</span></h3>
+          <p>LiveKit Cloud Build is $0 with 5,000 WebRTC minutes, 100 concurrent connections and 1,000 agent session minutes. Ship starts at $50/month with 150,000 WebRTC minutes (then $0.0005/min), 1,000 concurrent connections, 5,000 agent session minutes (then $0.01/min) and 250 GB downstream. Scale starts at $500/month with 1.5 million WebRTC minutes, 5,000 concurrent connections, 50,000 agent session minutes and HIPAA. Enterprise is custom.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How many minutes does a 1:1 video call use?</span></h3>
+          <p>Every vendor counts each participant separately. A 10-minute 1:1 call is 20 participant-minutes: on Daily that is $0.08 (video) or $0.0198 (audio-only); on LiveKit Cloud it is 20 WebRTC minutes; on Agora an HD video call uses 4 standard minutes per participant per minute, so 80 standard minutes ($0.3192 at the $3.99 per 1,000 video rate, or $0.0792 at the audio standard rate).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is the cheapest option for 120,000 participant-minutes of HD video a month?</span></h3>
+          <p>At list prices checked 2026-12-30: LiveKit Cloud Ship $50/month includes 150,000 WebRTC minutes. Daily costs $440 (10,000 free + 110,000 × $0.004). Agora costs $419.19 (480,000 standard minutes: Business $339.99 for 400,000 + 80,000 overage × $0.99 per 1,000). For audio-only 120,000 participant-minutes: Daily $108.90, Agora $115.29 (Starter $45.99 + 70,000 overage), LiveKit Cloud Ship $50.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Why is Agora’s pricing page showing $0.59 per 1,000 minutes?</span></h3>
+          <p>That is the Broadcast Streaming Audience Audio rate (0.57 standard minutes per audio minute) on Agora’s pricing overview. The standard (host) audio minute is $0.99 per 1,000 standard minutes, and video consumes multiple standard minutes: Video HD 4, Full HD 9, 2K 16, 2K+ 36. Agora bills minutes per participant.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does Daily really have no cap after the free minutes?</span></h3>
+          <p>Correct. Daily says: “Daily Video is pay-as-you-go, so after your 10,000 free participant minutes for the month, there is no hard cap that stops your calls.” A spend limit exists only on Pipecat Cloud (Settings → Billing → Spend limit), not on Daily Video.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is LiveKit Cloud’s $50 plan enough for a production video app?</span></h3>
+          <p>Ship includes 150,000 WebRTC participant-minutes a month, 1,000 concurrent connections, 250 GB downstream data, 5,000 agent session minutes and email support. Above that: WebRTC $0.0005/min, agent sessions $0.01/min, downstream $0.12/GB. HIPAA is not included on Ship — it starts on Scale ($500/month), and SSO only on Enterprise.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Every official page we read for this guide, checked 2026-12-30 23:10 KST (14:10 UTC). Prices and terms can change.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Agora — Pricing overview</span></h3>
+          <p>Pricing page: <a href="https://www.agora.io/en/pricing/" rel="noopener">https://www.agora.io/en/pricing/</a> (Agora RTC “$0.59 per 1,000 minutes” headline (audience audio rate), first 10,000 combined RTC minutes free every month; Signaling $0.0015/1,000 messages first 1M free; Chat $0.05/MAU first 500 free; Voice Agents $0.10/min first 300 min free; Recording $1.49/1,000 audio minutes; AI Noise Suppression $0.59, 3D Spatial Audio $0.99 first 10,000 free; Whiteboard $1.40; Analytics $449/mo; Support from $1,200/mo billed annually; top-ups 25,000 $23.50, 250,000 $230, 1,000,000 $891; checked 2026-12-30 23:10 KST)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Agora — RTC pricing documentation</span></h3>
+          <p>Pricing reference: <a href="https://docs.agora.io/en/realtime-media/rtc/reference/pricing" rel="noopener">https://docs.agora.io/en/realtime-media/rtc/reference/pricing</a> (updated 2026-08-11; new prepaid model from 2025-08-29; standard minutes: audio 1:1 $0.99, Video HD 1:4 $3.99, Full HD 1:9 $8.99, 2K 1:16 $15.99, 2K+ 1:36 $35.99, audience audio 1:0.57 $0.59, audience Video HD 1:2 $1.99, Full HD 1:4.57 $4.59, 2K 1:8 $7.99, 2K+ 1:18 $17.99; Free 10,000 standard minutes/month overuse = service suspension; Starter $45.99 list $49.50 50,000 min; Pro $133.99 list $148.50 150,000; Business $339.99 list $396 400,000; Business Advanced $659.99 list $792 800,000; Business Plus $1,217.99 list $1,485 1,500,000; Enterprise custom; checked 2026-12-30 23:10 KST)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Daily — Video SDK pricing</span></h3>
+          <p>Pricing page: <a href="https://www.daily.co/pricing/video-sdk/" rel="noopener">https://www.daily.co/pricing/video-sdk/</a> (10,000 free participant-minutes/month; video and audio $0.004 per participant-minute; audio-only $0.00099 when no video tracks; no hard cap; cloud video recording $0.01349/recorded min + $0.003/min storage; audio-only recording $0.005; RTMP $0.015; HLS $0.03; realtime transcription $0.0059/unmuted participant-minute; post-call $0.0043; SIP $0.003–$0.02; PSTN $0.018–$0.03; number $2/mo; SIP Refer $0.20; HIPAA + BAA $500/mo; Advanced Firewall $500/mo; Advanced Insights $500/mo for 5 seats; Krisp $0.0002/participant-minute; checked 2026-12-30 23:10 KST)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>LiveKit Cloud — Pricing</span></h3>
+          <p>Pricing page: <a href="https://livekit.com/pricing" rel="noopener">https://livekit.com/pricing</a> (plain-text sheet: <a href="https://livekit.com/pricing.md" rel="noopener">https://livekit.com/pricing.md</a>; Build $0: 5,000 WebRTC min, 100 concurrent, 1,000 agent session min, 5 concurrent agents, 50 GB, $2.50 inference credits; Ship $50/mo starting at: 150,000 WebRTC min then $0.0005/min, 1,000 concurrent, 5,000 agent session min then $0.01/min, 250 GB then $0.12/GB, $5 inference credits; Scale $500/mo starting at: 1.5M WebRTC min then $0.0004/min, 5,000 concurrent, 50,000 agent session min, up to 600 concurrent agents, 3 TB then $0.10/GB, $50 inference credits, HIPAA; Enterprise custom; 99.99% uptime; checked 2026-12-30 23:10 KST)</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate or sponsored links on this page. Every outbound link goes directly to the provider's official pricing page or documentation; we earn no commission. We did not buy or test any plan, and the figures are the providers' published list prices in USD before tax.</p>
+      </div>
+      <p class="fineprint">
+Free minutes, per-minute rates, standard-minute ratios, package prices and add-on fees are as listed on 2026-12-30 23:10 KST (14:10 UTC) on the official Agora, Daily and LiveKit Cloud pages in USD, before taxes unless the vendor states otherwise, and can change at any time. Figures marked “calculated” are our own arithmetic and rounded. “Custom” or “Not disclosed” items were absent from the official pages at check time, and we did not purchase or test any service. No affiliate links: every outbound link goes directly to the official page.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All comparison guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

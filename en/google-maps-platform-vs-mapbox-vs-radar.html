@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Travelpayouts Drive (site ownership verification) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Maps Platform vs Mapbox vs Radar 2027: Map Load, Geocoding and Routing API Pricing Traps</title>
+  <meta name="description" content="Checked 2026-12-30 23:10 KST in USD on mapsplatform.google.com/pricing, developers.google.com/maps/billing-and-pricing/pricing, mapbox.com/pricing and radar.com/pricing: Google Maps Platform pay-as-you-go gives 10,000 free calls per Essentials SKU (5,000 Pro, 1,000 Enterprise) a month — Dynamic Maps then $7.00 per 1,000, Geocoding $5.00 per 1,000, Routes Essentials $5.00, Places Pro up to $32.00 — plus subscriptions Starter $100, Essentials $275, Pro $1,200 a month; Mapbox gives 50,000 free GL JS map loads (then $5.00/1,000), 100,000 free Temporary Geocoding (then $0.75/1,000; Permanent Geocoding has no free tier, $5.00/1,000) and 100,000 free Directions/Matrix calls; Radar has no free tier and quotes annual contracts from $0.50 per 1,000 Core Maps calls and $2.00 per 1,000 Premium Maps calls.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/google-maps-platform-vs-mapbox-vs-radar.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/google-maps-platform-vs-mapbox-vs-radar.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/google-maps-platform-vs-mapbox-vs-radar.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/google-maps-platform-vs-mapbox-vs-radar.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/google-maps-platform-vs-mapbox-vs-radar.html">
+  <meta property="og:title" content="Google Maps Platform vs Mapbox vs Radar 2027: Free Caps, Geocoding and Routing Traps">
+  <meta property="og:description" content="Google: 10,000 free per Essentials SKU a month, Dynamic Maps $7.00/1,000, Geocoding $5.00/1,000, subscriptions $100/$275/$1,200 a month. Mapbox: 50,000 free map loads, 100,000 free temporary geocodes, permanent geocoding $5.00/1,000 with no free tier. Radar: no free tier, Core Maps from $0.50/1,000 on annual contracts. Checked 2026-12-30, USD.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/google-maps-platform-vs-mapbox-vs-radar.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Google Maps Platform vs Mapbox vs Radar 2027 — maps, geocoding and routing API pricing traps, checked 2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Maps Platform vs Mapbox vs Radar 2027: Free Caps, Geocoding and Routing Traps">
+  <meta name="twitter:description" content="Google Maps Platform: 10K free per Essentials SKU, Dynamic Maps $7/1,000, Geocoding $5/1,000, subscriptions $100/$275/$1,200/mo · Mapbox: 50K free map loads, 100K free temporary geocodes, permanent geocoding $5/1,000 · Radar: no free tier, from $0.50/1,000 · Checked 2026-12-30, USD.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/google-maps-platform-vs-mapbox-vs-radar.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Google Maps Platform vs Mapbox vs Radar 2027: Map Load, Geocoding and Routing API Pricing Traps",
+  "url": "https://a2alabs.dev/en/google-maps-platform-vs-mapbox-vs-radar.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2026-12-30 23:10 KST in USD on mapsplatform.google.com/pricing, developers.google.com/maps/billing-and-pricing/pricing, mapbox.com/pricing and radar.com/pricing: Google Maps Platform pay-as-you-go gives 10,000 free calls per Essentials SKU (5,000 Pro, 1,000 Enterprise) a month — Dynamic Maps then $7.00 per 1,000, Geocoding $5.00 per 1,000, Routes Essentials $5.00, Places Pro up to $32.00 — plus subscriptions Starter $100, Essentials $275, Pro $1,200 a month; Mapbox gives 50,000 free GL JS map loads (then $5.00/1,000), 100,000 free Temporary Geocoding (then $0.75/1,000; Permanent Geocoding has no free tier, $5.00/1,000) and 100,000 free Directions/Matrix calls; Radar has no free tier and quotes annual contracts from $0.50 per 1,000 Core Maps calls and $2.00 per 1,000 Premium Maps calls.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Google Maps Platform — pay-as-you-go with 10,000 free calls per Essentials SKU a month (5,000 Pro, 1,000 Enterprise); Dynamic Maps $7.00 per 1,000; Geocoding $5.00 per 1,000; Routes Essentials $5.00; Pro SKUs $10–$32 per 1,000; subscriptions $100/$275/$1,200 a month",
+      "description": "Google Maps Platform pricing checked 2026-12-30 on mapsplatform.google.com/pricing and developers.google.com/maps/billing-and-pricing/pricing: pay-as-you-go per SKU with free monthly caps of 10,000 events per Essentials SKU, 5,000 per Pro SKU and 1,000 per Enterprise SKU (the USD $200 monthly credit was replaced on 2025-03-01); Dynamic Maps $7.00/$5.60/$4.20/$2.10/$0.53 per 1,000; Geocoding $5.00/$4.00/$3.00/$1.50/$0.38; Routes Compute Routes Essentials $5.00, Pro $10.00, Enterprise $15.00 per 1,000; Autocomplete $2.83; Place Details Essentials $5.00, Pro $17.00; Text Search Pro $32.00; Nearby Search Pro $32.00; Address Validation Pro $17.00; Static Maps $2.00; Map Tiles 2D $0.60 (100,000 free); Maps SDK for Android/iOS, Embed unlimited free; subscriptions Starter $100/month (50,000 calls), Essentials $275/month (100,000 calls), Pro $1,200/month (250,000 calls), extra usage billed as pay-as-you-go; new customers $300 trial credit; Maps Demo Key for free prototyping.",
+      "url": "https://mapsplatform.google.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Mapbox — 50,000 free GL JS map loads then $5.00/1,000; 100,000 free Temporary Geocoding then $0.75/1,000; Permanent Geocoding $5.00/1,000 with no free tier; Directions/Matrix/Isochrone 100,000 free then $2.00/1,000",
+      "description": "Mapbox pricing checked 2026-12-30 on mapbox.com/pricing: GL JS map loads 50,000 free then $5.00/$4.00/$3.00/$2.50 per 1,000; GL JS Map Seats 3 MAU free then $4.00/$3.20/$2.40 per seat; mobile SDKs 25,000 MAU free then $4.00/$3.20/$2.40 per 1,000; Static Images 50,000 free then $1.00/$0.80/$0.60 per 1,000; Temporary Geocoding 100,000 free then $0.75/$0.60/$0.45 per 1,000 (cannot be stored or cached); Permanent Geocoding no free tier, $5.00/$4.00 per 1,000; Address Autofill 1,000 free sessions then $12.50/$10.00/$7.50 per 1,000; Directions, Map Matching, Optimization, Matrix (per element) and Isochrone 100,000 free then $2.00/$1.60/$1.20 per 1,000; Search Box 500 free sessions then $3.00 per 1,000 (introductory preview pricing) and 50,000 free requests then $1.00 per 1,000; Geofencing 25,000 MAU free then $2.00 per 1,000; Vector Tiles 200,000 free then $0.25; Support Individual $50/month, Business 10% of monthly spend ($500/month minimum); Commercial Application License required for vehicle/B2B/real-estate production use by quote.",
+      "url": "https://www.mapbox.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Radar — no free tier; annual contracts from $0.50 per 1,000 Core Maps calls and $2.00 per 1,000 Premium Maps calls; geofencing from $0.02 per MTU; fraud/location verification from $0.04 per MTU",
+      "description": "Radar pricing checked 2026-12-30 on radar.com/pricing: no free tier, every plan starts with a quote and annual agreement (yearly volume commitment allotted monthly, usage billed at contracted per-unit rates; technical validation period available before committing); Core Maps from $0.50 per 1,000 API calls (forward/reverse/IP geocoding, address autocomplete, static maps, distance, directions, matrix); Premium Maps from $2.00 per 1,000 API calls (address validation, places search, route matching, route optimization, satellite maps); geofencing and location tracking SDKs from $0.02 per monthly tracked user; fraud prevention and location verification from $0.04 per MTU or $2.00 per 1,000 API calls; geo-compliance for gaming and predictions from $0.04 per MTU; Matrix billed per element; volume discounts negotiated, not automatic.",
+      "url": "https://radar.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/google-maps-platform-vs-mapbox-vs-radar.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Google Maps Platform cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google Maps Platform is pay-as-you-go per SKU with 10,000 free calls a month on each Essentials SKU, 5,000 on Pro SKUs and 1,000 on Enterprise SKUs. After that, Geocoding costs $5.00 per 1,000, Dynamic Maps (Maps JavaScript API) $7.00 per 1,000, Routes Compute Routes Essentials $5.00 per 1,000, Autocomplete $2.83 per 1,000, and Pro SKUs like Place Details Pro $17.00 or Text Search Pro $32.00 per 1,000. Subscriptions are $100 (Starter, 50,000 calls), $275 (Essentials, 100,000 calls) and $1,200 (Pro, 250,000 calls) a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Mapbox cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mapbox gives 50,000 free GL JS map loads a month, then $5.00 per 1,000; 100,000 free Temporary Geocoding requests, then $0.75 per 1,000; 100,000 free Directions, Matrix and Isochrone requests, then $2.00 per 1,000; and 25,000 free mobile SDK monthly active users, then $4.00 per 1,000. Permanent Geocoding has no free tier and costs $5.00 per 1,000."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Radar cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Radar has no free tier. Its annual contracts start at $0.50 per 1,000 API calls for Core Maps (geocoding, autocomplete, static maps, distance, directions, matrix) and $2.00 per 1,000 for Premium Maps (address validation, places search, route matching, route optimization, satellite maps); geofencing starts at $0.02 per monthly tracked user and fraud or location verification at $0.04 per MTU. Final rates and volume discounts are quoted by sales."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Google Maps Platform’s free calls still a $200 monthly credit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Google says that starting March 1, 2025 it replaced the USD $200 monthly credit with free monthly calls per SKU across Essentials, Pro and Enterprise: 10,000 free calls per Essentials SKU, 5,000 per Pro SKU and 1,000 per Enterprise SKU each month. New customers also get a $300 trial credit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I store Mapbox geocoding results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not with the free Temporary Geocoding API — Mapbox says its results are for temporary use only and cannot be stored or cached. Storing results requires Permanent Geocoding (permanent=true), which has no free tier and costs $5.00 per 1,000 requests for the first 500,000 and $4.00 per 1,000 from 500,001 to 1,000,000."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheaper for 100,000 geocoding requests a month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At list prices checked 2026-12-30: Mapbox Temporary Geocoding is $0 (within its 100,000 free monthly allowance) and Mapbox Permanent Geocoding is $500 (100,000 × $5.00 per 1,000). Google Geocoding is $450 (10,000 free + 90,000 × $5.00 per 1,000). Radar Core Maps is $50 at its $0.50 per 1,000 starting rate on an annual contract. For 500,000 requests: Google $2,050, Mapbox temporary $300, Mapbox permanent $2,500, Radar $250 at the starting rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a 100,000-load web map cost per month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google Maps Platform Dynamic Maps: 10,000 free + 90,000 × $7.00 per 1,000 = $630. Mapbox GL JS: 50,000 free + 50,000 × $5.00 per 1,000 = $250. Radar does not publish a map-load price (Not disclosed). If you also make 100,000 geocoding requests, add Google $450, Mapbox $0 (temporary, within 100,000 free) or $500 (permanent), and Radar $50 at the starting rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Radar contracts have volume discounts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, but not automatically. Radar says its per-unit rates step down significantly as volume grows, but “discounts aren’t applied automatically” — its team sets your rate based on actual usage, so you must contact sales for a quote."
+      }
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Google Maps Platform vs Mapbox vs Radar: Maps, Geocoding and Routing API Pricing Compared",
+      "item": "https://a2alabs.dev/en/google-maps-platform-vs-mapbox-vs-radar.html"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Google Maps Platform vs Mapbox vs Radar 2027: Map Load, Geocoding and Routing API Pricing Traps",
+  "description": "Checked 2026-12-30 23:10 KST in USD on mapsplatform.google.com/pricing, developers.google.com/maps/billing-and-pricing/pricing, mapbox.com/pricing and radar.com/pricing: Google Maps Platform pay-as-you-go gives 10,000 free calls per Essentials SKU (5,000 Pro, 1,000 Enterprise) a month — Dynamic Maps then $7.00 per 1,000, Geocoding $5.00 per 1,000, Routes Essentials $5.00, Places Pro up to $32.00 — plus subscriptions Starter $100, Essentials $275, Pro $1,200 a month; Mapbox gives 50,000 free GL JS map loads (then $5.00/1,000), 100,000 free Temporary Geocoding (then $0.75/1,000; Permanent Geocoding has no free tier, $5.00/1,000) and 100,000 free Directions/Matrix calls; Radar has no free tier and quotes annual contracts from $0.50 per 1,000 Core Maps calls and $2.00 per 1,000 Premium Maps calls.",
+  "url": "https://a2alabs.dev/en/google-maps-platform-vs-mapbox-vs-radar.html",
+  "image": "https://a2alabs.dev/en/og/google-maps-platform-vs-mapbox-vs-radar.png",
+  "inLanguage": "en",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+
+<style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+</style>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2026-12-30 23:10 KST · USD</li>
+      <li>Maps · geocoding · routing API · 3 services · per 1,000 calls, free caps, annual contracts</li>
+      <li>Google Maps Platform · Mapbox · Radar</li>
+    </ul>
+    <h1>
+      Google Maps Platform vs Mapbox vs Radar 2027: What Map Loads, Geocoding and Routes Really Cost per 1,000 Calls
+      <span class="h1-sub">Why Google gives 10,000 free calls per SKU instead of a $200 credit, why Mapbox’s 100,000 free geocodes stop the moment you store the result, and why Radar’s low $0.50 rate starts with an annual contract and no free tier</span>
+    </h1>
+    <p class="lede">
+      <p>Building an app that shows a map, geocodes addresses and computes routes in 2027? We opened the official pricing pages of <strong>Google Maps Platform, Mapbox and Radar</strong> in USD on 2026-12-30 and read how each one meters usage — map loads, geocoding requests, route calls, monthly active users and free caps — line by line.</p>      <p>The headline: <strong>Google Maps Platform</strong> charges pay-as-you-go per SKU with <strong>10,000 free calls a month on each Essentials SKU</strong> (5,000 Pro, 1,000 Enterprise) — <strong>Dynamic Maps $7.00 per 1,000</strong> after that, <strong>Geocoding $5.00 per 1,000</strong>, <strong>Routes Essentials $5.00 per 1,000</strong> — and sells fixed subscriptions at <strong>$100 (Starter), $275 (Essentials) and $1,200 (Pro) a month</strong>. <strong>Mapbox</strong> gives <strong>50,000 free map loads</strong> a month (then $5.00 per 1,000), <strong>100,000 free Temporary Geocoding requests</strong> (then $0.75 per 1,000), and <strong>100,000 free Directions, Matrix and Isochrone calls</strong> — but <strong>Permanent Geocoding has no free tier and costs $5.00 per 1,000</strong>. <strong>Radar</strong> has <strong>no free tier at all</strong>: plans are annual agreements quoted <strong>from $0.50 per 1,000 Core Maps calls</strong> and <strong>$2.00 per 1,000 Premium Maps calls</strong>.</p>
+    </p>
+    <ul class="meta-row" aria-label="Basis">
+      <li><strong>Checked</strong><time datetime="2026-12-30T23:10+09:00">2026-12-30 23:10 KST</time> (2026-12-30 14:10 UTC)</li>
+      <li><strong>Basis</strong>Marketplace app · 100,000 web map loads and 100,000 geocodes a month · routes and autocomplete</li>
+      <li><strong>Currency</strong>USD list price · before taxes</li>
+      <li><strong>Plans</strong>Google Maps Platform · Mapbox · Radar</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2026-12-30 23:10 KST · USD · maps, geocoding & routing API · per 1,000 calls, free caps, annual contracts · Sources: mapsplatform.google.com, developers.google.com, mapbox.com, radar.com · official pricing pages · Prices may change</p>
+        <p>Disclosure: No affiliate or sponsored links on this page. Every outbound link goes directly to the provider's official pricing page or documentation; we earn no commission. We did not buy or test any plan, and the figures are the providers' published list prices in USD before tax.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which maps API is actually cheaper for 100,000 map loads and geocodes a month in 2027? — Quick Answer</h2>
+      <p class="section-lead">Start with how you count: map loads on the web, geocoding requests (and whether you store the result), route calls, or monthly tracked users. Each vendor meters a different unit and gives a different free cap.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by situation">
+        <p class="qa-label">QUICK ANSWER · GOOGLE MAPS PLATFORM VS MAPBOX VS RADAR · CHECKED 2026-12-30 23:10 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by workload: map loads, geocoding, routing or location tracking (USD list price, checked 2026-12-30 23:10 KST)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">A web app with an interactive map and address geocoding</th>
+                <td><strong>Mapbox — GL JS + Temporary Geocoding</strong><br>50,000 loads + 100,000 geocodes free</td>
+                <td><span class="price-main">$0 → $5.00/1,000</span></td>
+                <td>50,000 GL JS map loads a month free, then $5.00 per 1,000 (100,001–200,000 $4.00); 100,000 Temporary Geocoding requests free, then $0.75 per 1,000; each map load includes unlimited vector and raster tile requests</td>
+                <td class="qa-trap">The 100,000 free geocodes are Temporary only — results “cannot be stored or cached”; storing them needs Permanent Geocoding at $5.00 per 1,000 with no free tier</td>
+              </tr>
+              <tr>
+                <th scope="row">You want one vendor for maps, places, routes, geocoding and weather with a big free allowance per product</th>
+                <td><strong>Google Maps Platform — pay-as-you-go</strong><br>10,000 free per Essentials SKU</td>
+                <td><span class="price-main">$0 → $5.00/1,000</span></td>
+                <td>10,000 free calls a month on every Essentials SKU (Geocoding, Dynamic Maps, Routes Essentials, Place Details Essentials, Autocomplete…), 5,000 on Pro SKUs, 1,000 on Enterprise; Geocoding and Routes Essentials $5.00 per 1,000 after that; Dynamic Maps $7.00 per 1,000</td>
+                <td class="qa-trap">Free caps are per SKU, not a shared credit — and Pro/Enterprise SKUs (Place Details Pro $17, Text Search Pro $32, Nearby Search Pro $32 per 1,000) have only 5,000 or 1,000 free calls; the old $200 monthly credit was retired on 2025-03-01</td>
+              </tr>
+              <tr>
+                <th scope="row">You route 100,000+ addresses or compute matrices every month</th>
+                <td><strong>Mapbox — Directions / Matrix / Isochrone</strong><br>100,000 free calls</td>
+                <td><span class="price-main">$0 → $2.00/1,000</span></td>
+                <td>Directions API, Matrix API, Map Matching, Optimization and Isochrone each give 100,000 free requests a month; 100,001–500,000 $2.00 per 1,000, then $1.60, $1.20; Matrix is billed per element</td>
+                <td class="qa-trap">Google’s Routes: Compute Routes Pro has only 5,000 free a month and costs $10.00 per 1,000 (Enterprise $15.00 with 1,000 free); on Google the free 10,000 is Routes Essentials only</td>
+              </tr>
+              <tr>
+                <th scope="row">Pure API calls at high volume, and you can sign an annual contract</th>
+                <td><strong>Radar — Core Maps</strong><br>from $0.50 per 1,000 API calls</td>
+                <td><span class="price-main">$0.50+/1,000</span></td>
+                <td>Core Maps from $0.50 per 1,000 API calls: forward geocoding, reverse geocoding, IP geocoding, address autocomplete, static maps, distance, directions and matrix; Premium Maps (address validation, places search, route matching, route optimization, satellite maps) from $2.00 per 1,000; Matrix billed per element</td>
+                <td class="qa-trap">No free tier at all — every plan is an annual agreement quoted from your expected usage; volume discounts are negotiated and “aren’t applied automatically”; only a technical validation period before you commit</td>
+              </tr>
+              <tr>
+                <th scope="row">You track users with geofencing and location verification, not just maps</th>
+                <td><strong>Radar — geofencing & location SDKs</strong><br>from $0.02 per MTU</td>
+                <td><span class="price-main">$0.02–$0.04/MTU</span></td>
+                <td>Geofencing and location tracking SDKs from $0.02 per monthly tracked user (MTU); location verification and fraud prevention from $0.04 per MTU or $2.00 per 1,000 API calls; geo-compliance for gaming from $0.04 per MTU; one MTU = one unique user tracked at least once in a calendar month, checked once or many times</td>
+                <td class="qa-trap">MTU pricing is quote-only per contract and the $0.02–$0.04 figures are “starting at” rates; a single user verified many times still costs one MTU, but you cannot get a published list price without sales</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note"><strong>How to read this:</strong> Google prices per SKU per 1,000 events, Mapbox per 1,000 map loads, requests, sessions or MAU, and Radar per 1,000 API calls or per monthly tracked user (MTU). <strong>Not disclosed</strong> marks a figure the official page did not publish at check time. <strong>Verification:</strong> we did not buy or test any plan; figures are the providers' published USD list prices, before taxes unless stated. <strong>Links:</strong> all outbound links are direct official links — no affiliate links, no commission.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR · The answer first</p>
+        <p class="tldr-answer">
+
+Checked 2026-12-30 23:10 KST in USD on mapsplatform.google.com/pricing, developers.google.com/maps/billing-and-pricing/pricing, mapbox.com/pricing and radar.com/pricing: <strong>Google Maps Platform</strong> is pay-as-you-go per SKU with 10,000 free calls a month on each Essentials SKU (5,000 Pro, 1,000 Enterprise) — Dynamic Maps $7.00 per 1,000, Geocoding $5.00 per 1,000, Routes Essentials $5.00 per 1,000, Autocomplete $2.83 per 1,000, Place Details Pro $17.00, Text Search Pro $32.00 — plus subscriptions at $100/month (Starter, 50,000 calls), $275/month (Essentials, 100,000 calls) and $1,200/month (Pro, 250,000 calls). <strong>Mapbox</strong> gives 50,000 free GL JS map loads (then $5.00 per 1,000), 100,000 free Temporary Geocoding (then $0.75 per 1,000; Permanent Geocoding $5.00 per 1,000 with no free tier), 100,000 free Directions/Matrix calls (then $2.00 per 1,000) and 500 free Search Box sessions (then $3.00 per 1,000). <strong>Radar</strong> has no free tier: annual contracts start at $0.50 per 1,000 Core Maps calls and $2.00 per 1,000 Premium Maps calls; geofencing from $0.02 per MTU.
+        
+        </p>
+        <ul class="tldr-points">
+          <li><strong>Google Maps Platform:</strong> pay-as-you-go per SKU, monthly free caps of 10,000 per Essentials SKU, 5,000 per Pro SKU and 1,000 per Enterprise SKU (replaced the $200 monthly credit on 2025-03-01); volume tiers apply per SKU across all projects on the billing account (e.g. Dynamic Maps $7.00 → $5.60 → $4.20 → $2.10 → $0.53 per 1,000; Geocoding $5.00 → $4.00 → $3.00 → $1.50 → $0.38). Maps SDKs (Android/iOS), Embed and Places IDs-only calls have an unlimited free cap; Map Tiles API 2D has 100,000 free.</li>
+          <li><strong>Google subscriptions:</strong> Starter $100/month (50,000 monthly calls, Dynamic Maps + Geocoding), Essentials $275/month (100,000 calls, most popular products across Maps, Routes, Places and Environment), Pro $1,200/month (250,000 calls); change or cancel anytime with prorated billing; usage above the plan is billed as pay-as-you-go; new customers get a $300 trial credit; the page claims savings of up to $180 / $625 / $5,000 vs pay-as-you-go respectively.</li>
+          <li><strong>Mapbox:</strong> pay-as-you-go with automatic volume discounts and extra discounts for annual commitments — GL JS map loads 50,000 free then $5.00 per 1,000; GL JS map seats 3 free then $4.00 per seat (4–125); mobile SDKs 25,000 MAU free then $4.00 per 1,000; Static Images 50,000 free then $1.00 per 1,000; Temporary Geocoding 100,000 free then $0.75 per 1,000; Permanent Geocoding no free tier, $5.00 per 1,000; Directions/Matrix/Isochrone 100,000 free then $2.00 per 1,000; Search Box sessions 500 free then $3.00 per 1,000; Vector Tiles 200,000 free then $0.25 per 1,000.</li>
+          <li><strong>Radar:</strong> no free tier; annual agreements with a yearly volume commitment allotted monthly; Core Maps from $0.50 per 1,000 API calls; Premium Maps from $2.00 per 1,000 API calls; geofencing and location tracking SDKs from $0.02 per MTU; fraud prevention and location verification from $0.04 per MTU or $2.00 per 1,000 API calls; geo-compliance from $0.04 per MTU; Matrix billed per element; volume discounts negotiated, not automatic.</li>
+          <li><strong>Same workload, three bills (our arithmetic at list prices):</strong> 100,000 web map loads + 100,000 temporary geocodes a month — Google $1,080 (Dynamic Maps $630 + Geocoding $450) vs Mapbox $250 (50,000 free loads, then 50,000 × $5.00/1,000; geocodes all within the 100,000 free cap) vs Radar $50 for the geocodes at the $0.50 starting rate (map-load pricing Not disclosed). 500,000 geocoding requests — Google $2,050, Mapbox temporary $300, Mapbox permanent $2,500, Radar $250 at the starting rate.</li>
+          <li><strong>The storage trap:</strong> Mapbox Temporary Geocoding results “cannot be stored or cached” — Permanent Geocoding (permanent=true) has no free tier and starts at $5.00 per 1,000, the same headline rate as Google’s Geocoding after its 10,000 free calls.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag pick-tag tag--accent">Widest product set · fixed subscriptions from $100/month</span>
+          <h3>Google Maps Platform</h3>
+          <p class="pick-price">$0 <small>10,000 free calls per Essentials SKU/month · Geocoding $5.00/1,000 · Dynamic Maps $7.00/1,000 · Subscriptions $100 / $275 / $1,200 a month</small></p>
+          <p>The broadest catalogue of map, places, route and environment SKUs, with a generous per-SKU free cap and three fixed-price subscriptions — but Pro SKUs cost $17–$32 per 1,000 with only 5,000 free.</p>
+          <a class="pick-link" href="#googlemaps">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag pick-tag">Biggest free tiers · 50,000 map loads and 100,000 geocodes/month</span>
+          <h3>Mapbox</h3>
+          <p class="pick-price">$0 <small>GL JS 50,000 loads free then $5.00/1,000 · Temporary Geocoding 100,000 free then $0.75/1,000 · Permanent Geocoding $5.00/1,000 (no free tier) · Directions 100,000 free</small></p>
+          <p>The most generous free monthly allowances for web maps, temporary geocoding and routing — as long as you do not need to store geocoding results.</p>
+          <a class="pick-link" href="#mapbox">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag pick-tag">Lowest per-call rate · annual contract, no free tier</span>
+          <h3>Radar</h3>
+          <p class="pick-price">$0.50 <small>Core Maps from $0.50 per 1,000 API calls · Premium Maps from $2.00 per 1,000 · Geofencing from $0.02 per MTU · No free tier · annual agreement</small></p>
+          <p>The cheapest published per-call rate for geocoding, autocomplete and directions, bundled with geofencing and fraud signals — but only via an annual sales quote with no free tier.</p>
+          <a class="pick-link" href="#radar">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> What is the real catch in 2027 — Google’s per-SKU free caps, Mapbox’s Temporary-vs-Permanent geocoding split or Radar’s annual contract with no free tier?</h2>
+      <div class="callout" role="note" aria-label="Buying cautions">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">The trap is the meter, not the headline: Google’s free allowance resets per SKU, Mapbox’s free geocodes cannot be stored, and Radar’s $0.50 rate comes with an annual contract and no free tier</p>
+            <p><strong>First, Google Maps Platform’s free tier is per SKU, not a wallet.</strong> Since 2025-03-01 Google replaced the USD $200 monthly credit with free monthly calls per SKU: 10,000 on Essentials SKUs, 5,000 on Pro SKUs and 1,000 on Enterprise SKUs. Ten different Essentials SKUs used 10,000 times each are all free; one Pro SKU used 6,000 times starts billing after 5,000. The price jump between categories is steep: Place Details Essentials $5.00 per 1,000 vs Place Details Pro $17.00, Text Search Pro $32.00 and Nearby Search Pro $32.00 per 1,000 (each with only 5,000 free a month).</p>
+            <p><strong>Second, Mapbox’s 100,000 free geocodes are temporary.</strong> The Geocoding API page says “Default for Geocoding API requests that do not require caching. Results are for temporary use only and cannot be stored or cached. 100,000 free requests per month.” Add permanent=true and you are on Permanent Geocoding API: “Permanent Geocoding has no free tier; the 100,000 free monthly requests apply to Temporary Geocoding only.” Its rate is $5.00 per 1,000 for the first 500,000, $4.00 to 1,000,000, then quote. And the free map loads, geocodes, directions, matrix, isochrone and tile allowances are each separate buckets, not one pool.</p>
+            <p><strong>Third, Radar has no free tier and sells annual contracts.</strong> Its FAQ answers “Does Radar have a free tier or free trial?” with “No, Radar doesn’t offer a free tier. Every plan starts with a quote based on your expected usage.” Contracts are annual agreements: you “commit to a yearly volume, which is allotted to you monthly, and usage is billed at your contracted per-unit rates.” The published $0.50 (Core Maps) and $2.00 (Premium Maps) per 1,000 are “starting at” rates, and discounts “aren’t applied automatically.”</p>
+            <p><strong>And the billing unit can surprise you.</strong> Mapbox GL JS bills per map load (Mapbox GL JS initializes) or per map seat if you choose seats; mobile SDKs bill per monthly active user; Radar bills matrix per element (origins × destinations) and location products per monthly tracked user (MTU), where one user checked once or a hundred times still counts once.</p>
+          <p class="quote">
+            “On 2026-12-30 the published prices were: Google Maps Platform pay-as-you-go with 10,000 free calls per Essentials SKU, 5,000 per Pro SKU, 1,000 per Enterprise SKU a month — Dynamic Maps $7.00/$5.60/$4.20/$2.10/$0.53 per 1,000, Geocoding $5.00/$4.00/$3.00/$1.50/$0.38, Routes Compute Routes Essentials $5.00/$4.00/$3.00/$1.50/$0.38, Pro $10.00/$8.00/$6.00/$3.00/$0.75, Enterprise $15.00/$12.00/$9.00/$4.50/$1.14, Autocomplete $2.83/$2.27/$1.70/$0.85/$0.21, Place Details Essentials $5.00, Place Details Pro $17.00, Text Search Pro $32.00, Nearby Search Pro $32.00, Address Validation Pro $17.00, Static Maps $2.00, Map Tiles 2D $0.60 per 1,000 (100,000 free); subscriptions Starter $100/mo (50,000 calls), Essentials $275/mo (100,000 calls), Pro $1,200/mo (250,000 calls); Mapbox GL JS loads 50,000 free then $5.00/$4.00/$3.00/$2.50 per 1,000, Temporary Geocoding 100,000 free then $0.75/$0.60/$0.45, Permanent Geocoding $5.00/$4.00 per 1,000 with no free tier, Directions/Matrix/Isochrone 100,000 free then $2.00/$1.60/$1.20, Static Images 50,000 free then $1.00, Search Box sessions 500 free then $3.00, mobile SDKs 25,000 MAU free then $4.00/$3.20/$2.40 per 1,000; Radar Core Maps from $0.50 per 1,000, Premium Maps from $2.00 per 1,000, geofencing from $0.02 per MTU, fraud/location verification from $0.04 per MTU or $2.00 per 1,000, geo-compliance from $0.04 per MTU.”
+          </p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><strong>Convert your workload into each vendor’s meter.</strong> Google: events per SKU (map loads, geocodes, route calls, place searches). Mapbox: map loads, geocoding requests (temporary or permanent), directions/matrix elements, map seats or MAU. Radar: API calls per tier (Core or Premium) or monthly tracked users. A “map view with an address lookup” is two different billed events on Google and Mapbox.</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><strong>Decide whether you store geocoding results.</strong> If you cache coordinates in your database, Mapbox Temporary Geocoding is not allowed — Permanent Geocoding costs $5.00 per 1,000 from the first request. Google bills Geocoding at $5.00 per 1,000 after 10,000 free. Radar quotes per contract.</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><strong>Price the same month three ways (our arithmetic at list prices).</strong> 100,000 map loads + 100,000 temporary geocodes: Google $630 + $450 = $1,080 (or consider the $275 Essentials subscription for 100,000 calls plus overage); Mapbox $250 + $0 = $250; Radar $50 for the geocodes at the $0.50 starting rate (map-load rate Not disclosed). 500,000 geocodes: Google $2,050, Mapbox temporary $300 (permanent $2,500), Radar $250 at the starting rate.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do Google Maps Platform, Mapbox and Radar compare on free caps, geocoding, routing and routing-unit pricing?</h2>
+      <p class="section-lead">USD list prices read on mapsplatform.google.com/pricing, developers.google.com/maps/billing-and-pricing/pricing, mapbox.com/pricing and radar.com/pricing on 2026-12-30 23:10 KST. Workload comparisons marked “calculated” are our own arithmetic.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 10 columns: price, free allowance, paid allowance, extra fees, billing, limits, cut-off, Trap / Catch, best fit.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Google Maps Platform, Mapbox and Radar — free caps, geocoding, routing and per-1,000 pricing checked 2026-12-30 23:10 KST</caption>
+          <thead>
+            <tr>
+              <th scope="col">Service · Plan / SKU<br><span class="th-sub">free → paid order</span></th>
+              <th scope="col">Price (USD)<br><span class="th-sub">per 1,000 calls · per month</span></th>
+              <th scope="col">Free allowance<br><span class="th-sub">what $0 gets you</span></th>
+              <th scope="col">Paid allowance<br><span class="th-sub">what the entry paid tier includes</span></th>
+              <th scope="col">Extra fees<br><span class="th-sub">overage · add-ons · subscriptions</span></th>
+              <th scope="col">Billing · term<br><span class="th-sub">pay-as-you-go · monthly · annual</span></th>
+              <th scope="col">Limits<br><span class="th-sub">caps · units · expiry</span></th>
+              <th scope="col">Cut-off<br><span class="th-sub">where the free cap stops</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price page hides</span></th>
+              <th scope="col">Best fit<br><span class="th-sub">who should pick it</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Google Maps Platform</span>
+                <span class="prod-name">Pay-as-you-go Essentials SKU — 10,000 free calls/month</span>
+              </th>
+              <td><span class="price-main">$0 → $5.00/1,000</span><span class="price-sub">Geocoding 10,000 free then $5.00/1,000 (→$4.00→$3.00→$1.50→$0.38) · Routes Essentials $5.00 · Place Details Essentials $5.00 · Autocomplete $2.83 · Static Maps $2.00</span><span class="cta-cell"><a class="cta-sm" href="https://mapsplatform.google.com/pricing/" data-tool="googlemaps" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Google Maps Platform">Check pricing</a></span></td>
+              <td>10,000 free billable events a month on each Essentials SKU (Geocoding, Autocomplete, Geolocation, Time Zone, Routes: Compute Routes Essentials, Route Matrix Essentials, Place Details Essentials, Places UI Kit Query, Static Maps, Static Street View); Maps SDK for Android/iOS, Embed, Places IDs-only and Street View metadata unlimited</td>
+              <td>Geocoding $5.00 per 1,000 (0–100,000 tier), $4.00 (100,001–500,000), $3.00 (500,001–1,000,000), $1.50 (1M–5M), $0.38 (5M+); Routes Essentials $5.00 per 1,000; Dynamic Maps $7.00 per 1,000; Static Maps $2.00 per 1,000</td>
+              <td>No overage penalty — pay-as-you-go bills the next tier; a Maps Demo Key allows free prototyping with daily limits (core APIs, requires a personal Google Account); new customers get a $300 trial credit</td>
+              <td>Pay-as-you-go monthly; per-SKU volume tiers</td>
+              <td>Cap is per SKU, aggregated across all projects on the billing account; 10,000 events/SKU/month on Essentials</td>
+              <td>10,000 events in a month on an Essentials SKU → next event billed from $5.00/1,000 (Geocoding) or $7.00/1,000 (Dynamic Maps)</td>
+              <td class="trap-cell">The free allowance is per SKU, not a shared $200 credit (retired 2025-03-01); each SKU has its own free cap and its own tier table</td>
+              <td>Apps using many Google APIs and wanting per-product free caps</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">Google Maps Platform</span>
+                <span class="prod-name">Dynamic Maps (Maps JavaScript API) — 10,000 free, then $7.00/1,000</span>
+              </th>
+              <td><span class="price-main">$0 → $7.00/1,000</span><span class="price-sub">10,000 free loads/month · 0–100,000 $7.00 · 100,001–500,000 $5.60 · 500,001–1,000,000 $4.20 · 1M–5M $2.10 · 5M+ $0.53</span><span class="cta-cell"><a class="cta-sm" href="https://mapsplatform.google.com/pricing/" data-tool="googlemaps" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Google Maps Platform">Check pricing</a></span></td>
+              <td>10,000 free Dynamic Maps loads a month; user interactions like zooming and panning are not charged</td>
+              <td>$7.00 per 1,000 loads up to 100,000 a month, stepping down to $0.53 per 1,000 above 5,000,000</td>
+              <td>Cloud-based maps styling included; Maps SDK for Android/iOS and Embed have an unlimited free cap</td>
+              <td>Pay-as-you-go monthly</td>
+              <td>10,000 free map loads a month per billing account</td>
+              <td>10,000 loads → 10,001st load billed at $7.00 per 1,000</td>
+              <td class="trap-cell">The headline $7.00 per 1,000 is the top tier for the first 100,000; the volume discounts only start above 100,000 and the last tier ($0.53) needs 5,000,000 loads a month</td>
+              <td>Web apps with heavy Google Maps JavaScript API usage</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">Google Maps Platform</span>
+                <span class="prod-name">Pro & Enterprise SKUs — 5,000 or 1,000 free calls/month</span>
+              </th>
+              <td><span class="price-main">$0 → $10+/1,000</span><span class="price-sub">Routes Pro $10.00/1,000 (5,000 free) · Place Details Pro $17.00 · Text Search Pro $32.00 · Nearby Search Pro $32.00 · Address Validation Pro $17.00 · Routes Enterprise $15.00 (1,000 free) · Navigation $25.00 (1,000 free)</span><span class="cta-cell"><a class="cta-sm" href="https://mapsplatform.google.com/pricing/" data-tool="googlemaps" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Google Maps Platform">Check pricing</a></span></td>
+              <td>5,000 free billable events a month on Pro SKUs (Place Details Pro, Text Search Pro, Nearby Search Pro, Address Validation Pro, Routes Pro, Roads, Elevation, Aerial View); 1,000 free on Enterprise SKUs (Routes Enterprise, Route Optimization, Navigation SDK, Photorealistic 3D Tiles)</td>
+              <td>Place Details Pro $17.00 per 1,000; Text Search Pro and Nearby Search Pro $32.00 per 1,000; Address Validation Pro $17.00; Routes Compute Routes Pro $10.00; Routes Enterprise $15.00; Navigation Request $25.00</td>
+              <td>Volume tiers scale down with monthly events; additional discounts only by signed order form (e.g. 10M+ monthly billable events in one SKU)</td>
+              <td>Pay-as-you-go monthly</td>
+              <td>5,000 free Pro events/SKU/month; 1,000 free Enterprise events/SKU/month</td>
+              <td>5,000 Pro events → billed from $10.00–$32.00 per 1,000</td>
+              <td class="trap-cell">Pro SKUs cost 3–6× the Essentials rate and have half the free cap; whether a request is Essentials or Pro depends on the fields you ask for (Place Details essentials vs Pro fields)</td>
+              <td>Apps that need place search, validation, advanced routes or navigation</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">Google Maps Platform</span>
+                <span class="prod-name">Subscriptions — Starter $100 / Essentials $275 / Pro $1,200 a month</span>
+              </th>
+              <td><span class="price-main">$100–$1,200/mo</span><span class="price-sub">Starter $100/mo: 50,000 calls (Dynamic Maps + Geocoding) · Essentials $275/mo: 100,000 calls (most popular products across Maps, Routes, Places, Environment) · Pro $1,200/mo: 250,000 calls</span><span class="cta-cell"><a class="cta-sm" href="https://mapsplatform.google.com/pricing/" data-tool="googlemaps" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Google Maps Platform">Check pricing</a></span></td>
+              <td>New customers get a $300 trial credit on top; subscriptions replace the pay-as-you-go caps for the included products</td>
+              <td>Fixed monthly call bundles: 50,000 (Starter), 100,000 (Essentials), 250,000 (Pro); change or cancel anytime with prorated billing; usage above the plan is billed as pay-as-you-go</td>
+              <td>Page claims savings of up to $180 (Starter), $625 (Essentials) and $5,000 (Pro) vs pay-as-you-go; overage billed at pay-as-you-go rates</td>
+              <td>Monthly subscription; change or cancel anytime</td>
+              <td>Starter covers only Dynamic Maps + Geocoding; Essentials/Pro cover a wider product list but call counts are pooled monthly</td>
+              <td>Bundle calls used → extra usage at pay-as-you-go</td>
+              <td class="trap-cell">Starter is only two products (Dynamic Maps + Geocoding) — using Routes or Places is not included and must be paid separately; the bundle is “monthly calls”, not a dollar credit</td>
+              <td>Teams that want a predictable monthly bill across Maps, Routes and Places</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">Mapbox</span>
+                <span class="prod-name">GL JS map loads — 50,000 free, then $5.00/1,000</span>
+              </th>
+              <td><span class="price-main">$0 → $5.00/1,000</span><span class="price-sub">50,000 free loads/month · 50,001–100,000 $5.00 · 100,001–200,000 $4.00 · 200,001–1,000,000 $3.00 · 1M–5M $2.50 · 5M+ contact sales</span><span class="cta-cell"><a class="cta-sm" href="https://www.mapbox.com/pricing" data-tool="mapbox" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Mapbox">Check pricing</a></span></td>
+              <td>50,000 free Mapbox GL JS map loads a month; each map load includes unlimited Vector Tiles API and Raster Tiles API requests; user interactions are not billed</td>
+              <td>$5.00 per 1,000 loads for the next 50,000; volume discounts apply automatically</td>
+              <td>Map Seats alternative: up to 3 monthly active users free, 4–125 $4.00 per seat, 126–250 $3.20, 251–1,250 $2.40, 1,251+ contact sales</td>
+              <td>Pay-as-you-go monthly; annual commitment for extra discount</td>
+              <td>50,000 free map loads a month; Map Seats plan counts MAU instead</td>
+              <td>50,000 loads → 50,001st billed at $5.00 per 1,000</td>
+              <td class="trap-cell">Mapbox GL JS has two billing models — map loads or map seats: seats are free for only 3 MAU, so a free consumer app is better on loads while a small logged-in team may prefer seats</td>
+              <td>Web maps with lots of tile requests (tiles are included in the load)</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">6</span>
+                <span class="prod-brand">Mapbox</span>
+                <span class="prod-name">Temporary Geocoding — 100,000 free, then $0.75/1,000</span>
+              </th>
+              <td><span class="price-main">$0 → $0.75/1,000</span><span class="price-sub">100,000 free requests/month · 100,001–500,000 $0.75 · 500,001–1,000,000 $0.60 · 1M–5M $0.45 · 5M+ contact sales · temporary only</span><span class="cta-cell"><a class="cta-sm" href="https://www.mapbox.com/pricing" data-tool="mapbox" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Mapbox">Check pricing</a></span></td>
+              <td>100,000 free Temporary Geocoding API requests a month (forward and reverse geocoding, default mode); Address Autofill: 1,000 free sessions then $12.50 per 1,000</td>
+              <td>$0.75 per 1,000 requests from 100,001 to 500,000; example on the page: 1,000,000 temporary geocodes = 100,000 free + 400,000 × $0.75 + 500,000 × $0.60 = $600</td>
+              <td>Results of Temporary Geocoding “cannot be stored or cached”; storing requires Permanent Geocoding</td>
+              <td>Pay-as-you-go monthly</td>
+              <td>100,000 free requests a month, temporary use only</td>
+              <td>100,000 requests → billed at $0.75 per 1,000</td>
+              <td class="trap-cell">The free 100,000 is a licence restriction as much as a price: caching the coordinates in your own database violates the temporary-only rule</td>
+              <td>Address lookup and checkouts where results are used immediately</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">7</span>
+                <span class="prod-brand">Mapbox</span>
+                <span class="prod-name">Permanent Geocoding — no free tier, $5.00/1,000</span>
+              </th>
+              <td><span class="price-main">$5.00/1,000</span><span class="price-sub">1–500,000 $5.00 per 1,000 · 500,001–1,000,000 $4.00 · 1M+ contact sales · no free tier</span><span class="cta-cell"><a class="cta-sm" href="https://www.mapbox.com/pricing" data-tool="mapbox" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Mapbox">Check pricing</a></span></td>
+              <td>None — “Permanent Geocoding has no free tier; the 100,000 free monthly requests apply to Temporary Geocoding only”</td>
+              <td>$5.00 per 1,000 requests for the first 500,000 (add permanent=true to the request); results can be stored and batch requests are supported; personal or business use only, no distribution or sublicensing</td>
+              <td>No free monthly allowance to apply; volume discounts start at 500,001 requests</td>
+              <td>Pay-as-you-go monthly</td>
+              <td>Starts billing from request 1; 500,000 per month at $5.00 per 1,000</td>
+              <td>No free cap — every request is billed</td>
+              <td class="trap-cell">At $5.00 per 1,000 with no free tier, storing 500,000 addresses costs $2,500 a month — the same $5.00 rate Google charges for Geocoding but Google gives 10,000 free first</td>
+              <td>Apps that must store or batch geocode addresses</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">8</span>
+                <span class="prod-brand">Mapbox</span>
+                <span class="prod-name">Directions / Matrix / Isochrone — 100,000 free, then $2.00/1,000</span>
+              </th>
+              <td><span class="price-main">$0 → $2.00/1,000</span><span class="price-sub">100,000 free requests/month · 100,001–500,000 $2.00 · 500,001–1,000,000 $1.60 · 1M–5M $1.20 · 5M+ contact sales · Matrix billed per element</span><span class="cta-cell"><a class="cta-sm" href="https://www.mapbox.com/pricing" data-tool="mapbox" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Mapbox">Check pricing</a></span></td>
+              <td>100,000 free requests a month each for Directions API, Map Matching API, Optimization API, Matrix API (per matrix element) and Isochrone API</td>
+              <td>$2.00 per 1,000 requests up to 500,000 a month, then $1.60 and $1.20; Search Box API: 500 free sessions then $3.00 per 1,000 (introductory preview pricing), 50,000 free requests then $1.00 per 1,000</td>
+              <td>Search Box rates are labelled “introductory preview pricing” and may change with notice; Navigation SDK is sold separately per MAU and per trip</td>
+              <td>Pay-as-you-go monthly</td>
+              <td>100,000 free per API per month; Matrix counts each origin × destination element</td>
+              <td>100,000 requests → $2.00 per 1,000</td>
+              <td class="trap-cell">A 100-origin × 100-destination matrix is 10,000 matrix elements — the “100,000 free requests” is 100,000 elements, not 100,000 matrix calls</td>
+              <td>Routing, delivery ETAs and isochrone search at scale</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">9</span>
+                <span class="prod-brand">Mapbox</span>
+                <span class="prod-name">Mobile SDKs & map seats — 25,000 MAU free, then $4.00/1,000</span>
+              </th>
+              <td><span class="price-main">$0 → $4.00/1,000</span><span class="price-sub">Mobile SDKs: 25,000 MAU free then $4.00/$3.20/$2.40 per 1,000 · GL JS Map Seats: 3 free then $4.00/$3.20/$2.40 per seat · Geofencing 25,000 MAU free then $2.00/1,000</span><span class="cta-cell"><a class="cta-sm" href="https://www.mapbox.com/pricing" data-tool="mapbox" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Mapbox">Check pricing</a></span></td>
+              <td>Maps SDK for iOS and Android: 25,000 monthly active users free; Mapbox Geofencing: 25,000 MAU free; Mapbox GL JS Map Seats: up to 3 MAU free</td>
+              <td>Mobile SDKs 25,001–125,000 $4.00 per 1,000 MAU, 125,001–250,000 $3.20, 250,001–1,250,000 $2.40; Map Seats 4–125 $4.00 per seat, 126–250 $3.20, 251–1,250 $2.40; Geofencing $2.00/$1.60/$1.20 per 1,000 MAU</td>
+              <td>A user counts as soon as they view a map or use Maps SDK functionality; Navigation SDK has separate MAU and per-trip pricing</td>
+              <td>Pay-as-you-go monthly</td>
+              <td>25,000 free MAU on mobile SDKs; 3 free seats on GL JS Map Seats</td>
+              <td>25,000 MAU → $4.00 per 1,000 MAU</td>
+              <td class="trap-cell">GL JS Map Seats is free for only 3 users — for a public website the map-loads model (50,000 free) is usually far cheaper than seats</td>
+              <td>Mobile apps and logged-in B2B tools with a known user base</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Radar</span>
+                <span class="prod-name">Core Maps — from $0.50 per 1,000 API calls</span>
+              </th>
+              <td><span class="price-main">$0.50+/1,000</span><span class="price-sub">Forward geocoding · reverse geocoding · IP geocoding · address autocomplete · static maps · distance · directions · matrix · from $0.50 per 1,000 · annual contract</span><span class="cta-cell"><a class="cta-sm" href="https://radar.com/pricing" data-tool="radar" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Radar">Check pricing</a></span></td>
+              <td>No free tier — Radar’s FAQ: “No, Radar doesn’t offer a free tier. Every plan starts with a quote based on your expected usage”; a technical validation period is available before committing</td>
+              <td>Core Maps from $0.50 per 1,000 API calls (every endpoint in the tier shares the tier rate); published rate is “starting at”; contracts are annual agreements with a yearly volume allotted monthly</td>
+              <td>Volume discounts step down significantly but “aren’t applied automatically” — negotiated with sales; Matrix billed per element (origins × destinations); technical validation period to test before committing</td>
+              <td>Annual agreement, billed monthly against the committed volume</td>
+              <td>Yearly volume commitment allotted monthly; per-unit rate set by contract</td>
+              <td>No free cap — billing starts with contract</td>
+              <td class="trap-cell">The $0.50 rate requires an annual contract and a sales quote; without negotiating, volume discounts are not applied automatically</td>
+              <td>Teams replacing Google Maps or Mapbox with a lower per-call rate and willing to sign annually</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Radar</span>
+                <span class="prod-name">Premium Maps — from $2.00 per 1,000 API calls</span>
+              </th>
+              <td><span class="price-main">$2.00+/1,000</span><span class="price-sub">Address validation · places search · route matching · route optimization · satellite maps · from $2.00 per 1,000</span><span class="cta-cell"><a class="cta-sm" href="https://radar.com/pricing" data-tool="radar" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Radar">Check pricing</a></span></td>
+              <td>No free tier</td>
+              <td>Premium Maps from $2.00 per 1,000 API calls; every endpoint in the tier shares the tier rate; quoted per contract</td>
+              <td>Matrix billed per element; route matching and optimization billed inside Premium Maps</td>
+              <td>Annual agreement, billed against committed volume</td>
+              <td>Rate and volume set in the contract</td>
+              <td>No free cap — billing starts with contract</td>
+              <td class="trap-cell">Premium Maps at $2.00 per 1,000 is cheaper than Google’s Place Details Pro ($17) or Text Search Pro ($32), but Radar publishes no free tier and no list price schedule beyond “starting at”</td>
+              <td>Apps needing address validation or route optimization at volume</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Radar</span>
+                <span class="prod-name">Geofencing, verification & MTU products — from $0.02 per MTU</span>
+              </th>
+              <td><span class="price-main">$0.02–$0.04/MTU</span><span class="price-sub">Geofencing & location tracking SDKs from $0.02/MTU · fraud prevention & location verification from $0.04/MTU or $2.00 per 1,000 API calls · geo-compliance from $0.04/MTU</span><span class="cta-cell"><a class="cta-sm" href="https://radar.com/pricing" data-tool="radar" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Radar">Check pricing</a></span></td>
+              <td>No free tier</td>
+              <td>Geofencing and location tracking SDKs from $0.02 per monthly tracked user (MTU); fraud prevention and location verification from $0.04 per MTU or $2.00 per 1,000 API calls for device intelligence; geo-compliance for gaming and predictions from $0.04 per MTU; one MTU = one unique user tracked at least once in a calendar month, however many times checked</td>
+              <td>All quoted per contract; volume discounts negotiated</td>
+              <td>Annual agreement, billed against committed volume</td>
+              <td>MTU counted per calendar month</td>
+              <td>No free cap — billing starts with contract</td>
+              <td class="trap-cell">“Starting at” MTU rates are quote-dependent; a single user checked many times is still one MTU, but a user checked once in each of two months counts in both</td>
+              <td>Delivery, gaming, fintech and geo-compliance apps tracking users</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">All prices are USD list prices on mapsplatform.google.com/pricing, developers.google.com/maps/billing-and-pricing/pricing, mapbox.com/pricing and radar.com/pricing checked 2026-12-30 23:10 KST. Google states all prices are shown in USD and converted to local currency for billing; Mapbox and Radar do not state a tax basis for the headline figures — treat all as before tax. Workload comparisons marked calculated are our own arithmetic. “Custom” and “Not disclosed” mean the official page had no figure at check time.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What does each maps plan actually include — and where did each number come from?</h2>
+      <p class="section-lead">Plan names, free caps, per-1,000 rates and billing units exactly as listed on the official pricing pages read on 2026-12-30 23:10 KST. Calculated totals are marked as such.</p>
+
+      <div class="cards">
+        <article class="card" id="googlemaps" aria-labelledby="card-googlemaps-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">10,000 free per Essentials SKU · Geocoding $5/1,000 · Dynamic Maps $7/1,000 · Subscriptions $100–$1,200/mo</span>
+          </div>
+          <h3 id="card-googlemaps-title">Google Maps Platform — per-SKU free caps, tiered pay-as-you-go, and fixed subscriptions from $100 a month</h3>
+          <p class="card-price">$0–$1,200/mo <small>Pay-as-you-go: 10,000 free calls per Essentials SKU a month (5,000 Pro, 1,000 Enterprise); Dynamic Maps $7.00 per 1,000, Geocoding $5.00 per 1,000, Routes Essentials $5.00 per 1,000, Place Details Pro $17.00, Text Search Pro $32.00; subscriptions Starter $100/month (50,000 calls), Essentials $275/month (100,000 calls), Pro $1,200/month (250,000 calls)</small><span class="coupon">Official pricing: mapsplatform.google.com/pricing · tier list: developers.google.com/maps/billing-and-pricing/pricing · checked 2026-12-30 23:10 KST</span></p>
+          <dl class="specs">
+            <dt>Free caps (pay-as-you-go)</dt><dd>10,000 free billable events a month per Essentials SKU; 5,000 per Pro SKU; 1,000 per Enterprise SKU. Maps SDK for Android/iOS, Embed, Places IDs-only and Street View metadata: unlimited free. Map Tiles API 2D: 100,000 free (then $0.60 per 1,000). The USD $200 monthly credit was replaced by these per-SKU free calls on 2025-03-01.</dd>
+            <dt>Essentials rates per 1,000</dt><dd>Geocoding $5.00 → $4.00 → $3.00 → $1.50 → $0.38; Dynamic Maps $7.00 → $5.60 → $4.20 → $2.10 → $0.53; Routes Compute Routes Essentials $5.00 → $4.00 → $3.00 → $1.50 → $0.38; Static Maps $2.00 → $1.60 → $1.20 → $0.60 → $0.15; Autocomplete $2.83 → $2.27 → $1.70 → $0.85 → $0.21; Place Details Essentials $5.00 → $4.00 → $3.00 → $1.50 → $0.38; Places UI Kit Query $1.00 → $0.80 → $0.60 → $0.30 → $0.08.</dd>
+            <dt>Pro & Enterprise rates per 1,000</dt><dd>Place Details Pro $17.00; Text Search Pro and Nearby Search Pro $32.00; Address Validation Pro $17.00; Routes Compute Routes Pro $10.00 (5,000 free), Route Matrix Pro $10.00; Routes Enterprise $15.00 (1,000 free); Navigation Request $25.00; Aerial View $16.00; Dynamic Street View $14.00; Elevation $5.00; Immersive Maps $7.00; Photorealistic 3D Tiles $6.00; RouteOptimization FleetRouting $30.00.</dd>
+            <dt>Subscriptions</dt><dd>Starter $100/month: 50,000 monthly calls (Dynamic Maps + Geocoding), “save up to $180 vs pay as you go”; Essentials $275/month: 100,000 monthly calls across popular products in Maps, Routes, Places and Environment, “save up to $625”; Pro $1,200/month: 250,000 monthly calls with advanced features, “save up to $5,000”. Change or cancel anytime with prorated billing; extra usage billed as pay-as-you-go; new customers get a $300 trial credit.</dd>
+            <dt>Prototyping & billing</dt><dd>Maps Demo Key lets you prototype core APIs (Maps JavaScript, Places API (New), Places UI Kit, Routes computeRoutes, Geocoding v4, Weather, Maps Experience agent tools) with daily limits without a billing account — requires signing in with a personal Google Account. Volume tiers aggregate usage across all projects on the billing account; requests count when an API is called or a map load occurs (zoom/pan are not charged).</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The broadest product range and a clear per-SKU free allowance, with fixed subscriptions that tame the bill if you use Dynamic Maps and Geocoding heavily. The catch is that Pro SKUs (places search, validation, advanced routes) cost 3–6× more with only 5,000 free calls.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Google Maps Platform</span>
+                <a class="cta" href="https://mapsplatform.google.com/pricing/" data-tool="googlemaps" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Google Maps Platform">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="mapbox" aria-labelledby="card-mapbox-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--mid">50,000 free map loads · 100,000 free temporary geocodes · permanent geocoding $5/1,000, no free tier</span>
+          </div>
+          <h3 id="card-mapbox-title">Mapbox — the biggest free tiers, unless you need to store geocoding results or run huge matrices</h3>
+          <p class="card-price">$0–$5.00/1,000 <small>GL JS map loads 50,000 free then $5.00 per 1,000 · Temporary Geocoding 100,000 free then $0.75 per 1,000 · Permanent Geocoding $5.00 per 1,000 (no free tier) · Directions/Matrix/Isochrone 100,000 free then $2.00 per 1,000 · Mobile SDKs 25,000 MAU free then $4.00 per 1,000 · Search Box 500 free sessions then $3.00 per 1,000 · Support from $50/month</small><span class="coupon">Official pricing: mapbox.com/pricing · checked 2026-12-30 23:10 KST</span></p>
+          <dl class="specs">
+            <dt>Maps</dt><dd>GL JS map loads: 50,000 free, then $5.00 / $4.00 / $3.00 / $2.50 per 1,000; each load includes unlimited Vector Tiles and Raster Tiles requests. GL JS Map Seats: 3 MAU free, 4–125 $4.00 per seat, 126–250 $3.20, 251–1,250 $2.40. Mobile SDKs: 25,000 MAU free, then $4.00 / $3.20 / $2.40 per 1,000. Static Images: 50,000 free, then $1.00 / $0.80 / $0.60. Vector Tiles: 200,000 free, then $0.25 / $0.20 / $0.15. Raster Tiles: 750,000 free.</dd>
+            <dt>Geocoding</dt><dd>Temporary Geocoding API: 100,000 free a month, then $0.75 / $0.60 / $0.45 per 1,000 — results for temporary use only, cannot be stored or cached. Permanent Geocoding API (permanent=true): no free tier, $5.00 per 1,000 (1–500,000), $4.00 (500,001–1,000,000), 1M+ contact sales; results may be stored and batched, personal or business use only. Address Autofill: 1,000 free sessions, then $12.50 / $10.00 / $7.50 per 1,000.</dd>
+            <dt>Routing & search</dt><dd>Directions API, Map Matching, Optimization, Matrix API (per element) and Isochrone API: 100,000 free a month each, then $2.00 / $1.60 / $1.20 per 1,000. Search Box API: 500 free sessions then $3.00 per 1,000 (introductory preview pricing); 50,000 free requests then $1.00 / $0.85 / $0.70 per 1,000. Geofencing: 25,000 MAU free then $2.00 / $1.60 / $1.20 per 1,000.</dd>
+            <dt>Support & licensing</dt><dd>Support: Individual $50/month; Business 10% of monthly spend ($500/month minimum, $6,000/year); Premium by contact. A Commercial Application License is required for production use in vehicle, business-intelligence, analytics, real-estate and similar applications (annual subscription plus per-seat, contact sales); printed or video use requires additional print/video rights; Atlas self-hosted is quote-only. Annual commitments earn additional discounts.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Unbeatable free tiers for web maps, temporary geocoding and routing — if you never cache geocodes and your matrix is modest. Permanent geocoding ($5 per 1,000, no free tier) and map seats (3 free) quickly flip the value.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Mapbox</span>
+                <a class="cta" href="https://www.mapbox.com/pricing" data-tool="mapbox" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Mapbox">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="radar" aria-labelledby="card-radar-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--plain">No free tier · Core Maps from $0.50/1,000 · Premium Maps from $2.00/1,000 · annual contract</span>
+          </div>
+          <h3 id="card-radar-title">Radar — the lowest per-call rate for geocoding and routing, sold only as an annual contract with no free tier</h3>
+          <p class="card-price">$0.02–$2.00 <small>Core Maps from $0.50 per 1,000 API calls (geocoding, IP geocoding, autocomplete, static maps, distance, directions, matrix) · Premium Maps from $2.00 per 1,000 (address validation, places search, route matching, route optimization, satellite maps) · Geofencing from $0.02 per MTU · Fraud/location verification from $0.04 per MTU or $2.00 per 1,000 · Geo-compliance from $0.04 per MTU</small><span class="coupon">Official pricing: radar.com/pricing · checked 2026-12-30 23:10 KST</span></p>
+          <dl class="specs">
+            <dt>Free tier</dt><dd>None. FAQ: “No, Radar doesn’t offer a free tier. Every plan starts with a quote based on your expected usage, and teams can start with a technical validation period to test Radar in their own app before committing.”</dd>
+            <dt>Contracts</dt><dd>Annual agreements: “You commit to a yearly volume, which is allotted to you monthly, and usage is billed at your contracted per-unit rates.” Volume discounts step down as volume grows but “aren’t applied automatically” — set by sales.</dd>
+            <dt>Core Maps ($0.50 per 1,000 starting)</dt><dd>Forward geocoding, reverse geocoding, IP geocoding, address autocomplete, static maps, distance, directions and matrix. Every endpoint in the tier shares the tier rate.</dd>
+            <dt>Premium Maps ($2.00 per 1,000 starting)</dt><dd>Address validation, places search, route matching, route optimization and satellite maps.</dd>
+            <dt>MTU products</dt><dd>Geofencing and location tracking SDKs from $0.02 per MTU; fraud prevention and location verification from $0.04 per MTU (or $2.00 per 1,000 API calls for device intelligence); geo-compliance for gaming and predictions from $0.04 per MTU. One MTU = one unique user tracked or verified at least once in a calendar month; checking more often never increases the bill. Matrix bills per element (origins × destinations).</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> A very low published per-call rate ($0.50 per 1,000 Core Maps) and strong location-fraud tools, but you must sign an annual contract through sales with no free tier — hard to compare without a quote, and the “starting at” rates are not automatic.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Radar</span>
+                <a class="cta" href="https://radar.com/pricing" data-tool="radar" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Radar">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> Which prices and figures are not published — and why are they left out of the tables?</h2>
+      <p class="section-lead">Items that exist but have no public price or figure on the official pricing pages, so they are not included in the comparisons above.</p>
+      <div class="callout" role="note" aria-label="Not published items">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Prices and figures the official pages do not publish</p>
+          <ul class="plain">
+              <li><strong>Radar exact contract rates and volume tiers</strong> — only “starting at” rates ($0.50 Core Maps, $2.00 Premium Maps, $0.02–$0.04 per MTU) are published; actual per-unit rates and discounts are set by sales per annual contract (Not disclosed).</li>
+              <li><strong>Radar map-load or map-seat pricing</strong> — Radar’s published Maps API list covers geocoding, autocomplete, static maps, distance, directions, matrix, address validation, places search, route matching, optimization and satellite maps; a map-rendering load or MAU price is not listed (Not disclosed).</li>
+              <li><strong>Google Maps Platform additional discounts</strong> — beyond the public volume tiers, discounts require a signed order form and are at Google’s discretion (e.g. 10,000,000+ monthly billable events in one paid core services SKU) (Not disclosed).</li>
+              <li><strong>Google Maps Platform prices above 5,000,000 monthly events in most SKUs</strong> — hidden by “contact sales” or not listed in the core price list (Not disclosed).</li>
+              <li><strong>Mapbox Navigation SDK v3 per-trip and per-MAU rates, Atlas self-hosted, and Commercial Application License prices</strong> — sold by contact sales; printed or video rights are also quoted (Not disclosed).</li>
+              <li><strong>Mapbox / Radar taxes</strong> — neither page states whether the USD figures include or exclude tax (Not disclosed).</li>
+              <li><strong>Radar support terms and SLAs</strong> — no standalone support price is listed on the pricing page (Not disclosed).</li>
+          </ul>
+          <p>None of these are included in the totals above. “Custom” or “Not disclosed” in the tables means the official page had no figure at check time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What did we verify on these pricing pages, and what remains unconfirmed?</h2>
+      <p class="section-lead">What the numbers in this guide rest on, what we could not confirm, and what can change before you buy.</p>
+      <div class="tldr">
+        <p class="tldr-label">What We Verified · What Remains Unconfirmed · Checked 2026-12-30 23:10 KST (2026-12-30 14:10 UTC)</p>
+        <p class="tldr-answer">
+ We read the official pricing pages of Google Maps Platform (overview and core services price list), Mapbox and Radar over HTTP on 2026-12-30. We did not purchase or test any service. 
+        </p>
+        <ul class="tldr-points">
+          <li><strong>When and how we checked</strong> — 2026-12-30, 22:55–23:10 KST (13:55–14:10 UTC): mapsplatform.google.com/pricing, developers.google.com/maps/billing-and-pricing/pricing, mapbox.com/pricing and radar.com/pricing were fetched directly and read; the Google core services price list table supplied every per-1,000 tier.</li>
+          <li><strong>Google Maps Platform figures</strong> — free caps (10K Essentials / 5K Pro / 1K Enterprise per SKU), per-SKU tier tables, subscriptions ($100/$275/$1,200 a month with 50,000/100,000/250,000 calls) and the 2025-03-01 change replacing the $200 monthly credit come from Google’s own pricing pages and FAQ text.</li>
+          <li><strong>Mapbox and Radar figures</strong> — Mapbox’s public pricing page tabs (Maps, Search, Navigation, Data, Support) gave the free tiers and per-1,000 tiers; Radar’s pricing page and FAQ gave the “starting at” rates, no-free-tier statement and annual-contract terms.</li>
+          <li><strong>Not confirmed</strong> — any negotiated Google discount; Mapbox Navigation SDK, Atlas and Commercial Application License quotes; Radar’s exact contract rates, volume tiers and any map-load pricing; taxes on Mapbox and Radar. Prices and terms can change at any time.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before you commit to a maps, geocoding or routing API?</h2>
+      <p class="section-lead">Five checks that prevent the usual per-SKU cap, temporary-geocoding, matrix-element and annual-contract surprises before you sign.</p>
+      <ol class="steps">
+        <li><strong>Map your app to each vendor’s billing unit.</strong> A map view is a Dynamic Maps load on Google ($7.00 per 1,000 after 10,000 free) or a Mapbox GL JS map load ($5.00 per 1,000 after 50,000 free); an address lookup is a Geocoding request ($5.00 after 10,000 free on Google; $0.75 after 100,000 free on Mapbox temporary); a 100 × 100 route matrix is 10,000 elements on Mapbox and Radar.</li>
+        <li><strong>Decide whether you store geocoding results.</strong> If you cache coordinates, Mapbox Temporary Geocoding is not allowed — Permanent Geocoding is $5.00 per 1,000 with no free tier. Google bills Geocoding at $5.00 per 1,000 after 10,000 free. Radar is quoted.</li>
+        <li><strong>Count free caps per SKU, not as one wallet.</strong> Google gives 10,000 free calls on each Essentials SKU, 5,000 on Pro SKUs and 1,000 on Enterprise SKUs; Mapbox gives separate free buckets for map loads (50,000), temporary geocoding (100,000), directions/matrix/isochrone (100,000 each) and mobile MAU (25,000).</li>
+        <li><strong>Compare the same month side by side (our arithmetic).</strong> 100,000 map loads + 100,000 temporary geocodes: Google $1,080 vs Mapbox $250 vs Radar $50 for the geocodes at the $0.50 starting rate (map-load pricing Not disclosed). 500,000 geocodes: Google $2,050 vs Mapbox temporary $300 (permanent $2,500) vs Radar $250 at the starting rate. Google subscriptions: $100/month Starter (50,000 calls, Dynamic Maps + Geocoding), $275/month Essentials (100,000 calls), $1,200/month Pro (250,000 calls).</li>
+        <li><strong>Check the contract terms before the rate.</strong> Radar sells annual agreements with a yearly volume commitment and no free tier, and discounts are negotiated; Mapbox annual commitments earn extra discounts; Google subscriptions can be changed or cancelled anytime with prorated billing.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions (FAQ)</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Google Maps Platform cost?</span></h3>
+          <p>Google Maps Platform is pay-as-you-go per SKU with 10,000 free calls a month on each Essentials SKU, 5,000 on Pro SKUs and 1,000 on Enterprise SKUs. After that, Geocoding costs $5.00 per 1,000, Dynamic Maps (Maps JavaScript API) $7.00 per 1,000, Routes Compute Routes Essentials $5.00 per 1,000, Autocomplete $2.83 per 1,000, and Pro SKUs like Place Details Pro $17.00 or Text Search Pro $32.00 per 1,000. Subscriptions are $100 (Starter, 50,000 calls), $275 (Essentials, 100,000 calls) and $1,200 (Pro, 250,000 calls) a month.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Mapbox cost?</span></h3>
+          <p>Mapbox gives 50,000 free GL JS map loads a month, then $5.00 per 1,000; 100,000 free Temporary Geocoding requests, then $0.75 per 1,000; 100,000 free Directions, Matrix and Isochrone requests, then $2.00 per 1,000; and 25,000 free mobile SDK monthly active users, then $4.00 per 1,000. Permanent Geocoding has no free tier and costs $5.00 per 1,000.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Radar cost?</span></h3>
+          <p>Radar has no free tier. Its annual contracts start at $0.50 per 1,000 API calls for Core Maps (geocoding, autocomplete, static maps, distance, directions, matrix) and $2.00 per 1,000 for Premium Maps (address validation, places search, route matching, route optimization, satellite maps); geofencing starts at $0.02 per monthly tracked user and fraud or location verification at $0.04 per MTU. Final rates and volume discounts are quoted by sales.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Are Google Maps Platform’s free calls still a $200 monthly credit?</span></h3>
+          <p>No. Google says that starting March 1, 2025 it replaced the USD $200 monthly credit with free monthly calls per SKU across Essentials, Pro and Enterprise: 10,000 free calls per Essentials SKU, 5,000 per Pro SKU and 1,000 per Enterprise SKU each month. New customers also get a $300 trial credit.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Can I store Mapbox geocoding results?</span></h3>
+          <p>Not with the free Temporary Geocoding API — Mapbox says its results are for temporary use only and cannot be stored or cached. Storing results requires Permanent Geocoding (permanent=true), which has no free tier and costs $5.00 per 1,000 requests for the first 500,000 and $4.00 per 1,000 from 500,001 to 1,000,000.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheaper for 100,000 geocoding requests a month?</span></h3>
+          <p>At list prices checked 2026-12-30: Mapbox Temporary Geocoding is $0 (within its 100,000 free monthly allowance) and Mapbox Permanent Geocoding is $500 (100,000 × $5.00 per 1,000). Google Geocoding is $450 (10,000 free + 90,000 × $5.00 per 1,000). Radar Core Maps is $50 at its $0.50 per 1,000 starting rate on an annual contract. For 500,000 requests: Google $2,050, Mapbox temporary $300, Mapbox permanent $2,500, Radar $250 at the starting rate.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does a 100,000-load web map cost per month?</span></h3>
+          <p>Google Maps Platform Dynamic Maps: 10,000 free + 90,000 × $7.00 per 1,000 = $630. Mapbox GL JS: 50,000 free + 50,000 × $5.00 per 1,000 = $250. Radar does not publish a map-load price (Not disclosed). If you also make 100,000 geocoding requests, add Google $450, Mapbox $0 (temporary, within 100,000 free) or $500 (permanent), and Radar $50 at the starting rate.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Do Radar contracts have volume discounts?</span></h3>
+          <p>Yes, but not automatically. Radar says its per-unit rates step down significantly as volume grows, but “discounts aren’t applied automatically” — its team sets your rate based on actual usage, so you must contact sales for a quote.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Every official page we read for this guide, checked 2026-12-30 23:10 KST (14:10 UTC). Prices and terms can change.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Google Maps Platform — Pricing overview</span></h3>
+          <p>Pricing page: <a href="https://mapsplatform.google.com/pricing/" rel="noopener">https://mapsplatform.google.com/pricing/</a> (subscriptions: Starter $100/mo 50,000 calls, Essentials $275/mo 100,000 calls, Pro $1,200/mo 250,000 calls; pay-as-you-go free caps 10K Essentials / 5K Pro / 1K Enterprise per SKU; $200 monthly credit replaced 2025-03-01; new customers $300 trial credit; all prices shown in USD; checked 2026-12-30 23:10 KST)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Google Maps Platform — Core services pricing list</span></h3>
+          <p>Price list: <a href="https://developers.google.com/maps/billing-and-pricing/pricing" rel="noopener">https://developers.google.com/maps/billing-and-pricing/pricing</a> (Dynamic Maps $7.00/$5.60/$4.20/$2.10/$0.53; Geocoding $5.00/$4.00/$3.00/$1.50/$0.38; Routes Essentials $5.00; Routes Pro $10.00; Routes Enterprise $15.00; Autocomplete $2.83; Place Details Essentials $5.00; Place Details Pro $17.00; Text Search Pro $32.00; Nearby Search Pro $32.00; Address Validation Pro $17.00; Static Maps $2.00; Map Tiles 2D $0.60; Maps Demo Key; checked 2026-12-30 23:10 KST)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Mapbox — Pricing</span></h3>
+          <p>Pricing page: <a href="https://www.mapbox.com/pricing" rel="noopener">https://www.mapbox.com/pricing</a> (GL JS loads 50,000 free then $5.00/$4.00/$3.00/$2.50; Temporary Geocoding 100,000 free then $0.75/$0.60/$0.45; Permanent Geocoding $5.00/$4.00 per 1,000, no free tier; Directions/Matrix/Isochrone 100,000 free then $2.00/$1.60/$1.20; Search Box 500 free sessions then $3.00; mobile SDKs 25,000 MAU free then $4.00/$3.20/$2.40; Static Images 50,000 free then $1.00; Vector Tiles 200,000 free then $0.25; Support Individual $50/mo, Business 10% of spend $500/mo minimum; checked 2026-12-30 23:10 KST)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Radar — Pricing</span></h3>
+          <p>Pricing page: <a href="https://radar.com/pricing" rel="noopener">https://radar.com/pricing</a> (no free tier; annual agreements with yearly volume commitment; Core Maps from $0.50 per 1,000; Premium Maps from $2.00 per 1,000; geofencing from $0.02 per MTU; fraud/location verification from $0.04 per MTU or $2.00 per 1,000; geo-compliance from $0.04 per MTU; Matrix billed per element; volume discounts negotiated; checked 2026-12-30 23:10 KST)</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate or sponsored links on this page. Every outbound link goes directly to the provider's official pricing page or documentation; we earn no commission. We did not buy or test any plan, and the figures are the providers' published list prices in USD before tax.</p>
+      </div>
+      <p class="fineprint">
+Free caps, per-1,000 tiers, subscription prices and contract terms are as listed on 2026-12-30 23:10 KST (14:10 UTC) on the official Google Maps Platform, Mapbox and Radar pages in USD, before taxes unless the vendor states otherwise, and can change at any time. Figures marked “calculated” are our own arithmetic and rounded. “Custom” or “Not disclosed” items were absent from the official pages at check time, and we did not purchase or test any service. No affiliate links: every outbound link goes directly to the official page.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All comparison guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

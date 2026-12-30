@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Travelpayouts Drive (site ownership verification) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docker Hub vs GitHub Packages vs Quay 요금 비교 2027: 풀 한도·무료 컨테이너 저장·저장소 개수 함정</title>
+  <meta name="description" content="2026-12-30 22:50 KST USD 기준 docker.com/pricing·docs.github.com·quay.io/plans 확인: Docker Hub 무료 비공개 저장소 1개·시간당 100풀(비인증 10풀/IP/시간), Teams 사용자당 월 $15(2명부터, 풀·비공개 저장소 무제한), Custom 별도; GitHub Packages 무료 월 500 MB·1 GB 전송, Team 사용자당 월 $4(2 GB/10 GB), Enterprise 사용자당 월 $21(50 GB/100 GB), 추가 저장 GB당 $0.25·전송 GB당 $0.50, 컨테이너 레지스트리 저장·대역폭은 현재 무료; Quay.io Developer 월 $15(비공개 저장소 5개)~15,000개 월 $21,700, 30일 체험만.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/docker-hub-vs-github-packages-vs-quay.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/docker-hub-vs-github-packages-vs-quay.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/docker-hub-vs-github-packages-vs-quay.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/docker-hub-vs-github-packages-vs-quay.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/docker-hub-vs-github-packages-vs-quay.html">
+  <meta property="og:title" content="Docker Hub vs GitHub Packages vs Quay 2027: 풀 한도와 무료 컨테이너 저장">
+  <meta property="og:description" content="Docker Hub 무료 비공개 1개·시간당 100풀, Teams 사용자당 월 $15(2명부터). GitHub Packages 무료 500 MB/1 GB, Team $4(2 GB/10 GB), GB당 $0.25 저장·$0.50 전송, 컨테이너 저장·대역폭 현재 무료. Quay 비공개 5개 월 $15. 2026-12-30 확인, USD.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/docker-hub-vs-github-packages-vs-quay.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Docker Hub vs GitHub Packages vs Quay 요금 2027 — 컨테이너 레지스트리 풀 한도와 무료 컨테이너 저장, 2026-12-30 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Docker Hub vs GitHub Packages vs Quay 2027: 풀 한도와 무료 컨테이너 저장">
+  <meta name="twitter:description" content="Docker Hub 무료 시간당 100풀·비공개 1개, Teams $15/명/월 · GitHub Packages 무료 500 MB/1 GB, Team $4/명, $0.25/GB+$0.50/GB, ghcr 저장 현재 무료 · Quay 비공개 5개 $15/월, 무료 등급 없음 · 2026-12-30, USD.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/docker-hub-vs-github-packages-vs-quay.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Docker Hub vs GitHub Packages vs Quay 요금 비교 2027: 풀 한도·무료 컨테이너 저장·저장소 개수 함정",
+  "url": "https://a2alabs.dev/docker-hub-vs-github-packages-vs-quay.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2026-12-30 22:50 KST USD 기준 docker.com/pricing·docs.github.com·quay.io/plans 확인: Docker Hub 무료 비공개 저장소 1개·시간당 100풀(비인증 10풀/IP/시간), Teams 사용자당 월 $15(2명부터, 풀·비공개 저장소 무제한), Custom 별도; GitHub Packages 무료 월 500 MB·1 GB 전송, Team 사용자당 월 $4(2 GB/10 GB), Enterprise 사용자당 월 $21(50 GB/100 GB), 추가 저장 GB당 $0.25·전송 GB당 $0.50, 컨테이너 레지스트리 저장·대역폭은 현재 무료; Quay.io Developer 월 $15(비공개 저장소 5개)~15,000개 월 $21,700, 30일 체험만.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Docker Hub — 무료 $0(사용자 1명, 시간당 100풀, 비공개 저장소 1개, 공개 무제한); Teams 사용자당 월 $15(2명부터, 풀·비공개 저장소 무제한); 대규모 조직 Custom",
+      "description": "2026-12-30 docker.com/pricing·docker.com/pricing/faq 확인: Individual Free $0, Docker Desktop·Docker Engine+Kubernetes·Docker Hub·Docker Scout·Docker Debug, 사용자 1명, 시간당 100 Docker Hub 풀, 비공개 저장소 1개, 공개 저장소 무제한, Scout 저장소 1개; Teams 사용자당 월 $15(2명부터, 최대 100명 일괄 추가), 풀 속도 무제한, 비공개 저장소 무제한, 감사 로그, Docker Hub RBAC, 영업일 2일 지원, 연 결제 할인; 대규모 조직 Custom, SSO·SCIM·Hardened Docker Desktop·Enhanced Container Isolation·Image & Registry Access Management·Desktop Insights·영업일 1일 지원; FAQ: 인증 시간당 100풀/사용자, 비인증 IP당 시간당 10풀, 풀에 버전 확인 포함, 신규 연 Teams/Business 25석 최소, 환불 15일, Docker Desktop 무료는 비상업적 오픈소스 또는 직원 250명·매출 $1,000만 미만 기업.",
+      "url": "https://www.docker.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "GitHub Packages — 무료 500 MB 저장+1 GB 전송; Team 사용자당 월 $4(2 GB/10 GB); Enterprise Cloud 사용자당 월 $21(50 GB/100 GB); 추가 저장 $0.25/GB, 추가 전송 $0.50/GB; 컨테이너 레지스트리 저장·대역폭 현재 무료",
+      "description": "2026-12-30 docs.github.com·github.com/pricing/calculator 확인: 공개 패키지 무료; 유입 데이터 무료; 포함량 Free 500 MB/1 GB, Pro 2 GB/10 GB, Free for organizations 500 MB/1 GB, Team 2 GB/10 GB, Enterprise Cloud 50 GB/100 GB; 저장은 GitHub Actions 아티팩트와 공유; 추가 저장 GB당 $0.25; Actions 밖 추가 전송 GB당 $0.50; 컨테이너 레지스트리 이미지 저장·대역폭 현재 무료, 변경 시 최소 1개월 전 통지; Actions GITHUB_TOKEN 다운로드 무료(호스티드·셀프 호스티드), 개인 액세스 토큰은 호스티드 무료·셀프 호스티드 유료; 저장은 시간 단위 누적; 결제 수단 없으면 할당량 소진 시 사용 차단; GitHub Team 사용자당 월 $4, Enterprise Cloud 사용자당 월 $21(Copilot·SAML SSO·SCIM·감사 로그 API 포함).",
+      "url": "https://docs.github.com/en/billing/concepts/product-billing/github-packages",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Quay.io — Developer 월 $15(비공개 5개); Micro $30(10); Small $60(20); 50개 $125; 125개 $250; 250개 $450; 500개 $850; 1,000개 $1,600; 2,000개 $3,100; 15,000개 $21,700; 공개 저장소 무제한; 30일 무료 체험",
+      "description": "2026-12-30 quay.io/plans 확인: 비공개 저장소 개수로 과금 — Developer 월 $15(비공개 5개), Micro $30(10), Small $60(20), 50개 $125, 125개 $250, 250개 $450, 500개 $850, 1,000개 $1,600, 2,000개 $3,100, 15,000개 $21,700; 공개 저장소 무제한; FAQ 기준 공개 저장소 저장·서빙 무제한; 모든 플랜 30일 무료 체험; 모든 플랜에 지속적 통합·로봇 계정·팀·SSL 암호화·로깅·감사·인보이스 이력 포함; 플랜 변경 일할 계산; Stripe 결제; 비공개 저장소 저장·대역폭 한도 미공개; Red Hat Quay 셀프 호스팅은 배포 단위 가격(공개 가격 없음), Red Hat OpenShift Platform Plus에 포함.",
+      "url": "https://quay.io/plans/",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/docker-hub-vs-github-packages-vs-quay.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Docker Hub 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Docker Hub Individual Free는 $0으로 사용자 1명, 시간당 100 Docker Hub 풀, 비공개 저장소 1개, 공개 저장소 무제한입니다. Teams는 2명부터 사용자당 월 $15로 풀 속도 무제한, 비공개 저장소 무제한, 감사 로그, 역할 기반 접근 제어가 포함됩니다. SSO·SCIM·Hardened Docker Desktop이 필요한 대규모 조직은 별도 견적(Custom)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Docker Hub 무료 풀 한도는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Docker FAQ에 인증 Personal 사용자는 시간당 100풀/사용자, 비인증 사용자는 IP당 시간당 10풀이라고 적혀 있습니다. 이미지 풀에는 버전 확인과 공개·비공개 저장소에서 내려받는 이미지가 모두 포함되며, 한도에 닿으면 시간이 지날 때까지 풀이 멈춥니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "GitHub Packages 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공개 패키지는 무료입니다. 비공개 패키지는 GitHub Free 500 MB 저장·월 1 GB 전송, GitHub Pro·Team(GitHub Team 사용자당 월 $4) 2 GB·10 GB, GitHub Enterprise Cloud(사용자당 월 $21) 50 GB·100 GB가 포함되고, 추가 저장 GB당 $0.25, Actions 밖 추가 전송 GB당 $0.50입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "GitHub Container Registry는 정말 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GitHub 청구 문서에는 컨테이너 레지스트리의 이미지 저장과 대역폭이 현재 무료이며 이 정책이 바뀌면 최소 1개월 전에 알린다고 적혀 있습니다. 다른 GitHub Packages 형식은 플랜의 저장·전송 할당량에서 차감되고 이 할당량은 GitHub Actions 아티팩트와 공유됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quay 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quay.io는 비공개 저장소 개수로 가격이 정해집니다: Developer 월 $15(비공개 5개), Micro $30(10개), Small $60(20개), 이후 비공개 50개 $125, 125개 $250, 250개 $450, 500개 $850, 1,000개 $1,600, 2,000개 $3,100, 15,000개 $21,700입니다. 공개 저장소는 저장·서빙 무제한으로 무료이고 모든 플랜에 30일 무료 체험이 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사용자 5명·비공개 저장소 20개면 어디가 가장 싸죠?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "목록 정가 기준으로 Quay Small이 비공개 20개에 월 $60, GitHub Team이 사용자당 $4×5 = 월 $20에 2 GB 저장·10 GB 전송(컨테이너 이미지 저장·대역폭 현재 무료), Docker Hub Teams가 사용자당 $15×5 = 월 $75에 풀·비공개 저장소 무제한(자체 계산)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "GitHub Actions로 패키지를 내려받으면 전송 요금이 붙나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 워크플로가 GITHUB_TOKEN으로 패키지를 내려받으면 그 데이터 전송은 호스티드·셀프 호스티드 러너 모두에서 호스팅 저장소의 할당량에 포함되지 않습니다. 개인 액세스 토큰으로 받으면 호스티드 러너는 무료, 셀프 호스티드 러너는 유료입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quay에 무료 등급이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "없습니다. Quay.io는 모든 플랜에 30일 무료 체험과 무료 공개 저장소(무제한)를 제공하지만 비공개 저장소는 Developer 플랜 월 $15(비공개 5개)부터 시작합니다."
+      }
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Docker Hub vs GitHub Packages vs Quay: 컨테이너 레지스트리 요금 비교",
+      "item": "https://a2alabs.dev/docker-hub-vs-github-packages-vs-quay.html"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Docker Hub vs GitHub Packages vs Quay 요금 비교 2027: 풀 한도·무료 컨테이너 저장·저장소 개수 함정",
+  "description": "2026-12-30 22:50 KST USD 기준 docker.com/pricing·docs.github.com·quay.io/plans 확인: Docker Hub 무료 비공개 저장소 1개·시간당 100풀(비인증 10풀/IP/시간), Teams 사용자당 월 $15(2명부터, 풀·비공개 저장소 무제한), Custom 별도; GitHub Packages 무료 월 500 MB·1 GB 전송, Team 사용자당 월 $4(2 GB/10 GB), Enterprise 사용자당 월 $21(50 GB/100 GB), 추가 저장 GB당 $0.25·전송 GB당 $0.50, 컨테이너 레지스트리 저장·대역폭은 현재 무료; Quay.io Developer 월 $15(비공개 저장소 5개)~15,000개 월 $21,700, 30일 체험만.",
+  "url": "https://a2alabs.dev/docker-hub-vs-github-packages-vs-quay.html",
+  "image": "https://a2alabs.dev/en/og/docker-hub-vs-github-packages-vs-quay.png",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+
+<style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+</style>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="./">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">구매 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Docker Hub vs GitHub Packages vs Quay: 컨테이너 레지스트리 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">Checked 2026-12-30 22:50 KST · USD</li>
+      <li>컨테이너 레지스트리 · 3개 서비스 · 풀·GB·비공개 저장소</li>
+      <li>Docker Hub · GitHub Packages · Quay</li>
+    </ul>
+    <h1>
+      Docker Hub vs GitHub Packages vs Quay 요금 비교 2027: 컨테이너 레지스트리는 얼마이고 어디서 새나?
+      <span class="h1-sub">Docker Hub가 무료 풀을 시간 단위로 막는 이유, GitHub Packages가 GB로 과금하면서도 컨테이너 이미지 저장은 현재 무료라고 적는 이유, Quay가 사용자·용량이 아니라 비공개 저장소 개수로 받는 이유</span>
+    </h1>
+    <p class="lede">
+      <p>2027년 컨테이너 레지스트리를 고르고 계신가요? 2026-12-30 기준으로 <strong>Docker Hub·GitHub Packages·Quay</strong> 공식 요금 페이지를 USD로 열어 각 서비스가 무엇으로 과금하는지 — 시간당 풀, 비공개 저장소, 사용자, 저장 GB, 전송 GB — 한 줄씩 읽었습니다.</p>      <p>핵심은 이렇습니다. <strong>Docker Hub 무료</strong>는 <strong>비공개 저장소 1개와 시간당 100풀</strong>(비인증 사용자는 <strong>IP당 시간당 10풀</strong>)이고 <strong>Teams는 사용자당 월 $15</strong>(2명부터)로 풀과 비공개 저장소가 무제한입니다. <strong>GitHub Packages</strong>는 무료에서 <strong>월 500 MB 저장·1 GB 전송</strong>, <strong>Team(사용자당 월 $4)</strong>에서 2 GB·10 GB, <strong>Enterprise(사용자당 월 $21)</strong>에서 50 GB·100 GB이고 <strong>추가 저장 GB당 $0.25, Actions 밖 전송 GB당 $0.50</strong>입니다 — 문서에는 <strong>컨테이너 레지스트리 저장·대역폭이 현재 무료</strong>라고 적혀 있습니다. <strong>Quay.io</strong>는 비공개 저장소 개수로 과금해 <strong>Developer 월 $15(5개)</strong>부터 <strong>15,000개 월 $21,700</strong>까지이고 공개 저장소는 무료, <strong>30일 체험만 있고 무료 등급은 없습니다</strong>.</p>
+    </p>
+    <ul class="meta-row" aria-label="기준">
+      <li><strong>확인</strong><time datetime="2026-12-30T22:50+09:00">2026-12-30 22:50 KST</time> (2026-12-30 13:50 UTC)</li>
+      <li><strong>기준</strong>개발 팀 · 사용자 5~10명 · 비공개 저장소 20개 · 비공개 컨테이너 이미지 · 월 USD 정가</li>
+      <li><strong>통화</strong>USD 정가 · 세전(요금 페이지에 세금 기준 표기 없음)</li>
+      <li><strong>플랜</strong>Docker Hub · GitHub Packages · Quay</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">2026-12-30 22:50 KST 확인 · USD · 컨테이너 레지스트리 · 풀·GB·비공개 저장소 · 출처: docker.com, docs.github.com, quay.io · 공식 요금 페이지 · 가격은 바뀔 수 있음</p>
+        <p>고지: 이 페이지에는 제휴·스폰서 링크가 없습니다. 모든 외부 링크는 각 사업자 공식 요금·문서 페이지로 바로 연결되며 수수료를 받지 않습니다. 어떤 플랜도 구매·실측하지 않았고, 수치는 확인 시점 사업자가 공개한 USD 정가(별도 표기가 없으면 세전)입니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 2027년 컨테이너 레지스트리, Docker Hub·GitHub Packages·Quay 중 어디가 진짜 싸고 뭘 조심해야 할까? — 빠른 답변</h2>
+      <p class="section-lead">이미지를 누가 얼마나 당기는지, 공개인지 비공개인지, 코드가 이미 GitHub에 있는지부터 보세요. Docker Hub는 무료 풀을 시간 단위로 막고, GitHub Packages는 저장·전송을 GB로 세며(컨테이너 저장은 현재 무료), Quay는 비공개 저장소 개수로 과금합니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">빠른 답변 · DOCKER HUB VS GITHUB PACKAGES VS QUAY · 2026-12-30 22:50 KST 확인 · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 밀면 모든 열이 보입니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">빠른 답변 — 비공개 저장소·사용자 수·풀 양으로 고르기 (USD 정가, 2026-12-30 22:50 KST 확인)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상황</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격 (USD)</th>
+                <th scope="col">포함·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">공개 이미지만 하루 종일 당기는 1인 개발자</th>
+                <td><strong>Docker Hub — 무료 · GitHub Packages — 무료 · Quay — 공개 저장소 무제한</strong></td>
+                <td><span class="price-main">$0</span></td>
+                <td>Docker Hub 무료: 공개 저장소 무제한, 비공개 1개, 인증 시 시간당 100풀; GitHub Packages 무료: 공개 패키지 무료, 비공개 500 MB 저장·1 GB 전송; Quay: 공개 저장소 무제한, 공개 저장소 저장·서빙 무제한, 비공개 무료 등급 없음</td>
+                <td class="qa-trap">Docker Hub 무료는 비인증 풀을 IP당 시간당 10풀로 제한하고 시간이 지날 때까지 풀이 멈춤; 풀에는 버전 확인도 포함; GitHub 무료 500 MB는 Actions 아티팩트와 공유</td>
+              </tr>
+              <tr>
+                <th scope="row">비공개 저장소 20개를 쓰는 개발자 5명 팀</th>
+                <td><strong>GitHub Packages — Team · Quay — Small · Docker Hub — Teams</strong></td>
+                <td><span class="price-main">$60</span><br><small>Quay Small 비공개 20개/월 · GitHub Team 5명 $20/월 · Docker Hub Teams 5명 $75/월</small></td>
+                <td>Quay Small 월 $60(비공개 20개, 공개 무제한, 팀·로봇 계정·CI); GitHub Team 사용자당 월 $4 = 5명 월 $20(2 GB 저장·10 GB 전송, 컨테이너 이미지는 현재 무료); Docker Hub Teams 사용자당 월 $15 = 5명 월 $75(풀·비공개 저장소 무제한)</td>
+                <td class="qa-trap">GitHub Team 2 GB는 Packages와 Actions 아티팩트가 공유하고 추가 저장 GB당 $0.25; Docker Hub Teams는 2명부터이고 요금 FAQ에는 현재 페이지에 없는 월 $16/명 Team 가격이 남아 있음; Quay 비공개 저장소 용량 한도는 미공개</td>
+              </tr>
+              <tr>
+                <th scope="row">Docker Hub에서 풀·비공개 저장소를 무제한으로 쓰고 싶은 팀</th>
+                <td><strong>Docker Hub — Teams</strong><br>사용자당 월 $15</td>
+                <td><span class="price-main">$15</span><br><small>/사용자·월 · 2명부터 · 풀 무제한 · 비공개 저장소 무제한</small></td>
+                <td>Docker Hub 풀 속도 무제한; 비공개 저장소 무제한; 감사 로그; Docker Hub 역할 기반 접근 제어; 영업일 기준 2일 지원 응답; 2명부터 시작, 최대 100명 일괄 추가; 연 결제 할인</td>
+                <td class="qa-trap">5명이면 월 $75(자체 계산); FAQ 기준 신규 연 계약은 최소 25석; Docker Desktop 무료 사용은 비상업적 오픈소스 또는 직원 250명·연 매출 $1,000만 미만 기업으로 제한</td>
+              </tr>
+              <tr>
+                <th scope="row">GitHub Actions로 컨테이너 이미지를 푸시하는 GitHub 팀</th>
+                <td><strong>GitHub Packages / 컨테이너 레지스트리(ghcr.io)</strong><br>컨테이너 저장 현재 무료</td>
+                <td><span class="price-main">$4</span><br><small>GitHub Team 사용자당 월 · 컨테이너 이미지 저장·대역폭 현재 무료</small></td>
+                <td>컨테이너 레지스트리 저장·대역폭은 현재 무료; 공개 패키지 무료; 유입 데이터 무료; GitHub Actions에서 GITHUB_TOKEN으로 내려받으면 전송 할당량에 불포함; Team은 다른 패키지용 2 GB 저장·10 GB 전송</td>
+                <td class="qa-trap">“현재 무료”는 계약이 아니라 정책 — 변경 시 최소 1개월 전에 통지한다고 GitHub가 밝힘; Packages 저장 공간은 Actions 아티팩트와 공유; 셀프 호스팅 러너에서 개인 액세스 토큰으로 받으면 유료</td>
+              </tr>
+              <tr>
+                <th scope="row">Actions 밖에서 비공개 패키지 50 GB를 푸시하는 팀</th>
+                <td><strong>GitHub Packages — Team 또는 Enterprise</strong></td>
+                <td><span class="price-main">$0.25</span><br><small>/GB 추가 저장 · Actions 밖 추가 전송 GB당 $0.50</small></td>
+                <td>GitHub Team 5명 = 월 $20에 2 GB 저장·10 GB 전송; 50 GB 저장이면 48 GB 초과 × $0.25 = 월 $12 추가(자체 계산); 50 GB 전송이면 40 GB 초과 × $0.50 = 월 $20 추가(자체 계산); 합계 약 월 $52(자체 계산); Enterprise Cloud 사용자당 월 $21에 50 GB·100 GB 포함</td>
+                <td class="qa-trap">저장은 월 전체에 걸쳐 시간 단위로 누적 — 청구일 당일에 패키지를 지워도 이미 쌓인 요금은 사라지지 않음; 전송은 월말 GB 단위 올림; 결제 수단이 없으면 할당량에서 사용이 차단됨</td>
+              </tr>
+              <tr>
+                <th scope="row">SSO·SCIM·감사 제어가 필요한 대규모 조직</th>
+                <td><strong>Docker Hub — 대규모 조직(Custom) · GitHub Enterprise Cloud · Quay — 비공개 1,000개 이상</strong></td>
+                <td><span class="price-main">$21</span><br><small>GitHub Enterprise 사용자당 월 · Docker Custom 별도 · Quay 비공개 1,000개 월 $1,600</small></td>
+                <td>GitHub Enterprise Cloud 사용자당 월 $21: 50 GB 저장·100 GB 전송, Copilot 포함, SAML SSO, SCIM, 감사 로그 API, CI/CD 50,000분; Docker 대규모 조직: SSO, SCIM, Hardened Docker Desktop, Enhanced Container Isolation, Image & Registry Access Management, Desktop Insights, 영업일 1일 지원, 사용자 상한 없음; Quay 대용량: 비공개 1,000개 월 $1,600, 15,000개 월 $21,700</td>
+                <td class="qa-trap">Docker SSO/SCIM 등급은 가격 미공개(Custom); Quay의 Red Hat Quay 셀프 호스팅은 배포 단위 견적이고 미공개; Quay는 비공개 저장소 저장·대역폭 한도를 공개하지 않음</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note"><strong>읽는 법:</strong> Docker Hub는 시간당 풀과 플랜별 비공개 저장소로, GitHub Packages는 저장 GB와 전송 GB로(컨테이너 이미지 저장·대역폭은 현재 무료), Quay는 비공개 저장소 개수로 과금합니다. <strong>미공개</strong>는 확인 시점 공식 페이지에 수치가 없던 항목입니다. <strong>확인:</strong> 어떤 플랜도 구매·실측하지 않았고, 수치는 사업자가 공개한 USD 정가입니다. <strong>링크:</strong> 모든 외부 링크는 공식 페이지로 바로 연결되는 제휴 없는 링크입니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약 · 먼저 답부터</p>
+        <p class="tldr-answer">
+
+2026-12-30 22:50 KST USD 기준 docker.com/pricing·docs.github.com·quay.io/plans 확인: <strong>Docker Hub</strong> Individual Free $0 — 사용자 1명, 시간당 100 Docker Hub 풀, 비공개 저장소 1개, 공개 저장소 무제한, Docker Desktop·Engine+Kubernetes·Scout·Debug; Teams 사용자당 월 $15(2명부터, 최대 100명 일괄 추가) — 풀 무제한, 비공개 저장소 무제한, 감사 로그, RBAC, 영업일 2일 지원; 대규모 조직 Custom — SSO, SCIM, Hardened Docker Desktop 등. <strong>GitHub Packages</strong> — 공개 패키지 무료; 무료 500 MB 저장·월 1 GB 전송, Pro·Team 2 GB·10 GB, Enterprise Cloud 50 GB·100 GB; 추가 저장 GB당 $0.25, Actions 밖 추가 전송 GB당 $0.50; 컨테이너 레지스트리 저장·대역폭 현재 무료; GitHub Team 사용자당 월 $4, Enterprise Cloud 사용자당 월 $21. <strong>Quay.io</strong> Developer 월 $15(비공개 5개), Micro $30(10), Small $60(20), 50개 $125, 125개 $250, 250개 $450, 500개 $850, 1,000개 $1,600, 2,000개 $3,100, 15,000개 $21,700; 공개 저장소 무제한; 30일 무료 체험; 무료 등급 없음.
+        
+        </p>
+        <ul class="tldr-points">
+          <li><strong>Docker Hub 플랜:</strong> Individual Free $0 — Docker Desktop, Docker Engine + Kubernetes, Docker Hub, Docker Scout, Docker Debug; 사용자 1명; 시간당 100 Docker Hub 풀; 비공개 저장소 1개; 공개 저장소 무제한; Scout 사용 저장소 1개. Teams 사용자당 월 $15(월 또는 연, 연 할인) — 2명부터, 최대 100명 일괄 추가, 풀 속도 무제한, 비공개 저장소 무제한, 감사 로그, Docker Hub RBAC, 영업일 2일 지원 응답. 대규모 조직(Custom) — SSO, SCIM, Hardened Docker Desktop, Enhanced Container Isolation, Image & Registry Access Management, Desktop Insights Dashboard, 영업일 1일 지원, 사용자 상한 없음.</li>
+          <li><strong>Docker Hub 한도·함정:</strong> FAQ 기준 인증 Personal 사용자는 시간당 100풀/사용자, 비인증 사용자는 IP당 시간당 10풀; 이미지 풀에는 버전 확인과 공개·비공개 저장소에서 내려받는 이미지가 모두 포함; 무료 한도에 닿으면 풀은 시간이 지날 때까지 멈춤; 신규 연 Teams/Business 고객은 최소 25석(기존 연 계약 변경은 10석 추가); 요금 FAQ에는 현재 요금 페이지에 없는 Docker Pro(연 $9/월 $11)와 Team 월 $16/사용자가 남아 있고 현재 페이지에는 Free·Teams $15·Custom만 표시; 셀프서브 환불은 15일 이내; Docker Desktop 무료 사용은 비상업적 오픈소스 또는 직원 250명·연 매출 $1,000만 미만 기업으로 제한.</li>
+          <li><strong>GitHub Packages 포함량:</strong> 공개 패키지는 무료이고 유입 데이터도 무료; 비공개 패키지는 월 저장·전송 할당량을 공유 — Free 500 MB/1 GB, Pro 2 GB/10 GB, Free for organizations 500 MB/1 GB, Team 2 GB/10 GB, Enterprise Cloud 50 GB/100 GB; Packages 저장 공간은 GitHub Actions 아티팩트와 공유; 초과 시 추가 저장 GB당 $0.25, Actions 밖 추가 전송 GB당 $0.50; 컨테이너 레지스트리 저장·대역폭은 현재 무료이며 변경 시 최소 1개월 전에 통지.</li>
+          <li><strong>GitHub 집계 규칙:</strong> 비공개 500 MB 패키지를 푸시하면 저장소 소유자 저장 공간 500 MB 사용; 옛 버전을 지우지 않고 500 MB를 다시 푸시하면 1 GB; 비공개 500 MB 패키지를 내려받으면 전송 500 MB; GitHub Actions에서 GITHUB_TOKEN으로 내려받으면 호스팅 저장소의 전송 할당량에 불포함(호스티드·셀프 호스티드 모두), 개인 액세스 토큰은 호스티드 무료·셀프 호스티드 유료; 저장은 월 전체 시간 단위 누적 후 MB 단위 반올림, 전송은 월말 GB 단위 반올림; 유효한 결제 수단이 없으면 할당량 소진 시 사용 차단.</li>
+          <li><strong>Quay.io 플랜:</strong> 비공개 저장소 개수로 과금 — Developer 월 $15(비공개 5개), Micro $30(10), Small $60(20), 이후 50개 $125, 125개 $250, 250개 $450, 500개 $850, 1,000개 $1,600, 2,000개 $3,100, 15,000개 $21,700; 공개 저장소 무제한; 모든 플랜 30일 무료 체험; 모든 플랜에 지속적 통합(GitHub·Bitbucket·GitLab 푸시 빌드), 로봇 계정, 팀, SSL 암호화, 로깅·감사, 인보이스 이력 포함; 플랜 변경은 일할 계산; Red Hat Quay 셀프 호스팅은 배포 단위 가격이고 Red Hat OpenShift Platform Plus에 포함.</li>
+          <li><strong>계산 합계(자체 계산):</strong> 사용자 5명·비공개 저장소 20개 — Quay Small 월 $60; GitHub Team 5×$4 = 월 $20(컨테이너 저장 현재 무료); Docker Hub Teams 5×$15 = 월 $75. 사용자 10명 — GitHub Team 월 $40, Docker Hub Teams 월 $150, Quay는 사용자 수와 무관. GitHub Team(5명)에서 비공개 패키지 50 GB 저장·50 GB 전송이면 $20 + 48 GB×$0.25 + 40 GB×$0.50 = 월 $52(자체 계산).</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag pick-tag tag--accent">가장 익숙한 레지스트리 · 무료 시간당 100풀</span>
+          <h3>Docker Hub</h3>
+          <p class="pick-price">$0 <small>무료: 비공개 1개, 공개 무제한, 시간당 100풀(비인증 IP당 10풀) · Teams 사용자당 월 $15(2명부터) · SSO/SCIM은 Custom</small></p>
+          <p>모두의 Dockerfile이 당겨 가는 공개 레지스트리 — 비공개 1개와 인증 풀 시간당 100개가 무료이고, Teams는 사용자당 $15에 풀·저장소 무제한입니다.</p>
+          <a class="pick-link" href="#docker">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag pick-tag tag--best">코드가 GitHub에 있으면 최저가 · 컨테이너 저장 현재 무료</span>
+          <h3>GitHub Packages / ghcr.io</h3>
+          <p class="pick-price">$0 <small>무료: 500 MB 저장+1 GB 전송, 공개 패키지 무료 · Team 사용자당 월 $4(2 GB/10 GB) · 추가 저장 $0.25/GB · 추가 전송 $0.50/GB · 컨테이너 레지스트리 저장·대역폭 현재 무료</small></p>
+          <p>컨테이너 이미지 저장·대역폭이 현재 무료이고 Actions의 GITHUB_TOKEN 다운로드는 전송에 불포함이며 Team이 사용자당 월 $4뿐입니다.</p>
+          <a class="pick-link" href="#github">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag pick-tag tag--value">비공개 저장소당 과금 · 5개 $15</span>
+          <h3>Quay</h3>
+          <p class="pick-price">$0 <small>Developer 월 $15(비공개 5개) · Small 월 $60(20개) · 1,000개 월 $1,600 · 15,000개 월 $21,700 · 30일 체험, 무료 등급 없음</small></p>
+          <p>비공개 저장소 개수로 예측 가능하게 과금하고 공개 저장소 무제한, CI·로봇 계정·감사 로깅이 모든 플랜에 포함됩니다.</p>
+          <a class="pick-link" href="#quay">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 2027년 컨테이너 레지스트리, 진짜 함정은 Docker Hub의 시간당 풀일까, GitHub Packages의 GB 계량일까, Quay의 저장소 개수일까?</h2>
+      <div class="callout" role="note" aria-label="구매 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">함정은 월 요금이 아닙니다: Docker Hub는 시간당 100풀에서 멈추고 버전 확인도 풀로 세며, GitHub의 “컨테이너 저장 현재 무료”는 1개월 전 통지로 바뀔 수 있는 정책이고, Quay는 무료 등급도 저장 한도도 없습니다</p>
+            <p><strong>첫째, Docker Hub 무료 풀 한도는 생각보다 많이 셉니다.</strong> FAQ에 인증 Personal 사용자는 시간당 100풀/사용자, 비인증 사용자는 IP당 시간당 10풀로 적혀 있고, 이미지 풀에는 버전 확인과 공개·비공개 저장소에서 내려받는 이미지가 모두 포함됩니다. 한도에 닿으면 풀은 시간이 지날 때까지 멈춥니다. Teams(사용자당 월 $15, 2명부터)는 풀 한도와 비공개 저장소 상한을 없애고, FAQ에는 신규 연 Teams/Business 계약에 25석 최소 주문이 붙습니다.</p>
+            <p><strong>둘째, GitHub의 무료 컨테이너 저장은 계약이 아니라 현재 정책입니다.</strong> 청구 문서에는 컨테이너 레지스트리의 이미지 저장과 대역폭이 현재 무료이며 정책이 바뀌면 최소 1개월 전에 알린다고 적혀 있습니다. 나머지 GitHub Packages는 모두 계량됩니다: 무료 500 MB·1 GB, Team(사용자당 월 $4) 2 GB·10 GB, Enterprise Cloud(사용자당 월 $21) 50 GB·100 GB, 초과 시 저장 GB당 $0.25와 Actions 밖 전송 GB당 $0.50 — 그리고 저장 공간은 Actions 아티팩트와 공유합니다.</p>
+            <p><strong>셋째, Quay는 무료 비공개 저장소도, 공개된 저장 한도도 없습니다.</strong> Quay.io 호스팅 플랜은 오직 비공개 저장소 개수로 가격이 정해집니다 — 5개 월 $15, 20개 월 $60 — 무료는 30일 체험뿐입니다. 요금 페이지에는 비공개 저장소의 저장·대역폭 한도나 초과 단가가 없고 모두 “미공개”입니다. Red Hat Quay 셀프 호스팅 에디션도 배포 단위 가격으로 공개되지 않습니다.</p>
+            <p><strong>넷째, 요금 페이지가 자기 FAQ와 어긋납니다.</strong> Docker 요금 페이지는 지금 Individual Free, Teams 사용자당 월 $15, Custom만 보여 주는데 요금 FAQ에는 Docker Pro 연 $9/월 $11과 Team 월 $16/사용자가 남아 있습니다. Teams 연 결제는 “할인”이라고만 하고 할인율은 없습니다. GitHub 계산기의 가격은 공식 정가지만 할당량 표는 문서에 있고, 무료 500 MB는 Actions와 공유됩니다. Quay는 저장소 개수 과금이라 작은 저장소가 많은 팀이 큰 저장소 몇 개를 쓰는 팀보다 더 냅니다.</p>
+          <p class="quote">
+            “2026-12-30 공식 페이지 기준: Docker Hub 무료 $0(사용자 1명, 시간당 100풀, 비공개 저장소 1개, 공개 무제한), Teams 사용자당 월 $15(2명부터, 풀·비공개 저장소 무제한), 대규모 조직 Custom; GitHub Packages 무료 500 MB 저장+1 GB 전송, Pro·Team 2 GB+10 GB, Enterprise Cloud 50 GB+100 GB, 추가 저장 GB당 $0.25, Actions 밖 추가 전송 GB당 $0.50, 컨테이너 이미지 저장·대역폭 현재 무료, GitHub Team 사용자당 월 $4, Enterprise Cloud 사용자당 월 $21; Quay.io Developer 월 $15(비공개 5개), Micro $30(10), Small $60(20), 50개 $125, 125개 $250, 250개 $450, 500개 $850, 1,000개 $1,600, 2,000개 $3,100, 15,000개 $21,700, 30일 무료 체험.”
+          </p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><strong>각 사가 세는 단위를 먼저 보세요.</strong> Docker Hub=시간당 풀과 플랜별 비공개 저장소, GitHub Packages=저장 GB와 전송 GB(컨테이너 저장 현재 무료), Quay=비공개 저장소 개수. 사용자 5명·비공개 저장소 20개면 Quay Small 월 $60, GitHub Team 월 $20+저장 초과분, Docker Hub Teams 월 $75(자체 계산)입니다.</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><strong>한도에 닿으면 무슨 일이 벌어지는지 확인하세요.</strong> Docker Hub는 시간당 100풀(비인증 IP당 10풀)에서 시간이 지날 때까지 멈춥니다. GitHub는 결제 수단이 없으면 할당량에서 차단하고 이후 저장 GB당 $0.25·전송 GB당 $0.50을 청구합니다. Quay는 다음 저장소 묶음으로 올라갑니다(비공개 50개 월 $125).</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><strong>컨테이너 레지스트리 정책 문장을 읽으세요.</strong> GitHub의 컨테이너 이미지 저장·대역폭은 현재 무료이고 변경 시 최소 1개월 전에 알립니다. 다른 패키지 유형(npm·Maven·NuGet·RubyGems)은 Actions 아티팩트와 공유하는 500 MB/2 GB/50 GB 할당량에서 나갑니다.</span></li>
+            <li><span class="step" aria-hidden="true">4</span><span><strong>스티커 가격이 아니라 실제 상한을 비교하세요.</strong> GitHub Team 사용자당 월 $4에는 저장 2 GB·전송 10 GB뿐이고 Enterprise Cloud 사용자당 월 $21에 50 GB·100 GB입니다. Docker Hub Teams 사용자당 월 $15에는 공개된 저장 한도가 아예 없고, Quay는 사용자당 가격이 없으며 비공개 1,000개면 월 $1,600입니다.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> Docker Hub·GitHub Packages·Quay의 풀 한도, 저장 GB, 비공개 저장소, 사용자당 요금은 어떻게 다를까?</h2>
+      <p class="section-lead">2026-12-30 22:50 KST에 docker.com/pricing, docker.com/pricing/faq, docs.github.com(GitHub Packages billing·Product usage included), github.com/pricing/calculator, quay.io/plans에서 읽은 USD 정가입니다. 사용자 5명·비공개 저장소 20개 기준 월 합계와 초과 예시는 자체 계산입니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 밀면 10개 열이 모두 보입니다: 가격, 무료 제공량, 유료 포함량, 추가 요금, 결제·약정, 한도, 상한·중단, 결제 전 함정·주의, 추천 대상.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Docker Hub·GitHub Packages·Quay — 풀 한도, 저장 GB, 비공개 저장소, 사용자당 요금 2026-12-30 22:50 KST 확인</caption>
+          <thead>
+            <tr>
+              <th scope="col">서비스 · 플랜<br><span class="th-sub">무료 → 유료 순</span></th>
+              <th scope="col">가격 (USD)<br><span class="th-sub">월 · 연</span></th>
+              <th scope="col">무료 제공량<br><span class="th-sub">$0으로 받는 것</span></th>
+              <th scope="col">유료 제공량<br><span class="th-sub">진입 유료 플랜에 포함된 것</span></th>
+              <th scope="col">추가 요금<br><span class="th-sub">초과 · 애드온 · 전송</span></th>
+              <th scope="col">결제 · 약정<br><span class="th-sub">월 · 연 · 좌석</span></th>
+              <th scope="col">한도<br><span class="th-sub">풀 · GB · 저장소</span></th>
+              <th scope="col">상한·중단<br><span class="th-sub">플랜이 멈추는 지점</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 숨기는 것</span></th>
+              <th scope="col">추천 대상<br><span class="th-sub">누가 고르면 좋은가</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Docker Hub</span>
+                <span class="prod-name">Individual Free — $0 (비공개 1개, 시간당 100풀)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">사용자 1명 · 시간당 100 Docker Hub 풀 · 비공개 저장소 1개 · 공개 무제한 · Scout 저장소 1개</span><span class="cta-cell"><a class="cta-sm" href="https://www.docker.com/pricing/" data-tool="docker" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Docker Hub">요금 확인</a></span></td>
+              <td>Docker Desktop; Docker Engine + Kubernetes; Docker Hub; Docker Scout; Docker Debug; 사용자 1명; 시간당 100 Docker Hub 풀; 비공개 저장소 1개; 공개 저장소 무제한; Scout 사용 저장소 1개</td>
+              <td>—</td>
+              <td>비인증 풀은 IP당 시간당 10풀; 시간이 지날 때까지 풀 정지; Docker Desktop 무료 사용은 비상업적 오픈소스 또는 직원 250명·매출 $1,000만 미만 기업</td>
+              <td>무료</td>
+              <td>사용자 1명; 시간당 100풀; 비공개 저장소 1개</td>
+              <td>풀 한도 도달 → 시간이 지날 때까지 정지</td>
+              <td class="trap-cell">풀에 버전 확인 포함; 비인증은 IP당 시간당 10풀; 비공개 저장소 1개뿐</td>
+              <td>공개 이미지를 당기고 푸시하는 개인 개발자</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">Docker Hub</span>
+                <span class="prod-name">Teams — 사용자당 월 $15 (2명부터)</span>
+              </th>
+              <td><span class="price-main">$15</span><span class="price-sub">/사용자·월 · 2명부터 · 풀 무제한 · 비공개 저장소 무제한 · 연 결제 할인</span><span class="cta-cell"><a class="cta-sm" href="https://www.docker.com/pricing/" data-tool="docker" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Docker Hub">요금 확인</a></span></td>
+              <td>—</td>
+              <td>Docker Hub 풀 속도 무제한; 비공개 저장소 무제한; 감사 로그; Docker Hub 역할 기반 접근 제어; 영업일 2일 지원 응답; 최대 100명 일괄 추가</td>
+              <td>연 결제 할인(율 미공개); FAQ 기준 신규 연 계약은 최소 25석; 공개된 저장 한도 없음</td>
+              <td>월 또는 연; 5명 월 $75, 10명 월 $150(자체 계산)</td>
+              <td>2명부터(최대 100명 일괄); 풀·비공개 저장소 무제한</td>
+              <td>풀 한도·저장소 상한 없음</td>
+              <td class="trap-cell">FAQ에는 현재 페이지에 없는 Team 월 $16/사용자와 Docker Pro($9/$11)가 남아 있음; 신규 연 계약 25석 최소</td>
+              <td>Docker 가격으로 풀·비공개 저장소를 무제한으로 쓰고 싶은 팀</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">Docker Hub</span>
+                <span class="prod-name">대규모 조직 — Custom (SSO, SCIM, 영업일 1일 지원)</span>
+              </th>
+              <td><span class="price-main">Custom</span><span class="price-sub">Teams 전체에 SSO, SCIM, Hardened Docker Desktop, Enhanced Container Isolation, Image & Registry Access Management, Desktop Insights</span><span class="cta-cell"><a class="cta-sm" href="https://www.docker.com/pricing/" data-tool="docker" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Docker Hub">요금 확인</a></span></td>
+              <td>—</td>
+              <td>Hardened Docker Desktop; SSO; SCIM 사용자 프로비저닝; Enhanced Container Isolation; Image & Registry Access Management; Desktop Insights Dashboard; 영업일 1일 지원 응답; 사용자 상한 없음; Sandboxes 접근</td>
+              <td>가격은 견적 전용; Premium Support & TAM 애드온(24×7·우선 SLA) 별도</td>
+              <td>기본 연 계약; 맞춤 계약</td>
+              <td>사용자 상한 없음; 공개된 저장 한도 없음</td>
+              <td>맞춤</td>
+              <td class="trap-cell">SSO·SCIM·하드닝 데스크톱은 이 맞춤 가격 등급에만 있음; 가격 미공개</td>
+              <td>SSO·SCIM·하드닝 데스크톱이 필요한 엔터프라이즈</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">GitHub Packages</span>
+                <span class="prod-name">Free / Pro / Team — $0~$4/사용자/월 (500 MB~2 GB 저장)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">무료 500 MB+1 GB 전송 · Pro·Team 2 GB+10 GB · Team 사용자당 월 $4 · 컨테이너 레지스트리 저장·대역폭 현재 무료</span><span class="cta-cell"><a class="cta-sm" href="https://docs.github.com/en/billing/concepts/product-billing/github-packages" data-tool="github" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — GitHub Packages">요금 확인</a></span></td>
+              <td>공개 패키지 무료; 유입 데이터 무료; 무료 500 MB 저장·월 1 GB 전송; Pro·Team 2 GB 저장·10 GB 전송; 컨테이너 레지스트리 이미지 저장·대역폭 현재 무료; Actions GITHUB_TOKEN 다운로드 무료; GitHub Team 사용자당 월 $4</td>
+              <td>GitHub Team 사용자당 월 $4: Packages 저장 2 GB·전송 10 GB; 웹 지원; CI/CD 3,000분</td>
+              <td>추가 저장 GB당 $0.25(Actions 아티팩트와 공유); Actions 밖 추가 전송 GB당 $0.50; 저장은 시간 단위 누적</td>
+              <td>사용자당 월; 사용량 매월 후불</td>
+              <td>Team 저장 2 GB·전송 10 GB; 무료 500 MB/1 GB; 컨테이너 저장 현재 무료</td>
+              <td>결제 수단 없이 할당량 소진 → 사용 차단</td>
+              <td class="trap-cell">“컨테이너 저장 현재 무료”는 1개월 전 통지로 바뀔 수 있음; Packages 저장은 Actions와 공유; 셀프 호스팅 PAT 다운로드 유료</td>
+              <td>코드와 CI가 이미 GitHub에 있는 팀</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">GitHub Packages</span>
+                <span class="prod-name">Enterprise Cloud — 사용자당 월 $21 (저장 50 GB, 전송 100 GB)</span>
+              </th>
+              <td><span class="price-main">$21</span><span class="price-sub">/사용자·월 · 저장 50 GB · 월 100 GB 전송 · SAML SSO, SCIM, 감사 로그 API · Copilot 포함</span><span class="cta-cell"><a class="cta-sm" href="https://github.com/pricing" data-tool="github" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — GitHub Packages">요금 확인</a></span></td>
+              <td>—</td>
+              <td>Packages 저장 50 GB·월 100 GB 전송; CI/CD 50,000분; GitHub Copilot; SAML SSO; SCIM; 감사 로그 API; Enterprise Managed Users; SOC 1/SOC 2 보고서; FedRAMP Tailored ATO</td>
+              <td>50 GB/100 GB 초과 시 저장 GB당 $0.25·전송 GB당 $0.50; Premium 지원 애드온</td>
+              <td>사용자당 월; 사용량 후불</td>
+              <td>저장 50 GB; 전송 100 GB; 저장은 Actions 아티팩트와 공유</td>
+              <td>할당량 소진 → 결제 수단 없으면 차단, 이후 계량</td>
+              <td class="trap-cell">Enterprise는 50 GB/100 GB 할당량 때문에 $4에서 $21로 뛰지만 저장 공간은 여전히 Actions와 공유</td>
+              <td>SSO·SCIM·감사 로그·Copilot을 함께 원하는 엔터프라이즈</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">6</span>
+                <span class="prod-brand">Quay</span>
+                <span class="prod-name">Developer — 월 $15 (비공개 저장소 5개)</span>
+              </th>
+              <td><span class="price-main">$15</span><span class="price-sub">/월 · 비공개 저장소 5개 · 공개 무제한 · 30일 무료 체험</span><span class="cta-cell"><a class="cta-sm" href="https://quay.io/plans/" data-tool="quay" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Quay">요금 확인</a></span></td>
+              <td>30일 무료 체험만; 공개 저장소는 무료(FAQ 기준 저장·서빙 무제한)</td>
+              <td>비공개 저장소 5개; 공개 저장소 무제한; 지속적 통합; 로봇 계정; SSL 암호화; 로깅·감사; 인보이스 이력</td>
+              <td>비공개 저장소 저장·대역폭 한도나 초과 단가 미공개; 비공개 저장소 개수가 유일한 계량</td>
+              <td>월; 플랜 변경 일할 계산; Stripe 결제</td>
+              <td>비공개 저장소 5개; 공개 무제한; 사용자 수는 세지 않음</td>
+              <td>비공개 6번째 저장소 → 다음 플랜(Micro $30, 10개)</td>
+              <td class="trap-cell">비공개 저장소 무료 등급 없음 — 30일 체험뿐; 비공개 저장소 저장 한도 미공개</td>
+              <td>비공개 컨테이너 저장소 몇 개를 쓰는 개인</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">7</span>
+                <span class="prod-brand">Quay</span>
+                <span class="prod-name">Micro / Small / 대용량 — 비공개 저장소 수에 따라 월 $30~$21,700</span>
+              </th>
+              <td><span class="price-main">$30</span><span class="price-sub">Micro $30(비공개 10개) · Small $60(20) · 50개 $125 · 125개 $250 · 250개 $450 · 500개 $850 · 1,000개 $1,600 · 2,000개 $3,100 · 15,000개 $21,700</span><span class="cta-cell"><a class="cta-sm" href="https://quay.io/plans/" data-tool="quay" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Quay">요금 확인</a></span></td>
+              <td>—</td>
+              <td>Micro 월 $30(비공개 10개); Small 월 $60(20개); 비공개 50개 월 $125; 125개 $250; 250개 $450; 500개 $850; 1,000개 $1,600; 2,000개 $3,100; 15,000개 $21,700; 모두 공개 무제한, 팀 기반 권한, CI, 로봇 계정, 로깅·감사 포함</td>
+              <td>가격은 비공개 저장소 개수에만 비례 — 큰 저장소 20개가 작은 저장소 20개와 같은 가격; 저장·대역폭 한도 미공개</td>
+              <td>월; 일할 계산; 30일 무료 체험</td>
+              <td>플랜별 비공개 저장소 수; FAQ 기준 대형 플랜은 사용자 무제한</td>
+              <td>비공개 저장소 수 초과 시 다음 묶음</td>
+              <td class="trap-cell">비공개 1,000개는 월 $1,600 vs GitHub Enterprise Cloud 사용자당 월 $21에 50 GB; Red Hat Quay 셀프 호스팅은 견적 전용</td>
+              <td>저장소 단위 가격과 Red Hat 지원을 선호하는 팀·엔터프라이즈</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">모든 가격은 2026-12-30 22:50 KST에 docker.com/pricing, docs.github.com(GitHub Packages billing·Product usage included), github.com/pricing/calculator, quay.io/plans에서 읽은 USD 정가입니다. 세 요금 페이지 모두 세금 기준 표기가 없습니다. 자체 계산으로 표시한 월 합계는 단순 계산입니다. “Custom”·“미공개”는 확인 시점 공식 페이지에 수치가 없던 항목입니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 컨테이너 레지스트리 플랜마다 실제로 무엇이 포함되고, 각 숫자는 어디서 나왔을까?</h2>
+      <p class="section-lead">2026-12-30 22:50 KST에 공식 요금 페이지에서 읽은 플랜 이름, 풀 한도, 저장·전송 할당량, 비공개 저장소 수, 사용자당 가격을 그대로 정리했습니다. 합계는 자체 계산으로 표시했습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="docker" aria-labelledby="card-docker-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">무료 시간당 100풀·비공개 1개 · Teams 사용자당 월 $15 · SSO/SCIM은 Custom</span>
+          </div>
+          <h3 id="card-docker-title">Docker Hub — 무료는 풀 속도 한도, Teams는 풀·비공개 저장소 무제한</h3>
+          <p class="card-price">$0–$15/사용자/월 <small>Individual Free $0(사용자 1명, 시간당 100풀, 비공개 저장소 1개, 공개 무제한) · Teams 사용자당 월 $15(2명부터, 풀 속도 무제한, 비공개 저장소 무제한) · 대규모 조직 Custom(SSO, SCIM, 영업일 1일 지원)</small><span class="coupon">공식 요금 페이지: docker.com/pricing · 요금 FAQ: docker.com/pricing/faq · 2026-12-30 22:50 KST 확인</span></p>
+          <dl class="specs">
+            <dt>Individual Free ($0)</dt><dd>Docker Desktop; Docker Engine + Kubernetes; Docker Hub; Docker Scout; Docker Debug; 사용자 1명; 시간당 100 Docker Hub 풀; 비공개 저장소 1개; 공개 저장소 무제한; Scout 사용 저장소 1개</dd>
+            <dt>Teams (사용자당 월 $15)</dt><dd>Personal 전체에 최대 100명 일괄 추가; 감사 로그; Docker Hub 역할 기반 접근 제어; 영업일 2일 지원 응답; 2명부터; Docker Hub 풀 속도 무제한; 비공개 저장소 무제한. 월 또는 연 결제 — 연 결제는 할인(율 미공개)</dd>
+            <dt>대규모 조직 (Custom)</dt><dd>Teams 전체에 Hardened Docker Desktop; SSO; SCIM 사용자 프로비저닝; Enhanced Container Isolation; Image & Registry Access Management; Desktop Insights Dashboard; 영업일 1일 지원 응답; 사용자 상한 없음; Sandboxes 접근</dd>
+            <dt>풀 한도와 집계</dt><dd>FAQ: 인증 Personal 사용자는 시간당 100풀/사용자; 비인증 사용자는 IP당 시간당 10풀; 유료 구독은 시간당 풀 한도 없음; 이미지 풀에는 버전 확인과 공개·비공개 저장소에서 내려받는 이미지가 모두 포함; 무료 계정은 시간이 지날 때까지 풀 정지</dd>
+            <dt>FAQ 충돌·약관</dt><dd>요금 FAQ(2024년 12월 10일 가격 변경 무렵 작성)에는 Docker Pro 연 $9/월 $11과 Team 월 $16/사용자가 남아 있으나 현재 요금 페이지에는 Free·Teams $15·Custom만 표시; 신규 Docker Business·Teams 연 고객은 최소 25석(기존 연 계약 변경은 10석 추가); 셀프서브 환불 15일 이내; Docker Desktop 무료 사용은 비상업적 오픈소스 또는 직원 250명·연 매출 $1,000만 미만 기업으로 제한</dd>
+          </dl>
+          <p class="verdict"><strong>평가:</strong> 가장 익숙한 레지스트리로 무료 등급(비공개 1개, 시간당 100풀)이 분명하고, Teams가 사용자당 $15에 풀·비공개 저장소를 무제한으로 풉니다. 다만 시간당 풀 초기화, 버전 확인도 풀로 세는 점, 신규 연 계약 25석 최소, 현재 페이지에 없는 플랜이 남은 FAQ를 확인하세요.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Docker Hub</span>
+                <a class="cta" href="https://www.docker.com/pricing/" data-tool="docker" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Docker Hub">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="github" aria-labelledby="card-github-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--best">무료 500 MB/1 GB · Team 사용자당 월 $4 · 저장 $0.25/GB · 전송 $0.50/GB</span>
+          </div>
+          <h3 id="card-github-title">GitHub Packages — GB로 계량하지만 컨테이너 이미지 저장은 현재 무료</h3>
+          <p class="card-price">$0–$21/사용자/월 <small>무료 500 MB 저장+월 1 GB 전송 · Pro·Team 2 GB+10 GB(GitHub Team 사용자당 월 $4) · Enterprise Cloud 50 GB+100 GB(사용자당 월 $21) · 추가 저장 GB당 $0.25 · Actions 밖 추가 전송 GB당 $0.50 · 컨테이너 이미지 저장·대역폭 현재 무료</small><span class="coupon">공식 문서: docs.github.com GitHub Packages billing · Product usage included · github.com/pricing/calculator · github.com/pricing · 2026-12-30 22:50 KST 확인</span></p>
+          <dl class="specs">
+            <dt>플랜별 포함량</dt><dd>GitHub Free 500 MB 저장·월 1 GB 전송; GitHub Pro 2 GB·10 GB; GitHub Free for organizations 500 MB·1 GB; GitHub Team 2 GB·10 GB; GitHub Enterprise Cloud 50 GB·100 GB. Packages 저장 공간은 GitHub Actions 아티팩트와 공유. 전송은 매월 초기화, 저장은 시간 단위 누적</dd>
+            <dt>초과 요금</dt><dd>추가 저장 GB당 $0.25; Actions 밖 추가 전송 GB당 $0.50(GitHub 가격 계산기). 저장은 월 중 GB 단위로 계산해 MB 단위 반올림, 전송은 월말 GB 단위 반올림. 유효한 결제 수단이 없으면 할당량 소진 시 사용 차단; 90%·100% 예산 알림</dd>
+            <dt>컨테이너 레지스트리(ghcr.io)</dt><dd>GitHub 청구 문서: 컨테이너 레지스트리의 이미지 저장과 대역폭은 현재 무료이며, 정책 변경 시 최소 1개월 전에 통지한다고 기재 — “이 정책이 바뀌면 최소 1개월 전에 알려 드립니다”</dd>
+            <dt>집계 예시</dt><dd>비공개 500 MB 패키지를 푸시하면 저장소 소유자 저장 500 MB 사용; 옛 버전을 지우지 않고 500 MB를 다시 푸시하면 1 GB; 비공개 500 MB 패키지를 내려받으면 전송 500 MB; GitHub Actions에서 GITHUB_TOKEN으로 내려받으면 호스팅 저장소 전송 할당량에 불포함(호스티드·셀프 호스티드), 개인 액세스 토큰은 호스티드 무료·셀프 호스티드 유료</dd>
+            <dt>플랜</dt><dd>GitHub Free $0(공개·비공개 저장소 무제한, CI/CD 2,000분/월, Packages 저장 500 MB); GitHub Team 사용자당 월 $4(Packages 저장 2 GB, CI/CD 3,000분); GitHub Enterprise 사용자당 월 $21(Packages 저장 50 GB, CI/CD 50,000분, Copilot 포함, SAML SSO, SCIM, 감사 로그 API)</dd>
+          </dl>
+          <p class="verdict"><strong>평가:</strong> 코드와 CI가 이미 GitHub에 있는 팀에 가장 쌉니다: Team이 사용자당 월 $4이고 컨테이너 이미지 저장·대역폭은 현재 무료입니다. 다만 “현재 무료”는 1개월 전 통지로 바뀔 수 있고, 다른 패키지 유형은 Actions 아티팩트와 공유하는 작은 GB 할당량에서 나가며, 초과분은 저장 GB당 $0.25·전송 GB당 $0.50입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">GitHub Packages</span>
+                <a class="cta" href="https://docs.github.com/en/billing/concepts/product-billing/github-packages" data-tool="github" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — GitHub Packages">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="quay" aria-labelledby="card-quay-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--value">Developer 월 $15(비공개 5개) · Small $60(20) · 30일 체험만</span>
+          </div>
+          <h3 id="card-quay-title">Quay.io — 비공개 저장소 개수만으로 과금, 공개 저장소는 무료</h3>
+          <p class="card-price">$15–$21,700/월 <small>Developer 월 $15(비공개 5개) · Micro $30(10) · Small $60(20) · 50개 $125 · 125개 $250 · 250개 $450 · 500개 $850 · 1,000개 $1,600 · 2,000개 $3,100 · 15,000개 $21,700 · 공개 저장소 무제한 · 30일 무료 체험</small><span class="coupon">공식 요금 페이지: quay.io/plans/ · Red Hat Quay 셀프 호스팅: redhat.com/en/technologies/cloud-computing/quay · 2026-12-30 22:50 KST 확인</span></p>
+          <dl class="specs">
+            <dt>Developer (월 $15)</dt><dd>비공개 저장소 5개; 공개 저장소 무제한; 모든 플랜에 지속적 통합(GitHub·Bitbucket·GitLab 등 git 푸시 빌드), 로봇 계정, 팀, SSL 암호화, 로깅·감사, 인보이스 이력; 30일 무료 체험</dd>
+            <dt>Micro ($30)·Small ($60)</dt><dd>Micro 월 $30: 비공개 저장소 10개, 공개 무제한, 팀 기반 권한; Small 월 $60: 비공개 저장소 20개(“Most Popular”), 공개 무제한, 팀 기반 권한</dd>
+            <dt>대용량 플랜</dt><dd>비공개 50개 월 $125; 125개 $250; 250개 $450; 500개 $850; 1,000개 $1,600; 2,000개 $3,100; 15,000개 $21,700; 공개 무제한; 팀 기반 권한; 플랜은 언제든 변경, 차액 일할 계산</dd>
+            <dt>공개 저장소·체험</dt><dd>Quay FAQ: “공개 저장소는 저장과 서빙 무제한”; 모든 플랜 30일 무료 체험; Stripe 결제(Visa·MasterCard·Amex·JCB·Discover·Diners Club); 대규모 조직·학술·비즈니스 플랜은 이메일 문의</dd>
+            <dt>Red Hat Quay (셀프 호스팅)</dt><dd>배포 단위 가격; OpenShift와 함께 또는 별도 구매; Red Hat OpenShift Platform Plus에 포함; 공개 가격표 없음(미공개). Quay.io는 관리형 서비스이며 비공개 저장소 개수로 과금</dd>
+          </dl>
+          <p class="verdict"><strong>평가:</strong> 셋 중 계량기가 가장 단순합니다 — 비공개 저장소 개수 — 공개 저장소 무제한과 감사 로깅이 모든 플랜에 포함됩니다. 비공개 저장소 무료 등급은 없고(30일 체험뿐), 비공개 저장소 저장 한도는 아예 공개하지 않았으며, 규모가 커지면 비쌉니다: 비공개 1,000개면 월 $1,600입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Quay</span>
+                <a class="cta" href="https://quay.io/plans/" data-tool="quay" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Quay">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 어떤 가격이 공개되지 않았고, 왜 표에서 빠졌을까?</h2>
+      <p class="section-lead">존재하지만 공식 요금 페이지에 공개된 가격·수치가 없어 위 비교에 넣지 않은 항목입니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">공식 페이지가 공개하지 않는 가격과 수치</p>
+          <ul class="plain">
+              <li><strong>Docker Hub 대규모 조직(SSO·SCIM·Hardened Docker Desktop) 가격</strong> — “Custom · Contact sales”로 공개 수치가 없습니다(미공개).</li>
+              <li><strong>Docker Hub Teams 연 할인율</strong> — 연 결제는 할인이라고 적혀 있지만 비율·연 가격은 미공개입니다.</li>
+              <li><strong>Docker Hub 유료 플랜 저장 한도</strong> — 요금 페이지는 풀 속도와 저장소 수만 공개하고 저장·대역폭 한도는 없습니다.</li>
+              <li><strong>현재 요금 페이지의 Docker Pro 가격</strong> — 현재 페이지에는 Free·Teams $15·Custom만 있고 요금 FAQ에는 Docker Pro 연 $9/월 $11이 남아 있습니다(충돌).</li>
+              <li><strong>GitHub Packages 계산기 외 GB 단가 표</strong> — 문서는 가격 계산기를 링크하며 $0.25/GB 저장·$0.50/GB 전송은 문서 표가 아니라 계산기에서 나온 값입니다.</li>
+              <li><strong>GitHub 컨테이너 레지스트리의 “현재 무료” 이후 가격</strong> — 미래 가격은 공개되지 않았고 최소 1개월 전 통지만 약속합니다.</li>
+              <li><strong>Quay 비공개 저장소 저장·대역폭 한도나 초과 단가</strong> — 요금 페이지에 미공개입니다.</li>
+              <li><strong>Quay Red Hat Quay 셀프 호스팅(온프레미스) 가격</strong> — 배포 단위로 영업 문의이며 공개 수치가 없습니다.</li>
+              <li><strong>Docker·GitHub·Quay의 세금 기준</strong> — 세 요금 페이지 모두 정가가 세금 포함인지 표기가 없습니다.</li>
+          </ul>
+          <p>이 항목들은 위 합계에 포함하지 않았습니다. 표의 “Custom”·“미공개”는 확인 시점에 공식 페이지에 수치가 없었다는 뜻입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 이 요금 페이지에서 무엇을 확인했고, 무엇은 확인하지 못했을까?</h2>
+      <p class="section-lead">이 가이드의 숫자가 기대는 근거, 확인하지 못한 것, 구매 전에 바뀔 수 있는 것을 정리했습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인한 것 · 확인 못 한 것 · 2026-12-30 22:50 KST (2026-12-30 13:50 UTC)</p>
+        <p class="tldr-answer">
+ 2026-12-30에 Docker Hub, GitHub Packages, Quay의 공식 요금 페이지와 Docker 요금 FAQ, GitHub 청구 문서·가격 계산기를 HTTP로 읽었습니다. 어떤 서비스도 구매하거나 실측하지 않았습니다. 
+        </p>
+        <ul class="tldr-points">
+          <li><strong>확인 시각과 방법</strong> — 2026-12-30 22:40~22:50 KST(13:40~13:50 UTC); docker.com/pricing, docker.com/pricing/faq, docs.github.com GitHub Packages billing·product-usage-included, github.com/pricing, github.com/pricing/calculator, quay.io/plans를 직접 받아 읽었고, Quay 요금과 Red Hat Quay 셀프 호스팅 페이지는 브라우저에서 확인했습니다(Quay 요금 페이지는 Angular 앱).</li>
+          <li><strong>확인한 사실</strong> — Docker Hub 무료·Teams·대규모 조직 제공량과 가격, 시간당 100풀·비인증 시간당 10풀, 풀 정의, FAQ 최소 주문 정책; GitHub Packages 플랜별 포함 저장·전송, $0.25/GB·$0.50/GB 초과 요금, 컨테이너 레지스트리 저장·대역폭 현재 무료 문구, GITHUB_TOKEN 다운로드 규칙, GitHub 플랜 가격; Quay.io Developer~15,000개 가격, 공개 저장소 무제한, 30일 체험, 전 플랜 포함 기능.</li>
+          <li><strong>확인 못 한 것</strong> — Docker Hub Custom 가격·연 할인·유료 저장 한도와 FAQ의 Pro/Team 월 가격 충돌; GitHub의 GB 단가는 문서 표가 아니라 계산기 출처이고 무료 컨테이너 정책 이후 가격은 미공개; Quay 비공개 저장소 저장·대역폭 한도와 Red Hat Quay 셀프 호스팅 가격; 세 서비스의 세금 기준.</li>
+          <li><strong>바뀔 수 있는 것</strong> — 세 서비스 모두 정가를 수시로 바꿀 수 있고, GitHub의 컨테이너 레지스트리 무료 정책은 변경 시 최소 1개월 전 통지가 필요합니다. Docker 요금 FAQ는 요금 페이지와 어긋나 있고, Quay 요금 페이지에는 예정된 읽기 전용 점검 안내가 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 컨테이너 레지스트리 플랜을 계약하기 전에 무엇을 확인해야 할까?</h2>
+      <p class="section-lead">풀 한도, GB 할당량, 저장소 개수, 정책 변경에서 흔히 놓치는 함정을 막는 다섯 가지 확인입니다.</p>
+      <ol class="steps">
+        <li><strong>각 사가 세는 단위를 먼저 보세요.</strong> Docker Hub=시간당 풀과 플랜별 비공개 저장소, GitHub Packages=저장 GB와 전송 GB(컨테이너 저장 현재 무료), Quay=비공개 저장소 개수. 사용자 5명·비공개 20개면 Quay Small 월 $60, GitHub Team 월 $20, Docker Hub Teams 월 $75(자체 계산)입니다.</li>
+        <li><strong>한도에 닿으면 무슨 일이 벌어지는지 확인하세요.</strong> Docker Hub는 시간당 100풀(비인증 IP당 10풀)에서 시간이 지날 때까지 멈춥니다. GitHub는 결제 수단이 없으면 할당량에서 차단하고 이후 저장 GB당 $0.25·전송 GB당 $0.50을 청구합니다. Quay는 다음 저장소 묶음으로 올라갑니다(비공개 50개 월 $125).</li>
+        <li><strong>컨테이너 레지스트리 정책 문장을 읽으세요.</strong> GitHub의 컨테이너 이미지 저장·대역폭은 현재 무료이고 변경 시 최소 1개월 전에 통지합니다. 다른 패키지 유형은 Actions 아티팩트와 공유하는 500 MB/2 GB/50 GB 할당량에서 나갑니다.</li>
+        <li><strong>스티커 가격이 아니라 실제 상한을 비교하세요.</strong> GitHub Team 사용자당 월 $4에는 저장 2 GB·전송 10 GB뿐이고 Enterprise Cloud 사용자당 월 $21에 50 GB·100 GB입니다. Docker Hub Teams 사용자당 월 $15에는 공개된 저장 한도가 없고, Quay는 사용자당 가격이 없으며 비공개 1,000개면 월 $1,600입니다.</li>
+        <li><strong>계약 조건을 확인하세요.</strong> FAQ 기준 신규 Docker 연 Teams/Business 계약은 최소 25석; Docker Desktop 무료 사용은 비상업적 오픈소스 또는 직원 250명·매출 $1,000만 미만 기업; 셀프서브 환불 15일 이내; GitHub Enterprise Cloud와 Docker 연 계약은 기본 연 결제입니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문 (FAQ)</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 바로 인용할 수 있도록 한국어 질문으로 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Docker Hub 요금은 얼마인가요?</span></h3>
+          <p>Docker Hub Individual Free는 $0으로 사용자 1명, 시간당 100 Docker Hub 풀, 비공개 저장소 1개, 공개 저장소 무제한입니다. Teams는 2명부터 사용자당 월 $15로 풀 속도 무제한, 비공개 저장소 무제한, 감사 로그, 역할 기반 접근 제어가 포함됩니다. SSO·SCIM·Hardened Docker Desktop이 필요한 대규모 조직은 별도 견적(Custom)입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Docker Hub 무료 풀 한도는 얼마인가요?</span></h3>
+          <p>Docker FAQ에 인증 Personal 사용자는 시간당 100풀/사용자, 비인증 사용자는 IP당 시간당 10풀이라고 적혀 있습니다. 이미지 풀에는 버전 확인과 공개·비공개 저장소에서 내려받는 이미지가 모두 포함되며, 한도에 닿으면 시간이 지날 때까지 풀이 멈춥니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>GitHub Packages 요금은 얼마인가요?</span></h3>
+          <p>공개 패키지는 무료입니다. 비공개 패키지는 GitHub Free 500 MB 저장·월 1 GB 전송, GitHub Pro·Team(GitHub Team 사용자당 월 $4) 2 GB·10 GB, GitHub Enterprise Cloud(사용자당 월 $21) 50 GB·100 GB가 포함되고, 추가 저장 GB당 $0.25, Actions 밖 추가 전송 GB당 $0.50입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>GitHub Container Registry는 정말 무료인가요?</span></h3>
+          <p>GitHub 청구 문서에는 컨테이너 레지스트리의 이미지 저장과 대역폭이 현재 무료이며 이 정책이 바뀌면 최소 1개월 전에 알린다고 적혀 있습니다. 다른 GitHub Packages 형식은 플랜의 저장·전송 할당량에서 차감되고 이 할당량은 GitHub Actions 아티팩트와 공유됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Quay 요금은 얼마인가요?</span></h3>
+          <p>Quay.io는 비공개 저장소 개수로 가격이 정해집니다: Developer 월 $15(비공개 5개), Micro $30(10개), Small $60(20개), 이후 비공개 50개 $125, 125개 $250, 250개 $450, 500개 $850, 1,000개 $1,600, 2,000개 $3,100, 15,000개 $21,700입니다. 공개 저장소는 저장·서빙 무제한으로 무료이고 모든 플랜에 30일 무료 체험이 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>사용자 5명·비공개 저장소 20개면 어디가 가장 싸죠?</span></h3>
+          <p>목록 정가 기준으로 Quay Small이 비공개 20개에 월 $60, GitHub Team이 사용자당 $4×5 = 월 $20에 2 GB 저장·10 GB 전송(컨테이너 이미지 저장·대역폭 현재 무료), Docker Hub Teams가 사용자당 $15×5 = 월 $75에 풀·비공개 저장소 무제한(자체 계산)입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>GitHub Actions로 패키지를 내려받으면 전송 요금이 붙나요?</span></h3>
+          <p>아니요. 워크플로가 GITHUB_TOKEN으로 패키지를 내려받으면 그 데이터 전송은 호스티드·셀프 호스티드 러너 모두에서 호스팅 저장소의 할당량에 포함되지 않습니다. 개인 액세스 토큰으로 받으면 호스티드 러너는 무료, 셀프 호스티드 러너는 유료입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Quay에 무료 등급이 있나요?</span></h3>
+          <p>없습니다. Quay.io는 모든 플랜에 30일 무료 체험과 무료 공개 저장소(무제한)를 제공하지만 비공개 저장소는 Developer 플랜 월 $15(비공개 5개)부터 시작합니다.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">이 가이드에서 읽은 모든 공식 페이지, 2026-12-30 22:50 KST(13:50 UTC) 확인. 가격과 조건은 바뀔 수 있습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Docker Hub — 요금</span></h3>
+          <p>요금 페이지: <a href="https://www.docker.com/pricing/" rel="noopener">https://www.docker.com/pricing/</a> (Individual Free $0: 사용자 1명, 시간당 100 Docker Hub 풀, 비공개 저장소 1개, Docker Desktop·Engine+Kubernetes·Scout·Debug; Teams 사용자당 월 $15: 2명부터, 풀 속도 무제한, 비공개 저장소 무제한, 감사 로그, RBAC, 영업일 2일 지원; 대규모 조직 Custom: SSO, SCIM, Hardened Docker Desktop, Enhanced Container Isolation, Image & Registry Access Management, Desktop Insights, 영업일 1일 지원; 2026-12-30 22:50 KST 확인) · 요금 FAQ: <a href="https://www.docker.com/pricing/faq/" rel="noopener">https://www.docker.com/pricing/faq/</a> (인증 시간당 100풀/사용자, 비인증 IP당 시간당 10풀; 풀에 버전 확인 포함; 시간이 지날 때까지 풀 정지; 신규 연 Teams/Business 25석 최소; FAQ에 Docker Pro $9/$11·Team 월 $16가 남아 있음; 환불 15일)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>GitHub Packages — 청구 문서</span></h3>
+          <p>문서: <a href="https://docs.github.com/en/billing/concepts/product-billing/github-packages" rel="noopener">https://docs.github.com/en/billing/concepts/product-billing/github-packages</a> · <a href="https://docs.github.com/en/billing/reference/product-usage-included" rel="noopener">docs.github.com/en/billing/reference/product-usage-included</a> (Free 500 MB/1 GB; Pro 2 GB/10 GB; Free for organizations 500 MB/1 GB; Team 2 GB/10 GB; Enterprise Cloud 50 GB/100 GB; 저장은 Actions 아티팩트와 공유; 컨테이너 레지스트리 이미지 저장·대역폭 현재 무료; GITHUB_TOKEN 다운로드 무료; 2026-12-30 22:50 KST 확인) · 가격 계산기: <a href="https://github.com/pricing/calculator" rel="noopener">https://github.com/pricing/calculator</a> (추가 저장 GB당 $0.25; Actions 밖 추가 전송 GB당 $0.50) · 플랜: <a href="https://github.com/pricing" rel="noopener">https://github.com/pricing</a> (Team 사용자당 월 $4; Enterprise 사용자당 월 $21)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Quay.io — 플랜</span></h3>
+          <p>요금 페이지: <a href="https://quay.io/plans/" rel="noopener">https://quay.io/plans/</a> (Developer 월 $15: 비공개 5개; Micro $30: 10개; Small $60: 20개; 50개 $125; 125개 $250; 250개 $450; 500개 $850; 1,000개 $1,600; 2,000개 $3,100; 15,000개 $21,700; 공개 저장소 무제한; 30일 무료 체험; CI·로봇 계정·팀·SSL·로깅·감사; FAQ 기준 공개 저장소 저장·서빙 무제한; 2026-12-30 22:50 KST 확인) · Red Hat Quay 셀프 호스팅: <a href="https://www.redhat.com/en/technologies/cloud-computing/quay" rel="noopener">redhat.com/en/technologies/cloud-computing/quay</a> (배포 단위 가격, OpenShift Platform Plus 포함; 공개 가격 없음)</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>이 페이지에는 제휴·스폰서 링크가 없습니다. 모든 외부 링크는 각 사업자 공식 요금·문서 페이지로 바로 연결되며 수수료를 받지 않습니다. 어떤 플랜도 구매·실측하지 않았고, 수치는 사업자가 공개한 USD 세전 정가입니다.</p>
+      </div>
+      <p class="fineprint">
+풀 한도, 저장·전송 할당량, 비공개 저장소 수, 월·연 가격은 <time datetime="2026-12-30">2026-12-30</time> 22:50 KST(13:50 UTC)에 Docker Hub, GitHub Packages, Quay 공식 페이지에 표시된 USD 값(별도 표기가 없으면 세전)이며 언제든 바뀔 수 있습니다. ‘자체 계산’ 수치는 단순 계산을 반올림한 것입니다. ‘Custom’·‘미공개’ 항목은 확인 시점 공식 페이지에 없었고, 어떤 서비스도 구매·실측하지 않았습니다. 제휴 링크 없음: 모든 외부 링크는 공식 페이지로 바로 연결됩니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="about.html">소개</a> · <a href="methodology.html">조사 방법</a> · <a href="terms.html">이용약관</a> · <a href="media-kit.html">미디어 키트</a> · <a href="./">전체 비교 가이드</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>
