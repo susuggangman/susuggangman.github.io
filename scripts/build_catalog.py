@@ -1987,6 +1987,9 @@ def provider_from_url(url):
 def classify_category(disclosure, title, chips_text, page_id):
     if "쿠팡 파트너스" in disclosure:
         return "생활·가전"
+    # 2026-12-30: 쿠팡 비제휴(제휴 링크 없는 일반 상품 안내) 쇼핑 가이드도 생활·가전으로 분류
+    if "제휴 링크가 포함되지 않은" in disclosure:
+        return "생활·가전"
     if any(name in disclosure for name in ("마이리얼트립", "클룩", "트립닷컴")):
         if "호텔" in title or page_id.endswith("hotels"):
             return "여행·호텔·숙소"
