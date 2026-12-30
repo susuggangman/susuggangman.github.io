@@ -2294,12 +2294,21 @@ def provider_from_url(url):
     return bare or "공식"
 
 
+# 비제휴 여행 정보 가이드(제휴 링크 없이 공식 규정·약관만 비교) — 여행·티켓·투어로 분류 (2026-12-31)
+KO_TRAVEL_INFO_GUIDES = {
+    "korean-lcc-baggage-fee-traps", "overseas-card-atm-fee-comparison",
+}
+
+
 def classify_category(disclosure, title, chips_text, page_id):
     if "쿠팡 파트너스" in disclosure:
         return "생활·가전"
     # 2026-12-30: 쿠팡 비제휴(제휴 링크 없는 일반 상품 안내) 쇼핑 가이드도 생활·가전으로 분류
     if "제휴 링크가 포함되지 않은" in disclosure:
         return "생활·가전"
+    # 2026-12-31: 비제휴 여행 정보 가이드(항공 수하물 규정·해외 카드/ATM 수수료)도 여행·티켓·투어로 분류
+    if page_id in KO_TRAVEL_INFO_GUIDES:
+        return "여행·티켓·투어"
     # eSIM 비교 가이드(Yesim·Saily·Airalo — Travelpayouts)도 여행·티켓·투어로 분류
     if page_id.endswith("-esim-7-days") or page_id.endswith("-esim-5-days") or page_id.endswith("-esim-30-days"):
         return "여행·티켓·투어"
@@ -2525,6 +2534,7 @@ def enrich_offer_prices(product, provider_specs, currency):
         # 이미 가격이 구조화된 offer(예: #naver-best 파서가 채운 네이버 offer)는 덮어쓰지 않습니다.
         if offer.get("price") is not None:
             offer.setdefault("currency", currency)
+            offer["price"] = normalize_price_value(offer.get("price"), offer.get("currency"))
             continue
         provider = offer.get("provider", "")
         if is_naver_offer(offer) and "price" not in offer:
@@ -2550,6 +2560,13 @@ def enrich_offer_prices(product, provider_specs, currency):
     recompute_group_lowest(offers)
 
 
+# 한 카드에 서로 다른 상품의 오퍼가 섞인 카드(일정·총액 코스형) — 최저가 비교 대상에서 제외 (2026-12-31)
+MIXED_OFFER_CARDS = {
+    ("osaka-3n4d-itinerary-total-cost", "pass"),
+    ("jeju-2n3d-itinerary-total-cost", "tickets"),
+}
+
+
 def extract_offers(card):
     offers = []
     for a in find_all(card, tag="a", cls="cta"):
@@ -2567,7 +2584,24 @@ def extract_offers(card):
             cur = cur.parent
         if not provider:
             provider = provider_from_url(href)
-        offers.append({"provider": provider, "url": href})
+        # cta-src 에 가격이 함께 적힌 템플릿(예: '마이리얼트립 252,500원')은 제공처 이름만 남기고
+        # 그 금액을 offer.price 로 옮깁니다 (2026-12-31, 일정·총액 코스형 템플릿).
+        offer_price = None
+        offer_currency = None
+        for canon in ("마이리얼트립", "트립닷컴", "KKday", "클룩", "Airalo", "Saily", "Yesim"):
+            if provider.startswith(canon) and provider != canon:
+                rest = provider[len(canon):]
+                offer_price = parse_first_amount(rest)
+                if "$" in rest:
+                    offer_currency = "USD"
+                provider = canon
+                break
+        offer = {"provider": provider, "url": href}
+        if offer_price is not None:
+            offer["price"] = offer_price
+            if offer_currency:
+                offer["currency"] = offer_currency
+        offers.append(offer)
     # 같은 URL 중복 제거(순서 유지)
     seen = set()
     unique = []
@@ -3318,6 +3352,15 @@ def apply_offer_option_notes(page, cards):
                 "페이지·가격 확인 후 갱신하세요."
             )
         target["option_note"] = spec["note"]
+
+    # 2026-12-31: 한 카드 안에 서로 다른 상품(여러 패스·입장권)의 오퍼가 섞인 카드 — 같은 조건 비교가 아니므로 is_lowest=null
+    for card, product in zip(cards, page.get("products") or []):
+        key = (guide_id, product.get("anchor") or "")
+        if key in MIXED_OFFER_CARDS:
+            offers = product.get("offers") or []
+            for o in offers:
+                o["compare_group"] = "unknown"
+            recompute_group_lowest(offers)
 
 
 def apply_en_structure(page, html, cards):
@@ -4825,6 +4868,17 @@ def _sync_stats_index(st):
         r'("dateModified": ")\d{4}-\d{2}-\d{2}(")',
         lambda m: f"{m.group(1)}{st['latest_iso']}{m.group(2)}", text, count=1,
     )
+    # 카테고리 허브 카드 숫자(가이드 수 · 제품 수) — catalog.json 기준으로 배포마다 자동 동기화
+    # (2026-12-31: 홈 카드가 옛 고정값 43/171·29/116·30/120·9/33 으로 남아 상단·llms.txt 와 어긋난 것을 수정)
+    for hub in CATEGORY_HUBS:
+        cat_name, hub_slug = hub["category"], hub["slug"]
+        gc = st["cat_guides"].get(cat_name, 0)
+        pc = st["cat_products"].get(cat_name, 0)
+        text = re.sub(
+            rf'(<li><a href="category/{re.escape(hub_slug)}\.html"><strong>[^<]+</strong><span>가이드 )\d+(개 · 제품 )\d+(건)',
+            lambda m, gc=gc, pc=pc: f"{m.group(1)}{gc}{m.group(2)}{pc}{m.group(3)}",
+            text,
+        )
     return _write_if_changed(path, text, orig)
 
 
