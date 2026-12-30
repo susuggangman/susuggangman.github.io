@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snowflake vs BigQuery vs ClickHouse Cloud 요금 비교 2027: 크레딧·슬롯·컴퓨트 유닛, 한 달 1TB 실제 비용</title>
+  <meta name="description" content="2026-12-30 22:35 KST에 snowflake.com 요금 페이지와 2026-12-29 시행 Credit Consumption Table, cloud.google.com/bigquery/pricing, clickhouse.com/pricing을 USD로 확인: Snowflake 크레딧은 US East에서 Standard $2.00·Enterprise $3.00·Business Critical $4.00(서울 $2.75/$4.05/$5.50), 저장 $23.00/TB·월, Standard XS 창고 시간당 1크레딧(M 4, L 8). BigQuery 온디맨드는 월 1TiB 무료 후 TiB당 $6.25, 에디션은 Standard/Enterprise/Enterprise Plus 슬롯시간당 $0.04/$0.06/$0.10. ClickHouse Cloud는 N. Virginia에서 컴퓨트 유닛시간당 $0.2181(Basic)/$0.2985(Scale)/$0.3903(Enterprise), 저장 TB·월 $25.30.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/snowflake-vs-bigquery-vs-clickhouse-cloud.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/snowflake-vs-bigquery-vs-clickhouse-cloud.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/snowflake-vs-bigquery-vs-clickhouse-cloud.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/snowflake-vs-bigquery-vs-clickhouse-cloud.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/snowflake-vs-bigquery-vs-clickhouse-cloud.html">
+  <meta property="og:title" content="Snowflake vs BigQuery vs ClickHouse Cloud 요금 비교 2027: 크레딧·슬롯·유닛">
+  <meta property="og:description" content="Snowflake 크레딧 $2/$3/$4(Standard/Enterprise/Business Critical, US East), 저장 $23/TB·월, XS 1크레딧/h. BigQuery 온디맨드 1TiB 무료 후 $6.25/TiB, 에디션 $0.04~$0.10/슬롯-h. ClickHouse Cloud $0.2181~$0.3903/유닛-h, 저장 $25.30/TB·월. 2026-12-30 확인.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/snowflake-vs-bigquery-vs-clickhouse-cloud.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Snowflake vs BigQuery vs ClickHouse Cloud 요금 비교 2027 — 크레딧·슬롯·컴퓨트 유닛과 한 달 1TB 비용, 2026-12-30 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Snowflake vs BigQuery vs ClickHouse Cloud 요금 비교 2027: 크레딧·슬롯·유닛">
+  <meta name="twitter:description" content="Snowflake 크레딧 $2~$4(US East), 저장 $23/TB·월, XS 1크레딧/h · BigQuery 1TiB 무료 후 $6.25/TiB, 에디션 $0.04~$0.10/슬롯-h · ClickHouse Cloud 컴퓨트 유닛-h $0.2181~$0.3903, $25.30/TB·월 · 2026-12-30 USD 기준.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/snowflake-vs-bigquery-vs-clickhouse-cloud.png">
+
+  <!-- Schema.org: ItemList (flattened ListItem list) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Snowflake vs BigQuery vs ClickHouse Cloud 요금 비교 2027: 크레딧·슬롯·컴퓨트 유닛, 한 달 1TB 실제 비용",
+  "url": "https://a2alabs.dev/snowflake-vs-bigquery-vs-clickhouse-cloud.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2026-12-30 22:35 KST에 snowflake.com 요금 페이지와 2026-12-29 시행 Credit Consumption Table, cloud.google.com/bigquery/pricing, clickhouse.com/pricing을 USD로 확인: Snowflake 크레딧은 US East에서 Standard $2.00·Enterprise $3.00·Business Critical $4.00(서울 $2.75/$4.05/$5.50), 저장 $23.00/TB·월, Standard XS 창고 시간당 1크레딧(M 4, L 8). BigQuery 온디맨드는 월 1TiB 무료 후 TiB당 $6.25, 에디션은 Standard/Enterprise/Enterprise Plus 슬롯시간당 $0.04/$0.06/$0.10. ClickHouse Cloud는 N. Virginia에서 컴퓨트 유닛시간당 $0.2181(Basic)/$0.2985(Scale)/$0.3903(Enterprise), 저장 TB·월 $25.30.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Snowflake — 크레딧 Standard $2.00·Enterprise $3.00·Business Critical $4.00(AWS US East), 저장 $23.00/TB·월, Standard Warehouse XS 1~6XL 512크레딧/시간",
+      "description": "2026-12-30 snowflake.com/en/pricing-options와 2026-12-29 시행 Credit Consumption Table 확인: 온디맨드 Platform Credit AWS US East Standard $2.00·Enterprise $3.00·Business Critical $4.00·VPS $6.00(서울 $2.75/$4.05/$5.50/$8.25); Standard Warehouse XS 1·S 2·M 4·L 8크레딧/시간, Gen 2 1.35배(AWS/GCP)·1.25배(Azure); 창고 시작 시 최소 1분(Interactive 60분); Cloud Services 시간당 4.4크레딧·일 10% 이하 면제; 온디맨드 저장 US East $23.00/TB·월, 서울·도쿄·싱가포르 $25.00.",
+      "url": "https://www.snowflake.com/en/pricing-options/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "BigQuery — 온디맨드 월 1TiB 무료 후 $6.25/TiB; 에디션 $0.04/$0.06/$0.10 슬롯시간당; 활성 논리 저장 $0.000031507/GiB시간",
+      "description": "2026-12-30 cloud.google.com/bigquery/pricing 확인: 온디맨드 월 첫 1TiB 무료 후 TiB당 $6.25, 프로젝트당 동시 슬롯 약 2,000; 에디션 Standard $0.04·Enterprise $0.06·Enterprise Plus $0.10/슬롯시간(Iowa; 1년 $0.036/$0.054/$0.09, 3년 $0.032/$0.048/$0.08), 초 단위 청구·최소 1분; 활성 논리 저장 $0.000031507/GiB시간(1TiB·월 $23.552), 장기 논리 $0.000021918(90일 후), 유형별 월 첫 10GiB 무료; 스트리밍 Storage Write API REST $0.01/200MiB, gRPC $0.025/GiB·월·첫 2TiB 무료.",
+      "url": "https://cloud.google.com/bigquery/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ClickHouse Cloud — Basic $0.2181·Scale $0.2985·Enterprise $0.3903/컴퓨트 유닛시간(N. Virginia); 저장 $25.30/TB·월; 1유닛 = RAM 8 GiB + vCPU 2; 30일 $300 체험 크레딧",
+      "description": "2026-12-30 clickhouse.com/pricing 확인: N. Virginia(us-east-1) 컴퓨트 $0.2181 Basic·$0.2985 Scale·$0.3903 Enterprise/컴퓨트 유닛시간, 1유닛 = RAM 8 GiB + vCPU 2, 분 단위 계량에 유휴 시 0 스케일; 저장 세 플랜 모두 TB·월 $25.30(압축 데이터 + 백업); Basic 저장 1TB·메모리 8~12 GiB·레플리카 1개; 공용 이그레스 $0.1152/GB부터, 리전 간 $0.0312/GB부터; 30일 $300 체험 크레딧.",
+      "url": "https://clickhouse.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/snowflake-vs-bigquery-vs-clickhouse-cloud.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Snowflake 크레딧 하나는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AWS US East(Northern Virginia) 온디맨드 Platform Credit은 Standard $2.00, Enterprise $3.00, Business Critical $4.00, VPS $6.00입니다. 서울은 $2.75, $4.05, $5.50, $8.25입니다. VPS는 Order Form 전용이고 별도 연 배포 요금이 붙습니다. Credit Consumption Table은 2026-12-29 시행입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Snowflake 창고는 시간당 크레딧을 얼마나 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard Warehouse는 XS 1, S 2, M 4, L 8, XL 16, 2XL 32, 3XL 64, 4XL 128, 5XL 256, 6XL 512크레딧/시간입니다. Gen 2는 AWS/GCP 1.35배, Azure 1.25배입니다. Interactive Warehouse는 XS 0.6~4XL 76.8크레딧/시간이지만 시작 시 60분 최소이고 표준 창고는 1분 최소입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Snowflake 저장 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "온디맨드 저장은 US East(N. Virginia)·US West(Oregon)·EU Dublin TB·월 $23.00, 프랑크푸르트 $24.50, 런던 $24.00, 서울·도쿄·싱가포르·시드니·캐나다 중부 $25.00입니다. 압축 후 월평균 저장량으로 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "BigQuery 온디맨드 요금은 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월 쿼리 처리 데이터 첫 1TiB 무료, 이후 TiB당 $6.25입니다. LIMIT을 걸어도 선택한 열만큼 과금되고 오류·캐시 쿼리는 무료이며 MB 올림에 테이블당·쿼리당 최소 10MB입니다. 온디맨드는 프로젝트당 동시 슬롯 약 2,000개를 쿼리들이 공유합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "BigQuery 에디션은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Iowa(us-central1) 슬롯시간당 Standard $0.04, Enterprise $0.06, Enterprise Plus $0.10이고 1년 약정 $0.036/$0.054/$0.09, 3년 $0.032/$0.048/$0.08입니다. 기본 초 단위 청구에 최소 1분(Fluid scaling 선택 시 최소 없음)이고 슬롯 약정은 최소 50슬롯·1~3년 자동 갱신입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "BigQuery 저장 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "활성 논리 저장 GiB시간당 $0.000031507로 Google은 1TiB·월 $23.552로 예시합니다. 90일 수정 없는 테이블은 장기 논리 $0.000021918/GiB시간, 활성 물리 $0.000054795, 장기 물리 $0.000027397이고 각 유형 월 첫 10GiB가 무료입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ClickHouse Cloud 컴퓨트 유닛은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1컴퓨트 유닛은 RAM 8 GiB + vCPU 2개입니다. 분 단위 계량에 컴퓨트 유닛시간당 청구이며 N. Virginia(us-east-1)에서 Basic $0.2181, Scale $0.2985, Enterprise $0.3903입니다. 저장은 세 플랜 모두 TB·월 $25.30(압축 데이터 + 백업)이고 유휴 시 컴퓨트는 0으로 줄지만 저장은 계속 청구됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1TB면 각 플랫폼에서 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1TB 저장 + 하루 1시간 중간 규모 컴퓨트 × 30일 기준(자체 계산): Snowflake Standard US East $263.00(저장 $23.00 + Medium 120크레딧 × $2.00 = $240.00); BigQuery 온디맨드 월 10TiB 스캔 시 $79.80(9TiB × $6.25 + 활성 저장 $23.55); ClickHouse Cloud Basic $161.74(컴퓨트 유닛 1개 × 730시간 × $0.2181 + 압축 100GB 저장 $2.53). 모두 2026-12-30 확인 USD 세전 정가입니다."
+      }
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Snowflake vs BigQuery vs ClickHouse Cloud 요금: 크레딧·슬롯·유닛 비교",
+      "item": "https://a2alabs.dev/snowflake-vs-bigquery-vs-clickhouse-cloud.html"
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: Article -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Snowflake vs BigQuery vs ClickHouse Cloud 요금 비교 2027: 크레딧·슬롯·컴퓨트 유닛, 한 달 1TB 실제 비용",
+  "description": "2026-12-30 22:35 KST에 snowflake.com 요금 페이지와 2026-12-29 시행 Credit Consumption Table, cloud.google.com/bigquery/pricing, clickhouse.com/pricing을 USD로 확인: Snowflake 크레딧은 US East에서 Standard $2.00·Enterprise $3.00·Business Critical $4.00(서울 $2.75/$4.05/$5.50), 저장 $23.00/TB·월, Standard XS 창고 시간당 1크레딧(M 4, L 8). BigQuery 온디맨드는 월 1TiB 무료 후 TiB당 $6.25, 에디션은 Standard/Enterprise/Enterprise Plus 슬롯시간당 $0.04/$0.06/$0.10. ClickHouse Cloud는 N. Virginia에서 컴퓨트 유닛시간당 $0.2181(Basic)/$0.2985(Scale)/$0.3903(Enterprise), 저장 TB·월 $25.30.",
+  "url": "https://a2alabs.dev/snowflake-vs-bigquery-vs-clickhouse-cloud.html",
+  "image": "https://a2alabs.dev/en/og/snowflake-vs-bigquery-vs-clickhouse-cloud.png",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+
+  <style>
+:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (무료·쿠키 없는 방문 분석) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="./">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">구매 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Snowflake vs BigQuery vs ClickHouse Cloud 요금: 크레딧·슬롯·유닛 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">Checked 2026-12-30 22:35 KST · USD</li>
+      <li>클라우드 데이터 웨어하우스 요금 · 3개 사업자</li>
+      <li>Snowflake · BigQuery · ClickHouse Cloud</li>
+    </ul>
+    <h1>
+      Snowflake vs BigQuery vs ClickHouse Cloud 요금 비교 2027: 크레딧·슬롯·컴퓨트 유닛, 한 달 1TB 실제 비용
+      <span class="h1-sub">창고마다 컴퓨트와 저장을 세는 단위, 적용 에디션 가격, 그리고 1TB를 저장하고 하루 1시간만 돌릴 때의 청구서</span>
+    </h1>
+    <div class="lede">
+      <p>1TB 데이터 웨어하우스를 한 달 돌리면 얼마가 나갈까요? 2026-12-30 <strong>Snowflake·BigQuery·ClickHouse Cloud</strong> 공식 요금 페이지를 USD로 직접 열어 크레딧 표, 슬롯시간 단가, 컴퓨트 유닛 정의를 한 줄씩 읽었습니다.</p>
+      <p>핵심만 먼저: <strong>Snowflake</strong>는 크레딧을 <strong>Standard $2.00·Enterprise $3.00·Business Critical $4.00</strong>(AWS US East; 서울 $2.75/$4.05/$5.50)에 팔고 온디맨드 저장을 TB·월 $23에 청구하며, Standard XS 창고는 시간당 1크레딧, M은 4, L은 8입니다. <strong>BigQuery</strong> 온디맨드는 <strong>월 1TiB 무료 후 스캔한 TiB당 $6.25</strong>이고, 슬롯 기반 에디션은 <strong>슬롯시간당 Standard $0.04·Enterprise $0.06·Enterprise Plus $0.10</strong>입니다. <strong>ClickHouse Cloud</strong>는 <strong>컴퓨트 유닛시간당 Basic $0.2181·Scale $0.2985·Enterprise $0.3903</strong>에 저장 TB·월 $25.30이고, 1컴퓨트 유닛은 RAM 8 GiB + vCPU 2개입니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="기준">
+      <li><strong>확인</strong><time datetime="2026-12-30T22:35+09:00">2026-12-30 22:35 KST</time> (2026-12-30 13:35 UTC)</li>
+      <li><strong>기준</strong>창고 1개 · 1 TB 저장 · 하루 1시간 중간 규모 컴퓨트 · 30일</li>
+      <li><strong>통화</strong>USD 정가 · 세전</li>
+      <li><strong>플랜</strong>Snowflake · BigQuery · ClickHouse Cloud</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2026-12-30 22:35 KST · USD · 클라우드 데이터 웨어하우스 요금 · 출처: snowflake.com, cloud.google.com, clickhouse.com · 공식 요금·도움말 페이지 · 가격은 바뀔 수 있음</p>
+        <p>고지: 이 페이지에는 제휴·스폰서 링크가 없습니다. 모든 외부 링크는 각 사업자 공식 요금·도움말 페이지로 바로 연결되며 수수료를 받지 않습니다. 어떤 플랜도 구매·실측하지 않았고, 수치는 사업자가 공개한 USD 세전 정가입니다.</p>
+      </div>
+    </div>
+
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 1TB를 저장하고 하루 1시간만 컴퓨트를 쓸 때 어디가 제일 싸고, 내 청구서는 어떤 단위로 쓰일까? — 빠른 답변</h2>
+      <p class="section-lead">대표 가격보다 과금 단위를 먼저 보세요. Snowflake는 창고 크기와 에디션별 크레딧, BigQuery는 스캔한 바이트 또는 슬롯시간, ClickHouse Cloud는 컴퓨트 유닛시간과 압축 저장량으로 셉니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">빠른 답변 · 1TB 저장 + 하루 1시간 중간 규모 컴퓨트 · 2026-12-30 22:35 KST 확인 · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 밀면 5개 열이 모두 보입니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">상황별 빠른 답변 — 업무 형태별로 고르기 (USD 정가, AWS US East / N. Virginia, 세전; 2026-12-30 22:35 KST 확인)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상황별 추천</th>
+                <th scope="col">선택</th>
+                <th scope="col">핵심 가격 (USD)</th>
+                <th scope="col">제공량 / 제한</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1TB 저장, Medium 창고 하루 1시간 (Snowflake)</th>
+                <td><strong>Snowflake Standard, AWS US East</strong><br>크레딧 + 저장</td>
+                <td><span class="price-main">월 $263</span></td>
+                <td>저장 1 TB × $23.00 = $23.00; 컴퓨트 Medium 시간당 4크레딧 × 30시간 = 120크레딧 × $2.00 = $240.00(자체 계산)</td>
+                <td class="qa-trap">크레딧 단가는 에디션($3.00 Enterprise, $4.00 Business Critical)과 리전(서울 $2.75/$4.05/$5.50)에 따라 오름 · 창고 시작·재개 시 최소 1분 크레딧 소모(Interactive는 60분)</td>
+              </tr>
+              <tr>
+                <th scope="row">1TB 저장, 월 10TiB 스캔 (BigQuery)</th>
+                <td><strong>BigQuery 온디맨드</strong><br>TiB 스캔당</td>
+                <td><span class="price-main">월 $79.80</span></td>
+                <td>쿼리 10TiB − 무료 1TiB = 9TiB × $6.25 = $56.25; 활성 논리 저장 1TiB ≈ $23.55(Google의 1TiB·월 예시) → $79.80(자체 계산)</td>
+                <td class="qa-trap">LIMIT을 걸어도 선택한 열 전체가 과금 · 온디맨드는 프로젝트당 동시 슬롯 약 2,000개 공유 · 테이블당·쿼리당 최소 10MB 과금 · 90일 수정 없는 테이블만 장기 저장 단가</td>
+              </tr>
+              <tr>
+                <th scope="row">1TB 저장, 슬롯 에디션 하루 1시간 (BigQuery)</th>
+                <td><strong>BigQuery Standard 에디션</strong><br>슬롯시간당 $0.04</td>
+                <td><span class="price-main">$120 + 저장</span></td>
+                <td>100슬롯 × 30시간 × $0.04 = $120; 활성 논리 저장 1TiB ≈ $23.55 → $143.55(자체 계산)</td>
+                <td class="qa-trap">Enterprise $0.06, Enterprise Plus $0.10/슬롯시간 · 기본 초 단위 청구에 최소 1분 · 슬롯 약정(Enterprise 이상)은 최소 50슬롯·1~3년 자동 갱신</td>
+              </tr>
+              <tr>
+                <th scope="row">1TB 저장, 컴퓨트 24시간 (ClickHouse Cloud)</th>
+                <td><strong>ClickHouse Cloud Basic, N. Virginia</strong><br>컴퓨트 유닛 + 저장</td>
+                <td><span class="price-main">월 $161.74</span></td>
+                <td>컴퓨트 유닛 1개(8 GiB, vCPU 2) × 730시간 × $0.2181 = $159.21; 원본 1TB ≈ 압축 100GB × $25.30/TB = $2.53(자체 계산)</td>
+                <td class="qa-trap">유휴 시 컴퓨트가 0으로 줄어들므로 24시간이 상한 · Scale은 유닛시간당 $0.2985($217.91 + $2.53 = $220.44), Enterprise $0.3903 · 공용 이그레스 $0.1152/GB부터 · 백업은 저장 단가로 과금</td>
+              </tr>
+              <tr>
+                <th scope="row">1TB 저장, ClickHouse Scale 24시간</th>
+                <td><strong>ClickHouse Cloud Scale, N. Virginia</strong><br>프로덕션 플랜</td>
+                <td><span class="price-main">월 $220.44</span></td>
+                <td>컴퓨트 유닛 1개 × 730시간 × $0.2985 = $217.91 + 압축 100GB × $25.30/TB = $2.53(자체 계산)</td>
+                <td class="qa-trap">저장 무제한·레플리카 1개 이상·오토스케일링·프라이빗 연결 포함 · 저장 $25.30/TB·월은 세 플랜 동일 · 리전 간 이그레스 $0.0312/GB부터</td>
+              </tr>
+              <tr>
+                <th scope="row">서울 리전이 꼭 필요 (Snowflake)</th>
+                <td><strong>Snowflake Standard, AWS AP Seoul</strong><br>크레딧 + 저장</td>
+                <td><span class="price-main">월 $355</span></td>
+                <td>저장 1TB × $25.00 = $25.00; Medium 시간당 4크레딧 × 30시간 = 120크레딧 × $2.75 = $330.00 → $355.00(자체 계산)</td>
+                <td class="qa-trap">서울 크레딧은 $2.75/$4.05/$5.50(Standard/Enterprise/Business Critical), 저장 $25.00/TB·월 · 이 가이드의 BigQuery·ClickHouse 가격은 Iowa·N. Virginia 기준(다른 리전은 별도 확인 필요)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note"><strong>읽는 법:</strong> Snowflake 청구서는 크레딧(창고 크기 × 시간 × 에디션 단가) + TB·월 저장입니다. BigQuery는 바이트 스캔(온디맨드, 월 1TiB 무료) 또는 슬롯시간(에디션) + GiB시간 저장입니다. ClickHouse Cloud는 컴퓨트 유닛시간(1유닛 = RAM 8 GiB + vCPU 2) + 압축 저장 TB·월입니다. <strong>미공개</strong>는 공식 페이지에 수치가 없었다는 뜻입니다. <strong>확인:</strong> 계정을 만들거나 쿼리를 실행하지 않았습니다. <strong>링크:</strong> 모든 외부 링크는 공식 페이지 직링크이며 제휴 링크·수수료가 없습니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">한눈에 · 먼저 답부터</p>
+        <p class="tldr-answer">2026-12-30 22:35 KST에 Snowflake 요금 페이지와 Credit Consumption Table(2026-12-29 시행), cloud.google.com/bigquery/pricing, clickhouse.com/pricing을 USD로 확인한 결과: 1TB를 저장하고 하루 1시간 중간 규모 컴퓨트를 쓸 때 <strong>BigQuery 온디맨드는 월 10TiB를 스캔하면 약 $79.80</strong>(1TiB 무료, TiB당 $6.25, 활성 저장 약 $23.55), <strong>ClickHouse Cloud Basic은 24시간 컴퓨트 기준 약 $161.74</strong>(유휴 시 0으로 줄면 더 낮음), <strong>Snowflake Standard US East는 약 $263</strong>(저장 $23 + Medium 창고 30시간 × 4크레딧 × $2 = $240)입니다. 모두 공개 단가로 계산한 자체 계산이며, 세 곳 모두 월 정액을 제시하지 않습니다.</p>
+        <ul class="tldr-points">
+          <li><strong>Snowflake — 에디션·리전별 크레딧.</strong> 온디맨드 Platform Credit(AWS US East, Northern Virginia): Standard $2.00, Enterprise $3.00, Business Critical $4.00, VPS $6.00. 서울 $2.75/$4.05/$5.50/$8.25, 도쿄 $2.85~$8.55, 싱가포르 $2.50~$7.50, EU 더블린·프랑크푸르트·파리 $2.60~$7.80. VPS는 Order Form 전용이고 별도 연 배포 요금이 붙습니다.</li>
+          <li><strong>Snowflake — 창고 크기가 소모 속도를 정합니다.</strong> Standard Warehouse 시간당 크레딧: XS 1, S 2, M 4, L 8, XL 16, 2XL 32, 3XL 64, 4XL 128, 5XL 256, 6XL 512. Gen 2(AWS/GCP)는 XS 1.35~4XL 172.8, Azure Gen 2는 XS 1.25~4XL 160. Interactive Warehouse는 시간당 더 싸지만(XS 0.6~4XL 76.8) 시작 시 60분 최소를 잡고, 표준 창고는 시작·재개 시 1분 최소 후 초 단위 과금입니다.</li>
+          <li><strong>Snowflake — 저장과 클라우드 서비스.</strong> 온디맨드 저장은 US East·US West(Oregon)·EU Dublin TB·월 $23.00, 프랑크푸르트 $24.50, 런던 $24.00, 서울·도쿄·싱가포르·시드니·캐나다 중부 $25.00(Gov $39.00)입니다. Cloud Services는 시간당 4.4크레딧이고 일일 클라우드 서비스 사용이 그날 가상 창고 크레딧의 10% 이하이면 면제됩니다(“Cloud Services Adjustment”).</li>
+          <li><strong>BigQuery — 쿼리 비용 두 가지.</strong> 온디맨드: 월 쿼리 데이터 1TiB 무료 후 TiB당 $6.25, 프로젝트당 동시 슬롯 약 2,000개, 오류·캐시 결과는 무료, MB 단위 올림에 테이블당·쿼리당 최소 10MB. 에디션: 슬롯시간당 Standard $0.04·Enterprise $0.06·Enterprise Plus $0.10(1년 약정 $0.036/$0.054/$0.09, 3년 $0.032/$0.048/$0.08), 기본 초 단위 청구에 최소 1분, Fluid scaling 선택 시 최소 없음.</li>
+          <li><strong>BigQuery — 저장과 스트리밍.</strong> 활성 논리 저장 GiB시간당 $0.000031507(Google 예시: 1TiB 한 달 $23.552), 90일 수정 없는 테이블은 장기 논리 저장 GiB시간당 $0.000021918, 활성 물리 $0.000054795, 장기 물리 $0.000027397, 각 유형 월 첫 10GiB 무료. Storage Write API(REST) 스트리밍은 200MiB당 $0.01, gRPC 스트리밍은 GiB·월당 $0.025이고 월 첫 2TiB 무료입니다.</li>
+          <li><strong>ClickHouse Cloud — 컴퓨트 유닛과 압축 저장.</strong> N. Virginia(us-east-1): Basic $0.2181, Scale $0.2985, Enterprise $0.3903/컴퓨트 유닛시간이고 저장은 세 플랜 모두 TB·월 $25.30입니다. 1컴퓨트 유닛은 RAM 8 GiB + vCPU 2개, 컴퓨트는 분 단위 계량에 유휴 시 0으로 줄고, 저장은 압축 데이터와 백업 기준으로 계속 과금됩니다. Basic은 저장 1TB·메모리 8~12 GiB·레플리카 1개, 신규 조직은 30일 $300 크레딧을 받습니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+        <article class="pick">
+          <span class="pick-tag tag--accent">임시 SQL 최저가 · 약 $79.80</span>
+          <h3>BigQuery (온디맨드)</h3>
+          <p class="pick-price">$6.25/TiB <small>매월 첫 1TiB 스캔 무료 · 활성 저장 1TiB·월 ≈ $23.55 · 동시 슬롯 약 2,000</small></p>
+          <p>사이즈를 정할 창고도, 유휴 비용도 없습니다 — 1TiB 무료 이후 스캔한 바이트만 냅니다. 컬럼 프루닝·파티션·클러스터링이 청구서를 좌우하며 LIMIT은 스캔량을 줄이지 않습니다.</p>
+          <a class="pick-link" href="#bigquery">상세 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">24시간 컴퓨트 최저가 · 약 $161.74</span>
+          <h3>ClickHouse Cloud (Basic)</h3>
+          <p class="pick-price">$0.2181/유닛-h <small>유닛 = RAM 8 GiB + vCPU 2 · 저장 $25.30/TB·월 · 유휴 시 0으로 스케일</small></p>
+          <p>컴퓨트 유닛 1개를 24시간(730시간) 돌리면 $159.21에 압축 100GB 저장 $2.53을 더합니다. Basic은 저장 1TB·메모리 8~12 GiB·레플리카 1개 상한이고 Scale은 유닛시간당 $0.2985입니다.</p>
+          <a class="pick-link" href="#clickhouse">상세 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">엔터프라이즈 기능, 에디션별 크레딧 · $2/크레딧</span>
+          <h3>Snowflake (Standard)</h3>
+          <p class="pick-price">$2.00/크레딧 <small>US East · 저장 $23/TB·월 · XS 1크레딧/h · M 4크레딧/h</small></p>
+          <p>창고를 잘 멈춰 두면 시간당 컴퓨트 가격이 가장 예측 가능합니다 — 창고가 도는 동안만 크레딧이 탑니다. 에디션($3 Enterprise, $4 Business Critical)과 리전(서울 $2.75)이 크레딧 가격을 바꿉니다.</p>
+          <a class="pick-link" href="#snowflake">상세 보기 →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 대표 가격이 숨기는 것: 에디션·리전마다 다른 크레딧, 시작할 때마다 붙는 최소 시간, 그리고 잠들지 않는 저장</h2>
+      <div class="callout" role="note" aria-label="구매 전 주의">
+        <span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+        <div class="callout-body">
+          <p class="callout-title">함정은 단위입니다 — Snowflake 크레딧은 에디션·리전·창고 크기에 따라 달라지고, BigQuery는 바이트 또는 슬롯시간, ClickHouse는 컴퓨트 유닛시간 + 압축 저장으로 셉니다</p>
+            <p><strong>첫째, Snowflake 크레딧 가격은 하나가 아닙니다.</strong> 온디맨드 Platform Credit은 AWS US East(Northern Virginia)에서 Standard $2.00·Enterprise $3.00·Business Critical $4.00이고 서울에서는 $2.75·$4.05·$5.50입니다. VPS는 $6.00/$8.25이고 Order Form 전용이며 별도 연 배포 요금이 붙습니다. Credit Consumption Table은 2026-12-29 시행이라 오래된 견적과 다를 수 있습니다.</p>
+            <p><strong>둘째, Snowflake는 창고를 시작할 때마다 최소 시간을 청구합니다.</strong> 표준 창고나 Postgres 컴퓨트 노드는 시작·재개 시 최소 1분치 크레딧을 쓰고 그 뒤 초 단위이며, Interactive Warehouse는 최소 60분, Postgres 외 컴퓨트 노드는 5분입니다. Cloud Services는 시간당 4.4크레딧이고 그날 가상 창고 크레딧의 10% 이하이면 면제됩니다. Interactive Warehouse 시간 단가는 낮지만(XS 0.6, M 2.4) 60분 최소 때문에 짧은 임시 쿼리는 비싸집니다.</p>
+            <p><strong>셋째, Snowflake 저장은 압축 후 월평균 사용량 기준 TB·월입니다.</strong> US East·US West(Oregon)·EU Dublin $23.00, 프랑크푸르트 $24.50, 런던 $24.00, 서울·도쿄·싱가포르·시드니·캐나다 중부 $25.00입니다. Capacity(선구매) 고객은 연 계약액에 따라 저장 할인이 붙지만(예: ACV $120만~$299만 구간 $21.47, $4,000만 이상 $13.80) 온디맨드는 정가입니다. 서버리스 기능은 컴퓨트시간당 1크레딧 × 기능 배수(Table 5), AI 기능은 AI 크레딧(Table 2b)으로 따로 청구됩니다.</p>
+            <p><strong>넷째, BigQuery 온디맨드는 행이 아니라 열로 청구합니다.</strong> 월 쿼리 데이터 첫 1TiB 무료 후 TiB당 $6.25입니다. LIMIT을 걸어도 선택한 열의 처리 데이터만큼 과금되고, 오류·캐시 결과는 무료이며, MB 단위로 올림하고 참조 테이블당·쿼리당 최소 10MB입니다. 실행 중 쿼리를 취소해도 전체 비용이 청구될 수 있습니다. 온디맨드에서는 프로젝트당 동시 슬롯 약 2,000개를 모든 쿼리가 나눠 씁니다.</p>
+            <p><strong>다섯째, BigQuery 에디션에도 최소 단위가 있습니다.</strong> 슬롯시간당 Standard $0.04·Enterprise $0.06·Enterprise Plus $0.10(Iowa, 1년 약정 $0.036/$0.054/$0.09, 3년 $0.032/$0.048/$0.08; 리전마다 다름). 슬롯 사용은 초 단위 청구에 최소 1분이고 Fluid scaling을 선택하면 최소가 없습니다. 슬롯 약정은 50슬롯 최소·50슬롯 단위, 1년 또는 3년이며 취소하지 않으면 자동 갱신됩니다. 저장은 활성 논리 GiB시간당 $0.000031507(Google 예시 1TiB·월 $23.552), 90일 동안 수정하지 않은 테이블만 장기 논리 $0.000021918/시간, 각 유형 월 첫 10GiB 무료입니다.</p>
+            <p><strong>여섯째, ClickHouse Cloud는 저장이 싸고 컴퓨트가 예측 가능합니다.</strong> 1컴퓨트 유닛은 RAM 8 GiB + vCPU 2개이고 분 단위 계량입니다. N. Virginia에서 Basic $0.2181, Scale $0.2985, Enterprise $0.3903/유닛시간, 저장은 세 플랜 모두 TB·월 $25.30이고 압축 데이터(분석 데이터는 약 10배 압축되어 원본 1TB가 보통 약 100GB)와 백업 기준입니다. 24시간마다 1회·1일 보관 백업이 포함되고 추가 백업은 저장과 같은 TB 단가이며, 유휴 시 컴퓨트가 0으로 줄지만 저장은 계속 청구되고 공용 인터넷 이그레스는 GB당 $0.1152(리전 간 $0.0312)부터입니다.</p>
+          <p class="quote">“2026-12-30 기준: Snowflake 온디맨드 Platform Credit $2.00 Standard·$3.00 Enterprise·$4.00 Business Critical(AWS US East; 서울 $2.75/$4.05/$5.50), 저장 US East $23.00/TB·월, Standard Warehouse XS 1·S 2·M 4·L 8크레딧/시간, 시작 시 최소 1분(Interactive 60분), Cloud Services 시간당 4.4크레딧·일 10% 조정. BigQuery 온디맨드 1TiB/월 무료 후 $6.25/TiB; Standard $0.04·Enterprise $0.06·Enterprise Plus $0.10/슬롯시간; 활성 논리 저장 $0.000031507/GiB시간(1TiB·월 $23.552), 월 첫 10GiB 무료. ClickHouse Cloud Basic $0.2181·Scale $0.2985·Enterprise $0.3903/컴퓨트 유닛시간(1유닛 = RAM 8 GiB + vCPU 2), 저장 $25.30/TB·월.”</p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><strong>내 업무가 쓰는 단위부터 적으세요.</strong> Snowflake는 창고시간 × 크레딧(에디션 × 리전) + TB·월 저장, BigQuery는 스캔 TiB(또는 슬롯시간) + GiB시간 저장, ClickHouse는 컴퓨트 유닛시간 + 압축 TB·월 저장입니다. 같은 1TB 작업이 단위에 따라 월 약 $79.80·$161.74·$263으로 갈립니다.</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><strong>시작할 때마다 붙는 최소 시간을 확인하세요.</strong> Snowflake는 표준 창고 재개 시 최소 1분(Interactive 60분) 크레딧을 쓰고, BigQuery 에디션은 Fluid scaling 없이는 초 단위 청구에 최소 1분, ClickHouse는 분 단위입니다.</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><strong>저장은 실제 압축률과 데이터 나이로 계산하세요.</strong> Snowflake $23~$25/TB·월; BigQuery 활성 논리 $0.000031507/GiB시간(1TiB·월 약 $23.55)이고 90일 수정 없는 테이블은 장기 단가; ClickHouse $25.30/TB·월, 압축 데이터 기준이라 원본 1TB가 보통 약 100GB입니다.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> Snowflake·BigQuery·ClickHouse Cloud, 컴퓨트·저장·최소 과금 단위는 어떻게 다를까?</h2>
+      <p class="section-lead">2026-12-30 22:35 KST(13:35 UTC)에 snowflake.com 요금 페이지와 Credit Consumption Table(2026-12-29 시행), cloud.google.com/bigquery/pricing, clickhouse.com/pricing에서 읽은 USD 세전 정가입니다. Snowflake·ClickHouse Cloud는 AWS US East / N. Virginia, BigQuery는 Iowa(미국 멀티리전) 기준입니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 밀면 10개 열이 모두 보입니다: 가격, 무료 제공량, 유료 제공량, 애드온, 결제, 한도, 해지·환불, 결제 전 함정·주의, 추천 대상.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Snowflake·BigQuery·ClickHouse Cloud — 컴퓨트 단위·저장 단가·최소 과금, 2026-12-30 22:35 KST(13:35 UTC) 확인 · USD 정가, 세전 · 공식 요금 페이지</caption>
+          <thead>
+            <tr>
+              <th scope="col">서비스 · 플랜<br><span class="th-sub">무료 → 진입 유료 순</span></th>
+              <th scope="col">가격 (USD)<br><span class="th-sub">공개된 정가 그대로</span></th>
+              <th scope="col">무료 제공량<br><span class="th-sub">$0으로 받는 것</span></th>
+              <th scope="col">유료 제공량<br><span class="th-sub">진입 유료 플랜에 포함된 것</span></th>
+              <th scope="col">애드온 · 추가 비용<br><span class="th-sub">추가로 내는 것</span></th>
+              <th scope="col">결제<br><span class="th-sub">연 · 월 · 환불 보장</span></th>
+              <th scope="col">한도<br><span class="th-sub">상한과 할당량</span></th>
+              <th scope="col">해지 · 환불<br><span class="th-sub">나중에 어떻게 되는지</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 숨기는 것</span></th>
+              <th scope="col">추천 대상<br><span class="th-sub">누가 고르면 좋은가</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Snowflake</span>
+                <span class="prod-name">Standard — 크레딧당 $2.00 (AWS US East)</span>
+              </th>
+              <td><span class="price-main">$2.00/크레딧</span><span class="price-sub">Standard $2.00 · Enterprise $3.00 · Business Critical $4.00 · VPS $6.00 · 서울 $2.75/$4.05/$5.50/$8.25 · 저장 $23.00/TB·월 US East</span><span class="cta-cell"><a class="cta-sm" href="https://www.snowflake.com/en/pricing-options/" data-tool="snowflake" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Snowflake">요금 확인</a></span></td>
+              <td>요금 페이지에 무료 등급 없음; 가입 흐름에서 체험 계정 제공(조건은 요금 페이지에 미공개)</td>
+              <td>Standard Warehouse XS 1·S 2·M 4·L 8·XL 16·2XL 32·3XL 64·4XL 128·5XL 256·6XL 512크레딧/시간; 온디맨드 저장 $23.00/TB·월(US East·Oregon·더블린), 서울·도쿄·싱가포르 $25.00</td>
+              <td>Gen 2 창고는 Standard 크레딧의 1.35배(AWS/GCP)·1.25배(Azure); Interactive Warehouse XS 0.6~4XL 76.8/시간·60분 최소; Cloud Services 시간당 4.4크레딧(일일 창고 크레딧 10% 이하이면 면제); 서버리스 컴퓨트시간당 1크레딧 × 기능 배수; AI 크레딧 별도(Table 2b); VPS는 Order Form·연 요금</td>
+              <td>온디맨드 월 후청구 또는 Order Form 선구매 Capacity(ACV 구간별 저장 할인, 예: $120만~$299만 $21.47/TB, $4,000만 이상 $13.80); 창고 시작 시 최소 1분(Interactive 60분) 이후 초 단위</td>
+              <td>크레딧 가격이 에디션·리전별로 다름(서울 Standard $2.75, 도쿄 $2.85, 상파울루 $3.10, US East $2.00); 저장 TB·월 $23~$25; VPS는 Order Form과 별도 연 배포 요금</td>
+              <td>언제든 해지; 중지된 창고는 크레딧 소모 없음; 선구매 Capacity는 Order Form 조건</td>
+              <td class="trap-cell">창고 시작마다 최소 1분(Interactive 60분) 크레딧 소모 · Enterprise·Business Critical은 크레딧 가격 50~100% 높음 · 서울 크레딧은 US East보다 37.5% 비쌈</td>
+              <td>창고 크기와 에디션 등급을 한 벤더에서 고르려는 팀</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">BigQuery</span>
+                <span class="prod-name">온디맨드 — TiB 스캔당 $6.25 (월 1TiB 무료)</span>
+              </th>
+              <td><span class="price-main">$6.25/TiB</span><span class="price-sub">월 첫 1TiB 무료 · 프로젝트당 동시 슬롯 약 2,000 · 활성 논리 저장 $0.000031507/GiB시간(1TiB·월 $23.552) · 첫 10GiB 무료</span><span class="cta-cell"><a class="cta-sm" href="https://cloud.google.com/bigquery/pricing" data-tool="bigquery" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — BigQuery">요금 확인</a></span></td>
+              <td>월 쿼리 처리 데이터 첫 1TiB 무료; 각 저장 유형(활성/장기, 논리/물리) 월 첫 10GiB 무료; 공유 슬롯 풀 일괄 적재 무료; 오류·캐시 쿼리 무료</td>
+              <td>온디맨드 쿼리 TiB당 $6.25; 활성 논리 저장 $0.000031507/GiB시간, 90일 수정 없는 장기 논리 $0.000021918/GiB시간, 활성 물리 $0.000054795, 장기 물리 $0.000027397; 스트리밍 Storage Write API REST $0.01/200MiB, gRPC $0.025/GiB·월(첫 2TiB 무료)</td>
+              <td>BigQuery 에디션: Standard $0.04·Enterprise $0.06·Enterprise Plus $0.10/슬롯시간(Iowa; 1년 약정 $0.036/$0.054/$0.09, 3년 $0.032/$0.048/$0.08); 슬롯 약정은 최소 50슬롯·50슬롯 단위, 1~3년 자동 갱신; BI Engine·BigQuery ML·데이터 전송은 별도</td>
+              <td>온디맨드 TiB 스캔당; 에디션은 초 단위 청구에 최소 1분(Fluid scaling 선택 시 최소 없음); 저장은 MiB·초 단위 비례 계산</td>
+              <td>온디맨드 동시 슬롯 프로젝트당 약 2,000개 공유; MB 올림·테이블당·쿼리당 최소 10MB; LIMIT으로 스캔량 감소 없음; 90일 수정 없어야 장기 단가</td>
+              <td>멈출 창고 없음; 테이블 삭제·덮어쓰기 시 90일 장기 타이머 초기화; 약정은 취소하지 않으면 자동 갱신</td>
+              <td class="trap-cell">LIMIT을 걸어도 선택한 모든 열이 과금 · 비용 상한을 직접 설정하지 않으면 온디맨드 상한 없음 · 스트리밍 삽입·슬롯 에디션은 저장과 별도 청구</td>
+              <td>변동이 크거나 임시 SQL이 많은 팀, 유휴 비용을 없애려는 경우</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">BigQuery</span>
+                <span class="prod-name">에디션 — Standard $0.04 / Enterprise $0.06 / Enterprise Plus $0.10 슬롯시간당</span>
+              </th>
+              <td><span class="price-main">$0.04~$0.10/슬롯-h</span><span class="price-sub">Standard $0.04 · Enterprise $0.06 · Enterprise Plus $0.10/슬롯시간(Iowa) · 1년 $0.036/$0.054/$0.09 · 3년 $0.032/$0.048/$0.08</span><span class="cta-cell"><a class="cta-sm" href="https://cloud.google.com/bigquery/pricing" data-tool="bigquery" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — BigQuery">요금 확인</a></span></td>
+              <td>—</td>
+              <td>슬롯시간 단위 용량 과금: Standard(오토스케일링 종량), Enterprise·Enterprise Plus(오토스케일링 + 1·3년 슬롯 약정, 최소 50슬롯); BigQuery ML·DML·DDL 포함 쿼리 비용, 저장·스트리밍은 제외</td>
+              <td>오토스케일러 또는 약정; Fluid scaling 선택 시 최소 없는 초 단위; 에디션 약정에 BI Engine 용량 일부 포함</td>
+              <td>기본 초 단위 청구에 최소 1분; Fluid scaling 선택 시 최소 없는 초 단위; 약정은 기간 말 취소하지 않으면 자동 갱신</td>
+              <td>약정 최소 50슬롯·50슬롯 단위, 리전별, 1년 또는 3년; 슬롯시간 단가는 리전마다 다름(Iowa 기준)</td>
+              <td>오토스케일 슬롯은 유휴 시 중단; 약정은 기간을 채우고 자동 갱신</td>
+              <td class="trap-cell">Enterprise는 Standard보다 슬롯시간당 50%, Enterprise Plus는 150% 비쌈 · Standard에서 100슬롯 24시간 상시 예약은 100×730×$0.04=월 $2,920(자체 계산)</td>
+              <td>쿼리량이 꾸준해 예측 가능한 용량을 원하는 팀</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">ClickHouse Cloud</span>
+                <span class="prod-name">Basic — 컴퓨트 유닛시간당 $0.2181 (N. Virginia)</span>
+              </th>
+              <td><span class="price-main">$0.2181/유닛-h</span><span class="price-sub">1유닛 = RAM 8 GiB + vCPU 2 · Basic $0.2181/h · Scale $0.2985/h · Enterprise $0.3903/h · 저장 $25.30/TB·월 · 30일 $300 체험 크레딧</span><span class="cta-cell"><a class="cta-sm" href="https://clickhouse.com/pricing" data-tool="clickhouse" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — ClickHouse Cloud">요금 확인</a></span></td>
+              <td>무료 등급 없음; 신규 조직마다 30일 $300 크레딧 후 사용량 과금</td>
+              <td>Basic: 저장 최대 1TB, 총 메모리 8~12 GiB, 레플리카 1개, 일일 백업 1일 보관, 영업일 1일 지원; 유휴 시 컴퓨트 0으로 스케일; 저장 $25.30/TB·월(압축 데이터 + 백업)</td>
+              <td>Scale $0.2985/유닛-h: 저장 무제한·레플리카 1개 이상·컴퓨트 분리·오토스케일링·프라이빗 연결·1시간 지원; Enterprise $0.3903/유닛-h: SSO/SCIM·CMEK·HIPAA/PCI·30분 지원; 공용 이그레스 $0.1152/GB부터, 리전 간 $0.0312/GB부터; 백업은 저장 단가; ClickPipes는 커넥터별</td>
+              <td>컴퓨트 분 단위 계량·컴퓨트 유닛시간당 청구; 저장 계속 청구; 약정 할인은 영업·마켓플레이스; AWS·GCP·Azure 마켓플레이스 동일 가격</td>
+              <td>Basic 저장 1TB·메모리 8~12 GiB·레플리카 1개; 저장은 압축 데이터 + 백업 기준; 24시간마다 1회·1일 보관 백업 포함</td>
+              <td>유휴 시 컴퓨트 0으로 스케일(저장은 계속 과금); 언제든 해지</td>
+              <td class="trap-cell">컴퓨트가 유휴여도 저장은 과금 · 백업도 $25.30/TB·월 · 이그레스 $0.1152/GB · Basic은 레플리카 1개·1TB 상한 · Scale은 유닛시간당 37% 비쌈</td>
+              <td>부하 변동이 큰 실시간 분석, 유휴 시 0으로 줄이고 싶은 팀</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">ClickHouse Cloud</span>
+                <span class="prod-name">Scale — 컴퓨트 유닛시간당 $0.2985 (N. Virginia)</span>
+              </th>
+              <td><span class="price-main">$0.2985/유닛-h</span><span class="price-sub">프로덕션 플랜 · 저장 무제한 · 레플리카 1개 이상 · 오토스케일링 · 컴퓨트 분리 · 프라이빗 연결 · 저장 $25.30/TB·월 · 1시간 지원</span><span class="cta-cell"><a class="cta-sm" href="https://clickhouse.com/pricing" data-tool="clickhouse" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — ClickHouse Cloud">요금 확인</a></span></td>
+              <td>—</td>
+              <td>저장 무제한, 가용 영역에 걸친 레플리카 1개 이상, 컴퓨트 분리(웨어하우스), 백업 일정·보관 설정, 수직·수평 오토스케일링, 프라이빗 연결(AWS PrivateLink·GCP Private Service Connect·Azure Private Link), 24/7 심각도 1 지원 1시간</td>
+              <td>Enterprise $0.3903/유닛-h는 SAML SSO·SCIM·커스텀 IdP JWT·CMEK·HIPAA·PCI DSS·30분 지원 추가; ClickPipes는 커넥터별; 공용 이그레스 $0.1152/GB부터, 리전 간 $0.0312/GB부터; 백업은 저장 단가</td>
+              <td>컴퓨트 분 단위 계량·컴퓨트 유닛시간당 청구; 저장 계속 청구; 약정은 영업·AWS/GCP/Azure 마켓플레이스 동일 가격</td>
+              <td>저장 무제한; 레플리카 1개 이상; 저장 $25.30/TB·월(압축 데이터 + 백업); 1유닛 = RAM 8 GiB + vCPU 2</td>
+              <td>유휴 시 컴퓨트 0으로 스케일; 언제든 해지</td>
+              <td class="trap-cell">Scale은 같은 컴퓨트 유닛에 유닛시간당 Basic보다 37% 비쌈($0.2985 vs $0.2181) · 유휴에도 저장 과금 · 24시간마다 1회·1일 보관 백업 외 추가 없음</td>
+              <td>레플리카·오토스케일링·프라이빗 네트워크가 필요한 프로덕션 분석</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">모든 가격은 2026-12-30 22:35 KST(13:35 UTC)에 snowflake.com/en/pricing-options/과 Snowflake Credit Consumption Table(2026-12-29 시행), cloud.google.com/bigquery/pricing, clickhouse.com/pricing에서 읽은 USD 세전 정가입니다. Snowflake·ClickHouse Cloud는 AWS US East(N. Virginia), Snowflake 서울은 해당 부분만 표시했습니다. BigQuery는 Iowa(us-central1) 기준이며 리전마다 다릅니다. 빠른 답변의 월 합계는 이 단가로 계산한 자체 계산입니다. “—”는 해당 없음입니다. 계정을 열거나 쿼리를 실행하지 않았습니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 창고마다 실제로 무엇이 포함되고, 가격은 어떻게 읽었을까?</h2>
+      <p class="section-lead">2026-12-30 22:35 KST에 읽은 공식 요금 페이지에 적힌 에디션, 크레딧 단가, 슬롯 가격, 저장 단가, 최소 단위 그대로입니다.</p>
+
+      <div class="cards">
+        <article class="card" id="snowflake" aria-labelledby="card-snowflake-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Standard $2.00 · Enterprise $3.00 · Business Critical $4.00/크레딧(AWS US East) · 저장 $23.00/TB·월</span>
+          </div>
+          <h3 id="card-snowflake-title">Snowflake — 에디션·리전별 크레딧, 창고 크기가 정하는 소모 속도, TB·월 저장</h3>
+          <p class="card-price">$2.00~$4.00/크레딧 <small>AWS US East(N. Virginia) · 서울 $2.75/$4.05/$5.50 · 온디맨드 저장 US East $23.00/TB·월</small><span class="coupon">공식 요금 페이지: snowflake.com/en/pricing-options/ · Credit Consumption Table 2026-12-29 시행 · 2026-12-30 22:35 KST 확인</span></p>
+          <dl class="specs">
+            <dt>크레딧 가격</dt><dd>온디맨드 Platform Credit(AWS US East, N. Virginia): Standard $2.00·Enterprise $3.00·Business Critical $4.00·VPS $6.00. 서울 $2.75/$4.05/$5.50/$8.25, 도쿄 $2.85/$4.30/$5.70/$8.55, 싱가포르 $2.50/$3.70/$5.00/$7.50, EU 더블린·프랑크푸르트·파리 $2.60/$3.90/$5.20/$7.80, 런던 $2.70/$4.00/$5.40/$8.10, 상파울루·취리히 $3.10/$4.65/$6.20/$9.30. VPS는 Order Form에 지정된 경우에만 가능하고 별도 연 배포 요금이 붙습니다.</dd>
+            <dt>창고 크레딧</dt><dd>Standard Warehouse 시간당: XS 1·S 2·M 4·L 8·XL 16·2XL 32·3XL 64·4XL 128·5XL 256·6XL 512. Gen 2(AWS/GCP): XS 1.35·S 2.7·M 5.4·L 10.8·XL 21.6·2XL 43.2·3XL 86.4·4XL 172.8, Azure Gen 2 XS 1.25~4XL 160. Interactive Warehouse: XS 0.6·S 1.2·M 2.4·L 4.8·XL 9.6·2XL 19.2·3XL 38.4·4XL 76.8.</dd>
+            <dt>최소 단위와 클라우드 서비스</dt><dd>표준 창고나 Postgres 컴퓨트 노드는 시작·재개 시 최소 1분 크레딧, 이후 초 단위; Interactive Warehouse는 최소 60분; Postgres 외 컴퓨트 노드는 5분. Cloud Services는 시간당 4.4크레딧이고 일일 사용이 그날 가상 창고 크레딧의 10% 이하이면 면제됩니다.</dd>
+            <dt>저장</dt><dd>온디맨드 저장 TB·월: US East(N. Virginia)·US West(Oregon)·EU Dublin $23.00; 프랑크푸르트 $24.50; 런던 $24.00; 서울·도쿄·싱가포르·시드니·캐나다 중부 $25.00; Gov $39.00. Capacity 저장 할인은 ACV 구간별(예: $120만~$299만 $21.47, $4,000만 이상 $13.80).</dd>
+            <dt>서버리스와 AI</dt><dd>서버리스 기능은 컴퓨트시간당 1 Platform Credit × 기능 배수(Table 5)에 클라우드 서비스·단위 요금을 더합니다. AI 기능은 AI 크레딧(Table 6·Table 2(b))으로 별도 청구되고, Capacity AI 크레딧은 ACV 구간별 등급이 있습니다.</dd>
+            <dt>Capacity와 결제</dt><dd>온디맨드는 매월 후청구, Capacity는 사용액을 미리 구매하고 Order Form 할인을 적용합니다(AI 크레딧에는 미적용). Service Consumption Table은 “Effective: December 29, 2026”입니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 한 벤더 안에서 Standard~Business Critical 에디션과 단순한 창고 크기를 원하면 Snowflake가 맞습니다. 세 줄을 보세요: 모든 크레딧에 붙는 에디션 배수, 리전 가격(서울 $2.75 vs US East $2.00), 창고 재개 때마다 붙는 1분 최소 — 예시에서 Medium 30시간이 월 $263 중 $240입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Snowflake</span>
+                <a class="cta" href="https://www.snowflake.com/en/pricing-options/" data-tool="snowflake" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Snowflake">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="bigquery" aria-labelledby="card-bigquery-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">온디맨드 1TiB 무료 후 $6.25/TiB · 에디션 $0.04/$0.06/$0.10 슬롯시간당 · 활성 논리 저장 $0.000031507/GiB시간</span>
+          </div>
+          <h3 id="card-bigquery-title">BigQuery — TiB 스캔 또는 슬롯시간으로 내고, 저장은 GiB시간으로 세며 90일 뒤 장기 단가로 내려감</h3>
+          <p class="card-price">$6.25/TiB <small>월 첫 1TiB 스캔 무료 · Standard $0.04·Enterprise $0.06·Enterprise Plus $0.10/슬롯시간(Iowa) · 활성 논리 저장 $0.000031507/GiB시간</small><span class="coupon">공식 요금 페이지: cloud.google.com/bigquery/pricing · 2026-12-30 22:35 KST 확인</span></p>
+          <dl class="specs">
+            <dt>온디맨드</dt><dd>월 쿼리 처리 데이터 첫 1TiB 무료, 이후 TiB당 $6.25. 프로젝트당 동시 슬롯 약 2,000개를 모든 쿼리가 공유하고 작은 쿼리는 일시적으로 버스트합니다. 오류·캐시 결과는 무료, MB 단위 올림에 참조 테이블당·쿼리당 최소 10MB, LIMIT을 걸어도 처리 바이트는 줄지 않습니다.</dd>
+            <dt>에디션</dt><dd>슬롯시간당 용량 과금(Iowa us-central1): Standard $0.04(1년 약정 $0.036, 3년 $0.032); Enterprise $0.06(1년 $0.054, 3년 $0.048); Enterprise Plus $0.10(1년 $0.09, 3년 $0.08). 기본 초 단위 청구에 최소 1분이며 Fluid scaling 선택 시 최소 없는 초 단위입니다. 슬롯 약정은 리전별·최소 50슬롯·50슬롯 단위·1~3년이고 취소하지 않으면 자동 갱신됩니다.</dd>
+            <dt>저장</dt><dd>활성 논리 저장 GiB시간당 $0.000031507(Google 예시: 1TiB 한 달 $23.552), 90일 연속 수정하지 않은 테이블은 장기 논리 $0.000021918/GiB시간, 활성 물리 $0.000054795, 장기 물리 $0.000027397. 각 유형 월 첫 10GiB 무료이고 MiB·초 단위로 비례 계산합니다.</dd>
+            <dt>스트리밍과 적재</dt><dd>일괄 적재는 default-pipeline 공유 슬롯 풀에서 무료입니다. Storage Write API(REST) 스트리밍 삽입은 200MiB당 $0.01(행은 최소 1KB), Storage Write API(gRPC)는 GiB·월당 $0.025이고 월 첫 2TiB 무료입니다.</dd>
+            <dt>비용 제어</dt><dd>사용자·프로젝트 단위 맞춤 비용 제어와 쿼리당 최대 과금 바이트 설정, 파티션·클러스터링으로 스캔량 축소, 90일 수정 없는 테이블 장기 저장 자동 적용.</dd>
+            <dt>이 페이지에 없는 것</dt><dd>리전마다 가격이 다르고(페이지에 수십 개 리전 나열) BigQuery Omni, BI Engine, BigQuery ML 외부 모델, 데이터 전송 서비스는 같은 페이지에서 별도 가격으로 안내됩니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 유휴 창고가 낭비인 변동 큰 임시 SQL에는 BigQuery 온디맨드가 맞습니다 — 예시(월 10TiB 스캔 + 1TiB 저장)에서 약 $79.80입니다. 한계는 SELECT한 모든 열이 과금되고 LIMIT이 도움이 안 되며 온디맨드 슬롯 풀이 프로젝트당 약 2,000개로 공유된다는 점입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">BigQuery</span>
+                <a class="cta" href="https://cloud.google.com/bigquery/pricing" data-tool="bigquery" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — BigQuery">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="clickhouse" aria-labelledby="card-clickhouse-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Basic $0.2181/유닛-h · Scale $0.2985 · Enterprise $0.3903 · 저장 $25.30/TB·월 · 30일 $300 체험 크레딧</span>
+          </div>
+          <h3 id="card-clickhouse-title">ClickHouse Cloud — 유휴 시 0으로 줄어드는 컴퓨트 유닛시간과 압축 저장 TB·월</h3>
+          <p class="card-price">$0.2181/유닛-h <small>N. Virginia(us-east-1) · Basic $0.2181·Scale $0.2985·Enterprise $0.3903/유닛시간 · 저장 TB·월 $25.30 · 1유닛 = RAM 8 GiB + vCPU 2</small><span class="coupon">공식 요금 페이지: clickhouse.com/pricing · 2026-12-30 22:35 KST 확인</span></p>
+          <dl class="specs">
+            <dt>체험</dt><dd>모든 신규 ClickHouse Cloud 조직에 30일 동안 쓸 수 있는 $300 크레딧이 주어집니다. 크레딧 소진 또는 30일 중 먼저 끝나는 때에 체험이 종료되고 사용량 과금으로 전환됩니다.</dd>
+            <dt>컴퓨트</dt><dd>1컴퓨트 유닛은 RAM 8 GiB + vCPU 2개이고 분 단위로 계량해 플랜·클라우드·리전 단가로 컴퓨트 유닛시간당 청구합니다. N. Virginia(us-east-1): Basic $0.2181, Scale $0.2985, Enterprise $0.3903/유닛시간. 유휴 기간이 지나면 컴퓨트가 0으로 줄지만 저장은 계속 청구됩니다.</dd>
+            <dt>저장과 백업</dt><dd>저장은 세 플랜 모두 1TB당 월 $25.30이고 압축 데이터 + 백업 기준입니다. 분석 데이터는 약 10배 압축되어 원본 1TB가 보통 약 100GB입니다. 백업은 저장과 같은 TB 단가로 청구되며 모든 서비스에 24시간마다 1회·1일 보관 백업이 포함되고 Scale·Enterprise는 더 설정할 수 있습니다.</dd>
+            <dt>플랜</dt><dd>Basic: 저장 최대 1TB, 총 메모리 8~12 GiB, 레플리카 1개, 일일 백업 1일 보관, Google·Microsoft 소셜 로그인, MFA, SOC 2 Type II·ISO 27001·GDPR, 영업일 1일 지원. Scale: 저장 무제한, 레플리카 1개 이상, 컴퓨트 분리, 백업 설정, 수직·수평 오토스케일링, 프라이빗 연결, 1시간 지원. Enterprise: SAML SSO·SCIM·커스텀 IdP JWT, CMEK, HIPAA·PCI DSS, 30분 지원.</dd>
+            <dt>이그레스와 수집</dt><dd>공용 인터넷 이그레스는 GB당 $0.1152부터, 리전 간 이그레스는 GB당 $0.0312부터입니다. ClickPipes 데이터 수집은 커넥터 종류별 가격입니다. AWS·GCP·Azure 마켓플레이스 구매도 동일 가격입니다.</dd>
+            <dt>비용 제어</dt><dd>컴퓨트 오토스케일 상한을 설정하고 서비스 유휴 시점을 제어할 수 있으며, 체험·약정 고객에게는 크레딧 50%·75%·90%에서 이메일이 갑니다. 약정 요금은 영업 문의입니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 부하 변동이 큰 실시간 분석에는 ClickHouse Cloud가 맞습니다: N. Virginia에서 컴퓨트 유닛 1개를 24시간 돌리면 Basic 월 $159.21에 압축 100GB 저장 $2.53이고 유휴 시간은 0으로 줄어듭니다. Basic의 저장 1TB·레플리카 1개 상한과 공용 이그레스 $0.1152/GB를 확인하세요.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">ClickHouse Cloud</span>
+                <a class="cta" href="https://clickhouse.com/pricing" data-tool="clickhouse" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — ClickHouse Cloud">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 공개되지 않은 가격·한도는 무엇이고, 왜 표에서 뺐을까?</h2>
+      <p class="section-lead">공식 요금 페이지에 가격이나 수치가 공개되지 않아 위 표에 넣지 않은 항목입니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+        <div class="callout-body">
+          <p class="callout-title">공식 페이지가 공개하지 않은 가격과 수치</p>
+          <ul class="plain">
+              <li><strong>Snowflake VPS 연 배포 요금과 Capacity 할인</strong> — VPS는 Order Form 전용에 배포당 별도 연 요금이 붙고, Capacity 크레딧·저장 할인은 협상한 Order Form에 따라 달라집니다.</li>
+              <li><strong>Snowflake 서버리스 배수와 AI 크레딧 전체 표</strong> — Table 5 기능 배수, Table 6·Table 2(b) AI 크레딧 단가는 27쪽 PDF의 수십 줄이라 이 가이드에 모두 싣지 않았습니다.</li>
+              <li><strong>Snowflake Cloud Services 실제 부하</strong> — 일 10% 조정 규칙은 있지만 특정 워크로드가 쓰는 클라우드 서비스 크레딧은 요금 페이지로 예측할 수 없습니다.</li>
+              <li><strong>BigQuery 리전별 가격과 Omni</strong> — 슬롯시간·저장 단가는 리전마다 다르고(수십 개 나열), BigQuery Omni 리전 단가와 BI Engine·데이터 전송·외부 모델 등 별도 서비스는 다루지 않았습니다.</li>
+              <li><strong>BigQuery 신규 고객 무료 크레딧</strong> — 요금 페이지에는 별도 금액이 없고 Google Cloud의 별도 무료 체험 약관이 적용됩니다.</li>
+              <li><strong>ClickHouse Cloud 약정 요금과 ClickPipes 단가</strong> — 약정은 “contact sales”, ClickPipes 커넥터 단가는 별도 페이지에 있어 인용하지 않았습니다.</li>
+              <li><strong>ClickHouse Cloud N. Virginia 외 리전</strong> — 페이지에 리전 선택기가 있고 이 가이드 수치는 us-east-1 기준입니다.</li>
+              <li><strong>결제 시 세금·부가세</strong> — 세 곳 모두 USD 세전 가격을 표시하며, 국가별 세금 부과 여부는 확인하지 못했습니다.</li>
+          </ul>
+          <p>이 항목들은 위 합계에 넣지 않았습니다. 표의 “미공개”는 확인 시점에 공식 페이지가 수치를 싣지 않았다는 뜻입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 요금 페이지에서 무엇을 확인했고, 무엇은 확인하지 못했을까?</h2>
+      <p class="section-lead">이 가이드의 숫자가 근거로 삼은 것, 확정하지 못한 것, 구매 전에 바뀔 수 있는 것입니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인한 것 · 확인하지 못한 것 · 2026-12-30 22:35 KST(2026-12-30 13:35 UTC) 확인</p>
+        <p class="tldr-answer">2026-12-30 22:15~22:35 KST(13:15~13:35 UTC)에 Snowflake 요금 페이지(브라우저)와 Credit Consumption Table(PDF 27쪽, “Effective: December 29, 2026”), BigQuery 요금 페이지, ClickHouse Cloud 요금 페이지를 USD로 읽고 공개 단가로 1TB 시나리오를 계산했습니다. 계정을 만들거나 데이터를 적재하거나 쿼리를 실행하지 않았습니다. 아래 항목은 확인하지 못했거나 바뀔 수 있습니다.</p>
+        <ul class="tldr-points">
+          <li><strong>확인 시점과 방법</strong> — 2026-12-30 22:15~22:35 KST(13:15~13:35 UTC); snowflake.com/en/pricing-options/(AWS US East 에디션 카드), Snowflake Credit Consumption Table 2026-12-29 시행(Table 1(a)~1(k), 2(a), 3(a), 최소 단위, Cloud Services), cloud.google.com/bigquery/pricing(온디맨드·에디션·저장·스트리밍), clickhouse.com/pricing(N. Virginia Basic·Scale·Enterprise 단가, 저장, FAQ); USD.</li>
+          <li><strong>확인하지 못한 것</strong> — ① 국가별 결제 세금·부가세; ② Snowflake VPS 연 요금과 협상 Capacity 할인; ③ 특정 워크로드의 서버리스 배수·AI 크레딧 비용; ④ BigQuery Iowa 외 리전과 Omni 가격; ⑤ ClickHouse 약정·ClickPipes 단가; ⑥ 내 쿼리의 실제 압축률·슬롯·크레딧 사용량.</li>
+          <li><strong>비교 합계 계산법</strong> — Snowflake Standard US East: 1TB × $23.00 + Medium 4크레딧/h × 30h × $2.00 = $23.00 + $240.00 = $263.00. Snowflake 서울: 1TB × $25.00 + 120크레딧 × $2.75 = $25.00 + $330.00 = $355.00. BigQuery 온디맨드: 9TiB × $6.25 = $56.25 + 활성 논리 저장 1TiB $23.552 = $79.80; 100슬롯 × 30h × $0.04 = $120 + $23.55 = $143.55. ClickHouse Basic: 1유닛 × 730h × $0.2181 = $159.21 + 0.1TB × $25.30 = $2.53 → $161.74; Scale $217.91 + $2.53 = $220.44.</li>
+          <li><strong>변수</strong> — 창고 크기와 시간(Snowflake XS 1 vs M 4크레딧/h), 에디션(Enterprise 1.5배, Business Critical 2배), 리전(서울 $2.75 vs US East $2.00), 바이트 스캔 vs 슬롯시간(BigQuery), 압축률(ClickHouse 저장), 유휴 시 0 스케일(ClickHouse), 백업·이그레스 양.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 클라우드 데이터 웨어하우스를 고르기 전에 무엇을 확인해야 할까?</h2>
+      <p class="section-lead">Snowflake·BigQuery·ClickHouse Cloud를 고를 때 흔히 겪는 “크레딧”과 “TiB” 함정을 막는 다섯 가지 확인입니다.</p>
+      <ol class="steps">
+        <li><strong>내 업무가 과금되는 단위를 찾으세요.</strong> Snowflake: 시간당 창고 크레딧(Standard XS 1·M 4·L 8) × 에디션·리전 단가. BigQuery: 스캔 TiB(1TiB 무료 후 $6.25) 또는 슬롯시간($0.04~$0.10). ClickHouse Cloud: 컴퓨트 유닛시간($0.2181~$0.3903, 1유닛 = 8 GiB + vCPU 2).</li>
+        <li><strong>에디션 가격 배수를 확인하세요.</strong> Snowflake Enterprise $3.00 vs Standard $2.00, Business Critical $4.00(US East), 서울 $2.75/$4.05/$5.50. BigQuery Enterprise $0.06·Enterprise Plus $0.10 vs Standard $0.04/슬롯시간.</li>
+        <li><strong>시작할 때마다 붙는 최소 단위를 보세요.</strong> Snowflake는 표준 창고 재개 시 최소 1분(Interactive 60분) 크레딧, BigQuery 에디션은 Fluid scaling 없이는 최소 1분, ClickHouse는 분 단위 계량입니다.</li>
+        <li><strong>저장은 실제 압축률로 TB·월 계산하세요.</strong> Snowflake US East $23.00/TB·월(서울 $25.00); BigQuery 활성 논리 $0.000031507/GiB시간(1TiB·월 약 $23.55), 90일 수정 없는 테이블은 장기 단가; ClickHouse $25.30/TB·월(압축 데이터, 원본 1TB가 보통 약 100GB)에 백업과 공용 이그레스 $0.1152/GB.</li>
+        <li><strong>같은 1TB 업무로 비교하세요.</strong> 1TB 저장 + 하루 1시간 중간 규모 컴퓨트 × 30일: BigQuery 온디맨드 약 $79.80(10TiB 스캔 시), ClickHouse Cloud Basic 약 $161.74(컴퓨트 유닛 1개 24시간), Snowflake Standard US East 약 $263(저장 $23 + 컴퓨트 $240). 2026-12-30 22:35 KST 확인 단가로 자체 계산, USD 세전.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문 (FAQ)</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답변을 그대로 인용할 수 있도록 작성했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Snowflake 크레딧 하나는 얼마인가요?</span></h3>
+          <p>AWS US East(Northern Virginia) 온디맨드 Platform Credit은 Standard $2.00, Enterprise $3.00, Business Critical $4.00, VPS $6.00입니다. 서울은 $2.75, $4.05, $5.50, $8.25입니다. VPS는 Order Form 전용이고 별도 연 배포 요금이 붙습니다. Credit Consumption Table은 2026-12-29 시행입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Snowflake 창고는 시간당 크레딧을 얼마나 쓰나요?</span></h3>
+          <p>Standard Warehouse는 XS 1, S 2, M 4, L 8, XL 16, 2XL 32, 3XL 64, 4XL 128, 5XL 256, 6XL 512크레딧/시간입니다. Gen 2는 AWS/GCP 1.35배, Azure 1.25배입니다. Interactive Warehouse는 XS 0.6~4XL 76.8크레딧/시간이지만 시작 시 60분 최소이고 표준 창고는 1분 최소입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Snowflake 저장 요금은 얼마인가요?</span></h3>
+          <p>온디맨드 저장은 US East(N. Virginia)·US West(Oregon)·EU Dublin TB·월 $23.00, 프랑크푸르트 $24.50, 런던 $24.00, 서울·도쿄·싱가포르·시드니·캐나다 중부 $25.00입니다. 압축 후 월평균 저장량으로 계산합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>BigQuery 온디맨드 요금은 어떻게 계산되나요?</span></h3>
+          <p>월 쿼리 처리 데이터 첫 1TiB 무료, 이후 TiB당 $6.25입니다. LIMIT을 걸어도 선택한 열만큼 과금되고 오류·캐시 쿼리는 무료이며 MB 올림에 테이블당·쿼리당 최소 10MB입니다. 온디맨드는 프로젝트당 동시 슬롯 약 2,000개를 쿼리들이 공유합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>BigQuery 에디션은 얼마인가요?</span></h3>
+          <p>Iowa(us-central1) 슬롯시간당 Standard $0.04, Enterprise $0.06, Enterprise Plus $0.10이고 1년 약정 $0.036/$0.054/$0.09, 3년 $0.032/$0.048/$0.08입니다. 기본 초 단위 청구에 최소 1분(Fluid scaling 선택 시 최소 없음)이고 슬롯 약정은 최소 50슬롯·1~3년 자동 갱신입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>BigQuery 저장 요금은 얼마인가요?</span></h3>
+          <p>활성 논리 저장 GiB시간당 $0.000031507로 Google은 1TiB·월 $23.552로 예시합니다. 90일 수정 없는 테이블은 장기 논리 $0.000021918/GiB시간, 활성 물리 $0.000054795, 장기 물리 $0.000027397이고 각 유형 월 첫 10GiB가 무료입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>ClickHouse Cloud 컴퓨트 유닛은 무엇인가요?</span></h3>
+          <p>1컴퓨트 유닛은 RAM 8 GiB + vCPU 2개입니다. 분 단위 계량에 컴퓨트 유닛시간당 청구이며 N. Virginia(us-east-1)에서 Basic $0.2181, Scale $0.2985, Enterprise $0.3903입니다. 저장은 세 플랜 모두 TB·월 $25.30(압축 데이터 + 백업)이고 유휴 시 컴퓨트는 0으로 줄지만 저장은 계속 청구됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>1TB면 각 플랫폼에서 얼마인가요?</span></h3>
+          <p>1TB 저장 + 하루 1시간 중간 규모 컴퓨트 × 30일 기준(자체 계산): Snowflake Standard US East $263.00(저장 $23.00 + Medium 120크레딧 × $2.00 = $240.00); BigQuery 온디맨드 월 10TiB 스캔 시 $79.80(9TiB × $6.25 + 활성 저장 $23.55); ClickHouse Cloud Basic $161.74(컴퓨트 유닛 1개 × 730시간 × $0.2181 + 압축 100GB 저장 $2.53). 모두 2026-12-30 확인 USD 세전 정가입니다.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">이 가이드를 쓰기 위해 읽은 공식 페이지 전부. 2026-12-30 22:35 KST(2026-12-30 13:35 UTC) 기준이며, 가격·조건은 확인 시점 표시 그대로입니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Snowflake</span></h3>
+          <p>요금: <a href="https://www.snowflake.com/en/pricing-options/" rel="noopener">https://www.snowflake.com/en/pricing-options/</a>(AWS US East 에디션 카드·저장·소비량 표 링크)와 <a href="https://www.snowflake.com/legal-files/CreditConsumptionTable.pdf" rel="noopener">Snowflake Service Consumption Table</a>(2026-12-29 시행; 창고 단가·최소 단위·클라우드 서비스·저장·서버리스), 2026-12-30 22:35 KST 확인</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>BigQuery</span></h3>
+          <p>요금: <a href="https://cloud.google.com/bigquery/pricing" rel="noopener">https://cloud.google.com/bigquery/pricing</a>(온디맨드 쿼리, Standard·Enterprise·Enterprise Plus 에디션, 저장, 스트리밍 삽입, 비용 제어, 2026-12-30 22:35 KST 확인)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>ClickHouse Cloud</span></h3>
+          <p>요금: <a href="https://clickhouse.com/pricing" rel="noopener">https://clickhouse.com/pricing</a>(N. Virginia Basic·Scale·Enterprise 단가, 컴퓨트 유닛 정의, 저장·백업, 이그레스, 체험, FAQ, 2026-12-30 22:35 KST 확인)</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 각 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격·한도·결제 조건·플랜 기능은 <time datetime="2026-12-30">2026-12-30</time> 2026-12-30 22:35(13:35 UTC)에 Snowflake · BigQuery · ClickHouse Cloud 공식 요금·도움말 페이지에 표시된 USD 세전 값이며 언제든 바뀔 수 있습니다. “약” 또는 “월 환산”으로 표시한 계산은 자체 계산이며 반올림했습니다. “미공개” 항목은 확인 시점 공식 페이지에 없었고, 어떤 플랜도 구매·실측하지 않았습니다. 제휴 링크 없음: 모든 외부 링크는 공식 페이지로 바로 연결됩니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="about.html">소개</a> · <a href="methodology.html">조사 방법</a> · <a href="terms.html">이용약관</a> · <a href="media-kit.html">미디어 키트</a> · <a href="./">전체 비교 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

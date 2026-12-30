@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inngest vs Trigger.dev vs Temporal Cloud Pricing 2027: Executions, Credits and Actions — Which Serverless Workflow Bill Explodes First?</title>
+  <meta name="description" content="Checked 2026-12-30 22:35 KST in USD on inngest.com/pricing, trigger.dev/pricing and temporal.io/pricing: Inngest Free includes 50,000 executions a month, Pro is $99/mo with 1M executions then $50 per million — and one execution is a function run or a step, so 5 step.run() calls use 6. Trigger.dev Free includes $5 of credits, Hobby $10, Pro $50/mo with $50 credits, plus $0.000025 per run and compute from $0.0000169 per second. Temporal Cloud has no base fee: $150 credits for 90 days, then $50 per million actions (first 5M) falling to $25, storage $0.042/GB-hour active and $0.00105 retained, and developer support at 10% of usage.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/inngest-vs-trigger-dev-vs-temporal-cloud.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/inngest-vs-trigger-dev-vs-temporal-cloud.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/inngest-vs-trigger-dev-vs-temporal-cloud.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/inngest-vs-trigger-dev-vs-temporal-cloud.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/inngest-vs-trigger-dev-vs-temporal-cloud.html">
+  <meta property="og:title" content="Inngest vs Trigger.dev vs Temporal Cloud Pricing 2027: Executions, Credits, Actions">
+  <meta property="og:description" content="Inngest Free 50k executions; Pro $99/mo includes 1M then $50/million; an execution is run + each step (5 steps = 6). Trigger.dev Free $5 credits, Pro $50/mo with $50 credits, $0.000025/run + compute $0.0000338/s. Temporal $50/M actions first 5M, then $45/M, +10% support. Checked 2026-12-30.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/inngest-vs-trigger-dev-vs-temporal-cloud.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Inngest vs Trigger.dev vs Temporal Cloud pricing 2027 — executions, credits and actions for a 5-step workflow, checked 2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Inngest vs Trigger.dev vs Temporal Cloud Pricing 2027: Executions, Credits, Actions">
+  <meta name="twitter:description" content="Inngest Free 50k executions · Pro $99/mo (1M incl., then $50/M; 5 steps = 6 executions) · Trigger.dev Free $5 credits, Pro $50/mo + $0.000025/run + compute · Temporal $50/M actions first 5M then $45/M + 10% support · Checked 2026-12-30, USD.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/inngest-vs-trigger-dev-vs-temporal-cloud.png">
+
+  <!-- Schema.org: ItemList (flattened ListItem list) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Inngest vs Trigger.dev vs Temporal Cloud Pricing 2027: Executions, Credits and Actions — Which Serverless Workflow Bill Explodes First?",
+  "url": "https://a2alabs.dev/en/inngest-vs-trigger-dev-vs-temporal-cloud.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2026-12-30 22:35 KST in USD on inngest.com/pricing, trigger.dev/pricing and temporal.io/pricing: Inngest Free includes 50,000 executions a month, Pro is $99/mo with 1M executions then $50 per million — and one execution is a function run or a step, so 5 step.run() calls use 6. Trigger.dev Free includes $5 of credits, Hobby $10, Pro $50/mo with $50 credits, plus $0.000025 per run and compute from $0.0000169 per second. Temporal Cloud has no base fee: $150 credits for 90 days, then $50 per million actions (first 5M) falling to $25, storage $0.042/GB-hour active and $0.00105 retained, and developer support at 10% of usage.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inngest Free — $0: 50,000 executions, 5 seats, 5 concurrent steps, 500k events; Pro $99/mo with 1M executions then $50 per million; execution = run + each step",
+      "description": "Inngest pricing checked 2026-12-30 on inngest.com/pricing: Free includes 50,000 executions/mo, 500,000 events, 5 seats, 5 concurrent steps, 3 workers, 500 MB span data and 24-hour trace history with no credit card; an execution is metered per function run and per step (5 step.run() calls = 6 executions); Pro $99/mo includes 1M executions then $50 per million, 15 seats then $10/seat, 100 concurrent steps then $25 per 25, 5M events then $0.50 per 1M; Business $499/mo with 10M executions then $25 per million; sandboxes $0.000011/s per vCPU + $0.000003/s per GB.",
+      "url": "https://www.inngest.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Trigger.dev Free $5 credits · Hobby $10 · Pro $50/mo with $50 credits; $0.000025 per run plus compute from $0.0000169 per second",
+      "description": "Trigger.dev pricing checked 2026-12-30 on trigger.dev/pricing: Free $0 with $5 of monthly credits, 20 concurrent runs, 5 team members, 10 schedules and 1-day logs; Hobby $10 with $10 credits and 50 concurrent runs; Pro $50/mo with $50 credits, 200+ concurrent runs then $10 per 50, 25+ seats then $20/seat, 30-day logs; usage is $0.000025 per run invocation plus compute per second: Micro $0.0000169, Small 1x $0.0000338, Small 2x $0.0000675, Medium 1x $0.0000850, Medium 2x $0.0001700, Large 1x $0.0003400, Large 2x $0.0006800; DEV runs not charged; HIPAA BAA $500/month.",
+      "url": "https://trigger.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Temporal Cloud — $150 credits for 90 days, then $50 per million actions (first 5M) falling to $25, active storage $0.042/GB-hour, retained $0.00105/GB-hour, developer support 10% of usage",
+      "description": "Temporal Cloud pricing checked 2026-12-30 on temporal.io/pricing: no base monthly fee, $150 in free credits for 90 days, then $5 usage and $5 support credits each month; actions first 5M $50 per million, next 5M $45, next 10M $40, next 30M $35, next 50M $30, next 100M $25; active storage $0.042/GB-hour, retained storage $0.00105/GB-hour; developer support 10% of usage; Business from $500/mo (greater of $500 or 10% of usage, includes 2.5M actions, 2.5 GB active storage, 100 GB retained); credit card required; HA 2x multiplier; Fairness adds 0.1 action per action per hour.",
+      "url": "https://temporal.io/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/inngest-vs-trigger-dev-vs-temporal-cloud.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What counts as one execution on Inngest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An execution is metered per function run and per step inside that run. A function with 5 step.run() calls uses 6 executions total — 1 for the run and 5 for the steps. Free includes 50,000 executions a month with no metered overage; Pro is $99/month with 1M executions included and then $50 per million."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is Inngest Pro and what does it include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inngest Pro is $99/month: 15 seats (then $10/seat), 1M executions included then $50 per 1M, 100 concurrent steps then $25 per 25, 20 workers + add-on, 5M events then $0.50 per 1M, 5 GB span data, 50,000 scores, 7-day traces and a 90-day maximum run length. Advanced observability is $300 and HIPAA is an add-on. Business is $499/month with 10M executions included then $25 per million."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Trigger.dev pricing work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A monthly plan plus usage. Free $0 includes $5 of credits a month, Hobby $10 includes $10, Pro $50 includes $50 of credits, and usage beyond credits is billed at the usage rates. Usage is $0.000025 per run invocation plus per-second compute: Micro $0.0000169, Small 1x $0.0000338, Medium 1x $0.0000850, Large 1x $0.0003400 per second. Runs in the DEV environment are not charged, and waits longer than 5 seconds do not count as compute."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does 1 million five-step runs cost on Trigger.dev?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If each of the 5 steps runs 1 second on the Small 1x machine, one run costs 5 × $0.0000338 + $0.000025 = $0.000194, so 1 million runs is $194.00 in usage. Pro costs $50 a month and includes $50 of credits, so the total is about $194 a month (own calculation). At 10 seconds per step the same volume would be about $1,715 a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a Temporal Cloud action?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Workflow operations (starting, resetting, continue-as-new, child workflows), each activity start or retry (all Local Activities in one Workflow Task count as one), each timer including implicit timeouts, each signal, each update and each query. Export, Nexus, scheduled workflows, batch jobs and standalone activities also generate actions. Replay does not."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much are Temporal Cloud actions and storage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Actions: first 5M $50 per million, next 5M $45, next 10M $40, next 30M $35, next 50M $30, next 100M $25. Active storage $0.042 per GB-hour, retained storage $0.00105 per GB-hour. Developer support is 10% of usage. New accounts get $150 in credits for 90 days; after that $5 usage and $5 support credits each month, and a credit card is required to sign up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does 1 million five-step runs cost on Temporal Cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With 5 activities and 2 timers each run is 8 actions (1 workflow start + 5 activities + 2 timers), so 1 million runs is 8M actions. The first 5M cost $50 per million ($250) and the next 3M $45 per million ($135), total $385.00, plus 10% developer support ($38.50) = $423.50 a month (own calculation, pay-as-you-go). The Business plan is the greater of $500/month or 10% of usage and includes 2.5M actions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheapest for 100,000 runs a month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For 100,000 five-step runs a month (own calculations): Temporal Cloud about $44 (800,000 actions × $50/million = $40 plus 10% support); Trigger.dev Pro $50 (about $19.40 of usage covered by the $50 of credits included in the plan); Inngest Pro $99 (600,000 executions within the 1M included). All are USD list prices before tax, checked 2026-12-30."
+      }
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Inngest vs Trigger.dev vs Temporal Cloud Pricing: Executions, Credits and Actions",
+      "item": "https://a2alabs.dev/en/inngest-vs-trigger-dev-vs-temporal-cloud.html"
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: Article -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Inngest vs Trigger.dev vs Temporal Cloud Pricing 2027: Executions, Credits and Actions — Which Serverless Workflow Bill Explodes First?",
+  "description": "Checked 2026-12-30 22:35 KST in USD on inngest.com/pricing, trigger.dev/pricing and temporal.io/pricing: Inngest Free includes 50,000 executions a month, Pro is $99/mo with 1M executions then $50 per million — and one execution is a function run or a step, so 5 step.run() calls use 6. Trigger.dev Free includes $5 of credits, Hobby $10, Pro $50/mo with $50 credits, plus $0.000025 per run and compute from $0.0000169 per second. Temporal Cloud has no base fee: $150 credits for 90 days, then $50 per million actions (first 5M) falling to $25, storage $0.042/GB-hour active and $0.00105 retained, and developer support at 10% of usage.",
+  "url": "https://a2alabs.dev/en/inngest-vs-trigger-dev-vs-temporal-cloud.html",
+  "image": "https://a2alabs.dev/en/og/inngest-vs-trigger-dev-vs-temporal-cloud.png",
+  "inLanguage": "en",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+
+  <style>
+:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (무료·쿠키 없는 방문 분석) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2026-12-30 22:35 KST · USD</li>
+      <li>Serverless workflow and background job pricing · 3 providers</li>
+      <li>Inngest · Trigger.dev · Temporal Cloud</li>
+    </ul>
+    <h1>
+      Inngest vs Trigger.dev vs Temporal Cloud Pricing 2027: Executions, Credits and Actions — Which Serverless Workflow Bill Explodes First?
+      <span class="h1-sub">How each platform meters a 5-step workflow, what 100,000 and 1 million runs a month cost, and the minimums hidden behind the free tiers</span>
+    </h1>
+    <div class="lede">
+      <p>What does a 5-step background job actually cost at 100,000 or 1 million runs a month? We opened the official pricing pages of <strong>Inngest, Trigger.dev and Temporal Cloud</strong> in USD on 2026-12-30 and read how each one counts a run, a step and a wait.</p>
+      <p>The headline: <strong>Inngest Free</strong> gives 50,000 executions a month and <strong>Pro is $99/month</strong> with 1M executions then $50 per million — but an execution is metered per function run and per step, so 5 step.run() calls use <strong>6 executions</strong>. <strong>Trigger.dev Free</strong> gives $5 of credits a month, Hobby is $10 and <strong>Pro is $50/month with $50 of credits</strong>, plus <strong>$0.000025 per run</strong> and compute from <strong>$0.0000338 per second</strong> (Small 1x). <strong>Temporal Cloud</strong> has no base fee: $150 in credits for 90 days, then <strong>$50 per million actions for the first 5M</strong> falling to $25, active storage $0.042/GB-hour, and developer support at 10% of usage.</p>
+    </div>
+    <ul class="meta-row" aria-label="Basis">
+      <li><strong>Checked</strong><time datetime="2026-12-30T22:35+09:00">2026-12-30 22:35 KST</time> (2026-12-30 13:35 UTC)</li>
+      <li><strong>Basis</strong>One workflow · 5 steps · 100,000 and 1 million runs a month · 1 second per step on the smallest worker</li>
+      <li><strong>Currency</strong>USD list price · before taxes</li>
+      <li><strong>Plans</strong>Inngest · Trigger.dev · Temporal Cloud</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2026-12-30 22:35 KST · USD · Serverless workflow and background job pricing · Sources: inngest.com, trigger.dev, temporal.io · official pricing and help pages · Prices may change</p>
+        <p>Disclosure: No affiliate or sponsored links on this page. Every outbound link goes directly to the provider's official pricing page or help center; we earn no commission. We did not buy or test any plan, and the figures are the providers' published list prices in USD before tax.</p>
+      </div>
+    </div>
+
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which workflow platform is cheapest for a 5-step job at 100,000 or 1 million runs a month — and what is one run counted as? — Quick Answer</h2>
+      <p class="section-lead">Each platform counts a different unit: Inngest counts the function run plus every step, Temporal counts every workflow start, activity, timer, signal and query as an action, and Trigger.dev bills compute seconds plus one invocation per run.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by situation">
+        <p class="qa-label">QUICK ANSWER · A 5-STEP WORKFLOW AT 100,000 OR 1 MILLION RUNS A MONTH · CHECKED 2026-12-30 22:35 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by monthly run volume (USD list price, 1 workflow with 5 steps, before tax; own calculations; checked 2026-12-30 22:35 KST)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Up to 50,000 executions a month (about 8,300 five-step runs)</th>
+                <td><strong>Inngest Free</strong><br>$0 · no card</td>
+                <td><span class="price-main">$0</span></td>
+                <td>50,000 executions/mo, 500,000 events, 5 seats, 5 concurrent steps, 3 workers, 500 MB span data, 24-hour trace history, 30-day max run</td>
+                <td class="qa-trap">An execution is a run OR a step: 5 step.run() calls = 6 executions, so the 50,000 cap is about 8,333 runs; there is no metered overage on Free — functions stop</td>
+              </tr>
+              <tr>
+                <th scope="row">100,000 five-step runs a month on Trigger.dev</th>
+                <td><strong>Trigger.dev Pro</strong><br>$50/mo with $50 credits</td>
+                <td><span class="price-main">$50/mo</span></td>
+                <td>Usage is about $19.40: 100,000 × (5 × 1s × $0.0000338 + $0.000025) — covered by Pro’s $50 of monthly credits; 200 concurrent runs, 30-day logs, 25 seats</td>
+                <td class="qa-trap">Free’s $5 credits cover only about 25,700 runs and Hobby’s $10 about 51,500, so 100,000 runs needs Pro’s $50 minimum; every run pays a $0.000025 invocation fee on top of compute</td>
+              </tr>
+              <tr>
+                <th scope="row">100,000 five-step runs a month on Temporal</th>
+                <td><strong>Temporal Cloud pay-as-you-go</strong><br>$50 per million actions</td>
+                <td><span class="price-main">≈$44/mo</span></td>
+                <td>8 actions per run (1 workflow start + 5 activities + 2 timers) = 800,000 actions × $50/million = $40.00, plus 10% developer support $4.00 (own calculation)</td>
+                <td class="qa-trap">A credit card is required to sign up; the 10% developer support is added to usage; every timer, signal and query is a billed action; $150 credits expire after 90 days</td>
+              </tr>
+              <tr>
+                <th scope="row">1 million five-step runs a month on Trigger.dev</th>
+                <td><strong>Trigger.dev Pro</strong><br>$50/mo with $50 credits</td>
+                <td><span class="price-main">≈$194/mo</span></td>
+                <td>1,000,000 × (5 × 1s × $0.0000338 + $0.000025) = $194.00 usage; Pro base $50 with $50 credits included, rest billed at usage rates (own calculation)</td>
+                <td class="qa-trap">Price scales with compute seconds per step: 10s per step instead of 1s multiplies the bill to about $1,715/mo; steps waiting more than 5 seconds on wait.for or wait.until are not charged compute</td>
+              </tr>
+              <tr>
+                <th scope="row">1 million five-step runs a month on Inngest</th>
+                <td><strong>Inngest Pro</strong><br>$99/mo</td>
+                <td><span class="price-main">≈$349/mo</span></td>
+                <td>6 executions per run × 1M = 6M executions; Pro includes 1M then $50 per million = $99 + 5 × $50 = $349/mo; 5M events included (1M used)</td>
+                <td class="qa-trap">The 5 step.run() calls count as 5 extra executions, so 6M not 1M; overage on Pro is tiered from $0.000050 down to $0.000015 per execution; seats $10 each after 15; advanced observability $300</td>
+              </tr>
+              <tr>
+                <th scope="row">1 million five-step runs a month on Temporal</th>
+                <td><strong>Temporal Cloud pay-as-you-go</strong><br>$50 → $45 per million actions</td>
+                <td><span class="price-main">≈$423.50/mo</span></td>
+                <td>8M actions: first 5M × $50 = $250 + next 3M × $45 = $135 → $385.00, plus 10% developer support $38.50 (own calculation)</td>
+                <td class="qa-trap">Business plan fee is the greater of $500/mo or 10% of usage (includes 2.5M actions, 2.5 GB active storage, 100 GB retained); HA doubles actions and storage; Fairness adds 10%; Provisioned TRUs carry idle charges</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note"><strong>How to read this:</strong> Inngest counts executions (function run + each step inside it). Temporal counts actions (workflow start, each activity start or retry, each timer, signal, update and query) and adds 10% developer support. Trigger.dev bills per-second compute by machine size plus $0.000025 per run invocation, with monthly credits ($5 Free, $10 Hobby, $50 Pro) offsetting usage. All monthly totals above are our own calculations. <strong>Not disclosed</strong> marks a figure the official pages did not publish. <strong>Verification:</strong> we did not create an account or run a workflow. <strong>Links:</strong> all outbound links are direct official links — no affiliate links, no commission.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR · The answer first</p>
+        <p class="tldr-answer">Checked 2026-12-30 22:35 KST in USD on inngest.com/pricing, trigger.dev/pricing and temporal.io/pricing: for a workflow with 5 steps run 1 million times a month, <strong>Trigger.dev Pro is about $194/month</strong> (if each step runs 1 second on Small 1x: 1M × ($0.000169 + $0.000025) in usage, $50 credits included), <strong>Inngest Pro is $349/month</strong> (6 executions per run = 6M executions: $99 including 1M, then 5 × $50), and <strong>Temporal Cloud is about $423.50/month</strong> (8 actions per run = 8M actions: 5M × $50 + 3M × $45 = $385, plus 10% developer support). At 100,000 runs a month the order flips: Temporal ≈ $44, Trigger.dev $50 (Pro minimum), Inngest $99.</p>
+        <ul class="tldr-points">
+          <li><strong>Inngest Free — $0, 50,000 executions a month.</strong> 5 seats, 5 concurrent steps, 3 workers, unlimited serverless workers, 500,000 events ingested, 100,000 queue depth, 50 realtime connections, 256 KiB event size, 500 MB span data, 10,000 scores, 24-hour trace history, 30-minute metrics granularity, 30-day maximum run length. No credit card required.</li>
+          <li><strong>Inngest Pro $99/month and Business $499/month.</strong> Pro: 15 seats then $10/seat, 1M executions included then $50 per 1M, 100 concurrent steps then $25 per 25, 20 workers + add-on, 5M events included then $0.50 per 1M, 5 GB span data, 50,000 scores then $1.50 per 1,000, 7-day traces, 100 sandboxes, 90-day max run; advanced observability $300, HIPAA add-on. Business: 30 seats, 10M executions then $25 per 1M, 500 concurrent steps, 100 workers, 50M events, 25 GB span data, 14-day traces, 1,000 sandboxes, 366-day max run.</li>
+          <li><strong>Inngest’s execution rule is the trap.</strong> “An execution is metered per function run and per step inside that run. A function with 5 step.run() calls uses 6 executions total — 1 for the run, 5 for the steps.” Overage on Pro is tiered from $0.000050 down to $0.000015 per execution. Sandboxes bill per second: 1 vCPU $0.000011/s ($0.0396/hr) and 1 GB memory $0.000003/s ($0.0108/hr), so 1 vCPU + 1 GB is $0.0504/hr. On Free there is no metered overage.</li>
+          <li><strong>Trigger.dev — credits plus compute seconds plus a per-run fee.</strong> Free $0 with $5 of monthly credits, 20 concurrent runs, 5 seats, 10 schedules, 1-day logs. Hobby $10 with $10 credits, 50 concurrent runs, 100 schedules, 7-day logs. Pro $50 with $50 credits, 200+ concurrent runs then $10 per 50, 25+ seats then $20/seat, 1,000+ schedules, 30-day logs, 1,000+ realtime connections. Runs: $0.000025 per run invocation ($0.25 per 10,000 runs) on top of compute per second — Micro (0.25 vCPU) $0.0000169, Small 1x (0.5 vCPU, 0.5 GB) $0.0000338, Medium 1x (1 vCPU, 2 GB) $0.0000850, Large 1x (4 vCPU, 8 GB) $0.0003400. DEV runs are not charged; waits longer than 5 seconds don’t count compute.</li>
+          <li><strong>Temporal Cloud — actions and storage, no base fee.</strong> $150 in free credits for 90 days, then $5 usage and $5 support credits every month (expire month end); a credit card is required to sign up. Actions: first 5M $50 per million, next 5M (to 10M) $45, next 10M (to 20M) $40, next 30M (to 50M) $35, next 50M (to 100M) $30, next 100M (to 200M) $25. Storage: active $0.042/GB-hour, retained $0.00105/GB-hour. Developer support is 10% of usage. Business: greater of $500/month or 10% of usage, includes 2.5M actions, 2.5 GB active and 100 GB retained storage; SCIM +$500/mo; Enterprise and Mission Critical are contact sales.</li>
+          <li><strong>Temporal’s action rule is the trap.</strong> Every workflow start, each activity start or retry, each timer (including implicit timeouts), each signal, update and query is an action. All Local Activities in one Workflow Task count as one action and replay produces none. On-Demand capacity starts at 500 actions per second and scales on 1-day and 7-day usage; each additional Provisioned TRU (500 APS) requires a minimum of 360,000 actions per hour to avoid idle charges. HA multiplies actions and storage by 2×, and enabling Fairness adds 0.1 action per action per hour (10%).</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+        <article class="pick">
+          <span class="pick-tag tag--accent">Cheapest at 1M runs · ≈$194</span>
+          <h3>Trigger.dev Pro</h3>
+          <p class="pick-price">$50/mo <small>+ $0.000025 per run + compute $0.0000338/s (Small 1x) · $50 credits included</small></p>
+          <p>Per-second compute and a flat $0.000025 per run make it the cheapest of the three at 1 million five-step runs with 1-second steps — about $194 in usage, with $50 of credits already included in Pro.</p>
+          <a class="pick-link" href="#triggerdev">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Generous free tier · $0</span>
+          <h3>Inngest Free</h3>
+          <p class="pick-price">$0 <small>50,000 executions/mo · 5 seats · 5 concurrent steps · 500k events · 30-day max run</small></p>
+          <p>The most generous free plan: 50,000 executions, 5 seats, 5 concurrent steps and 500,000 events. Remember that 5 step.run() calls are 6 executions, so the cap is about 8,300 five-step runs — and Pro starts at $99/mo with 1M included.</p>
+          <a class="pick-link" href="#inngest">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Cheapest at 100k runs · ≈$44</span>
+          <h3>Temporal Cloud (pay as you go)</h3>
+          <p class="pick-price">$50/M actions <small>first 5M actions at $50/million · storage $0.042/GB-hr active · +10% developer support</small></p>
+          <p>No base fee and the cheapest bill at 100,000 runs (800,000 actions ≈ $44 including 10% support), with a $150 credit for 90 days. The bill overtakes the others at 1 million runs because every activity, timer, signal and query is an action.</p>
+          <a class="pick-link" href="#temporal">See details →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Which “runs” and “executions” are actually counted — and why does the same 5-step workflow cost $44 or $423.50?</h2>
+      <div class="callout" role="note" aria-label="Buying cautions">
+        <span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+        <div class="callout-body">
+          <p class="callout-title">The trap is the counting rule: Inngest adds a step to every execution, Temporal bills every activity, timer and query as an action, and Trigger.dev adds a per-run fee to every second of compute</p>
+            <p><strong>First, Inngest counts the run and every step inside it.</strong> An execution is metered per function run and per step: a function with 5 step.run() calls uses 6 executions (1 for the run, 5 for the steps). Free gives 50,000 executions a month, so a five-step workflow can run about 8,300 times before the limit. Free has no metered overage — functions stop. Pro is $99/month with 1M executions included and then $50 per million (tiered from $0.000050 down to $0.000015 per execution); Business is $499/month with 10M included then $25 per million.</p>
+            <p><strong>Second, Inngest’s bill has several independent dials.</strong> Seats (15 on Pro, then $10/seat), concurrent steps (100 on Pro, then $25 per 25), workers (20 on Pro, then add-on), events (5M on Pro, then $0.50 per 1M), span data (5 GB on Pro with overages), scores (50,000 then $1.50 per 1,000), advanced observability ($300) and HIPAA (add-on) are each billed separately, so the bill can change month to month. Sandboxes bill per second: 1 vCPU $0.000011/s, 1 GB memory $0.000003/s — 1 vCPU + 1 GB is $0.0504/hour. Startup Program gives 50% off Pro for 12 months.</p>
+            <p><strong>Third, Trigger.dev bills three things at once.</strong> A monthly plan (Free $0 with $5 credits, Hobby $10 with $10 credits, Pro $50 with $50 credits) whose credits offset usage, a per-run invocation fee of $0.000025 on every run that starts on managed workers, and per-second compute by machine: Micro $0.0000169/s, Small 1x $0.0000338/s, Small 2x $0.0000675/s, Medium 1x $0.0000850/s, Medium 2x $0.0001700/s, Large 1x $0.0003400/s, Large 2x $0.0006800/s. Trigger.dev’s own FAQ example: a 10-second task on Small 1x costs 10 × $0.0000338 + $0.000025 = $0.000363 per run, or $1.09 a month for 100 runs a day.</p>
+            <p><strong>Fourth, Trigger.dev’s credits and minimums decide the real price.</strong> When Free’s $5 credits are used up you have to upgrade; on paid plans usage beyond the included credits is billed at the usage rates, so Pro’s floor is $50 a month with $50 of credits included. Hobby costs $10 with $10 credits; HIPAA BAA is a $500/month add-on on Hobby, Pro and Enterprise. There is no maximum run duration, waits of more than 5 seconds (wait.for, wait.until) do not count as compute, a parent waiting on subtasks is checkpointed, and all plans are limited to 1,500 API requests per minute.</p>
+            <p><strong>Fifth, Temporal bills every action — and adds 10% for support.</strong> Actions are workflow starts (including reset, continue-as-new and child workflows), each activity start or retry (all Local Activities in one Workflow Task count as one), each timer including implicit timeouts, each signal, update and query, plus Export, Nexus, scheduled workflows, batch and standalone activities. Prices fall by volume: first 5M actions $50 per million, next 5M $45, next 10M $40, next 30M $35, next 50M $30, next 100M $25. Storage is $0.042 per GB-hour active and $0.00105 per GB-hour retained, and developer support costs 10% of usage on top.</p>
+            <p><strong>Sixth, Temporal’s extras can double a bill.</strong> A credit card is required to sign up and the $150 credit expires after 90 days; after that only $5 usage and $5 support credits arrive each month and expire at month end. Business is the greater of $500/month or 10% of monthly usage (includes 2.5M actions, 2.5 GB active storage, 100 GB retained; SCIM +$500/mo). HA applies a 2× multiplier to actions and storage in replicated namespaces; enabling Fairness adds 0.1 action per action per hour (10%) across the namespace even if you do not use fairness keys; each Provisioned TRU beyond the default carries a minimum of 360,000 actions per hour to avoid idle capacity charges.</p>
+          <p class="quote">“On 2026-12-30: Inngest Free 50,000 executions, 5 seats, 5 concurrent steps, 500k events; Pro $99/mo with 1M executions then $50 per 1M, 15 seats, 5M events; execution = function run + each step (5 steps = 6). Trigger.dev Free $5 credits, Hobby $10 credits for $10/mo, Pro $50/mo with $50 credits; $0.000025 per run + compute $0.0000169–$0.0006800 per second; HIPAA BAA $500/mo. Temporal Cloud $150 credits for 90 days, then $5 usage + $5 support credits monthly; actions $50/M for first 5M falling to $25/M, active storage $0.042/GB-hour, retained $0.00105/GB-hour, developer support 10% of usage, Business from $500/mo.”</p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><strong>Write down what one run of your workflow is counted as.</strong> Inngest: 1 function run + 1 per step.run() call. Temporal: 1 workflow start + 1 per activity start/retry + 1 per timer, signal, update and query. Trigger.dev: $0.000025 per run plus the seconds each machine actually executes.</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><strong>Turn your monthly volume into that unit.</strong> A 5-step workflow with 2 timers is 6 executions on Inngest, 8 actions on Temporal, and 5+ seconds of compute plus one invocation on Trigger.dev. At 1M runs: Inngest 6M executions, Temporal 8M actions, Trigger.dev 5M compute-seconds on Small 1x.</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><strong>Add the lines that are not the headline.</strong> Inngest: seats beyond 15 at $10, concurrent steps beyond 100 at $25 per 25, advanced observability $300. Temporal: 10% developer support, HA 2×, Fairness 10%, Business $500 minimum. Trigger.dev: Pro $50 floor, HIPAA BAA $500/mo, concurrency $10 per 50.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do Inngest, Trigger.dev and Temporal Cloud compare on free plans, metered units and overage?</h2>
+      <p class="section-lead">USD prices read on inngest.com/pricing, trigger.dev/pricing and temporal.io/pricing on 2026-12-30 22:35 KST (13:35 UTC), before tax. Own monthly totals assume a 5-step workflow, 1 second per step on the smallest worker, 1 million or 100,000 runs a month.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 10 columns: price, free allowance, paid allowance, add-ons, billing, limits, Exit &amp; refund, Trap / Catch and best for.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Inngest, Trigger.dev and Temporal Cloud — free plans, execution/action/credit rules and overage checked 2026-12-30 22:35 KST (13:35 UTC) · USD list price, before tax · official pricing pages</caption>
+          <thead>
+            <tr>
+              <th scope="col">Service · Plan<br><span class="th-sub">Ordered: free tier, then entry paid</span></th>
+              <th scope="col">Price (USD)<br><span class="th-sub">List price as published</span></th>
+              <th scope="col">Free allowance<br><span class="th-sub">What you get for $0</span></th>
+              <th scope="col">Paid allowance<br><span class="th-sub">What the entry paid tier includes</span></th>
+              <th scope="col">Add-ons / overage<br><span class="th-sub">What costs extra</span></th>
+              <th scope="col">Billing<br><span class="th-sub">Annual · monthly · guarantee</span></th>
+              <th scope="col">Limits<br><span class="th-sub">Caps and quotas</span></th>
+              <th scope="col">Exit &amp; refund<br><span class="th-sub">What happens later</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">What the headline hides</span></th>
+              <th scope="col">Best for<br><span class="th-sub">Who should pick it</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Inngest</span>
+                <span class="prod-name">Free — $0 (50,000 executions)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">50,000 executions/mo · 500,000 events · 5 seats · 5 concurrent steps · 3 workers · 500 MB span data · 24h traces</span><span class="cta-cell"><a class="cta-sm" href="https://www.inngest.com/pricing" data-tool="inngest" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Inngest">Check price</a></span></td>
+              <td>5 seats, 50,000 executions/mo, 5 concurrent steps, 3 workers, unlimited serverless workers, 500,000 events ingested, 100,000 queue depth, 50 realtime connections, 256 KiB event size, 500 MB span data, 10,000 scores, 24-hour trace history, 30-minute metrics, 30-day max run, no credit card</td>
+              <td>—</td>
+              <td>No paid overage on Free — functions stop at the execution limit; upgrade to Pro to continue</td>
+              <td>Free forever, no credit card</td>
+              <td>50,000 executions/mo (a run plus each step counts), 5 concurrent steps, 3 workers, 5 seats</td>
+              <td>No charge; limits apply</td>
+              <td class="trap-cell">A 5-step function is 6 executions, so Free is about 8,300 five-step runs; events, spans and concurrency have separate caps</td>
+              <td>Side projects and proofs of concept with event-driven functions</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">Inngest</span>
+                <span class="prod-name">Pro — $99/mo (1M executions included, then $50 per 1M)</span>
+              </th>
+              <td><span class="price-main">$99/mo</span><span class="price-sub">1M executions included then $50 per 1M · 15 seats then $10/seat · 100 concurrent steps then $25 per 25 · 5M events then $0.50 per 1M · 5 GB spans · 7-day traces</span><span class="cta-cell"><a class="cta-sm" href="https://www.inngest.com/pricing" data-tool="inngest" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Inngest">Check price</a></span></td>
+              <td>—</td>
+              <td>1M executions, 5M events, 15 seats, 100 concurrent steps, 20 workers, 1M queue depth, 1,000 realtime connections, 3 MiB events, 5 GB span data, 50,000 scores, 7-day traces, 15-minute metrics, 90-day max run, 100 sandboxes, 1M messages/day</td>
+              <td>Executions $50 per 1M (tiered down to $0.000015 per execution); seats $10 each after 15; concurrent steps $25 per 25 after 100; events $0.50 per 1M after 5M; scores $1.50 per 1,000 after 50,000; advanced observability $300/mo; HIPAA add-on; sandboxes $0.000011/s per vCPU + $0.000003/s per GB</td>
+              <td>Monthly base $99; overage metered; tiered execution rates fall as volume grows; plan changes prorated</td>
+              <td>1M executions included, 100 concurrent steps, 15 seats, 20 workers, 5 GB spans, 90-day max run</td>
+              <td>Cancel or change plan any time; prorated; self-hosting is open source</td>
+              <td class="trap-cell">5 step.run() calls use 6 executions: 1M runs of a 5-step workflow is 6M executions = $99 + 5 × $50 = $349/mo (own calculation)</td>
+              <td>Event-driven apps with many short steps and AI workflows</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">Trigger.dev</span>
+                <span class="prod-name">Free — $0 ($5 credits a month)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">$5/mo free credits · 20 concurrent runs · 5 team members · unlimited tasks · 10 schedules · 1-day logs · 10 realtime connections</span><span class="cta-cell"><a class="cta-sm" href="https://trigger.dev/pricing" data-tool="triggerdev" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Trigger.dev">Check price</a></span></td>
+              <td>$5 of usage credits every month, 20 concurrent runs, unlimited tasks, 5 team members, Dev and Prod environments, preview branches, custom dashboards, 10 schedules, 1-day log retention and query period, 1 alert destination, 10 concurrent realtime connections, no credit card</td>
+              <td>—</td>
+              <td>No overage on Free — when credits are used up you must upgrade to keep running tasks</td>
+              <td>Monthly free credits; no card required</td>
+              <td>20 concurrent runs, 5 team members, 10 schedules, 1-day logs; $5 credits ≈ 25,700 runs of a 5-step, 1-second workflow (own calculation)</td>
+              <td>Tasks stop at the credit limit; upgrade to continue</td>
+              <td class="trap-cell">$5 credits cover only about 25,700 five-step runs; every run also pays $0.000025; 1-day log retention</td>
+              <td>Small projects and first production jobs</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">Trigger.dev</span>
+                <span class="prod-name">Pro — $50/mo ($50 credits included)</span>
+              </th>
+              <td><span class="price-main">$50/mo</span><span class="price-sub">$50/mo credits · 200+ concurrent runs then $10/mo per 50 · 25+ seats then $20/seat · 30-day logs · 1,000+ realtime connections</span><span class="cta-cell"><a class="cta-sm" href="https://trigger.dev/pricing" data-tool="triggerdev" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Trigger.dev">Check price</a></span></td>
+              <td>—</td>
+              <td>$50 of credits included each month, 200 concurrent runs (then $10/mo per 50), 25 team members (then $20/seat), Dev/Preview/Prod environments, 20 preview branches, 5 custom dashboards, 1,000 schedules, 30-day log retention, dedicated Slack support, 1,000 concurrent realtime connections, AWS PrivateLink</td>
+              <td>$0.000025 per run invocation; compute per second: Micro $0.0000169, Small 1x $0.0000338, Small 2x $0.0000675, Medium 1x $0.0000850, Medium 2x $0.0001700, Large 1x $0.0003400, Large 2x $0.0006800; concurrency $10/mo per 50 after 200; HIPAA BAA $500/mo</td>
+              <td>$50/mo base with $50 credits; usage beyond credits billed at usage rates; billing alerts at 75/90/100/200/500%</td>
+              <td>200 concurrent runs, 25 seats, 30-day logs, 1,500 API requests/min on all plans; no maximum run duration</td>
+              <td>Cancel any time; self-hosting is open source (Apache 2.0)</td>
+              <td class="trap-cell">Pro’s floor is $50 even when usage is $19.40; 10s steps cost about 9× more than 1s steps — $1,715/mo at 1M runs; DEV runs not charged but Preview/Prod are</td>
+              <td>Teams running many durable AI and background tasks</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">Temporal Cloud</span>
+                <span class="prod-name">Pay as you go — $50 per million actions (first 5M)</span>
+              </th>
+              <td><span class="price-main">$50/M actions</span><span class="price-sub">No base fee · $150 credits for 90 days then $5 usage + $5 support credits monthly · $45/M next 5M, $40/M next 10M · active storage $0.042/GB-hr · retained $0.00105/GB-hr · +10% developer support</span><span class="cta-cell"><a class="cta-sm" href="https://temporal.io/pricing" data-tool="temporal" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Temporal Cloud">Check price</a></span></td>
+              <td>$150 in free credits for 90 days; after that $5 usage and $5 support credits each month (expire at month end); no base monthly fee; 99.9% SLA and 99.99% HA option</td>
+              <td>Actions $50 per million for the first 5M, $45 next 5M, $40 next 10M, $35 next 30M, $30 next 50M, $25 next 100M; active storage $0.042/GB-hour, retained $0.00105/GB-hour; developer support 10% of usage; On-Demand capacity from 500 actions/second</td>
+              <td>Business from $500/mo (greater of $500 or 10% of usage; includes 2.5M actions, 2.5 GB active storage, 100 GB retained; SCIM +$500/mo); Enterprise and Mission Critical contact sales; HA 2× multiplier; Fairness +0.1 action per action per hour; Provisioned TRU idle minimum 360,000 actions/hour</td>
+              <td>No base monthly fee; pay per action and GB-hour; credit card required to sign up; 1/2/3-year commitments available on Business and above</td>
+              <td>On-Demand capacity starts at 500 actions/second; active storage size and retention; every timer, signal, update and query is an action</td>
+              <td>Cancel any time from billing settings; unused monthly credits expire; commitments run their term</td>
+              <td class="trap-cell">A credit card is required; 10% developer support is added to usage; HA doubles actions and storage; Fairness adds 10% across the namespace; $150 credits expire in 90 days</td>
+              <td>Long-running, durable workflows with many activities, timers and signals</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">All prices are USD list prices on inngest.com/pricing, trigger.dev/pricing and temporal.io/pricing on 2026-12-30 22:35 KST (13:35 UTC), before tax. Monthly totals in the quick answer are our own calculations for one 5-step workflow (each step 1 second on Small 1x for Trigger.dev; 2 timers added for Temporal), 1 million or 100,000 runs a month, 1 GB of active storage not included. Inngest counts a run plus each step as executions; Temporal counts workflow starts, activity starts/retries, timers, signals, updates and queries as actions and adds 10% developer support; Trigger.dev bills $0.000025 per run plus per-second compute with monthly credits offsetting usage. “—” means not applicable. We did not open an account or run a workflow.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What does each platform actually include — and how were those prices read?</h2>
+      <p class="section-lead">Plan names, execution/action rules, included credits and rates exactly as listed on the official pricing pages read on 2026-12-30 22:35 KST.</p>
+
+      <div class="cards">
+        <article class="card" id="inngest" aria-labelledby="card-inngest-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Free 50k executions · Pro $99/mo (1M included, then $50/M) · Business $499/mo (10M included, then $25/M)</span>
+          </div>
+          <h3 id="card-inngest-title">Inngest — event-driven durable functions that meter every run plus every step</h3>
+          <p class="card-price">$0–$499/mo <small>Free $0 · Pro $99/mo · Business $499/mo · Enterprise custom</small><span class="coupon">Official pricing page: inngest.com/pricing · checked 2026-12-30 22:35 KST</span></p>
+          <dl class="specs">
+            <dt>Price</dt><dd>Free $0 (no credit card). Pro $99/mo. Business $499/mo. Enterprise custom (custom seats, executions, SAML, RBAC, audit trails, HIPAA included, 90-day traces).</dd>
+            <dt>Executions</dt><dd>A single durable function run or step execution is one execution: a function with 5 step.run() calls uses 6 executions total — 1 for the run and 5 for the steps. Free 50,000/mo included (no metered overage); Pro 1M included then $50 per 1M (tiered from $0.000050 down to $0.000015 per execution); Business 10M included then $25 per 1M.</dd>
+            <dt>Free and Pro limits</dt><dd>Free: 5 seats, 5 concurrent steps, 3 workers, 500,000 events, 100,000 queue depth, 50 realtime connections, 256 KiB events, 500 MB span data, 10,000 scores, 24-hour traces, 30-minute metrics, 30-day max run. Pro: 15 seats then $10/seat, 100 concurrent steps then $25 per 25, 20 workers + add-on, 5M events then $0.50 per 1M, 5 GB span data, 50,000 scores then $1.50 per 1,000, 7-day traces, 100 sandboxes, 90-day max run.</dd>
+            <dt>Business limits</dt><dd>30 seats then $10/seat, 10M executions then $25 per 1M, 500 concurrent steps, 100 workers + add-on, 50M events, 10M queue depth, 5,000 realtime connections, 25 GB span data, 250,000 scores, 14-day traces, 1-minute metrics, 1,000 sandboxes, 366-day max run.</dd>
+            <dt>Add-ons and sandboxes</dt><dd>Datadog / advanced observability $300/mo; HIPAA add-on (included on Enterprise); trace and log exports on Enterprise. Sandboxes bill per second: 1 vCPU $0.000011/s ($0.0396/hr), 1 GB memory $0.000003/s ($0.0108/hr) — 1 vCPU + 1 GB = $0.0504/hr. Startup Program: 50% off Pro for 12 months for qualifying startups.</dd>
+            <dt>Billing and self-hosting</dt><dd>Plan changes take effect immediately and prorate the current cycle; open-source core can be self-hosted; cloud adds managed infrastructure, observability and reliability.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Pick Inngest for event-driven apps and AI workflows with many short steps and a generous free tier. Watch the counting rule — 5 step.run() calls are 6 executions — so 1 million five-step runs costs about $349/month on Pro, not $99. Seats, concurrent steps, events and span data are separate dials.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Inngest</span>
+                <a class="cta" href="https://www.inngest.com/pricing" data-tool="inngest" data-placement="card" rel="noopener" target="_blank" aria-label="Check price — Inngest">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="triggerdev" aria-labelledby="card-triggerdev-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Free $5 credits · Hobby $10 · Pro $50/mo with $50 credits · $0.000025 per run + per-second compute</span>
+          </div>
+          <h3 id="card-triggerdev-title">Trigger.dev — monthly credits plus a per-run fee plus per-second compute on the machine you pick</h3>
+          <p class="card-price">$0–$50/mo <small>Free $0 ($5 credits) · Hobby $10 ($10 credits) · Pro $50 ($50 credits) · Enterprise custom</small><span class="coupon">Official pricing page: trigger.dev/pricing · checked 2026-12-30 22:35 KST</span></p>
+          <dl class="specs">
+            <dt>Plans</dt><dd>Free $0/mo with $5 of monthly credits, 20 concurrent runs, unlimited tasks, 5 team members, Dev and Prod environments, preview branches, custom dashboards, 10 schedules, 1-day log retention, 10 realtime connections. Hobby $10/mo with $10 credits, 50 concurrent runs, 100 schedules, 7-day logs, 150 realtime connections. Pro $50/mo with $50 credits, 200+ concurrent runs then $10/mo per 50, 25+ seats then $20/seat, 1,000 schedules, 30-day logs, 1,000+ realtime connections, AWS PrivateLink. Enterprise custom.</dd>
+            <dt>Run pricing</dt><dd>$0.000025 per run invocation ($0.25 per 10,000 runs) for every run that starts executing on managed workers, in addition to compute. Runs in the DEV environment are not charged.</dd>
+            <dt>Compute pricing</dt><dd>Tasks are executed on managed workers and you are charged only while a task executes: Micro (0.25 vCPU, 0.25 GB) $0.0000169/s; Small 1x (0.5 vCPU, 0.5 GB) $0.0000338/s; Small 2x $0.0000675/s; Medium 1x (1 vCPU, 2 GB) $0.0000850/s; Medium 2x $0.0001700/s; Large 1x (4 vCPU, 8 GB) $0.0003400/s; Large 2x (8 vCPU, 16 GB) $0.0006800/s.</dd>
+            <dt>What is not charged</dt><dd>A parent waiting on subtasks is checkpointed and does not use compute; waits longer than 5 seconds (wait.for, wait.until) do not count as compute at all; there is no maximum run duration (users have runs lasting more than six months).</dd>
+            <dt>Credits and overage</dt><dd>Free includes $5 of credits every month and stops when they are used (upgrade to continue). On paid plans, usage beyond the included credits ($10 Hobby, $50 Pro) is billed at the compute usage rates. HIPAA BAA is a $500/month add-on on Hobby, Pro and Enterprise. Billing alerts fire at 75%, 90%, 100%, 200% and 500% of budget.</dd>
+            <dt>Limits and self-hosting</dt><dd>All plans limit API requests to 1,500 per minute (higher on request on paid plans); batchTrigger can send up to 1,000 tasks per call. Self-hosting is available under Apache 2.0; SOC 2 Type II and GDPR.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Pick Trigger.dev when tasks run on small machines for short bursts: at 1 million five-step runs with 1-second steps the usage is about $194/month on Pro. The traps are the $50 Pro floor, the $0.000025 per-run fee on every run, and compute time — 10-second steps would make the same volume about $1,715/month.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Trigger.dev</span>
+                <a class="cta" href="https://trigger.dev/pricing" data-tool="triggerdev" data-placement="card" rel="noopener" target="_blank" aria-label="Check price — Trigger.dev">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="temporal" aria-labelledby="card-temporal-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Pay as you go $50/M actions (first 5M) → $45 → $40 → $35 → $30 → $25 · storage $0.042/GB-hr active · +10% developer support</span>
+          </div>
+          <h3 id="card-temporal-title">Temporal Cloud — no base fee, every action and GB-hour billed, and 10% on top for developer support</h3>
+          <p class="card-price">$50/M actions <small>First 5M actions $50/million · active storage $0.042/GB-hour · retained $0.00105/GB-hour · developer support 10% of usage</small><span class="coupon">Official pricing page: temporal.io/pricing (and temporal.io/pricing.md) · checked 2026-12-30 22:35 KST</span></p>
+          <dl class="specs">
+            <dt>Free credits and card</dt><dd>$150 in free credits for 90 days with every new account; after that $5 usage and $5 support credits each month (issued at month start, expire at month end). No base monthly fee. A credit card is required to sign up for Temporal Cloud; the open-source self-hosted version is free.</dd>
+            <dt>What is an action</dt><dd>Workflow operations (starting, resetting, continue-as-new, child workflow), each activity execution or retry (all local activities in a single Workflow Task count as one action), each timer started including implicit timeouts, each signal, each update, each query; Export, Nexus, scheduled workflows, batch jobs and standalone activities also generate actions. Replay does not generate actions.</dd>
+            <dt>Action prices</dt><dd>First 5M actions $50 per million; next 5M (up to 10M) $45; next 10M (up to 20M) $40; next 30M (up to 50M) $35; next 50M (up to 100M) $30; next 100M (up to 200M) $25; over 200M contact sales. “Self service down to $25 per million actions.”</dd>
+            <dt>Storage</dt><dd>Active storage (open executions) $0.042 per GB-hour; retained storage (closed executions, retention up to 90 days) $0.00105 per GB-hour; 1 GB of allocation = 744 GB-hours.</dd>
+            <dt>Support and plans</dt><dd>Developer support is 10% of usage on pay-as-you-go. Business from $500/month — the greater of $500/month or 10% of monthly usage — includes 2.5M actions, 2.5 GB active storage (1,860 GBh) and 100 GB retained storage (74,400 GBh); SCIM +$500/mo; 2-business-hour P0. Enterprise and Mission Critical are contact sales (10M actions, 10 GB active, 400 GB retained included).</dd>
+            <dt>Capacity, HA and Fairness</dt><dd>On-Demand capacity starts at 500 actions per second, scaling up on 1-day usage and down on 7-day usage. Provisioned capacity uses Temporal Resource Units (TRUs): each TRU adds 500 APS and each additional TRU beyond the default requires a minimum of 360,000 actions per hour to avoid idle capacity charges. HA applies a 2× multiplier to actions and storage in replicated namespaces. Enabling Fairness charges an extra 0.1 action per action per hour (10%) across the namespace. Startup Program: $6,000 in credits for eligible startups.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Pick Temporal Cloud for long-running durable workflows with many activities, timers and signals — with no base fee it is the cheapest at 100,000 five-step runs (about $44 including 10% support). The bill grows fastest at scale because every activity, timer, signal and query is an action and developer support adds 10%; HA doubles it and Fairness adds another 10%.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Temporal Cloud</span>
+                <a class="cta" href="https://temporal.io/pricing" data-tool="temporal" data-placement="card" rel="noopener" target="_blank" aria-label="Check price — Temporal Cloud">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> Which prices and limits are not published — and why are they left out?</h2>
+      <p class="section-lead">Items that exist but have no public price or figure on the official pricing pages, so they are not in the tables above.</p>
+      <div class="callout" role="note" aria-label="Not published items">
+        <span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+        <div class="callout-body">
+          <p class="callout-title">Prices and figures the official pages do not publish</p>
+          <ul class="plain">
+              <li><strong>Inngest Enterprise pricing</strong> — “Contact us”; custom seats, executions, concurrency, workers and traces have no list price.</li>
+              <li><strong>Inngest add-on prices</strong> — worker add-ons, HIPAA add-on, span-data overage rates and the exact tiered execution rates beyond the published endpoints ($0.000050 down to $0.000015 per execution) are not printed in full on the pricing page.</li>
+              <li><strong>Inngest Sandboxes on the Free plan</strong> — the comparison table lists sandbox limits for Pro and Business; the Free card does not list sandboxes, so Free availability is Not disclosed.</li>
+              <li><strong>Trigger.dev Enterprise pricing</strong> — custom; RBAC, SSO, custom log retention and SOC 2 report are Enterprise features without list price.</li>
+              <li><strong>Trigger.dev credit consumption rate</strong> — credits are stated as dollar amounts ($5, $10, $50) without a published per-credit breakdown of how compute and run fees draw them down.</li>
+              <li><strong>Temporal Cloud Enterprise and Mission Critical pricing</strong> — contact sales / annual commitment; only included allocations (10M actions, 10 GB active, 400 GB retained) are printed.</li>
+              <li><strong>Temporal Cloud AI and other add-on costs</strong> — “there may be additional cost for add-on capabilities”; the SCIM add-on is $500/mo on Business, other add-ons are quote-based.</li>
+              <li><strong>Checkout tax/VAT</strong> — all three list USD prices before tax; whether tax is added in a given country was not confirmed.</li>
+          </ul>
+          <p>None of these are included in the totals above. “Not disclosed” in the tables means the official page published no figure at check time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What did we verify on these pricing pages, and what remains unconfirmed?</h2>
+      <p class="section-lead">What the numbers in this guide rest on, what we could not confirm, and what can change before you buy.</p>
+      <div class="tldr">
+        <p class="tldr-label">What We Verified · What Remains Unconfirmed · Checked 2026-12-30 22:35 KST (2026-12-30 13:35 UTC)</p>
+        <p class="tldr-answer">We read the official pricing pages of Inngest, Trigger.dev and Temporal Cloud (and Temporal’s markdown pricing file) over HTTP on 2026-12-30 between 22:15 and 22:35 KST (13:15–13:35 UTC), in USD, and computed the 100,000-run and 1-million-run scenarios from the published rates and counting rules. We did not create an account or run a workflow. The items below were not confirmed or may change.</p>
+        <ul class="tldr-points">
+          <li><strong>When and how we checked</strong> — 2026-12-30, 22:15–22:35 KST (13:15–13:35 UTC); inngest.com/pricing (plan cards, compare-all table, FAQ, sandbox rates), trigger.dev/pricing (Free/Hobby/Pro cards, compute table, run price, FAQ), temporal.io/pricing and temporal.io/pricing.md (plans, action tiers, storage, Business fee, HA, Fairness, capacity modes); USD.</li>
+          <li><strong>Not confirmed</strong> — ① checkout tax/VAT in any country; ② Inngest Enterprise and add-on prices; ③ Trigger.dev Enterprise price and credit breakdown; ④ Temporal Enterprise/Mission Critical commitments and add-on costs; ⑤ your real compute seconds per step, concurrency peaks and storage GB-hours.</li>
+          <li><strong>How the comparison totals were calculated</strong> — 5-step workflow, 1 second per step on Trigger.dev Small 1x, 2 timers for Temporal. Per run: Inngest 6 executions; Temporal 8 actions (1 workflow start + 5 activities + 2 timers); Trigger.dev 5 × $0.0000338 + $0.000025 = $0.000194. 100,000 runs: Temporal 800,000 × $50/M = $40.00 + 10% = $44.00; Trigger.dev $19.40 usage → Pro $50 minimum with $50 credits; Inngest 600,000 executions → Pro $99. 1,000,000 runs: Inngest 6M → $99 + 5 × $50 = $349.00; Trigger.dev $194.00 → Pro $194 (credits included); Temporal 8M → 5M × $50 + 3M × $45 = $385.00 + 10% = $423.50.</li>
+          <li><strong>Variable factors</strong> — steps per run (Inngest and Temporal scale linearly with steps), compute seconds and machine size (Trigger.dev), number of timers, signals and queries (Temporal), seats and concurrency, events (Inngest), storage GB-hours (Temporal), HA 2× and Fairness 10% (Temporal), and whether DEV-only runs are free (Trigger.dev).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before you pay for a serverless workflow platform?</h2>
+      <p class="section-lead">Five checks that stop the usual “execution” and “action” surprises when choosing Inngest, Trigger.dev or Temporal Cloud.</p>
+      <ol class="steps">
+        <li><strong>Read the counting rule for one run.</strong> Inngest: function run + each step.run() call (5 steps = 6 executions). Temporal: workflow start + each activity start or retry + each timer, signal, update and query (5 activities + 2 timers = 8 actions). Trigger.dev: $0.000025 per run plus compute seconds by machine.</li>
+        <li><strong>Turn your volume into that unit.</strong> At 1 million five-step runs a month: Inngest 6M executions → about $349; Temporal 8M actions → about $423.50 with 10% support; Trigger.dev 5M Small 1x seconds + 1M runs → about $194.</li>
+        <li><strong>Check the free plan against the counting rule.</strong> Inngest Free 50,000 executions ≈ 8,300 five-step runs; Trigger.dev Free $5 credits ≈ 25,700 runs of a 5-step, 1-second workflow; Temporal gives $150 for 90 days, then $5 usage + $5 support credits a month, and requires a card to sign up.</li>
+        <li><strong>Add the separate dials.</strong> Inngest: seats $10 after 15, concurrent steps $25 per 25 after 100, events $0.50 per 1M after 5M, advanced observability $300, sandboxes $0.000011/s per vCPU + $0.000003/s per GB. Trigger.dev: Pro floor $50, concurrency $10/mo per 50 after 200, seats $20 after 25, HIPAA BAA $500/mo. Temporal: 10% developer support, active storage $0.042/GB-hour, HA 2×, Fairness 10%, Business greater of $500 or 10% of usage.</li>
+        <li><strong>Compare the same job across providers.</strong> 100,000 runs: Temporal ≈$44 vs Trigger.dev $50 vs Inngest $99. 1,000,000 runs: Trigger.dev ≈$194 vs Inngest ≈$349 vs Temporal ≈$423.50. Own calculations from rates checked 2026-12-30 22:35 KST, USD before tax.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions (FAQ)</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What counts as one execution on Inngest?</span></h3>
+          <p>An execution is metered per function run and per step inside that run. A function with 5 step.run() calls uses 6 executions total — 1 for the run and 5 for the steps. Free includes 50,000 executions a month with no metered overage; Pro is $99/month with 1M executions included and then $50 per million.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much is Inngest Pro and what does it include?</span></h3>
+          <p>Inngest Pro is $99/month: 15 seats (then $10/seat), 1M executions included then $50 per 1M, 100 concurrent steps then $25 per 25, 20 workers + add-on, 5M events then $0.50 per 1M, 5 GB span data, 50,000 scores, 7-day traces and a 90-day maximum run length. Advanced observability is $300 and HIPAA is an add-on. Business is $499/month with 10M executions included then $25 per million.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How does Trigger.dev pricing work?</span></h3>
+          <p>A monthly plan plus usage. Free $0 includes $5 of credits a month, Hobby $10 includes $10, Pro $50 includes $50 of credits, and usage beyond credits is billed at the usage rates. Usage is $0.000025 per run invocation plus per-second compute: Micro $0.0000169, Small 1x $0.0000338, Medium 1x $0.0000850, Large 1x $0.0003400 per second. Runs in the DEV environment are not charged, and waits longer than 5 seconds do not count as compute.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does 1 million five-step runs cost on Trigger.dev?</span></h3>
+          <p>If each of the 5 steps runs 1 second on the Small 1x machine, one run costs 5 × $0.0000338 + $0.000025 = $0.000194, so 1 million runs is $194.00 in usage. Pro costs $50 a month and includes $50 of credits, so the total is about $194 a month (own calculation). At 10 seconds per step the same volume would be about $1,715 a month.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is a Temporal Cloud action?</span></h3>
+          <p>Workflow operations (starting, resetting, continue-as-new, child workflows), each activity start or retry (all Local Activities in one Workflow Task count as one), each timer including implicit timeouts, each signal, each update and each query. Export, Nexus, scheduled workflows, batch jobs and standalone activities also generate actions. Replay does not.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much are Temporal Cloud actions and storage?</span></h3>
+          <p>Actions: first 5M $50 per million, next 5M $45, next 10M $40, next 30M $35, next 50M $30, next 100M $25. Active storage $0.042 per GB-hour, retained storage $0.00105 per GB-hour. Developer support is 10% of usage. New accounts get $150 in credits for 90 days; after that $5 usage and $5 support credits each month, and a credit card is required to sign up.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does 1 million five-step runs cost on Temporal Cloud?</span></h3>
+          <p>With 5 activities and 2 timers each run is 8 actions (1 workflow start + 5 activities + 2 timers), so 1 million runs is 8M actions. The first 5M cost $50 per million ($250) and the next 3M $45 per million ($135), total $385.00, plus 10% developer support ($38.50) = $423.50 a month (own calculation, pay-as-you-go). The Business plan is the greater of $500/month or 10% of usage and includes 2.5M actions.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest for 100,000 runs a month?</span></h3>
+          <p>For 100,000 five-step runs a month (own calculations): Temporal Cloud about $44 (800,000 actions × $50/million = $40 plus 10% support); Trigger.dev Pro $50 (about $19.40 of usage covered by the $50 of credits included in the plan); Inngest Pro $99 (600,000 executions within the 1M included). All are USD list prices before tax, checked 2026-12-30.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Every official page we read for this guide, checked 2026-12-30 22:35 KST (2026-12-30 13:35 UTC). Prices and terms are as listed on those pages at check time.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Inngest</span></h3>
+          <p>Pricing: <a href="https://www.inngest.com/pricing" rel="noopener">https://www.inngest.com/pricing</a> (plan cards, compare-all table, execution definition, sandbox rates, FAQ, checked 2026-12-30 22:35 KST)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Trigger.dev</span></h3>
+          <p>Pricing: <a href="https://trigger.dev/pricing" rel="noopener">https://trigger.dev/pricing</a> (Free, Hobby and Pro cards, compute per-second table, run invocation price, credits, FAQ, checked 2026-12-30 22:35 KST)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Temporal Cloud</span></h3>
+          <p>Pricing: <a href="https://temporal.io/pricing" rel="noopener">https://temporal.io/pricing</a> and <a href="https://temporal.io/pricing.md" rel="noopener">https://temporal.io/pricing.md</a> (pay-as-you-go, action tiers, storage, Business fee, capacity modes, HA, Fairness, FAQ, checked 2026-12-30 22:35 KST)</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices, limits, billing rules and plan features are as listed on the official pricing and help pages of Inngest · Trigger.dev · Temporal Cloud on <time datetime="2026-12-30">2026-12-30</time> at 2026-12-30 22:35 (2026-12-30 13:35 UTC), in USD, before tax, and may change at any time. Calculations marked “about” or “per month equivalent” are our own and rounded. Items marked “Not disclosed” were not published on the official pages at check time; we did not buy or test any plan. No affiliate links: every outbound link is a direct official link.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All comparison guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

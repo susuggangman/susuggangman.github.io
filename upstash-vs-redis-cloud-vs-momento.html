@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Travelpayouts Drive (site ownership verification) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upstash vs Redis Cloud vs Momento 요금 비교 2027: 명령당·GB당 과금과 전용 캐시 비용은 얼마일까?</title>
+  <meta name="description" content="2026-12-30 22:10 KST USD 기준 upstash.com·redis.io/pricing·gomomento.com 확인: Upstash Free는 250 MB·월 명령 50만 건, Pay as you go는 10만 명령당 $0.20 + 저장 GB당 $0.25, Fixed는 월 $10~$1,500; Redis Cloud Free 30 MB, Essentials 월 $5부터, Pro 월 최소 $200; Momento Cache는 이제 전용 Valkey 시간당 GiB $0.018(월 GB당 약 $13)에 무료 플랜 없음 — 요금 페이지가 AI 추론을 앞세움.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/upstash-vs-redis-cloud-vs-momento.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/upstash-vs-redis-cloud-vs-momento.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/upstash-vs-redis-cloud-vs-momento.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/upstash-vs-redis-cloud-vs-momento.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/upstash-vs-redis-cloud-vs-momento.html">
+  <meta property="og:title" content="Upstash vs Redis Cloud vs Momento 요금 2027: 서버리스 캐시 실제 비용">
+  <meta property="og:description" content="Upstash Free 250 MB·월 명령 50만 건; PAYG 10만 명령당 $0.20 + 저장 GB당 $0.25; Fixed 월 $10~$1,500. Redis Cloud Free 30 MB, Essentials 월 $5, Pro 월 최소 $200. Momento는 이제 전용 Valkey 시간당 GiB $0.018(월 GB당 $13), 무료 없음. 2026-12-30 확인, USD.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/upstash-vs-redis-cloud-vs-momento.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Upstash vs Redis Cloud vs Momento 요금 2027 — 명령당·GB당·전용 캐시 비용, 2026-12-30 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Upstash vs Redis Cloud vs Momento 요금 2027: 서버리스 캐시 실제 비용">
+  <meta name="twitter:description" content="Upstash Free 250 MB·50만 명령/월 · PAYG 10만 명령당 $0.20 + GB당 $0.25 · Fixed 월 $10~$1,500 · Redis Cloud Free 30 MB, Essentials 월 $5, Pro 월 최소 $200 · Momento 시간당 GiB $0.018 = 월 GB당 $13, 무료 없음 · 2026-12-30 확인, USD.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/upstash-vs-redis-cloud-vs-momento.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Upstash vs Redis Cloud vs Momento 요금 비교 2027: 명령당·GB당 과금과 전용 캐시 비용은 얼마일까?",
+  "url": "https://a2alabs.dev/upstash-vs-redis-cloud-vs-momento.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2026-12-30 22:10 KST USD 기준 upstash.com·redis.io/pricing·gomomento.com 확인: Upstash Free는 250 MB·월 명령 50만 건, Pay as you go는 10만 명령당 $0.20 + 저장 GB당 $0.25, Fixed는 월 $10~$1,500; Redis Cloud Free 30 MB, Essentials 월 $5부터, Pro 월 최소 $200; Momento Cache는 이제 전용 Valkey 시간당 GiB $0.018(월 GB당 약 $13)에 무료 플랜 없음 — 요금 페이지가 AI 추론을 앞세움.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Upstash Redis Free — $0: 250 MB, 월 명령 50만 건, 대역폭 10 GB; Pay as you go는 10만 명령당 $0.20 + 저장 GB당 $0.25",
+      "description": "2026-12-30 upstash.com/pricing/redis 확인: Free $0(데이터 250 MB, 월 대역폭 10 GB, 월 명령 50만 건, DB 1개); Pay as you go 10만 명령당 $0.20, 저장 GB당 $0.25(모든 복제본 합산), 대역폭 월 200 GB까지 무료 후 GB당 $0.03; Fixed 250 MB 월 $10~500 GB 월 $1,500; Prod Pack DB당 월 +$200.",
+      "url": "https://upstash.com/pricing/redis",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Redis Cloud Free — 30 MB DB $0; Essentials 시간당 $0.007부터(월 $5); Pro 시간당 $0.014부터, 월 최소 $200",
+      "description": "2026-12-30 redis.io/pricing 확인: Free $0 30 MB 단일 DB(연결 30개, 대역폭 5 GB, 초당 100 ops); Essentials 시간당 $0.007부터 월 $5, 공유 배포 250 MB~100 GB 단일 DB, 업타임 최대 99.99%; Pro 시간당 $0.014부터 월 최소 $200, 전용 배포, RAM 무제한·다중 DB, 업타임 최대 99.999%.",
+      "url": "https://redis.io/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Momento Cache — Flex 용량 시간당 GiB $0.018(Standard) 또는 $0.027(Performance, us-east-1); 무료 플랜 없음, 이용 신청제",
+      "description": "2026-12-30 gomomento.com 확인: 요금 페이지는 이제 AI 추론 모델 토큰 요금을 앞세움; Momento Cache는 완전 관리형 전용 Valkey로 Flex 용량 시간당 GiB $0.018(Standard)·$0.027(Performance, us-east-1), GB-월 약 $13, 입·출력 200 GiB 포함 후 GiB당 $0.05, Cluster 노드 t4g.micro 시간당 $0.0105(클라우드 정가 +25%); Valkey 지원 플랜 Production 월 $500 또는 지출의 10%, Enterprise 월 $5,000 또는 15%.",
+      "url": "https://www.gomomento.com/products/cache/",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/upstash-vs-redis-cloud-vs-momento.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2027년 Upstash 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upstash Free는 $0으로 데이터 250 MB, 월 명령 50만 건, 대역폭 10 GB, DB 1개입니다. Pay as you go는 10만 명령당 $0.20에 모든 복제본 저장 GB당 $0.25이고 대역폭은 월 200 GB까지 무료 후 GB당 $0.03입니다. Fixed는 250 MB 월 $10~500 GB 월 $1,500에 명령 무제한이고 Prod Pack은 DB당 월 $200이 추가됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Redis Cloud 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Redis Cloud Free는 30 MB 단일 DB(연결 30개, 대역폭 5 GB, 초당 100 ops)가 $0입니다. Essentials는 시간당 $0.007, 월 $5 총액부터이고 공유 단일 DB 250 MB~100 GB, 업타임 최대 99.99%입니다. Pro는 시간당 $0.014부터 월 최소 $200(첫 $200 무료)이며 전용 인프라, RAM 무제한, 다중 DB입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Momento의 서버리스 캐시 요금은 어떻게 됐나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Momento 요금 페이지는 이제 토큰당 AI 추론 모델 요금을 앞세우고, Momento Cache는 완전 관리형 전용 Valkey로 시간당 GiB $0.018(Standard)·$0.027(Performance, us-east-1), 월 GB당 약 $13에 전송 200 GiB 포함 후 GiB당 $0.05입니다. 무료 플랜이나 요청당 캐시 플랜은 공개되지 않았고 이용은 신청제입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Upstash는 정말 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Free 플랜은 250 MB, 월 명령 50만 건, 대역폭 10 GB, DB 1개로 $0입니다. 다만 Upstash FAQ에 Pay as you go로 업그레이드하면 첫 250 MB·50만 명령 무료가 사라져 첫 명령·첫 바이트부터 과금된다고 적혀 있습니다. Pay as you go 대역폭은 월 200 GB까지만 무료입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "캐시 10 GB·월 명령 1,000만 건이면 어디가 가장 싼가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upstash Pay as you go는 명령 $20 + 저장 $2.50으로 월 약 $22.50(자체 계산)입니다. Upstash Fixed 10 GB는 월 $200에 명령 무제한이라 훨씬 큰 명령량(월 약 7억 9,000만 건, 자체 계산)에서만 유리합니다. Momento Flex Standard 10 GiB는 월 약 $131(자체 계산)에 지원 플랜이 별도입니다. Redis Cloud Essentials의 10 GB 등급 가격은 요금 페이지에 없어 직접 비교할 수 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Redis Cloud Pro에 정말 월 $200 최소 요금이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "있습니다. Redis 요금 페이지는 Pro를 ‘시간당 $0.014부터, 월 최소 $200, 첫 $200 무료’로 안내하며 전용 클라우드 배포, RAM 무제한, 다중 DB를 포함합니다. 계량 사용료가 더 낮아도 최소 요금이 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Upstash Prod Pack에는 무엇이 포함되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prod Pack은 유료 플랜에 DB당 월 +$200으로 업타임 SLA, 멀티존 고가용성, 저장 암호화, SOC 2 Type 2 보고서, Prometheus·Grafana·Datadog 모니터링, 콘솔 Insights를 제공합니다. 멀티존 HA는 쓰기 명령을 추가 존에 복제하지만 Pay as you go의 명령 수는 바뀌지 않고 대역폭만 늘어납니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료로 써볼 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upstash는 상시 무료 플랜(250 MB, 월 명령 50만 건)이 있고, 가입 없이 upstash.com/start-redis에 POST로 무료 DB를 받을 수도 있습니다(3일 내 계정으로 옮기지 않으면 삭제). Redis Cloud는 상시 30 MB 무료 플랜이 있습니다. Momento는 무료 플랜을 공개하지 않으며 Momento Cache 이용은 신청제입니다."
+      }
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Upstash vs Redis Cloud vs Momento: 캐시 요금 비교",
+      "item": "https://a2alabs.dev/upstash-vs-redis-cloud-vs-momento.html"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Upstash vs Redis Cloud vs Momento 요금 비교 2027: 명령당·GB당 과금과 전용 캐시 비용은 얼마일까?",
+  "description": "2026-12-30 22:10 KST USD 기준 upstash.com·redis.io/pricing·gomomento.com 확인: Upstash Free는 250 MB·월 명령 50만 건, Pay as you go는 10만 명령당 $0.20 + 저장 GB당 $0.25, Fixed는 월 $10~$1,500; Redis Cloud Free 30 MB, Essentials 월 $5부터, Pro 월 최소 $200; Momento Cache는 이제 전용 Valkey 시간당 GiB $0.018(월 GB당 약 $13)에 무료 플랜 없음 — 요금 페이지가 AI 추론을 앞세움.",
+  "url": "https://a2alabs.dev/upstash-vs-redis-cloud-vs-momento.html",
+  "image": "https://a2alabs.dev/en/og/upstash-vs-redis-cloud-vs-momento.png",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+
+  
+<style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+</style>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="./">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">구매 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Upstash vs Redis Cloud vs Momento: 캐시 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">Checked 2026-12-30 22:10 KST · USD</li>
+      <li>Redis·캐시 요금 · 3개 사업자 · 명령당·GB당·전용 용량</li>
+      <li>Upstash · Redis Cloud · Momento</li>
+    </ul>
+    <h1>
+      Upstash vs Redis Cloud vs Momento 요금 비교 2027: 명령당·GB당 과금과 전용 캐시 비용은 얼마일까?
+      <span class="h1-sub">월 1,000만 명령에서 어디가 진짜 싼지, Redis Cloud Pro에 왜 월 $200 하한이 있는지, Momento의 요청당 캐시 요금은 어디로 갔는지</span>
+    </h1>
+    <p class="lede">
+      <p>2027년 관리형 Redis·캐시를 고르시나요? 2026-12-30 기준으로 <strong>Upstash·Redis Cloud·Momento</strong> 공식 요금 페이지를 USD로 열어 플랜, 명령당 요율, 저장 가격, 대역폭, 한도를 한 줄씩 읽었습니다.</p>      <p>핵심은 이렇습니다. <strong>Upstash</strong>는 요청당 과금이 기본입니다 — <strong>250 MB, 월 명령 50만 건, 대역폭 10 GB 무료</strong>이고, 이후 <strong>10만 명령당 $0.20</strong>에 <strong>저장 GB당 $0.25</strong>(모든 복제본 합산)입니다. Fixed 플랜은 월 $10~$1,500입니다. <strong>Redis Cloud</strong>는 <strong>30 MB 무료</strong>, Essentials는 <strong>시간당 $0.007(월 $5)</strong>부터, Pro는 <strong>시간당 $0.014에 월 최소 $200</strong>입니다. <strong>Momento</strong>는 뜻밖입니다. 요금 페이지가 이제 AI 추론 모델 요금을 앞세우고, Momento Cache는 <strong>시간당 GiB $0.018(Standard)·$0.027(Performance)</strong>(월 GB당 약 $13)의 전용 Valkey로 팔리며 <strong>무료 플랜이 없습니다</strong>.</p>
+    </p>
+    <ul class="meta-row" aria-label="기준">
+      <li><strong>확인</strong><time datetime="2026-12-30T22:10+09:00">2026-12-30 22:10 KST</time> (2026-12-30 13:10 UTC)</li>
+      <li><strong>기준</strong>SaaS 백엔드 캐시 · 데이터 10 GB · 월 명령 1,000만 건 · 월 결제</li>
+      <li><strong>통화</strong>USD 정가 · 세전</li>
+      <li><strong>플랜</strong>Upstash · Redis Cloud · Momento</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">2026-12-30 22:10 KST 확인 · USD · 관리형 Redis·캐시 요금 · 명령당·GB당·전용 용량 · 출처: upstash.com, redis.io, gomomento.com · 공식 요금 페이지 · 가격은 바뀔 수 있음</p>
+        <p>고지: 이 페이지에는 제휴·스폰서 링크가 없습니다. 모든 외부 링크는 각 사업자 공식 요금·문서 페이지로 바로 연결되며 수수료를 받지 않습니다. 어떤 플랜도 구매·실측하지 않았고, 수치는 사업자가 공개한 USD 세전 정가입니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 2027년 관리형 Redis, 명령당·정액·전용 용량 중 어디가 진짜 싸고 어디서 과금이 시작될까? — 빠른 답변</h2>
+      <p class="section-lead">트래픽이 들쭉날쭉한지(명령당 유리), 꾸준한지(정액 유리), 전용 인프라가 필요한지부터 보세요. Upstash는 요청당, Redis Cloud는 등급별, Momento는 이제 전용 Valkey GiB-시간당 과금입니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">빠른 답변 · UPSTASH VS REDIS CLOUD VS MOMENTO · 2026-12-30 22:10 KST 확인 · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 밀면 모든 열이 보입니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">빠른 답변 — 트래픽 패턴과 데이터 크기로 고르기 (USD 정가, 세전; 2026-12-30 22:10 KST 확인)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상황</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격 (USD)</th>
+                <th scope="col">포함·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">250 MB·월 명령 50만 건 이하의 사이드 프로젝트</th>
+                <td><strong>Upstash — Free</strong><br>DB 1개</td>
+                <td><span class="price-main">$0</span></td>
+                <td>데이터 250 MB, 월 명령 50만 건, 대역폭 10 GB, DB 1개, 초당 최대 10,000 명령</td>
+                <td class="qa-trap">DB 1개뿐; Pay as you go로 올리면 첫 250 MB·50만 명령 무료가 사라져 첫 명령·첫 바이트부터 과금됩니다</td>
+              </tr>
+              <tr>
+                <th scope="row">캐시 10 GB·월 명령 1,000만 건, 트래픽이 들쭉날쭉</th>
+                <td><strong>Upstash — Pay as you go</strong><br>요청당</td>
+                <td><span class="price-main">$22.50<br><small>월 (자체 계산)</small></span></td>
+                <td>1,000만 명령 × $0.20/10만 = $20; 10 GB × $0.25 = $2.50; 대역폭 월 200 GB까지 무료; 월 예산 상한 설정 가능</td>
+                <td class="qa-trap">저장은 모든 복제본·리전에 과금되고 유료 플랜에 무료 저장은 없습니다. 글로벌 DB는 복제된 쓰기도 명령으로 계산(프라이머리 1개+읽기 1개에 10만 쓰기 = $0.40)</td>
+              </tr>
+              <tr>
+                <th scope="row">10 GB 캐시를 정액으로 쓰고 싶다</th>
+                <td><strong>Upstash — Fixed 10GB</strong><br>정액 월</td>
+                <td><span class="price-main">$200<br><small>월 + 읽기 리전당 $100</small></span></td>
+                <td>데이터 10 GB, 대역폭 1 TB, 명령 무제한, 초당 25,000 명령, 최대 요청 30 MB, 최대 레코드 400 MB</td>
+                <td class="qa-trap">월 1,000만 명령(PAYG $22.50)에서는 Fixed가 훨씬 비쌉니다: PAYG가 $200을 넘으려면 월 약 7억 9,000만 명령이 필요(자체 계산). Prod Pack SLA는 DB당 월 +$200</td>
+              </tr>
+              <tr>
+                <th scope="row">무료 플랜과 월 $5 진입 가격의 작은 캐시</th>
+                <td><strong>Redis Cloud — Free / Essentials</strong><br>공유</td>
+                <td><span class="price-main">$0 → $5<br><small>월</small></span></td>
+                <td>Free: 30 MB 단일 DB, 연결 30개, 대역폭 5 GB, 초당 100 ops; Essentials 시간당 $0.007(월 $5)부터: 250 MB~100 GB 단일 DB, SAML SSO, RBAC, 암호화, 업타임 최대 99.99%</td>
+                <td class="qa-trap">Essentials는 공유 인프라에 단일 DB이고 처리량 상한이 있습니다(250 MB는 초당 1,000 ops·대역폭 100 GB). 250 MB 초과 등급 가격은 정적 요금 페이지에 없습니다</td>
+              </tr>
+              <tr>
+                <th scope="row">전용 노드와 99.999% 업타임이 필요한 운영 캐시</th>
+                <td><strong>Redis Cloud — Pro</strong><br>월 최소 $200</td>
+                <td><span class="price-main">$200<br><small>월 최소 · 시간당 $0.014부터</small></span></td>
+                <td>전용 클라우드 배포, RAM 무제한, 다중 DB, 액티브-액티브 멀티리전, 프라이빗 연결, 업타임 최대 99.999%, RDI; 첫 $200 무료</td>
+                <td class="qa-trap">사용량이 $40이어도 월 최소 $200이 붙습니다. 연간 플랜은 마켓플레이스 판매이며 데이터 전송은 사용량 기반</td>
+              </tr>
+              <tr>
+                <th scope="row">Momento의 서버리스 요청당 캐시를 쓰려던 경우</th>
+                <td><strong>Momento — 전용 Valkey</strong><br>GiB-시간당, 이용 신청제</td>
+                <td><span class="price-main">$0.018<br><small>시간당 GiB(Standard) · 월 GB당 약 $13</small></span></td>
+                <td>Flex 용량 시간당 GiB $0.018(Standard)·$0.027(Performance, us-east-1); 입·출력 월 200 GiB 포함 후 GiB당 $0.05; Cluster 노드는 클라우드 정가 +25%</td>
+                <td class="qa-trap">무료 플랜 없고 이용 신청제입니다. 3 GiB 풀에 샤드당 복제본 2개면 시간당 9 GiB = 시간당 $0.243(Performance 월 $174.96); 지원 플랜은 월 $500~$5,000이 추가됩니다</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note"><strong>읽는 법:</strong> Upstash는 명령당·GB당, Redis Cloud는 등급제(Free·Essentials·Pro 최소 요금), Momento는 이제 전용 Valkey 용량을 GiB-시간당 과금합니다. <strong>미공개</strong>는 확인 시점 공식 페이지에 금액이 없던 항목입니다. <strong>검증:</strong> 어떤 플랜도 구매·실측하지 않았고, 수치는 사업자가 공개한 USD 세전 정가입니다. <strong>링크:</strong> 모든 외부 링크는 공식 페이지로 바로 연결되며 제휴 수수료가 없습니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">한눈에 · 결론부터</p>
+        <p class="tldr-answer">
+
+2026-12-30 22:10 KST USD 기준 upstash.com/pricing/redis, redis.io/pricing, gomomento.com 확인: <strong>Upstash</strong> Free는 250 MB·월 명령 50만 건·대역폭 10 GB; Pay as you go는 <strong>10만 명령당 $0.20</strong>과 <strong>저장 GB당 $0.25</strong>(대역폭 월 200 GB까지 무료 후 GB당 $0.03); Fixed는 월 $10(250 MB)~$1,500(500 GB)에 명령 무제한입니다. <strong>Redis Cloud</strong> Free는 30 MB, Essentials는 <strong>시간당 $0.007(월 $5)</strong>부터 공유 단일 DB 250 MB~100 GB, Pro는 <strong>시간당 $0.014에 월 최소 $200</strong>의 전용 배포입니다. <strong>Momento</strong>는 요금 페이지 첫 화면이 AI 추론 모델 요금이고 Momento Cache는 <strong>시간당 GiB $0.018(Standard)·$0.027(Performance)</strong>(us-east-1, 월 GB당 약 $13)의 전용 Valkey로 무료 플랜 없이 이용 신청제입니다.
+        
+        </p>
+        <ul class="tldr-points">
+          <li><strong>Upstash Free·Pay as you go:</strong> Free $0 — 데이터 250 MB, 월 명령 50만 건, 대역폭 10 GB, DB 1개, 초당 최대 10,000 명령. Pay as you go는 10만 명령당 $0.20, 저장 GB당 $0.25(모든 복제본·리전 합산, 일평균), 대역폭 월 200 GB까지 무료 후 GB당 $0.03, 최대 데이터 100 GB, DB 100개(첫 10개는 DB 요금 없음, 이후 DB당 월 $0.50). AUTH·PING·INFO·SELECT 등 운영 명령은 무료.</li>
+          <li><strong>Upstash Fixed·Prod Pack:</strong> Fixed 250 MB 월 $10(+읽기 리전당 $5), 1 GB $20(+$10), 5 GB $100(+$50), 10 GB $200(+$100), 50 GB $400(+$200), 100 GB $800(+$400), 500 GB $1,500(+$750) 모두 명령 무제한. Prod Pack은 DB당 월 +$200으로 업타임 SLA, 멀티존 HA, SOC 2 Type 2, 저장 암호화, Prometheus·Grafana·Datadog 모니터링을 제공. Enterprise는 별도 견적.</li>
+          <li><strong>Redis Cloud Free·Essentials:</strong> Free $0 — 30 MB 단일 DB, 공유 배포, 연결 30개, 월 대역폭 5 GB, 초당 100 ops, 최선형 SLA. Essentials는 시간당 $0.007(월 $5)부터 — 공유 배포 단일 DB 250 MB~100 GB RAM·SSD(Redis Flex는 RAM 10%), SAML SSO, RBAC, 전송·저장 암호화, 업타임 최대 99.99%, 기본 지원만. 문서 기준 250 MB는 연결 256개·대역폭 100 GB·초당 1,000 ops, 1 GB는 1,024개·200 GB·2,000 ops입니다.</li>
+          <li><strong>Redis Cloud Pro:</strong> 시간당 $0.014부터, 월 최소 $200, 첫 $200 무료. 전용 클라우드 배포, RAM 무제한, 다중 DB, 액티브-액티브 멀티리전, 프라이빗 연결(VPC 피어링·PrivateLink), 업타임 최대 99.999%, Redis Data Integration. 직접 또는 마켓플레이스를 통해 월·연 결제.</li>
+          <li><strong>Momento — 이제 다른 제품:</strong> 요금 페이지는 토큰당 AI 추론 모델(Momento Inference)을 앞세웁니다. Momento Cache는 완전 관리형 전용 Valkey로 Flex 용량 시간당 GiB $0.018(Standard)·$0.027(Performance, us-east-1, 월 GB당 약 $13), 또는 클라우드 정가 +25%의 Cluster 용량(프라이머리 샤드 1개·복제본 0개인 t4g.micro 1대가 시간당 $0.0105, 30일 월 $7.56). 입·출력 월 200 GiB 포함 후 GiB당 $0.05, 무료 플랜 없음, 이용 신청제.</li>
+          <li><strong>Momento 지원 플랜:</strong> Production 월 $500 또는 지출의 10%(최소 3개월, 99.9% SLA, 이메일, 영업일 1일 응답), Enterprise 월 $5,000 또는 지출의 15%(최소 1년, 99.99% SLA, Slack·전화, S1 1시간), Rapid Response 애드온 — 인프라 사용료와 별도입니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">가장 좋은 무료·요청당 과금 · $0</span>
+          <h3>Upstash</h3>
+          <p class="pick-price">$0 <small>250 MB · 월 명령 50만 건 · 대역폭 10 GB · 이후 10만 명령당 $0.20</small></p>
+          <p>셋 중 무료 제공량이 가장 크고 진짜 요청당 모델입니다. 10 GB·월 1,000만 명령이면 약 $22.50(자체 계산)이고 최소 요금이 없습니다.</p>
+          <a class="pick-link" href="#upstash">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--value">가장 싼 유료 진입 · 월 $5</span>
+          <h3>Redis Cloud</h3>
+          <p class="pick-price">$0 → $5 <small>Free 30 MB · Essentials 시간당 $0.007(월 $5)부터 · Pro 월 최소 $200</small></p>
+          <p>공식 Redis 클라우드로 30 MB 무료와 월 $5 공유 Essentials 진입이 있습니다. Pro는 전용이지만 월 $200 하한이 있습니다.</p>
+          <a class="pick-link" href="#redis-cloud">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--best">전용 Valkey · 시간당 GiB $0.018</span>
+          <h3>Momento</h3>
+          <p class="pick-price">$0.018 <small>시간당 GiB(Standard) · $0.027 Performance · 무료 없음 · 이용 신청제</small></p>
+          <p>이제 서버리스 요청당 캐시가 아니라 전용 Valkey 용량입니다. GiB-시간당(월 GB 약 $13)에 전송료와 별도 지원 플랜이 붙습니다.</p>
+          <a class="pick-link" href="#momento">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 2027년 캐시 요금에서 가장 비싼 함정은 명령당 요금, 복제본 저장료, 월 $200 하한 중 무엇일까?</h2>
+      <div class="callout" role="note" aria-label="구매 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">함정은 머리 가격이 아닙니다: Upstash는 복제본 저장마다 과금, Redis Cloud Pro는 월 $200 하한, Momento의 서버리스 요청당 요금은 사라졌습니다</p>
+            <p><strong>첫째, Upstash Pay as you go는 Free를 벗어나면 무료가 아닙니다.</strong> FAQ에 업그레이드하면 첫 250 MB·50만 명령 무료가 사라지고 첫 명령·첫 바이트부터 과금된다고 적혀 있습니다. 저장은 모든 복제본·리전에 GB당 $0.25로 일평균 계산하고, 글로벌 DB는 복제 쓰기가 추가 명령이 됩니다(프라이머리 1개·읽기 리전 1개에 10만 쓰기는 $0.20이 아니라 $0.40). 대역폭은 월 200 GB까지 무료 후 GB당 $0.03입니다.</p>
+            <p><strong>둘째, Upstash Fixed는 소량에서 더 비쌉니다.</strong> Fixed 10 GB는 월 $200에 명령 무제한이지만 Pay as you go 10 GB·월 1,000만 명령은 약 $22.50(자체 계산)입니다. 10만 명령당 $0.20이므로 PAYG가 $200을 넘으려면 월 약 7억 9,000만 명령이 필요합니다(자체 계산). Fixed는 읽기 리전마다 추가 요금(+Fixed 10 GB는 리전당 월 $100)이 붙고 Prod Pack은 DB당 월 +$200입니다.</p>
+            <p><strong>셋째, Redis Cloud Pro의 시간당 $0.014는 사용량 위에 더하는 요율이 아니라 하한입니다.</strong> 시간 사용량이 $200 미만이어도 Pro는 월 최소 $200입니다. Essentials는 월 $5로 싸지만 공유·단일 DB·처리량 상한이 있습니다 — 250 MB는 초당 1,000 ops·대역폭 100 GB, 30 MB 무료는 초당 100 ops뿐입니다. 정적 요금 페이지에는 진입 요율만 있고 250 MB 초과 등급 가격은 없습니다.</p>
+            <p><strong>넷째, Momento는 예전의 서버리스 요청당 캐시가 아닙니다.</strong> 요금 페이지는 이제 AI 추론 모델 요금을 앞세우고, Momento Cache는 GiB-시간당 $0.018(Standard)·$0.027(Performance, us-east-1)의 전용 Valkey입니다. 공식 FAQ 예시처럼 3 GiB에 샤드당 복제본 2개를 두면 시간당 9 GiB를 써서 시간당 $0.243, Performance로 월 $174.96입니다. 무료 플랜이 없고 이용 신청제이며 지원 플랜이 월 $500~$5,000 더해집니다.</p>
+          <p class="quote">
+            ““2026-12-30 공식 페이지 기준: Upstash Free $0(250 MB, 월 명령 50만 건, 대역폭 10 GB), Pay as you go 10만 명령당 $0.20 + 저장 GB당 $0.25, Fixed 월 $10~$1,500; Redis Cloud Free 30 MB, Essentials 시간당 $0.007(월 $5), Pro 시간당 $0.014·월 최소 $200; Momento Cache 시간당 GiB $0.018(Standard)·$0.027(Performance, us-east-1), 무료 없음, 이용 신청제.””
+          </p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><strong>명령 수와 데이터 크기를 따로 계산하세요.</strong> 월 1,000만 명령·10 GB이면 Upstash Pay as you go는 $20 + $2.50 = 월 $22.50(자체 계산)입니다. 월 1억 명령·10 GB면 $200 + $2.50 = $202.50이라 Upstash Fixed 10 GB($200)와 비슷해집니다. Redis Cloud Essentials는 250 MB에 월 $5부터, Momento는 물리 저장 기준 월 GB당 약 $13(시간당 $0.018 × 730시간 자체 계산)부터입니다.</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><strong>저장을 비교하기 전에 복제본과 리전을 세세요.</strong> Upstash 저장은 모든 복제본·리전에 과금되고 Redis Cloud Essentials DB 크기는 복제를 포함합니다. Momento 예시: 3 GiB에 샤드당 복제본 2개면 시간당 9 GiB. 복제본 2개 구성이면 저장 줄이 2~3배가 될 수 있습니다.</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><strong>SLA와 지원을 따로 계산하세요.</strong> Upstash Prod Pack은 DB당 월 +$200, Redis Cloud Pro는 전용 인프라·99.999% 업타임에 월 최소 $200, Momento 지원 플랜은 월 $500(Production)·$5,000(Enterprise) 또는 지출의 비율입니다.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> Upstash·Redis Cloud·Momento, 명령당 요율과 저장·대역폭, 최소 요금은 어떻게 다를까?</h2>
+      <p class="section-lead">2026-12-30 22:10 KST에 upstash.com/pricing/redis, redis.io/pricing, gomomento.com에서 읽은 USD 정가입니다. 월 비용 추정과 GB당 환산은 자체 계산입니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 밀면 10개 열이 모두 보입니다: 가격, 무료 제공량, 유료 포함량, 추가 요금, 결제·약정, 한도, 중단 지점, 결제 전 함정·주의, 추천 대상.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Upstash·Redis Cloud·Momento — 명령당·GB당·전용 캐시 요금 2026-12-30 22:10 KST 확인</caption>
+          <thead>
+            <tr>
+              <th scope="col">사업자 · 플랜<br><span class="th-sub">무료 → 유료 순</span></th>
+              <th scope="col">가격 (USD)<br><span class="th-sub">월 · 시간</span></th>
+              <th scope="col">무료 제공량<br><span class="th-sub">$0으로 받는 것</span></th>
+              <th scope="col">유료 제공량<br><span class="th-sub">진입 유료 플랜에 포함된 것</span></th>
+              <th scope="col">추가 요금<br><span class="th-sub">초과 · 복제본 · 애드온</span></th>
+              <th scope="col">결제 · 약정<br><span class="th-sub">월 · 시간 · 연</span></th>
+              <th scope="col">한도<br><span class="th-sub">데이터 · 명령 · 처리량</span></th>
+              <th scope="col">상한·중단<br><span class="th-sub">플랜이 멈추는 지점</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 숨기는 것</span></th>
+              <th scope="col">추천 대상<br><span class="th-sub">누가 고르면 좋은가</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Upstash</span>
+                <span class="prod-name">Free — $0 (250 MB, 월 명령 50만 건)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">250 MB · 명령 50만 건 · 대역폭 10 GB/월 · DB 1개</span><span class="cta-cell"><a class="cta-sm" href="https://upstash.com/pricing/redis" data-tool="upstash" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Upstash">요금 확인</a></span></td>
+              <td>데이터 250 MB, 월 명령 50만 건, 월 대역폭 10 GB, DB 1개, 초당 최대 10,000 명령, 요청 10 MB, 레코드 100 MB</td>
+              <td>—</td>
+              <td>POST /start-redis로 만든 무료 DB는 3일 내 계정으로 옮기지 않으면 삭제</td>
+              <td>월 제공량 초기화; 카드 불필요</td>
+              <td>DB 1개, 250 MB, 명령 50만 건, 대역폭 10 GB</td>
+              <td>한도 초과 시 제한될 수 있음; DB 1개만</td>
+              <td class="trap-cell">Pay as you go로 올리면 첫 250 MB·50만 명령 무료가 사라져 첫 요청부터 과금</td>
+              <td>프로토타입, 사이드 프로젝트, 작은 내부 캐시</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">Upstash</span>
+                <span class="prod-name">Pay as you go — 10만 명령당 $0.20 + 저장료</span>
+              </th>
+              <td><span class="price-main">$0.20</span><span class="price-sub">10만 명령당 · 저장 GB당 $0.25 · 대역폭 200 GB까지 무료 후 GB당 $0.03</span><span class="cta-cell"><a class="cta-sm" href="https://upstash.com/pricing/redis" data-tool="upstash" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Upstash">요금 확인</a></span></td>
+              <td>유료 플랜은 무료 저장·명령 없음(10만 명령 $0.20, 복제본 1개 있는 1 GB는 최소 $0.50)</td>
+              <td>최대 데이터 100 GB, 대역폭 무제한(200 GB 무료 후 $0.03/GB), DB 100개(첫 10개 무료, 이후 DB당 월 $0.50), 초당 20,000 명령, 월 예산 상한 설정 가능</td>
+              <td>글로벌 DB: 읽기 리전에 복제되는 쓰기도 명령으로 계산(읽기 1개 리전이면 10만 쓰기 $0.40); AUTH·HELLO·SELECT·COMMAND·CONFIG·INFO·PING·RESET·QUIT은 무료; Prod Pack DB당 월 +$200</td>
+              <td>월 사용량, 저장 일평균, 예산 상한 선택($1,000 미만 상한이면 속도 제한)</td>
+              <td>데이터 100 GB, DB 100개, 레코드 100 MB, 요청 10 MB, 초당 20,000 명령</td>
+              <td>한도 초과 시 속도 제한 가능; 10 MB 초과 요청 거부; 예산 상한에서 지출 중지</td>
+              <td class="trap-cell">저장은 복제본·리전마다 과금; 업그레이드 후 250 MB·50만 명령 무료 사라짐; 글로벌 쓰기는 명령 2배</td>
+              <td>트래픽이 들쭉날쭉한 워크로드, 요청당 과금이 맞는 API 백엔드</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">Upstash</span>
+                <span class="prod-name">Fixed 10GB — 월 $200 (명령 무제한)</span>
+              </th>
+              <td><span class="price-main">$200</span><span class="price-sub">/월 + 읽기 리전당 $100 · 10 GB · 대역폭 1 TB · 명령 무제한</span><span class="cta-cell"><a class="cta-sm" href="https://upstash.com/pricing/redis" data-tool="upstash" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Upstash">요금 확인</a></span></td>
+              <td>—</td>
+              <td>Fixed 등급: 250 MB $10(+리전당 $5), 1 GB $20(+$10), 5 GB $100(+$50), 10 GB $200(+$100), 50 GB $400(+$200), 100 GB $800(+$400), 500 GB $1,500(+$750); 명령 무제한; 10 GB는 초당 25,000 명령</td>
+              <td>읽기 리전은 기본가의 50~100% 추가; Prod Pack DB당 월 +$200(SLA, 멀티존 HA, 저장 암호화, SOC 2, Prometheus·Datadog, Insights); Enterprise 별도 견적</td>
+              <td>DB당 월, 사용 일수 비례 과금</td>
+              <td>10 GB, 대역폭 1 TB, 초당 25,000 명령, 요청 30 MB, 레코드 400 MB; 자동 업그레이드가 꺼져 있으면 초과 시 제한</td>
+              <td>대역폭 초과 시 트래픽 차단, 저장 초과 시 쓰기 차단(자동 업그레이드 제외)</td>
+              <td class="trap-cell">월 1,000만 명령이면 PAYG($22.50)가 약 9배 싸고, 10 GB 기준 월 약 7억 9,000만 명령은 넘어야 Fixed가 유리(자체 계산)</td>
+              <td>명령량이 많고 예측 가능한 캐시, 명령 무제한이 필요한 운영 워크로드</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">Redis Cloud</span>
+                <span class="prod-name">Free — $0 (30 MB 단일 DB)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">30 MB · 연결 30개 · 대역폭 5 GB · 초당 100 ops</span><span class="cta-cell"><a class="cta-sm" href="https://redis.io/pricing/" data-tool="redis-cloud" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Redis Cloud">요금 확인</a></span></td>
+              <td>30 MB 단일 DB, 공유 클라우드 배포, 최선형 SLA, 커뮤니티 지원; 문서 기준 연결 30개, 월 대역폭 5 GB, 초당 100 ops</td>
+              <td>—</td>
+              <td>—</td>
+              <td>항상 무료</td>
+              <td>30 MB, 연결 30개, 대역폭 5 GB, 초당 100 ops</td>
+              <td>초당 100 ops 상한; 공유 인프라</td>
+              <td class="trap-cell">30 MB는 학습용 — 실제 캐시에는 너무 작고, 요금 페이지에는 처리량 한도가 없고 문서에만 있습니다</td>
+              <td>Redis 학습과 아주 작은 테스트 프로젝트</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">Redis Cloud</span>
+                <span class="prod-name">Essentials — 시간당 $0.007부터(월 $5)</span>
+              </th>
+              <td><span class="price-main">$5</span><span class="price-sub">/월 총액 · 시간당 $0.007부터 · 공유 · 단일 DB 250 MB~100 GB</span><span class="cta-cell"><a class="cta-sm" href="https://redis.io/pricing/" data-tool="redis-cloud" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Redis Cloud">요금 확인</a></span></td>
+              <td>—</td>
+              <td>공유 배포, 250 MB~100 GB RAM·SSD 단일 DB, SAML SSO, RBAC, 전송·저장 암호화, 업타임 최대 99.99%, 기본 지원만, Redis Flex는 RAM 10%</td>
+              <td>250 MB 초과 등급 가격은 정적 요금 페이지에 없음; Redis Flex(1~100 GB)는 별도 처리량 한도</td>
+              <td>시간당 요율($0.007/시간) 월 청구; 진입 월 $5</td>
+              <td>250 MB: 연결 256개, 월 대역폭 100 GB, 초당 1,000 ops; 1 GB: 1,024개, 200 GB, 2,000 ops; 12 GB: 10,000개, 2,000 GB, 16,000 ops(문서)</td>
+              <td>등급별 처리량·대역폭 상한; 단일 DB만; 기본 지원</td>
+              <td class="trap-cell">공유 인프라와 단단한 처리량 상한 — 250 MB가 초당 1,000 ops; 상한은 문서 표를 봐야 보입니다</td>
+              <td>월 $5로 공식 Redis 클라우드를 쓰려는 작은 운영 캐시</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">6</span>
+                <span class="prod-brand">Momento</span>
+                <span class="prod-name">Momento Cache — 전용 Valkey 시간당 GiB $0.018</span>
+              </th>
+              <td><span class="price-main">$0.018</span><span class="price-sub">시간당 GiB(Standard, $0.027 Performance) · 월 GB 약 $13 · 무료 없음</span><span class="cta-cell"><a class="cta-sm" href="https://www.gomomento.com/products/cache/" data-tool="momento" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Momento">요금 확인</a></span></td>
+              <td>무료 플랜 없음 — 이용 신청제; 요금 페이지 첫 화면은 AI 추론 모델 요금</td>
+              <td>Flex 용량 시간당 GiB $0.018(Standard)·$0.027(Performance, us-east-1, 리전별 상이); Cluster 용량은 클라우드 정가 +25%(예: t4g.micro 시간당 $0.0105); 입·출력 월 200 GiB 포함 후 GiB당 $0.05</td>
+              <td>지원 플랜: Production 월 $500 또는 지출의 10%(최소 3개월); Enterprise 월 $5,000 또는 15%(최소 1년); Rapid Response 애드온</td>
+              <td>GiB-시간 시간 과금; 지원 플랜 월 최소</td>
+              <td>GiB 또는 인스턴스 유형별 용량 풀; 전용 Valkey 클러스터(게이트웨이로 단일 모드 접속)</td>
+              <td>이용 신청제; 셀프 무료 플랜·요청당 플랜 없음</td>
+              <td class="trap-cell">서버리스 요청당 요금은 사라졌습니다. 3 GiB에 복제본 2개면 시간당 9 GiB(Performance 월 $174.96); 지원 플랜이 월 $500~$5,000 별도</td>
+              <td>전용 완전 관리형 Valkey 용량과 지원 플랜이 필요한 팀</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">모든 가격은 2026-12-30 22:10 KST에 upstash.com/pricing/redis, redis.io/pricing, gomomento.com/products/cache에서 확인한 USD 정가입니다. Upstash Fixed와 Redis Cloud Essentials·Pro는 월 요금, Momento는 us-east-1 기준 시간당 GiB 요금이며 리전별로 다를 수 있습니다. 월 추정(10 GB·1,000만 명령)과 월 GB당 $13 환산($0.018 × 730시간)은 자체 계산입니다. ‘미공개’는 확인 시점 공식 페이지에 금액이 없던 항목입니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 플랜마다 실제로 무엇이 포함되고, 숫자는 어디서 나왔을까?</h2>
+      <p class="section-lead">2026-12-30 22:10 KST에 읽은 공식 요금 페이지의 플랜명, 포함량, 요율, 한도를 그대로 적었습니다. 자체 계산은 그렇게 표시했습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="upstash" aria-labelledby="card-upstash-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Free 250 MB · PAYG 10만 명령당 $0.20 + GB당 $0.25 · Fixed 월 $10~$1,500</span>
+          </div>
+          <h3 id="card-upstash-title">Upstash — 실제 무료가 있는 요청당 과금</h3>
+          <p class="card-price">$0~$1,500 <small>Free $0 · Pay as you go 10만 명령당 $0.20 + 저장 GB당 $0.25 · Fixed 250 MB 월 $10~500 GB 월 $1,500 · Prod Pack DB당 월 +$200</small><span class="coupon">공식 요금 페이지: upstash.com/pricing/redis · 2026-12-30 22:10 KST 확인</span></p>
+          <dl class="specs">
+            <dt>Free 플랜</dt><dd>데이터 250 MB, 월 명령 50만 건, 대역폭 10 GB, DB 1개, 초당 10,000 명령, 최대 요청 10 MB, 최대 레코드 100 MB.</dd>
+            <dt>Pay as you go</dt><dd>10만 명령당 $0.20; 저장 GB당 $0.25(모든 복제본·리전 합산, 일평균); 대역폭 월 200 GB까지 무료 후 GB당 $0.03; 최대 데이터 100 GB; DB 100개(첫 10개 DB 요금 없음, 이후 DB당 월 $0.50); 초당 20,000 명령; 월 예산 상한 선택($1,000 미만이면 상한에서 속도 제한).</dd>
+            <dt>Fixed 플랜</dt><dd>250 MB 월 $10(+읽기 리전당 $5), 1 GB $20(+$10), 5 GB $100(+$50), 10 GB $200(+$100), 50 GB $400(+$200), 100 GB $800(+$400), 500 GB $1,500(+$750); 명령 무제한; 대역폭 50 GB~20 TB; 초당 최대 10,000~50,000 명령.</dd>
+            <dt>Prod Pack·Enterprise</dt><dd>Prod Pack DB당 월 +$200: 업타임 SLA, 멀티존 HA, 저장 암호화, SOC 2 Type 2, Prometheus·Grafana·Datadog, Insights; Enterprise 별도 견적(HIPAA, VPC 피어링, SSO). Pro 2K·Pro 10K(월 $280/$680)는 지원 종료.</dd>
+            <dt>자체 계산</dt><dd>10 GB·1,000만 명령: 1,000만÷10만 × $0.20 = $20 + 10 × $0.25 = $2.50 → 월 $22.50(대역폭 200 GB 이내). 프라이머리 1개+읽기 리전 1개면 명령 $40. PAYG가 Fixed 10 GB($200)를 넘으려면 10 GB 저장 기준 월 약 7억 9,000만 명령(자체 계산).</dd>
+          </dl>
+          <p class="verdict"><strong>총평:</strong> 개발자에게는 기본 선택입니다. 셋 중 무료가 가장 크고 요청당 가격이 깔끔합니다. 10 GB·1,000만 명령이면 월 약 $22.50(자체 계산)이고, Fixed는 명령량이 아주 많을 때만 유리합니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Upstash</span>
+                <a class="cta" href="https://upstash.com/pricing/redis" data-tool="upstash" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Upstash">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="redis-cloud" aria-labelledby="card-redis-cloud-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--value">Free 30 MB · Essentials 월 $5부터 · Pro 시간당 $0.014(월 최소 $200)</span>
+          </div>
+          <h3 id="card-redis-cloud-title">Redis Cloud — 월 $5 진입과 월 $200 Pro 하한이 있는 공식 Redis</h3>
+          <p class="card-price">$0~$200+ <small>Free 30 MB · Essentials 시간당 $0.007(월 $5)부터 · Pro 시간당 $0.014부터, 월 최소 $200, 첫 $200 무료</small><span class="coupon">공식 요금 페이지: redis.io/pricing · 2026-12-30 22:10 KST 확인</span></p>
+          <dl class="specs">
+            <dt>Free 플랜</dt><dd>공유 클라우드 배포의 30 MB 단일 DB, 최선형 SLA·커뮤니티 지원; 문서 기준 연결 30개, 월 대역폭 5 GB, 초당 100 ops.</dd>
+            <dt>Essentials</dt><dd>시간당 $0.007, 월 $5 총액: 공유 배포, 250 MB~100 GB RAM·SSD 단일 DB, SAML SSO, RBAC, 전송·저장 암호화, 업타임 최대 99.99%, 기본 지원만; Redis Flex는 RAM 10%. 문서 상한: 250 MB 연결 256·대역폭 100 GB·초당 1,000 ops; 1 GB 1,024·200 GB·2,000 ops; 2.5 GB 2,500·400 GB·4,000 ops; 5 GB 5,000·800 GB·8,000 ops; 12 GB 10,000·2,000 GB·16,000 ops.</dd>
+            <dt>Pro</dt><dd>시간당 $0.014부터, 월 최소 $200, 첫 $200 무료: 전용 클라우드 배포, RAM 무제한, 다중 DB, 액티브-액티브 멀티리전, 프라이빗 연결, 업타임 최대 99.999%, Redis Data Integration; 온디맨드 또는 마켓플레이스 연간, 데이터 전송은 사용량 기반.</dd>
+            <dt>한도</dt><dd>Essentials는 구독당 단일 DB이고 대역폭은 플랜 내 DB가 공유; 처리량은 1 KiB 요청 기준; 온디맨드 시간 과금.</dd>
+            <dt>자체 계산</dt><dd>$0.007×730시간 = $5.11/월(페이지에는 월 $5 총액으로 표시); $0.014×730 = $10.22지만 Pro는 월 최소 $200 청구. Essentials 10 GB의 월 가격은 요금 페이지에 미공개.</dd>
+          </dl>
+          <p class="verdict"><strong>총평:</strong> 공식 Redis 클라우드로 30 MB 무료와 작은 공유 캐시용 월 $5 Essentials가 있습니다. 전용 인프라가 필요하면 Pro의 월 최소 $200이 결정을 좌우합니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Redis Cloud</span>
+                <a class="cta" href="https://redis.io/pricing/" data-tool="redis-cloud" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Redis Cloud">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="momento" aria-labelledby="card-momento-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--best">Flex 시간당 GiB $0.018 Standard · $0.027 Performance · 무료 없음 · 지원 월 $500부터</span>
+          </div>
+          <h3 id="card-momento-title">Momento — 이제 전용 Valkey, 서버리스 요청당 플랜은 없음</h3>
+          <p class="card-price">$0.018~$0.027 <small>시간당 GiB(us-east-1): Flex Standard $0.018, Performance $0.027 · 월 GB 약 $13 · 전송 200 GiB 포함 후 GiB당 $0.05</small><span class="coupon">공식 요금 페이지: gomomento.com/products/cache 및 gomomento.com/pricing · 2026-12-30 22:10 KST 확인</span></p>
+          <dl class="specs">
+            <dt>지금 파는 것</dt><dd>요금 페이지(gomomento.com/pricing)는 토큰당 AI 추론 모델을 앞세웁니다. Momento Cache는 완전 관리형 전용 Valkey 서비스이고 이용은 신청제입니다.</dd>
+            <dt>Flex 용량</dt><dd>물리 Valkey 저장 기준 시간당 GiB $0.018(Standard)·$0.027(Performance), us-east-1(리전별 상이). FAQ에 Flex는 월 GB당 $13부터이며 3 GiB 풀에 샤드당 복제본 2개면 시간당 9 GiB를 써서 시간당 $0.243, Performance 30일 월 $174.96이라 적혀 있습니다.</dd>
+            <dt>Cluster 용량</dt><dd>온디맨드 노드는 클라우드 정가 +25%: 예 t4g.micro 시간당 $0.0105(2 vCPU, 0.50 GiB), m6g.medium $0.0482(3.09 GiB), r7g.large $0.1339(13.07 GiB), m8g.2xlarge $0.4488(29.68 GiB), r8g.16xlarge $4.7128(504.52 GiB). 프라이머리 샤드 1개·복제본 0개인 t4g.micro 1대는 30일 월 $7.56.</dd>
+            <dt>전송·지원</dt><dd>입·출력 월 200 GiB 포함 후 GiB당 $0.05. Valkey 지원 플랜: Production 월 $500 또는 지출의 10%(최소 3개월, 99.9% SLA, 이메일, 영업일 1일), Enterprise 월 $5,000 또는 지출의 15%(최소 1년, 99.99% SLA, Slack·전화, S1 1시간), Rapid Response 애드온.</dd>
+            <dt>자체 계산</dt><dd>Flex Standard 10 GiB = 10 × $0.018 × 730시간 = 월 $131.40(GB당 $13 기준 약 $130). Production 지원 플랜($500/월)을 더하면 최소 월 $631.40(자체 계산). 무료 플랜은 없습니다.</dd>
+          </dl>
+          <p class="verdict"><strong>총평:</strong> Momento는 AI 추론을 옆에 둔 전용 Valkey 플랫폼이지 예전의 요청당 서버리스 캐시가 아닙니다. 지원 플랜이 필요한 전용 용량이라면 선택지지만, 서버리스 캐시 비교라면 Upstash 아니면 Redis Cloud Essentials입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Momento</span>
+                <a class="cta" href="https://www.gomomento.com/products/cache/" data-tool="momento" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Momento">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 공개되지 않은 가격은 무엇이고, 왜 표에서 뺐을까?</h2>
+      <p class="section-lead">공식 요금 페이지에 있지만 공개 가격·수치가 없는 항목이라 위 비교에서 제외했습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">공식 페이지가 공개하지 않는 가격과 수치</p>
+          <ul class="plain">
+              <li><strong>Redis Cloud Essentials 250 MB 초과 등급 가격</strong> — 요금 페이지에는 ‘시간당 $0.007부터, 총 월 $5’만 있고 1 GB·2.5 GB·5 GB·12 GB·Redis Flex 등급 월 가격은 공식 페이지에 미공개(문서에는 연결·대역폭·처리량 한도만 있음).</li>
+              <li><strong>Redis Cloud Pro 내부 요율·Enterprise</strong> — Pro는 ‘시간당 $0.014부터, 월 최소 $200, 첫 $200 무료’만 있고 $200 안의 실제 GB·컴퓨트 요율은 미공개입니다.</li>
+              <li><strong>Upstash Enterprise 가격</strong> — 별도 견적; 지원 종료된 Pro 2K·Pro 10K(월 $280/$680)는 더 이상 제공되지 않습니다.</li>
+              <li><strong>Momento 서버리스 요청당 가격</strong> — 요청당 캐시 플랜과 무료 플랜이 더 이상 공개되지 않으며 요금 페이지는 AI 추론 요금과 Valkey 지원 플랜뿐입니다.</li>
+              <li><strong>Momento 리전별 가격</strong> — 페이지는 us-east-1 기준이며 리전별로 다를 수 있다고만 하고 다른 리전 가격은 미공개입니다.</li>
+              <li><strong>Momento Cache 무료 체험</strong> — 무료 플랜이 없고 이용 신청제이며 체험 조건은 공개되지 않았습니다.</li>
+          </ul>
+          <p>이 항목들은 위 합계에 넣지 않았습니다. 표의 ‘미공개’는 확인 시점 공식 페이지에 금액이 없었다는 뜻입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 요금 페이지에서 무엇을 확인했고, 무엇은 확인하지 못했을까?</h2>
+      <p class="section-lead">이 가이드의 숫자가 무엇에 기대고 있는지, 확인하지 못한 것, 구매 전에 바뀔 수 있는 것을 정리했습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인한 것 · 확인하지 못한 것 · 2026-12-30 22:10 KST(2026-12-30 13:10 UTC) 확인</p>
+        <p class="tldr-answer">
+ 2026-12-30 HTTP로 Upstash·Redis·Momento 공식 요금 페이지와 Redis Cloud Essentials 문서, Momento Valkey 지원 플랜 페이지를 직접 읽었습니다. 어떤 플랜도 구매·실측하지 않았습니다. 
+        </p>
+        <ul class="tldr-points">
+          <li><strong>확인 시점·방법</strong> — 2026-12-30 21:55~22:10 KST(12:55~13:10 UTC); upstash.com/pricing/redis, redis.io/pricing, Redis Cloud Essentials 문서, gomomento.com/pricing, gomomento.com/products/cache, gomomento.com/pricing/valkey-support-plans를 직접 받아 읽었습니다.</li>
+          <li><strong>확인한 사실</strong> — Upstash Free/Pay as you go/Fixed 가격·한도, Prod Pack 월 $200; Redis Cloud Free 30 MB, Essentials 시간당 $0.007(월 $5), Pro 시간당 $0.014·월 최소 $200; Momento Flex 시간당 GiB $0.018/$0.027, 전송 200 GiB 포함, 지원 플랜 월 $500/$5,000.</li>
+          <li><strong>미확인</strong> — Redis Cloud 250 MB 초과 등급 가격, Redis Cloud Pro 내부 요율, Upstash Enterprise, Momento us-east-1 외 리전 가격, Momento 무료 체험·서버리스 요청당 플랜은 미공개입니다.</li>
+          <li><strong>바뀔 수 있는 것</strong> — Upstash는 대역폭 가격이 클라우드 사업자 트래픽 요금에 따라 바뀔 수 있다고 밝히고, Redis·Momento는 온디맨드 시간 요율이며, Momento는 가격이 us-east-1 기준이라고 적습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 관리형 캐시를 계약하기 전에 무엇을 확인해야 할까?</h2>
+      <p class="section-lead">2027년 계약 전에 명령당 요금·복제본 저장·최소 요금에서 흔히 놓치는 함정을 막는 다섯 가지 확인입니다.</p>
+      <ol class="steps">
+        <li><strong>트래픽을 사업자의 단위로 바꾸세요.</strong> Upstash는 10만 명령당 $0.20 — 1,000만 명령이면 $20 — 에 저장 GB당 $0.25가 붙습니다. Redis Cloud Essentials는 월 $5부터, Momento는 시간당 GiB $0.018~$0.027로 월 GB당 약 $13입니다.</li>
+        <li><strong>복제본과 리전을 세세요.</strong> Upstash 저장은 모든 복제본·리전에 과금되고 글로벌 쓰기는 읽기 리전마다 명령으로 계산됩니다. Redis Cloud Essentials DB 크기는 복제를 포함하고, Momento 예시는 3 GiB에 복제본 2개면 시간당 9 GiB입니다.</li>
+        <li><strong>최소 요금이 있는지 보세요.</strong> Upstash Pay as you go는 최소 요금이 없고, Redis Cloud Pro는 월 최소 $200, Momento 지원 플랜은 월 $500(Production)·$5,000(Enterprise)부터입니다.</li>
+        <li><strong>처리량·대역폭 상한을 보세요.</strong> Redis Cloud Free는 초당 100 ops·월 5 GB, Essentials 250 MB는 초당 1,000 ops·100 GB, Upstash Free는 초당 10,000 명령·10 GB, Fixed는 대역폭 50 GB~20 TB 포함입니다.</li>
+        <li><strong>필요한 SLA 기능을 확인하세요.</strong> Upstash Prod Pack(SLA, 멀티존 HA, SOC 2, 저장 암호화)은 DB당 월 +$200, Redis Cloud Pro는 99.999% 업타임, Momento Enterprise 지원은 Slack·전화와 99.99%입니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문 (FAQ)</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 작성했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>2027년 Upstash 요금은 얼마인가요?</span></h3>
+          <p>Upstash Free는 $0으로 데이터 250 MB, 월 명령 50만 건, 대역폭 10 GB, DB 1개입니다. Pay as you go는 10만 명령당 $0.20에 모든 복제본 저장 GB당 $0.25이고 대역폭은 월 200 GB까지 무료 후 GB당 $0.03입니다. Fixed는 250 MB 월 $10~500 GB 월 $1,500에 명령 무제한이고 Prod Pack은 DB당 월 $200이 추가됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Redis Cloud 요금은 얼마인가요?</span></h3>
+          <p>Redis Cloud Free는 30 MB 단일 DB(연결 30개, 대역폭 5 GB, 초당 100 ops)가 $0입니다. Essentials는 시간당 $0.007, 월 $5 총액부터이고 공유 단일 DB 250 MB~100 GB, 업타임 최대 99.99%입니다. Pro는 시간당 $0.014부터 월 최소 $200(첫 $200 무료)이며 전용 인프라, RAM 무제한, 다중 DB입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Momento의 서버리스 캐시 요금은 어떻게 됐나요?</span></h3>
+          <p>Momento 요금 페이지는 이제 토큰당 AI 추론 모델 요금을 앞세우고, Momento Cache는 완전 관리형 전용 Valkey로 시간당 GiB $0.018(Standard)·$0.027(Performance, us-east-1), 월 GB당 약 $13에 전송 200 GiB 포함 후 GiB당 $0.05입니다. 무료 플랜이나 요청당 캐시 플랜은 공개되지 않았고 이용은 신청제입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Upstash는 정말 무료인가요?</span></h3>
+          <p>Free 플랜은 250 MB, 월 명령 50만 건, 대역폭 10 GB, DB 1개로 $0입니다. 다만 Upstash FAQ에 Pay as you go로 업그레이드하면 첫 250 MB·50만 명령 무료가 사라져 첫 명령·첫 바이트부터 과금된다고 적혀 있습니다. Pay as you go 대역폭은 월 200 GB까지만 무료입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>캐시 10 GB·월 명령 1,000만 건이면 어디가 가장 싼가요?</span></h3>
+          <p>Upstash Pay as you go는 명령 $20 + 저장 $2.50으로 월 약 $22.50(자체 계산)입니다. Upstash Fixed 10 GB는 월 $200에 명령 무제한이라 훨씬 큰 명령량(월 약 7억 9,000만 건, 자체 계산)에서만 유리합니다. Momento Flex Standard 10 GiB는 월 약 $131(자체 계산)에 지원 플랜이 별도입니다. Redis Cloud Essentials의 10 GB 등급 가격은 요금 페이지에 없어 직접 비교할 수 없습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Redis Cloud Pro에 정말 월 $200 최소 요금이 있나요?</span></h3>
+          <p>있습니다. Redis 요금 페이지는 Pro를 ‘시간당 $0.014부터, 월 최소 $200, 첫 $200 무료’로 안내하며 전용 클라우드 배포, RAM 무제한, 다중 DB를 포함합니다. 계량 사용료가 더 낮아도 최소 요금이 적용됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Upstash Prod Pack에는 무엇이 포함되나요?</span></h3>
+          <p>Prod Pack은 유료 플랜에 DB당 월 +$200으로 업타임 SLA, 멀티존 고가용성, 저장 암호화, SOC 2 Type 2 보고서, Prometheus·Grafana·Datadog 모니터링, 콘솔 Insights를 제공합니다. 멀티존 HA는 쓰기 명령을 추가 존에 복제하지만 Pay as you go의 명령 수는 바뀌지 않고 대역폭만 늘어납니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>무료로 써볼 수 있나요?</span></h3>
+          <p>Upstash는 상시 무료 플랜(250 MB, 월 명령 50만 건)이 있고, 가입 없이 upstash.com/start-redis에 POST로 무료 DB를 받을 수도 있습니다(3일 내 계정으로 옮기지 않으면 삭제). Redis Cloud는 상시 30 MB 무료 플랜이 있습니다. Momento는 무료 플랜을 공개하지 않으며 Momento Cache 이용은 신청제입니다.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">이 가이드에서 읽은 모든 공식 페이지, 2026-12-30 22:10 KST(13:10 UTC) 확인. 가격과 조건은 바뀔 수 있습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Upstash</span></h3>
+          <p>요금 페이지: <a href="https://upstash.com/pricing/redis" rel="noopener">https://upstash.com/pricing/redis</a> (Free/Pay as you go/Fixed 표, 명령·저장·대역폭, Prod Pack, Enterprise; 무료 플랜·예산 상한 FAQ; 2026-12-30 22:10 KST 확인)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Redis Cloud</span></h3>
+          <p>요금 페이지: <a href="https://redis.io/pricing/" rel="noopener">https://redis.io/pricing/</a> (Free, Essentials 시간당 $0.007·월 $5, Pro 시간당 $0.014·월 최소 $200)와 Essentials 문서: <a href="https://redis.io/docs/latest/operate/rc/subscriptions/view-essentials-subscription/essentials-plan-details/" rel="noopener">redis.io/docs/latest/operate/rc/subscriptions/view-essentials-subscription/essentials-plan-details/</a> (크기별 연결·대역폭·처리량; 2026-12-30 22:10 KST 확인)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Momento</span></h3>
+          <p>요금 페이지: <a href="https://www.gomomento.com/pricing/" rel="noopener">https://www.gomomento.com/pricing/</a> (현재 AI 추론 모델 요금), Momento Cache 페이지: <a href="https://www.gomomento.com/products/cache/" rel="noopener">https://www.gomomento.com/products/cache/</a> (Flex 시간당 GiB $0.018/$0.027, Cluster 노드, 전송, FAQ 예시), Valkey 지원 플랜: <a href="https://www.gomomento.com/pricing/valkey-support-plans/" rel="noopener">https://www.gomomento.com/pricing/valkey-support-plans/</a> (월 $500/$5,000; 2026-12-30 22:10 KST 확인)</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 각 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+명령당 요율·저장 GB당 가격·GiB-시간 요율·포함 전송량·최소 요금·지원 플랜 요금은 <time datetime="2026-12-30">2026-12-30</time> 22:10 KST(13:10 UTC)에 Upstash, Redis, Momento 공식 페이지에 표시된 USD 세전 값이며 언제든 바뀔 수 있습니다. ‘자체 계산’ 수치는 단순 계산을 반올림한 것입니다. ‘미공개’ 항목은 확인 시점 공식 페이지에 없었고, 어떤 플랜도 구매·실측하지 않았습니다. 제휴 링크 없음: 모든 외부 링크는 공식 페이지로 바로 연결됩니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="about.html">소개</a> · <a href="methodology.html">조사 방법</a> · <a href="terms.html">이용약관</a> · <a href="media-kit.html">미디어 키트</a> · <a href="./">전체 비교 가이드</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

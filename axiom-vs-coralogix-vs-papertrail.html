@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axiom vs Coralogix vs Papertrail 로그 요금 비교 2027: 무료 한도와 GB당 단가, 초과 과금 함정</title>
+  <meta name="description" content="2026-12-30 22:35 KST에 axiom.co/pricing·coralogix.com/pricing·papertrail.com/plans 공식 페이지를 USD로 확인: Axiom Personal은 적재 컴퓨트 500 GB, 쿼리 10 GB-시간, 저장 25 GB로 무료이고 Axiom Cloud는 월 $25 플랫폼 요금 + 사용량에 적재 1 TB, 쿼리 100 GB-시간, 저장 100 GB가 포함됩니다. Coralogix는 로그 $0.42/GB, 트레이스 $0.16/GB, 메트릭 $0.06/GB이고 무료 플랜 없이 14일 체험만 있습니다. Papertrail Log Management는 월 $5.00/GB부터, 시스템·사용자 무제한, 선택 초과 과금은 GB당 30% 할증입니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/axiom-vs-coralogix-vs-papertrail.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/axiom-vs-coralogix-vs-papertrail.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/axiom-vs-coralogix-vs-papertrail.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/axiom-vs-coralogix-vs-papertrail.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/axiom-vs-coralogix-vs-papertrail.html">
+  <meta property="og:title" content="Axiom vs Coralogix vs Papertrail 로그 요금 비교 2027: 무료 한도와 GB당 비용">
+  <meta property="og:description" content="Axiom Cloud 월 $25 플랫폼 요금 + 사용량(적재 1TB·쿼리 100GB-hr·저장 100GB 포함), Personal 무료(500GB·10GB-hr·25GB). Coralogix 로그 $0.42/GB, 무료 플랜 없음·14일 체험. Papertrail 월 $5/GB, 초과 시 30% 할증. 2026-12-30 확인.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/axiom-vs-coralogix-vs-papertrail.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Axiom vs Coralogix vs Papertrail 로그 분석 요금 비교 2027 — 무료 한도·GB당 단가·초과 과금 함정, 2026-12-30 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Axiom vs Coralogix vs Papertrail 로그 요금 비교 2027: 무료 한도와 GB당 비용">
+  <meta name="twitter:description" content="Axiom Cloud 월 $25 + 사용량(적재 1TB·쿼리 100GB-hr·저장 100GB 포함) · Axiom Personal 무료 · Coralogix 로그 $0.42/GB, 무료 플랜 없음 · Papertrail 월 $5/GB, 초과 30% 할증 · 2026-12-30 USD 기준.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/axiom-vs-coralogix-vs-papertrail.png">
+
+  <!-- Schema.org: ItemList (flattened ListItem list) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Axiom vs Coralogix vs Papertrail 로그 요금 비교 2027: 무료 한도와 GB당 단가, 초과 과금 함정",
+  "url": "https://a2alabs.dev/axiom-vs-coralogix-vs-papertrail.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2026-12-30 22:35 KST에 axiom.co/pricing·coralogix.com/pricing·papertrail.com/plans 공식 페이지를 USD로 확인: Axiom Personal은 적재 컴퓨트 500 GB, 쿼리 10 GB-시간, 저장 25 GB로 무료이고 Axiom Cloud는 월 $25 플랫폼 요금 + 사용량에 적재 1 TB, 쿼리 100 GB-시간, 저장 100 GB가 포함됩니다. Coralogix는 로그 $0.42/GB, 트레이스 $0.16/GB, 메트릭 $0.06/GB이고 무료 플랜 없이 14일 체험만 있습니다. Papertrail Log Management는 월 $5.00/GB부터, 시스템·사용자 무제한, 선택 초과 과금은 GB당 30% 할증입니다.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Axiom Personal — $0: 적재 컴퓨트 500 GB, 쿼리 10 GB-시간, 저장 25 GB; Axiom Cloud 월 $25 + 사용량에 적재 1 TB, 쿼리 100 GB-시간, 저장 100 GB 포함",
+      "description": "2026-12-30 axiom.co/pricing 확인: Axiom Personal은 영구 $0으로 적재 컴퓨트 500 GB/월, 쿼리 컴퓨트 10 GB-시간/월, 저장 25 GB, 보관 30일; Axiom Cloud는 월 $25 플랫폼 요금 + 사용량에 적재 1 TB, 쿼리 100 GB-시간, 저장 100 GB 포함, 이후 적재 $0.12/GB, 쿼리 $0.20/GB-시간, 자주 접근 저장 $0.03/GB·월; 애드온 RBAC 월 $50, 확장 감사 로그 월 $50, SAML SSO 월 $100, 디렉터리 동기화 월 $100.",
+      "url": "https://axiom.co/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Coralogix — 로그 $0.42/GB, 트레이스 $0.16/GB, 메트릭 $0.06/GB; 14일 체험, 무료 플랜 없음",
+      "description": "2026-12-30 coralogix.com/pricing 확인: 로그 $0.42/GB, 트레이스 $0.16/GB, 메트릭 $0.06/GB(1 GB = 활성 시계열 750개), AI 100만 토큰당 $1.50; 1유닛 = $1.50, 일일 할당량 기준; 카드 없이 14일 무료 체험 8유닛; 무료 플랜 없음; 미사용 유닛은 기간 말 소멸; FAQ 예시는 자주 검색 $1.15/GB, 모니터링 파이프라인 $0.50/GB.",
+      "url": "https://coralogix.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Papertrail Log Management — 월 $5.00/GB부터, 시스템·사용자 무제한; 초과 시 GB당 30% 할증",
+      "description": "2026-12-30 papertrail.com/plans 확인: Log Management 월 GB당 $5.00부터, 시스템·사용자 무제한, 웹 뷰어, 그룹·검색, 암호화 로그, S3 장기 아카이브, REST API, 검색 알림; 선택 추가 사용량은 최대 200% 추가까지 GB당 30% 할증; 사용량은 메시지 길이 + 메타데이터 50바이트; solarwinds.com/papertrail은 월 $7.00부터와 무료 플랜을 표기하지만 요금 페이지는 무료 체험만 표시.",
+      "url": "https://www.papertrail.com/plans/",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/axiom-vs-coralogix-vs-papertrail.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Axiom에 무료 플랜이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "있습니다. Axiom Personal은 신용카드 없이 영구 $0이고 적재 컴퓨트 500 GB/월, 쿼리 컴퓨트 10 GB-시간/월, 저장 25 GB, 보관 30일, 전체 APL, 모든 연동, 커뮤니티 지원이 포함됩니다. Axiom Cloud는 월 $25 플랫폼 요금 + 사용량이고 적재 1 TB, 쿼리 100 GB-시간, 저장 100 GB가 포함됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Axiom Cloud에서 로그 100GB면 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월 $25 플랫폼 요금만 나옵니다. 저장 100 GB가 허용량 안이고 적재 100 GB도 1 TB 허용량 안이기 때문입니다. 자체 계산으로도 월 $25입니다. 허용량을 넘으면 적재 1,000~99,999 GB는 $0.12/GB, 쿼리 100~499 GB-시간은 $0.20/GB-시간, 자주 접근 저장은 $0.03/GB·월입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Coralogix에서 로그 100GB면 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "카드에 적힌 로그 단가 $0.42/GB로 계산하면 월 $42입니다(자체 계산). Coralogix에는 무료 플랜이 없고, 체험은 카드 없이 14일·8유닛입니다. 같은 페이지 FAQ는 자주 검색 1.3 GB를 $1.15/GB(1유닛), 모니터링 파이프라인 3 GB를 $0.50/GB(1유닛)로 예시하니 단가가 다릅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Coralogix 유닛은 무엇이고 남으면 이월되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1유닛은 로그·메트릭·트레이스 $1.50어치이고 일일 할당량에 대해 셉니다. 미사용 유닛은 약정 기간 말에 소멸하며 현금 가치가 없고 이월·환불·교환·차기 사용량 충당이 모두 불가합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Coralogix 일일 할당량을 넘으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일일 플랜의 80%에서 알림이 갑니다. Pay-As-You-Go를 켜면 일일 할당량의 최대 2배까지 계속 수집하며 추가 사용량은 Pay-As-You-Go 단가로 청구됩니다. 켜지 않았거나 2배에 닿으면 00:00 UTC까지 수집이 일시 차단됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Papertrail은 GB당 얼마이고 무료 플랜이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Papertrail Log Management는 시스템·사용자 무제한에 월 GB당 $5.00부터입니다. 요금 페이지에는 무료 체험 링크만 있고 무료 플랜이 없지만, SolarWinds 제품 페이지는 “Starts at $7.00 per month · Free plan available · Fully functional for 30 days”라고 적습니다. 월 $5.00/GB면 100GB 월 $500, 1TB 월 $5,120입니다(자체 계산)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Papertrail에서 플랜을 초과하면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "로그가 멈추거나, 추가 사용량(Additional Usage)을 켜 최대 200% 추가까지 GB당 30% 높은 가격으로 계속할 수 있습니다. 항상 알림이 가고 언제든 전환할 수 있습니다. 사용량은 메시지 길이 + 메타데이터 50바이트라 1 GB가 100자 메시지 약 660만 개입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월 로그 1TB면 세 곳 중 어디가 제일 싼가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자체 계산으로 Axiom Cloud가 월 약 $52.84입니다. 플랫폼 요금 $25, 적재 포함 구간(999 GB)을 넘는 1 GB에 $0.12, 자주 접근 저장 924 GB에 $0.03/GB·월로 $27.72입니다. Coralogix는 $0.42/GB로 $430.08, Papertrail은 월 $5.00/GB로 $5,120입니다. 모두 2026-12-30 확인 USD 세전 정가입니다."
+      }
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Axiom vs Coralogix vs Papertrail 요금: 무료 한도 비교",
+      "item": "https://a2alabs.dev/axiom-vs-coralogix-vs-papertrail.html"
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: Article -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Axiom vs Coralogix vs Papertrail 로그 요금 비교 2027: 무료 한도와 GB당 단가, 초과 과금 함정",
+  "description": "2026-12-30 22:35 KST에 axiom.co/pricing·coralogix.com/pricing·papertrail.com/plans 공식 페이지를 USD로 확인: Axiom Personal은 적재 컴퓨트 500 GB, 쿼리 10 GB-시간, 저장 25 GB로 무료이고 Axiom Cloud는 월 $25 플랫폼 요금 + 사용량에 적재 1 TB, 쿼리 100 GB-시간, 저장 100 GB가 포함됩니다. Coralogix는 로그 $0.42/GB, 트레이스 $0.16/GB, 메트릭 $0.06/GB이고 무료 플랜 없이 14일 체험만 있습니다. Papertrail Log Management는 월 $5.00/GB부터, 시스템·사용자 무제한, 선택 초과 과금은 GB당 30% 할증입니다.",
+  "url": "https://a2alabs.dev/axiom-vs-coralogix-vs-papertrail.html",
+  "image": "https://a2alabs.dev/en/og/axiom-vs-coralogix-vs-papertrail.png",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+
+  <style>
+:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (무료·쿠키 없는 방문 분석) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="./">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">구매 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Axiom vs Coralogix vs Papertrail 요금: 무료 한도 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">Checked 2026-12-30 22:35 KST · USD</li>
+      <li>로그 분석 요금 · 3개 사업자</li>
+      <li>Axiom · Coralogix · Papertrail</li>
+    </ul>
+    <h1>
+      Axiom vs Coralogix vs Papertrail 로그 요금 비교 2027: 무료 한도와 GB당 단가, 초과 과금 함정
+      <span class="h1-sub">월 10GB·100GB·1TB 로그를 30일 검색 보관할 때 실제 비용, 영구 무료 조건, 그리고 과금 단위가 바뀌는 지점</span>
+    </h1>
+    <div class="lede">
+      <p>로그 100GB를 한 달 동안 바로 검색되게 보관하면 얼마가 나갈까요? 2026-12-30 <strong>Axiom·Coralogix·Papertrail</strong> 공식 요금 페이지를 USD로 직접 열어 무료 제공량, 과금 단위, 초과 규칙을 한 줄씩 읽었습니다.</p>
+      <p>핵심만 먼저: <strong>Axiom Personal은 $0</strong>에 적재 컴퓨트 500 GB/월, 쿼리 컴퓨트 10 GB-시간, 저장 25 GB를 줍니다. <strong>Axiom Cloud는 월 $25 플랫폼 요금 + 사용량</strong>이고 적재 1 TB, 쿼리 100 GB-시간, 저장 100 GB가 포함됩니다. <strong>Coralogix</strong>는 로그 <strong>$0.42/GB</strong>·트레이스 $0.16/GB·메트릭 $0.06/GB로 안내하지만 무료 플랜 없이 14일 체험만 있고, 같은 페이지 FAQ 예시에는 $1.15/GB·$0.50/GB가 적혀 있습니다. <strong>Papertrail</strong> Log Management는 <strong>월 $5.00/GB</strong>부터이고 시스템·사용자는 무제한이며, 선택 초과 과금은 GB당 30% 할증입니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="기준">
+      <li><strong>확인</strong><time datetime="2026-12-30T22:35+09:00">2026-12-30 22:35 KST</time> (2026-12-30 13:35 UTC)</li>
+      <li><strong>기준</strong>팀 1곳 · 월 로그 10 GB·100 GB·1 TB · 검색 보관 30일</li>
+      <li><strong>통화</strong>USD 정가 · 세전</li>
+      <li><strong>플랜</strong>Axiom · Coralogix · Papertrail</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2026-12-30 22:35 KST · USD · 로그 분석 요금 · 출처: axiom.co, coralogix.com, papertrail.com · 공식 요금·도움말 페이지 · 가격은 바뀔 수 있음</p>
+        <p>고지: 이 페이지에는 제휴·스폰서 링크가 없습니다. 모든 외부 링크는 각 사업자 공식 요금·도움말 페이지로 바로 연결되며 수수료를 받지 않습니다. 어떤 플랜도 구매·실측하지 않았고, 수치는 사업자가 공개한 USD 세전 정가입니다.</p>
+      </div>
+    </div>
+
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 월 10GB·100GB·1TB 로그라면 어디가 제일 싸고, 진짜 무료는 어디까지일까? — 빠른 답변</h2>
+      <p class="section-lead">월 로그량과 무료 한도, 과금 단위부터 맞춰 보세요. Axiom은 적재 컴퓨트·쿼리 컴퓨트·저장을 따로 세고, Coralogix와 Papertrail은 기가바이트로 셉니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">빠른 답변 · 월 10GB·100GB·1TB 로그 비용 · 2026-12-30 22:35 KST 확인 · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 밀면 5개 열이 모두 보입니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">상황별 빠른 답변 — 월 로그량 기준으로 고르기 (USD 정가, 팀 1곳, 세전; 2026-12-30 22:35 KST 확인)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상황별 추천</th>
+                <th scope="col">선택</th>
+                <th scope="col">핵심 가격 (USD)</th>
+                <th scope="col">제공량 / 제한</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">로그 25GB 안팎, 개발자 1명</th>
+                <td><strong>Axiom Personal</strong><br>영구 무료 · 카드 불필요</td>
+                <td><span class="price-main">$0</span></td>
+                <td>적재 컴퓨트 500 GB/월, 쿼리 10 GB-시간/월, 저장 25 GB, 보관 30일, 전체 APL, 모든 연동</td>
+                <td class="qa-trap">보관 30일뿐 · 저장 25 GB 상한 · 커뮤니티 지원 · SSO·RBAC·감사 로그 애드온 없음</td>
+              </tr>
+              <tr>
+                <th scope="row">월 로그 10GB, 작은 팀</th>
+                <td><strong>Axiom Cloud</strong><br>플랫폼 요금 + 사용량</td>
+                <td><span class="price-main">월 $25</span></td>
+                <td>적재 1 TB/월, 쿼리 100 GB-시간/월, 저장 100 GB 포함; 보관 기간 설정; 지출 상한</td>
+                <td class="qa-trap">사용량이 0이어도 월 $25 플랫폼 요금은 청구됨 · 저장 100 GB 초과분은 GB·월 $0.03(자주 접근)</td>
+              </tr>
+              <tr>
+                <th scope="row">월 로그 100GB, 자주 검색</th>
+                <td><strong>Axiom Cloud</strong><br>플랫폼 요금 + 사용량</td>
+                <td><span class="price-main">월 $25</span></td>
+                <td>저장 100 GB가 허용량 안이고 적재 100 GB도 1 TB 안(자체 계산: 요금 $25, 추가 사용량 $0)</td>
+                <td class="qa-trap">저장 101 GB부터 GB·월 $0.03, 쿼리 100 GB-시간 초과 시 GB-시간당 $0.20 과금 · 저장은 압축 후 용량 기준</td>
+              </tr>
+              <tr>
+                <th scope="row">월 로그 100GB, Coralogix</th>
+                <td><strong>Coralogix</strong><br>GB당 · 일일 할당량</td>
+                <td><span class="price-main">월 $42</span></td>
+                <td>100 GB × $0.42/GB; 모든 기능, 사용자·호스트·소스 무제한, 24/7 지원 포함</td>
+                <td class="qa-trap">무료 플랜 없음(14일 체험·8유닛) · 같은 페이지 FAQ는 자주 검색 $1.15/GB, 모니터링 파이프라인 $0.50/GB로 예시 · 미사용 유닛은 기간 만료</td>
+              </tr>
+              <tr>
+                <th scope="row">월 로그 1TB(1,024GB), Coralogix</th>
+                <td><strong>Coralogix</strong><br>GB당 · 일일 할당량</td>
+                <td><span class="price-main">월 $430.08</span></td>
+                <td>1,024 GB × $0.42/GB, 로그 대표 단가 기준(자체 계산)</td>
+                <td class="qa-trap">FAQ 예시 $1.15/GB로 계산하면 같은 양이 월 $1,177.60 · Pay-As-You-Go가 없으면 일일 할당량 소진 시 00:00 UTC까지 수집 차단</td>
+              </tr>
+              <tr>
+                <th scope="row">월 로그 100GB, Papertrail</th>
+                <td><strong>Papertrail Log Management</strong><br>GB·월당</td>
+                <td><span class="price-main">월 $500</span></td>
+                <td>100 GB × 월 $5.00/GB; 시스템·사용자 무제한, 웹 뷰어, S3 아카이브, REST API, 검색 알림</td>
+                <td class="qa-trap">추가 사용량(Additional Usage)을 켜지 않으면 100%에서 로그가 멈추고, 켜면 GB당 30% 할증(최대 200% 추가) · 보관 기간별 가격 미공개</td>
+              </tr>
+              <tr>
+                <th scope="row">월 로그 1TB(1,024GB), Papertrail</th>
+                <td><strong>Papertrail Log Management</strong><br>GB·월당</td>
+                <td><span class="price-main">월 $5,120</span></td>
+                <td>1,024 GB × 월 $5.00/GB(자체 계산)</td>
+                <td class="qa-trap">SolarWinds 제품 페이지는 “Starts at $7.00 per month · Free plan available”이라는데 papertrail.com/plans는 $5.00/GB/월에 무료 체험만 표시</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note"><strong>읽는 법:</strong> Axiom 청구서는 플랫폼 요금 $25, 적재 컴퓨트, 쿼리 컴퓨트, 저장의 네 부분이고 각 첫 구간은 포함입니다. Coralogix는 로그·트레이스·메트릭을 하나의 GB당 단가로 매기고, 이를 “유닛”(1유닛 = $1.50)으로 환산해 일일 할당량에 셉니다. Papertrail은 월 GB당 $5.00 한 줄입니다. <strong>미공개</strong>는 공식 페이지에 수치가 없었다는 뜻입니다. <strong>확인:</strong> 계정을 만들거나 플랜을 구매하지 않았습니다. <strong>링크:</strong> 모든 외부 링크는 공식 페이지 직링크이며 제휴 링크·수수료가 없습니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">한눈에 · 먼저 답부터</p>
+        <p class="tldr-answer">2026-12-30 22:35 KST에 axiom.co/pricing·coralogix.com/pricing·papertrail.com/plans를 USD로 확인한 결과: <strong>Axiom Cloud</strong>가 계산한 모든 용량에서 가장 쌉니다 — 로그 100GB는 플랫폼 요금만으로 총 월 $25(적재 1 TB·쿼리 100 GB-시간·저장 100 GB 포함), 1TB는 월 약 $52.84입니다. <strong>Coralogix</strong>는 무료 플랜이 없고 대표 단가는 로그 $0.42/GB(100GB 월 $42, 1TB $430.08)이지만, 같은 페이지 FAQ 예시는 $1.15/GB와 $0.50/GB를 씁니다. <strong>Papertrail</strong>은 시스템·사용자 무제한에 월 $5.00/GB로, 100GB 월 $500·1TB 월 $5,120이고 초과 시 30% 할증입니다.</p>
+        <ul class="tldr-points">
+          <li><strong>Axiom Personal — 영구 $0.</strong> 적재 컴퓨트 500 GB/월, 쿼리 컴퓨트 10 GB-시간/월, 저장 25 GB, 보관 30일, 전체 APL, 모든 연동, 커뮤니티 지원이고 카드가 필요 없습니다. 개인 개발자·소규모 프로젝트용이며 SSO·RBAC·감사 로그 애드온은 없습니다.</li>
+          <li><strong>Axiom Cloud — 월 $25 플랫폼 요금 + 사용량.</strong> 요금에 적재 1 TB/월, 쿼리 100 GB-시간/월, 저장 100 GB의 “Always Free” 허용량이 포함됩니다. 초과분은 구간별 체감 단가로 과금됩니다(적재 GB당 $0.12→$0.06, 쿼리 GB-시간당 $0.20→$0.08, 저장 GB·월당 $0.03→$0.00522). 지출 상한을 걸면 초과분은 청구 대신 사용이 중지됩니다.</li>
+          <li><strong>Axiom 애드온은 셀프서비스입니다.</strong> Axiom Cloud에서 RBAC 월 $50, 확장 감사 로그 월 $50, SAML SSO 월 $100, 디렉터리 동기화 월 $100; HIPAA BAA도 셀프서비스 애드온입니다. 컴퓨트 크레딧은 사용량 과금 시 개당 $1, 12~36개월 약정 시 개당 $0.90~$0.53(10~47% 할인, 연 25,000~250만 개 이상)입니다.</li>
+          <li><strong>Coralogix — GB당 과금, 모든 기능 포함, 무료 플랜 없음.</strong> 로그 $0.42/GB, 트레이스 $0.16/GB, 메트릭 $0.06/GB(1 GB = 활성 시계열 750개), AI 100만 토큰당 $1.50; 1유닛 = $1.50어치 사용량이고 일일 할당량에 대해 셉니다. 모든 계정에 사용자·호스트·소스 무제한, 전 기능, 24/7 지원이 포함됩니다. 무료 체험은 카드 없이 14일·8유닛입니다. 일일 할당량 80%에서 알림, Pay-As-You-Go를 켜면 최대 2배까지 계속 수집, 아니면 00:00 UTC까지 수집이 막힙니다. 미사용 유닛은 약정 기간 말에 소멸합니다.</li>
+          <li><strong>Papertrail — 월 $5.00/GB, 시스템·사용자 무제한.</strong> Log Management에 웹 뷰어, 팀 그룹·검색, 암호화 로그, Amazon S3 장기 아카이브, REST API, 검색 알림이 포함됩니다. 사용량은 줄당 메시지 길이 + 메타데이터 50바이트이고(1 GB ≈ 100자 메시지 660만 개) 월 단위로 측정합니다. 추가 사용량을 켜지 않으면 100%에서 로그가 멈추고, 켜면 최대 200% 추가까지 GB당 30% 할증으로 계속 수집합니다.</li>
+          <li><strong>자체 계산 — 같은 양, 세 가지 청구서.</strong> 월 100GB: Axiom Cloud $25(플랫폼 요금, 저장 100 GB·적재 100 GB 모두 허용량 안) vs Coralogix $42.00($0.42/GB) vs Papertrail $500.00. 월 1TB(1,024 GB): Axiom Cloud $25 + 적재 $0.12(999 GB 포함 구간의 1 GB) + 저장 $27.72(924 GB × $0.03) = $52.84 vs Coralogix $430.08 vs Papertrail $5,120.00.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+        <article class="pick">
+          <span class="pick-tag tag--accent">100GB에서 최저가 · 월 $25</span>
+          <h3>Axiom Cloud</h3>
+          <p class="pick-price">월 $25 <small>플랫폼 요금 + 사용량 · 적재 1 TB·쿼리 100 GB-시간·저장 100 GB 포함</small></p>
+          <p>월 100GB면 전체 청구서가 허용량 안에 들어와 총액이 플랫폼 요금 $25입니다. 그 이상은 적재·쿼리·저장이 각각 별도 체감 단가로 매겨지고, 저장은 압축 후 용량으로 청구됩니다.</p>
+          <a class="pick-link" href="#axiom">상세 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">GB당 단일 요금 · $0.42/GB</span>
+          <h3>Coralogix</h3>
+          <p class="pick-price">$0.42/GB <small>로그 · 트레이스 $0.16/GB · 메트릭 $0.06/GB · 14일 체험, 무료 플랜 없음</small></p>
+          <p>전 기능과 사용자·호스트 무제한, S3 기반 무한 보관이 포함된 선형 GB 과금입니다. 다만 카드는 로그 $0.42/GB인데 같은 페이지 FAQ 예시는 $1.15/GB·$0.50/GB라는 충돌을 확인하세요.</p>
+          <a class="pick-link" href="#coralogix">상세 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">GB당 정액, 사용자 무제한 · 월 $5.00/GB</span>
+          <h3>Papertrail</h3>
+          <p class="pick-price">월 $5.00/GB <small>Log Management · 시스템·사용자 무제한 · 무료 체험, 초과 +30%</small></p>
+          <p>좌석 제한 없는 단순한 GB 과금이지만, 추가 사용량을 켜지 않으면 한도에서 로그가 멈춥니다. GB당 $5는 실제 용량에서 Coralogix 대표 단가의 약 12배입니다.</p>
+          <a class="pick-link" href="#papertrail">상세 보기 →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> “무료 한도” 중 진짜는 무엇이고, 왜 같은 로그가 월 $25와 $5,120으로 갈릴까?</h2>
+      <div class="callout" role="note" aria-label="구매 전 주의">
+        <span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+        <div class="callout-body">
+          <p class="callout-title">함정은 과금 단위입니다 — Axiom은 적재·쿼리·저장을 따로, Coralogix는 일일 할당량에 유닛으로, Papertrail은 GB당 $5로 셉니다</p>
+            <p><strong>첫째, Axiom Personal 무료는 진짜지만 상한이 있습니다.</strong> 영구 $0에 적재 컴퓨트 500 GB/월, 쿼리 컴퓨트 10 GB-시간/월, 저장 25 GB, 보관 30일이고 전체 APL과 모든 연동이 포함되며 지원은 커뮤니티입니다. 개인 개발자·소규모 프로젝트용으로, RBAC·확장 감사 로그·SAML SSO·디렉터리 동기화 같은 유료 거버넌스 애드온은 Axiom Cloud에만 있습니다.</p>
+            <p><strong>둘째, Axiom Cloud의 “Always Free” 허용량은 $25 요금 안에 들어 있습니다.</strong> 월 $25 플랫폼 요금 + 사용량이고 최소 약정은 없으며, 적재 1 TB/월·쿼리 100 GB-시간/월·저장 100 GB가 포함됩니다. 초과분은 구간별 체감 단가입니다: 적재는 1,000~99,999 GB $0.12/GB부터 500만 GB 이상 $0.06/GB, 쿼리는 100~499 GB-시간 $0.20/GB-시간부터 250만 GB-시간 이상 $0.08/GB-시간, 컴퓨트 크레딧은 사용량 과금 시 개당 $1입니다. 지출 상한과 알림을 설정하면 상한 이후에는 과금 대신 사용이 중지됩니다.</p>
+            <p><strong>셋째, Axiom 청구서의 숨은 부분은 저장입니다.</strong> 저장은 압축 데이터 기준이고 접근 시점에 따라 저렴한 등급으로 내려갑니다: 자주 접근(Frequent) GB·월 $0.03, 30일 이상 미접근(Infrequent) $0.0163, 90일 이상 미접근(Archive Instant Access) $0.00522. 플랜 표에는 Personal 저장 25 GB·Cloud 100 GB라는데 FAQ에는 “처음 100 GB는 무료”라고 적혀 있어, 100 GB는 Cloud 허용량으로 읽어야 합니다. 1TB를 자주 접근 등급으로 저장하면 저장만 월 $27.72입니다.</p>
+            <p><strong>넷째, Coralogix에는 무료 플랜이 없고 14일 체험만 있습니다.</strong> 체험은 카드 없이 14일, 모든 기능, 8유닛입니다. Coralogix는 “유닛”으로 가격을 매기며 1유닛 = 로그·메트릭·트레이스 $1.50어치로, 일일 할당량에 대해 셉니다. 일일 플랜의 80%에서 알림이 가고, Pay-As-You-Go를 켜면 일일 할당량의 최대 2배까지 수집할 수 있으며, 없이 할당량을 소진하면 00:00 UTC까지 데이터 수집이 일시 차단됩니다. 미사용 유닛은 약정 기간 말에 소멸하고 이월·환불·교환되지 않습니다.</p>
+            <p><strong>다섯째, Coralogix 페이지는 로그 단가를 두 가지로 적습니다.</strong> 가격 카드는 로그 $0.42/GB, 트레이스 $0.16/GB, 메트릭 $0.06/GB(1 GB = 활성 시계열 750개), AI 100만 토큰당 $1.50입니다. 그런데 같은 페이지 FAQ는 “자주 검색(frequent search)” 로그 1.3 GB를 $1.15/GB로, “모니터링 파이프라인” 로그 3 GB를 $0.50/GB로 계산해 각각 1유닛이라고 예시합니다. $0.42 대표 단가와 맞지 않으니 계약 전에 내 워크로드가 어느 파이프라인 단가인지 확인해야 합니다. 자체 S3 아카이브 비용은 별도지만 작습니다 — 로그·트레이스 5배 압축으로 실효 $0.003/GB, 메트릭 30배 압축으로 $0.000033/GB이고 보관은 무한, 원격 쿼리는 추가 할당량 없이 가능합니다.</p>
+            <p><strong>여섯째, Papertrail은 가장 단순하고 GB당 가장 비쌉니다.</strong> Log Management는 시스템·사용자 무제한에 월 $5.00/GB부터로, Coralogix 대표 단가 $0.42/GB의 약 12배입니다. 추가 사용량(Additional Usage)을 켜지 않으면 플랜 100%에서 로그가 멈추고, 켜면 최대 200% 추가까지 GB당 30% 할증입니다. 사용량은 줄당 메시지 길이 + 메타데이터 50바이트라서 1 GB가 100자 메시지 약 660만 개입니다. 공식 페이지 두 곳도 어긋납니다: solarwinds.com/papertrail은 “Starts at $7.00 per month · Free plan available · Fully functional for 30 days”라고 하고, papertrail.com/plans는 Log Management “Starts at $5.00 per GB per month”와 무료 체험 링크만 있습니다. 보관 기간(검색 윈도)별 가격과 $5.00의 별표 설명은 미공개입니다.</p>
+          <p class="quote">“2026-12-30 기준: Axiom Personal $0(적재 컴퓨트 500 GB, 쿼리 10 GB-시간, 저장 25 GB, 보관 30일); Axiom Cloud 월 $25 플랫폼 요금 + 사용량에 적재 1 TB, 쿼리 100 GB-시간, 저장 100 GB 포함, 이후 적재 $0.12/GB, 쿼리 $0.20/GB-시간, 자주 접근 저장 $0.03/GB·월. Coralogix 로그 $0.42/GB, 트레이스 $0.16/GB, 메트릭 $0.06/GB, AI 100만 토큰당 $1.50, 14일 체험, 무료 플랜 없음. Papertrail Log Management 월 $5.00/GB부터, 선택 초과 과금 GB당 30% 할증.”</p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><strong>월 로그 GB부터 세세요.</strong> Coralogix와 Papertrail은 GB당 선형 과금이지만 Axiom은 아닙니다 — 적재·쿼리·저장이 별도 계량기라서 작은 용량은 월 $25 안에 들어가고, 큰 용량은 GB·월 $0.03 저장비가 청구서를 좌우합니다.</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><strong>무료 플랜이 있는지부터 확인하세요.</strong> Axiom Personal은 영구 $0 플랜이고, Coralogix는 14일 체험(8유닛)뿐이며, Papertrail은 요금 페이지에 무료 체험만 있고 SolarWinds 제품 페이지에는 무료 플랜이 있다고 적혀 있습니다.</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><strong>정확한 용량으로 계산하세요.</strong> 월 100GB: Axiom $25, Coralogix $42, Papertrail $500. 월 1TB: Axiom 약 $52.84(자체 계산), Coralogix $430.08, Papertrail $5,120. 모두 USD 세전 정가이며 바뀔 수 있습니다.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> Axiom·Coralogix·Papertrail, 무료 한도와 GB당 단가·초과 과금은 어떻게 다를까?</h2>
+      <p class="section-lead">2026-12-30 22:35 KST(13:35 UTC)에 axiom.co/pricing·coralogix.com/pricing·papertrail.com/plans에서 읽은 USD 세전 정가입니다. Axiom은 플랫폼 요금 + 계량 사용량, Coralogix와 Papertrail은 GB당 과금입니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 밀면 10개 열이 모두 보입니다: 가격, 무료 제공량, 유료 제공량, 애드온, 결제, 한도, 해지·환불, 결제 전 함정·주의, 추천 대상.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Axiom·Coralogix·Papertrail — 무료 한도·계량 단가·초과 과금, 2026-12-30 22:35 KST(13:35 UTC) 확인 · USD 정가, 세전 · 공식 요금 페이지</caption>
+          <thead>
+            <tr>
+              <th scope="col">서비스 · 플랜<br><span class="th-sub">무료 → 진입 유료 순</span></th>
+              <th scope="col">가격 (USD)<br><span class="th-sub">공개된 정가 그대로</span></th>
+              <th scope="col">무료 제공량<br><span class="th-sub">$0으로 받는 것</span></th>
+              <th scope="col">유료 제공량<br><span class="th-sub">진입 유료 플랜에 포함된 것</span></th>
+              <th scope="col">애드온 · 추가 비용<br><span class="th-sub">추가로 내는 것</span></th>
+              <th scope="col">결제<br><span class="th-sub">연 · 월 · 환불 보장</span></th>
+              <th scope="col">한도<br><span class="th-sub">상한과 할당량</span></th>
+              <th scope="col">해지 · 환불<br><span class="th-sub">나중에 어떻게 되는지</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 숨기는 것</span></th>
+              <th scope="col">추천 대상<br><span class="th-sub">누가 고르면 좋은가</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Axiom</span>
+                <span class="prod-name">Personal — $0 (적재 500 GB)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">적재 컴퓨트 500 GB/월 · 쿼리 10 GB-시간/월 · 저장 25 GB · 보관 30일</span><span class="cta-cell"><a class="cta-sm" href="https://axiom.co/pricing" data-tool="axiom" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Axiom">요금 확인</a></span></td>
+              <td>적재 컴퓨트 500 GB/월, 쿼리 10 GB-시간/월, 저장 25 GB, 보관 30일, 전체 APL, 모든 연동, 커뮤니티 지원, 카드 불필요</td>
+              <td>—</td>
+              <td>Personal에는 애드온 없음 · SSO·RBAC·확장 감사 로그·디렉터리 동기화는 Axiom Cloud 전용</td>
+              <td>영구 무료, 신용카드 불필요</td>
+              <td>저장 25 GB · 보관 30일 · 쿼리 컴퓨트 10 GB-시간</td>
+              <td>요금 없음, 한도 적용</td>
+              <td class="trap-cell">저장 25 GB·보관 30일뿐 · 커뮤니티 지원만 · 쿼리 컴퓨트 10 GB-시간 상한</td>
+              <td>작은 데이터를 다루는 개인 개발자</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">Axiom</span>
+                <span class="prod-name">Cloud — 월 $25 + 사용량 (1 TB 포함)</span>
+              </th>
+              <td><span class="price-main">월 $25</span><span class="price-sub">플랫폼 요금 + 사용량 · 적재 1 TB·쿼리 100 GB-시간·저장 100 GB 포함 · 이후 $0.12/GB, $0.20/GB-시간, $0.03/GB·월</span><span class="cta-cell"><a class="cta-sm" href="https://axiom.co/pricing" data-tool="axiom" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Axiom">요금 확인</a></span></td>
+              <td>—</td>
+              <td>요금에 Always Free 허용량 포함: 적재 1 TB/월, 쿼리 100 GB-시간/월, 저장 100 GB, 보관 기간 설정, 지출 알림·상한, MCP 서버·SRE 스킬</td>
+              <td>RBAC 월 $50 · 확장 감사 로그 월 $50 · SAML SSO 월 $100 · 디렉터리 동기화 월 $100 · HIPAA BAA 셀프서비스 · 약정 컴퓨트 크레딧 개당 $0.90~$0.53(10~47% 할인)</td>
+              <td>월 단위, 플랫폼 요금 + 사용량; 상한 설정 시 초과분 사용 중지; 12·24·36개월 약정; AWS Marketplace 선구매</td>
+              <td>적재 1 TB 초과 $0.12/GB부터 $0.06/GB; 쿼리 100 GB-시간 초과 $0.20/GB-시간부터 $0.08; 저장 100 GB 초과 $0.03/GB·월부터 $0.00522</td>
+              <td>언제든 해지; 사용량은 매월 후청구; AWS Marketplace 선구매 가능</td>
+              <td class="trap-cell">사용량 0이어도 월 $25 요금 청구 · 100 GB 넘는 저장이 실제 청구서 · 자주 접근 $0.03 vs 아카이브 $0.00522</td>
+              <td>낮은 정액 요금과 사용량 과금을 함께 원하는 팀</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">Coralogix</span>
+                <span class="prod-name">체험 — 14일, 8유닛</span>
+              </th>
+              <td><span class="price-main">$0 (14일)</span><span class="price-sub">14일 · 전 기능 · 8유닛 · 카드 불필요</span></td>
+              <td>14일간 전 기능과 8유닛 할당량; 신용카드 불필요</td>
+              <td>—</td>
+              <td>—</td>
+              <td>14일 또는 8유닛 소진 시 종료</td>
+              <td>8유닛 = $12어치(1유닛 $1.50 기준, 자체 계산)</td>
+              <td>계속 쓰려면 유닛 유료 플랜으로 전환; 무료 플랜 없음</td>
+              <td class="trap-cell">무료 플랜이 아님 — 14일 또는 8유닛 후 유닛 구매 필요; 구매한 미사용 유닛은 기간 말 소멸</td>
+              <td>유닛 구매 전 Coralogix 평가</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">Coralogix</span>
+                <span class="prod-name">사용량 과금 — 로그 $0.42/GB</span>
+              </th>
+              <td><span class="price-main">$0.42/GB</span><span class="price-sub">로그 $0.42/GB · 트레이스 $0.16/GB · 메트릭 $0.06/GB · AI $1.50/100만 토큰 · 1유닛 = $1.50</span><span class="cta-cell"><a class="cta-sm" href="https://coralogix.com/pricing/" data-tool="coralogix" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Coralogix">요금 확인</a></span></td>
+              <td>—</td>
+              <td>GB당 사용량 과금에 전 기능, 사용자·호스트·소스 무제한, 24/7 지원 포함, 자체 S3 무한 보관</td>
+              <td>트레이스 $0.16/GB · 메트릭 $0.06/GB(1 GB = 활성 시계열 750개) · AI 100만 토큰당 $1.50 · S3 아카이브 실효 $0.003/GB(로그) · $0.000033/GB(메트릭)</td>
+              <td>일일 할당량; 미사용 유닛은 기간 말 소멸; Pay-As-You-Go로 일일 플랜의 최대 2배까지</td>
+              <td>일일 할당량 80% 알림; PAYG 없이 할당량 소진 시 00:00 UTC까지 수집 차단</td>
+              <td>미사용 유닛은 현금 가치 없음, 이월·환불·교환 불가</td>
+              <td class="trap-cell">FAQ 예시가 자주 검색 $1.15/GB, 모니터링 파이프라인 $0.50/GB라며 $0.42/GB 카드와 충돌 · 무료 플랜 없음</td>
+              <td>단일 GB 단가와 전 기능을 원하는 팀</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">Papertrail</span>
+                <span class="prod-name">Log Management — 월 $5.00/GB</span>
+              </th>
+              <td><span class="price-main">월 $5.00/GB</span><span class="price-sub">GB·월당 · 시스템·사용자 무제한 · 무료 체험 · 초과 GB당 +30%</span><span class="cta-cell"><a class="cta-sm" href="https://www.papertrail.com/plans/" data-tool="papertrail" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Papertrail">요금 확인</a></span></td>
+              <td>요금 페이지에 무료 플랜 없음 — 무료 체험만(SolarWinds 제품 페이지에는 “Free plan available” 문구)</td>
+              <td>Log Management: 웹 로그 뷰어, 팀 그룹·검색, 암호화 로그, S3 장기 아카이브, REST API, 검색 알림</td>
+              <td>추가 사용량(초과) 선택: 최대 200% 추가까지 GB당 30% 할증 · 보관·검색 기간별 가격 미공개</td>
+              <td>월 단위; 전송량 월 측정; 추가 사용량은 언제든 켜고 끌 수 있음</td>
+              <td>사용량 = 줄당 메시지 길이 + 메타데이터 50바이트; 1 GB ≈ 100자 메시지 660만 개</td>
+              <td>추가 사용량을 켜지 않으면 플랜 100%에서 로그 중단</td>
+              <td class="trap-cell">월 $5.00/GB는 Coralogix $0.42/GB의 약 12배; SolarWinds 페이지 “Starts at $7.00 per month · Free plan available” vs $5.00/GB·월 + 체험</td>
+              <td>사용자 무제한과 GB당 정액 요금을 원하는 팀</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">모든 가격은 2026-12-30 22:35 KST(13:35 UTC)에 axiom.co/pricing·coralogix.com/pricing·papertrail.com/plans에 표시된 USD 세전 정가입니다. Axiom은 플랫폼 요금 + 적재·쿼리·저장 계량 과금이고 “포함” 구간은 Always Free 허용량과 같습니다. Coralogix는 로그·트레이스·메트릭을 GB당 매겨 일일 할당량에 대고, 같은 페이지 FAQ 예시가 다른 GB 단가를 씁니다(함정 열 참조). Papertrail은 GB·월 시작 단가 하나만 공개하고 보관 기간별 가격은 적지 않습니다. “—”는 해당 없음입니다. 어떤 플랜도 구매·실측하지 않았습니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 사업자마다 실제로 무엇이 포함되고, 가격은 어떻게 읽었을까?</h2>
+      <p class="section-lead">2026-12-30 22:35 KST에 읽은 공식 요금 페이지에 적힌 플랜명, 허용량, 계량 단가, 애드온, 초과 규칙 그대로입니다.</p>
+
+      <div class="cards">
+        <article class="card" id="axiom" aria-labelledby="card-axiom-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Personal $0 · Cloud 월 $25 + 사용량 · 적재 1 TB·쿼리 100 GB-시간·저장 100 GB 포함</span>
+          </div>
+          <h3 id="card-axiom-title">Axiom — 월 $25 플랫폼 요금에 적재·쿼리·저장을 따로 계량하는 구조(그리고 진짜 $0 Personal)</h3>
+          <p class="card-price">$0~월 $25 <small>Personal $0 · Cloud 월 $25 플랫폼 요금 + 사용량</small><span class="coupon">공식 요금 페이지: axiom.co/pricing · 2026-12-30 22:35 KST 확인</span></p>
+          <dl class="specs">
+            <dt>가격</dt><dd>Personal $0. Axiom Cloud 월 $25 플랫폼 요금 + 사용량, 최소 약정 없음. 요금에 Always Free 허용량(적재 1 TB/월, 쿼리 100 GB-시간/월, 저장 100 GB)이 포함됩니다.</dd>
+            <dt>계량 단가</dt><dd>적재 컴퓨트: 0~999 GB 포함; 1,000~99,999 GB $0.12/GB; 100,000~499,999 $0.10; 500,000~999,999 $0.085; 1,000,000~4,999,999 $0.07; 500만 GB 이상 $0.06. 쿼리 컴퓨트: 0~99 GB-시간 포함; 100~499 $0.20/GB-시간; 500~4,999 $0.16; 5,000~49,999 $0.12; 50,000~2,499,999 $0.10; 250만 GB-시간 이상 $0.08. 컴퓨트 크레딧은 사용량 과금 시 개당 $1.</dd>
+            <dt>저장</dt><dd>자주 접근 GB·월 $0.03(기본), 30일 이상 미접근 시 $0.0163, 90일 이상 미접근 시 아카이브 인스턴트 액세스 $0.00522. 압축 데이터 기준이며 FAQ는 처음 100 GB 무료라고 하지만 Personal 플랜은 저장 25 GB로 표시됩니다.</dd>
+            <dt>Personal 플랜</dt><dd>적재 컴퓨트 500 GB/월, 쿼리 컴퓨트 10 GB-시간/월, 저장 25 GB, 보관 30일, 전체 APL, 가상 필드·조인·예약 쿼리·알림, 모든 연동, MCP 서버·메트릭 스킬, 커뮤니티 지원, 신용카드 불필요.</dd>
+            <dt>애드온(Cloud, 셀프서비스)</dt><dd>역할 기반 접근 제어 월 $50, 확장 감사 로그 월 $50, SAML SSO 월 $100, 디렉터리 동기화 월 $100; HIPAA BAA 셀프서비스 애드온. 콘솔에서 지출 알림·하드 상한 설정 가능. SOC 2 Type II, ISO 27001, GDPR 표기.</dd>
+            <dt>약정과 결제</dt><dd>컴퓨트 크레딧 12·24·36개월 선구매: 25,000~99,999개 개당 $0.90/$0.86/$0.83; 100,000~249,999 $0.85/$0.81/$0.78; 250,000~499,999 $0.80/$0.76/$0.73; 500,000~2,499,999 $0.70/$0.66/$0.63; 250만 개 이상 $0.60/$0.56/$0.53(10~47% 할인). 선구매 크레딧은 인보이스·PO 결제와 AWS Marketplace 지원.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 자체 계산에서 100GB와 1TB 모두 가장 쌉니다 — 월 $25 요금에 저장 100 GB와 적재 100 GB가 포함되고 용량이 커질수록 단가가 내려갑니다. 저장 등급과 보관 기간을 확인하고, FAQ의 “처음 100 GB 무료”는 Cloud 허용량으로 읽으세요.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Axiom</span>
+                <a class="cta" href="https://axiom.co/pricing" data-tool="axiom" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Axiom">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="coralogix" aria-labelledby="card-coralogix-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">로그 $0.42/GB · 트레이스 $0.16/GB · 메트릭 $0.06/GB · 무료 플랜 없음</span>
+          </div>
+          <h3 id="card-coralogix-title">Coralogix — 전 기능이 포함된 GB당 단일 요금, 다만 무료 플랜은 없음</h3>
+          <p class="card-price">$0.42/GB <small>로그 $0.42/GB · 트레이스 $0.16/GB · 메트릭 $0.06/GB · AI 100만 토큰당 $1.50</small><span class="coupon">공식 요금 페이지: coralogix.com/pricing/ · 2026-12-30 22:35 KST 확인</span></p>
+          <dl class="specs">
+            <dt>가격</dt><dd>로그 $0.42/GB, 트레이스 $0.16/GB, 메트릭 $0.06/GB(1 GB = 활성 시계열 750개), AI 100만 토큰당 $1.50. “공정하고 고정된 요금”을 내세우며 데이터 사용량만큼만 낸다고 설명합니다.</dd>
+            <dt>유닛과 할당량</dt><dd>Coralogix는 유닛을 화폐처럼 씁니다: 1유닛 = 로그·메트릭·트레이스 $1.50어치. 플랜은 일일 할당량에 대해 세는 유닛 수이고, 미사용 유닛은 약정 기간 말에 소멸하며 현금 가치가 없고 이월·환불·교환·다음 사용량 충당이 불가합니다.</dd>
+            <dt>무료 체험</dt><dd>카드 없이 14일, 전 기능, 8유닛. 무료 플랜은 표시되어 있지 않습니다.</dd>
+            <dt>초과</dt><dd>일일 플랜의 80%에서 알림. Pay-As-You-Go를 켜면 일일 할당량의 최대 2배까지 계속 수집하고, 없이 할당량을 소진하면 00:00 UTC까지 데이터가 일시 차단됩니다. 플랜을 넘긴 추가 사용량은 Pay-As-You-Go 단가로 청구됩니다.</dd>
+            <dt>저장과 보관</dt><dd>모든 데이터는 파싱 즉시 고객 소유 Amazon S3 버킷에 기록됩니다. 로그·트레이스는 5배 압축(실효 $0.003/GB), 메트릭은 30배 압축(실효 $0.000033/GB)이며 S3 보관은 무한입니다. 플랫폼에서 원격 쿼리는 추가 할당량 없이 가능하고, 자주 검색하는 핫 보관 기간은 설정 가능하지만 보통 7일 초과는 권하지 않습니다.</dd>
+            <dt>포함과 충돌</dt><dd>사용자·호스트·소스 무제한, 전 기능, 24/7 지원·전문 서비스가 추가 비용 없이 포함됩니다. 충돌: FAQ 예시는 자주 검색 로그 1.3 GB를 $1.15/GB로, 모니터링 파이프라인 3 GB를 $0.50/GB로 계산하지만 카드는 로그 $0.42/GB입니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 좌석·호스트 제한 없는 깔끔한 GB당 모델이지만, 같은 페이지가 $0.42·$0.50·$1.15/GB를 각각 적고 있어 계약 전에 내 파이프라인 단가를 확인해야 합니다. 무료 플랜이 없으므로 14일 뒤에는 바로 비용이 발생합니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Coralogix</span>
+                <a class="cta" href="https://coralogix.com/pricing/" data-tool="coralogix" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Coralogix">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="papertrail" aria-labelledby="card-papertrail-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">월 $5.00/GB부터 · 시스템·사용자 무제한 · 초과 +30%</span>
+          </div>
+          <h3 id="card-papertrail-title">Papertrail — 사용자 무제한의 GB당 정액, 추가 사용량을 켜지 않으면 한도에서 로그가 멈춤</h3>
+          <p class="card-price">월 $5.00/GB <small>Log Management 월 $5.00/GB부터 · 무료 체험 · 추가 사용량 GB당 30% 할증</small><span class="coupon">공식 요금 페이지: papertrail.com/plans/ · 2026-12-30 22:35 KST 확인</span></p>
+          <dl class="specs">
+            <dt>가격</dt><dd>Log Management 월 GB당 $5.00부터(가격의 별표 설명은 페이지에 없음). 시스템과 사용자는 무제한입니다.</dd>
+            <dt>포함</dt><dd>웹 기반 로그 뷰어, 팀 단위 그룹·검색, 암호화 로그, 장기 아카이브(아카이브는 Amazon S3에 복사), REST API, 검색 알림.</dd>
+            <dt>초과</dt><dd>한도에 닿으면 선택은 사용자 몫입니다. 로그를 멈추거나, 사용량 기반으로 최대 200% 추가까지 GB당 30% 높은 가격에 계속할 수 있습니다. 항상 알림이 가고 언제든 전환할 수 있습니다.</dd>
+            <dt>사용량 계산</dt><dd>로그 전송량은 메시지 길이 + 메타데이터 50바이트입니다. 1 GB는 100자 메시지 약 660만 개이고 전송량은 월 단위로 측정합니다.</dd>
+            <dt>체험과 무료 플랜</dt><dd>요금 페이지에는 무료 체험 링크만 있고 무료 플랜은 없습니다. SolarWinds 제품 페이지(solarwinds.com/papertrail)는 “Starts at $7.00 per month · Free plan available · Fully functional for 30 days”라고 적어 요금 페이지와 충돌하므로 결제 전에 확인해야 합니다.</dd>
+            <dt>미공개</dt><dd>보관·검색 기간별 가격, $5.00 별표의 조건, 연 결제·인보이스 할인, 체험 기간은 요금 페이지에 적혀 있지 않습니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 사용자 무제한과 단일 GB 계량기가 가격보다 중요할 때만 고르세요. 월 $5.00/GB면 100GB에 월 $500, 1TB에 월 $5,120으로 다른 두 곳($25~$42, $52.84~$430.08)과 차이가 큽니다. 100%에 닿기 전에 알림을 켜 두세요.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Papertrail</span>
+                <a class="cta" href="https://www.papertrail.com/plans/" data-tool="papertrail" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Papertrail">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 공개되지 않은 가격·한도는 무엇이고, 왜 표에서 뺐을까?</h2>
+      <p class="section-lead">공식 요금 페이지에 가격이나 수치가 공개되지 않아 위 표에 넣지 않은 항목입니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+        <div class="callout-body">
+          <p class="callout-title">공식 페이지가 공개하지 않은 가격과 수치</p>
+          <ul class="plain">
+              <li><strong>Papertrail 보관·검색 기간별 가격과 $5.00의 별표</strong> — 요금 페이지는 “Starts at $5.00 per GB per month*”만 적고 별표 설명이나 검색 윈도별 가격표를 싣지 않습니다.</li>
+              <li><strong>Papertrail 무료 플랜과 체험 기간</strong> — 요금 페이지에는 무료 체험 링크만 있고 무료 플랜·체험 기간이 없으며, SolarWinds 제품 페이지는 무료 플랜과 30일을 언급해 조건이 엇갈립니다.</li>
+              <li><strong>Papertrail “Starts at $7.00 per month”</strong> — solarwinds.com/papertrail에 플랜 설명 없이 표시되고, 요금 페이지에는 $7 수치가 없습니다.</li>
+              <li><strong>Coralogix 파이프라인별 단가</strong> — 로그 $0.42/GB 카드 외에 FAQ가 $1.15/GB·$0.50/GB를 예시하지만 파이프라인·보관 기간별 단가표는 공개되지 않았습니다.</li>
+              <li><strong>Coralogix 유닛↔GB 환산표</strong> — 자주 검색 1.3 GB·모니터링 파이프라인 3 GB가 각각 1유닛이라는 예시 두 개뿐이고 전체 환산표는 없습니다.</li>
+              <li><strong>Axiom Personal과 Cloud 저장 기준</strong> — 플랜 표는 Personal 25 GB, Cloud 100 GB인데 FAQ에 “처음 100 GB는 무료”라는 문구가 있습니다.</li>
+              <li><strong>세 곳 모두 엔터프라이즈·대용량 견적</strong> — Axiom “Talk to sales”, Coralogix 엔터프라이즈 계약, Papertrail 대용량 검색 윈도는 견적 기반이라 공개 가격이 없습니다.</li>
+              <li><strong>결제 시 세금·부가세</strong> — 세 곳 모두 USD 세전 가격을 표시하며, 국가별로 세금이 붙는지는 확인하지 못했습니다.</li>
+          </ul>
+          <p>이 항목들은 위 합계에 넣지 않았습니다. 표의 “미공개”는 확인 시점에 공식 페이지가 수치를 싣지 않았다는 뜻입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 요금 페이지에서 무엇을 확인했고, 무엇은 확인하지 못했을까?</h2>
+      <p class="section-lead">이 가이드의 숫자가 근거로 삼은 것, 확정하지 못한 것, 구매 전에 바뀔 수 있는 것입니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인한 것 · 확인하지 못한 것 · 2026-12-30 22:35 KST(2026-12-30 13:35 UTC) 확인</p>
+        <p class="tldr-answer">2026-12-30 22:15~22:35 KST(13:15~13:35 UTC)에 Axiom·Coralogix·Papertrail 공식 요금 페이지를 HTTP로 읽어 USD 표시를 확인했고, 공개 단가로 100GB·1TB 합계를 계산했습니다. 계정을 만들거나 데이터를 넣거나 플랜을 구매하지 않았습니다. 아래 항목은 확인하지 못했거나 바뀔 수 있습니다.</p>
+        <ul class="tldr-points">
+          <li><strong>확인 시점과 방법</strong> — 2026-12-30 22:15~22:35 KST(13:15~13:35 UTC); axiom.co/pricing(플랜 카드·단가표·애드온·약정·FAQ), coralogix.com/pricing(가격 카드·유닛·FAQ), papertrail.com/plans(Log Management 가격·초과 FAQ), solarwinds.com/papertrail(시작 가격·무료 플랜 문구); USD.</li>
+          <li><strong>확인하지 못한 것</strong> — ① 국가별 결제 세금·부가세; ② Papertrail 보관 기간별 가격과 $5.00 별표; ③ Coralogix 자주 검색과 모니터링 파이프라인 중 어떤 GB 단가가 적용되는지; ④ Axiom Personal 25 GB와 FAQ “처음 100 GB 무료”의 차이; ⑤ 실제 데이터의 압축률과 쿼리량.</li>
+          <li><strong>비교 합계 계산법</strong> — 월 100GB: Axiom Cloud $25(플랫폼 요금, 저장 100 GB가 100 GB 허용량 안이고 적재 100 GB가 1 TB 안); Coralogix 100 GB × $0.42 = $42.00; Papertrail 100 GB × $5.00 = $500.00. 월 1TB(1,024 GB): Axiom Cloud $25 + 1 GB × $0.12 + 924 GB × $0.03 = $52.84; Coralogix 1,024 GB × $0.42 = $430.08; Papertrail 1,024 GB × $5.00 = $5,120.00.</li>
+          <li><strong>변수</strong> — Coralogix 일일 할당량과 파이프라인($0.42~$1.15/GB), Papertrail 검색 윈도와 추가 사용량, Axiom 보관 기간(30일·90일 후 저장 등급 $0.0163·$0.00522), 압축률, Axiom 약정 할인 10~47%.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 로그 관리 플랜에 돈을 내기 전에 무엇을 확인해야 할까?</h2>
+      <p class="section-lead">Axiom·Coralogix·Papertrail을 고를 때 흔히 겪는 “무료 한도”와 “GB당 단가” 함정을 막는 다섯 가지 확인입니다.</p>
+      <ol class="steps">
+        <li><strong>무료 플랜이 필요한지 체험으로 충분한지 정하세요.</strong> Axiom Personal은 영구 무료지만 적재 500 GB, 쿼리 10 GB-시간, 저장 25 GB, 보관 30일이 한도입니다. Coralogix는 14일·8유닛 체험뿐이고, Papertrail은 요금 페이지에 무료 플랜 없이 무료 체험만 있습니다.</li>
+        <li><strong>월 유입량과 저장량을 따로 재세요.</strong> Coralogix·Papertrail은 들어온 GB로 과금하고, Axiom은 적재(GB)·쿼리(GB-시간)·저장(GB·월)을 따로 셉니다. 같은 월 100GB·30일 보관이 플랫폼에 따라 $25·$42·$500입니다.</li>
+        <li><strong>단가 충돌을 찾으세요.</strong> Coralogix 카드는 로그 $0.42/GB인데 FAQ 예시는 $1.15/GB·$0.50/GB이고, Papertrail 요금 페이지는 월 $5.00/GB인데 SolarWinds 페이지는 “Starts at $7.00 per month”입니다. Axiom Personal 카드는 저장 25 GB인데 FAQ는 처음 100 GB 무료라고 합니다.</li>
+        <li><strong>플랜 100%에서 무슨 일이 생기는지 보세요.</strong> Coralogix는 Pay-As-You-Go가 없으면 00:00 UTC까지 수집이 막히고(켜면 일일 2배까지), Papertrail은 추가 사용량을 켜지 않으면 로그가 멈춥니다(최대 200% 추가, +30%). Axiom은 지출 상한에서 과금 대신 사용을 멈춥니다.</li>
+        <li><strong>같은 업무로 비교하세요.</strong> 월 100GB: Axiom $25 vs Coralogix $42.00 vs Papertrail $500. 월 1TB: Axiom $52.84 vs Coralogix $430.08 vs Papertrail $5,120(공개 단가로 자체 계산). 가격은 2026-12-30 22:35 KST, USD 세전 기준이며 바뀔 수 있습니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문 (FAQ)</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답변을 그대로 인용할 수 있도록 작성했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Axiom에 무료 플랜이 있나요?</span></h3>
+          <p>있습니다. Axiom Personal은 신용카드 없이 영구 $0이고 적재 컴퓨트 500 GB/월, 쿼리 컴퓨트 10 GB-시간/월, 저장 25 GB, 보관 30일, 전체 APL, 모든 연동, 커뮤니티 지원이 포함됩니다. Axiom Cloud는 월 $25 플랫폼 요금 + 사용량이고 적재 1 TB, 쿼리 100 GB-시간, 저장 100 GB가 포함됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Axiom Cloud에서 로그 100GB면 얼마인가요?</span></h3>
+          <p>월 $25 플랫폼 요금만 나옵니다. 저장 100 GB가 허용량 안이고 적재 100 GB도 1 TB 허용량 안이기 때문입니다. 자체 계산으로도 월 $25입니다. 허용량을 넘으면 적재 1,000~99,999 GB는 $0.12/GB, 쿼리 100~499 GB-시간은 $0.20/GB-시간, 자주 접근 저장은 $0.03/GB·월입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Coralogix에서 로그 100GB면 얼마인가요?</span></h3>
+          <p>카드에 적힌 로그 단가 $0.42/GB로 계산하면 월 $42입니다(자체 계산). Coralogix에는 무료 플랜이 없고, 체험은 카드 없이 14일·8유닛입니다. 같은 페이지 FAQ는 자주 검색 1.3 GB를 $1.15/GB(1유닛), 모니터링 파이프라인 3 GB를 $0.50/GB(1유닛)로 예시하니 단가가 다릅니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Coralogix 유닛은 무엇이고 남으면 이월되나요?</span></h3>
+          <p>1유닛은 로그·메트릭·트레이스 $1.50어치이고 일일 할당량에 대해 셉니다. 미사용 유닛은 약정 기간 말에 소멸하며 현금 가치가 없고 이월·환불·교환·차기 사용량 충당이 모두 불가합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Coralogix 일일 할당량을 넘으면 어떻게 되나요?</span></h3>
+          <p>일일 플랜의 80%에서 알림이 갑니다. Pay-As-You-Go를 켜면 일일 할당량의 최대 2배까지 계속 수집하며 추가 사용량은 Pay-As-You-Go 단가로 청구됩니다. 켜지 않았거나 2배에 닿으면 00:00 UTC까지 수집이 일시 차단됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Papertrail은 GB당 얼마이고 무료 플랜이 있나요?</span></h3>
+          <p>Papertrail Log Management는 시스템·사용자 무제한에 월 GB당 $5.00부터입니다. 요금 페이지에는 무료 체험 링크만 있고 무료 플랜이 없지만, SolarWinds 제품 페이지는 “Starts at $7.00 per month · Free plan available · Fully functional for 30 days”라고 적습니다. 월 $5.00/GB면 100GB 월 $500, 1TB 월 $5,120입니다(자체 계산).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Papertrail에서 플랜을 초과하면 어떻게 되나요?</span></h3>
+          <p>로그가 멈추거나, 추가 사용량(Additional Usage)을 켜 최대 200% 추가까지 GB당 30% 높은 가격으로 계속할 수 있습니다. 항상 알림이 가고 언제든 전환할 수 있습니다. 사용량은 메시지 길이 + 메타데이터 50바이트라 1 GB가 100자 메시지 약 660만 개입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>월 로그 1TB면 세 곳 중 어디가 제일 싼가요?</span></h3>
+          <p>자체 계산으로 Axiom Cloud가 월 약 $52.84입니다. 플랫폼 요금 $25, 적재 포함 구간(999 GB)을 넘는 1 GB에 $0.12, 자주 접근 저장 924 GB에 $0.03/GB·월로 $27.72입니다. Coralogix는 $0.42/GB로 $430.08, Papertrail은 월 $5.00/GB로 $5,120입니다. 모두 2026-12-30 확인 USD 세전 정가입니다.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">이 가이드를 쓰기 위해 읽은 공식 페이지 전부. 2026-12-30 22:35 KST(2026-12-30 13:35 UTC) 기준이며, 가격·조건은 확인 시점 표시 그대로입니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Axiom</span></h3>
+          <p>요금: <a href="https://axiom.co/pricing" rel="noopener">https://axiom.co/pricing</a> (Personal·Cloud 플랜 카드, 계량 단가표, 저장 등급, 애드온, 약정, FAQ, 2026-12-30 22:35 KST 확인)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Coralogix</span></h3>
+          <p>요금: <a href="https://coralogix.com/pricing/" rel="noopener">https://coralogix.com/pricing/</a> (로그·트레이스·메트릭·AI 단가, 유닛, 체험, 초과, 보관 FAQ, 2026-12-30 22:35 KST 확인)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Papertrail</span></h3>
+          <p>요금: <a href="https://www.papertrail.com/plans/" rel="noopener">https://www.papertrail.com/plans/</a> 및 <a href="https://www.solarwinds.com/papertrail" rel="noopener">https://www.solarwinds.com/papertrail</a> (Log Management 가격, 초과 FAQ, 사용량 계산, 시작 가격·무료 플랜 문구, 2026-12-30 22:35 KST 확인)</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 각 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격·한도·결제 조건·플랜 기능은 <time datetime="2026-12-30">2026-12-30</time> 2026-12-30 22:35(13:35 UTC)에 Axiom · Coralogix · Papertrail 공식 요금·도움말 페이지에 표시된 USD 세전 값이며 언제든 바뀔 수 있습니다. “약” 또는 “월 환산”으로 표시한 계산은 자체 계산이며 반올림했습니다. “미공개” 항목은 확인 시점 공식 페이지에 없었고, 어떤 플랜도 구매·실측하지 않았습니다. 제휴 링크 없음: 모든 외부 링크는 공식 페이지로 바로 연결됩니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="about.html">소개</a> · <a href="methodology.html">조사 방법</a> · <a href="terms.html">이용약관</a> · <a href="media-kit.html">미디어 키트</a> · <a href="./">전체 비교 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Travelpayouts Drive (site ownership verification) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turso vs PlanetScale vs CockroachDB Cloud 2027: Serverless SQL Pricing Traps — Row Reads, vCPU-Hours and Idle Bills</title>
+  <meta name="description" content="Checked 2026-12-30 22:05 KST in USD on turso.tech/pricing, planetscale.com/pricing and cockroachlabs.com/pricing: Turso Free 100 databases, 500M row reads, 5GB; Developer $4.99/mo yearly; PlanetScale has no free plan — Postgres from $5/mo, HA $15, Vitess $39, Neki $30; CockroachDB $400 trial credits, Standard $0.092/vCPU-hour, Mission Critical $0.162/vCPU-hour, BYOC $0.114156.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/turso-vs-planetscale-vs-cockroachdb-cloud.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/turso-vs-planetscale-vs-cockroachdb-cloud.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/turso-vs-planetscale-vs-cockroachdb-cloud.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/turso-vs-planetscale-vs-cockroachdb-cloud.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/turso-vs-planetscale-vs-cockroachdb-cloud.html">
+  <meta property="og:title" content="Turso vs PlanetScale vs CockroachDB 2027: Serverless SQL Pricing Traps">
+  <meta property="og:description" content="Turso Free 500M rows read, Developer $4.99/mo yearly. PlanetScale no free plan: Postgres $5, HA $15, Vitess $39. CockroachDB $400 trial, Standard $0.092/vCPU-hour, Mission Critical $0.162. Checked 2026-12-30, USD.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/turso-vs-planetscale-vs-cockroachdb-cloud.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Turso vs PlanetScale vs CockroachDB Cloud 2027 — row reads, vCPU-hours, storage and idle billing compared, checked 2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Turso vs PlanetScale vs CockroachDB Cloud 2027: Serverless SQL Costs">
+  <meta name="twitter:description" content="Turso Free 100 DBs · 500M rows read · Developer $4.99/mo yearly · PlanetScale no free plan, Postgres $5/mo, HA $15, Vitess $39 · CockroachDB $400 trial · Standard $0.092/vCPU-hour · Mission Critical $0.162 · Checked 2026-12-30, USD.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/turso-vs-planetscale-vs-cockroachdb-cloud.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Turso vs PlanetScale vs CockroachDB Cloud 2027: Serverless SQL Pricing Traps — Row Reads, vCPU-Hours and Idle Bills",
+  "url": "https://a2alabs.dev/en/turso-vs-planetscale-vs-cockroachdb-cloud.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2026-12-30 22:05 KST in USD on turso.tech/pricing, planetscale.com/pricing and cockroachlabs.com/pricing: Turso Free 100 databases, 500M row reads, 5GB; Developer $4.99/mo yearly; PlanetScale has no free plan — Postgres from $5/mo, HA $15, Vitess $39, Neki $30; CockroachDB $400 trial credits, Standard $0.092/vCPU-hour, Mission Critical $0.162/vCPU-hour, BYOC $0.114156.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Turso — Free 100 databases and 500M row reads; Developer $4.99/mo billed yearly",
+      "description": "Checked 2026-12-30 on turso.tech/pricing: Turso is now part of Supabase; Free 100 databases, 5GB storage, 500M rows read, 10M rows written, 3GB syncs, 1-day PITR; Developer $4.99/mo yearly ($5.99 monthly) with 9GB storage and 2.5B reads; Scaler $24.92/mo yearly; Pro $416.58/mo yearly.",
+      "url": "https://turso.tech/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PlanetScale — no free plan; Postgres single node from $5/mo, HA from $15, Vitess from $39, Neki from $30",
+      "description": "Checked 2026-12-30 on planetscale.com/pricing and pricing.md: no free plan (Developer/Hobby retired); single-node Postgres PS-5 $5/month, HA from $15/month, Metal from $50/month, Vitess from $39/month, Neki PS-10 arm64 $30/month; SSO add-on $199/month.",
+      "url": "https://planetscale.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "CockroachDB Cloud — $400 trial credits for 30 days; Standard from $0.092/vCPU-hour, Mission Critical from $0.162",
+      "description": "Checked 2026-12-30 on cockroachlabs.com/pricing and pricing.md: new orgs get $400 in credits for 30 days; Standard from $0.092/vCPU-hour ($67.16/vCPU-month) with usage-based storage at $0.32/GiB-month in AWS us-east-1; Mission Critical from $0.162/vCPU-hour ($118.26) with provisioned storage at $0.155/GiB-month; BYOC service fee $0.114156/vCPU-hour.",
+      "url": "https://www.cockroachlabs.com/pricing/",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/turso-vs-planetscale-vs-cockroachdb-cloud.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which of Turso, PlanetScale and CockroachDB Cloud has a free plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only Turso. Its Free plan includes 100 databases, 5GB storage, 500M rows read, 10M rows written, 3GB syncs and a 1-day point-in-time restore. PlanetScale says it no longer offers a free plan — Postgres single node starts at $5 a month. CockroachDB gives new organizations $400 in credits for their first 30 days, not a free plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Turso cost after the free plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Developer is $4.99 a month billed yearly ($5.99 monthly) with unlimited databases, 9GB storage, 2.5B rows read and 25M rows written. Scaler is $24.92 a month yearly (24GB, 100B reads, 100M writes) and Pro $416.58 a month yearly (50GB, 250B reads, 250M writes, 90-day PITR). Overage rates drop as you move up: storage $0.75 down to $0.45 per GB, reads $1 down to $0.75 per billion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does PlanetScale still have a free tier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. PlanetScale's documentation says it does not offer a free plan, previously known as the Developer or Hobby plan; all databases need a paid Base plan starting with single-node Postgres at $5 a month. A payment card is required before the first database, and cluster sizes are capped at PS-160 and M-320 until you have paid an invoice of at least $100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a 4 vCPU, 100 GiB database cost on CockroachDB Cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cockroach Labs' own example for AWS us-east-1, running all month with hourly backups kept 30 days: Standard 4 vCPU is about $338 a month ($268 compute, $32 storage, $38 backups); Standard 2 vCPU about $204. Mission Critical's smallest layout is 12 vCPU (3 nodes × 4 vCPU), about $1,527 a month ($1,419 compute, $70 provisioned storage, $38 backups)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when Turso's free limits are exceeded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Free you have to upgrade to a paid plan. On a paid plan with Overages disabled, exceeding any single metric — storage, rows read, rows written or syncs — blocks all your databases even if the other metrics are under quota. With Overages enabled, you are topped up one increment at a time and charged at month end. Turso also offers a once-a-month “Vegas Blackout” day whose usage is not charged."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does CockroachDB bill for idle clusters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for a standalone Standard or Mission Critical cluster: you pay for the compute you provision and the data you store, so a quiet cluster costs the same per hour as a busy one. Virtual clusters on a Mission Critical host are the exception — an idle virtual cluster scales to zero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is CockroachDB BYOC and what does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BYOC (bring your own cloud) runs Mission Critical clusters in your own AWS, GCP or Azure account, which Cockroach Labs operates. Cockroach Labs charges a service fee of $0.114156 per vCPU-hour ($83.33 per vCPU-month) plus add-ons, and your cloud provider bills the compute, storage, backups and data transfer. 12 vCPU for a full month is about $1,000 in service fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Turso still Turso?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, but its pricing page now states that Turso is part of Supabase and that use of Turso is governed by the Supabase Terms of Service. The plans and prices listed on 2026-12-30 were Free $0, Developer $4.99, Scaler $24.92 and Pro $416.58 per month billed yearly."
+      }
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Turso vs PlanetScale vs CockroachDB Cloud: Serverless SQL Pricing Traps",
+      "item": "https://a2alabs.dev/en/turso-vs-planetscale-vs-cockroachdb-cloud.html"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Turso vs PlanetScale vs CockroachDB Cloud 2027: Serverless SQL Pricing Traps — Row Reads, vCPU-Hours and Idle Bills",
+  "description": "Checked 2026-12-30 22:05 KST in USD on turso.tech/pricing, planetscale.com/pricing and cockroachlabs.com/pricing: Turso Free 100 databases, 500M row reads, 5GB; Developer $4.99/mo yearly; PlanetScale has no free plan — Postgres from $5/mo, HA $15, Vitess $39, Neki $30; CockroachDB $400 trial credits, Standard $0.092/vCPU-hour, Mission Critical $0.162/vCPU-hour, BYOC $0.114156.",
+  "url": "https://a2alabs.dev/en/turso-vs-planetscale-vs-cockroachdb-cloud.html",
+  "image": "https://a2alabs.dev/en/og/turso-vs-planetscale-vs-cockroachdb-cloud.png",
+  "inLanguage": "en",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+
+  
+<style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+</style>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2026-12-30 22:05 KST · USD</li>
+      <li>Serverless SQL pricing · 3 platforms · row reads, vCPU-hours, storage and idle billing</li>
+      <li>Turso · PlanetScale · CockroachDB Cloud</li>
+    </ul>
+    <h1>
+      Turso vs PlanetScale vs CockroachDB Cloud 2027: Serverless SQL Pricing Traps — Row Reads, vCPU-Hours and Idle Bills
+      <span class="h1-sub">Three databases, three meters: Turso counts row reads and writes, PlanetScale bills per cluster size by the month, CockroachDB bills vCPU-hours and GiB-months — what a 4 vCPU, 100 GiB workload actually costs in 2027</span>
+    </h1>
+    <p class="lede">
+      <p>Choosing a serverless or distributed SQL database for 2027? We opened the official USD pricing pages, price files and machine-readable catalogs of <strong>Turso, PlanetScale and CockroachDB Cloud</strong> on 2026-12-30 and read every rate we could verify.</p>
+      <p>The headline: <strong>Turso</strong> is now <strong>part of Supabase</strong>, and its Free plan gives <strong>100 databases, 5GB storage, 500M rows read and 10M rows written</strong>; <strong>Developer is $4.99 a month billed yearly</strong> ($5.99 monthly). <strong>PlanetScale has no free plan</strong> — single-node Postgres starts at <strong>$5</strong>, HA from <strong>$15</strong>, Vitess from <strong>$39</strong>, Neki from <strong>$30</strong>. <strong>CockroachDB</strong> gives new organizations <strong>$400 in credits for 30 days</strong>; <strong>Standard is from $0.092 per vCPU-hour</strong> and <strong>Mission Critical from $0.162</strong>, and its own example of a 4 vCPU, 100 GiB Standard cluster is <strong>about $338 a month</strong>.</p>
+    </p>
+    <ul class="meta-row" aria-label="Basis">
+      <li><strong>Checked</strong><time datetime="2026-12-30T22:05:00+09:00">2026-12-30 22:05 KST</time> (13:05 UTC)</li>
+      <li><strong>Basis</strong>4 vCPU · 100 GiB logical data · 1 region · all month (730 h) · monthly billing, USD</li>
+      <li><strong>Currency</strong>USD list price · before taxes</li>
+      <li><strong>Plans</strong>Turso · PlanetScale · CockroachDB Cloud</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2026-12-30 22:05 KST · USD · serverless/distributed SQL · row reads, vCPU-hours, storage and idle billing · Sources: turso.tech, planetscale.com, cockroachlabs.com · official pricing pages and price files · Prices may change</p>
+        <p>Disclosure: No affiliate or sponsored links on this page. Every outbound link goes directly to the provider's official pricing page or price file; we earn no commission. We did not create a database, run a query or buy any plan, and the figures are the providers' published USD list prices before tax. PlanetScale's Postgres/Vitess SKU tables in its machine-readable price file were empty at check time, so only its published starting prices and Neki SKUs are used.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which serverless SQL database is cheapest in 2027 once row reads, vCPU-hours and idle time are counted? — Quick Answer</h2>
+      <p class="section-lead">Start with your workload shape: mostly-idle multi-tenant databases, a steady HA Postgres cluster, or a multi-region Postgres with strict SLAs. Each vendor's meter fits one of those better.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by situation">
+        <p class="qa-label">QUICK ANSWER · TURSO VS PLANETSCALE VS COCKROACHDB CLOUD · CHECKED 2026-12-30 22:05 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by workload shape (USD list price, before tax; checked 2026-12-30 22:05 KST)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Many mostly-idle small databases (one per tenant or agent)</th>
+                <td><strong>Turso — Free / Scaler</strong><br>100 databases on Free</td>
+                <td><span class="price-main">$0</span><br>Free 100 DBs · 5GB · 500M rows read</td>
+                <td>100 databases, 5GB storage, 500M rows read, 10M rows written, 3GB syncs, 1-day point-in-time restore; Scaler $24.92/mo yearly for unlimited DBs and 24GB</td>
+                <td class="qa-trap">Hit any single metric on Free and all databases are blocked, even if the others are under quota; branches and restores each consume a database and storage quota; Turso is now part of Supabase</td>
+              </tr>
+              <tr>
+                <th scope="row">A single-node Postgres for a side project or staging</th>
+                <td><strong>PlanetScale — Postgres single node</strong></td>
+                <td><span class="price-main">$5</span><br>PS-5 · per month</td>
+                <td>Single-node Postgres starting at $5/month (PS-5, --replicas 0); 10GB storage included; default backups every 12 hours; card required before the first database</td>
+                <td class="qa-trap">No free plan at all; a payment card is required before the first database; cluster sizes are capped at PS-160 and M-320 until you have paid an invoice of at least $100; SSO $199/month extra</td>
+              </tr>
+              <tr>
+                <th scope="row">A highly available Postgres cluster (1 primary + 2 replicas, 3 AZ)</th>
+                <td><strong>PlanetScale — HA</strong> or <strong>CockroachDB Standard</strong></td>
+                <td><span class="price-main">$15</span><br>PlanetScale HA from $15 · CockroachDB 4 vCPU about $338</td>
+                <td>PlanetScale HA from $15/month (1 primary + 2 replicas across 3 AZ); CockroachDB Standard 4 vCPU, 100 GiB ≈ $338/month ($268 compute + $32 storage + $38 backups)</td>
+                <td class="qa-trap">PlanetScale HA storage is billed at $1.50/GB for the production branch (1 primary + 2 replicas) and $0.50/GB for dev; CockroachDB Standard storage is logical data × $0.32/GiB-month in us-east-1 but $0.70 on GCP</td>
+              </tr>
+              <tr>
+                <th scope="row">Mission-critical multi-region with 99.999% SLA, CMEK, HIPAA</th>
+                <td><strong>CockroachDB — Mission Critical</strong></td>
+                <td><span class="price-main">$0.162</span><br>per vCPU-hour · 12 vCPU 100 GiB ≈ $1,527/mo</td>
+                <td>Dedicated infrastructure, 99.999% multi-region SLA, provisioned storage, egress controls, CMEK, PCI/HIPAA, virtual clusters; smallest layout 3 nodes × 4 vCPU</td>
+                <td class="qa-trap">Smallest HA layout is 12 vCPU → about $1,419/month compute alone; provisioned storage is ~4.5× your logical data in one region; idle clusters bill full compute; edition can't be changed later</td>
+              </tr>
+              <tr>
+                <th scope="row">Fixed 12 vCPU that is busy all month, on 100 GiB</th>
+                <td><strong>CockroachDB — BYOC</strong> (Mission Critical only)</td>
+                <td><span class="price-main">$0.114156</span><br>per vCPU-hour service fee · ≈$1,000/mo</td>
+                <td>Cockroach Labs runs Mission Critical in your own AWS/GCP/Azure account; service fee $0.114156/vCPU-hour ($83.33/vCPU-month); add-ons at the same rates; your cloud provider bills the infrastructure</td>
+                <td class="qa-trap">BYOC is Mission Critical only (no Standard); the service fee alone is about $1,000/month for 12 vCPU before your cloud bill; the same cluster for 48 hours is about $65.75 — billed by usage</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note"><strong>How to read this:</strong> Turso meters row reads, row writes, storage and syncs; PlanetScale prices a cluster size per month plus storage; CockroachDB meters vCPU-hours, GiB-months and GiB of data transfer. <strong>Not disclosed</strong> marks a figure the official page or price file did not publish at check time. <strong>Verification:</strong> we did not create a database or run a query; these are the published list prices on 2026-12-30 22:05 KST.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR · The answer first</p>
+        <p class="tldr-answer">
+
+Checked 2026-12-30 22:05 KST in USD on turso.tech/pricing, planetscale.com/pricing (and pricing.md) and cockroachlabs.com/pricing (and pricing.md): <strong>Turso Free</strong> gives 100 databases, 5GB storage, <strong>500M row reads</strong>, 10M row writes and 3GB syncs; <strong>Developer is $4.99/mo billed yearly</strong> ($5.99 monthly), Scaler $24.92/mo yearly, Pro $416.58/mo yearly, and Turso is now part of Supabase. <strong>PlanetScale has no free plan</strong>: single-node Postgres from <strong>$5/month</strong>, HA from <strong>$15</strong>, Metal from <strong>$50</strong>, Vitess from <strong>$39</strong>, Neki PS-10 arm64 <strong>$30</strong>; SSO +$199/month. <strong>CockroachDB Cloud</strong> gives new orgs <strong>$400 in credits for 30 days</strong>; <strong>Standard from $0.092/vCPU-hour</strong> ($67.16/vCPU-month, storage $0.32/GiB-month in AWS us-east-1) and <strong>Mission Critical from $0.162/vCPU-hour</strong> ($118.26); its 4 vCPU, 100 GiB Standard example is about <strong>$338/month</strong> and the smallest Mission Critical cluster about <strong>$1,527/month</strong>.
+        
+        </p>
+        <ul class="tldr-points">
+          <li><strong>Turso is the only one with a free plan.</strong> 100 databases, 5GB, 500M row reads and 10M row writes a month — but exceeding any one metric blocks every database until you upgrade. Turso's page now says Turso is part of Supabase.</li>
+          <li><strong>PlanetScale removed its free plan.</strong> The docs say the “Developer/Hobby” plan is gone; all databases start on the paid Base plan from $5/month and a payment card is required before the first database.</li>
+          <li><strong>CockroachDB is the only one with trial credits.</strong> $400 for the first 30 days; after that, without a payment method, clusters pause and are deleted 30 days later. Orgs created before 2026-09-15 keep the old CockroachDB Cloud pricing.</li>
+          <li><strong>Watch what each meter counts.</strong> Turso counts every row touched (a full scan counts the whole table; writes count index updates); CockroachDB bills vCPU-hours including idle clusters; PlanetScale bills the cluster size per month plus storage at $0.50/GB (or $1.50/GB for HA production storage).</li>
+          <li><strong>Hidden line items.</strong> PlanetScale SSO $199/month, user-scheduled backups $0.023/GB-month, dev branches $5/month (Neki/Postgres); CockroachDB add-ons $0.006–$0.023/vCPU-hour and data transfer from $0.01/GiB within a region to $0.09216/GiB to the internet.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Only real free tier · $0</span>
+          <h3>Turso</h3>
+          <p class="pick-price">$0 <small>Free 100 DBs · 500M rows read · 5GB</small></p>
+          <p>The only one of the three with a free plan, and it starts at $4.99 a month billed yearly. Row-based billing rewards small, indexed queries and punishes full scans.</p>
+          <a class="pick-link" href="#turso">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Cheapest Postgres entry · $5/mo</span>
+          <h3>PlanetScale</h3>
+          <p class="pick-price">$5 <small>Postgres single node · HA $15 · Vitess $39 · Neki $30</small></p>
+          <p>No free plan, but the lowest paid starting point: $5 a month for single-node Postgres and $15 for a 3-AZ HA cluster. Cluster sizes cape out until you have paid $100.</p>
+          <a class="pick-link" href="#planetscale">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Trial credits and vCPU-hour billing · $400 trial</span>
+          <h3>CockroachDB Cloud</h3>
+          <p class="pick-price">$0.092 <small>per vCPU-hour Standard · Mission Critical $0.162 · BYOC $0.114156</small></p>
+          <p>Payload is vCPU-hours plus GiB-months, with no plan fee or minimum. The published 4 vCPU, 100 GiB example is about $338/month Standard; Mission Critical starts at 12 vCPU.</p>
+          <a class="pick-link" href="#cockroachdb-cloud">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> What is the serverless SQL pricing trap in 2027 — and which meter actually bills you?</h2>
+      <div class="callout" role="note" aria-label="Buying cautions">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">The trap is not the monthly price: Turso blocks on one metric, PlanetScale has no free plan and caps cluster sizes, CockroachDB bills idle vCPUs by the hour</p>
+            <p><strong>First, Turso's free tier and overages have an on/off switch.</strong> On Free, or on a paid plan with Overages disabled, exceeding any single metric — storage, rows read, rows written or syncs — blocks all your databases, even when the other metrics are well under quota. With Overages enabled, you are topped up one increment at a time and pay the overage rate: storage $0.75/GB (Developer) down to $0.45/GB (Pro), reads $1 per billion (Developer) down to $0.75 (Pro), writes $1 per million down to $0.75, syncs $0.35/GB down to $0.15/GB. Rows are counted per row touched: a lookup on an unindexed column scans and counts the whole table, and every index updated by a write counts as an extra row written. Database branches and point-in-time restores each consume one of your databases and storage quota. And the page's banner now says “Turso is now part of Supabase”.</p>
+            <p><strong>Second, PlanetScale starts at $5 but is not free and is capped.</strong> Its docs say the free “Developer/Hobby” plan is gone and every database needs a paid Base plan with a payment card on file before the first database. Cluster sizes are capped at PS-160 and M-320 until you have paid an invoice of at least $100. Storage for network-attached databases includes 10GB; extra storage is $0.50 per instance per additional GB, but HA production-branch storage is billed at $1.50/GB (1 primary + 2 replicas) and dev at $0.50/GB. One production branch is included; each extra production branch is billed at the selected cluster size per month. SSO costs $199 a month on any plan.</p>
+            <p><strong>Third, CockroachDB's trial is time-boxed and idle clusters bill.</strong> New organizations get $400 in credits for the first 30 days; Standard clusters can be created without a card, Mission Critical requires one. If no payment method is added when the trial ends, clusters pause and are deleted after another 30 days. After that, a standalone cluster bills for what it provisions whether busy or idle — you pay for compute and storage, not for how much you query. The smallest Mission Critical layout is 3 nodes × 4 vCPU (12 vCPU), which is about $1,419 a month in compute before storage and backups. Editions cannot be switched on an existing cluster, and organizations created before 2026-09-15 keep the older CockroachDB Cloud pricing.</p>
+            <p><strong>Fourth, the extras add up in different places.</strong> PlanetScale: user-scheduled backups $0.023/GB-month, Neki/Postgres dev branches $5 per month each. CockroachDB: Data Synchronization (CDC) $0.006/vCPU-hour on Standard and $0.023 on Mission Critical, PCR $0.023, Cluster Virtualization $0.023 (preview), and data transfer $0.01/GiB within the same AWS region, $0.025/GiB to another region in the US/Europe and $0.09216/GiB to the internet (first 10 TiB, US/EU). BYOC service fee is $0.114156/vCPU-hour, the same in every cloud and region.</p>
+          <p class="quote">
+            ““On 2026-12-30: Turso Free 100 databases, 5GB storage, 500M rows read, 10M rows written, 3GB syncs, 1-day PITR; Developer $4.99/mo billed yearly, Scaler $24.92, Pro $416.58; Turso is now part of Supabase. PlanetScale has no free plan: Postgres single node from $5/month, HA from $15, Metal from $50, Vitess from $39, Neki PS-10 arm64 $30, SSO +$199/month. CockroachDB new orgs get $400 in credits for 30 days; Standard from $0.092/vCPU-hour ($67.16/vCPU-month), Mission Critical from $0.162 ($118.26), BYOC $0.114156; AWS us-east-1 storage $0.32/GiB-month Standard and $0.155 provisioned Mission Critical.””
+          </p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><strong>Decide first: row-metered or provisioned?</strong> 500M row reads a month fits Turso Free; if your queries scan whole tables, Turso bills the full table per scan and reads at $1 per billion on Developer. A steady 4 vCPU, 100 GiB Postgres in us-east-1 is about $338/month on CockroachDB Standard; PlanetScale's exact Postgres SKU prices were not in its price file at check time.</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><strong>Check how the plan handles exceeding the quota.</strong> Turso: one metric over blocks every database unless Overages is enabled. PlanetScale: no plan overage — you size the cluster and storage and pay for what is provisioned. CockroachDB: bills vCPU-hours and GiB-months, idle or not; virtual clusters scale to zero.</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><strong>Add the extras before you commit.</strong> PlanetScale SSO $199/month, extra production branch = cluster price, user-scheduled backups $0.023/GB-month. CockroachDB add-ons $0.006–$0.023/vCPU-hour, data transfer $0.01–$0.09216/GiB, Mission Critical minimum 12 vCPU. Turso PITR 1 day on Free, 10 days on Developer, 30 on Scaler, 90 on Pro.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do Turso, PlanetScale and CockroachDB Cloud compare on free tier, meters and the cost of a 4 vCPU, 100 GiB workload?</h2>
+      <p class="section-lead">USD list prices read on turso.tech/pricing, planetscale.com/pricing (+ pricing.md) and cockroachlabs.com/pricing (+ pricing.md) on 2026-12-30 22:05 KST (13:05 UTC), before tax. Where a vendor does not publish a figure, the cell says Not disclosed.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 10 columns: price, free allowance, paid allowance, extra fees, billing, limits, caps, Trap / Catch and best for.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Turso, PlanetScale and CockroachDB Cloud — free tier, meters and example costs checked 2026-12-30 22:05 KST (13:05 UTC) · USD list price, before tax · official pricing pages and price files</caption>
+          <thead>
+            <tr>
+              <th scope="col">Platform · Plan<br><span class="th-sub">Ordered: free tier, then entry paid</span></th>
+              <th scope="col">Price (USD)<br><span class="th-sub">Monthly · per unit</span></th>
+              <th scope="col">Free allowance<br><span class="th-sub">What you get for $0</span></th>
+              <th scope="col">Paid allowance<br><span class="th-sub">What the entry paid plan includes</span></th>
+              <th scope="col">Extra fees<br><span class="th-sub">Overage · add-ons · transfer</span></th>
+              <th scope="col">Billing and commitment<br><span class="th-sub">Monthly · yearly · trial</span></th>
+              <th scope="col">Limits<br><span class="th-sub">Databases · storage · compute</span></th>
+              <th scope="col">What stops or caps<br><span class="th-sub">Where the plan cuts off</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">What the headline hides</span></th>
+              <th scope="col">Best for<br><span class="th-sub">Who should pick it</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Turso</span>
+                <span class="prod-name">Free → Developer $4.99/mo yearly → Scaler $24.92 → Pro $416.58</span>
+              </th>
+              <td><span class="price-main">$0 / $4.99</span><span class="price-sub">billed yearly ($5.99 monthly) · Scaler $24.92 yearly ($29 monthly)</span><span class="cta-cell"><a class="cta-sm" href="https://turso.tech/pricing" data-tool="turso" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Turso">Check pricing</a></span></td>
+              <td>Free: 100 databases, 5GB storage, 500M rows read, 10M rows written, 3GB syncs, 1-day point-in-time restore, community support</td>
+              <td>Developer $4.99/mo yearly: unlimited databases, 9GB storage, 2.5B rows read, 25M rows written, 10GB syncs, 10-day PITR, 3-day audit logs; Scaler $24.92/mo yearly: 24GB, 100B reads, 100M writes, 24GB syncs, 30-day PITR; Pro $416.58/mo yearly: 50GB, 250B reads, 250M writes, 100GB syncs, 90-day PITR, priority email</td>
+              <td>Overage (when enabled): storage $0.75/GB Developer → $0.45 Pro; reads $1/B Developer → $0.75 Pro; writes $1/M → $0.75; syncs $0.35/GB → $0.15; Enterprise custom</td>
+              <td>Monthly plans billed on the first day of each month; yearly billing shown with savings (Developer save $1/mo, Scaler $4.08, Pro $82.42); no trial mentioned</td>
+              <td>Free: 100 databases, 5GB, 500M reads, 10M writes, 3GB syncs, 1-day PITR; branches and PITR restores each consume a database and storage; Turso is now part of Supabase</td>
+              <td>Free, or paid with Overages disabled: exceeding any single metric blocks all databases; with Overages enabled you are topped up one increment at a time</td>
+              <td class="trap-cell">Row-based meter counts every row touched (full scan = whole table; index updates add writes); one metric over blocks all DBs; deleting or branching consumes quotas; monthly price is higher than the yearly headline</td>
+              <td>Many mostly-idle small databases (per tenant or per agent) and low-traffic side projects</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">PlanetScale</span>
+                <span class="prod-name">No free plan → Postgres $5 → HA $15 → Neki $30 → Vitess $39 → Metal $50</span>
+              </th>
+              <td><span class="price-main">$5</span><span class="price-sub">single-node Postgres PS-5 · HA from $15 · Metal from $50 · Neki PS-10 arm64 $30</span><span class="cta-cell"><a class="cta-sm" href="https://planetscale.com/pricing" data-tool="planetscale" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — PlanetScale">Check pricing</a></span></td>
+              <td>No free plan — the Developer/Hobby plan is retired; a payment card is required before the first database</td>
+              <td>Postgres single node from $5/month (PS-5, --replicas 0); HA from $15/month (1 primary + 2 replicas across 3 AZ); Metal from $50/month; Vitess from $39/month; Neki standard PS-10 arm64 1/8 vCPU 1 GiB $30/month, x86 $39; PS-20 $50/$59, PS-40 $83/$99, PS-80 $148/$179, PS-160 $286/$349; Neki routers $6 (NKR-0) to $5,260 (NKR-640)</td>
+              <td>Additional storage $0.50 per instance per GB (HA prod branch $1.50/GB, dev $0.50/GB); SSO $199/month per org; user-scheduled backups $0.023/GB-month; Neki/Postgres dev branches $5/month each; additional production branch = cluster size/month; Business support add-on</td>
+              <td>Pay month to month; mid-cycle proration (PS-10→PS-20 halfway = $39/2 + $59/2 = $49); default backups every 12 hours; Neki price snapshot AWS us-east-1 generated 2026-12-30</td>
+              <td>Cluster sizes capped at PS-160 and M-320 until an invoice of at least $100 is paid; strongest example main PS-40 $99 + 2×PS-20 $59 = $217/month; Vitess dev branches ~1,440 h included (month hours × 2); 3 AZ, unmetered connections, 6-month audit logs</td>
+              <td>No free tier; no overage concept for compute; card required before first database; sizes capped until $100 paid; SSO costs $199/month on every plan including Enterprise</td>
+              <td class="trap-cell">No free plan; HA storage at $1.50/GB; each extra production branch is another full cluster; SSO $199/month; Postgres/Vitess SKU tables in pricing.md were empty at check time so only starting prices are published</td>
+              <td>Teams that want a predictable monthly cluster price for Postgres, Vitess or Neki with branching</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">CockroachDB Cloud</span>
+                <span class="prod-name">$400 trial → Standard $0.092/vCPU-h → Mission Critical $0.162/vCPU-h → BYOC $0.114156</span>
+              </th>
+              <td><span class="price-main">$0.092</span><span class="price-sub">per vCPU-hour Standard (≈$67.16/vCPU-month) · Mission Critical $0.162</span><span class="cta-cell"><a class="cta-sm" href="https://www.cockroachlabs.com/pricing/" data-tool="cockroachdb-cloud" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — CockroachDB Cloud">Check pricing</a></span></td>
+              <td>New organizations get $400 in free trial credits for their first 30 days; self-hosted CockroachDB is free with an Enterprise Free license for businesses under $10M annual revenue (telemetry required)</td>
+              <td>Standard from $0.092/vCPU-hour AWS us-east-1 (storage $0.32/GiB-month, backups $0.023/GiB-month): 4 vCPU + 100 GiB ≈ $338/month; Mission Critical from $0.162/vCPU-hour (provisioned storage $0.155, backups $0.023): smallest 12 vCPU + 100 GiB ≈ $1,527/month; BYOC service fee $0.114156/vCPU-hour (Mission Critical only)</td>
+              <td>CDC add-on $0.006/vCPU-hour Standard, $0.023 Mission Critical; PCR $0.023; Cluster Virtualization $0.023 (preview); data transfer same region $0.01/GiB, cross-region $0.025 (US/EU) to $0.10 (Seoul), internet from $0.09216/GiB; BYOC: your cloud bills the infrastructure</td>
+              <td>Metered by the minute, billed monthly, no plan fees and no minimum; annual commitments may qualify for volume discounts; trial ends at 30 days or when credits run out; prices for orgs created on or after 2026-09-15</td>
+              <td>Standard: AWS and GCP only (e.g. AWS us-east-1, us-east-2, us-west-2, eu-west-1/2/central-1, ap-south-1, ap-southeast-1/3), 10 regions listed; 99.99% SLA; storage usage-based on logical data with 3 copies included; Mission Critical: 99.99% single-region, 99.999% multi-region, AWS/GCP/Azure</td>
+              <td>Trial ends after 30 days or $400; without a payment method clusters pause and are deleted 30 days later; idle standalone clusters keep billing; edition cannot be changed on an existing cluster</td>
+              <td class="trap-cell">Idle clusters bill full compute; Mission Critical minimum is 12 vCPU (~$1,419/mo compute); provisioned storage ≈4.5× logical data; GCP storage $0.70/GiB-month vs $0.32 on AWS; orgs before 2026-09-15 keep old pricing</td>
+              <td>Multi-region Postgres-compatible workloads needing 99.999% SLA, CMEK, HIPAA or BYOC</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">All prices are USD list prices on turso.tech/pricing, planetscale.com/pricing (plus planetscale.com/pricing.md, snapshot generated 2026-12-30T12:57Z for AWS us-east-1) and cockroachlabs.com/pricing (plus cockroachlabs.com/pricing.md, effective 2026-09-15) on 2026-12-30 22:05 KST (13:05 UTC), before tax. “—” means not applicable. PlanetScale's pricing.md Neki SKU tables were populated, but its Postgres and Vitess SKU tables were empty at check time; only the published starting prices and the Neki table are used. CockroachDB's $338 and $1,527 examples are Cockroach Labs' own published estimates for AWS us-east-1.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What does each plan actually include — and where did each number come from?</h2>
+      <p class="section-lead">Plan names, meters, rates and limits exactly as listed on the official pricing pages and price files read on 2026-12-30 22:05 KST.</p>
+
+      <div class="cards">
+        <article class="card" id="turso" aria-labelledby="card-turso-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Free 100 DBs · 500M rows read · Developer $4.99/mo yearly</span>
+          </div>
+          <h3 id="card-turso-title">Turso — the only free plan, metered in rows read and written</h3>
+          <p class="card-price">$0–$416.58 <small>Free $0 · Developer $4.99/mo yearly ($5.99 monthly) · Scaler $24.92 ($29) · Pro $416.58 ($499) · Enterprise custom</small><span class="coupon">Official pricing page: turso.tech/pricing · checked 2026-12-30 22:05 KST</span></p>
+          <dl class="specs">
+            <dt>Free $0/month</dt><dd>100 databases, 5GB storage, 500M rows read, 10M rows written, 3GB syncs, 1-day point-in-time restore, restore deleted DBs, DPA, IP allow lists, AWS VPC allow lists, community support.</dd>
+            <dt>Developer $4.99/month billed yearly (save $1/month → $5.99 monthly)</dt><dd>Unlimited databases, 9GB storage + $0.75/GB, 2.5B rows read + $1 per billion, 25M rows written + $1 per million, 10GB syncs + $0.35/GB, 10-day PITR, 3-day audit log retention, community support.</dd>
+            <dt>Scaler $24.92/month billed yearly (save $4.08 → $29 monthly)</dt><dd>Unlimited databases, 24GB storage + $0.50/GB, 100B rows read + $0.80/billion, 100M rows written + $0.80/million, 24GB syncs + $0.25/GB, 30-day PITR, 14-day audit logs, community support.</dd>
+            <dt>Pro $416.58/month billed yearly (save $82.42 → $499 monthly)</dt><dd>Unlimited databases, 50GB storage + $0.45/GB, 250B rows read + $0.75/billion, 250M rows written + $0.75/million, 100GB syncs + $0.15/GB, 90-day PITR, 30-day audit logs, priority email support.</dd>
+            <dt>How usage is counted</dt><dd>Every row touched counts: an unindexed lookup scans and counts the whole table; an INSERT/UPDATE/DELETE on a table with indexes counts as more than one row written. Drizzle Studio in the dashboard counts as rows read and written. Branches and PITR restores each use one database and storage quota.</dd>
+            <dt>Overage behaviour</dt><dd>Free: you must upgrade. Paid with Overages enabled: auto top-up one increment at a time, charged at month end. Overages disabled: databases are blocked once any single metric is exceeded. Vegas Blackout: once a month you can pick one day and have that day's reads, writes, storage and syncs not charged. Banner: “Turso is now part of Supabase.”</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> If your traffic is small and indexed, this is the cheapest start by far — $0 to begin and $4.99 a month yearly. The danger is a single full-table scan or a runaway write loop blocking every database on any one metric.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Turso</span>
+                <a class="cta" href="https://turso.tech/pricing" data-tool="turso" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Turso">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="planetscale" aria-labelledby="card-planetscale-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--green">No free plan · Postgres $5 · HA $15 · Vitess $39 · Neki $30</span>
+          </div>
+          <h3 id="card-planetscale-title">PlanetScale — provisioned cluster pricing, no free tier, capped until you pay $100</h3>
+          <p class="card-price">$5–$2,799 <small>Postgres single node from $5 · HA from $15 · Metal from $50 · Vitess from $39 · Neki PS-10 arm64 $30 · Neki up to PS-1280 $2,799/mo</small><span class="coupon">Official pricing page: planetscale.com/pricing · pricing.md snapshot 2026-12-30 · checked 2026-12-30 22:05 KST</span></p>
+          <dl class="specs">
+            <dt>No free plan</dt><dd>Docs: “PlanetScale does not offer a free plan, previously known as the Developer or Hobby plan.” A payment card is required before the first database (per the docs' agent instructions).</dd>
+            <dt>Postgres</dt><dd>Single node from $5/month (PS-5, --replicas 0); High Availability (1 primary + 2 replicas across 3 AZ) from $15/month; Metal from $50/month. Postgres SKU table was empty in pricing.md at check time (Not disclosed).</dd>
+            <dt>Vitess and Neki</dt><dd>Vitess (MySQL-compatible, sharded) from $39/month. Neki (sharded Postgres) standard: PS-10 arm64 $30 / x86 $39, PS-20 $50/$59, PS-40 $83/$99, PS-80 $148/$179, PS-160 $286/$349, PS-320 $570/$699, PS-640 $1,135/$1,399; additional replica $10–$467. Special Neki3-node per shard; routers NKR-0 $6 to NKR-640 $5,260; metal M-10 $40–$140.</dd>
+            <dt>Storage and branches</dt><dd>10GB network-attached storage included; additional $0.50 per instance per GB (HA production branch $1.50/GB for 1 primary + 2 replicas; dev $0.50/GB). 1 production branch included; extra production branches billed at the cluster size per month. Vitess dev branches ~1,440 h included; Neki/Postgres dev branches $5/month each.</dd>
+            <dt>Add-ons</dt><dd>SSO $199/month per organization on any plan (Enterprise included); Business support add-on; user-scheduled backups $0.023/GB-month (default backups every 12 hours are free).</dd>
+            <dt>Limits and caps</dt><dd>Cluster sizes capped at PS-160 and M-320 until you have paid an invoice of at least $100; 3 availability zones; unmetered connections; 6-month audit log retention; prorated mid-cycle billing (PS-10→PS-20 halfway = $39/2 + $59/2 = $49); example main PS-40 $99 + 2×PS-20 $59 = $217/month.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The cheapest paid entry ($5 Postgres single node, $15 HA) and the clearest bill in the group. Remember it is not free, the card is required up front, and SSO is $199 a month on top.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">PlanetScale</span>
+                <a class="cta" href="https://planetscale.com/pricing" data-tool="planetscale" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — PlanetScale">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="cockroachdb-cloud" aria-labelledby="card-cockroachdb-cloud-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--blue">$400 trial · Standard $0.092/vCPU-h · Mission Critical $0.162</span>
+          </div>
+          <h3 id="card-cockroachdb-cloud-title">CockroachDB Cloud — vCPU-hours, GiB-months and idle clusters that keep billing</h3>
+          <p class="card-price">$0.092–$0.162 <small>per vCPU-hour (Standard ≈$67.16/vCPU-month · Mission Critical ≈$118.26/vCPU-month)</small><span class="coupon">Official pricing page and pricing.md: cockroachlabs.com/pricing · effective 2026-09-15 · checked 2026-12-30 22:05 KST</span></p>
+          <dl class="specs">
+            <dt>Trial</dt><dd>New organizations get $400 in free trial credits for their first 30 days. Standard clusters can be created without a credit card; Mission Critical requires one. If no payment method is added when the trial ends, clusters pause; add one within 30 days or they are deleted.</dd>
+            <dt>Standard</dt><dd>From $0.092/vCPU-hour (= $67.16/vCPU-month at 730 h) in AWS us-east-1; shared infrastructure; 99.99% uptime SLA; AWS and GCP, single or multi-region; usage-based storage billed on logical data with 3 copies included ($0.32/GiB-month AWS us-east-1, $0.70 on GCP); backups $0.023/GiB-month; CDC add-on $0.006/vCPU-hour.</dd>
+            <dt>Mission Critical</dt><dd>From $0.162/vCPU-hour (= $118.26/vCPU-month); dedicated infrastructure; 99.99% single-region and 99.999% multi-region SLA; AWS, GCP and Azure; provisioned storage ($0.155/GiB-month AWS us-east-1) or usage-based preview (Plenum, not billed during preview); egress controls, CMEK, PCI DSS and HIPAA; virtual clusters; smallest layout 3 nodes × 4 vCPU (12 vCPU).</dd>
+            <dt>Published examples (AWS us-east-1, all month, 100 GiB, hourly backups 30 days)</dt><dd>Standard 4 vCPU: about $338/month = $268 compute (4 × $0.092 × 730 h) + $32 storage (100 GiB × $0.320) + $38 backups (about 1,641 GiB × $0.023). Mission Critical 12 vCPU: about $1,527/month = $1,419 compute + $70 storage (450 GiB × $0.155) + $38 backups. Standard 2 vCPU: about $204/month.</dd>
+            <dt>BYOC (bring your own cloud)</dt><dd>Mission Critical only: $0.114156/vCPU-hour service fee ($83.33/vCPU-month at 730 h), the same in every cloud and region, plus add-ons; your cloud provider bills compute, storage, backups and data transfer. 12 vCPU ≈ $1,000/month in service fees; the same cluster for 48 hours ≈ $65.75.</dd>
+            <dt>Add-ons, transfer and limits</dt><dd>CDC $0.023/vCPU-hour Mission Critical; PCR $0.023; Cluster Virtualization $0.023 (preview); data transfer same region $0.01/GiB, cross-region $0.025 (US/CA/EU) to $0.10 (Seoul), internet $0.09216/GiB (first 10 TiB, US/EU) to $0.12902 (Seoul); data in is free. Idle clusters bill; edition cannot be changed on an existing cluster; orgs created before 2026-09-15 keep existing CockroachDB Cloud pricing; self-hosted Enterprise Free for businesses under $10M revenue.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Best for multi-region or BYOC workloads that need 99.999% and HIPAA/CMEK. You pay for provisioned vCPUs around the clock: the cheapest Mission Critical cluster is about $1,527 a month.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">CockroachDB Cloud</span>
+                <a class="cta" href="https://www.cockroachlabs.com/pricing/" data-tool="cockroachdb-cloud" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — CockroachDB Cloud">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> Which prices are not published — and why are they left out of the tables?</h2>
+      <p class="section-lead">Items that exist but have no public price or figure on the official pages or price files at check time, so they are not in the tables above.</p>
+      <div class="callout" role="note" aria-label="Not published items">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Prices and figures the official pages do not publish</p>
+          <ul class="plain">
+              <li><strong>PlanetScale Postgres and Vitess SKU tables</strong> — pricing.md was generated on 2026-12-30 but its Postgres and Vitess SKU tables were empty; only the starting prices ($5, $15, $50, $39) are published in the text. The live SKU catalog is a read-only Postgres database that this guide did not query.</li>
+              <li><strong>PlanetScale Enterprise and PlanetScale Managed</strong> — custom pricing; the service fee percentage for PlanetScale Managed is Not disclosed.</li>
+              <li><strong>Turso Enterprise</strong> — custom pricing; contact sales.</li>
+              <li><strong>CockroachDB annual commitment discounts</strong> — volume discounts exist but no rates are published.</li>
+              <li><strong>Taxes and cloud-provider charges</strong> — every price is before tax; BYOC infrastructure is billed by your cloud provider and not estimated here.</li>
+          </ul>
+          <p>None of these are included in the totals above. “Not disclosed” in the tables means the official page or price file published no figure at check time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What did we verify on these pricing pages and price files, and what remains unconfirmed?</h2>
+      <p class="section-lead">What the numbers in this guide rest on, what we could not confirm, and what can change before you buy.</p>
+      <div class="tldr">
+        <p class="tldr-label">What We Verified · What Remains Unconfirmed · Checked 2026-12-30 22:05 KST (2026-12-30 13:05 UTC)</p>
+        <p class="tldr-answer">
+
+We read the official pricing pages and machine-readable price files of Turso (turso.tech/pricing), PlanetScale (planetscale.com/pricing and pricing.md, generated 2026-12-30T12:57Z) and CockroachDB Cloud (cockroachlabs.com/pricing and pricing.md, effective 2026-09-15) over HTTP on 2026-12-30 around 22:00–22:05 KST (13:00–13:05 UTC), with prices displayed in USD. We did not create a database, connect to a database or buy any plan. The items below were not confirmed or may change.
+        
+        </p>
+        <ul class="tldr-points">
+          <li><strong>When and how we checked</strong> — 2026-12-30, 22:00–22:05 KST (13:00–13:05 UTC); turso.tech/pricing (plan table, overage rates, FAQ JSON-LD, Supabase banner); planetscale.com/pricing + pricing.md (starting prices, Neki SKU table, routers, docs' plans page for storage, branches, SSO, backups); cockroachlabs.com/pricing + pricing.md (Standard and Mission Critical rates, examples, BYOC, add-ons, data transfer, region table).</li>
+          <li><strong>Not confirmed</strong> — ① checkout tax/VAT by country; ② PlanetScale Postgres/Vitess SKU prices beyond the starting prices; ③ PlanetScale Enterprise and PlanetScale Managed pricing; ④ Turso Enterprise pricing; ⑤ CockroachDB annual commitment discount rates; ⑥ your actual row-read/write counts or vCPU usage (we did not run any workload).</li>
+          <li><strong>Turso details</strong> — the page banner says “Turso is now part of Supabase. Your use of Turso is governed by the Supabase Terms of Service.” Monthly prices are derived from the page's own “billed yearly, save $X/month” notes: Developer $4.99 + $1 = $5.99; Scaler $24.92 + $4.08 = $29; Pro $416.58 + $82.42 = $499.</li>
+          <li><strong>CockroachDB details</strong> — prices apply to organizations created on or after 2026-09-15; older organizations keep their existing CockroachDB Cloud plan and pricing. Provisioned storage for Mission Critical is estimated at about 4.5× logical data in one region (about 7.5× multi-region).</li>
+          <li><strong>What could change before you buy</strong> — all rates and quotas; the Turso/Supabase integration terms; PlanetScale's SKU catalog (a live database snapshot); CockroachDB trial terms ($400 for 30 days) and region availability.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before you commit to a serverless SQL plan?</h2>
+      <p class="section-lead">Six checks that stop the usual “free tier” and “pay only for what you use” surprises when choosing between Turso, PlanetScale and CockroachDB Cloud.</p>
+      <ol class="steps">
+        <li><strong>Match the meter to your queries.</strong> Turso counts every row touched: an unindexed lookup scans and bills the whole table, and every index updated by a write adds a row written. 500M rows read a month disappears quickly with full scans.</li>
+        <li><strong>Check whether there is a free plan at all.</strong> Turso has one (100 databases, 5GB, 500M reads); PlanetScale has none (from $5/month, card required); CockroachDB gives $400 in credits for 30 days only.</li>
+        <li><strong>Know what happens at the quota.</strong> Turso blocks every database when one metric is exceeded unless Overages is on. PlanetScale has no usage overage — you pay for the cluster size you choose. CockroachDB bills provisioned vCPU-hours and GiB-months, idle or busy.</li>
+        <li><strong>Add storage, branches and SSO.</strong> PlanetScale: extra storage $0.50/GB (HA production $1.50/GB), extra production branch = full cluster price, dev branch $5/month (Neki/Postgres), SSO $199/month, user-scheduled backups $0.023/GB-month.</li>
+        <li><strong>Do the 4 vCPU, 100 GiB arithmetic.</strong> CockroachDB Standard in AWS us-east-1: about $338/month (Cockroach Labs' own example). Mission Critical 12 vCPU: about $1,527/month. BYOC 12 vCPU: about $1,000/month service fee plus your cloud bill.</li>
+        <li><strong>Check the caps and the fine print.</strong> PlanetScale caps cluster sizes at PS-160 and M-320 until you pay a $100 invoice; CockroachDB Standard is not offered in every region (Seoul and Tokyo list Mission Critical only) and an edition cannot be changed on an existing cluster.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions (FAQ)</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which of Turso, PlanetScale and CockroachDB Cloud has a free plan?</span></h3>
+          <p>Only Turso. Its Free plan includes 100 databases, 5GB storage, 500M rows read, 10M rows written, 3GB syncs and a 1-day point-in-time restore. PlanetScale says it no longer offers a free plan — Postgres single node starts at $5 a month. CockroachDB gives new organizations $400 in credits for their first 30 days, not a free plan.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Turso cost after the free plan?</span></h3>
+          <p>Developer is $4.99 a month billed yearly ($5.99 monthly) with unlimited databases, 9GB storage, 2.5B rows read and 25M rows written. Scaler is $24.92 a month yearly (24GB, 100B reads, 100M writes) and Pro $416.58 a month yearly (50GB, 250B reads, 250M writes, 90-day PITR). Overage rates drop as you move up: storage $0.75 down to $0.45 per GB, reads $1 down to $0.75 per billion.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does PlanetScale still have a free tier?</span></h3>
+          <p>No. PlanetScale's documentation says it does not offer a free plan, previously known as the Developer or Hobby plan; all databases need a paid Base plan starting with single-node Postgres at $5 a month. A payment card is required before the first database, and cluster sizes are capped at PS-160 and M-320 until you have paid an invoice of at least $100.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does a 4 vCPU, 100 GiB database cost on CockroachDB Cloud?</span></h3>
+          <p>Cockroach Labs' own example for AWS us-east-1, running all month with hourly backups kept 30 days: Standard 4 vCPU is about $338 a month ($268 compute, $32 storage, $38 backups); Standard 2 vCPU about $204. Mission Critical's smallest layout is 12 vCPU (3 nodes × 4 vCPU), about $1,527 a month ($1,419 compute, $70 provisioned storage, $38 backups).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What happens when Turso's free limits are exceeded?</span></h3>
+          <p>On Free you have to upgrade to a paid plan. On a paid plan with Overages disabled, exceeding any single metric — storage, rows read, rows written or syncs — blocks all your databases even if the other metrics are under quota. With Overages enabled, you are topped up one increment at a time and charged at month end. Turso also offers a once-a-month “Vegas Blackout” day whose usage is not charged.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does CockroachDB bill for idle clusters?</span></h3>
+          <p>Yes, for a standalone Standard or Mission Critical cluster: you pay for the compute you provision and the data you store, so a quiet cluster costs the same per hour as a busy one. Virtual clusters on a Mission Critical host are the exception — an idle virtual cluster scales to zero.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is CockroachDB BYOC and what does it cost?</span></h3>
+          <p>BYOC (bring your own cloud) runs Mission Critical clusters in your own AWS, GCP or Azure account, which Cockroach Labs operates. Cockroach Labs charges a service fee of $0.114156 per vCPU-hour ($83.33 per vCPU-month) plus add-ons, and your cloud provider bills the compute, storage, backups and data transfer. 12 vCPU for a full month is about $1,000 in service fees.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is Turso still Turso?</span></h3>
+          <p>Yes, but its pricing page now states that Turso is part of Supabase and that use of Turso is governed by the Supabase Terms of Service. The plans and prices listed on 2026-12-30 were Free $0, Developer $4.99, Scaler $24.92 and Pro $416.58 per month billed yearly.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Every official page and price file we read for this guide, checked 2026-12-30 22:05 KST (13:05 UTC). Prices and terms are as listed on those pages at check time.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Turso — Pricing</span></h3>
+          <p><a href="https://turso.tech/pricing" rel="noopener">https://turso.tech/pricing</a> (Free, Developer, Scaler, Pro, Enterprise; included databases, storage, rows read/written, syncs, PITR; overage rates; FAQ and Supabase banner; checked 2026-12-30 22:05 KST).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>PlanetScale — Pricing and pricing.md</span></h3>
+          <p><a href="https://planetscale.com/pricing" rel="noopener">https://planetscale.com/pricing</a> and <a href="https://planetscale.com/pricing.md" rel="noopener">https://planetscale.com/pricing.md</a> (starting prices, Neki SKU and router tables, AWS us-east-1 snapshot generated 2026-12-30); plans, storage, branches, SSO and backups: <a href="https://planetscale.com/docs/planetscale-plans" rel="noopener">https://planetscale.com/docs/planetscale-plans</a>.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>CockroachDB Cloud — Pricing and pricing.md</span></h3>
+          <p><a href="https://www.cockroachlabs.com/pricing/" rel="noopener">https://www.cockroachlabs.com/pricing/</a> and <a href="https://www.cockroachlabs.com/pricing.md" rel="noopener">https://www.cockroachlabs.com/pricing.md</a> (Standard and Mission Critical rates, examples, BYOC service fee, add-ons, data transfer, region table, FAQ; effective 2026-09-15; checked 2026-12-30 22:05 KST).</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Turso row and storage quotas and overage rates, PlanetScale cluster and storage prices, and CockroachDB Cloud rates, quotas and add-ons are as listed on the official pricing pages and price files of Turso, PlanetScale and CockroachDB Cloud on <time datetime="2026-12-30">2026-12-30</time> at 22:05 KST (13:05 UTC), in USD, before tax, and may change at any time. Calculations marked “about” are our own and rounded. Items marked “Not disclosed” were not published on the official page at check time. This page does not constitute a price guarantee; confirm the price at checkout.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All comparison guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Travelpayouts Drive (site ownership verification) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>터소 vs 플래닛스케일 vs 코크로치DB 클라우드 2027: 서버리스 SQL 요금 함정 — 행 읽기·vCPU-시간·유휴 과금</title>
+  <meta name="description" content="2026-12-30 22:05 KST USD 기준, turso.tech/pricing·planetscale.com/pricing·cockroachlabs.com/pricing 확인: Turso 무료 DB 100·행 읽기 5억·5GB, Developer 연 결제 월 $4.99. PlanetScale 무료 없음 — Postgres $5~, HA $15~, Vitess $39~, Neki $30~. CockroachDB $400 체험 크레딧, Standard vCPU-시간당 $0.092, Mission Critical $0.162, BYOC $0.114156.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/turso-vs-planetscale-vs-cockroachdb-cloud.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/turso-vs-planetscale-vs-cockroachdb-cloud.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/turso-vs-planetscale-vs-cockroachdb-cloud.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/turso-vs-planetscale-vs-cockroachdb-cloud.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/turso-vs-planetscale-vs-cockroachdb-cloud.html">
+  <meta property="og:title" content="Turso vs PlanetScale vs CockroachDB 2027: 서버리스 SQL 요금 함정">
+  <meta property="og:description" content="Turso 무료 행 읽기 5억, Developer 연 $4.99/월. PlanetScale 무료 없음: Postgres $5, HA $15, Vitess $39. CockroachDB $400 체험, Standard $0.092/vCPU-h, Mission Critical $0.162. 2026-12-30 USD.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/turso-vs-planetscale-vs-cockroachdb-cloud.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Turso vs PlanetScale vs CockroachDB Cloud 2027 — 행 읽기, vCPU-시간, 저장, 유휴 과금 비교, 2026-12-30 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="터소 vs 플래닛스케일 vs 코크로치DB 2027: 서버리스 SQL 요금 비교">
+  <meta name="twitter:description" content="Turso 무료 DB 100·행 읽기 5억·Developer 연 $4.99/월 · PlanetScale 무료 없음, Postgres $5, HA $15, Vitess $39 · CockroachDB $400 체험, Standard $0.092/vCPU-h, Mission Critical $0.162 · 2026-12-30 USD.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/turso-vs-planetscale-vs-cockroachdb-cloud.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "터소 vs 플래닛스케일 vs 코크로치DB 클라우드 2027: 서버리스 SQL 요금 함정 — 행 읽기·vCPU-시간·유휴 과금",
+  "url": "https://a2alabs.dev/turso-vs-planetscale-vs-cockroachdb-cloud.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2026-12-30 22:05 KST USD 기준, turso.tech/pricing·planetscale.com/pricing·cockroachlabs.com/pricing 확인: Turso 무료 DB 100·행 읽기 5억·5GB, Developer 연 결제 월 $4.99. PlanetScale 무료 없음 — Postgres $5~, HA $15~, Vitess $39~, Neki $30~. CockroachDB $400 체험 크레딧, Standard vCPU-시간당 $0.092, Mission Critical $0.162, BYOC $0.114156.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Turso — 무료 데이터베이스 100개·행 읽기 5억, Developer 연 결제 월 $4.99",
+      "description": "2026-12-30 turso.tech/pricing 확인: Turso는 Supabase에 합류. 무료 DB 100개, 저장 5GB, 행 읽기 500M, 행 쓰기 10M, 싱크 3GB, PITR 1일. Developer 연 결제 월 $4.99(월 결제 $5.99)에 저장 9GB·읽기 2.5B, Scaler 연 $24.92, Pro 연 $416.58.",
+      "url": "https://turso.tech/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PlanetScale — 무료 플랜 없음, Postgres 단일 노드 월 $5~, HA $15~, Vitess $39~, Neki $30~",
+      "description": "2026-12-30 planetscale.com/pricing·pricing.md 확인: 무료 플랜(Developer/Hobby) 폐지. Postgres 단일 노드 PS-5 월 $5, HA 월 $15~, Metal 월 $50~, Vitess 월 $39~, Neki PS-10 arm64 월 $30. SSO 월 $199 추가.",
+      "url": "https://planetscale.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "CockroachDB Cloud — 30일 $400 체험 크레딧, Standard vCPU-시간당 $0.092~, Mission Critical $0.162~",
+      "description": "2026-12-30 cockroachlabs.com/pricing·pricing.md 확인: 신규 조직에 30일 $400 크레딧. Standard vCPU-시간당 $0.092(AWS us-east-1 월 $67.16/vCPU)에 사용량 기반 저장 $0.32/GiB-월, Mission Critical $0.162에 프로비저닝 저장 $0.155. BYOC 서비스 요금 $0.114156.",
+      "url": "https://www.cockroachlabs.com/pricing/",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/turso-vs-planetscale-vs-cockroachdb-cloud.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Turso·PlanetScale·CockroachDB Cloud 중 무료 플랜이 있는 곳은?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Turso뿐입니다. 무료 플랜에 DB 100개, 저장 5GB, 행 읽기 5억, 행 쓰기 1,000만, 싱크 3GB, PITR 1일이 포함됩니다. PlanetScale은 무료 플랜이 없다고 밝히며 Postgres 단일 노드가 월 $5부터입니다. CockroachDB는 무료 플랜이 아니라 신규 조직 첫 30일 $400 크레딧입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Turso 무료 플랜 이후 요금은?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Developer는 연 결제 월 $4.99(월 $5.99)로 DB 무제한, 저장 9GB, 행 읽기 2.5B, 행 쓰기 25M입니다. Scaler는 연 $24.92(24GB·읽기 100B·쓰기 100M), Pro는 연 $416.58(50GB·읽기 250B·쓰기 250M·PITR 90일)입니다. 초과 요율은 플랜이 올라갈수록 내려가 저장 GB당 $0.75→$0.45, 읽기 10억 건당 $1→$0.75입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PlanetScale에 아직 무료 등급이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "없습니다. PlanetScale 문서는 기존 Developer·Hobby 플랜을 포함해 무료 플랜을 제공하지 않는다고 밝히며 모든 DB가 단일 노드 Postgres 월 $5부터의 유료 Base 플랜을 써야 합니다. 첫 DB 전에 결제 카드가 필요하고 $100 이상 청구서를 낼 때까지 클러스터 크기가 PS-160·M-320으로 제한됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CockroachDB Cloud에서 4 vCPU·100 GiB 데이터베이스는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cockroach Labs가 공개한 AWS us-east-1 기준, 한 달 내내 시간별 백업 30일 보관 예시로 Standard 4 vCPU는 월 약 $338(컴퓨트 $268·저장 $32·백업 $38), Standard 2 vCPU는 약 $204입니다. Mission Critical 최소 레이아웃은 12 vCPU(3노드×4 vCPU)로 월 약 $1,527(컴퓨트 $1,419·프로비저닝 저장 $70·백업 $38)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Turso 무료 한도를 넘으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "무료에서는 유료 플랜으로 업그레이드해야 합니다. 유료라도 Overages가 꺼져 있으면 저장·행 읽기·행 쓰기·싱크 중 하나라도 넘는 순간 다른 항목이 한도 아래여도 모든 DB가 차단됩니다. Overages를 켜면 한 증분씩 자동 충전되고 월말에 청구됩니다. 한 달에 한 번 쓰지 않은 하루를 골라 그날 사용량을 청구하지 않는 ‘Vegas Blackout’도 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CockroachDB는 유휴 클러스터도 과금하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 독립 Standard·Mission Critical 클러스터는 프로비저닝한 컴퓨트와 저장 데이터에 대해 과금되므로 조용한 클러스터도 바쁜 클러스터와 시간당 비용이 같습니다. Mission Critical 호스트 위 가상 클러스터는 예외로 유휴 시 0으로 스케일 다운됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CockroachDB BYOC는 무엇이고 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BYOC(내 클라우드)는 내 AWS·GCP·Azure 계정에서 Mission Critical 클러스터를 Cockroach Labs가 운영하는 방식입니다. Cockroach Labs는 vCPU-시간당 $0.114156(월 $83.33/vCPU)의 서비스 요금과 애드온만 청구하고 컴퓨트·저장·백업·데이터 전송은 내 클라우드가 청구합니다. 12 vCPU 한 달이면 서비스 요금만 약 $1,000입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Turso는 아직 Turso인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 다만 요금 페이지에 Turso가 Supabase의 일부이며 Turso 사용은 Supabase 서비스 약관을 따른다고 표시됩니다. 2026-12-30 확인한 플랜은 무료 $0, Developer 연 $4.99, Scaler 연 $24.92, Pro 연 $416.58(월)입니다."
+      }
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "터소 vs 플래닛스케일 vs 코크로치DB 클라우드: 서버리스 SQL 요금 함정",
+      "item": "https://a2alabs.dev/turso-vs-planetscale-vs-cockroachdb-cloud.html"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "터소 vs 플래닛스케일 vs 코크로치DB 클라우드 2027: 서버리스 SQL 요금 함정 — 행 읽기·vCPU-시간·유휴 과금",
+  "description": "2026-12-30 22:05 KST USD 기준, turso.tech/pricing·planetscale.com/pricing·cockroachlabs.com/pricing 확인: Turso 무료 DB 100·행 읽기 5억·5GB, Developer 연 결제 월 $4.99. PlanetScale 무료 없음 — Postgres $5~, HA $15~, Vitess $39~, Neki $30~. CockroachDB $400 체험 크레딧, Standard vCPU-시간당 $0.092, Mission Critical $0.162, BYOC $0.114156.",
+  "url": "https://a2alabs.dev/turso-vs-planetscale-vs-cockroachdb-cloud.html",
+  "image": "https://a2alabs.dev/en/og/turso-vs-planetscale-vs-cockroachdb-cloud.png",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+
+  
+<style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+</style>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="./">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">구매 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">터소 vs 플래닛스케일 vs 코크로치DB 클라우드: 서버리스 SQL 요금 함정</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">Checked 2026-12-30 22:05 KST · USD</li>
+      <li>서버리스 SQL 요금 · 3개 플랫폼 · 행 읽기·vCPU-시간·저장·유휴 과금</li>
+      <li>Turso · PlanetScale · CockroachDB Cloud</li>
+    </ul>
+    <h1>
+      터소 vs 플래닛스케일 vs 코크로치DB 클라우드 2027: 서버리스 SQL 요금 함정 — 행 읽기·vCPU-시간·유휴 과금
+      <span class="h1-sub">데이터베이스는 셋, 과금 단위도 셋: Turso는 행 읽기·쓰기, PlanetScale은 월 단위 클러스터 크기, CockroachDB는 vCPU-시간과 GiB-월 — 4 vCPU·100 GiB 워크로드의 2027년 실제 비용</span>
+    </h1>
+    <p class="lede">
+      <p>2027년 서버리스·분산 SQL 데이터베이스를 고른다면? 2026-12-30 <strong>Turso, PlanetScale, CockroachDB Cloud</strong>의 공식 USD 요금 페이지와 기계 판독 가격 파일을 열어 확인 가능한 모든 요율을 읽었습니다.</p>
+      <p>핵심만 보면: <strong>Turso</strong>는 이제 <strong>Supabase에 합류</strong>했고 무료 플랜에 <strong>데이터베이스 100개, 저장 5GB, 행 읽기 5억, 행 쓰기 1,000만</strong>을 줍니다. <strong>Developer는 연 결제 월 $4.99</strong>(월 결제 $5.99)입니다. <strong>PlanetScale에는 무료 플랜이 없습니다</strong> — Postgres 단일 노드 <strong>$5</strong>~, HA <strong>$15</strong>~, Vitess <strong>$39</strong>~, Neki <strong>$30</strong>~입니다. <strong>CockroachDB</strong>는 신규 조직에 <strong>30일 $400 크레딧</strong>을 주고, <strong>Standard는 vCPU-시간당 $0.092~</strong>, <strong>Mission Critical은 $0.162~</strong>이며, 회사가 공개한 4 vCPU·100 GiB Standard 클러스터 예시는 <strong>월 약 $338</strong>입니다.</p>
+    </p>
+    <ul class="meta-row" aria-label="기준">
+      <li><strong>확인</strong><time datetime="2026-12-30T22:05:00+09:00">2026-12-30 22:05 KST</time> (13:05 UTC)</li>
+      <li><strong>기준</strong>4 vCPU · 논리 데이터 100 GiB · 단일 리전 · 한 달 내내(730시간) · 월 결제, USD</li>
+      <li><strong>통화</strong>USD 정가 · 세전</li>
+      <li><strong>플랜</strong>Turso · PlanetScale · CockroachDB Cloud</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">2026-12-30 22:05 KST 확인 · USD · 서버리스/분산 SQL · 행 읽기·vCPU-시간·저장·유휴 과금 · 출처: turso.tech, planetscale.com, cockroachlabs.com · 공식 요금 페이지·가격 파일 · 가격은 변경됨</p>
+        <p>고지: 이 페이지에는 제휴·후원 링크가 없습니다. 모든 링크는 각 사업자 공식 요금 페이지나 가격 파일로 바로 연결되며 수수료를 받지 않습니다. 데이터베이스를 만들거나 쿼리를 실행하거나 플랜을 구매해 보지 않았고, 숫자는 2026-12-30 22:05 KST 공개된 USD 정가(세전)입니다. PlanetScale의 기계 판독 가격 파일에서 Postgres·Vitess SKU 표가 비어 있었으므로 공개 시작 가격과 Neki SKU만 사용했습니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 행 읽기·vCPU-시간·유휴 시간까지 따지면 2027년 어느 서버리스 SQL이 가장 저렴할까? — Quick Answer</h2>
+      <p class="section-lead">워크로드 모양부터 정하세요: 대부분 유휴인 멀티테넌트 데이터베이스 다수, 꾸준한 HA Postgres 클러스터, SLA가 엄격한 멀티 리전 Postgres 중 어느 쪽인지에 따라 맞는 과금 단위가 다릅니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답">
+        <p class="qa-label">QUICK ANSWER · TURSO VS PLANETSCALE VS COCKROACHDB CLOUD · 2026-12-30 22:05 KST 확인 · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열이 보입니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">상황별 빠른 답 — 워크로드 모양 기준 (USD 정가, 세전; 2026-12-30 22:05 KST 확인)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 상황</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격 (USD)</th>
+                <th scope="col">받는 것 / 한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">대부분 유휴인 작은 데이터베이스 여러 개(테넌트·에이전트별 1개)</th>
+                <td><strong>Turso — 무료 / Scaler</strong><br>무료 DB 100개</td>
+                <td><span class="price-main">$0</span><br>무료 DB 100 · 5GB · 읽기 5억 행</td>
+                <td>DB 100개, 저장 5GB, 행 읽기 5억, 행 쓰기 1,000만, 싱크 3GB, PITR 1일 · Scaler 연 결제 월 $24.92에 DB 무제한·24GB</td>
+                <td class="qa-trap">무료에서 항목 하나라도 한도를 넘으면 다른 항목이 남아도 모든 DB가 차단됨 · 브랜치·복원마다 DB 1개와 저장 할당량을 소모 · Turso는 Supabase에 합류</td>
+              </tr>
+              <tr>
+                <th scope="row">사이드 프로젝트·스테이징용 단일 노드 Postgres</th>
+                <td><strong>PlanetScale — Postgres 단일 노드</strong></td>
+                <td><span class="price-main">$5</span><br>PS-5 · 월</td>
+                <td>Postgres 단일 노드 월 $5부터(PS-5, --replicas 0), 저장 10GB 포함, 기본 백업 12시간마다, 첫 DB 전 카드 필요</td>
+                <td class="qa-trap">무료 플랜 자체가 없음 · 첫 DB 전 결제 카드 필요 · $100 이상 청구서를 내기 전까지 클러스터 크기가 PS-160·M-320으로 제한 · SSO 월 $199 추가</td>
+              </tr>
+              <tr>
+                <th scope="row">고가용성 Postgres 클러스터(프라이머리 1+레플리카 2, 3개 AZ)</th>
+                <td><strong>PlanetScale — HA</strong> 또는 <strong>CockroachDB Standard</strong></td>
+                <td><span class="price-main">$15</span><br>PlanetScale HA $15~ · CockroachDB 4 vCPU 약 $338</td>
+                <td>PlanetScale HA 월 $15~(1 primary + 2 replicas, 3 AZ) · CockroachDB Standard 4 vCPU·100 GiB 약 월 $338(컴퓨트 $268+저장 $32+백업 $38)</td>
+                <td class="qa-trap">PlanetScale HA 저장은 운영 브랜치 $1.50/GB(1 primary+2 replicas), 개발 $0.50/GB · CockroachDB Standard 저장은 논리 데이터×$0.32/GiB-월(AWS us-east-1), GCP는 $0.70</td>
+              </tr>
+              <tr>
+                <th scope="row">99.999% SLA, CMEK, HIPAA가 필요한 미션 크리티컬 멀티 리전</th>
+                <td><strong>CockroachDB — Mission Critical</strong></td>
+                <td><span class="price-main">$0.162</span><br>vCPU-시간당 · 12 vCPU 100 GiB 약 월 $1,527</td>
+                <td>전용 인프라, 멀티 리전 99.999% SLA, 프로비저닝 저장, 이그레스 제어, CMEK, PCI/HIPAA, 가상 클러스터 · 최소 레이아웃 3노드×4 vCPU</td>
+                <td class="qa-trap">최소 HA 레이아웃이 12 vCPU → 컴퓨트만 월 약 $1,419 · 프로비저닝 저장은 논리 데이터의 약 4.5배(단일 리전) · 유휴 클러스터도 전체 컴퓨트 과금 · 에디션은 나중에 변경 불가</td>
+              </tr>
+              <tr>
+                <th scope="row">한 달 내내 바쁜 고정 12 vCPU, 100 GiB</th>
+                <td><strong>CockroachDB — BYOC</strong>(Mission Critical 전용)</td>
+                <td><span class="price-main">$0.114156</span><br>vCPU-시간당 서비스 요금 · 약 월 $1,000</td>
+                <td>Cockroach Labs가 내 AWS/GCP/Azure 계정에서 Mission Critical을 운영 · 서비스 요금 $0.114156/vCPU-시간(월 $83.33/vCPU), 애드온 동일 요율, 인프라는 내 클라우드가 청구</td>
+                <td class="qa-trap">BYOC는 Mission Critical 전용(Standard 불가) · 12 vCPU면 서비스 요금만 월 약 $1,000이고 클라우드 청구서는 별도 · 같은 클러스터 48시간은 약 $65.75 — 사용한 만큼 과금</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note"><strong>읽는 법:</strong> Turso는 행 읽기·행 쓰기·저장·싱크를, PlanetScale은 클러스터 크기를 월 단위로, CockroachDB는 vCPU-시간·GiB-월·데이터 전송 GiB를 셉니다. <strong>미공개</strong>는 확인 시점에 공식 페이지·가격 파일에 숫자가 없었다는 뜻입니다. <strong>확인:</strong> 데이터베이스를 만들거나 쿼리를 실행해 보지 않았고, 2026-12-30 22:05 KST 공개 정가입니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">한 줄 요약 · 결론부터</p>
+        <p class="tldr-answer">
+
+2026-12-30 22:05 KST USD 기준, turso.tech/pricing·planetscale.com/pricing(및 pricing.md)·cockroachlabs.com/pricing(및 pricing.md) 확인: <strong>Turso 무료</strong>는 DB 100개, 저장 5GB, <strong>행 읽기 5억</strong>, 행 쓰기 1,000만, 싱크 3GB이고 <strong>Developer는 연 결제 월 $4.99</strong>(월 결제 $5.99), Scaler 연 $24.92, Pro 연 $416.58이며 Turso는 Supabase에 합류했습니다. <strong>PlanetScale에는 무료 플랜이 없습니다</strong>: Postgres 단일 노드 <strong>월 $5~</strong>, HA <strong>$15~</strong>, Metal <strong>$50~</strong>, Vitess <strong>$39~</strong>, Neki PS-10 arm64 <strong>$30</strong>, SSO 월 $199 추가. <strong>CockroachDB Cloud</strong>는 신규 조직에 <strong>30일 $400 크레딧</strong>을 주고, <strong>Standard vCPU-시간당 $0.092~</strong>(월 $67.16/vCPU, AWS us-east-1 저장 $0.32/GiB-월), <strong>Mission Critical $0.162~</strong>($118.26)입니다. 4 vCPU·100 GiB Standard 예시는 <strong>월 약 $338</strong>, 최소 Mission Critical 클러스터는 <strong>월 약 $1,527</strong>입니다.
+        
+        </p>
+        <ul class="tldr-points">
+          <li><strong>무료 플랜이 있는 곳은 Turso뿐입니다.</strong> DB 100개, 5GB, 행 읽기 5억, 행 쓰기 1,000만 — 다만 항목 하나라도 넘으면 업그레이드 전까지 모든 DB가 차단됩니다. Turso 페이지에는 이제 Supabase에 합류했다고 적혀 있습니다.</li>
+          <li><strong>PlanetScale은 무료 플랜을 없앴습니다.</strong> 문서에 ‘Developer/Hobby’ 플랜이 사라졌다고 명시하고 모든 DB가 월 $5부터의 유료 Base 플랜이며 첫 DB 전에 결제 카드가 필요합니다.</li>
+          <li><strong>CockroachDB만 체험 크레딧이 있습니다.</strong> 첫 30일 $400이고, 체험 종료 시 결제 수단이 없으면 클러스터가 일시정지되고 30일 뒤 삭제됩니다. 2026-09-15 이전 생성 조직은 기존 CockroachDB Cloud 요금을 유지합니다.</li>
+          <li><strong>무엇을 세는지 주의하세요.</strong> Turso는 만진 모든 행을 셉니다(전체 스캔은 테이블 전체, 쓰기는 인덱스 갱신까지). CockroachDB는 유휴 클러스터도 vCPU-시간을 과금하고, PlanetScale은 월 클러스터 크기+저장($0.50/GB, HA 운영 저장 $1.50/GB)을 과금합니다.</li>
+          <li><strong>숨은 항목.</strong> PlanetScale SSO 월 $199, 사용자 예약 백업 $0.023/GB-월, 개발 브랜치 $5/월(Neki/Postgres). CockroachDB 애드온 vCPU-시간당 $0.006~$0.023, 데이터 전송 같은 리전 $0.01/GiB, 인터넷 $0.09216/GiB.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">유일한 실질 무료 등급 · $0</span>
+          <h3>Turso</h3>
+          <p class="pick-price">$0 <small>무료 DB 100 · 행 읽기 5억 · 5GB</small></p>
+          <p>세 곳 중 무료 플랜이 있는 유일한 도구이고 연 결제 월 $4.99부터입니다. 행 단위 과금은 작은 인덱스 쿼리에는 유리하고 전체 스캔에는 불리합니다.</p>
+          <a class="pick-link" href="#turso">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Postgres 최저 진입가 · 월 $5</span>
+          <h3>PlanetScale</h3>
+          <p class="pick-price">$5 <small>Postgres 단일 노드 · HA $15 · Vitess $39 · Neki $30</small></p>
+          <p>무료 플랜은 없지만 유료 시작점은 가장 낮습니다. 단일 노드 Postgres 월 $5, 3-AZ HA 클러스터 월 $15. $100 청구서 전까지 클러스터 크기가 제한됩니다.</p>
+          <a class="pick-link" href="#planetscale">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">체험 크레딧·vCPU-시간 과금 · $400 체험</span>
+          <h3>CockroachDB Cloud</h3>
+          <p class="pick-price">$0.092 <small>vCPU-시간당 Standard · Mission Critical $0.162 · BYOC $0.114156</small></p>
+          <p>과금은 vCPU-시간+GiB-월이고 플랜 이용료·최소 금액이 없습니다. 공개된 4 vCPU·100 GiB 예시는 Standard 월 약 $338, Mission Critical은 12 vCPU부터입니다.</p>
+          <a class="pick-link" href="#cockroachdb-cloud">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 2027년 서버리스 SQL 요금의 함정은 어디서 시작되고, 실제로 과금하는 단위는 무엇일까?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">함정은 월 요금이 아니다 — Turso는 항목 하나로 전체 차단, PlanetScale은 무료 없음·크기 제한, CockroachDB는 유휴 vCPU도 시간 단위 과금</p>
+            <p><strong>첫째, Turso 무료 한도와 초과 과금에는 스위치가 있습니다.</strong> 무료이거나 유료라도 Overages가 꺼져 있으면 저장·행 읽기·행 쓰기·싱크 중 <em>하나라도</em> 넘는 순간 다른 항목이 한도 아래여도 모든 데이터베이스가 차단됩니다. Overages를 켜면 한 증분씩 자동 충전되고 월말에 초과 요율로 청구됩니다: 저장 GB당 $0.75(Developer)~$0.45(Pro), 읽기 10억 건당 $1~$0.75, 쓰기 100만 건당 $1~$0.75, 싱크 GB당 $0.35~$0.15. 행은 ‘만진 행’마다 세므로 인덱스 없는 조회는 테이블 전체를 스캔해 전부 읽기로 계산되고, 쓰기는 갱신된 인덱스마다 행 쓰기가 추가됩니다. 데이터베이스 브랜치와 PITR 복원은 각각 DB 1개와 저장 할당량을 먹습니다. 페이지 상단에는 이제 ‘Turso is now part of Supabase’가 적혀 있습니다.</p>
+            <p><strong>둘째, PlanetScale은 $5부터지만 무료가 아니고 크기도 제한됩니다.</strong> 문서에 무료 ‘Developer/Hobby’ 플랜이 사라졌다고 적혀 있고 첫 데이터베이스 전에 결제 카드가 필요합니다. $100 이상 청구서를 내기 전까지 클러스터 크기는 PS-160·M-320으로 제한됩니다. 네트워크 스토리지 DB는 10GB 포함, 추가 저장은 인스턴스당 GB마다 $0.50이지만 HA 운영 브랜치 저장은 $1.50/GB(프라이머리 1+레플리카 2), 개발은 $0.50/GB입니다. 운영 브랜치 1개가 포함되고 추가 운영 브랜치마다 선택한 클러스터 요금이 월 단위로 붙습니다. SSO는 모든 플랜에서 월 $199입니다.</p>
+            <p><strong>셋째, CockroachDB 체험은 기간이 있고 유휴 클러스터도 과금됩니다.</strong> 신규 조직은 첫 30일 $400 크레딧을 받고, Standard는 카드 없이 만들 수 있지만 Mission Critical은 카드가 필요합니다. 체험 종료 시 결제 수단이 없으면 일시정지되고 30일 뒤 삭제됩니다. 그 뒤 독립 클러스터는 바쁘든 아니든 프로비저닝한 컴퓨트·저장에 대해 과금됩니다(쿼리 양이 아니라 프로비저닝 기준). 최소 Mission Critical 레이아웃은 3노드×4 vCPU(12 vCPU)로 컴퓨트만 월 약 $1,419입니다. 기존 클러스터의 에디션은 바꿀 수 없고 2026-09-15 이전 생성 조직은 기존 CockroachDB Cloud 요금을 유지합니다.</p>
+            <p><strong>넷째, 추가 항목도 위치가 다릅니다.</strong> PlanetScale: 사용자 예약 백업 $0.023/GB-월, Neki/Postgres 개발 브랜치 개당 월 $5. CockroachDB: CDC vCPU-시간당 $0.006(Standard)·$0.023(Mission Critical), PCR $0.023, Cluster Virtualization $0.023(프리뷰), 데이터 전송은 같은 AWS 리전 $0.01/GiB, 미국·유럽 다른 리전 $0.025/GiB, 인터넷(미국/유럽 첫 10TiB) $0.09216/GiB. BYOC 서비스 요금은 클라우드·리전 관계없이 vCPU-시간당 $0.114156입니다.</p>
+          <p class="quote">
+            ““2026-12-30 기준: Turso 무료 DB 100개·저장 5GB·행 읽기 500M·행 쓰기 10M·싱크 3GB·PITR 1일; Developer 연 결제 월 $4.99, Scaler $24.92, Pro $416.58; Turso는 Supabase에 합류. PlanetScale은 무료 플랜 없음: Postgres 단일 노드 월 $5, HA $15, Metal $50, Vitess $39, Neki PS-10 arm64 $30, SSO 월 $199. CockroachDB 신규 조직 30일 $400 크레딧; Standard vCPU-시간당 $0.092(월 $67.16), Mission Critical $0.162($118.26), BYOC $0.114156; AWS us-east-1 저장 $0.32/GiB-월(Standard), $0.155(프로비저닝 Mission Critical).””
+          </p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><strong>먼저 정하세요: 행 단위 과금인가 프로비저닝인가?</strong> 월 행 읽기 5억이면 Turso 무료에 들어갑니다.다만 인덱스 없는 전체 스캔 쿼리가 많다면 스캔마다 테이블 전체가 읽기로 계산되고 Developer 읽기 요율은 10억 건당 $1입니다. us-east-1에서 꾸준한 4 vCPU·100 GiB Postgres는 CockroachDB Standard 월 약 $338입니다. PlanetScale의 정확한 Postgres SKU 가격은 확인 시점 가격 파일에 없었습니다.</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><strong>한도 초과 시 정책을 확인하세요.</strong> Turso는 항목 하나라도 넘으면 Overages를 켜지 않는 한 모든 DB가 차단됩니다. PlanetScale은 사용량 초과 개념이 없고 선택한 크기·저장에 대해 냅니다. CockroachDB는 유휴 여부와 무관하게 vCPU-시간·GiB-월을 과금하며, 가상 클러스터는 0으로 스케일 다운됩니다.</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><strong>결제 전에 추가 항목을 더하세요.</strong> PlanetScale SSO 월 $199, 추가 운영 브랜치마다 클러스터 요금, 사용자 예약 백업 $0.023/GB-월. CockroachDB 애드온 vCPU-시간당 $0.006~$0.023, 데이터 전송 $0.01~$0.09216/GiB, Mission Critical 최소 12 vCPU. Turso PITR은 무료 1일, Developer 10일, Scaler 30일, Pro 90일.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> Turso·PlanetScale·CockroachDB Cloud는 무료 등급·과금 단위·4 vCPU 100 GiB 비용에서 어떻게 다른가?</h2>
+      <p class="section-lead">2026-12-30 22:05 KST(13:05 UTC) turso.tech/pricing, planetscale.com/pricing(+pricing.md), cockroachlabs.com/pricing(+pricing.md)에서 읽은 USD 정가(세전). 숫자가 공개되지 않으면 미공개로 표시했습니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 10개 열(가격·무료 제공량·유료 제공량·추가 요금·결제·한도·중단·결제 전 함정·추천 대상)이 모두 보입니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Turso·PlanetScale·CockroachDB Cloud — 무료 등급·과금 단위·예시 비용 2026-12-30 22:05 KST(13:05 UTC) 확인 · USD 정가, 세전 · 공식 요금 페이지·가격 파일</caption>
+          <thead>
+            <tr>
+              <th scope="col">플랫폼 · 플랜<br><span class="th-sub">무료 → 진입 유료 순</span></th>
+              <th scope="col">가격 (USD)<br><span class="th-sub">월 · 단위당</span></th>
+              <th scope="col">무료 제공량<br><span class="th-sub">$0으로 받는 것</span></th>
+              <th scope="col">유료 제공량<br><span class="th-sub">진입 유료 플랜에 포함된 것</span></th>
+              <th scope="col">추가 요금<br><span class="th-sub">초과 · 애드온 · 전송</span></th>
+              <th scope="col">결제 · 약정<br><span class="th-sub">월 · 연 · 체험</span></th>
+              <th scope="col">한도<br><span class="th-sub">DB·저장·컴퓨트</span></th>
+              <th scope="col">상한·중단<br><span class="th-sub">플랜이 멈추는 지점</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 숨기는 것</span></th>
+              <th scope="col">추천 대상<br><span class="th-sub">누가 고르면 좋은가</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Turso</span>
+                <span class="prod-name">무료 → Developer 연 $4.99/월 → Scaler $24.92 → Pro $416.58</span>
+              </th>
+              <td><span class="price-main">$0 / $4.99</span><span class="price-sub">연 결제 기준(월 결제 $5.99) · Scaler 연 $24.92(월 $29)</span><span class="cta-cell"><a class="cta-sm" href="https://turso.tech/pricing" data-tool="turso" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Turso">요금 확인</a></span></td>
+              <td>무료: DB 100개, 저장 5GB, 행 읽기 500M, 행 쓰기 10M, 싱크 3GB, PITR 1일, 커뮤니티 지원</td>
+              <td>Developer 연 결제 월 $4.99: DB 무제한, 저장 9GB, 읽기 2.5B, 쓰기 25M, 싱크 10GB, PITR 10일, 감사 로그 3일 · Scaler 연 $24.92: 24GB·100B 읽기·100M 쓰기·24GB 싱크·PITR 30일 · Pro 연 $416.58: 50GB·250B 읽기·250M 쓰기·100GB 싱크·PITR 90일·우선 이메일</td>
+              <td>Overages 켰을 때: 저장 $0.75/GB(Developer)→$0.45(Pro), 읽기 10억당 $1→$0.75, 쓰기 100만당 $1→$0.75, 싱크 $0.35/GB→$0.15 · Enterprise 맞춤</td>
+              <td>월 플랜은 매월 1일 청구 · 연 결제 할인 표시(Developer 월 $1 절약, Scaler $4.08, Pro $82.42) · 체험 언급 없음</td>
+              <td>무료: DB 100개·5GB·읽기 500M·쓰기 10M·싱크 3GB·PITR 1일 · 브랜치·PITR 복원마다 DB 1개와 저장 소모 · Turso는 Supabase에 합류</td>
+              <td>무료 또는 Overages 꺼진 유료: 항목 하나라도 넘으면 모든 DB 차단 · Overages 켜면 한 증분씩 자동 충전</td>
+              <td class="trap-cell">행 단위는 만진 모든 행을 셈(전체 스캔=테이블 전체, 인덱스 갱신=추가 쓰기) · 항목 하나로 전체 DB 차단 · 브랜치·복원이 할당량 소모 · 헤드라인 연 가격이 월 결제보다 낮음</td>
+              <td>대부분 유휴인 소형 DB 다수(테넌트·에이전트별)와 저트래픽 개인 프로젝트</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">PlanetScale</span>
+                <span class="prod-name">무료 없음 → Postgres $5 → HA $15 → Neki $30 → Vitess $39 → Metal $50</span>
+              </th>
+              <td><span class="price-main">$5</span><span class="price-sub">Postgres 단일 노드 PS-5 · HA $15~ · Metal $50~ · Neki PS-10 arm64 $30</span><span class="cta-cell"><a class="cta-sm" href="https://planetscale.com/pricing" data-tool="planetscale" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — PlanetScale">요금 확인</a></span></td>
+              <td>무료 플랜 없음 — Developer/Hobby 폐지 · 첫 DB 전에 결제 카드 필요</td>
+              <td>Postgres 단일 노드 월 $5~(PS-5, --replicas 0) · HA 월 $15~(3 AZ에 primary 1+replica 2) · Metal 월 $50~ · Vitess 월 $39~ · Neki standard PS-10 arm64 1/8 vCPU 1GiB 월 $30, x86 $39 · PS-20 $50/$59, PS-40 $83/$99, PS-80 $148/$179, PS-160 $286/$349 · Neki 라우터 $6(NKR-0)~$5,260(NKR-640)</td>
+              <td>추가 저장 인스턴스당 GB $0.50(HA 운영 브랜치 $1.50/GB, 개발 $0.50/GB) · SSO 조직당 월 $199 · 사용자 예약 백업 $0.023/GB-월 · Neki/Postgres 개발 브랜치 개당 월 $5 · 추가 운영 브랜치=클러스터 요금/월 · Business 지원 애드온</td>
+              <td>월 단위 과금 · 기간 중 프로레이션(PS-10→PS-20 반달 = $39/2+$59/2=$49) · 기본 백업 12시간마다 · Neki 가격 스냅샷 AWS us-east-1 2026-12-30 생성</td>
+              <td>$100 이상 청구서 전까지 PS-160·M-320으로 크기 제한 · 예시 main PS-40 $99+2×PS-20 $59=$217/월 · Vitess 개발 브랜치 약 1,440시간 포함(월 시간×2) · 3 AZ, 연결 무제한, 감사 로그 6개월</td>
+              <td>무료 등급 없음 · 컴퓨트 초과 개념 없음 · 첫 DB 전 카드 필요 · $100 납부 전 크기 제한 · SSO는 Enterprise 포함 전 플랜 월 $199</td>
+              <td class="trap-cell">무료 없음 · HA 저장 $1.50/GB · 추가 운영 브랜치마다 클러스터 하나 값 · SSO 월 $199 · 확인 시점 pricing.md의 Postgres/Vitess SKU 표가 비어 시작 가격만 공개</td>
+              <td>Postgres·Vitess·Neki를 브랜칭과 함께 예측 가능한 월 클러스터 요금으로 쓰려는 팀</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">CockroachDB Cloud</span>
+                <span class="prod-name">$400 체험 → Standard vCPU-h $0.092 → Mission Critical $0.162 → BYOC $0.114156</span>
+              </th>
+              <td><span class="price-main">$0.092</span><span class="price-sub">vCPU-시간당 Standard(월 약 $67.16/vCPU) · Mission Critical $0.162</span><span class="cta-cell"><a class="cta-sm" href="https://www.cockroachlabs.com/pricing/" data-tool="cockroachdb-cloud" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — CockroachDB Cloud">요금 확인</a></span></td>
+              <td>신규 조직 첫 30일 $400 무료 체험 크레딧 · 셀프 호스팅 CockroachDB는 연 매출 $1,000만 미만 기업에 Enterprise Free 라이선스 무료(텔레메트리 필요)</td>
+              <td>Standard AWS us-east-1 vCPU-시간당 $0.092~(저장 $0.32/GiB-월, 백업 $0.023): 4 vCPU+100 GiB 약 월 $338 · Mission Critical vCPU-시간당 $0.162~(프로비저닝 저장 $0.155, 백업 $0.023): 최소 12 vCPU+100 GiB 약 월 $1,527 · BYOC 서비스 요금 $0.114156/vCPU-시간(Mission Critical 전용)</td>
+              <td>CDC vCPU-시간당 $0.006(Standard)·$0.023(Mission Critical) · PCR $0.023 · Cluster Virtualization $0.023(프리뷰) · 데이터 전송 같은 리전 $0.01/GiB, 리전 간 $0.025(미국/유럽)~$0.10(서울), 인터넷 $0.09216/GiB~ · BYOC는 인프라를 내 클라우드가 청구</td>
+              <td>분 단위 측정, 월 청구, 플랜 이용료·최소 금액 없음 · 연 약정 시 볼륨 할인 가능 · 체험은 30일 또는 크레딧 소진 시 종료 · 2026-09-15 이후 생성 조직 요금</td>
+              <td>Standard: AWS·GCP만(예: AWS us-east-1, us-east-2, us-west-2, eu-west-1/2/central-1, ap-south-1, ap-southeast-1/3) 등 10개 리전, 99.99% SLA, 논리 데이터 기준 사용량 저장(3복제 포함) · Mission Critical: 단일 리전 99.99%·멀티 리전 99.999%, AWS/GCP/Azure</td>
+              <td>체험은 30일 또는 $400에서 종료 · 결제 수단 없으면 일시정지 후 30일 뒤 삭제 · 유휴 독립 클러스터도 과금 계속 · 기존 클러스터 에디션 변경 불가</td>
+              <td class="trap-cell">유휴 클러스터도 컴퓨트 전액 과금 · Mission Critical 최소 12 vCPU(컴퓨트만 월 약 $1,419) · 프로비저닝 저장은 논리 데이터의 약 4.5배 · GCP 저장 $0.70/GiB-월 vs AWS $0.32 · 2026-09-15 이전 조직은 기존 요금</td>
+              <td>99.999% SLA·CMEK·HIPAA·BYOC가 필요한 멀티 리전 Postgres 호환 워크로드</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">모든 가격은 2026-12-30 22:05 KST(13:05 UTC) turso.tech/pricing, planetscale.com/pricing(+pricing.md, 2026-12-30T12:57Z AWS us-east-1 스냅샷), cockroachlabs.com/pricing(+pricing.md, 2026-09-15 발효)에서 읽은 USD 정가(세전)입니다. “—”는 해당 없음. PlanetScale pricing.md는 Neki SKU 표는 채워져 있었지만 확인 시점 Postgres·Vitess SKU 표가 비어 있어 공개 시작 가격과 Neki 표만 사용했습니다. CockroachDB의 $338·$1,527 예시는 Cockroach Labs가 공개한 AWS us-east-1 기준 자체 추정입니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 플랜의 실제 포함 내용 — 숫자는 어디서 왔나?</h2>
+      <p class="section-lead">2026-12-30 22:05 KST 공식 요금 페이지·가격 파일에 적힌 그대로의 플랜명·과금 단위·요율·한도입니다.</p>
+
+      <div class="cards">
+        <article class="card" id="turso" aria-labelledby="card-turso-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">무료 DB 100 · 행 읽기 5억 · Developer 연 $4.99/월</span>
+          </div>
+          <h3 id="card-turso-title">Turso — 유일한 무료 플랜, 행 읽기·쓰기로 과금</h3>
+          <p class="card-price">$0–$416.58 <small>무료 $0 · Developer 연 $4.99/월(월 $5.99) · Scaler $24.92($29) · Pro $416.58($499) · Enterprise 맞춤</small><span class="coupon">공식 요금 페이지: turso.tech/pricing · 2026-12-30 22:05 KST 확인</span></p>
+          <dl class="specs">
+            <dt>무료 $0/월</dt><dd>DB 100개, 저장 5GB, 행 읽기 500M, 행 쓰기 10M, 싱크 3GB, PITR 1일, 삭제 DB 복원, DPA, IP 허용 목록, AWS VPC 허용 목록, 커뮤니티 지원.</dd>
+            <dt>Developer 연 결제 월 $4.99(월 $1 절약 → 월 결제 $5.99)</dt><dd>DB 무제한, 저장 9GB+$0.75/GB, 행 읽기 2.5B+10억당 $1, 행 쓰기 25M+100만당 $1, 싱크 10GB+$0.35/GB, PITR 10일, 감사 로그 3일 보관, 커뮤니티 지원.</dd>
+            <dt>Scaler 연 결제 월 $24.92(월 $4.08 절약 → 월 결제 $29)</dt><dd>DB 무제한, 저장 24GB+$0.50/GB, 읽기 100B+10억당 $0.80, 쓰기 100M+100만당 $0.80, 싱크 24GB+$0.25/GB, PITR 30일, 감사 로그 14일, 커뮤니티 지원.</dd>
+            <dt>Pro 연 결제 월 $416.58(월 $82.42 절약 → 월 결제 $499)</dt><dd>DB 무제한, 저장 50GB+$0.45/GB, 읽기 250B+10억당 $0.75, 쓰기 250M+100만당 $0.75, 싱크 100GB+$0.15/GB, PITR 90일, 감사 로그 30일, 우선 이메일 지원.</dd>
+            <dt>사용량 계산 방식</dt><dd>만진 모든 행을 셉니다: 인덱스 없는 조회는 테이블 전체를 스캔해 전부 읽기로 계산, 인덱스가 있는 테이블의 INSERT/UPDATE/DELETE는 인덱스 갱신까지 추가 쓰기로 계산. 대시보드 Drizzle Studio도 읽기·쓰기로 계산됩니다. 브랜치·PITR 복원은 각각 DB 1개와 저장 할당량을 씁니다.</dd>
+            <dt>초과 정책</dt><dd>무료: 업그레이드 필요. 유료+Overages 켜짐: 한 증분씩 자동 충전 후 월말 청구. Overages 꺼짐: 항목 하나 초과 시 모든 DB 차단. Vegas Blackout: 한 달에 한 번 하루를 골라 그날의 읽기·쓰기·저장·싱크를 청구하지 않음. 배너: ‘Turso is now part of Supabase.’</dd>
+          </dl>
+          <p class="verdict"><strong>판정:</strong> 트래픽이 작고 인덱스가 잘 잡혀 있으면 시작 비용은 압도적으로 저렴합니다 — 무료로 시작, 연 결제 월 $4.99. 위험은 전체 테이블 스캔 하나, 폭주하는 쓰기 루프 하나로 항목 하나가 넘쳐 모든 DB가 막히는 것입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Turso</span>
+                <a class="cta" href="https://turso.tech/pricing" data-tool="turso" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Turso">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="planetscale" aria-labelledby="card-planetscale-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--green">무료 없음 · Postgres $5 · HA $15 · Vitess $39 · Neki $30</span>
+          </div>
+          <h3 id="card-planetscale-title">PlanetScale — 프로비저닝 클러스터 요금, 무료 없음, $100 납부 전까지 크기 제한</h3>
+          <p class="card-price">$5–$2,799 <small>Postgres 단일 노드 $5~ · HA $15~ · Metal $50~ · Vitess $39~ · Neki PS-10 arm64 $30 · Neki 최대 PS-1280 $2,799/월</small><span class="coupon">공식 요금 페이지: planetscale.com/pricing · pricing.md 2026-12-30 스냅샷 · 2026-12-30 22:05 KST 확인</span></p>
+          <dl class="specs">
+            <dt>무료 플랜 없음</dt><dd>문서: ‘PlanetScale does not offer a free plan, previously known as the Developer or Hobby plan.’ 문서 안내에 따르면 첫 DB 전에 결제 카드가 필요합니다.</dd>
+            <dt>Postgres</dt><dd>단일 노드 월 $5~(PS-5, --replicas 0) · High Availability(3 AZ에 primary 1+replica 2) 월 $15~ · Metal 월 $50~. 확인 시점 pricing.md의 Postgres SKU 표는 비어 있었습니다(미공개).</dd>
+            <dt>Vitess·Neki</dt><dd>Vitess(MySQL 호환, 샤딩) 월 $39~. Neki(샤딩 Postgres) standard: PS-10 arm64 $30/x86 $39, PS-20 $50/$59, PS-40 $83/$99, PS-80 $148/$179, PS-160 $286/$349, PS-320 $570/$699, PS-640 $1,135/$1,399, 추가 레플리카 $10~$467. Neki는 샤드당 3노드, 라우터 NKR-0 $6~NKR-640 $5,260, metal M-10 $40~$140.</dd>
+            <dt>저장·브랜치</dt><dd>네트워크 스토리지 10GB 포함, 추가 인스턴스당 GB $0.50(HA 운영 브랜치 $1.50/GB, 개발 $0.50/GB). 운영 브랜치 1개 포함, 추가 운영 브랜치는 선택한 클러스터 요금/월. Vitess 개발 브랜치 약 1,440시간 포함, Neki/Postgres 개발 브랜치는 개당 월 $5.</dd>
+            <dt>애드온</dt><dd>SSO 조직당 월 $199(모든 플랜, Enterprise 포함) · Business 지원 애드온 · 사용자 예약 백업 $0.023/GB-월(기본 백업 12시간마다 무료).</dd>
+            <dt>한도·제한</dt><dd>$100 이상 청구서 전까지 PS-160·M-320으로 크기 제한 · 3개 가용 영역 · 연결 무제한 · 감사 로그 6개월 · 기간 중 프로레이션(PS-10→PS-20 반달=$39/2+$59/2=$49) · 예시 main PS-40 $99+2×PS-20 $59=$217/월.</dd>
+          </dl>
+          <p class="verdict"><strong>판정:</strong> 유료 시작점이 가장 낮고($5 Postgres 단일 노드, $15 HA) 청구서가 가장 명확합니다. 무료가 아니고 카드가 선행되며 SSO는 월 $199가 더해집니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">PlanetScale</span>
+                <a class="cta" href="https://planetscale.com/pricing" data-tool="planetscale" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — PlanetScale">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="cockroachdb-cloud" aria-labelledby="card-cockroachdb-cloud-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--blue">$400 체험 · Standard $0.092/vCPU-h · Mission Critical $0.162</span>
+          </div>
+          <h3 id="card-cockroachdb-cloud-title">CockroachDB Cloud — vCPU-시간·GiB-월, 유휴 클러스터도 계속 과금</h3>
+          <p class="card-price">$0.092–$0.162 <small>vCPU-시간당(Standard 월 약 $67.16/vCPU · Mission Critical 월 약 $118.26/vCPU)</small><span class="coupon">공식 요금 페이지·pricing.md: cockroachlabs.com/pricing · 2026-09-15 발효 · 2026-12-30 22:05 KST 확인</span></p>
+          <dl class="specs">
+            <dt>체험</dt><dd>신규 조직은 첫 30일 $400 무료 체험 크레딧. Standard는 신용카드 없이 만들 수 있지만 Mission Critical은 카드가 필요합니다. 체험 종료 시 결제 수단이 없으면 일시정지되고 30일 안에 등록하지 않으면 삭제됩니다.</dd>
+            <dt>Standard</dt><dd>AWS us-east-1 vCPU-시간당 $0.092~(730시간 기준 월 $67.16/vCPU) · 공유 인프라 · 99.99% SLA · AWS·GCP, 단일/멀티 리전 · 사용량 기반 저장은 논리 데이터 기준이며 3복제 포함(AWS us-east-1 $0.32/GiB-월, GCP $0.70) · 백업 $0.023/GiB-월 · CDC 애드온 $0.006/vCPU-시간.</dd>
+            <dt>Mission Critical</dt><dd>vCPU-시간당 $0.162~(월 $118.26/vCPU) · 전용 인프라 · 단일 리전 99.99%·멀티 리전 99.999% SLA · AWS·GCP·Azure · 프로비저닝 저장(AWS us-east-1 $0.155/GiB-월) 또는 사용량 기반 프리뷰(Plenum, 프리뷰 기간 무과금) · 이그레스 제어·CMEK·PCI DSS·HIPAA · 가상 클러스터 · 최소 레이아웃 3노드×4 vCPU(12 vCPU).</dd>
+            <dt>공개 예시(AWS us-east-1, 한 달 내내, 100 GiB, 30일 보관 시간별 백업)</dt><dd>Standard 4 vCPU: 월 약 $338 = 컴퓨트 $268(4×$0.092×730h)+저장 $32(100 GiB×$0.320)+백업 $38(약 1,641 GiB×$0.023). Mission Critical 12 vCPU: 월 약 $1,527 = 컴퓨트 $1,419+저장 $70(450 GiB×$0.155)+백업 $38. Standard 2 vCPU: 월 약 $204.</dd>
+            <dt>BYOC(내 클라우드)</dt><dd>Mission Critical 전용: 서비스 요금 vCPU-시간당 $0.114156(730시간 기준 월 $83.33/vCPU)로 클라우드·리전 공통, 애드온 동일 요율. 컴퓨트·저장·백업·데이터 전송은 내 클라우드가 청구. 12 vCPU면 서비스 요금 약 월 $1,000, 같은 클러스터 48시간은 약 $65.75.</dd>
+            <dt>애드온·전송·한도</dt><dd>CDC vCPU-시간당 $0.023(Mission Critical) · PCR $0.023 · Cluster Virtualization $0.023(프리뷰) · 데이터 전송 같은 리전 $0.01/GiB, 리전 간 $0.025(미국/캐나다/유럽)~$0.10(서울), 인터넷 미국/유럽 첫 10TiB $0.09216/GiB~서울 $0.12902 · 들어오는 데이터 무료. 유휴 클러스터 과금 계속 · 기존 클러스터 에디션 변경 불가 · 2026-09-15 이전 조직은 기존 CockroachDB Cloud 요금 · 셀프 호스팅은 연 매출 $1,000만 미만 기업 Enterprise Free.</dd>
+          </dl>
+          <p class="verdict"><strong>판정:</strong> 99.999%·HIPAA·CMEK가 필요한 멀티 리전이나 BYOC 워크로드에 최적입니다. 프로비저닝한 vCPU를 24시간 과금하므로 최소 Mission Critical 클러스터가 월 약 $1,527입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">CockroachDB Cloud</span>
+                <a class="cta" href="https://www.cockroachlabs.com/pricing/" data-tool="cockroachdb-cloud" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — CockroachDB Cloud">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 공개되지 않은 가격 — 왜 표에서 뺐나?</h2>
+      <p class="section-lead">존재하지만 확인 시점에 공식 페이지·가격 파일에 공개 가격·수치가 없어 위 표에 넣지 않은 항목입니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">공식 페이지·가격 파일이 공개하지 않은 가격과 수치</p>
+          <ul class="plain">
+              <li><strong>PlanetScale Postgres·Vitess SKU 표</strong> — pricing.md는 2026-12-30 생성됐지만 Postgres·Vitess SKU 표가 비어 있었고 본문의 시작 가격($5, $15, $50, $39)만 공개돼 있습니다. 실시간 SKU 카탈로그는 읽기 전용 Postgres DB이며 이 가이드에서는 질의하지 않았습니다.</li>
+              <li><strong>PlanetScale Enterprise·PlanetScale Managed</strong> — 맞춤 가격이며 PlanetScale Managed의 서비스 요금 비율은 미공개입니다.</li>
+              <li><strong>Turso Enterprise</strong> — 맞춤 가격, 영업 문의.</li>
+              <li><strong>CockroachDB 연 약정 할인</strong> — 볼륨 할인이 있지만 요율은 공개되지 않습니다.</li>
+              <li><strong>세금·클라우드 제공자 요금</strong> — 모든 가격은 세전이며 BYOC 인프라는 내 클라우드가 청구하므로 여기서 추정하지 않았습니다.</li>
+          </ul>
+          <p>위 항목은 합계에 포함하지 않았습니다. 표의 ‘미공개’는 확인 시점에 공식 페이지·가격 파일에 숫자가 없었다는 뜻입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 이 요금 페이지·가격 파일에서 확인한 것과 아직 확인하지 못한 것</h2>
+      <p class="section-lead">이 가이드의 숫자가 무엇에 기반하는지, 확인하지 못한 것, 구매 전에 바뀔 수 있는 것을 정리했습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인한 것 · 확인 못 한 것 · 2026-12-30 22:05 KST (2026-12-30 13:05 UTC)</p>
+        <p class="tldr-answer">
+
+2026-12-30 22:16~22:05 KST(13:16~13:05 UTC)에 Turso(turso.tech/pricing), PlanetScale(planetscale.com/pricing·pricing.md, 2026-12-30T12:57Z 생성), CockroachDB Cloud(cockroachlabs.com/pricing·pricing.md, 2026-09-15 발효)의 공식 요금 페이지와 기계 판독 가격 파일을 HTTP로 읽었고 가격은 USD로 표시됐습니다. 데이터베이스를 만들거나 연결하거나 플랜을 구매하지는 않았습니다. 아래 항목은 확정하지 못했거나 바뀔 수 있습니다.
+        
+        </p>
+        <ul class="tldr-points">
+          <li><strong>확인 시점·방법</strong> — 2026-12-30 22:16~22:05 KST(13:16~13:05 UTC). turso.tech/pricing(플랜 표, 초과 요율, FAQ JSON-LD, Supabase 배너), planetscale.com/pricing+pricing.md(시작 가격, Neki SKU 표, 라우터, 문서의 플랜 페이지에서 저장·브랜치·SSO·백업), cockroachlabs.com/pricing+pricing.md(Standard·Mission Critical 요율, 예시, BYOC, 애드온, 데이터 전송, 리전 표).</li>
+          <li><strong>확인 못 한 것</strong> — ① 국가별 결제 부가세, ② PlanetScale Postgres/Vitess의 시작 가격 이상 SKU 가격, ③ PlanetScale Enterprise·PlanetScale Managed 가격, ④ Turso Enterprise 가격, ⑤ CockroachDB 연 약정 할인율, ⑥ 실제 행 읽기·쓰기 수나 vCPU 사용량(워크로드를 실행하지 않음).</li>
+          <li><strong>Turso 세부</strong> — 페이지 배너에 ‘Turso is now part of Supabase. Your use of Turso is governed by the Supabase Terms of Service.’가 표시됩니다. 월 가격은 페이지의 ‘billed yearly, save $X/month’ 표기에서 계산했습니다: Developer $4.99+$1=$5.99, Scaler $24.92+$4.08=$29, Pro $416.58+$82.42=$499.</li>
+          <li><strong>CockroachDB 세부</strong> — 가격은 2026-09-15 이후 생성 조직에 적용되며 그 이전 조직은 기존 CockroachDB Cloud 플랜·요금을 유지합니다. Mission Critical 프로비저닝 저장은 단일 리전에서 논리 데이터의 약 4.5배(멀티 리전 약 7.5배)로 추정합니다.</li>
+          <li><strong>구매 전에 바뀔 수 있는 것</strong> — 모든 요율·할당량, Turso/Supabase 통합 약관, PlanetScale SKU 카탈로그(실시간 DB 스냅샷), CockroachDB 체험 조건(30일 $400)과 리전 제공 여부.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 서버리스 SQL 플랜을 결제하기 전에 무엇을 확인해야 할까?</h2>
+      <p class="section-lead">Turso·PlanetScale·CockroachDB Cloud 중 고를 때 흔한 ‘무료 등급’·‘쓴 만큼만’ 함정을 막는 여섯 가지 점검입니다.</p>
+      <ol class="steps">
+        <li><strong>과금 단위를 내 쿼리에 맞추세요.</strong> Turso는 만진 모든 행을 셉니다: 인덱스 없는 조회는 테이블 전체를 스캔해 전부 읽기로 계산되고, 쓰기는 갱신된 인덱스마다 추가 쓰기가 붙습니다. 월 읽기 5억은 전체 스캔에서는 금방 사라집니다.</li>
+        <li><strong>무료 플랜이 있는지부터 보세요.</strong> Turso는 있음(DB 100·5GB·읽기 5억), PlanetScale은 없음(월 $5~, 카드 필요), CockroachDB는 첫 30일 $400 크레딧만 있습니다.</li>
+        <li><strong>한도에서 무슨 일이 생기는지 확인하세요.</strong> Turso는 Overages를 켜지 않으면 항목 하나 초과로 모든 DB가 막힙니다. PlanetScale은 사용량 초과가 없고 고른 클러스터 크기를 냅니다. CockroachDB는 유휴 여부와 무관하게 프로비저닝한 vCPU-시간·GiB-월을 과금합니다.</li>
+        <li><strong>저장·브랜치·SSO를 더하세요.</strong> PlanetScale: 추가 저장 $0.50/GB(HA 운영 $1.50/GB), 추가 운영 브랜치=클러스터 전액, 개발 브랜치 $5/월(Neki/Postgres), SSO 월 $199, 사용자 예약 백업 $0.023/GB-월.</li>
+        <li><strong>4 vCPU·100 GiB로 계산해 보세요.</strong> CockroachDB Standard AWS us-east-1 월 약 $338(회사 자체 예시). Mission Critical 12 vCPU 월 약 $1,527. BYOC 12 vCPU는 서비스 요금만 월 약 $1,000+클라우드 청구서.</li>
+        <li><strong>제한과 세부 약관을 확인하세요.</strong> PlanetScale은 $100 청구서 전까지 PS-160·M-320으로 크기 제한. CockroachDB Standard는 모든 리전에 없음(서울·도쿄는 Mission Critical만)이고 기존 클러스터의 에디션은 바꿀 수 없습니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문 (FAQ)</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 그대로 인용할 수 있도록 질문·답변 형태로 작성했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Turso·PlanetScale·CockroachDB Cloud 중 무료 플랜이 있는 곳은?</span></h3>
+          <p>Turso뿐입니다. 무료 플랜에 DB 100개, 저장 5GB, 행 읽기 5억, 행 쓰기 1,000만, 싱크 3GB, PITR 1일이 포함됩니다. PlanetScale은 무료 플랜이 없다고 밝히며 Postgres 단일 노드가 월 $5부터입니다. CockroachDB는 무료 플랜이 아니라 신규 조직 첫 30일 $400 크레딧입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Turso 무료 플랜 이후 요금은?</span></h3>
+          <p>Developer는 연 결제 월 $4.99(월 $5.99)로 DB 무제한, 저장 9GB, 행 읽기 2.5B, 행 쓰기 25M입니다. Scaler는 연 $24.92(24GB·읽기 100B·쓰기 100M), Pro는 연 $416.58(50GB·읽기 250B·쓰기 250M·PITR 90일)입니다. 초과 요율은 플랜이 올라갈수록 내려가 저장 GB당 $0.75→$0.45, 읽기 10억 건당 $1→$0.75입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>PlanetScale에 아직 무료 등급이 있나요?</span></h3>
+          <p>없습니다. PlanetScale 문서는 기존 Developer·Hobby 플랜을 포함해 무료 플랜을 제공하지 않는다고 밝히며 모든 DB가 단일 노드 Postgres 월 $5부터의 유료 Base 플랜을 써야 합니다. 첫 DB 전에 결제 카드가 필요하고 $100 이상 청구서를 낼 때까지 클러스터 크기가 PS-160·M-320으로 제한됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>CockroachDB Cloud에서 4 vCPU·100 GiB 데이터베이스는 얼마인가요?</span></h3>
+          <p>Cockroach Labs가 공개한 AWS us-east-1 기준, 한 달 내내 시간별 백업 30일 보관 예시로 Standard 4 vCPU는 월 약 $338(컴퓨트 $268·저장 $32·백업 $38), Standard 2 vCPU는 약 $204입니다. Mission Critical 최소 레이아웃은 12 vCPU(3노드×4 vCPU)로 월 약 $1,527(컴퓨트 $1,419·프로비저닝 저장 $70·백업 $38)입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Turso 무료 한도를 넘으면 어떻게 되나요?</span></h3>
+          <p>무료에서는 유료 플랜으로 업그레이드해야 합니다. 유료라도 Overages가 꺼져 있으면 저장·행 읽기·행 쓰기·싱크 중 하나라도 넘는 순간 다른 항목이 한도 아래여도 모든 DB가 차단됩니다. Overages를 켜면 한 증분씩 자동 충전되고 월말에 청구됩니다. 한 달에 한 번 쓰지 않은 하루를 골라 그날 사용량을 청구하지 않는 ‘Vegas Blackout’도 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>CockroachDB는 유휴 클러스터도 과금하나요?</span></h3>
+          <p>네, 독립 Standard·Mission Critical 클러스터는 프로비저닝한 컴퓨트와 저장 데이터에 대해 과금되므로 조용한 클러스터도 바쁜 클러스터와 시간당 비용이 같습니다. Mission Critical 호스트 위 가상 클러스터는 예외로 유휴 시 0으로 스케일 다운됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>CockroachDB BYOC는 무엇이고 얼마인가요?</span></h3>
+          <p>BYOC(내 클라우드)는 내 AWS·GCP·Azure 계정에서 Mission Critical 클러스터를 Cockroach Labs가 운영하는 방식입니다. Cockroach Labs는 vCPU-시간당 $0.114156(월 $83.33/vCPU)의 서비스 요금과 애드온만 청구하고 컴퓨트·저장·백업·데이터 전송은 내 클라우드가 청구합니다. 12 vCPU 한 달이면 서비스 요금만 약 $1,000입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Turso는 아직 Turso인가요?</span></h3>
+          <p>네, 다만 요금 페이지에 Turso가 Supabase의 일부이며 Turso 사용은 Supabase 서비스 약관을 따른다고 표시됩니다. 2026-12-30 확인한 플랜은 무료 $0, Developer 연 $4.99, Scaler 연 $24.92, Pro 연 $416.58(월)입니다.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">이 가이드를 위해 읽은 모든 공식 페이지·가격 파일입니다. 2026-12-30 22:05 KST(13:05 UTC) 확인. 가격·조건은 확인 시점 그대로입니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Turso — Pricing</span></h3>
+          <p><a href="https://turso.tech/pricing" rel="noopener">https://turso.tech/pricing</a> (Free·Developer·Scaler·Pro·Enterprise, 포함 DB·저장·행 읽기/쓰기·싱크·PITR, 초과 요율, FAQ, Supabase 배너; 2026-12-30 22:05 KST 확인).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>PlanetScale — Pricing·pricing.md</span></h3>
+          <p><a href="https://planetscale.com/pricing" rel="noopener">https://planetscale.com/pricing</a>, <a href="https://planetscale.com/pricing.md" rel="noopener">https://planetscale.com/pricing.md</a> (시작 가격, Neki SKU·라우터 표, AWS us-east-1 2026-12-30 스냅샷), 플랜·저장·브랜치·SSO·백업: <a href="https://planetscale.com/docs/planetscale-plans" rel="noopener">https://planetscale.com/docs/planetscale-plans</a>.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>CockroachDB Cloud — Pricing·pricing.md</span></h3>
+          <p><a href="https://www.cockroachlabs.com/pricing/" rel="noopener">https://www.cockroachlabs.com/pricing/</a>, <a href="https://www.cockroachlabs.com/pricing.md" rel="noopener">https://www.cockroachlabs.com/pricing.md</a> (Standard·Mission Critical 요율, 예시, BYOC 서비스 요금, 애드온, 데이터 전송, 리전 표, FAQ; 2026-09-15 발효; 2026-12-30 22:05 KST 확인).</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 각 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+Turso 행·저장 할당량과 초과 요율, PlanetScale 클러스터·저장 가격, CockroachDB Cloud 요율·할당량·애드온은 <time datetime="2026-12-30">2026-12-30</time> 22:05 KST(13:05 UTC) Turso, PlanetScale, CockroachDB Cloud 공식 요금 페이지·가격 파일에 표시된 USD 가격(세전)이며 언제든 바뀔 수 있습니다. ‘약’으로 표시한 계산은 자체 계산값을 반올림한 것입니다. ‘미공개’는 확인 시점에 공식 페이지에 숫자가 없었다는 뜻입니다. 이 페이지는 가격 보증이 아니므로 결제 시점 가격을 확인하세요.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="about.html">소개</a> · <a href="methodology.html">조사 방법</a> · <a href="terms.html">이용약관</a> · <a href="media-kit.html">미디어 키트</a> · <a href="./">전체 비교 가이드</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>
