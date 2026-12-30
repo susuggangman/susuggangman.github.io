@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Travelpayouts Drive (site ownership verification) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backblaze B2 vs Cloudflare R2 vs Wasabi Pricing 2027: Egress Fees, Minimum Charges and the Real Cost of 1 TB</title>
+  <meta name="description" content="Checked 2026-12-30 20:00 KST in USD on backblaze.com/cloud-storage/pricing, developers.cloudflare.com/r2/pricing and wasabi.com/pricing: Backblaze B2 is $6.95/TB/month with free egress up to 3× stored, then $0.01/GB and no minimum storage duration. Cloudflare R2 Standard storage rises from $0.015 to $0.0185/GB-month for new pay-as-you-go subscriptions on or after January 1, 2027 (existing until March 15, 2027); egress is free; free tier 10 GB. Wasabi is $7.99/TB/month with free egress, a 90-day minimum storage duration and a minimum monthly charge tied to 1 TB active storage.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/object-storage-egress-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/object-storage-egress-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/object-storage-egress-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/object-storage-egress-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/object-storage-egress-pricing.html">
+  <meta property="og:title" content="Backblaze B2 vs Cloudflare R2 vs Wasabi Pricing 2027: Egress Fees and the Cost of 1 TB">
+  <meta property="og:description" content="Backblaze B2 $6.95/TB/mo, free egress up to 3× stored then $0.01/GB. Cloudflare R2 Standard $0.015 → $0.0185/GB-month from Jan 1, 2027, free egress. Wasabi $7.99/TB/mo, free egress, 90-day minimum duration, 1 TB minimum charge. Checked 2026-12-30, USD.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/object-storage-egress-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Backblaze B2 vs Cloudflare R2 vs Wasabi pricing 2027 — egress fees, minimum charges and the real cost of 1 TB, checked 2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Backblaze B2 vs Cloudflare R2 vs Wasabi Pricing 2027: Egress Fees and the Cost of 1 TB">
+  <meta name="twitter:description" content="Backblaze B2 $6.95/TB/mo · free egress up to 3× stored, then $0.01/GB · Cloudflare R2 $0.0185/GB-month for new subscriptions from Jan 1, 2027 (currently $0.015), free egress · Wasabi $7.99/TB/mo, free egress, 90-day minimum storage duration, 1 TB minimum monthly charge · Checked 2026-12-30, USD.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/object-storage-egress-pricing.png">
+
+  <!-- Schema.org: ItemList (flattened ListItem list) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Backblaze B2 vs Cloudflare R2 vs Wasabi Pricing 2027: Egress Fees, Minimum Charges and the Real Cost of 1 TB",
+  "url": "https://a2alabs.dev/en/object-storage-egress-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2026-12-30 20:00 KST in USD on backblaze.com/cloud-storage/pricing, developers.cloudflare.com/r2/pricing and wasabi.com/pricing: Backblaze B2 is $6.95/TB/month with free egress up to 3× stored, then $0.01/GB and no minimum storage duration. Cloudflare R2 Standard storage rises from $0.015 to $0.0185/GB-month for new pay-as-you-go subscriptions on or after January 1, 2027 (existing until March 15, 2027); egress is free; free tier 10 GB. Wasabi is $7.99/TB/month with free egress, a 90-day minimum storage duration and a minimum monthly charge tied to 1 TB active storage.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Backblaze B2 — $6.95/TB/month, first 10 GB free, free egress up to 3× stored then $0.01/GB, no minimum duration",
+      "description": "Backblaze B2 pricing checked 2026-12-30 on backblaze.com/cloud-storage/pricing: $6.95 per TB per 30 days billed monthly by byte-hour, first 10 GB free, free egress up to 3× average monthly storage then $0.01/GB, no minimum file size or storage duration fees, Class D calls $0.004 per 10,000 (first 2,500/day free), B2 Overdrive from $15/TB/month.",
+      "url": "https://www.backblaze.com/cloud-storage/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cloudflare R2 — egress free, Standard storage $0.015/GB-month now and $0.0185/GB-month from 2027-01-01 for new PAYG subscriptions",
+      "description": "Cloudflare R2 pricing checked 2026-12-30 on developers.cloudflare.com/r2/pricing: egress free for every storage class, Standard storage rising from $0.015 to $0.0185/GB-month (new pay-as-you-go subscriptions on or after 2027-01-01; existing until 2027-03-15), free tier 10 GB-month, 1M Class A and 10M Class B ops, Infrequent Access $0.01/GB-month with 30-day minimum duration and $0.01/GB retrieval.",
+      "url": "https://developers.cloudflare.com/r2/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Wasabi — $7.99/TB/month, no egress or API fees, 90-day minimum storage duration, minimum monthly charge tied to 1 TB",
+      "description": "Wasabi pricing checked 2026-12-30 on wasabi.com/pricing: Pay as You Go $7.99 per TB per month billed per GB per day, no charge for egress or API requests, 90-day minimum storage duration, minimum monthly charge tied to 1 TB of active storage per account, trial 100 GB for 30 days (company email) or 10 GB for 14 days (free email), Reserved Capacity in 1/3/5-year terms.",
+      "url": "https://wasabi.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/object-storage-egress-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does 1 TB of Backblaze B2 cost with 1 TB of egress?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$6.95 per month. B2 is $6.95 per TB per 30 days and includes free egress up to 3× your average monthly storage, so 1 TB of egress on 1 TB stored is free; the first 10 GB of storage is always free and there are no minimum storage duration fees. Class A, B and C API calls are free for pay-as-you-go; Class D costs $0.004 per 10,000 calls (first 2,500 per day free)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Cloudflare R2’s price change on January 1, 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "R2 Standard storage is changing from $0.015 to $0.0185 per GB-month. New pay-as-you-go subscriptions (or re-subscriptions) on or after January 1, 2027 pay $0.0185 from the start; existing pay-as-you-go subscriptions keep $0.015 until March 15, 2027, then pay $0.0185; contract customers keep their rates until renewal. All other R2 rates stay the same, and egress remains free. At the new rate 1 TB costs $18.50 a month instead of $15.00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Wasabi really $7.99 per TB with no egress fees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes for Pay as You Go: $7.99 per TB per month with no charge for egress or API requests. But there is a 90-day minimum storage duration and a minimum monthly charge tied to 1 TB of active storage per account, so a 100 GB account is billed like 1 TB. The free trial is 100 GB for 30 days with a company email domain, or 10 GB for 14 days with a free email domain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheapest for 1 TB stored with 10 TB of egress a month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wasabi at $7.99 (no egress fees). Cloudflare R2 is $18.50 ($0.0185/GB-month from January 1, 2027, with free egress). Backblaze B2 is $76.95: $6.95 storage plus 7,000 GB of egress beyond the 3× free allowance at $0.01/GB = $70. On B2, free egress stops at 3× your average monthly storage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Backblaze B2 charge for API calls?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Class A, B and C API calls are free for pay-as-you-go customers. Class D transactions cost $0.004 per 10,000 calls, and the first 2,500 calls per day are free. Wasabi charges nothing for API requests, and Cloudflare R2 includes 1 million Class A and 10 million Class B operations a month on its free tier (Standard only), then charges $4.50 per million Class A and $0.36 per million Class B."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Cloudflare R2 Infrequent Access?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Infrequent Access storage is $0.01 per GB-month with Class A operations $9.00 per million, Class B $0.90 per million, a data retrieval fee of $0.01 per GB, and a 30-day minimum storage duration — you are billed for the minimum even if the object is deleted earlier. The 10 GB free tier does not apply to Infrequent Access. Egress is still free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the minimum monthly charge at Wasabi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wasabi’s Pay as You Go minimum monthly charge is tied to 1 TB of active storage per account, so accounts under 1 TB pay as if they stored 1 TB ($7.99 at the $7.99/TB/month rate). Pay as You Go also has a 90-day minimum storage duration. Reserved Capacity Storage has a 30-day minimum duration and no separate minimum, but you buy capacity in 1-, 3- or 5-year blocks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheapest for a 100 GB backup?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Backblaze B2: the first 10 GB of storage is free, so 90 GB is billed at $6.95 per TB per 30 days — about $0.63 a month, with no minimum duration. Cloudflare R2 at the new $0.0185/GB-month rate would be about $1.67 for 90 GB after its 10 GB free tier (about $1.35 at the current $0.015). Wasabi has a minimum monthly charge tied to 1 TB, so it bills $7.99 regardless."
+      }
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Backblaze B2 vs Cloudflare R2 vs Wasabi Pricing: Egress Fees Compared",
+      "item": "https://a2alabs.dev/en/object-storage-egress-pricing.html"
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Backblaze B2 vs Cloudflare R2 vs Wasabi Pricing 2027: Egress Fees, Minimum Charges and the Real Cost of 1 TB",
+  "description": "Checked 2026-12-30 20:00 KST in USD on backblaze.com/cloud-storage/pricing, developers.cloudflare.com/r2/pricing and wasabi.com/pricing: Backblaze B2 is $6.95/TB/month with free egress up to 3× stored, then $0.01/GB and no minimum storage duration. Cloudflare R2 Standard storage rises from $0.015 to $0.0185/GB-month for new pay-as-you-go subscriptions on or after January 1, 2027 (existing until March 15, 2027); egress is free; free tier 10 GB. Wasabi is $7.99/TB/month with free egress, a 90-day minimum storage duration and a minimum monthly charge tied to 1 TB active storage.",
+  "url": "https://a2alabs.dev/en/object-storage-egress-pricing.html",
+  "image": "https://a2alabs.dev/en/og/object-storage-egress-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+
+<style>  <style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2026-12-30 20:00 KST · USD</li>
+      <li>Object storage pricing · 3 providers</li>
+      <li>Backblaze B2 · Cloudflare R2 · Wasabi</li>
+    </ul>
+    <h1>
+      Backblaze B2 vs Cloudflare R2 vs Wasabi Pricing 2027: Egress Fees, Minimum Charges and the Real Cost of 1 TB
+      <span class="h1-sub">What 1 TB costs with 1 TB or 10 TB of egress a month, which provider changes price on January 1, and where the minimum charges hide</span>
+    </h1>
+    <p class="lede">
+<p>Object storage looks cheap per GB until you download the data. We opened the official pricing pages of <strong>Backblaze B2, Cloudflare R2 and Wasabi</strong> in USD on 2026-12-30 and read the storage rate, the egress rule and the minimum charges line by line.</p>
+      <p>The headline: <strong>Backblaze B2</strong> is $6.95/TB/month with free egress up to 3× your average monthly storage, then $0.01/GB, no minimum file size or storage duration. <strong>Cloudflare R2</strong> has no egress charges at all, but its Standard storage price is changing from $0.015 to $0.0185/GB-month for new pay-as-you-go subscriptions on or after <strong>January 1, 2027</strong> (existing subscriptions keep $0.015 until March 15, 2027). <strong>Wasabi</strong> is $7.99/TB/month with no egress or API fees, but it has a <strong>90-day minimum storage duration</strong> and a <strong>minimum monthly charge tied to 1 TB</strong> of active storage per account.</p>
+    </p>
+    <ul class="meta-row" aria-label="Basis">
+      <li><strong>Checked</strong><time datetime="2026-12-30T20:00+09:00">2026-12-30 20:00 KST</time> (2026-12-30 11:00 UTC)</li>
+      <li><strong>Basis</strong>1 TB stored · 1 TB and 10 TB egress a month · pay-as-you-go</li>
+      <li><strong>Currency</strong>USD list price · before taxes</li>
+      <li><strong>Plans</strong>Backblaze B2 · Cloudflare R2 · Wasabi</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2026-12-30 20:00 KST · USD · object storage egress and minimum charges · Sources: backblaze.com, developers.cloudflare.com, wasabi.com · official pricing and help pages · Prices may change</p>
+        <p>Disclosure: No affiliate or sponsored links on this page. Every outbound link goes directly to the provider's official pricing page or help center; we earn no commission. We did not buy or test any plan, and the figures are the providers' published list prices in USD before tax.</p>
+      </div>
+    </div>
+
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> What does 1 TB of object storage really cost with 1 TB or 10 TB of egress a month — and which provider changes price on January 1? — Quick Answer</h2>
+      <p class="section-lead">Start with the ratio of egress to stored data. If egress stays under 3× your storage, B2 is the cheapest; if egress is much larger, the free-egress providers win; if you store under 1 TB, check the minimum charge.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by situation">
+        <p class="qa-label">QUICK ANSWER · WHAT DOES 1 TB COST WITH 1 TB OR 10 TB EGRESS? · CHECKED 2026-12-30 20:00 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by stored data and egress (USD list price, pay-as-you-go, before tax; checked 2026-12-30 20:00 KST)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1 TB stored, up to 3 TB egress a month</th>
+                <td><strong>Backblaze B2</strong><br>Pay as you go</td>
+                <td><span class="price-main">$6.95/TB/mo<br><small>+ free egress up to 3× stored</small></span></td>
+                <td>1 TB storage at $6.95, egress free up to 3× average monthly storage, first 10 GB storage free, no minimum duration, Class A/B/C API calls free</td>
+                <td class="qa-trap">Egress beyond 3× is $0.01/GB: 10 TB egress on 1 TB stored adds $70; Class D calls $0.004 per 10,000 (first 2,500/day free); annual 1–5-year commitments billed in full up front</td>
+              </tr>
+              <tr>
+                <th scope="row">1 TB stored, 10 TB egress a month</th>
+                <td><strong>Wasabi</strong><br>Pay as you go</td>
+                <td><span class="price-main">$7.99/TB/mo<br><small>egress and API requests free</small></span></td>
+                <td>Flat $7.99 per TB per month, no charge for egress or API requests, basic support</td>
+                <td class="qa-trap">90-day minimum storage duration; minimum monthly charge tied to 1 TB active storage per account; trial is 100 GB for 30 days (company email) or 10 GB for 14 days (free email)</td>
+              </tr>
+              <tr>
+                <th scope="row">1 TB stored, heavy egress and no commitment</th>
+                <td><strong>Cloudflare R2</strong><br>Pay as you go</td>
+                <td><span class="price-main">$18.50/TB/mo<br><small>$0.0185/GB-month from 2027-01-01 · currently $0.015/GB-month</small></span></td>
+                <td>Egress free for every storage class, 10 GB-month free tier (Standard only), 1M Class A and 10M Class B ops free a month</td>
+                <td class="qa-trap">Standard storage rises 23% to $0.0185/GB-month for new subscriptions on or after 2027-01-01 (existing keep $0.015 until 2027-03-15); usage rounds up to the next billing unit; Infrequent Access has 30-day minimum duration and $0.01/GB retrieval</td>
+              </tr>
+              <tr>
+                <th scope="row">Under 1 TB stored (e.g. 100 GB backup)</th>
+                <td><strong>Backblaze B2 (not Wasabi)</strong><br>Pay as you go</td>
+                <td><span class="price-main">about $0.63/mo<br><small>100 GB after the 10 GB free tier</small></span></td>
+                <td>First 10 GB storage free, then $6.95 per TB per 30 days billed by byte-hour; no minimum monthly charge</td>
+                <td class="qa-trap">Wasabi’s minimum monthly charge is tied to 1 TB active storage, so a 100 GB account pays like 1 TB ($7.99); R2’s free tier is only 10 GB and Standard rounds usage up</td>
+              </tr>
+              <tr>
+                <th scope="row">Archiving data you rarely read, but may delete quickly</th>
+                <td><strong>Cloudflare R2 Infrequent Access</strong><br>Standard or IA</td>
+                <td><span class="price-main">$10.00/TB/mo<br><small>$0.01/GB-month storage + $0.01/GB retrieval</small></span></td>
+                <td>Cheaper storage ($0.01/GB-month) with 30-day minimum duration, retrieval $0.01/GB, egress free</td>
+                <td class="qa-trap">30-day minimum storage duration even if deleted earlier; retrieval adds $0.01/GB per read; the free tier does not apply to Infrequent Access</td>
+              </tr>
+              <tr>
+                <th scope="row">High-throughput AI or media workload</th>
+                <td><strong>Backblaze B2 Overdrive</strong><br>Overdrive</td>
+                <td><span class="price-main">$15/TB/mo<br><small>unlimited free egress · multi-petabyte commitment</small></span></td>
+                <td>Terabit speed at exabyte scale, dedicated vaults, white-glove onboarding, unlimited free egress to any destination</td>
+                <td class="qa-trap">Multi-petabyte commitment required; priced from $15/TB/month; not the self-serve B2 rate</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note"><strong>How to read this:</strong> all three providers quote USD per TB or per GB per month, and the bills diverge mainly on egress. We computed the 1 TB and 100 GB examples from the published rates (1 TB = 1,000 GB). Backblaze B2 includes free egress up to 3× the average monthly storage; Wasabi and Cloudflare R2 do not charge for egress at all, but Wasabi has a 1 TB minimum monthly charge and a 90-day minimum storage duration. <strong>Not disclosed</strong> marks a figure the official page did not publish at check time. <strong>Verification:</strong> we did not open an account, upload data or run a bill. <strong>Links:</strong> all outbound links are direct official links — no affiliate links, no commission.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR · The answer first</p>
+        <p class="tldr-answer">
+Checked 2026-12-30 20:00 KST in USD on backblaze.com/cloud-storage/pricing, developers.cloudflare.com/r2/pricing and wasabi.com/pricing: <strong>Backblaze B2</strong> is the cheapest at $6.95/TB/month when egress stays within 3× your stored data (1 TB stored + 1 TB egress = $6.95/month). <strong>Wasabi</strong> is $7.99/TB/month with free egress and wins when egress is far larger than storage (1 TB stored + 10 TB egress = $7.99 versus $76.95 on B2) — but it has a 90-day minimum duration and a 1 TB minimum monthly charge. <strong>Cloudflare R2</strong> has free egress and the simplest pricing, but Standard storage is going from $0.015 to $0.0185/GB-month for new subscriptions on January 1, 2027 ($18.50 per TB).
+        </p>
+        <ul class="tldr-points">
+          <li><strong>Backblaze B2 — $6.95 per TB per 30 days.</strong> Billed monthly on byte-hours; you can commit to 1–5 years and pay the full term at contract start with a locked rate. First 10 GB of storage is always free. Egress is free up to 3× your average monthly storage (calculated on byte-hours over the billing cycle), then $0.01/GB. No minimum file size or minimum storage duration fees. Class A, B and C API calls are free for pay-as-you-go customers; Class D costs $0.004 per 10,000 calls with the first 2,500 calls per day free. Egress is also free through partner CDNs and compute (Fastly, Cloudflare, bunny.net, CacheFly, CoreWeave, Equinix Metal, Vultr, phoenixNAP).</li>
+          <li><strong>Backblaze B2 at 1 TB stored + 10 TB egress = $76.95/month.</strong> Storage $6.95; free egress covers 3 TB; the remaining 7 TB (7,000 GB) × $0.01 = $70. That is the number to check before you move a video or AI workload onto B2. B2 Overdrive, the high-throughput tier, starts at $15/TB/month with unlimited free egress but requires a multi-petabyte commitment.</li>
+          <li><strong>Cloudflare R2 — no egress charges for any storage class, and a price change on January 1, 2027.</strong> Standard storage is changing from $0.015 to $0.0185 per GB-month. New pay-as-you-go subscriptions (or re-subscriptions) on or after January 1, 2027 pay $0.0185 from the start; existing pay-as-you-go subscriptions keep $0.015 until March 15, 2027, then pay $0.0185; contract customers keep their rates until renewal. At the new rate 1 TB costs $18.50/month (currently $15.00).</li>
+          <li><strong>Cloudflare R2 details.</strong> Standard Class A operations $4.50 per million, Class B $0.36 per million; Infrequent Access storage $0.01/GB-month with Class A $9.00/million, Class B $0.90/million, retrieval $0.01/GB and a 30-day minimum storage duration. Free tier (Standard only): 10 GB-month storage, 1 million Class A and 10 million Class B operations a month, egress free; the free tier does not apply to Infrequent Access. First 100,000 buckets included, then $0.10 per bucket per month. Usage is rounded up to the next billing unit, and storage is the average of each day’s peak storage over 30 days.</li>
+          <li><strong>Wasabi — $7.99 per TB per month, free egress and API requests.</strong> Pay-as-you-go is billed per GB per day for actual usage, with a 90-day minimum storage duration and a minimum monthly charge tied to 1 TB of active storage per account. Reserved Capacity Storage is bought in 1-, 3- or 5-year increments with a 30-day minimum duration, premium support and bigger discounts. The free trial is 100 GB for 30 days with a company email domain, or 10 GB for 14 days with a free email domain (Gmail, Yahoo, Outlook.com).</li>
+          <li><strong>Wasabi at 1 TB stored + 10 TB egress = $7.99/month, but a 100 GB account still pays for 1 TB.</strong> Because egress and API requests are free, Wasabi beats B2 and R2 once egress is much larger than storage: 1 TB stored + 1 TB egress is $7.99 (B2 $6.95, R2 $18.50), and 1 TB stored + 10 TB egress is $7.99 (B2 $76.95, R2 $18.50). The catch is the floor: the minimum monthly charge is tied to 1 TB of active storage, so a 100 GB account is billed as if it were 1 TB.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+        <article class="pick">
+          <span class="pick-tag tag--accent">Cheapest at low egress · $6.95/TB</span>
+          <h3>Backblaze B2</h3>
+          <p class="pick-price">$6.95 <small>per TB/month · free egress up to 3× stored · no minimum duration</small></p>
+          <p>The lowest storage price of the three and no minimum duration: 1 TB stored with 1 TB egress costs $6.95 a month. The minute egress exceeds 3× your storage, overage at $0.01/GB changes the math fast.</p>
+          <a class="pick-link" href="#backblaze-b2">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Best for heavy egress · $7.99/TB</span>
+          <h3>Wasabi</h3>
+          <p class="pick-price">$7.99 <small>per TB/month · free egress and API requests · 90-day minimum duration</small></p>
+          <p>Flat $7.99 per TB with no egress or API fees, so 10 TB of downloads still costs $7.99 on 1 TB stored. Watch the 90-day minimum storage duration and the minimum monthly charge tied to 1 TB.</p>
+          <a class="pick-link" href="#wasabi">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Simplest egress-free · $18.50/TB from 2027</span>
+          <h3>Cloudflare R2</h3>
+          <p class="pick-price">$18.50 <small>per TB/month from 2027-01-01 · currently $15.00 · free egress · 10 GB free tier</small></p>
+          <p>No egress charges on any storage class and a 10 GB free tier, but Standard storage rises to $0.0185/GB-month for new subscriptions on January 1, 2027 — the priciest storage of the three.</p>
+          <a class="pick-link" href="#cloudflare-r2">See details →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Why does “free egress” still produce a big bill — and which provider raises its storage price on January 1, 2027?</h2>
+      <div class="callout" role="note" aria-label="Buying cautions">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">The trap is the ratio: B2’s free egress stops at 3× storage, R2’s price rises on January 1, 2027, and Wasabi’s minimum charge is tied to 1 TB</p>
+            <p><strong>First, Backblaze B2’s “free egress” is capped at 3× your stored data.</strong> Free egress is up to 3× the average monthly storage, calculated on byte-hours over the billing cycle; egress beyond that is $0.01/GB. On 1 TB stored, 3 TB of egress is free — but 10 TB of egress is 7 TB (7,000 GB) over the allowance and adds $70 to the $6.95 storage bill ($76.95/month). Egress is also free through listed CDN and compute partners, and B2 Overdrive ($15/TB/month, multi-petabyte commitment) includes unlimited free egress.</p>
+            <p><strong>Second, Cloudflare R2 changes price in two days.</strong> Its pricing page says Standard storage is changing from $0.015 to $0.0185 per GB-month: new pay-as-you-go subscriptions on or after January 1, 2027 pay $0.0185 from the start; existing pay-as-you-go subscriptions keep $0.015 until March 15, 2027, then move to $0.0185; contract customers keep their rate until renewal. In storage terms, 1 TB goes from $15.00 to $18.50 a month (23% more). Egress stays free and all other R2 rates stay the same.</p>
+            <p><strong>Third, R2 rounds up and charges by storage class.</strong> Cloudflare rounds usage up to the next billing unit (1.1 GB-month is billed as 2 GB-month), and storage is measured as the average of each day’s peak storage over 30 days. Infrequent Access is $0.01/GB-month but has Class A $9.00/million, Class B $0.90/million, retrieval $0.01/GB and a 30-day minimum storage duration — deleting early still bills the minimum. The 10 GB free tier applies only to Standard storage, and the first 100,000 buckets are included ($0.10 per additional bucket per month).</p>
+            <p><strong>Fourth, Wasabi’s floor is 1 TB and its minimum duration is 90 days.</strong> Pay-as-you-go is $7.99 per TB per month billed per GB per day, but the minimum monthly charge is tied to 1 TB of active storage per account and the minimum storage duration is 90 days. A 100 GB account therefore pays like 1 TB ($7.99), and data deleted before 90 days still incurs the minimum. Reserved Capacity Storage drops the minimum duration to 30 days, but you buy capacity in 1-, 3- or 5-year blocks and pay the full term at contract start (like B2’s 1–5-year commitment).</p>
+            <p><strong>Fifth, B2’s own extras are small but real.</strong> Class A, B and C API calls are free for pay-as-you-go, but Class D transactions cost $0.004 per 10,000 calls (first 2,500 calls per day free). There are no minimum file size or storage duration fees, and the first 10 GB of storage is always free. On a 100 GB backup, B2 bills 90 GB after the free tier — about $0.63/month — versus about $1.67 on R2 at the new rate (90 GB × $0.0185) and $7.99 on Wasabi (1 TB minimum).</p>
+            <p><strong>Sixth, pick by the egress-to-storage ratio, not by the headline rate.</strong> At 1 TB stored + 1 TB egress: B2 $6.95, Wasabi $7.99, R2 $18.50. At 1 TB stored + 10 TB egress: Wasabi $7.99, R2 $18.50, B2 $76.95. At 1 TB stored + 3 TB egress: B2 still $6.95 (right at the limit). If you will regularly download more than 3× what you store, Wasabi or R2 is cheaper despite the higher storage rate; if you store a lot and read little, B2 is the cheapest.</p>
+          <p class="quote">
+            “On 2026-12-30: Backblaze B2 $6.95 per TB per 30 days, first 10 GB free, egress free up to 3× average monthly storage then $0.01/GB, no minimum storage duration. Cloudflare R2 Standard storage $0.015/GB-month now, $0.0185/GB-month for new pay-as-you-go subscriptions on or after 2027-01-01 (existing until 2027-03-15), egress free, free tier 10 GB. Wasabi $7.99 per TB per month, no egress or API fees, 90-day minimum storage duration, minimum monthly charge tied to 1 TB.”
+          </p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><strong>Calculate the egress-to-storage ratio first.</strong> Up to 3× storage: B2’s egress is free and its storage is cheapest. Above 3×: B2 charges $0.01/GB for the excess, so compare against Wasabi ($7.99/TB) and R2 ($18.50/TB from 2027).</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><strong>Check the minimums.</strong> Wasabi: 90-day minimum duration and 1 TB minimum monthly charge. R2 Infrequent Access: 30-day minimum duration plus $0.01/GB retrieval. B2: no minimum duration, but 1–5-year commitments are paid in full at contract start.</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><strong>Mind the January 1, 2027 R2 price change and rounding.</strong> New R2 pay-as-you-go subscriptions pay $0.0185/GB-month from day one; existing ones switch on March 15, 2027. R2 rounds usage up to the next billing unit and bills the average of daily peak storage.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do Backblaze B2, Cloudflare R2 and Wasabi compare on storage rate, free egress and minimum charges?</h2>
+      <p class="section-lead">USD prices read on backblaze.com/cloud-storage/pricing, developers.cloudflare.com/r2/pricing and wasabi.com/pricing on 2026-12-30 20:00 KST (11:00 UTC), before tax. Monthly totals for 1 TB stored with 1 TB or 10 TB of egress are our calculations from the published rates (1 TB = 1,000 GB).</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 10 columns: price, free allowance, egress, operations, minimums, billing, Trap / Catch and best for.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Backblaze B2, Cloudflare R2 and Wasabi — storage rates, egress rules and minimum charges checked 2026-12-30 20:00 KST (11:00 UTC) · USD list price, before tax · official pricing pages</caption>
+          <thead>
+            <tr>
+              <th scope="col">Provider · Plan<br><span class="th-sub">Ordered: pay-as-you-go first</span></th>
+              <th scope="col">Storage price (USD)<br><span class="th-sub">Per TB-month · per GB-month</span></th>
+              <th scope="col">Free allowance<br><span class="th-sub">What you get for $0</span></th>
+              <th scope="col">Egress<br><span class="th-sub">Free amount · overage</span></th>
+              <th scope="col">Operations / API<br><span class="th-sub">Per million calls</span></th>
+              <th scope="col">Minimums<br><span class="th-sub">Duration · monthly charge</span></th>
+              <th scope="col">Billing<br><span class="th-sub">Monthly · commitment</span></th>
+              <th scope="col">1 TB stored + 1 TB egress<br><span class="th-sub">Our monthly total (USD)</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">What the headline hides</span></th>
+              <th scope="col">Best for<br><span class="th-sub">Who should pick it</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Backblaze B2</span>
+                <span class="prod-name">B2 Cloud Storage — $6.95/TB/mo</span>
+              </th>
+              <td><span class="price-main">$6.95/TB/mo</span><span class="price-sub">≈ $0.007/GB-month · first 10 GB storage free · billed monthly by byte-hour</span><span class="cta-cell"><a class="cta-sm" href="https://www.backblaze.com/cloud-storage/pricing" data-tool="backblaze-b2" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Backblaze B2">Check price</a></span></td>
+              <td>First 10 GB storage free; free egress up to 3× average monthly storage</td>
+              <td>Free up to 3× stored; then $0.01/GB; unlimited free egress via listed CDN/compute partners; B2 Overdrive $15/TB/mo has unlimited free egress</td>
+              <td>Class A/B/C free for pay-as-you-go; Class D $0.004 per 10,000 calls (first 2,500/day free)</td>
+              <td>No minimum file size or storage duration fees; no minimum monthly charge listed</td>
+              <td>Monthly by byte-hour; 1–5-year commitment billed in full at contract start with locked rate</td>
+              <td>$6.95/month (1 TB stored + 1 TB egress)</td>
+              <td class="trap-cell">Free egress stops at 3× storage: 10 TB egress on 1 TB stored adds $70 ($76.95/mo); Class D calls billed; term commitments paid upfront</td>
+              <td>Lots of stored data with modest egress (≤3×)</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">Cloudflare R2</span>
+                <span class="prod-name">R2 Standard — $0.0185/GB-month from 2027-01-01</span>
+              </th>
+              <td><span class="price-main">$0.0185/GB-mo</span><span class="price-sub">$18.50/TB from 2027-01-01 · currently $0.015/GB-month ($15.00/TB) · egress free · 10 GB free tier</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/r2/pricing/" data-tool="cloudflare-r2" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Cloudflare R2">Check price</a></span></td>
+              <td>10 GB-month Standard storage, 1M Class A and 10M Class B ops a month, egress free (free tier not for Infrequent Access)</td>
+              <td>Free for every storage class, no egress charges at all</td>
+              <td>Standard: Class A $4.50/million, Class B $0.36/million. Infrequent Access: Class A $9.00/million, Class B $0.90/million, retrieval $0.01/GB</td>
+              <td>Infrequent Access: 30-day minimum storage duration, $0.01/GB retrieval; Standard: no minimum duration; buckets first 100,000 included then $0.10/bucket/month</td>
+              <td>Pay-as-you-go; usage rounded up to the next billing unit; storage = average of daily peak over 30 days</td>
+              <td>$18.50/month from 2027-01-01 ($15.00 now)</td>
+              <td class="trap-cell">Standard storage rises 23% to $0.0185/GB-month for new subscriptions on or after 2027-01-01 (existing until 2027-03-15); rounding up; IA has 30-day minimum and retrieval fee</td>
+              <td>Applications with heavy, unpredictable egress and no minimum storage</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">Wasabi</span>
+                <span class="prod-name">Pay as You Go — $7.99/TB/mo</span>
+              </th>
+              <td><span class="price-main">$7.99/TB/mo</span><span class="price-sub">Per-GB/day billed actual usage · no egress or API fees · basic support</span><span class="cta-cell"><a class="cta-sm" href="https://wasabi.com/pricing" data-tool="wasabi" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Wasabi">Check price</a></span></td>
+              <td>No free tier: trial is 100 GB for 30 days (company email) or 10 GB for 14 days (free email domain)</td>
+              <td>Free — no charge for egress or API requests</td>
+              <td>API requests free; egress free</td>
+              <td>90-day minimum storage duration; minimum monthly charge tied to 1 TB active storage per account; Reserved Capacity Storage: 30-day minimum duration, 1/3/5-year terms</td>
+              <td>Pay-as-you-go monthly; Reserved Capacity in 1-, 3-, or 5-year blocks, premium support</td>
+              <td>$7.99/month (1 TB stored + 1 TB egress)</td>
+              <td class="trap-cell">1 TB minimum monthly charge means a 100 GB account pays like 1 TB ($7.99); 90-day minimum storage duration; trial is 30 days (company email) or 14 days (free email)</td>
+              <td>Heavy egress, media delivery and AI datasets of 1 TB or more</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">Backblaze B2</span>
+                <span class="prod-name">Overdrive — quote (from $15/TB/mo)</span>
+              </th>
+              <td><span class="price-main">$15/TB/mo</span><span class="price-sub">High-throughput tier · unlimited free egress · multi-petabyte commitment · white-glove onboarding</span><span class="cta-cell"><a class="cta-sm" href="https://www.backblaze.com/cloud-storage/pricing" data-tool="backblaze-b2" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Backblaze B2">Check price</a></span></td>
+              <td>No free allowance listed; unlimited free egress to any destination</td>
+              <td>Unlimited free egress; terabit speed at exabyte scale; dedicated vaults with private networking; white-glove onboarding and support</td>
+              <td>Not listed on the pricing page</td>
+              <td>Multi-petabyte commitment required</td>
+              <td>Quote-based; starts at $15/TB/month</td>
+              <td>Not disclosed — quote only</td>
+              <td class="trap-cell">Multi-petabyte commitment and quote-only pricing; not the self-serve $6.95/TB rate</td>
+              <td>High-throughput AI/ML, HPC and media workloads</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">Cloudflare R2</span>
+                <span class="prod-name">Infrequent Access — $0.01/GB-month</span>
+              </th>
+              <td><span class="price-main">$0.01/GB-mo</span><span class="price-sub">$10.00/TB · retrieval $0.01/GB · 30-day minimum duration · egress free</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/r2/pricing/" data-tool="cloudflare-r2" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Cloudflare R2">Check price</a></span></td>
+              <td>No free tier for Infrequent Access (free tier applies to Standard only)</td>
+              <td>Cheaper storage $0.01/GB-month, egress free</td>
+              <td>Class A $9.00/million; Class B $0.90/million; retrieval $0.01/GB</td>
+              <td>30-day minimum storage duration (billed even if deleted earlier)</td>
+              <td>Pay-as-you-go; usage rounded up to the next billing unit</td>
+              <td>$10.00/month (1 TB stored + 1 TB egress; add $0.01/GB if read)</td>
+              <td class="trap-cell">30-day minimum duration and $0.01/GB retrieval; no free tier; reading data adds $0.01/GB ($10.00 per TB)</td>
+              <td>Archives read rarely and stored 30 days or more</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">6</span>
+                <span class="prod-brand">Wasabi</span>
+                <span class="prod-name">Reserved Capacity — quote (1-, 3- or 5-year)</span>
+              </th>
+              <td><span class="price-main">Quote</span><span class="price-sub">Fixed capacity block · 30-day minimum duration · no egress fees · premium support · auto-renews annually</span><span class="cta-cell"><a class="cta-sm" href="https://wasabi.com/pricing" data-tool="wasabi" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Wasabi">Check price</a></span></td>
+              <td>No free tier; trial 100 GB for 30 days (company email) or 10 GB for 14 days (free email)</td>
+              <td>No egress or API fees; premium support; discounts by capacity and term</td>
+              <td>API requests free</td>
+              <td>30-day minimum storage duration; no separate minimum; fixed 1-, 3- or 5-year term; auto-renews annually unless cancelled with 30+ days’ notice</td>
+              <td>Full term paid by quote; discounts by capacity and term</td>
+              <td>Not disclosed — quote only</td>
+              <td class="trap-cell">Quote-only pricing; 1/3/5-year term with annual auto-renewal; you pay for the whole capacity block</td>
+              <td>Large, predictable capacity bought years ahead</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">All prices are USD list prices on backblaze.com/cloud-storage/pricing, developers.cloudflare.com/r2/pricing and wasabi.com/pricing on 2026-12-30 20:00 KST (11:00 UTC), before tax. Backblaze B2 is shown per TB per 30 days ($6.95), Wasabi per TB per month ($7.99), and Cloudflare R2 per GB-month ($0.0185 from January 1, 2027 for new subscriptions; $0.015 currently). The “1 TB stored + 1 TB egress” column is our calculation using 1 TB = 1,000 GB: B2 $6.95, R2 $18.50, Wasabi $7.99. “—” means not applicable. We did not open an account or upload data.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What does each provider actually charge — and how was each number reached?</h2>
+      <p class="section-lead">Storage rates, egress rules, minimums and dates exactly as listed on the official pricing pages read on 2026-12-30 20:00 KST.</p>
+
+      <div class="cards">
+        <article class="card" id="backblaze-b2" aria-labelledby="card-backblaze-b2-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">B2 $6.95/TB/mo · Overdrive $15/TB/mo</span>
+          </div>
+          <h3 id="card-backblaze-b2-title">Backblaze B2 — the cheapest storage, with egress free only up to 3× what you store</h3>
+          <p class="card-price">$6.95/TB <small>Per TB per 30 days · first 10 GB free · free egress up to 3× stored, then $0.01/GB</small><span class="coupon">Official pricing page: backblaze.com/cloud-storage/pricing · checked 2026-12-30 20:00 KST</span></p>
+          <dl class="specs">
+            <dt>Price</dt><dd>B2 Cloud Storage starts at $6.95 per TB per month ($6.95/TB/30-days), billed monthly on byte-hours. Commit to 1–5 years and you are billed the full term at contract start with a rate locked for the term. B2 Overdrive starts at $15/TB/month with unlimited free egress and a multi-petabyte commitment.</dd>
+            <dt>Free allowance</dt><dd>First 10 GB of storage is always free; free egress up to 3× average monthly storage; Class A, B and C API calls free for pay-as-you-go customers.</dd>
+            <dt>Egress</dt><dd>Free up to 3× average monthly storage (calculated from byte-hours over the billing cycle); beyond that $0.01/GB. Egress is also free through partner CDNs and compute (Fastly, Cloudflare, bunny.net, CacheFly, CoreWeave, Equinix Metal, Vultr, phoenixNAP).</dd>
+            <dt>Operations and minimums</dt><dd>Class D transactions $0.004 per 10,000 calls, first 2,500 calls per day free. No minimum file size fees and no minimum storage duration fees.</dd>
+            <dt>Verdict</dt><dd>The cheapest at $6.95/TB/month and no minimum duration: 1 TB stored + 1 TB egress = $6.95/month. At 10 TB egress on 1 TB stored the free 3× runs out and the bill is $76.95/month.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Pick B2 when you store a lot and download less than 3× your stored data; above that ratio Wasabi or R2 is cheaper.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Backblaze B2</span>
+                <a class="cta" href="https://www.backblaze.com/cloud-storage/pricing" data-tool="backblaze-b2" data-placement="card" rel="noopener" target="_blank" aria-label="Check price — Backblaze B2">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="cloudflare-r2" aria-labelledby="card-cloudflare-r2-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Standard $0.0185/GB-mo from 2027-01-01 · currently $0.015/GB-mo</span>
+          </div>
+          <h3 id="card-cloudflare-r2-title">Cloudflare R2 — free egress on every storage class, and a Standard price rise on January 1, 2027</h3>
+          <p class="card-price">$15.00–$18.50/TB <small>$0.015/GB-month now, $0.0185 from 2027-01-01 for new PAYG subscriptions · 10 GB free tier</small><span class="coupon">Official pricing page: developers.cloudflare.com/r2/pricing · checked 2026-12-30 20:00 KST</span></p>
+          <dl class="specs">
+            <dt>Price</dt><dd>Standard storage $0.0185/GB-month; the page says it is changing from $0.015/GB-month: new pay-as-you-go subscriptions (or re-subscriptions) on or after 2027-01-01 pay $0.0185 from the start; existing pay-as-you-go subscriptions keep $0.015 until 2027-03-15, then pay $0.0185; contract customers keep their rates until renewal. Infrequent Access storage $0.01/GB-month.</dd>
+            <dt>Free tier</dt><dd>10 GB-month storage, 1 million Class A and 10 million Class B operations a month, egress free. The free tier applies only to Standard storage, not Infrequent Access.</dd>
+            <dt>Operations</dt><dd>Standard: Class A $4.50 per million, Class B $0.36 per million. Infrequent Access: Class A $9.00 per million, Class B $0.90 per million, retrieval $0.01/GB.</dd>
+            <dt>Minimums and rounding</dt><dd>Infrequent Access has a 30-day minimum storage duration (billed even if deleted or moved earlier) and $0.01/GB retrieval. First 100,000 buckets included, then $0.10 per additional bucket per month. Usage is rounded up to the next billing unit; storage is the average of daily peak storage over 30 days.</dd>
+            <dt>Egress</dt><dd>No charges for egress for any storage class; default bandwidth up to 100 Gbps upload and download per account.</dd>
+            <dt>Verdict</dt><dd>The cleanest egress story — no egress bill at all — but the priciest storage: $18.50 per TB from 2027-01-01 ($15.00 now), so 1 TB stored + 1 TB egress is $18.50 versus $6.95 on B2 and $7.99 on Wasabi.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Pick R2 when egress is large and unpredictable or you want zero egress fees; note the January 1, 2027 price rise, the rounding and the 30-day minimum on Infrequent Access.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Cloudflare R2</span>
+                <a class="cta" href="https://developers.cloudflare.com/r2/pricing/" data-tool="cloudflare-r2" data-placement="card" rel="noopener" target="_blank" aria-label="Check price — Cloudflare R2">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="wasabi" aria-labelledby="card-wasabi-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Pay as You Go $7.99/TB/mo · Reserved Capacity 1/3/5 years</span>
+          </div>
+          <h3 id="card-wasabi-title">Wasabi — flat $7.99 per TB with free egress, but a 90-day minimum and a 1 TB monthly floor</h3>
+          <p class="card-price">$7.99/TB <small>Per TB per month · no egress or API fees · 90-day minimum storage duration · minimum monthly charge = 1 TB active storage</small><span class="coupon">Official pricing page: wasabi.com/pricing · checked 2026-12-30 20:00 KST</span></p>
+          <dl class="specs">
+            <dt>Price</dt><dd>Pay as You Go $7.99 per TB per month, billed per GB per day for actual usage. Reserved Capacity Storage is purchased in 1-, 3- or 5-year increments with discounts by capacity and term.</dd>
+            <dt>Free trial</dt><dd>Company email domain: 100 GB for 30 days. Free email domain (Gmail, Yahoo, Outlook.com): 10 GB for 14 days.</dd>
+            <dt>Egress and API</dt><dd>No charge for egress or API requests on both Pay as You Go and Reserved Capacity.</dd>
+            <dt>Minimums</dt><dd>Pay as You Go: 90-day minimum storage duration and a minimum monthly charge tied to 1 TB of active storage per account. Reserved Capacity: 30-day minimum storage duration and no separate minimum (cost fixed to the purchased block).</dd>
+            <dt>Support and terms</dt><dd>Basic support on Pay as You Go, premium support on Reserved Capacity; Reserved Capacity auto-renews annually unless cancelled with 30+ days’ notice.</dd>
+            <dt>Verdict</dt><dd>The best deal when egress is much larger than storage: 1 TB stored + 10 TB egress is $7.99/month versus $76.95 on B2 and $18.50 on R2. The floor of 1 TB and the 90-day minimum are the catches.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Pick Wasabi for heavy egress, media delivery and datasets of 1 TB or more; a smaller account still pays the 1 TB monthly minimum ($7.99) and data must stay 90 days.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Wasabi</span>
+                <a class="cta" href="https://wasabi.com/pricing" data-tool="wasabi" data-placement="card" rel="noopener" target="_blank" aria-label="Check price — Wasabi">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> Which prices and limits are not published — and why are they left out?</h2>
+      <p class="section-lead">Items that exist but have no public price or figure on the official pricing pages, so they are not in the tables above.</p>
+      <div class="callout" role="note" aria-label="Not published items">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Prices and figures the official pages do not publish</p>
+          <ul class="plain">
+              <li><strong>Wasabi Reserved Capacity Storage prices</strong> — “discounts determined by both the storage capacity purchased and the contract term length”; no list price published.</li>
+              <li><strong>Backblaze B2 volume and term discount rates</strong> — offered on quote for annual 1–5-year commitments; only the $6.95/TB/month base rate is public.</li>
+              <li><strong>Backblaze B2 Overdrive exact price</strong> — “starts at $15/TB/month” with a multi-petabyte commitment; the quote is custom.</li>
+              <li><strong>Cloudflare R2 contract rates</strong> — contract customers keep their contracted rates until renewal; not published.</li>
+              <li><strong>Cloudflare R2 price after 2027-03-15 for existing subscriptions</strong> — the page says they “then pay $0.0185 / GB-month”; any further changes after that are Not disclosed.</li>
+              <li><strong>Checkout tax/VAT</strong> — every page lists USD prices before tax; whether tax is added in a given country was not confirmed.</li>
+          </ul>
+          <p>None of these are included in the totals above. “Not disclosed” in the tables means the official page published no figure at check time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What did we verify on these pricing pages, and what remains unconfirmed?</h2>
+      <p class="section-lead">What the numbers in this guide rest on, what we could not confirm, and what can change before you buy.</p>
+      <div class="tldr">
+        <p class="tldr-label">What We Verified · What Remains Unconfirmed · Checked 2026-12-30 20:00 KST (2026-12-30 11:00 UTC)</p>
+        <p class="tldr-answer">
+We read the official pricing pages of Backblaze B2, Cloudflare R2 and Wasabi over HTTP on 2026-12-30 between 19:45 and 20:00 KST (10:45–11:00 UTC), with prices displayed in USD, and computed the 1 TB and 100 GB totals from the published rates using 1 TB = 1,000 GB. We did not open an account, upload objects or run a bill. The items below were not confirmed or may change.
+        </p>
+        <ul class="tldr-points">
+          <li><strong>When and how we checked</strong> — 2026-12-30, 19:45–20:00 KST (10:45–11:00 UTC); backblaze.com/cloud-storage/pricing (B2 rate, egress rule, Class D, Overdrive), developers.cloudflare.com/r2/pricing (Standard and Infrequent Access rates, free tier, price change dates), wasabi.com/pricing (Pay as You Go and Reserved Capacity table); USD.</li>
+          <li><strong>Not confirmed</strong> — ① checkout tax/VAT in any country; ② Wasabi Reserved Capacity prices and Backblaze volume/term discounts; ③ Cloudflare R2 contract rates; ④ real transfer speeds; ⑤ whether Wasabi’s 1 TB minimum monthly charge is prorated in the first month.</li>
+          <li><strong>How the totals were calculated</strong> — 1 TB = 1,000 GB. 1 TB stored + 1 TB egress: B2 $6.95 (within 3× free egress), R2 $18.50 at $0.0185/GB-month (currently $15.00 at $0.015), Wasabi $7.99. 1 TB stored + 10 TB egress: B2 $6.95 + 7,000 GB × $0.01 = $76.95; R2 $18.50; Wasabi $7.99. 100 GB: B2 90 GB after the 10 GB free tier = about $0.63; R2 90 GB × $0.0185 = about $1.67; Wasabi $7.99 (1 TB minimum).</li>
+          <li><strong>Variable factors</strong> — the egress-to-storage ratio (B2 free up to 3×, then $0.01/GB; R2 and Wasabi free), minimum storage duration (Wasabi 90 days, R2 Infrequent Access 30 days, B2 none), term commitments (B2 1–5 years; Wasabi Reserved Capacity 1/3/5 years), Cloudflare’s round-up billing and the R2 price transition dates (2027-01-01 for new subscriptions, 2027-03-15 for existing ones).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before you pick a cheap object storage plan?</h2>
+      <p class="section-lead">Five checks that stop the usual “free egress” and “minimum charge” surprises when choosing Backblaze B2, Cloudflare R2 or Wasabi.</p>
+      <ol class="steps">
+        <li><strong>Divide monthly egress by stored data.</strong> Up to 3×: B2’s egress is free and storage is cheapest ($6.95/TB). Above 3×: B2 adds $0.01/GB for the excess — 1 TB stored + 10 TB egress is $76.95 on B2 versus $7.99 on Wasabi and $18.50 on R2.</li>
+        <li><strong>Check the minimums.</strong> Wasabi has a 90-day minimum storage duration and a minimum monthly charge tied to 1 TB of active storage — a 100 GB account pays $7.99. R2 Infrequent Access has a 30-day minimum duration plus $0.01/GB retrieval. B2 has no minimum duration.</li>
+        <li><strong>Check the date.</strong> Cloudflare R2 Standard storage is $0.015/GB-month now but $0.0185/GB-month for new pay-as-you-go subscriptions on or after January 1, 2027; existing subscriptions keep $0.015 until March 15, 2027. That raises 1 TB from $15.00 to $18.50 a month.</li>
+        <li><strong>Check operations and rounding.</strong> B2 Class D $0.004 per 10,000 calls (first 2,500/day free), Class A/B/C free. R2 Standard Class A $4.50/million and Class B $0.36/million (Infrequent Access $9.00 and $0.90 plus $0.01/GB retrieval), and R2 rounds usage up to the next billing unit. Wasabi charges nothing for API requests.</li>
+        <li><strong>Check the commitment.</strong> B2’s 1–5-year commitment is billed for the full term at contract start; Wasabi’s Reserved Capacity is bought in 1-, 3- or 5-year blocks (30-day minimum duration, premium support, auto-renews annually unless cancelled with 30+ days’ notice). Prices are as of 2026-12-30 20:00 KST, USD before tax, and can change.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions (FAQ)</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does 1 TB of Backblaze B2 cost with 1 TB of egress?</span></h3>
+          <p>$6.95 per month. B2 is $6.95 per TB per 30 days and includes free egress up to 3× your average monthly storage, so 1 TB of egress on 1 TB stored is free; the first 10 GB of storage is always free and there are no minimum storage duration fees. Class A, B and C API calls are free for pay-as-you-go; Class D costs $0.004 per 10,000 calls (first 2,500 per day free).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is Cloudflare R2’s price change on January 1, 2027?</span></h3>
+          <p>R2 Standard storage is changing from $0.015 to $0.0185 per GB-month. New pay-as-you-go subscriptions (or re-subscriptions) on or after January 1, 2027 pay $0.0185 from the start; existing pay-as-you-go subscriptions keep $0.015 until March 15, 2027, then pay $0.0185; contract customers keep their rates until renewal. All other R2 rates stay the same, and egress remains free. At the new rate 1 TB costs $18.50 a month instead of $15.00.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is Wasabi really $7.99 per TB with no egress fees?</span></h3>
+          <p>Yes for Pay as You Go: $7.99 per TB per month with no charge for egress or API requests. But there is a 90-day minimum storage duration and a minimum monthly charge tied to 1 TB of active storage per account, so a 100 GB account is billed like 1 TB. The free trial is 100 GB for 30 days with a company email domain, or 10 GB for 14 days with a free email domain.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest for 1 TB stored with 10 TB of egress a month?</span></h3>
+          <p>Wasabi at $7.99 (no egress fees). Cloudflare R2 is $18.50 ($0.0185/GB-month from January 1, 2027, with free egress). Backblaze B2 is $76.95: $6.95 storage plus 7,000 GB of egress beyond the 3× free allowance at $0.01/GB = $70. On B2, free egress stops at 3× your average monthly storage.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does Backblaze B2 charge for API calls?</span></h3>
+          <p>Class A, B and C API calls are free for pay-as-you-go customers. Class D transactions cost $0.004 per 10,000 calls, and the first 2,500 calls per day are free. Wasabi charges nothing for API requests, and Cloudflare R2 includes 1 million Class A and 10 million Class B operations a month on its free tier (Standard only), then charges $4.50 per million Class A and $0.36 per million Class B.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is Cloudflare R2 Infrequent Access?</span></h3>
+          <p>Infrequent Access storage is $0.01 per GB-month with Class A operations $9.00 per million, Class B $0.90 per million, a data retrieval fee of $0.01 per GB, and a 30-day minimum storage duration — you are billed for the minimum even if the object is deleted earlier. The 10 GB free tier does not apply to Infrequent Access. Egress is still free.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is the minimum monthly charge at Wasabi?</span></h3>
+          <p>Wasabi’s Pay as You Go minimum monthly charge is tied to 1 TB of active storage per account, so accounts under 1 TB pay as if they stored 1 TB ($7.99 at the $7.99/TB/month rate). Pay as You Go also has a 90-day minimum storage duration. Reserved Capacity Storage has a 30-day minimum duration and no separate minimum, but you buy capacity in 1-, 3- or 5-year blocks.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest for a 100 GB backup?</span></h3>
+          <p>Backblaze B2: the first 10 GB of storage is free, so 90 GB is billed at $6.95 per TB per 30 days — about $0.63 a month, with no minimum duration. Cloudflare R2 at the new $0.0185/GB-month rate would be about $1.67 for 90 GB after its 10 GB free tier (about $1.35 at the current $0.015). Wasabi has a minimum monthly charge tied to 1 TB, so it bills $7.99 regardless.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Every official page we read for this guide, checked 2026-12-30 20:00 KST (2026-12-30 11:00 UTC). Prices and terms are as listed on those pages at check time.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Backblaze B2</span></h3>
+          <p>Pricing: <a href="https://www.backblaze.com/cloud-storage/pricing" rel="noopener">https://www.backblaze.com/cloud-storage/pricing</a> (B2 rate, free egress rule, Class D calls, Overdrive, checked 2026-12-30 20:00 KST)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Cloudflare R2</span></h3>
+          <p>Pricing: <a href="https://developers.cloudflare.com/r2/pricing/" rel="noopener">https://developers.cloudflare.com/r2/pricing/</a> (Standard and Infrequent Access rates, free tier, price-change dates, checked 2026-12-30 20:00 KST)</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Wasabi</span></h3>
+          <p>Pricing: <a href="https://wasabi.com/pricing" rel="noopener">https://wasabi.com/pricing</a> (Pay as You Go and Reserved Capacity table, trial, minimums, checked 2026-12-30 20:00 KST)</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices, limits, billing rules and plan features are as listed on the official pricing and help pages of Backblaze B2, Cloudflare R2 and Wasabi on <time datetime="2026-12-30">2026-12-30</time> at 20:00 KST (11:00 UTC), in USD, before tax, and may change at any time. Calculations marked “about” or “per month equivalent” are our own and rounded. Items marked “Not disclosed” were not published on the official pages at check time; we did not buy or test any plan. No affiliate links: every outbound link is a direct official link.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All comparison guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>
