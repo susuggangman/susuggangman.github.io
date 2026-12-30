@@ -166,6 +166,34 @@ def host_of(url: str) -> str:
     return urlsplit(url).netloc.lower().split("@")[-1].split(":")[0]
 
 
+# 등록 도메인(registrable domain) 판별용 2단계 공개 접미사(주요 국가 도메인만 수록).
+TWO_LEVEL_PUBLIC_SUFFIXES = frozenset({
+    "co.kr", "ne.kr", "or.kr", "go.kr", "ac.kr", "re.kr", "pe.kr",
+    "co.jp", "ne.jp", "or.jp", "go.jp", "ac.jp", "ed.jp", "gr.jp",
+    "com.au", "net.au", "org.au", "edu.au", "gov.au",
+    "co.uk", "org.uk", "ac.uk", "gov.uk", "me.uk",
+    "com.tw", "org.tw", "net.tw", "edu.tw",
+    "com.hk", "org.hk", "edu.hk",
+    "com.sg", "com.my", "com.ph", "com.vn", "co.th", "co.id",
+    "com.br", "com.mx", "co.in", "com.cn", "com.tr", "com.ar", "co.nz",
+})
+
+
+def registrable_domain(host: str) -> str:
+    """호스트에서 등록 도메인(registrable domain)을 반환 — 예: docs.grok.com → grok.com, www.a.co.kr → a.co.kr."""
+    host = (host or "").strip().lower().strip(".")
+    if host.startswith("www."):
+        host = host[4:]
+    if not host:
+        return ""
+    labels = host.split(".")
+    if len(labels) <= 2:
+        return ".".join(labels)
+    if ".".join(labels[-2:]) in TWO_LEVEL_PUBLIC_SUFFIXES and len(labels) >= 3:
+        return ".".join(labels[-3:])
+    return ".".join(labels[-2:])
+
+
 def match_skip_rule(host: str):
     for suffix, service, reason in SKIP_HOST_RULES:
         if host == suffix or host.endswith("." + suffix):
@@ -970,7 +998,8 @@ def render_step_summary(report: dict) -> str:
     lines.append("|---|---|")
     lines.append(
         f"| 링크 점검 | 대상 {s['links_targeted']} · 정상 {s['links_ok']} · "
-        f"리다이렉트 {s['links_redirected']} · **깨짐 {s['broken_links']}** · 403/차단 {s['blocked_links']} |"
+        f"리다이렉트 {s['links_redirected']} (⚠️ **타 도메인 이동 주의 {s.get('redirect_needs_attention', 0)}**) · "
+        f"**깨짐 {s['broken_links']}** · 403/차단 {s['blocked_links']} |"
     )
     lines.append(
         f"| 스킵한 몰(요청 안 함) | 호스트 {s['blocked_skipped_hosts']}곳 · 카탈로그 URL "
@@ -1076,10 +1105,17 @@ def render_step_summary(report: dict) -> str:
             lines.append(f"  - `{x['reason']}` {x['url']}")
     lines.append("")
     if report.get("redirect_notes"):
-        lines.append("### 🔀 리다이렉트 메모")
+        cross = [r for r in report["redirect_notes"] if r.get("needs_attention")]
+        lines.append(f"### 🔀 리다이렉트 메모 ({len(report['redirect_notes'])}건 · ⚠️ 타 도메인 이동 주의 {len(cross)}건)")
         lines.append("")
         for r in report["redirect_notes"]:
-            lines.append(f"- {r['url']} → {r['final_url']} (`{r.get('http_status')}`)")
+            line = f"- {r['url']} → {r['final_url']} (`{r.get('http_status')}`)"
+            if r.get("needs_attention"):
+                line += (
+                    f" — ⚠️ **타 도메인 이동 주의**: `{r.get('from_domain')}` → `{r.get('to_domain')}`"
+                    f" (브랜드 공식 변경인지 확인 · 링크는 삭제하지 않음)"
+                )
+            lines.append(line)
         lines.append("")
     lines.append(
         "> 이 스크립트는 가이드 HTML·`catalog.json` 을 수정하지 않았습니다. "
@@ -1186,11 +1222,18 @@ def main(argv=None) -> int:
             if bucket == "ok":
                 n_ok += 1
                 if canonical_for_redirect(final_url) != canonical_for_redirect(url):
+                    from_domain = registrable_domain(host_of(url))
+                    to_domain = registrable_domain(host_of(final_url))
+                    cross_domain = bool(from_domain and to_domain and from_domain != to_domain)
                     redirect_notes.append({
                         "url": url,
                         "final_url": final_url,
                         "http_status": status,
                         "guides": sorted(t["guides"]),
+                        "from_domain": from_domain,
+                        "to_domain": to_domain,
+                        # 등록 도메인이 다른 브랜드로 넘어간 리다이렉트 = 주의 대상(삭제하지 말고 확인만)
+                        "needs_attention": cross_domain,
                     })
                 if pricing:
                     counter = extract_usd_values(res.get("html"))
@@ -1248,11 +1291,14 @@ def main(argv=None) -> int:
     internal_urls = sum(e["catalog_url_count"] for e in internal_list)
     products_total = sum(len(i.get("products") or []) for i in catalog.get("items") or [])
 
+    redirect_needs_attention = sum(1 for r in redirect_notes if r.get("needs_attention"))
     needs_attention = bool(
         broken_links or n_error or n_warn or price_changes or blocked_links
     )
     # blocked_links(403)는 봇 차단 추정이라 '이상 신호' 로 세지 않되 참고용으로 남긴다.
-    needs_attention = bool(broken_links or n_error or n_warn or price_changes)
+    needs_attention = bool(
+        broken_links or n_error or n_warn or price_changes or redirect_needs_attention
+    )
 
     summary = {
         "guides": len(catalog.get("items") or []),
@@ -1260,6 +1306,7 @@ def main(argv=None) -> int:
         "links_targeted": len(targets),
         "links_ok": n_ok,
         "links_redirected": len(redirect_notes),
+        "redirect_needs_attention": redirect_needs_attention,
         "broken_links": len(broken_links),
         "newly_broken_links": sum(1 for b in broken_links if b.get("newly_broken")),
         "recovered_links": len(recovered_links),
