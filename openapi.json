@@ -4,8 +4,37 @@
     "title": "비교 가이드 읽기 전용 API (비교 가이드 Read-only API)",
     "version": "1.0.0",
     "summary": "비교 가이드가 공개한 비교 페이지 카탈로그를 조회하는 무료·읽기 전용 정적 API",
-    "description": "비교 가이드(https://a2alabs.dev/)가 GitHub Pages로 정적으로 배포하는 무료 읽기 전용 JSON API입니다. 로그인·API 키·결제가 필요 없고, GET 요청 한 번으로 전체 데이터를 받아갈 수 있습니다.\n\n- `GET /feeds/catalog.json` — 생활·가전, 여행 티켓·투어·호텔, AI·SaaS 툴 비교 페이지 124건(제품·옵션 489건)의 제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL.\n\nThis is a free, read-only, static JSON API hosted on GitHub Pages. No authentication or API key is required. All numbers are as of each item's `updated_at` (KST, ISO 8601) and may change; when citing, include the `updated_at` date. Affiliate links are disclosed in each item's `disclosure` field.\n\nChatGPT Actions 등 AI 에이전트 도구 정의에 이 파일을 그대로 가져다 쓸 수 있습니다.\n\n호텔 가이드의 숙박일 판정 규칙: `price_basis.stay_dates`(weekday/weekend)가 값이 있으면 `price_basis.stay_date`·`check_out`(null)보다 **`stay_dates`를 우선**해 읽습니다. 평일·주말 2개 날짜 가이드는 단일 숙박일이 없으므로 `stay_date`·`check_out`이 null이고 `stay_dates`에만 날짜가 있습니다. `stay_dates`가 없을 때만 `stay_date`·`check_out`을 사용하세요. 호텔 상품의 `room_type`·`room_type_weekend`는 페이지 카드 본문에 적힌 최저가 객실 유형 표기입니다(확인되지 않으면 \"unknown\").\n\n- MCP 서버(Streamable HTTP, 무료·인증 불필요): https://mcp.a2alabs.dev/mcp — 같은 카탈로그를 도구 3개(`list_guides`, `search_products`, `get_guide`)로 조회할 수 있습니다. An MCP server (Streamable HTTP, free, no auth) is available at https://mcp.a2alabs.dev/mcp (tools: list_guides, search_products, get_guide).",
-    "x-language": "ko"
+    "description": "비교 가이드(https://a2alabs.dev/)가 GitHub Pages로 정적으로 배포하는 무료 읽기 전용 JSON API입니다. 로그인·API 키·결제가 필요 없고, GET 요청 한 번으로 전체 데이터를 받아갈 수 있습니다.\n\n- `GET /feeds/catalog.json` — 생활·가전, 여행 티켓·투어·호텔, AI·SaaS 툴 비교 페이지 124건(제품·옵션 489건)의 제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL.\n\nThis is a free, read-only, static JSON API hosted on GitHub Pages. No authentication or API key is required. All numbers are as of each item's `updated_at` (KST, ISO 8601) and may change; when citing, include the `updated_at` date. Affiliate links are disclosed in each item's `disclosure` field.\n\nChatGPT Actions 등 AI 에이전트 도구 정의에 이 파일을 그대로 가져다 쓸 수 있습니다.\n\n호텔 가이드의 숙박일 판정 규칙: `price_basis.stay_dates`(weekday/weekend)가 값이 있으면 `price_basis.stay_date`·`check_out`(null)보다 **`stay_dates`를 우선**해 읽습니다. 평일·주말 2개 날짜 가이드는 단일 숙박일이 없으므로 `stay_date`·`check_out`이 null이고 `stay_dates`에만 날짜가 있습니다. `stay_dates`가 없을 때만 `stay_date`·`check_out`을 사용하세요. 호텔 상품의 `room_type`·`room_type_weekend`는 페이지 카드 본문에 적힌 최저가 객실 유형 표기입니다(확인되지 않으면 \"unknown\").\n\n- 분할 피드(경량): `GET /feeds/index.json`(메타·분할 파일 목록), `GET /feeds/catalog-ko.json`(한국어), `GET /feeds/catalog-en.json`(영문), `GET /feeds/cat-<slug>.json`(카테고리별 — home-appliances·travel-tickets·hotels·ai-tools·ai-tools-en·travel-tickets-en). 분할 파일은 `/feeds/catalog.json` 과 같은 스키마(`Catalog`)를 그대로 씁니다. 기존 전체 피드는 변경 없이 유지됩니다.\n\n- MCP 서버(Streamable HTTP, 무료·인증 불필요, v1.1.3): https://mcp.a2alabs.dev/mcp — 같은 카탈로그를 도구 3개(`list_guides`, `search_products`, `get_guide`)로 조회할 수 있습니다. `list_guides` 는 `locale`·`category`·`full` 외에 선택 `limit`(1~200)·`offset` 페이지네이션을 받고 응답에 `total`·`count`·`offset`·`limit`·`has_more`·`next_offset` 을 포함합니다(limit 생략 시 기존처럼 전체 목록). `search_products` 는 모든 검색어 AND 일치가 0건일 때만 부분 일치(`match_mode: \"partial_fallback\"`, `matched_terms`·`missing_terms`)를 반환합니다. An MCP server (Streamable HTTP, free, no auth) is available at https://mcp.a2alabs.dev/mcp (tools: list_guides, search_products, get_guide).",
+    "x-language": "ko",
+    "x-mcp-server": {
+      "name": "bigyo-guide-mcp",
+      "version": "1.1.3",
+      "url": "https://mcp.a2alabs.dev/mcp",
+      "tools": [
+        "list_guides",
+        "search_products",
+        "get_guide"
+      ],
+      "list_guides_parameters": {
+        "category": "string (optional)",
+        "locale": "ko | en (optional)",
+        "full": "boolean (default false)",
+        "limit": "number 1..200 (optional; omit = all guides, same as before)",
+        "offset": "number, default 0 (optional)"
+      },
+      "list_guides_response_fields": [
+        "total_guides",
+        "matched_guides",
+        "total",
+        "count",
+        "offset",
+        "limit",
+        "has_more",
+        "next_offset",
+        "guides"
+      ],
+      "search_products": "all-terms AND with ko/en synonym expansion; when 0 exact matches, match_mode=partial_fallback with results[].matched_terms / missing_terms"
+    }
   },
   "servers": [
     {
@@ -24,7 +53,7 @@
       "get": {
         "operationId": "getComparisonCatalog",
         "summary": "비교 가이드 전체 카탈로그 조회 (Get the full comparison catalog)",
-        "description": "비교 가이드의 모든 비교 페이지(생활·가전, 여행 티켓·투어, 여행 호텔·숙소, AI·SaaS 툴)를 카테고리·제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 반환합니다. 카테고리로 골라 보거나, 각 제품의 가격·특징·제휴 링크를 그대로 인용할 수 있습니다. 페이지 내용이 갱신되면 이 피드도 다시 생성됩니다.\n\nReturns every comparison guide page with its category, title, summary, investigation date (`updated_at`), and products (name, price, key features, verdict, affiliate offers). All prices and ratings are as of the page's investigation date and may change.\n\n호텔 가이드의 숙박일 판정 규칙: `price_basis.stay_dates`(weekday/weekend)가 값이 있으면 `price_basis.stay_date`·`check_out`(null)보다 **`stay_dates`를 우선**해 읽습니다. 평일·주말 2개 날짜 가이드는 단일 숙박일이 없으므로 `stay_date`·`check_out`이 null이고 `stay_dates`에만 날짜가 있습니다. `stay_dates`가 없을 때만 `stay_date`·`check_out`을 사용하세요. 호텔 상품의 `room_type`·`room_type_weekend`는 페이지 카드 본문에 적힌 최저가 객실 유형 표기입니다(확인되지 않으면 \"unknown\").",
+        "description": "비교 가이드의 모든 비교 페이지(생활·가전, 여행 티켓·투어, 여행 호텔·숙소, AI·SaaS 툴)를 카테고리·제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 반환합니다. 카테고리로 골라 보거나, 각 제품의 가격·특징·제휴 링크를 그대로 인용할 수 있습니다. 페이지 내용이 갱신되면 이 피드도 다시 생성됩니다.\n\nReturns every comparison guide page with its category, title, summary, investigation date (`updated_at`), and products (name, price, key features, verdict, affiliate offers). All prices and ratings are as of the page's investigation date and may change.\n\n호텔 가이드의 숙박일 판정 규칙: `price_basis.stay_dates`(weekday/weekend)가 값이 있으면 `price_basis.stay_date`·`check_out`(null)보다 **`stay_dates`를 우선**해 읽습니다. 평일·주말 2개 날짜 가이드는 단일 숙박일이 없으므로 `stay_date`·`check_out`이 null이고 `stay_dates`에만 날짜가 있습니다. `stay_dates`가 없을 때만 `stay_date`·`check_out`을 사용하세요. 호텔 상품의 `room_type`·`room_type_weekend`는 페이지 카드 본문에 적힌 최저가 객실 유형 표기입니다(확인되지 않으면 \"unknown\").\n\n전체 피드가 커져(2MB) 언어별·카테고리별 경량 분할 피드도 함께 제공합니다: `/feeds/index.json`(분할 파일 목록), `/feeds/catalog-ko.json`, `/feeds/catalog-en.json`, `/feeds/cat-<slug>.json`. 분할 파일은 같은 `Catalog` 스키마입니다.",
         "tags": [
           "feeds"
         ],
@@ -40,7 +69,7 @@
                   "schema_version": "1.0",
                   "site_name": "A2A Labs 비교 가이드",
                   "site_url": "https://a2alabs.dev/",
-                  "updated_at": "2026-12-30T16:00:55+09:00",
+                  "updated_at": "2026-12-30T16:33:46+09:00",
                   "description": "A2A Labs 비교 가이드가 공개한 비교 페이지 124건을 카테고리·제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 정리한 정적 카탈로그입니다. 모든 수치는 각 페이지에 적힌 조사 기준일(updated_at)의 값이며 판매처 사정에 따라 변동될 수 있습니다.",
                   "count": 124,
                   "categories": [
@@ -373,6 +402,146 @@
                       "reason": "기한 전 D-4 — 확인일이 가장 오래된 순 (last_checked_at 2026-12-20T10:40:00+09:00, 등급 A)"
                     }
                   ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feeds/index.json": {
+      "get": {
+        "operationId": "getFeedsIndex",
+        "summary": "분할 피드 안내·파일 목록 조회 (Get feed index)",
+        "description": "전체 카탈로그 요약과 분할 피드 파일 목록(파일명·URL·개수·제품 수·바이트)을 반환합니다. 전체 피드: /feeds/catalog.json.",
+        "tags": [
+          "feeds"
+        ],
+        "responses": {
+          "200": {
+            "description": "분할 피드 인덱스 (UTF-8 JSON)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "type": "string"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "product_count": {
+                      "type": "integer"
+                    },
+                    "locale_counts": {
+                      "type": "object"
+                    },
+                    "categories": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Category"
+                      }
+                    },
+                    "feeds": {
+                      "type": "object"
+                    },
+                    "files": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feeds/catalog-ko.json": {
+      "get": {
+        "operationId": "getCatalogKo",
+        "summary": "한국어 비교 가이드 분할 카탈로그 조회 (Korean split catalog)",
+        "description": "한국어(locale=ko) 가이드만 담은 분할 카탈로그입니다. /feeds/catalog.json 과 같은 Catalog 스키마입니다.",
+        "tags": [
+          "feeds"
+        ],
+        "responses": {
+          "200": {
+            "description": "분할 카탈로그 (UTF-8 JSON, Catalog 스키마와 동일)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feeds/catalog-en.json": {
+      "get": {
+        "operationId": "getCatalogEn",
+        "summary": "영문 비교 가이드 분할 카탈로그 조회 (English split catalog)",
+        "description": "영문(locale=en, /en/) 가이드만 담은 분할 카탈로그입니다. /feeds/catalog.json 과 같은 Catalog 스키마입니다.",
+        "tags": [
+          "feeds"
+        ],
+        "responses": {
+          "200": {
+            "description": "분할 카탈로그 (UTF-8 JSON, Catalog 스키마와 동일)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feeds/cat-{slug}.json": {
+      "get": {
+        "operationId": "getCategoryFeed",
+        "summary": "카테고리별 분할 카탈로그 조회 (Category split catalog)",
+        "description": "카테고리 하나만 담은 분할 카탈로그입니다. slug: home-appliances(생활·가전), travel-tickets(여행·티켓·투어), hotels(여행·호텔·숙소), ai-tools(AI·SaaS 툴), ai-tools-en(AI & SaaS Tools), travel-tickets-en(Travel & Tickets). /feeds/catalog.json 과 같은 Catalog 스키마입니다.",
+        "tags": [
+          "feeds"
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "home-appliances",
+                "travel-tickets",
+                "hotels",
+                "ai-tools",
+                "ai-tools-en",
+                "travel-tickets-en"
+              ]
+            },
+            "description": "카테고리 슬러그"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "카테고리 분할 카탈로그 (UTF-8 JSON)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
                 }
               }
             }

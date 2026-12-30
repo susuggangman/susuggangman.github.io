@@ -672,13 +672,20 @@ KO_USD_GUIDES = {
 }
 
 # ---------------------------------------------------------------------------
-# 최저가 옵션 차이 메모(offer.option_note) — 2026-12-30 추가
+# 최저가 옵션 차이 메모(offer.option_note) + 비교 불가 오퍼 분리(compare_group) — 2026-12-30 추가
 #   is_lowest=true 최저가가 다른 제휴처의 다음 최저가보다 크게 낮아(60% 미만) 마치 같은 조건의
 #   '반값'처럼 읽히기 쉬운 한국어 투어·티켓 13개 상품의 is_lowest offer 에, 페이지 본문에 이미
 #   적혀 있는 '최저가의 옵션·등급 기준'을 그대로 옮겨 option_note 필드로 붙입니다.
 #   · 새 이유를 지어내지 않습니다 — note 는 페이지 카드 본문 문구를 근거로 쓰고, verify 에 적은
 #     문구가 카드 본문에 없으면(페이지가 갱신돼 근거가 사라지면) 조용히 넘기지 않고 오류를 냅니다.
-#   · 가격·href·is_lowest·compare_group 은 그대로 두고 option_note 필드만 더합니다(가산적 변경).
+#   · 가격·href 는 그대로 두고 option_note·compare_group·is_lowest 만 정확히 합니다(가산·정정).
+#   · compare_group 이 있는 항목(2026-12-30 P1): 실제 구성이 다른 오퍼(미끼 최저 옵션·다른 권종·
+#     대체 상품·단독 입장권)를 메인 'single' 그룹에서 빼서 다른 구성의 오퍼와 같은 최저가로 묶이지
+#     않게 합니다. 그 그룹(NON_LOWEST_COMPARE_GROUPS)의 오퍼는 is_lowest=null 로 두고, 메인 그룹의
+#     같은 구성 오퍼 중에서만 is_lowest=true 를 다시 계산합니다.
+#     대상: danang-ba-na-hills(ticket-basic·ticket-buffet·ticket-transfer),
+#           usj-osaka-tickets(usj-snw-set·usj-express4·usj-express7),
+#           sapporo-biei-furano-bus-tour(4개 투어 전부의 트립닷컴 대체 상품)
 #   · 대상 밖 상품(fan-heater 한일 HEF-101MINI 1+1 번들처럼 compare_group 으로 이미 분리된 항목)은
 #     넣지 않습니다.
 # ---------------------------------------------------------------------------
@@ -721,14 +728,26 @@ OFFER_OPTION_NOTES = {
     },
     ("danang-ba-na-hills", "ticket-basic"): {
         "provider": "마이리얼트립",
+        "compare_group": "lowest_option",
         "note": (
             "마이리얼트립 표시 최저가 27,816원~은 18~25세 프로모션(26,243원) 등 최저 옵션 기준이며 "
             "2026-12-20 성인은 51,927원(시니어·아동 41,877원). 성인 기본권 가격과 같은 조건의 비교가 아님."
         ),
         "verify": ["18~25세", "26,243원", "51,927원"],
     },
+    ("danang-ba-na-hills", "ticket-buffet"): {
+        "provider": "클룩",
+        "compare_group": "lowest_option",
+        "note": (
+            "클룩 표시 최저가 52,800원~은 뷔페가 아니라 입장권 + VND300,000 식음료 바우처 옵션입니다. "
+            "뷔페 포함 옵션은 12:30~15:00석 64,000원~(정가 66,700원, U25 특별 할인)·10:30~12:30석 65,000원~입니다. "
+            "이 오퍼의 52,800원은 뷔페 포함 구성이 아니므로 같은 구성 최저가로 묶지 않습니다."
+        ),
+        "verify": ["VND300,000 식음료 바우처 옵션", "뷔페 아님", "64,000원~", "65,000원~"],
+    },
     ("danang-ba-na-hills", "ticket-transfer"): {
         "provider": "마이리얼트립",
+        "compare_group": "lowest_option",
         "note": (
             "마이리얼트립 목록 표시 최저가 15,978원~은 최저 옵션 기준이며 성인 차량+입장권 가격이 아님"
             "(2026-12-21 승용차 성인 1인 94,078원·성인 2인 150,368원). 클룩 35,100원~은 "
@@ -763,8 +782,54 @@ OFFER_OPTION_NOTES = {
         ),
         "verify": ["기간 한정 특가", "최소 성인 2인", "17% 할인", "한국어 가이드", "프라이빗 투어"],
     },
+    ("sapporo-biei-furano-bus-tour", "tour-endaytrip"): {
+        "provider": "트립닷컴",
+        "compare_group": "substitute_product",
+        "note": (
+            "트립닷컴에는 엔데이트립·라쿠투어·흰그림자투어·인디고트래블의 상품이 없어, 이 가격은 페이지가 "
+            "‘대체 상품’으로 적은 삿포로 출발 홋카이도 비에이·후라노 겨울 일일투어(아사히야마 동물원 입장권 포함·"
+            "크리스마스트리/청의 호수 코스 선택·조인 투어)의 53,600원~임 — 엔데이트립 상품 가격이 아님."
+        ),
+        "verify": [
+            "트립닷컴에는 엔데이트립·라쿠투어·흰그림자투어·인디고트래블의 상품이 없습니다",
+            "대체 상품",
+            "53,600원~",
+            "조인 투어",
+        ],
+    },
+    ("sapporo-biei-furano-bus-tour", "tour-racu"): {
+        "provider": "트립닷컴",
+        "compare_group": "substitute_product",
+        "note": (
+            "트립닷컴에는 엔데이트립·라쿠투어·흰그림자투어·인디고트래블의 상품이 없어, 이 가격은 페이지가 "
+            "‘대체 상품’으로 적은 삿포로 출발 홋카이도 비에이·후라노 겨울 일일투어(아사히야마 동물원 입장권 포함·"
+            "크리스마스트리/청의 호수 코스 선택·조인 투어)의 53,600원~임 — 라쿠투어 상품 가격이 아님."
+        ),
+        "verify": [
+            "트립닷컴에는 엔데이트립·라쿠투어·흰그림자투어·인디고트래블의 상품이 없습니다",
+            "대체 상품",
+            "53,600원~",
+            "조인 투어",
+        ],
+    },
+    ("sapporo-biei-furano-bus-tour", "tour-shirakage"): {
+        "provider": "트립닷컴",
+        "compare_group": "substitute_product",
+        "note": (
+            "트립닷컴에는 엔데이트립·라쿠투어·흰그림자투어·인디고트래블의 상품이 없어, 이 가격은 페이지가 "
+            "‘대체 상품’으로 적은 삿포로 출발 홋카이도 비에이·후라노 겨울 일일투어(아사히야마 동물원 입장권 포함·"
+            "크리스마스트리/청의 호수 코스 선택·조인 투어)의 53,600원~임 — 흰그림자투어 상품 가격이 아님."
+        ),
+        "verify": [
+            "트립닷컴에는 엔데이트립·라쿠투어·흰그림자투어·인디고트래블의 상품이 없습니다",
+            "대체 상품",
+            "53,600원~",
+            "조인 투어",
+        ],
+    },
     ("sapporo-biei-furano-bus-tour", "tour-indigo"): {
         "provider": "트립닷컴",
+        "compare_group": "substitute_product",
         "note": (
             "트립닷컴에는 엔데이트립·라쿠투어·흰그림자투어·인디고트래블의 상품이 없어, 이 가격은 페이지가 "
             "‘대체 상품’으로 적은 삿포로 출발 홋카이도 비에이·후라노 겨울 일일투어(아사히야마 동물원 입장권 포함·"
@@ -793,8 +858,32 @@ OFFER_OPTION_NOTES = {
         ),
         "verify": ["최저 옵션 기준", "8,181원", "350m 덴보 데크"],
     },
+    ("usj-osaka-tickets", "usj-snw-set"): {
+        "provider": "클룩",
+        "compare_group": "entry_only",
+        "note": (
+            "클룩에는 확약권+간사이 조이패스 단일 세트 상품이 없어 69,300원~은 스튜디오 패스(1일 입장권) 가격입니다. "
+            "이 상품(슈퍼 닌텐도 월드 확약권+입장권+간사이 조이패스+요시 바우처)과 다른 구성이며, 확약권·익스프레스 패스는 "
+            "클룩에서 따로 구매해야 합니다."
+        ),
+        "verify": [
+            "클룩에는 확약권+간사이 조이패스 단일 세트 상품이 없습니다",
+            "스튜디오 패스(69,300원~)",
+            "익스프레스 패스(97,900원~",
+        ],
+    },
+    ("usj-osaka-tickets", "usj-express4"): {
+        "provider": "클룩",
+        "compare_group": "other_pass_type",
+        "note": (
+            "클룩 최저 97,900원~은 익스프레스 패스 4·5·7·8 전 권종 중 최저 표시가로 "
+            "익스프레스 패스 4만의 가격이 아님. 입장권 불포함."
+        ),
+        "verify": ["4·5·7·8 중 최저 표시가", "입장권 불포함"],
+    },
     ("usj-osaka-tickets", "usj-express7"): {
         "provider": "클룩",
+        "compare_group": "other_pass_type",
         "note": (
             "클룩 최저 97,900원~은 익스프레스 패스 4·5·7·8 전 권종 중 최저 표시가(전 권종 최저 표시가)로 "
             "익스프레스 7·8만의 가격이 아님. 입장권 불포함."
@@ -2004,6 +2093,14 @@ def classify_category(disclosure, title, chips_text, page_id):
 # --------------------------------------------------------------------------
 
 # 제휴처(offer)별 가격 구조화 — offers[] 에 price(숫자)·currency·is_lowest 를 추가합니다.
+# is_lowest 를 계산하지 않는 '비교 불가' compare_group (2026-12-30 P1):
+#   실제 구성이 달라 같은 조건의 '최저가'로 묶으면 안 되는 오퍼에 씁니다. 이 그룹의 오퍼는 is_lowest=null.
+#   · lowest_option     = 표시 최저가(최저 옵션·프로모션) 기준이라 성인·대표 구성 가격이 아님
+#   · other_pass_type   = 다른 권종(익스프레스 패스 4·5·7·8 전 권종 최저 표시가 등)
+#   · entry_only        = 입장권 단독(세트 상품 아님)
+#   · substitute_product = 판매처에 해당 상품이 없어 안내한 대체 상품
+NON_LOWEST_COMPARE_GROUPS = {"unknown", "lowest_option", "other_pass_type", "entry_only", "substitute_product"}
+
 # 페이지 카드의 <dt>제휴처</dt><dd>가격 문장</dd> 행에서 첫 금액을 읽습니다(추측 금지: 금액이 없으면 null).
 AMOUNT_RE = re.compile(
     r"(?:US\$|\$|₩)\s*([0-9][0-9,]*(?:\.[0-9]+)?)|([0-9][0-9,]*(?:\.[0-9]+)?)\s*원"
@@ -2170,13 +2267,13 @@ def recompute_group_lowest(offers):
 
     - compare_group 이 없는 offer 는 기본 "single" 그룹으로 봅니다(기존 가이드와 동일 동작).
     - 동일 가격 tie 는 offers 배열 순서를 우선합니다.
-    - 가격이 null 인 offer, 구성 미상("unknown") 그룹의 offer 는 is_lowest 를 null 로 둡니다.
+    - 가격이 null 인 offer, 구성 미상("unknown")·비교 불가 그룹(NON_LOWEST_COMPARE_GROUPS)의 offer 는 is_lowest 를 null 로 둡니다.
     """
     groups = {}
     for i, o in enumerate(offers):
         groups.setdefault(o.get("compare_group") or "single", []).append((i, o))
     for group, entries in groups.items():
-        if group == "unknown":
+        if group in NON_LOWEST_COMPARE_GROUPS:
             for _, o in entries:
                 o["is_lowest"] = None
             continue
@@ -2927,11 +3024,14 @@ def apply_tour_structure(page):
 
 
 def apply_offer_option_notes(page, cards):
-    """OFFER_OPTION_NOTES 대상 상품의 is_lowest offer 에 option_note 를 붙입니다.
+    """OFFER_OPTION_NOTES 대상 offer 에 option_note 를 붙이고, compare_group 이 있으면 비교 불가 그룹으로 분리합니다.
 
-    페이지 카드 본문에 verify 문구가 모두 있어야만 붙입니다 — 페이지가 갱신돼 근거 문구가
+    페이지 카드 본문에 verify 문구가 모두 있어야만 적용합니다 — 페이지가 갱신돼 근거 문구가
     사라졌는데 옛 메모가 남는 일을 막기 위해, 없으면 조용히 건너뛰지 않고 오류를 냅니다.
-    가격·href·is_lowest 등 기존 필드는 그대로 두고 option_note 만 더합니다.
+    · compare_group 이 있는 항목(2026-12-30 P1): 구성이 다른 오퍼를 해당 그룹으로 옮겨 is_lowest=null 로 두고,
+      같은 상품의 나머지 오퍼(메인 'single' 그룹) 중에서만 is_lowest=true 를 다시 계산합니다.
+      가격·href 는 건드리지 않습니다.
+    · compare_group 이 없는 항목: 기존처럼 is_lowest=true 인 offer 에 option_note 만 더합니다.
     """
     guide_id = page.get("id")
     for card, product in zip(cards, page.get("products") or []):
@@ -2946,10 +3046,27 @@ def apply_offer_option_notes(page, cards):
                 f"{guide_id}/{key[1]}: option_note 근거 문구가 카드 본문에 없습니다 {missing} — "
                 "페이지 확인 후 OFFER_OPTION_NOTES 를 갱신하세요."
             )
+        offers = product.get("offers") or []
+        target = next((o for o in offers if o.get("provider") == spec["provider"]), None)
+        group = spec.get("compare_group")
+        if group:
+            if group not in NON_LOWEST_COMPARE_GROUPS:
+                raise ValueError(
+                    f"{guide_id}/{key[1]}: compare_group '{group}' 이 NON_LOWEST_COMPARE_GROUPS 에 없습니다."
+                )
+            if target is None:
+                raise ValueError(
+                    f"{guide_id}/{key[1]}: 비교 불가 그룹으로 분리할 offer({spec['provider']})를 찾지 못했습니다 — "
+                    "페이지·가격 확인 후 갱신하세요."
+                )
+            target["compare_group"] = group
+            target["option_note"] = spec["note"]
+            recompute_group_lowest(offers)
+            continue
         target = next(
             (
                 o
-                for o in product.get("offers") or []
+                for o in offers
                 if o.get("is_lowest") is True and o.get("provider") == spec["provider"]
             ),
             None,
@@ -4790,6 +4907,174 @@ def build_en_index(catalog):
     return EN_INDEX_PATH.relative_to(ROOT).as_posix()
 
 
+# --------------------------------------------------------------------------
+# 경량 분할 피드 (2026-12-30, P1) — 기존 feeds/catalog.json 은 그대로 두고 추가 생성
+#   feeds/index.json        : 메타 요약 + 분할 파일 목록(개수·제품 수·바이트·URL)
+#   feeds/catalog-ko.json   : 한국어 가이드만 (catalog.json 과 같은 스키마)
+#   feeds/catalog-en.json   : 영문 /en/ 가이드만 (catalog.json 과 같은 스키마)
+#   feeds/cat-<slug>.json   : 카테고리별(예: cat-home-appliances.json, cat-travel-tickets.json, cat-hotels.json,
+#                             cat-ai-tools.json, cat-ai-tools-en.json, cat-travel-tickets-en.json)
+#   분할 파일은 catalog.json 과 같은 최상위 키(schema_version·site_name·site_url·updated_at·description·
+#   count·locale_counts·categories·items·review_queue_top5)를 가지므로, catalog.json 을 읽던 AI 클라이언트가
+#   URL 만 바꿔서 그대로 읽을 수 있습니다.
+# --------------------------------------------------------------------------
+FEED_DIR = OUT_PATH.parent
+FEEDS_INDEX_PATH = FEED_DIR / "index.json"
+CATEGORY_FEED_SLUGS = {
+    "생활·가전": "home-appliances",
+    "여행·티켓·투어": "travel-tickets",
+    "여행·호텔·숙소": "hotels",
+    "AI·SaaS 툴": "ai-tools",
+    "AI & SaaS Tools": "ai-tools-en",
+    "Travel & Tickets": "travel-tickets-en",
+}
+
+
+def _category_feed_slug(name, used):
+    slug = CATEGORY_FEED_SLUGS.get(name) or re.sub(r"[^a-z0-9]+", "-", str(name).lower()).strip("-") or "other"
+    base = slug
+    n = 2
+    while slug in used:
+        slug = f"{base}-{n}"
+        n += 1
+    used.add(slug)
+    return slug
+
+
+def _feed_subset(catalog, items, categories, description):
+    locale_counts = {}
+    for it in items:
+        loc = it.get("locale") or "ko"
+        locale_counts[loc] = locale_counts.get(loc, 0) + 1
+    ids = {it.get("id") for it in items}
+    return {
+        "schema_version": catalog["schema_version"],
+        "site_name": catalog["site_name"],
+        "site_url": catalog["site_url"],
+        "updated_at": catalog["updated_at"],
+        "description": description,
+        "count": len(items),
+        "locale_counts": locale_counts,
+        "categories": categories,
+        "items": items,
+        "review_queue_top5": [q for q in catalog.get("review_queue_top5", []) if q.get("id") in ids],
+    }
+
+
+def _write_feed_file(path, doc):
+    text = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
+    path.write_text(text, encoding="utf-8")
+    return len(text.encode("utf-8"))
+
+
+def build_split_feeds(catalog):
+    """경량 분할 피드(index.json·catalog-ko/en.json·cat-<slug>.json)를 생성하고 요약을 돌려줍니다."""
+    FEED_DIR.mkdir(parents=True, exist_ok=True)
+    total_products = sum(it.get("product_count", 0) for it in catalog["items"])
+    files = []
+    # 1) 언어별 분할
+    locale_entries = {}
+    for loc, label in (("ko", "한국어"), ("en", "영문")):
+        items = [it for it in catalog["items"] if (it.get("locale") or "ko") == loc]
+        cats = [dict(c) for c in catalog["categories"] if (c.get("locale") or "ko") == loc]
+        doc = _feed_subset(
+            catalog, items, cats,
+            f"{catalog['site_name']} {label} 가이드 분할 피드 — {len(items)}개 페이지. "
+            "전체 피드 feeds/catalog.json 과 같은 스키마이며 이 언어(locale)의 가이드만 담았습니다.",
+        )
+        path = FEED_DIR / f"catalog-{loc}.json"
+        size = _write_feed_file(path, doc)
+        entry = {
+            "id": f"catalog-{loc}",
+            "type": "locale",
+            "locale": loc,
+            "file": path.name,
+            "url": f"{SITE_URL}feeds/{path.name}",
+            "count": len(items),
+            "product_count": sum(it.get("product_count", 0) for it in items),
+            "bytes": size,
+        }
+        locale_entries[loc] = entry
+        files.append(entry)
+    # 2) 카테고리별 분할
+    used_slugs = set()
+    cat_entries = []
+    for cat in catalog["categories"]:
+        name = cat["name"]
+        items = [it for it in catalog["items"] if it.get("category") == name]
+        if not items:
+            continue
+        slug = _category_feed_slug(name, used_slugs)
+        doc = _feed_subset(
+            catalog, items, [dict(cat)],
+            f"{catalog['site_name']} 카테고리 '{name}' 분할 피드 — {len(items)}개 페이지. "
+            "전체 피드 feeds/catalog.json 과 같은 스키마이며 이 카테고리의 가이드만 담았습니다.",
+        )
+        path = FEED_DIR / f"cat-{slug}.json"
+        size = _write_feed_file(path, doc)
+        entry = {
+            "id": f"cat-{slug}",
+            "type": "category",
+            "category": name,
+            "slug": slug,
+            "locale": cat.get("locale") or "ko",
+            "file": path.name,
+            "url": f"{SITE_URL}feeds/{path.name}",
+            "count": len(items),
+            "product_count": sum(it.get("product_count", 0) for it in items),
+            "bytes": size,
+        }
+        cat_entries.append(entry)
+        files.append(entry)
+    # 3) 분할 피드 안내(index.json)
+    catalog_size = OUT_PATH.stat().st_size if OUT_PATH.exists() else None
+    index_doc = {
+        "schema_version": catalog["schema_version"],
+        "site_name": catalog["site_name"],
+        "site_url": catalog["site_url"],
+        "updated_at": catalog["updated_at"],
+        "description": (
+            f"{catalog['site_name']} 분할 피드 안내입니다. 전체 카탈로그(feeds/catalog.json, "
+            f"{catalog['count']}개 페이지·{total_products}개 제품)가 커져서, 같은 스키마를 유지한 채 "
+            "언어별(catalog-ko.json·catalog-en.json)과 카테고리별(cat-<slug>.json)로 나눈 경량 피드를 함께 제공합니다. "
+            "분할 파일은 모든 필드를 그대로 담고 있으며, 전체 피드는 기존 그대로 유지됩니다."
+        ),
+        "count": catalog["count"],
+        "product_count": total_products,
+        "locale_counts": catalog.get("locale_counts", {}),
+        "categories": [
+            {
+                "id": c.get("id"),
+                "name": c.get("name"),
+                "locale": c.get("locale") or "ko",
+                "count": c.get("count"),
+                "description": c.get("description") or "",
+            }
+            for c in catalog["categories"]
+        ],
+        "feeds": {
+            "catalog": {
+                "file": "catalog.json",
+                "url": f"{SITE_URL}feeds/catalog.json",
+                "count": catalog["count"],
+                "product_count": total_products,
+                "bytes": catalog_size,
+            },
+            "by_locale": {e["locale"]: e["file"] for e in locale_entries.values()},
+            "by_category": {e["category"]: e["file"] for e in cat_entries},
+            "by_category_slug": {e["slug"]: e["file"] for e in cat_entries},
+        },
+        "files": files,
+        "compatibility": (
+            "catalog-ko.json·catalog-en.json·cat-*.json 은 catalog.json 과 같은 최상위 키(schema_version, site_name, "
+            "site_url, updated_at, description, count, locale_counts, categories, items, review_queue_top5)를 가집니다. "
+            "기존 feeds/catalog.json 은 변경 없이 유지됩니다."
+        ),
+    }
+    index_size = _write_feed_file(FEEDS_INDEX_PATH, index_doc)
+    return {"index_bytes": index_size, "files": files, "catalog_bytes": catalog_size}
+
+
 def main():
     catalog = build_catalog()
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -4811,6 +5096,11 @@ def main():
         f"wrote {REVIEW_QUEUE_PATH.relative_to(ROOT)} — as_of={queue_doc['as_of']}, "
         f"queue={queue_doc['queue_size']}, tiers={queue_doc['counts_by_tier']}, "
         f"status={queue_doc['counts_by_status']}"
+    )
+    split = build_split_feeds(catalog)
+    print(
+        f"wrote feeds/index.json — bytes={split['index_bytes']}, split_files={len(split['files'])} "
+        f"(catalog.json bytes={split['catalog_bytes']})"
     )
     en_index = build_en_index(catalog)
     if en_index:
