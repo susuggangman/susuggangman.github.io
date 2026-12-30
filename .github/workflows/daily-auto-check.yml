@@ -1,0 +1,64 @@
+name: Daily Auto Check (07:00 KST)
+
+on:
+  schedule:
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-auto-check
+  cancel-in-progress: false
+
+jobs:
+  auto-check:
+    name: 07:00 KST 가격·링크 자동 체크 (리포트만 커밋)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run auto check (read-only scan + report)
+        env:
+          AUTO_CHECK_TRIGGER: ${{ github.event_name }}
+          AUTO_CHECK_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TZ: Asia/Seoul
+        run: python3 scripts/auto_check.py
+
+      - name: Validate report JSON
+        run: |
+          set -euo pipefail
+          python3 -m json.tool feeds/auto_check_report.json > /dev/null
+          python3 -m json.tool feeds/auto_check_state.json > /dev/null
+
+      - name: Commit report & state
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feeds/auto_check_report.json feeds/auto_check_state.json
+          if git diff --cached --quiet; then
+            echo "리포트 변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          DAY_KST="$(TZ=Asia/Seoul date +%Y-%m-%d)"
+          git commit -m "chore(auto-check): 07:00 KST 일일 자동 점검 리포트 ${DAY_KST} [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "리포트 커밋·푸시 완료"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
