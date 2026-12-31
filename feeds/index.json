@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "site_name": "A2A Labs 비교 가이드",
   "site_url": "https://a2alabs.dev/",
-  "updated_at": "2026-12-31T16:09:10+09:00",
+  "updated_at": "2027-01-01T06:22:09+09:00",
   "description": "A2A Labs 비교 가이드 분할 피드 안내입니다. 활성 카탈로그(feeds/catalog.json, 565개 페이지·1975개 제품)가 커져서, 같은 스키마를 유지한 채 언어별(catalog-ko.json·catalog-en.json)과 카테고리별(cat-<slug>.json)로 나눈 경량 피드를 함께 제공합니다. 1,000,000바이트(약 1MB)를 넘는 피드는 feeds/parts/<피드>-part-NN.json 조각(각 ≤ 1,000,000바이트)으로 자동 분할되며, 각 피드의 parts[] 에 조각 경로·바이트 크기·가이드 수를 기록했습니다. 원본 전체 피드는 하위 호환을 위해 그대로 유지됩니다. 시즌 종료 안내 배너가 붙어 활성 피드에서 제외한 페이지 1건은 excluded_expired 에 기록했습니다.",
   "count": 565,
   "product_count": 1975,
@@ -62,7 +62,7 @@
       "url": "https://a2alabs.dev/feeds/catalog.json",
       "count": 565,
       "product_count": 1975,
-      "bytes": 7147254,
+      "bytes": 7147253,
       "needs_split": true,
       "parts": [
         {
@@ -158,7 +158,7 @@
           "total_parts": 9,
           "file": "parts/catalog-part-09.json",
           "url": "https://a2alabs.dev/feeds/parts/catalog-part-09.json",
-          "bytes": 434620,
+          "bytes": 434619,
           "guides_count": 34,
           "product_count": 107,
           "first_id": "en-spotify-vs-apple-music-vs-youtube-music",
@@ -275,7 +275,7 @@
       "url": "https://a2alabs.dev/feeds/catalog-en.json",
       "count": 187,
       "product_count": 603,
-      "bytes": 2487868,
+      "bytes": 2487867,
       "needs_split": true,
       "parts": [
         {
@@ -305,7 +305,7 @@
           "total_parts": 3,
           "file": "parts/catalog-en-part-03.json",
           "url": "https://a2alabs.dev/feeds/parts/catalog-en-part-03.json",
-          "bytes": 816060,
+          "bytes": 816059,
           "guides_count": 61,
           "product_count": 193,
           "first_id": "en-paris-tours-tickets",
@@ -473,7 +473,7 @@
       "url": "https://a2alabs.dev/feeds/cat-travel-tickets-en.json",
       "count": 33,
       "product_count": 125,
-      "bytes": 623036,
+      "bytes": 623035,
       "needs_split": false,
       "parts": []
     }
@@ -505,6 +505,38 @@
     "how_to": "1,000,000바이트를 넘는 피드는 1MB 이하 조각으로 자동 분할됩니다. feeds.catalog.parts[] 또는 files[].parts[] 에서 조각 파일 경로·바이트 크기·가이드 수를 확인하고 part 1..total_parts 순서로 이어 읽으세요. parts 가 빈 배열이면 원본 파일이 이미 1,000,000바이트 이하입니다. 조각의 guides[] 는 전체 피드의 items[] 와 같은 항목 스키마입니다. 원본 파일(catalog.json·catalog-ko.json·catalog-en.json·cat-*.json)은 하위 호환을 위해 그대로 유지됩니다."
   },
   "parts_total": 25,
+  "pages_dir": "pages/",
+  "page_url_pattern": "https://a2alabs.dev/feeds/pages/{id}.json",
+  "pages_count": 565,
+  "pages_max_bytes": 31133,
+  "pages_total_bytes": 8024662,
+  "pages_policy": {
+    "dir": "pages/",
+    "url_pattern": "https://a2alabs.dev/feeds/pages/{id}.json",
+    "naming": "feeds/pages/{id}.json ({id} = feeds/catalog.json items[].id — 영문 가이드는 en- 접두어 포함)",
+    "max_bytes": 1000000,
+    "keys": [
+      "schema_version",
+      "version",
+      "kind",
+      "site_name",
+      "site_url",
+      "id",
+      "locale",
+      "currency",
+      "category",
+      "title",
+      "url",
+      "summary",
+      "updated_at",
+      "page_url",
+      "index_url",
+      "source_feed",
+      "description",
+      "guide"
+    ],
+    "how_to": "가이드 하나만 필요하면 전체 피드 대신 https://a2alabs.dev/feeds/pages/{id}.json 을 받으세요. {id}는 feeds/catalog.json items[].id(또는 list_guides 의 id)와 같고 영문 가이드는 en- 접두어가 붙습니다. 문서의 guide 는 전체 피드 items[] 의 해당 항목과 같은 스키마(제품·가격·offers·신선도 필드)이며, 문서의 updated_at 은 그 가이드의 조사 기준일입니다. 파일마다 1,000,000바이트 이하이고 시즌 종료(excluded_expired) 가이드는 생성하지 않습니다."
+  },
   "excluded_expired": [
     {
       "slug": "lotteworld-everland-christmas",
@@ -525,5 +557,5 @@
     }
   ],
   "excluded_expired_note": "시즌 종료 안내 배너(data-season-status=\"expired\")가 붙은 가이드입니다. HTML 페이지와 배너는 그대로 열람할 수 있지만 활성 피드·분할 조각·count·제품 수에서 제외했습니다.",
-  "compatibility": "catalog-ko.json·catalog-en.json·cat-*.json 은 catalog.json 과 같은 최상위 키(schema_version, site_name, site_url, updated_at, description, count, locale_counts, categories, items, review_queue_top5)를 가집니다. 기존 feeds/catalog.json 원본 파일은 삭제하지 않고 유지합니다. 1,000,000바이트를 넘는 피드는 feeds/parts/ 조각으로 나뉘어 조각은 version·part·total_parts·guides_count·guides 키를 가집니다. excluded_expired[]·parts[] 는 이 index.json 에 기록합니다."
+  "compatibility": "catalog-ko.json·catalog-en.json·cat-*.json 은 catalog.json 과 같은 최상위 키(schema_version, site_name, site_url, updated_at, description, count, locale_counts, categories, items, review_queue_top5)를 가집니다. 기존 feeds/catalog.json 원본 파일은 삭제하지 않고 유지합니다. 1,000,000바이트를 넘는 피드는 feeds/parts/ 조각으로 나뉘어 조각은 version·part·total_parts·guides_count·guides 키를 가집니다. 가이드 1개만 담은 페이지별 JSON(feeds/pages/{id}.json)은 pages_dir·page_url_pattern·pages_policy 에 안내했습니다. excluded_expired[]·parts[] 는 이 index.json 에 기록합니다."
 }

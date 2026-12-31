@@ -40,7 +40,7 @@
         "description": "생활·가전, 여행 티켓·투어·호텔, AI·SaaS 툴 비교 페이지 565건과 제품 1975건의 가격·핵심 특징·제휴 URL.",
         "url": "https://a2alabs.dev/feeds/catalog.json",
         "encodingFormat": "application/json",
-        "dateModified": "2026-12-31",
+        "dateModified": "2027-01-01",
         "isAccessibleForFree": true,
         "keywords": ["비교", "가격비교", "쇼핑", "여행", "호텔", "입장권", "AI 툴", "제휴"]
       }
@@ -472,7 +472,7 @@
           </p>
           <code class="endpoint">https://a2alabs.dev/feeds/catalog.json</code>
           <ul class="meta" aria-label="피드 요약">
-            <li>갱신 2026-12-31 (KST)</li>
+            <li>갱신 2027-01-01 (KST)</li>
             <li>items 565개 페이지 · products 1975건</li>
             <li>갱신 주기: 비교 페이지 배포 후 재생성 시</li>
           </ul>
@@ -525,6 +525,9 @@
         <p>
           <strong>1MB 이하 자동 분할</strong> — 1,000,000바이트를 넘는 피드는 <code>feeds/parts/&lt;피드&gt;-part-NN.json</code> 조각으로 자동 분할됩니다(조각당 1,000,000바이트 이하). 각 조각은 <code>schema_version</code>·<code>version</code>·<code>updated_at</code>·<code>part</code>·<code>total_parts</code>·<code>guides_count</code>·<code>guides</code>를 담은 유효한 JSON이며, 어느 조각을 읽을지는 <code>index.json</code>의 <code>feeds.catalog.parts[]</code>·<code>files[].parts[]</code>(경로·바이트 크기·가이드 수)로 확인합니다. 원본 파일은 그대로 유지됩니다.
         </p>
+        <p>
+          <strong>페이지별 JSON</strong> — 가이드 하나만 필요하면 전체 피드 대신 <code>feeds/pages/{id}.json</code> (<code>pages_dir</code>·<code>page_url_pattern</code>)을 받으세요. 활성 가이드 565개마다 1개씩, 파일당 1,000,000바이트 이하(최대 31,133바이트 · 합계 8,024,662바이트)입니다. 문서의 <code>guide</code>는 전체 피드 <code>items[]</code>의 해당 항목과 같은 스키마이고, 시즌 종료(<code>excluded_expired</code>) 가이드는 생성하지 않습니다.
+        </p>
         <div class="table-wrap">
           <table>
             <caption>분할 피드 — 원본·1MB 이하 조각 25개 (index.json parts[])</caption>
@@ -532,15 +535,15 @@
               <tr><th scope="col">피드</th><th scope="col">크기</th><th scope="col">내용</th><th scope="col">조각</th><th scope="col">조각 파일 (크기 · 가이드 수)</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row"><a href="catalog.json">catalog.json</a></th><td>약 7.15 MB (7,147,254 bytes)</td><td>565페이지 · 1975제품</td><td>9개 조각</td><td><a href="parts/catalog-part-01.json">catalog-part-01</a> (약 820 KB (840,015 bytes) · 83개) · <a href="parts/catalog-part-02.json">catalog-part-02</a> (약 814 KB (833,270 bytes) · 69개) · <a href="parts/catalog-part-03.json">catalog-part-03</a> (약 810 KB (829,692 bytes) · 45개) · <a href="parts/catalog-part-04.json">catalog-part-04</a> (약 821 KB (840,852 bytes) · 53개) · <a href="parts/catalog-part-05.json">catalog-part-05</a> (약 820 KB (840,165 bytes) · 82개) · <a href="parts/catalog-part-06.json">catalog-part-06</a> (약 827 KB (847,091 bytes) · 75개) · <a href="parts/catalog-part-07.json">catalog-part-07</a> (약 826 KB (846,238 bytes) · 64개) · <a href="parts/catalog-part-08.json">catalog-part-08</a> (약 820 KB (839,494 bytes) · 60개) · <a href="parts/catalog-part-09.json">catalog-part-09</a> (약 424 KB (434,620 bytes) · 34개)</td></tr>
+              <tr><th scope="row"><a href="catalog.json">catalog.json</a></th><td>약 7.15 MB (7,147,253 bytes)</td><td>565페이지 · 1975제품</td><td>9개 조각</td><td><a href="parts/catalog-part-01.json">catalog-part-01</a> (약 820 KB (840,015 bytes) · 83개) · <a href="parts/catalog-part-02.json">catalog-part-02</a> (약 814 KB (833,270 bytes) · 69개) · <a href="parts/catalog-part-03.json">catalog-part-03</a> (약 810 KB (829,692 bytes) · 45개) · <a href="parts/catalog-part-04.json">catalog-part-04</a> (약 821 KB (840,852 bytes) · 53개) · <a href="parts/catalog-part-05.json">catalog-part-05</a> (약 820 KB (840,165 bytes) · 82개) · <a href="parts/catalog-part-06.json">catalog-part-06</a> (약 827 KB (847,091 bytes) · 75개) · <a href="parts/catalog-part-07.json">catalog-part-07</a> (약 826 KB (846,238 bytes) · 64개) · <a href="parts/catalog-part-08.json">catalog-part-08</a> (약 820 KB (839,494 bytes) · 60개) · <a href="parts/catalog-part-09.json">catalog-part-09</a> (약 424 KB (434,619 bytes) · 34개)</td></tr>
               <tr><th scope="row"><a href="catalog-ko.json">catalog-ko.json</a></th><td>약 4.66 MB (4,659,460 bytes)</td><td>378페이지 · 1372제품</td><td>6개 조각</td><td><a href="parts/catalog-ko-part-01.json">catalog-ko-part-01</a> (약 820 KB (840,048 bytes) · 83개) · <a href="parts/catalog-ko-part-02.json">catalog-ko-part-02</a> (약 814 KB (833,303 bytes) · 69개) · <a href="parts/catalog-ko-part-03.json">catalog-ko-part-03</a> (약 810 KB (829,725 bytes) · 45개) · <a href="parts/catalog-ko-part-04.json">catalog-ko-part-04</a> (약 821 KB (840,885 bytes) · 53개) · <a href="parts/catalog-ko-part-05.json">catalog-ko-part-05</a> (약 821 KB (840,198 bytes) · 82개) · <a href="parts/catalog-ko-part-06.json">catalog-ko-part-06</a> (약 467 KB (478,485 bytes) · 46개)</td></tr>
-              <tr><th scope="row"><a href="catalog-en.json">catalog-en.json</a></th><td>약 2.49 MB (2,487,868 bytes)</td><td>187페이지 · 603제품</td><td>3개 조각</td><td><a href="parts/catalog-en-part-01.json">catalog-en-part-01</a> (약 819 KB (839,098 bytes) · 64개) · <a href="parts/catalog-en-part-02.json">catalog-en-part-02</a> (약 814 KB (833,918 bytes) · 62개) · <a href="parts/catalog-en-part-03.json">catalog-en-part-03</a> (약 797 KB (816,060 bytes) · 61개)</td></tr>
+              <tr><th scope="row"><a href="catalog-en.json">catalog-en.json</a></th><td>약 2.49 MB (2,487,867 bytes)</td><td>187페이지 · 603제품</td><td>3개 조각</td><td><a href="parts/catalog-en-part-01.json">catalog-en-part-01</a> (약 819 KB (839,098 bytes) · 64개) · <a href="parts/catalog-en-part-02.json">catalog-en-part-02</a> (약 814 KB (833,918 bytes) · 62개) · <a href="parts/catalog-en-part-03.json">catalog-en-part-03</a> (약 797 KB (816,059 bytes) · 61개)</td></tr>
               <tr><th scope="row"><a href="cat-home-appliances.json">cat-home-appliances.json</a></th><td>약 1.41 MB (1,409,503 bytes)</td><td>138페이지 · 556제품</td><td>2개 조각</td><td><a href="parts/cat-home-appliances-part-01.json">cat-home-appliances-part-01</a> (약 820 KB (840,147 bytes) · 83개) · <a href="parts/cat-home-appliances-part-02.json">cat-home-appliances-part-02</a> (약 557 KB (570,387 bytes) · 55개)</td></tr>
               <tr><th scope="row"><a href="cat-travel-tickets.json">cat-travel-tickets.json</a></th><td>약 959 KB (981,898 bytes)</td><td>54페이지 · 210제품</td><td>—</td><td>분할 불필요(원본 1,000,000바이트 이하)</td></tr>
               <tr><th scope="row"><a href="cat-hotels.json">cat-hotels.json</a></th><td>약 665 KB (680,505 bytes)</td><td>32페이지 · 128제품</td><td>—</td><td>분할 불필요(원본 1,000,000바이트 이하)</td></tr>
               <tr><th scope="row"><a href="cat-ai-tools.json">cat-ai-tools.json</a></th><td>약 1.59 MB (1,589,073 bytes)</td><td>154페이지 · 478제품</td><td>2개 조각</td><td><a href="parts/cat-ai-tools-part-01.json">cat-ai-tools-part-01</a> (약 828 KB (848,026 bytes) · 83개) · <a href="parts/cat-ai-tools-part-02.json">cat-ai-tools-part-02</a> (약 725 KB (742,005 bytes) · 71개)</td></tr>
               <tr><th scope="row"><a href="cat-ai-tools-en.json">cat-ai-tools-en.json</a></th><td>약 1.87 MB (1,865,344 bytes)</td><td>154페이지 · 478제품</td><td>3개 조각</td><td><a href="parts/cat-ai-tools-en-part-01.json">cat-ai-tools-en-part-01</a> (약 825 KB (845,227 bytes) · 70개) · <a href="parts/cat-ai-tools-en-part-02.json">cat-ai-tools-en-part-02</a> (약 820 KB (839,604 bytes) · 69개) · <a href="parts/cat-ai-tools-en-part-03.json">cat-ai-tools-en-part-03</a> (약 178 KB (182,290 bytes) · 15개)</td></tr>
-              <tr><th scope="row"><a href="cat-travel-tickets-en.json">cat-travel-tickets-en.json</a></th><td>약 608 KB (623,036 bytes)</td><td>33페이지 · 125제품</td><td>—</td><td>분할 불필요(원본 1,000,000바이트 이하)</td></tr>
+              <tr><th scope="row"><a href="cat-travel-tickets-en.json">cat-travel-tickets-en.json</a></th><td>약 608 KB (623,035 bytes)</td><td>33페이지 · 125제품</td><td>—</td><td>분할 불필요(원본 1,000,000바이트 이하)</td></tr>
             </tbody>
           </table>
         </div>

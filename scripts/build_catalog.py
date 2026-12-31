@@ -225,6 +225,11 @@ PART_TARGET_BYTES = 850_000
 PART_MAX_BYTES = 1_000_000
 PART_HEADER_RESERVE_BYTES = 2_500
 PARTS_DIR_NAME = "parts"
+# 페이지별 JSON(2027-01-01) — 활성 가이드 1개씩 feeds/pages/{id}.json 으로 자동 생성합니다.
+# 전체 피드(feeds/catalog.json)를 받지 않고 가이드 하나만 필요할 때 쓰는 경량 JSON이며,
+# 각 파일은 1,000,000바이트 이하입니다. 시즌 종료(excluded_expired) 가이드는 생성하지 않습니다.
+PAGES_DIR_NAME = "pages"
+PAGES_MAX_BYTES = 1_000_000
 
 CATEGORY_ORDER = ["생활·가전", "여행·티켓·투어", "여행·호텔·숙소", "AI·SaaS 툴"]
 CATEGORY_DESCRIPTIONS = {
@@ -5650,6 +5655,80 @@ def _write_feed_file(path, doc):
 #   원본 파일(catalog.json·catalog-ko/en.json·cat-*.json)은 하위 호환을 위해 그대로 유지합니다.
 # --------------------------------------------------------------------------
 PARTS_DIR = FEED_DIR / PARTS_DIR_NAME
+PAGES_DIR = FEED_DIR / PAGES_DIR_NAME
+PAGE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+
+
+def _page_doc(catalog, item):
+    """가이드 1개만 담은 페이지별 JSON 문서(feeds/pages/{id}.json).
+
+    카탈로그 전체의 updated_at(생성 시각)은 넣지 않고 가이드 자신의 조사 기준일(updated_at)을
+    씁니다. 그래야 내용이 그대로인 가이드의 파일은 바이트 단위로 동일하게 유지되어(멱등성)
+    매일 다시 만들어도 바뀐 가이드 파일만 달라집니다.
+    """
+    gid = item.get("id")
+    title = item.get("title") or gid
+    return {
+        "schema_version": catalog["schema_version"],
+        "version": catalog["schema_version"],
+        "kind": "page",
+        "site_name": catalog["site_name"],
+        "site_url": catalog["site_url"],
+        "id": gid,
+        "locale": item.get("locale") or "ko",
+        "currency": item.get("currency") or "",
+        "category": item.get("category"),
+        "title": title,
+        "url": item.get("url"),
+        "summary": item.get("summary") or "",
+        "updated_at": item.get("updated_at"),
+        "page_url": f"{SITE_URL}feeds/{PAGES_DIR_NAME}/{gid}.json",
+        "index_url": f"{SITE_URL}feeds/index.json",
+        "source_feed": f"{SITE_URL}feeds/catalog.json",
+        "description": (
+            f"{catalog['site_name']} — '{title}' 가이드 1개만 담은 페이지별 JSON입니다. "
+            "전체 피드(feeds/catalog.json) items[] 의 해당 가이드 항목과 같은 스키마를 guide 에 담았습니다."
+        ),
+        "guide": item,
+    }
+
+
+def build_page_files(catalog):
+    """활성 가이드마다 feeds/pages/{id}.json 을 쓰고 요약(count·max_bytes·total_bytes)을 돌려줍니다."""
+    PAGES_DIR.mkdir(parents=True, exist_ok=True)
+    written = set()
+    max_bytes = 0
+    total_bytes = 0
+    max_id = None
+    for item in catalog["items"]:
+        gid = str(item.get("id") or "")
+        if not PAGE_ID_RE.match(gid):
+            raise SystemExit(f"feeds/pages: 파일 이름으로 쓸 수 없는 가이드 id: {gid!r}")
+        text = json.dumps(_page_doc(catalog, item), ensure_ascii=False, indent=2) + "\n"
+        raw = text.encode("utf-8")
+        if len(raw) > PAGES_MAX_BYTES:
+            raise SystemExit(
+                f"feeds/pages/{gid}.json: {len(raw)}바이트 — 페이지별 JSON 상한 {PAGES_MAX_BYTES}바이트를 넘습니다"
+            )
+        (PAGES_DIR / f"{gid}.json").write_bytes(raw)
+        written.add(f"{gid}.json")
+        total_bytes += len(raw)
+        if len(raw) > max_bytes:
+            max_bytes = len(raw)
+            max_id = gid
+    # 이번 실행에서 만들지 않은 옛 페이지 파일(제외·삭제된 가이드)은 지웁니다.
+    removed = 0
+    for old in PAGES_DIR.glob("*.json"):
+        if old.name not in written:
+            old.unlink()
+            removed += 1
+    return {
+        "count": len(written),
+        "max_bytes": max_bytes,
+        "max_id": max_id,
+        "total_bytes": total_bytes,
+        "removed": removed,
+    }
 
 
 def _feed_part_doc(catalog, feed_meta, part_no, total_parts, part_items):
@@ -5856,6 +5935,27 @@ def build_split_feeds(catalog):
         if old.name not in written_parts:
             old.unlink()
 
+    # 2.5) 페이지별 JSON — 활성 가이드 1개씩 feeds/pages/{id}.json
+    pages_summary = build_page_files(catalog)
+    pages_policy = {
+        "dir": f"{PAGES_DIR_NAME}/",
+        "url_pattern": f"{SITE_URL}feeds/{PAGES_DIR_NAME}/{{id}}.json",
+        "naming": f"feeds/{PAGES_DIR_NAME}/{{id}}.json ({{id}} = feeds/catalog.json items[].id — 영문 가이드는 en- 접두어 포함)",
+        "max_bytes": PAGES_MAX_BYTES,
+        "keys": [
+            "schema_version", "version", "kind", "site_name", "site_url", "id", "locale",
+            "currency", "category", "title", "url", "summary", "updated_at", "page_url",
+            "index_url", "source_feed", "description", "guide",
+        ],
+        "how_to": (
+            "가이드 하나만 필요하면 전체 피드 대신 https://a2alabs.dev/feeds/pages/{id}.json 을 받으세요. "
+            "{id}는 feeds/catalog.json items[].id(또는 list_guides 의 id)와 같고 영문 가이드는 en- 접두어가 붙습니다. "
+            "문서의 guide 는 전체 피드 items[] 의 해당 항목과 같은 스키마(제품·가격·offers·신선도 필드)이며, "
+            "문서의 updated_at 은 그 가이드의 조사 기준일입니다. 파일마다 1,000,000바이트 이하이고 "
+            "시즌 종료(excluded_expired) 가이드는 생성하지 않습니다."
+        ),
+    }
+
     # 3) 분할 피드 안내(index.json)
     all_parts = (catalog_entry.get("parts") or []) + [p for e in files for p in (e.get("parts") or [])]
     excluded_expired = catalog.get("excluded_expired") or []
@@ -5917,6 +6017,12 @@ def build_split_feeds(catalog):
             ),
         },
         "parts_total": len(all_parts),
+        "pages_dir": f"{PAGES_DIR_NAME}/",
+        "page_url_pattern": f"{SITE_URL}feeds/{PAGES_DIR_NAME}/{{id}}.json",
+        "pages_count": pages_summary["count"],
+        "pages_max_bytes": pages_summary["max_bytes"],
+        "pages_total_bytes": pages_summary["total_bytes"],
+        "pages_policy": pages_policy,
         "excluded_expired": excluded_expired,
         "excluded_expired_note": (
             "시즌 종료 안내 배너(data-season-status=\"expired\")가 붙은 가이드입니다. "
@@ -5928,7 +6034,8 @@ def build_split_feeds(catalog):
             "site_url, updated_at, description, count, locale_counts, categories, items, review_queue_top5)를 가집니다. "
             "기존 feeds/catalog.json 원본 파일은 삭제하지 않고 유지합니다. "
             "1,000,000바이트를 넘는 피드는 feeds/parts/ 조각으로 나뉘어 조각은 version·part·total_parts·"
-            "guides_count·guides 키를 가집니다. excluded_expired[]·parts[] 는 이 index.json 에 기록합니다."
+            "guides_count·guides 키를 가집니다. 가이드 1개만 담은 페이지별 JSON(feeds/pages/{id}.json)은 "
+            "pages_dir·page_url_pattern·pages_policy 에 안내했습니다. excluded_expired[]·parts[] 는 이 index.json 에 기록합니다."
         ),
     }
     index_size = _write_feed_file(FEEDS_INDEX_PATH, index_doc)
@@ -5939,6 +6046,7 @@ def build_split_feeds(catalog):
         "index_doc": index_doc,
         "parts_total": len(all_parts),
         "catalog_parts": len(catalog_entry.get("parts") or []),
+        "pages": pages_summary,
     }
 
 
@@ -5951,6 +6059,7 @@ SPLIT_MARK_END = "<!-- split-feeds:end -->"
 
 LLMS_SPLIT_LINE_PREFIX = "- 경량 분할 피드(전체 피드와 같은 스키마):"
 LLMS_PARTS_LINE_PREFIX = "- 1MB 이하 자동 분할 조각:"
+LLMS_PAGES_LINE_PREFIX = "- 페이지별 JSON(가이드 1개만):"
 LLMS_EXCLUDED_LINE_PREFIX = "- 시즌 종료 제외(활성 피드·분할 조각 미포함, HTML 열람 가능):"
 
 
@@ -6006,6 +6115,18 @@ def render_split_feeds_html(index_doc):
         )
     else:
         excluded_block = ""
+    pages_count = index_doc.get("pages_count") or 0
+    pages_max = index_doc.get("pages_max_bytes") or 0
+    pages_total = index_doc.get("pages_total_bytes") or 0
+    pages_block = (
+        "        <p>\n"
+        "          <strong>페이지별 JSON</strong> — 가이드 하나만 필요하면 전체 피드 대신 "
+        "<code>feeds/pages/{id}.json</code> (<code>pages_dir</code>·<code>page_url_pattern</code>)을 받으세요. "
+        f"활성 가이드 {pages_count}개마다 1개씩, 파일당 1,000,000바이트 이하(최대 {pages_max:,}바이트 · 합계 {pages_total:,}바이트)입니다. "
+        "문서의 <code>guide</code>는 전체 피드 <code>items[]</code>의 해당 항목과 같은 스키마이고, "
+        "시즌 종료(<code>excluded_expired</code>) 가이드는 생성하지 않습니다.\n"
+        "        </p>\n"
+    )
     return (
         "        <p>\n"
         "          <strong>1MB 이하 자동 분할</strong> — 1,000,000바이트를 넘는 피드는 "
@@ -6015,6 +6136,7 @@ def render_split_feeds_html(index_doc):
         "어느 조각을 읽을지는 <code>index.json</code>의 <code>feeds.catalog.parts[]</code>·<code>files[].parts[]</code>"
         "(경로·바이트 크기·가이드 수)로 확인합니다. 원본 파일은 그대로 유지됩니다.\n"
         "        </p>\n"
+        + pages_block +
         "        <div class=\"table-wrap\">\n"
         "          <table>\n"
         f"            <caption>분할 피드 — 원본·1MB 이하 조각 {parts_total}개 (index.json parts[])</caption>\n"
@@ -6121,6 +6243,21 @@ def sync_llms_feed_guidance(index_doc):
     else:
         lines = [line for line in lines if not line.startswith(LLMS_EXCLUDED_LINE_PREFIX)]
 
+    # 페이지별 JSON(가이드 1개씩 feeds/pages/{id}.json) — 2027-01-01 추가
+    pages_line = (
+        f"{LLMS_PAGES_LINE_PREFIX} https://a2alabs.dev/feeds/pages/{{id}}.json "
+        f"(활성 가이드 {index_doc.get('pages_count') or 0}개마다 1개 · 파일당 1,000,000바이트 이하 · "
+        f"최대 {index_doc.get('pages_max_bytes') or 0:,}바이트 · 합계 {index_doc.get('pages_total_bytes') or 0:,}바이트). "
+        "{id}는 feeds/catalog.json items[].id(영문 가이드 en- 접두어 포함)이고, guide 키가 전체 피드 items[] 의 해당 항목과 "
+        "같은 스키마(제품·가격·offers·신선도)입니다. 문서의 updated_at 은 그 가이드의 조사 기준일이며 "
+        "시즌 종료(excluded_expired) 가이드는 생성하지 않습니다. 경로·규모는 https://a2alabs.dev/feeds/index.json 의 "
+        "pages_dir·page_url_pattern·pages_policy 참고."
+    )
+    _replace_or_insert_line(
+        lines, LLMS_PAGES_LINE_PREFIX, pages_line,
+        insert_after=LLMS_EXCLUDED_LINE_PREFIX if excluded else LLMS_PARTS_LINE_PREFIX,
+    )
+
     new_text = "\n".join(lines)
     return _write_if_changed(LLMS_PATH, new_text, text)
 
@@ -6179,6 +6316,11 @@ def main():
         f"wrote feeds/index.json — bytes={split['index_bytes']}, split_files={len(split['files'])}, "
         f"parts={split['parts_total']} (catalog {split['catalog_parts']}), "
         f"catalog.json bytes={split['catalog_bytes']}"
+    )
+    pages = split.get("pages") or {}
+    print(
+        f"wrote feeds/pages/ — files={pages.get('count', 0)}, max_bytes={pages.get('max_bytes', 0)} "
+        f"({pages.get('max_id')}), total_bytes={pages.get('total_bytes', 0)}, removed_stale={pages.get('removed', 0)}"
     )
     en_index = build_en_index(catalog)
     if en_index:
