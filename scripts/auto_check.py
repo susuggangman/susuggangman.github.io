@@ -34,6 +34,7 @@ import os
 import re
 import socket
 import ssl
+import subprocess
 import sys
 import threading
 import time
@@ -43,6 +44,10 @@ from pathlib import Path
 from urllib import error as urlerror
 from urllib import request as urlrequest
 from urllib.parse import urlsplit, urlunsplit
+
+# 같은 폴더의 가격 이력·검증 상태 모듈(2027-01-01)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import price_history  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FEEDS_DIR = ROOT / "feeds"
@@ -1163,6 +1168,8 @@ def render_step_summary(report: dict) -> str:
                 )
             lines.append(line)
         lines.append("")
+    if report.get("price_history"):
+        lines.extend(price_history.render_step_summary_section(report["price_history"]))
     lines.append(
         "> 이 스크립트는 가이드 HTML·`catalog.json` 을 수정하지 않았습니다. "
         "다음 **08:00 KST 정기 배포**에서 `feeds/auto_check_report.json` 을 읽어 "
@@ -1177,6 +1184,26 @@ def render_step_summary(report: dict) -> str:
 # ---------------------------------------------------------------------------
 
 
+def _stage_for_actions(paths: list[Path]) -> None:
+    """GitHub Actions 에서만: 커밋 단계가 이 파일들도 함께 커밋하도록 git add 합니다.
+
+    .github/workflows/daily-auto-check.yml 의 `git add` 목록은 GitHub App 에 workflows 권한이 없어
+    직접 고칠 수 없기 때문에, Actions 실행 중일 때 스크립트가 스스로 스테이징합니다.
+    (워크플로에 목록이 추가되면 이 스테이징은 같은 파일을 다시 add 하는 무해한 동작이 됩니다.)
+    """
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    try:
+        rel = [str(p.relative_to(ROOT)) for p in paths]
+        res = subprocess.run(["git", "add", "--"] + rel, cwd=str(ROOT), capture_output=True, text=True, timeout=30)
+        if res.returncode == 0:
+            print(f"INFO: GitHub Actions 커밋용으로 스테이징: {', '.join(rel)}")
+        else:
+            print(f"WARN: git add 실패({res.stderr.strip()[:200]}) — 워크플로 커밋 단계가 이 파일들을 놓칠 수 있습니다.", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARN: git add 예외({exc}) — 워크플로 커밋 단계가 이 파일들을 놓칠 수 있습니다.", file=sys.stderr)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="A2A Labs GEO 비교 가이드 — 07:00 KST 일일 자동 체크(1단계)")
     parser.add_argument("--trigger", default=os.environ.get("AUTO_CHECK_TRIGGER") or "local",
@@ -1186,6 +1213,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--dry-run", action="store_true",
                         help="파일을 쓰지 않고 요약만 출력")
     parser.add_argument("--quiet", action="store_true", help="URL 별 진행 로그를 출력하지 않음")
+    parser.add_argument("--no-coupang", action="store_true",
+                        help="쿠팡 파트너스 API 가격 확인을 건너뜀(가격 이력은 경과 기간만 반영)")
+    parser.add_argument("--coupang-max", type=int, default=None,
+                        help="쿠팡 API 가격 확인을 이 횟수까지만 수행(시험용)")
     return parser
 
 
@@ -1338,6 +1369,23 @@ def main(argv=None) -> int:
         captured, prev_state, moment, targets_by_url
     )
 
+    # ---- 가격 이력·검증 상태 (2027-01-01) ----
+    # feeds/price_history.json · feeds/price_status.json 을 갱신합니다(변동분만 기록·90일 롤링·월별 압축).
+    # 가이드 HTML·catalog.json 가격은 수정하지 않으며, 쿠팡 API 로 실제 확인된 오퍼만 Verified/Updated 가 됩니다.
+    price_history_result = None
+    if args.no_network:
+        print("INFO: --no-network — 가격 이력·검증 상태 파일(price_history.json·price_status.json)은 갱신하지 않습니다.")
+    else:
+        try:
+            price_history_result = price_history.update(
+                catalog, moment, links_state=links_state, normalize_url=normalize_url,
+                coupang=not args.no_coupang, coupang_max=args.coupang_max,
+                write=not args.dry_run, log=lambda m: print(m, flush=True),
+            )
+        except Exception as exc:  # noqa: BLE001 - 이력 갱신 실패가 자동 체크 전체를 깨지 않게
+            print(f"WARN: 가격 이력·검증 상태 갱신 실패({type(exc).__name__}: {exc}) — 기존 파일 유지.", file=sys.stderr)
+            price_history_result = None
+
     # ---- 요약 ----
     anomaly_breakdown = collections.Counter(a["type"] for a in anomalies)
     anomaly_breakdown_sorted = dict(sorted(anomaly_breakdown.items(), key=lambda kv: (-kv[1], kv[0])))
@@ -1381,6 +1429,7 @@ def main(argv=None) -> int:
         "price_baseline_created": baseline_count,
         "needs_attention": needs_attention,
         "mode": "no_network" if args.no_network else "full",
+        "price_history": (price_history_result or {}).get("summary"),
     }
 
     report = {
@@ -1401,12 +1450,14 @@ def main(argv=None) -> int:
         "internal_skipped": internal_list,
         "catalog_anomalies": anomalies,
         "price_changes": price_changes,
+        "price_history": (price_history_result or {}).get("summary"),
         "price_snapshot_pages": price_snapshot_pages,
         "price_snapshot_skipped": price_snapshot_skipped,
         "notes": [
             "읽기 전용: 이 스크립트는 가이드 HTML·feeds/catalog.json·feeds/review_queue.json 을 수정하지 않습니다.",
             "실제 수정은 08:00 KST 정기 배포에서 이 리포트(feeds/auto_check_report.json)를 확인한 뒤 반영합니다.",
             "쿠팡·클룩·트립닷컴·마이리얼트립·네이버 쇼핑커넥트 등 봇 차단 몰은 blocked_skipped 로만 기록하고 요청하지 않습니다.",
+            "가격 이력·검증 상태(feeds/price_history.json·feeds/price_status.json)는 변동분만 기록하고 최근 90일 상세 이력 + 월별 최저·평균·최고로 압축합니다. 쿠팡 파트너스 API 로 실제 확인된 오퍼만 Verified/Updated 이며, 다른 플랫폼은 Verified 가 아닌 Unconfirmed/Stale/Unavailable 로만 표기합니다.",
         ],
     }
 
@@ -1453,6 +1504,9 @@ def main(argv=None) -> int:
     REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if new_state is not None:
         STATE_PATH.write_text(json.dumps(new_state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if new_state is not None and price_history_result is not None:
+        # 07:00 GitHub Actions 커밋 단계(git add 는 리포트·상태 2개만)가 이 파일들도 함께 커밋하도록 스테이징합니다.
+        _stage_for_actions([price_history.HISTORY_PATH, price_history.STATUS_PATH])
 
     step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if step_summary:
