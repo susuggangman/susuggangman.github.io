@@ -689,12 +689,34 @@ def update(catalog: dict, moment: dt.datetime, *, links_state: dict | None = Non
         record["flags"] = sorted(flags)
         _fold_history(record, today)
 
+    # ---- 오늘의 가격 변동·검토 목록 (오늘 날짜의 이력 점 기준으로 다시 계산) ----
+    # 실제 관측으로 가격이 바뀄 때 history에 [오늘, 관측가] 점이 남습니다. 그것을 기준으로 세면,
+    # 같은 날 나중에 다른 실행(예: 07:00 Actions — API 키 없음)을 돌려도 그날의 변동·검토 목록이 사라지지 않습니다.
+    changes_today = []
+    review_needed = []
+    for key, record in records.items():
+        history = record.get("history") or []
+        price = record.get("price")
+        flags = set(record.get("flags") or [])
+        if history and price is not None and history[-1][0] == today_s and history[-1][1] != price:
+            observed = history[-1][1]
+            pct = ((observed - price) / price * 100.0) if price else 0.0
+            flags.add("price_changed")
+            if abs(pct) > LARGE_CHANGE_PCT:
+                flags.add("large_change")
+            record["flags"] = sorted(flags)
+            changes_today.append({
+                "key": key, "guide_id": record["guide_id"], "anchor": record["anchor"],
+                "provider": record["provider"], "from": price, "to": observed,
+                "change_pct": round(pct, 2), "needs_review": abs(pct) > LARGE_CHANGE_PCT,
+                "currency": record.get("currency"),
+            })
         if "large_change" in flags or "not_found_in_search" in flags or "api_error" in flags:
             review_needed.append({
                 "key": key, "guide_id": record["guide_id"], "anchor": record["anchor"],
-                "provider": record["provider"], "status": status, "reason": reason,
-                "flags": record["flags"], "catalog_price": price,
-                "observed": record.get("observed"),
+                "provider": record["provider"], "status": record.get("status"),
+                "reason": record.get("reason"), "flags": record["flags"],
+                "catalog_price": price, "observed": record.get("observed"),
             })
 
     # ---- 문서 ----
