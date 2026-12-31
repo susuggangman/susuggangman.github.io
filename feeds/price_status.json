@@ -3,7 +3,7 @@
   "name": "A2A Labs 비교 가이드 — 가격 검증 상태 요약 (가이드 단위)",
   "site_url": "https://a2alabs.dev/",
   "detail_url": "https://a2alabs.dev/feeds/price_history.json",
-  "updated_at": "2027-01-01T07:27:00+09:00",
+  "updated_at": "2027-01-01T07:33:14+09:00",
   "checked_date": "2027-01-01",
   "description": "가이드별·플랫폼별 가격 검증 상태 요약입니다. 상세 이력·이유 코드는 feeds/price_history.json 에 있습니다. Verified 는 오늘 쿠팡 파트너스 API 로 실제 확인된 경우에만 붙습니다.",
   "policy": {
@@ -24,15 +24,16 @@
   },
   "guide_status_rule": "Verified(전체 Verified) > Updated(오늘 가격 변동 확인) > Partial(일부만 Verified) > Unavailable(전체 확인 불가) > Stale > Unconfirmed",
   "coupang_api": {
-    "status": "skipped",
-    "reason": "credentials_missing",
-    "note": "환경변수 COUPANG_PARTNERS_ACCESS_KEY·COUPANG_PARTNERS_SECRET_KEY 가 없어 쿠팡 API 확인을 건너뜁니다(상태는 경과 기간으로만 계산).",
-    "lookups": 0,
+    "status": "ok",
+    "reason": "rate_limited",
+    "lookups": 60,
     "matched": 0,
-    "changed": 0,
-    "not_found": 0,
     "ambiguous": 0,
-    "errors": 0,
+    "not_found": 0,
+    "errors": 60,
+    "elapsed_s": 1.2,
+    "stop_reason": "api_rate_limited",
+    "note": "쿠팡 파트너스 products/search 로 상품명을 검색해 같은 상품을 찾은 경우에만 가격을 대조했습니다. 검색 결과에서 찾지 못한 경우(not_found)는 품절·단종 가능성으로만 보고하고 상태를 Verified 로 올리지 않습니다. 검색 API 호출 한도(시간당 사용 횟수 초과)에 걸리면 즉시 중단하고 남은 오퍼는 api_rate_limited(확인 못 함)로 둡니다. 호출 한도를 지키려고 하루 60개 오퍼만 돌려가며 확인합니다.",
     "budget": 60,
     "rotation_start": 30,
     "coupang_offers_total": 555
@@ -42,9 +43,9 @@
     "by_status": {
       "Verified": 125,
       "Updated": 91,
-      "Unconfirmed": 2474,
+      "Unconfirmed": 2466,
       "Stale": 0,
-      "Unavailable": 136
+      "Unavailable": 144
     },
     "by_platform": {
       "coupang": {
@@ -72,9 +73,9 @@
         "by_status": {
           "Verified": 0,
           "Updated": 0,
-          "Unconfirmed": 828,
+          "Unconfirmed": 820,
           "Stale": 0,
-          "Unavailable": 128
+          "Unavailable": 136
         }
       },
       "travel": {
@@ -774,7 +775,7 @@
         "Unconfirmed": 2
       },
       "Arlo": {
-        "Unavailable": 1
+        "Unconfirmed": 1
       },
       "Async (formerly Podcastle)": {
         "Unconfirmed": 1
@@ -798,7 +799,7 @@
         "Unconfirmed": 2
       },
       "BOOX": {
-        "Unconfirmed": 2
+        "Unavailable": 2
       },
       "Babbel": {
         "Unconfirmed": 2
@@ -1320,7 +1321,7 @@
         "Unconfirmed": 2
       },
       "Kobo": {
-        "Unconfirmed": 2
+        "Unavailable": 2
       },
       "Kong": {
         "Unconfirmed": 2
@@ -1359,7 +1360,7 @@
         "Unconfirmed": 2
       },
       "Loftie": {
-        "Unconfirmed": 1
+        "Unavailable": 1
       },
       "LogRocket": {
         "Unconfirmed": 2
@@ -1461,7 +1462,7 @@
         "Unconfirmed": 2
       },
       "Nanoleaf": {
-        "Unconfirmed": 1
+        "Unavailable": 1
       },
       "NaturalReader": {
         "Unconfirmed": 1
@@ -1566,7 +1567,7 @@
         "Unconfirmed": 2
       },
       "Plaud": {
-        "Unavailable": 2
+        "Unconfirmed": 2
       },
       "Plausible": {
         "Unconfirmed": 2
@@ -1656,7 +1657,7 @@
         "Unconfirmed": 2
       },
       "Renpho": {
-        "Unconfirmed": 1
+        "Unavailable": 1
       },
       "Resend": {
         "Unconfirmed": 2
@@ -1671,7 +1672,7 @@
         "Unconfirmed": 1
       },
       "Rokid": {
-        "Unconfirmed": 1
+        "Unavailable": 1
       },
       "Roku Ultra (model 4850R)": {
         "Unconfirmed": 1
@@ -1908,7 +1909,7 @@
         "Unconfirmed": 2
       },
       "UGREEN NASync": {
-        "Unconfirmed": 2
+        "Unavailable": 2
       },
       "Uber One": {
         "Unconfirmed": 1
@@ -2007,7 +2008,7 @@
         "Unconfirmed": 2
       },
       "Yale": {
-        "Unavailable": 2
+        "Unconfirmed": 2
       },
       "Yesim": {
         "Unconfirmed": 33
@@ -2104,7 +2105,7 @@
         "Unconfirmed": 1
       },
       "나노리프": {
-        "Unconfirmed": 1
+        "Unavailable": 1
       },
       "내추럴리더": {
         "Unconfirmed": 1
@@ -2140,7 +2141,7 @@
         "Unconfirmed": 2
       },
       "렌포": {
-        "Unconfirmed": 1
+        "Unavailable": 1
       },
       "로보락 Saros 20 Sonic": {
         "Unavailable": 1
@@ -2155,10 +2156,10 @@
         "Unconfirmed": 1
       },
       "로키드": {
-        "Unconfirmed": 1
+        "Unavailable": 1
       },
       "로프티": {
-        "Unconfirmed": 1
+        "Unavailable": 1
       },
       "루미나(스카일럼)": {
         "Unconfirmed": 1
@@ -2239,7 +2240,7 @@
         "Unconfirmed": 1
       },
       "아르로": {
-        "Unavailable": 1
+        "Unconfirmed": 1
       },
       "아마존 eero": {
         "Unconfirmed": 1
@@ -3420,7 +3421,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 3
+        "Unconfirmed": 2,
+        "Unavailable": 1
       }
     },
     "electric-blanket": {
@@ -4126,7 +4128,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 3
+        "Unconfirmed": 2,
+        "Unavailable": 1
       }
     },
     "en-envato-elements-vs-shutterstock-vs-adobe-stock-pricing": {
@@ -4337,7 +4340,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-30",
       "counts": {
-        "Unconfirmed": 3
+        "Unconfirmed": 1,
+        "Unavailable": 2
       }
     },
     "en-kong-vs-zuplo-vs-tyk": {
@@ -4708,7 +4712,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 3
+        "Unconfirmed": 2,
+        "Unavailable": 1
       }
     },
     "en-photomath-vs-symbolab-vs-mathway-pricing": {
@@ -4726,8 +4731,7 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-30",
       "counts": {
-        "Unconfirmed": 2,
-        "Unavailable": 1
+        "Unconfirmed": 3
       }
     },
     "en-postman-vs-insomnia-vs-bruno": {
@@ -4782,8 +4786,7 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 2,
-        "Unavailable": 1
+        "Unconfirmed": 3
       }
     },
     "en-roborock-vs-roomba-vs-dreame-robot-vacuum": {
@@ -4811,8 +4814,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 1,
-        "Unavailable": 2
+        "Unconfirmed": 2,
+        "Unavailable": 1
       }
     },
     "en-scispace-vs-elicit-vs-consensus": {
@@ -4995,7 +4998,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 3
+        "Unconfirmed": 2,
+        "Unavailable": 1
       }
     },
     "en-taiwan-esim-7-days": {
@@ -5169,8 +5173,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 2,
-        "Unavailable": 1
+        "Unconfirmed": 1,
+        "Unavailable": 2
       }
     },
     "en-workspace-suites-pricing-comparison": {
@@ -5202,13 +5206,12 @@
       }
     },
     "en-xreal-vs-viture-vs-rokid-xr-glasses-price": {
-      "status": "Unconfirmed",
+      "status": "Unavailable",
       "verified_at": null,
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 1,
-        "Unavailable": 2
+        "Unavailable": 3
       }
     },
     "en-youtube-tv-vs-hulu-live-tv-vs-sling-tv-pricing": {
@@ -5827,7 +5830,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-30",
       "counts": {
-        "Unconfirmed": 3
+        "Unconfirmed": 1,
+        "Unavailable": 2
       }
     },
     "kitchen-knife-set": {
@@ -6526,7 +6530,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 3
+        "Unconfirmed": 2,
+        "Unavailable": 1
       }
     },
     "photomath-vs-symbolab-vs-mathway-pricing": {
@@ -6562,8 +6567,7 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-30",
       "counts": {
-        "Unconfirmed": 2,
-        "Unavailable": 1
+        "Unconfirmed": 3
       }
     },
     "pohang-ulsan-hotels": {
@@ -6709,8 +6713,7 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 2,
-        "Unavailable": 1
+        "Unconfirmed": 3
       }
     },
     "roborock-vs-roomba-vs-dreame-robot-vacuum": {
@@ -6766,8 +6769,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 1,
-        "Unavailable": 2
+        "Unconfirmed": 2,
+        "Unavailable": 1
       }
     },
     "scispace-vs-elicit-vs-consensus": {
@@ -7158,7 +7161,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 3
+        "Unconfirmed": 2,
+        "Unavailable": 1
       }
     },
     "taipei-main-ximending-hotels": {
@@ -7585,8 +7589,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 2,
-        "Unavailable": 1
+        "Unconfirmed": 1,
+        "Unavailable": 2
       }
     },
     "workspace-suites-pricing-comparison": {
@@ -7618,13 +7622,12 @@
       }
     },
     "xreal-vs-viture-vs-rokid-xr-glasses-price": {
-      "status": "Unconfirmed",
+      "status": "Unavailable",
       "verified_at": null,
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 1,
-        "Unavailable": 2
+        "Unavailable": 3
       }
     },
     "yeosu-hotels": {
@@ -8669,12 +8672,25 @@
   ],
   "review_needed": [
     {
+      "key": "bath-mat-diatomite|bath-modernholic|쿠팡|1",
+      "guide_id": "bath-mat-diatomite",
+      "anchor": "bath-modernholic",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 7500,
+      "observed": 7500
+    },
+    {
       "key": "bath-mat-diatomite|bath-comet|쿠팡|1",
       "guide_id": "bath-mat-diatomite",
       "anchor": "bath-comet",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8683,13 +8699,301 @@
       "observed": 9990
     },
     {
+      "key": "bath-mat-diatomite|bath-ocellpick|쿠팡|1",
+      "guide_id": "bath-mat-diatomite",
+      "anchor": "bath-ocellpick",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 11920,
+      "observed": 11920.0
+    },
+    {
+      "key": "bed-vacuum-uv-spring|bv-haan-hevsd100|쿠팡|1",
+      "guide_id": "bed-vacuum-uv-spring",
+      "anchor": "bv-haan-hevsd100",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 89000,
+      "observed": 89000
+    },
+    {
+      "key": "bed-vacuum-uv-spring|bv-raycop-rs4|쿠팡|1",
+      "guide_id": "bed-vacuum-uv-spring",
+      "anchor": "bv-raycop-rs4",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 152380,
+      "observed": null
+    },
+    {
+      "key": "bed-vacuum-uv-spring|bv-panasonic-mcdc25w|쿠팡|1",
+      "guide_id": "bed-vacuum-uv-spring",
+      "anchor": "bv-panasonic-mcdc25w",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 159000,
+      "observed": 159000
+    },
+    {
+      "key": "bed-vacuum-uv-spring|bv-raycop-rs5|쿠팡|1",
+      "guide_id": "bed-vacuum-uv-spring",
+      "anchor": "bv-raycop-rs5",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 219000,
+      "observed": null
+    },
+    {
+      "key": "bidet-rental-vs-buy-3y5y|bd-cuckoo-easy|쿠팡|1",
+      "guide_id": "bidet-rental-vs-buy-3y5y",
+      "anchor": "bd-cuckoo-easy",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 155600,
+      "observed": null
+    },
+    {
+      "key": "bidet-rental-vs-buy-3y5y|bd-cuckoo-is|쿠팡|1",
+      "guide_id": "bidet-rental-vs-buy-3y5y",
+      "anchor": "bd-cuckoo-is",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 176900,
+      "observed": null
+    },
+    {
+      "key": "bidet-rental-vs-buy-3y5y|bd-chungho|쿠팡|1",
+      "guide_id": "bidet-rental-vs-buy-3y5y",
+      "anchor": "bd-chungho",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 199000,
+      "observed": null
+    },
+    {
+      "key": "bidet-rental-vs-buy-3y5y|bd-coway|쿠팡|1",
+      "guide_id": "bidet-rental-vs-buy-3y5y",
+      "anchor": "bd-coway",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 363700,
+      "observed": null
+    },
+    {
+      "key": "blender-high-speed|blender-philips-hr3032|쿠팡|1",
+      "guide_id": "blender-high-speed",
+      "anchor": "blender-philips-hr3032",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 84430,
+      "observed": null
+    },
+    {
+      "key": "blender-high-speed|blender-happycall-clear-touch|쿠팡|1",
+      "guide_id": "blender-high-speed",
+      "anchor": "blender-happycall-clear-touch",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 109900,
+      "observed": null
+    },
+    {
+      "key": "blender-high-speed|blender-cuckoo-monster-cfm-e201xb|쿠팡|1",
+      "guide_id": "blender-high-speed",
+      "anchor": "blender-cuckoo-monster-cfm-e201xb",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 124830,
+      "observed": null
+    },
+    {
+      "key": "blender-high-speed|blender-shinil-smx-br2205nw|쿠팡|1",
+      "guide_id": "blender-high-speed",
+      "anchor": "blender-shinil-smx-br2205nw",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 151900,
+      "observed": null
+    },
+    {
+      "key": "camping-led-lantern|lan-keebright|쿠팡|1",
+      "guide_id": "camping-led-lantern",
+      "anchor": "lan-keebright",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 12440,
+      "observed": null
+    },
+    {
+      "key": "camping-led-lantern|lan-comet|쿠팡|1",
+      "guide_id": "camping-led-lantern",
+      "anchor": "lan-comet",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 18440,
+      "observed": 18440
+    },
+    {
+      "key": "camping-led-lantern|lan-zozofo|쿠팡|1",
+      "guide_id": "camping-led-lantern",
+      "anchor": "lan-zozofo",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 26900,
+      "observed": null
+    },
+    {
+      "key": "camping-led-lantern|lan-claymore|쿠팡|1",
+      "guide_id": "camping-led-lantern",
+      "anchor": "lan-claymore",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 48300,
+      "observed": null
+    },
+    {
+      "key": "camping-sleeping-bag|cs-swiss|쿠팡|1",
+      "guide_id": "camping-sleeping-bag",
+      "anchor": "cs-swiss",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 28700,
+      "observed": 28700.0
+    },
+    {
+      "key": "camping-sleeping-bag|cs-life|쿠팡|1",
+      "guide_id": "camping-sleeping-bag",
+      "anchor": "cs-life",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 34900,
+      "observed": 34900
+    },
+    {
+      "key": "camping-sleeping-bag|cs-logos|쿠팡|1",
+      "guide_id": "camping-sleeping-bag",
+      "anchor": "cs-logos",
+      "provider": "쿠팡",
+      "status": "Updated",
+      "reason": "api_price_changed;api_rate_limited",
+      "flags": [
+        "api_error",
+        "price_changed"
+      ],
+      "catalog_price": 82020,
+      "observed": 78640.0
+    },
+    {
+      "key": "camping-sleeping-bag|cs-polaris|쿠팡|1",
+      "guide_id": "camping-sleeping-bag",
+      "anchor": "cs-polaris",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 199000,
+      "observed": 199000
+    },
+    {
+      "key": "car-jump-starter|jump-brpom-12v|쿠팡|1",
+      "guide_id": "car-jump-starter",
+      "anchor": "jump-brpom-12v",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 39930,
+      "observed": null
+    },
+    {
       "key": "car-jump-starter|jump-vendict-anyboost|쿠팡|1",
       "guide_id": "car-jump-starter",
       "anchor": "jump-vendict-anyboost",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_rate_limited",
       "flags": [
+        "api_error",
         "large_change",
         "price_changed"
       ],
@@ -8697,13 +9001,28 @@
       "observed": 84130
     },
     {
+      "key": "car-jump-starter|jump-henus-dualbooster|쿠팡|1",
+      "guide_id": "car-jump-starter",
+      "anchor": "jump-henus-dualbooster",
+      "provider": "쿠팡",
+      "status": "Updated",
+      "reason": "api_price_changed;api_rate_limited",
+      "flags": [
+        "api_error",
+        "price_changed"
+      ],
+      "catalog_price": 74800,
+      "observed": 69800
+    },
+    {
       "key": "car-jump-starter|jump-bullsone-allinone|쿠팡|1",
       "guide_id": "car-jump-starter",
       "anchor": "jump-bullsone-allinone",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_rate_limited",
       "flags": [
+        "api_error",
         "large_change",
         "price_changed"
       ],
@@ -8716,8 +9035,9 @@
       "anchor": "chain-vendict",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_rate_limited",
       "flags": [
+        "api_error",
         "large_change",
         "price_changed"
       ],
@@ -8725,13 +9045,262 @@
       "observed": 37120
     },
     {
+      "key": "car-snow-chain-winter|chain-happyblue|쿠팡|1",
+      "guide_id": "car-snow-chain-winter",
+      "anchor": "chain-happyblue",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 46800,
+      "observed": null
+    },
+    {
+      "key": "car-snow-chain-winter|chain-zeroslip|쿠팡|1",
+      "guide_id": "car-snow-chain-winter",
+      "anchor": "chain-zeroslip",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 24150,
+      "observed": null
+    },
+    {
+      "key": "car-snow-chain-winter|chain-bullsone|쿠팡|1",
+      "guide_id": "car-snow-chain-winter",
+      "anchor": "chain-bullsone",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 10030,
+      "observed": 10030.0
+    },
+    {
+      "key": "car-vacuum-wireless|cv-domiheat|쿠팡|1",
+      "guide_id": "car-vacuum-wireless",
+      "anchor": "cv-domiheat",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 9200,
+      "observed": null
+    },
+    {
+      "key": "car-vacuum-wireless|cv-sungod|쿠팡|1",
+      "guide_id": "car-vacuum-wireless",
+      "anchor": "cv-sungod",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 23600,
+      "observed": 23600
+    },
+    {
+      "key": "car-vacuum-wireless|cv-prelabel|쿠팡|1",
+      "guide_id": "car-vacuum-wireless",
+      "anchor": "cv-prelabel",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 26900,
+      "observed": 26900
+    },
+    {
+      "key": "car-vacuum-wireless|cv-furass|쿠팡|1",
+      "guide_id": "car-vacuum-wireless",
+      "anchor": "cv-furass",
+      "provider": "쿠팡",
+      "status": "Updated",
+      "reason": "api_price_changed;api_rate_limited",
+      "flags": [
+        "api_error",
+        "price_changed"
+      ],
+      "catalog_price": 44890,
+      "observed": 43340
+    },
+    {
+      "key": "closet-dehumidifier-disposable-tco|cd-comet-wide-250g|쿠팡|1",
+      "guide_id": "closet-dehumidifier-disposable-tco",
+      "anchor": "cd-comet-wide-250g",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 35870,
+      "observed": 35870.0
+    },
+    {
+      "key": "closet-dehumidifier-disposable-tco|cd-homeplanet-260g|쿠팡|1",
+      "guide_id": "closet-dehumidifier-disposable-tco",
+      "anchor": "cd-homeplanet-260g",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 14190,
+      "observed": null
+    },
+    {
+      "key": "closet-dehumidifier-disposable-tco|cd-homeblin-silica-b155|쿠팡|1",
+      "guide_id": "closet-dehumidifier-disposable-tco",
+      "anchor": "cd-homeblin-silica-b155",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 15090,
+      "observed": 15090.0
+    },
+    {
+      "key": "closet-dehumidifier-disposable-tco|cd-hankyounghee-hd1500|쿠팡|1",
+      "guide_id": "closet-dehumidifier-disposable-tco",
+      "anchor": "cd-hankyounghee-hd1500",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 59900,
+      "observed": 59900
+    },
+    {
+      "key": "clothes-steamer-stand|st-philips1000|쿠팡|1",
+      "guide_id": "clothes-steamer-stand",
+      "anchor": "st-philips1000",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 68500,
+      "observed": 68500
+    },
+    {
+      "key": "clothes-steamer-stand|st-haan1601|쿠팡|1",
+      "guide_id": "clothes-steamer-stand",
+      "anchor": "st-haan1601",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 109000,
+      "observed": 109000
+    },
+    {
+      "key": "clothes-steamer-stand|st-philips3000|쿠팡|1",
+      "guide_id": "clothes-steamer-stand",
+      "anchor": "st-philips3000",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 148900,
+      "observed": null
+    },
+    {
+      "key": "clothes-steamer-stand|st-haanpro|쿠팡|1",
+      "guide_id": "clothes-steamer-stand",
+      "anchor": "st-haanpro",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 159000,
+      "observed": null
+    },
+    {
+      "key": "coffee-grinder-electric|cg-delki|쿠팡|1",
+      "guide_id": "coffee-grinder-electric",
+      "anchor": "cg-delki",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 13900,
+      "observed": 13900
+    },
+    {
+      "key": "coffee-grinder-electric|cg-wiswell9100|쿠팡|1",
+      "guide_id": "coffee-grinder-electric",
+      "anchor": "cg-wiswell9100",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 27900,
+      "observed": 27900
+    },
+    {
+      "key": "coffee-grinder-electric|cg-marist|쿠팡|1",
+      "guide_id": "coffee-grinder-electric",
+      "anchor": "cg-marist",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 34010,
+      "observed": 34010
+    },
+    {
+      "key": "coffee-grinder-electric|cg-cafearia|쿠팡|1",
+      "guide_id": "coffee-grinder-electric",
+      "anchor": "cg-cafearia",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 38000,
+      "observed": 38000
+    },
+    {
       "key": "coffee-machine-tco-capsule-vs-bean|coffee-kanu-pebble|쿠팡|1",
       "guide_id": "coffee-machine-tco-capsule-vs-bean",
       "anchor": "coffee-kanu-pebble",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_rate_limited",
       "flags": [
+        "api_error",
         "large_change",
         "price_changed"
       ],
@@ -8744,8 +9313,9 @@
       "anchor": "coffee-dolce-inf",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_rate_limited",
       "flags": [
+        "api_error",
         "large_change",
         "price_changed"
       ],
@@ -8753,13 +9323,105 @@
       "observed": 271950
     },
     {
+      "key": "coffee-machine-tco-capsule-vs-bean|coffee-philips2200|쿠팡|1",
+      "guide_id": "coffee-machine-tco-capsule-vs-bean",
+      "anchor": "coffee-philips2200",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 329330,
+      "observed": 329330
+    },
+    {
+      "key": "coffee-machine-tco-capsule-vs-bean|coffee-boaor-mono|쿠팡|1",
+      "guide_id": "coffee-machine-tco-capsule-vs-bean",
+      "anchor": "coffee-boaor-mono",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 99000,
+      "observed": 99000
+    },
+    {
+      "key": "coffee-scale-timer|coffee-kaldin|쿠팡|1",
+      "guide_id": "coffee-scale-timer",
+      "anchor": "coffee-kaldin",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 14420,
+      "observed": null
+    },
+    {
+      "key": "coffee-scale-timer|coffee-akuba|쿠팡|1",
+      "guide_id": "coffee-scale-timer",
+      "anchor": "coffee-akuba",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 15700,
+      "observed": null
+    },
+    {
+      "key": "coffee-scale-timer|coffee-timemore|쿠팡|1",
+      "guide_id": "coffee-scale-timer",
+      "anchor": "coffee-timemore",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 35900,
+      "observed": 35900
+    },
+    {
+      "key": "coffee-scale-timer|coffee-bruso|쿠팡|1",
+      "guide_id": "coffee-scale-timer",
+      "anchor": "coffee-bruso",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 58190,
+      "observed": 58190
+    },
+    {
+      "key": "cordless-vacuum-cleaner|vc-chaison|쿠팡|1",
+      "guide_id": "cordless-vacuum-cleaner",
+      "anchor": "vc-chaison",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 98000,
+      "observed": 98000
+    },
+    {
       "key": "cordless-vacuum-cleaner|vc-vivre|쿠팡|1",
       "guide_id": "cordless-vacuum-cleaner",
       "anchor": "vc-vivre",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_rate_limited",
       "flags": [
+        "api_error",
         "large_change",
         "price_changed"
       ],
@@ -8767,12 +9429,66 @@
       "observed": 168000
     },
     {
+      "key": "cordless-vacuum-cleaner|vc-lg-a5|쿠팡|1",
+      "guide_id": "cordless-vacuum-cleaner",
+      "anchor": "vc-lg-a5",
+      "provider": "쿠팡",
+      "status": "Updated",
+      "reason": "api_price_changed;api_rate_limited",
+      "flags": [
+        "api_error",
+        "price_changed"
+      ],
+      "catalog_price": 576360,
+      "observed": 589000
+    },
+    {
+      "key": "cordless-vacuum-cleaner|vc-lg-a9s|쿠팡|1",
+      "guide_id": "cordless-vacuum-cleaner",
+      "anchor": "vc-lg-a9s",
+      "provider": "쿠팡",
+      "status": "Updated",
+      "reason": "api_price_changed;api_rate_limited",
+      "flags": [
+        "api_error",
+        "price_changed"
+      ],
+      "catalog_price": 705280,
+      "observed": 732620
+    },
+    {
+      "key": "dashcam-car-2ch|dash-baneux-bx7w|쿠팡|1",
+      "guide_id": "dashcam-car-2ch",
+      "anchor": "dash-baneux-bx7w",
+      "provider": "쿠팡",
+      "status": "Verified",
+      "reason": "api_price_match;api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 90600,
+      "observed": 90600
+    },
+    {
+      "key": "dashcam-car-2ch|dash-inavi-z1000|쿠팡|1",
+      "guide_id": "dashcam-car-2ch",
+      "anchor": "dash-inavi-z1000",
+      "provider": "쿠팡",
+      "status": "Unconfirmed",
+      "reason": "api_rate_limited",
+      "flags": [
+        "api_error"
+      ],
+      "catalog_price": 109000,
+      "observed": null
+    },
+    {
       "key": "dehumidifier-home|dehum-duplex-d11|쿠팡|1",
       "guide_id": "dehumidifier-home",
       "anchor": "dehum-duplex-d11",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8786,7 +9502,7 @@
       "anchor": "cable-dejaka",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8800,7 +9516,7 @@
       "anchor": "ls-tripour",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8814,7 +9530,7 @@
       "anchor": "ds-enex-royal",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8828,7 +9544,7 @@
       "anchor": "eg-ebutton",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8842,7 +9558,7 @@
       "anchor": "mat-bokuk",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8856,7 +9572,7 @@
       "anchor": "sh-joas-js7000",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8870,7 +9586,7 @@
       "anchor": "tb-philips-3100",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8884,7 +9600,7 @@
       "anchor": "bp-yuemaiyd-waterproof",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8898,7 +9614,7 @@
       "anchor": "fh-haan",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8912,7 +9628,7 @@
       "anchor": "chair-campfender",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8926,7 +9642,7 @@
       "anchor": "ct-lala-xl",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8940,7 +9656,7 @@
       "anchor": "gift-tablet",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8954,7 +9670,7 @@
       "anchor": "hc-iptime-c400gs",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8968,7 +9684,7 @@
       "anchor": "gift-foodwarmer",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8982,7 +9698,7 @@
       "anchor": "hy-tapo",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -8996,7 +9712,7 @@
       "anchor": "cb-bamkel-fold",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -9010,7 +9726,7 @@
       "anchor": "mask-levens",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -9024,7 +9740,7 @@
       "anchor": "chair-trendigo",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -9038,7 +9754,7 @@
       "anchor": "chair-ible-height",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -9052,7 +9768,7 @@
       "anchor": "ks-denlife",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -9066,7 +9782,7 @@
       "anchor": "hamper-homeb",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -9080,7 +9796,7 @@
       "anchor": "lint-sihom-shsk97",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -9094,7 +9810,7 @@
       "anchor": "carrier-brighton-v-24",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -9108,7 +9824,7 @@
       "anchor": "gift-sajo",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -9122,7 +9838,7 @@
       "anchor": "topper-soheim-microfiber7",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -9136,7 +9852,7 @@
       "anchor": "topper-riboa-memoryfoam7",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -9150,7 +9866,7 @@
       "anchor": "mw-cuchen",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -9164,7 +9880,7 @@
       "anchor": "ms-comet",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -9178,7 +9894,7 @@
       "anchor": "ms-glasslock",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
@@ -9192,7 +9908,7 @@
       "anchor": "ms-sillymann",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
+      "reason": "api_price_changed;api_no_match",
       "flags": [
         "large_change",
         "price_changed"
