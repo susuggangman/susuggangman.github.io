@@ -4,7 +4,7 @@
     "title": "비교 가이드 읽기 전용 API (비교 가이드 Read-only API)",
     "version": "1.0.0",
     "summary": "비교 가이드가 공개한 비교 페이지 카탈로그를 조회하는 무료·읽기 전용 정적 API",
-    "description": "비교 가이드(https://a2alabs.dev/)가 GitHub Pages로 정적으로 배포하는 무료 읽기 전용 JSON API입니다. 로그인·API 키·결제가 필요 없고, GET 요청 한 번으로 전체 데이터를 받아갈 수 있습니다.\n\n- `GET /feeds/catalog.json` — 생활·가전, 여행 티켓·투어·호텔, AI·SaaS 툴 비교 페이지 561건(제품·옵션 1954건)의 제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL.\n\nThis is a free, read-only, static JSON API hosted on GitHub Pages. No authentication or API key is required. All numbers are as of each item's `updated_at` (KST, ISO 8601) and may change; when citing, include the `updated_at` date. Affiliate links are disclosed in each item's `disclosure` field.\n\nChatGPT Actions 등 AI 에이전트 도구 정의에 이 파일을 그대로 가져다 쓸 수 있습니다.\n\n호텔 가이드의 숙박일 판정 규칙: `price_basis.stay_dates`(weekday/weekend)가 값이 있으면 `price_basis.stay_date`·`check_out`(null)보다 **`stay_dates`를 우선**해 읽습니다. 평일·주말 2개 날짜 가이드는 단일 숙박일이 없으므로 `stay_date`·`check_out`이 null이고 `stay_dates`에만 날짜가 있습니다. `stay_dates`가 없을 때만 `stay_date`·`check_out`을 사용하세요. 호텔 상품의 `room_type`·`room_type_weekend`는 페이지 카드 본문에 적힌 최저가 객실 유형 표기입니다(확인되지 않으면 \"unknown\").\n\n- 분할 피드(경량): `GET /feeds/index.json`(메타·분할 파일 목록), `GET /feeds/catalog-ko.json`(한국어), `GET /feeds/catalog-en.json`(영문), `GET /feeds/cat-<slug>.json`(카테고리별 — home-appliances·travel-tickets·hotels·ai-tools·ai-tools-en·travel-tickets-en). 분할 파일은 `/feeds/catalog.json` 과 같은 스키마(`Catalog`)를 그대로 씁니다. 기존 전체 피드는 변경 없이 유지됩니다.\n\n- MCP 서버(Streamable HTTP, 무료·인증 불필요, v1.1.3): https://mcp.a2alabs.dev/mcp — 같은 카탈로그를 도구 3개(`list_guides`, `search_products`, `get_guide`)로 조회할 수 있습니다. `list_guides` 는 `locale`·`category`·`full` 외에 선택 `limit`(1~200, 기본 30)·`offset` 페이지네이션을 받고 응답에 `total`·`count`·`offset`·`limit`·`has_more`·`next_offset` 을 포함합니다(limit 생략 시 기본 30개, 최대 200 — 전체는 limit:200). `search_products` 는 모든 검색어 AND 일치가 0건일 때만 부분 일치(`match_mode: \"partial_fallback\"`, `matched_terms`·`missing_terms`)를 반환합니다. An MCP server (Streamable HTTP, free, no auth) is available at https://mcp.a2alabs.dev/mcp (tools: list_guides, search_products, get_guide).",
+    "description": "비교 가이드(https://a2alabs.dev/)가 GitHub Pages로 정적으로 배포하는 무료 읽기 전용 JSON API입니다. 로그인·API 키·결제가 필요 없고, GET 요청 한 번으로 전체 데이터를 받아갈 수 있습니다.\n\n- `GET /feeds/catalog.json` — 생활·가전, 여행 티켓·투어·호텔, AI·SaaS 툴 비교 페이지 560건(제품·옵션 1950건)의 제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL.\n\nThis is a free, read-only, static JSON API hosted on GitHub Pages. No authentication or API key is required. All numbers are as of each item's `updated_at` (KST, ISO 8601) and may change; when citing, include the `updated_at` date. Affiliate links are disclosed in each item's `disclosure` field.\n\nChatGPT Actions 등 AI 에이전트 도구 정의에 이 파일을 그대로 가져다 쓸 수 있습니다.\n\n호텔 가이드의 숙박일 판정 규칙: `price_basis.stay_dates`(weekday/weekend)가 값이 있으면 `price_basis.stay_date`·`check_out`(null)보다 **`stay_dates`를 우선**해 읽습니다. 평일·주말 2개 날짜 가이드는 단일 숙박일이 없으므로 `stay_date`·`check_out`이 null이고 `stay_dates`에만 날짜가 있습니다. `stay_dates`가 없을 때만 `stay_date`·`check_out`을 사용하세요. 호텔 상품의 `room_type`·`room_type_weekend`는 페이지 카드 본문에 적힌 최저가 객실 유형 표기입니다(확인되지 않으면 \"unknown\").\n\n- 분할 피드(경량): `GET /feeds/index.json`(메타·분할 파일 목록), `GET /feeds/catalog-ko.json`(한국어), `GET /feeds/catalog-en.json`(영문), `GET /feeds/cat-<slug>.json`(카테고리별 — home-appliances·travel-tickets·hotels·ai-tools·ai-tools-en·travel-tickets-en). 분할 파일은 `/feeds/catalog.json` 과 같은 스키마(`Catalog`)를 그대로 씁니다. 기존 전체 피드는 변경 없이 유지됩니다.\n\n- MCP 서버(Streamable HTTP, 무료·인증 불필요, v1.1.3): https://mcp.a2alabs.dev/mcp — 같은 카탈로그를 도구 3개(`list_guides`, `search_products`, `get_guide`)로 조회할 수 있습니다. `list_guides` 는 `locale`·`category`·`full` 외에 선택 `limit`(1~200, 기본 30)·`offset` 페이지네이션을 받고 응답에 `total`·`count`·`offset`·`limit`·`has_more`·`next_offset` 을 포함합니다(limit 생략 시 기본 30개, 최대 200 — 전체는 limit:200). `search_products` 는 모든 검색어 AND 일치가 0건일 때만 부분 일치(`match_mode: \"partial_fallback\"`, `matched_terms`·`missing_terms`)를 반환합니다. An MCP server (Streamable HTTP, free, no auth) is available at https://mcp.a2alabs.dev/mcp (tools: list_guides, search_products, get_guide).",
     "x-language": "ko",
     "x-mcp-server": {
       "name": "bigyo-guide-mcp",
@@ -70,9 +70,9 @@
                   "schema_version": "1.0",
                   "site_name": "A2A Labs 비교 가이드",
                   "site_url": "https://a2alabs.dev/",
-                  "updated_at": "2026-12-31T08:28:22+09:00",
-                  "description": "A2A Labs 비교 가이드가 공개한 비교 페이지 561건을 카테고리·제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 정리한 정적 카탈로그입니다. 모든 수치는 각 페이지에 적힌 조사 기준일(updated_at)의 값이며 판매처 사정에 따라 변동될 수 있습니다.",
-                  "count": 561,
+                  "updated_at": "2026-12-31T12:16:53+09:00",
+                  "description": "A2A Labs 비교 가이드가 공개한 활성 비교 페이지 560건을 카테고리·제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 정리한 정적 카탈로그입니다. 시즌 종료 안내 배너(data-season-status=\"expired\")가 붙어 활성 카탈로그에서 제외한 페이지 1건은 feeds/index.json 의 excluded_expired[] 에 기록하며 HTML·배너는 그대로 열람할 수 있습니다. 모든 수치는 각 페이지에 적힌 조사 기준일(updated_at)의 값이며 판매처 사정에 따라 변동될 수 있습니다.",
+                  "count": 560,
                   "categories": [
                     {
                       "id": "생활·가전",
@@ -85,7 +85,7 @@
                       "id": "여행·티켓·투어",
                       "name": "여행·티켓·투어",
                       "locale": "ko",
-                      "count": 55,
+                      "count": 54,
                       "description": "마이리얼트립·클룩·트립닷컴·KKday 4사 가격·후기·포함 조건으로 비교하는 입장권·패스·버스투어·온천"
                     },
                     {
@@ -297,7 +297,7 @@
                       "season_ends_at": null,
                       "season_status": null,
                       "season_note": null,
-                      "link_status_checked_at": "2026-12-30T16:28:36+09:00",
+                      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
                       "link_status_counts": {
                         "ok": 0,
                         "redirect": 0,
@@ -352,27 +352,6 @@
                     },
                     {
                       "rank": 3,
-                      "id": "lotteworld-everland-christmas",
-                      "url": "https://a2alabs.dev/lotteworld-everland-christmas.html",
-                      "title": "2026 크리스마스 롯데월드·에버랜드 종일권·셔틀 4종 실속 비교",
-                      "category": "여행·티켓·투어",
-                      "locale": "ko",
-                      "freshness_tier": "A",
-                      "freshness_status": "expired",
-                      "last_checked_at": "2026-12-20T11:00:00+09:00",
-                      "price_checked_at": "2026-12-20T11:00:00+09:00",
-                      "next_review_at": "2027-01-03",
-                      "effective_review_at": "2027-01-03",
-                      "days_past_due": -3,
-                      "link_status": "unchecked",
-                      "review_reason": "scheduled_refresh",
-                      "promo_expires_at": null,
-                      "days_until_promo_expiry": null,
-                      "promo_note": null,
-                      "reason": "시즌 종료(2026-12-25) — freshness_status=expired — 2026 크리스마스 시즌(2026-12-25) 경과 — 페이지 상단에 시즌 종료 안내를 표기함. 조사 기준일 2026-12-20, 페이지 본문의 가격·일정은 시즌 종료 후 달라질 수 있음."
-                    },
-                    {
-                      "rank": 4,
                       "id": "tokyo-observatory-teamlab",
                       "url": "https://a2alabs.dev/tokyo-observatory-teamlab.html",
                       "title": "2026년 도쿄 시부야 스카이·팀랩 플래닛·스카이트리·롯폰기 힐즈 입장권 4종 비교",
@@ -393,7 +372,7 @@
                       "reason": "기한 전 D-3 — 확인일이 가장 오래된 순 (last_checked_at 2026-12-20T10:00:00+09:00, 등급 A)"
                     },
                     {
-                      "rank": 5,
+                      "rank": 4,
                       "id": "phu-quoc-hon-thom-vinwonders",
                       "url": "https://a2alabs.dev/phu-quoc-hon-thom-vinwonders.html",
                       "title": "2026년 푸꾸옥 혼똔섬 케이블카·빈원더스·빈펄 사파리 입장권 4종 비교",
@@ -412,6 +391,27 @@
                       "days_until_promo_expiry": null,
                       "promo_note": null,
                       "reason": "기한 전 D-3 — 확인일이 가장 오래된 순 (last_checked_at 2026-12-20T10:20:00+09:00, 등급 A)"
+                    },
+                    {
+                      "rank": 5,
+                      "id": "danang-ba-na-hills",
+                      "url": "https://a2alabs.dev/danang-ba-na-hills.html",
+                      "title": "2026년 다낭 바나힐 입장권·케이블카·뷔페·왕복차량 4종 비교",
+                      "category": "여행·티켓·투어",
+                      "locale": "ko",
+                      "freshness_tier": "A",
+                      "freshness_status": "fresh",
+                      "last_checked_at": "2026-12-20T10:40:00+09:00",
+                      "price_checked_at": "2026-12-20T10:40:00+09:00",
+                      "next_review_at": "2027-01-03",
+                      "effective_review_at": "2027-01-03",
+                      "days_past_due": -3,
+                      "link_status": "unchecked",
+                      "review_reason": "scheduled_refresh",
+                      "promo_expires_at": null,
+                      "days_until_promo_expiry": null,
+                      "promo_note": null,
+                      "reason": "기한 전 D-3 — 확인일이 가장 오래된 순 (last_checked_at 2026-12-20T10:40:00+09:00, 등급 A)"
                     }
                   ]
                 }

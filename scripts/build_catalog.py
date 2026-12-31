@@ -204,6 +204,28 @@ SEASON_SCHEDULE = {
     },
 }
 
+# ---------------------------------------------------------------------------
+# 만료 가이드 활성 피드 제외 (2026-12-31)
+#   가이드 HTML 에 `data-season-status="expired"` 안내 배너가 붙은 페이지는
+#     · HTML 파일과 배너를 그대로 두고(기존 유입·예약 확인자가 열람할 수 있음)
+#     · 활성 피드(feeds/catalog.json·catalog-ko/en.json·cat-*.json·feeds/parts/*)와
+#       사이트 규모 수치(llms.txt·홈·about·media-kit·feeds/index.html·openapi)에서 뺍니다.
+#   제외 사실은 feeds/index.json 의 excluded_expired[], feeds/index.html·llms.txt 에 기록합니다.
+# ---------------------------------------------------------------------------
+SEASON_EXPIRED_STATUS = "expired"
+
+# ---------------------------------------------------------------------------
+# 1MB 이하 자동 분할 (2026-12-31)
+#   1,000,000바이트를 넘는 피드는 feeds/parts/<stem>-part-NN.json 조각으로 나눕니다.
+#   조각 하나는 목표 850,000바이트(권장 ≤ 900KB), 절대 상한 1,000,000바이트.
+#   원본 파일(catalog.json·catalog-ko/en.json·cat-*.json)은 하위 호환을 위해 그대로 유지합니다.
+# ---------------------------------------------------------------------------
+PART_SPLIT_THRESHOLD_BYTES = 1_000_000
+PART_TARGET_BYTES = 850_000
+PART_MAX_BYTES = 1_000_000
+PART_HEADER_RESERVE_BYTES = 2_500
+PARTS_DIR_NAME = "parts"
+
 CATEGORY_ORDER = ["생활·가전", "여행·티켓·투어", "여행·호텔·숙소", "AI·SaaS 툴"]
 CATEGORY_DESCRIPTIONS = {
     "생활·가전": "쿠팡 판매 인기 생활·주방·계절 가전을 배송비 포함 실구매가·평점·리뷰 수로 비교",
@@ -3157,6 +3179,16 @@ def extract_page(path, locale="ko"):
     html = path.read_text(encoding="utf-8")
     dom = parse_html(html)
 
+    # 시즌 종료 안내 배너(`data-season-status="expired"`) — HTML 파일은 유지하되 활성 피드에서는 제외합니다.
+    season_banner_status = None
+    season_banner_text = ""
+    for n in iter_nodes(dom):
+        status = (n.attrs.get("data-season-status") or "").strip().lower()
+        if status:
+            season_banner_status = status
+            season_banner_text = clean(node_text(n))
+            break
+
     # JSON-LD ItemList 가 있는 HTML만 비교 페이지로 봅니다.
     ld_blocks = []
     for script in find_all(dom, tag="script"):
@@ -3277,6 +3309,9 @@ def extract_page(path, locale="ko"):
         # 신선도 계산용 원문 근거(apply_freshness 에서 6개 필드로 바꾸고 삭제)
         "_header_time": normalize_iso(header_time_raw) if header_time_raw else None,
         "_date_modified": date_modified,
+        # 시즌 종료 배너(빌드 시 활성 피드 제외 판단에 쓰고 카탈로그 item 에서는 지움)
+        "_season_banner_status": season_banner_status,
+        "_season_banner_text": season_banner_text,
     }
     apply_naver_best_offers(page, dom, cards)
     if locale == "en":
@@ -4012,6 +4047,49 @@ def build_catalog():
                 p["link_status_checked_at"] = detail["checked_at"]
                 p["link_status_counts"] = detail["counts"]
 
+    # 시즌 종료 배너(`data-season-status="expired"`)가 붙은 가이드는 활성 피드에서 제외합니다.
+    # (HTML 파일·배너는 그대로 두어 기존 유입·예약 확인자가 열람할 수 있고, 제외 사실은
+    #  feeds/index.json 의 excluded_expired[] · feeds/index.html · llms.txt 에 기록합니다.)
+    excluded_expired = []
+    active_pages = []
+    for p in pages:
+        banner_status = (p.pop("_season_banner_status", None) or "").strip().lower()
+        banner_text = p.pop("_season_banner_text", "") or ""
+        if banner_status == SEASON_EXPIRED_STATUS:
+            slug = p.get("id")
+            season_ends_at = p.get("season_ends_at")
+            reason = (
+                f"시즌 종료 안내 배너(data-season-status=\"{SEASON_EXPIRED_STATUS}\") 부착"
+                + (f" · 시즌 종료일 {season_ends_at}" if season_ends_at else "")
+                + " — HTML 페이지와 배너는 유지하되 활성 피드·분할 조각·규모 수치에서 제외"
+            )
+            excluded_expired.append({
+                "slug": slug,
+                "id": slug,
+                "url": p.get("url"),
+                "html_url": p.get("url"),
+                "title": p.get("title"),
+                "locale": p.get("locale"),
+                "category": p.get("category"),
+                "page_updated_at": p.get("updated_at"),
+                "product_count": p.get("product_count"),
+                "banner_status": banner_status,
+                "season_ends_at": season_ends_at,
+                "season_status": p.get("season_status"),
+                "season_note": p.get("season_note"),
+                "reason": reason,
+                "banner_text": banner_text,
+            })
+        else:
+            active_pages.append(p)
+    excluded_count = len(pages) - len(active_pages)
+    if excluded_count:
+        print(
+            f"excluded from active feeds — season banner expired: {excluded_count} "
+            f"({', '.join(e['slug'] for e in excluded_expired)})"
+        )
+    pages = active_pages
+
     counts = {}
     for p in pages:
         counts[p["category"]] = counts.get(p["category"], 0) + 1
@@ -4033,20 +4111,29 @@ def build_catalog():
         locale_counts[p["locale"]] = locale_counts.get(p["locale"], 0) + 1
 
     now = now_dt.isoformat()
+    excluded_note = (
+        f" 시즌 종료 안내 배너(data-season-status=\"{SEASON_EXPIRED_STATUS}\")가 붙어 활성 카탈로그에서 제외한 페이지 "
+        f"{len(excluded_expired)}건은 feeds/index.json 의 excluded_expired[] 에 기록하며 HTML·배너는 그대로 열람할 수 있습니다."
+        if excluded_expired
+        else ""
+    )
     catalog = {
         "schema_version": SCHEMA_VERSION,
         "site_name": SITE_NAME,
         "site_url": SITE_URL,
         "updated_at": now,
         "description": (
-            f"{SITE_NAME}가 공개한 비교 페이지 {len(pages)}건을 카테고리·제목·요약·조사 기준일·"
-            "제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 정리한 정적 카탈로그입니다. "
-            "모든 수치는 각 페이지에 적힌 조사 기준일(updated_at)의 값이며 판매처 사정에 따라 변동될 수 있습니다."
+            f"{SITE_NAME}가 공개한 활성 비교 페이지 {len(pages)}건을 카테고리·제목·요약·조사 기준일·"
+            "제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 정리한 정적 카탈로그입니다."
+            + excluded_note
+            + " 모든 수치는 각 페이지에 적힌 조사 기준일(updated_at)의 값이며 판매처 사정에 따라 변동될 수 있습니다."
         ),
         "count": len(pages),
         "locale_counts": locale_counts,
         "categories": categories,
         "items": pages,
+        # 아래 두 키는 빌드 내부용(피드 파일에는 쓰지 않음 — feeds/index.json 에 기록)
+        "excluded_expired": excluded_expired,
     }
     # 신선도 점검 큐 상위 5개(전체 큐는 feeds/review_queue.json)
     catalog["review_queue_top5"] = build_review_queue_document(catalog, now_dt.date())["queue"]
@@ -4604,6 +4691,15 @@ def build_sitemap(catalog):
         urls.append((f"{SITE_URL}en/", max(en_dates), "weekly", "0.8"))
     for item in catalog["items"]:
         urls.append((item["url"], item["updated_at"][:10], "weekly", "0.9"))
+    # 시즌 종료로 활성 피드에서 뺀 HTML 페이지도 그대로 열람 가능하므로 사이트맵에는 남깁니다.
+    for e in catalog.get("excluded_expired") or []:
+        if not e.get("url"):
+            continue
+        lastmod = str(e.get("page_updated_at") or "")[:10]
+        if not lastmod:
+            path = ROOT / f"{e.get('slug')}.html"
+            lastmod = _ld_date_modified(path) if path.exists() else ""
+        urls.append((e["url"], lastmod, "monthly", "0.5"))
     for name, freq, prio in SITEMAP_EXTRA_PAGES:
         path = ROOT / name
         if path.exists():
@@ -4753,6 +4849,8 @@ def catalog_stats(catalog):
         "en_guides": en_guides,
         "ko_products": ko_products,
         "en_products": en_products,
+        "excluded_expired_count": len(catalog.get("excluded_expired") or []),
+        "total_html_pages": len(items) + len(catalog.get("excluded_expired") or []),
         "cat_guides": cat_guides,
         "cat_products": cat_products,
         "categories": categories,
@@ -4798,11 +4896,16 @@ def _sync_stats_llms(st):
     text = LLMS_PATH.read_text(encoding="utf-8")
     orig = text
     breakdown = " · ".join(f"{n} {st['cat_guides'].get(n, 0)}" for n in st["categories"])
+    excluded_count = st.get("excluded_expired_count", 0)
+    excluded_note = (
+        f" · 시즌 종료 제외 {excluded_count}건 별도(HTML 열람 가능)" if excluded_count else ""
+    )
     text = re.sub(
         r"^- 최근 갱신: .*$",
         lambda m: (
             f"- 최근 갱신: {st['latest_date_ko']} — 비교 가이드 {st['total_guides']}개"
-            f"(한국어 {st['ko_guides']} · 영문 {st['en_guides']}) · 제품·옵션 {st['total_products']}건 ({breakdown})"
+            f"(한국어 {st['ko_guides']} · 영문 {st['en_guides']}) · 제품·옵션 {st['total_products']}건 "
+            f"({breakdown}; 활성 피드 기준{excluded_note})"
         ),
         text, count=1, flags=re.M,
     )
@@ -4820,7 +4923,11 @@ def _sync_stats_llms(st):
         )
     text = re.sub(
         r"^## 카테고리별 비교 가이드 \(.*\)$",
-        lambda m: f"## 카테고리별 비교 가이드 (한국어 {st['ko_guides']}개 · 영문 {st['en_guides']}개)",
+        lambda m: (
+            f"## 카테고리별 비교 가이드 (한국어 {st['ko_guides']}개 · 영문 {st['en_guides']}개"
+            + (f" · 시즌 종료 제외 {excluded_count}건 별도" if excluded_count else "")
+            + ")"
+        ),
         text, count=1, flags=re.M,
     )
     for hub in CATEGORY_HUBS:
@@ -5047,9 +5154,11 @@ def _sync_stats_media_kit(st):
         ),
         text, count=1,
     )
+    total_html = st["total_guides"] + st.get("excluded_expired_count", 0)
     text = re.sub(
-        r"<li>공개된 HTML 비교 페이지 \d+개 모두",
-        lambda m: f"<li>공개된 HTML 비교 페이지 {st['total_guides']}개 모두", text, count=1,
+        r"<li>공개된 HTML 비교 페이지 \d+개(?: 중 활성 \d+개)? 모두",
+        lambda m: f"<li>공개된 HTML 비교 페이지 {total_html}개 중 활성 {st['total_guides']}개 모두",
+        text, count=1,
     )
     text = re.sub(
         r"(feeds/catalog\.json</a> — )\d+개 페이지 · \d+개 제품·옵션의",
@@ -5507,11 +5616,158 @@ def _write_feed_file(path, doc):
     return len(text.encode("utf-8"))
 
 
+# --------------------------------------------------------------------------
+# 1MB 이하 자동 분할 (2026-12-31)
+#   1,000,000바이트를 넘는 피드를 feeds/parts/<stem>-part-NN.json 조각으로 나눕니다.
+#   조각 스키마: schema_version·version·site_name·site_url·updated_at·part·total_parts·
+#               feed·feed_file·feed_url·guides_count·count·product_count·locale_counts·
+#               guides(가이드 배열 — 전체 피드 items[] 와 같은 항목 스키마)·review_queue_top5
+#   원본 파일(catalog.json·catalog-ko/en.json·cat-*.json)은 하위 호환을 위해 그대로 유지합니다.
+# --------------------------------------------------------------------------
+PARTS_DIR = FEED_DIR / PARTS_DIR_NAME
+
+
+def _feed_part_doc(catalog, feed_meta, part_no, total_parts, part_items):
+    locale_counts = {}
+    for it in part_items:
+        loc = it.get("locale") or "ko"
+        locale_counts[loc] = locale_counts.get(loc, 0) + 1
+    ids = {it.get("id") for it in part_items}
+    doc = {
+        "schema_version": catalog["schema_version"],
+        "version": catalog["schema_version"],
+        "site_name": catalog["site_name"],
+        "site_url": catalog["site_url"],
+        "updated_at": catalog["updated_at"],
+        "part": part_no,
+        "total_parts": total_parts,
+        "feed": feed_meta["id"],
+        "feed_file": feed_meta["file"],
+        "feed_url": feed_meta["url"],
+    }
+    for key in ("type", "locale", "category", "slug"):
+        if feed_meta.get(key) is not None:
+            doc[key] = feed_meta[key]
+    doc["description"] = (
+        f"{catalog['site_name']} 자동 분할 조각 — {feed_meta['file']} part {part_no}/{total_parts} "
+        f"(가이드 {len(part_items)}개). 1,000,000바이트 이하로 자동 분할된 조각이며 조각 목록·바이트·"
+        "가이드 수는 https://a2alabs.dev/feeds/index.json 의 parts[] 에 있습니다."
+    )
+    doc.update({
+        "guides_count": len(part_items),
+        "count": len(part_items),
+        "product_count": sum(it.get("product_count", 0) for it in part_items),
+        "locale_counts": locale_counts,
+        "guides": part_items,
+        "review_queue_top5": [q for q in catalog.get("review_queue_top5", []) if q.get("id") in ids],
+    })
+    return doc
+
+
+def _item_blocks(items):
+    """items 각각이 조각 JSON 배열 안에서 차지하는 바이트 모양을 미리 계산합니다."""
+    blocks = []
+    for it in items:
+        s = json.dumps(it, ensure_ascii=False, indent=2)
+        blocks.append(("    " + s.replace("\n", "\n    ")).encode("utf-8"))
+    return blocks
+
+
+def _split_feed_into_parts(catalog, feed_meta, items, written_parts):
+    """1,000,000바이트를 넘는 피드를 1MB 이하 조각으로 나눠 파일로 쓰고 parts[] 메타를 돌려줍니다.
+
+    조각 하나는 목표 PART_TARGET_BYTES(850,000) 이하로 묶고, 실제 직렬화 바이트가
+    PART_MAX_BYTES(1,000,000)를 넘으면 그 조각을 반으로 나눠 다시 매깁니다(상한 보장).
+    """
+    stem = Path(feed_meta["file"]).stem
+    blocks = _item_blocks(items)
+    groups = []
+    cur, cur_bytes = [], 0
+    for it, blk in zip(items, blocks):
+        add = len(blk) + 2  # 쉼표·줄바꿈 여유
+        if cur and cur_bytes + add + PART_HEADER_RESERVE_BYTES > PART_TARGET_BYTES:
+            groups.append(cur)
+            cur, cur_bytes = [], 0
+        cur.append(it)
+        cur_bytes += add
+    if cur:
+        groups.append(cur)
+
+    while True:
+        total_parts = len(groups)
+        docs, oversize_idx = [], None
+        for i, g in enumerate(groups, 1):
+            text = json.dumps(
+                _feed_part_doc(catalog, feed_meta, i, total_parts, g), ensure_ascii=False, indent=2
+            ) + "\n"
+            size = len(text.encode("utf-8"))
+            if size > PART_MAX_BYTES:
+                oversize_idx = i - 1
+                break
+            docs.append((i, g, text, size))
+        if oversize_idx is None:
+            break
+        g = groups[oversize_idx]
+        if len(g) <= 1:
+            raise SystemExit(
+                f"{feed_meta['file']}: 가이드 1건({g[0].get('id')})이 {PART_MAX_BYTES}바이트를 넘어 분할할 수 없습니다"
+            )
+        mid = len(g) // 2
+        groups[oversize_idx:oversize_idx + 1] = [g[:mid], g[mid:]]
+
+    PARTS_DIR.mkdir(parents=True, exist_ok=True)
+    parts = []
+    for i, g, text, size in docs:
+        path = PARTS_DIR / f"{stem}-part-{i:02d}.json"
+        path.write_text(text, encoding="utf-8")
+        written_parts.add(path.name)
+        parts.append({
+            "part": i,
+            "total_parts": total_parts,
+            "file": f"{PARTS_DIR_NAME}/{path.name}",
+            "url": f"{SITE_URL}feeds/{PARTS_DIR_NAME}/{path.name}",
+            "bytes": size,
+            "guides_count": len(g),
+            "product_count": sum(it.get("product_count", 0) for it in g),
+            "first_id": g[0].get("id") if g else None,
+            "last_id": g[-1].get("id") if g else None,
+        })
+    return parts
+
+
+def _attach_parts(catalog, entry, items, written_parts):
+    """피드 항목에 needs_split·parts 를 붙입니다(1,000,000바이트를 넘을 때만 분할)."""
+    size = entry.get("bytes") or 0
+    if size > PART_SPLIT_THRESHOLD_BYTES:
+        entry["needs_split"] = True
+        entry["parts"] = _split_feed_into_parts(catalog, entry, items, written_parts)
+    else:
+        entry["needs_split"] = False
+        entry["parts"] = []
+    return entry
+
+
 def build_split_feeds(catalog):
-    """경량 분할 피드(index.json·catalog-ko/en.json·cat-<slug>.json)를 생성하고 요약을 돌려줍니다."""
+    """경량 분할 피드(index.json·catalog-ko/en.json·cat-<slug>.json)와 1MB 이하 조각을 생성하고 요약을 돌려줍니다."""
     FEED_DIR.mkdir(parents=True, exist_ok=True)
+    PARTS_DIR.mkdir(parents=True, exist_ok=True)
+    written_parts = set()
     total_products = sum(it.get("product_count", 0) for it in catalog["items"])
     files = []
+
+    # 0) 전체 피드(catalog.json)가 1,000,000바이트를 넘으면 조각으로도 나눕니다.
+    catalog_size = OUT_PATH.stat().st_size if OUT_PATH.exists() else None
+    catalog_entry = {
+        "id": "catalog",
+        "type": "all",
+        "file": "catalog.json",
+        "url": f"{SITE_URL}feeds/catalog.json",
+        "count": catalog["count"],
+        "product_count": total_products,
+        "bytes": catalog_size,
+    }
+    _attach_parts(catalog, catalog_entry, catalog["items"], written_parts)
+
     # 1) 언어별 분할
     locale_entries = {}
     for loc, label in (("ko", "한국어"), ("en", "영문")):
@@ -5534,8 +5790,10 @@ def build_split_feeds(catalog):
             "product_count": sum(it.get("product_count", 0) for it in items),
             "bytes": size,
         }
+        _attach_parts(catalog, entry, items, written_parts)
         locale_entries[loc] = entry
         files.append(entry)
+
     # 2) 카테고리별 분할
     used_slugs = set()
     cat_entries = []
@@ -5564,20 +5822,35 @@ def build_split_feeds(catalog):
             "product_count": sum(it.get("product_count", 0) for it in items),
             "bytes": size,
         }
+        _attach_parts(catalog, entry, items, written_parts)
         cat_entries.append(entry)
         files.append(entry)
+
+    # 이번 실행에서 만들지 않은 옛 조각 파일은 지웁니다(피드가 작아져 조각 수가 줄어든 경우).
+    for old in PARTS_DIR.glob("*.json"):
+        if old.name not in written_parts:
+            old.unlink()
+
     # 3) 분할 피드 안내(index.json)
-    catalog_size = OUT_PATH.stat().st_size if OUT_PATH.exists() else None
+    all_parts = (catalog_entry.get("parts") or []) + [p for e in files for p in (e.get("parts") or [])]
+    excluded_expired = catalog.get("excluded_expired") or []
     index_doc = {
         "schema_version": catalog["schema_version"],
         "site_name": catalog["site_name"],
         "site_url": catalog["site_url"],
         "updated_at": catalog["updated_at"],
         "description": (
-            f"{catalog['site_name']} 분할 피드 안내입니다. 전체 카탈로그(feeds/catalog.json, "
+            f"{catalog['site_name']} 분할 피드 안내입니다. 활성 카탈로그(feeds/catalog.json, "
             f"{catalog['count']}개 페이지·{total_products}개 제품)가 커져서, 같은 스키마를 유지한 채 "
             "언어별(catalog-ko.json·catalog-en.json)과 카테고리별(cat-<slug>.json)로 나눈 경량 피드를 함께 제공합니다. "
-            "분할 파일은 모든 필드를 그대로 담고 있으며, 전체 피드는 기존 그대로 유지됩니다."
+            f"1,000,000바이트(약 1MB)를 넘는 피드는 feeds/parts/<피드>-part-NN.json 조각(각 ≤ 1,000,000바이트)으로 "
+            "자동 분할되며, 각 피드의 parts[] 에 조각 경로·바이트 크기·가이드 수를 기록했습니다. "
+            "원본 전체 피드는 하위 호환을 위해 그대로 유지됩니다."
+            + (
+                f" 시즌 종료 안내 배너가 붙어 활성 피드에서 제외한 페이지 {len(excluded_expired)}건은 excluded_expired 에 기록했습니다."
+                if excluded_expired
+                else ""
+            )
         ),
         "count": catalog["count"],
         "product_count": total_products,
@@ -5593,38 +5866,277 @@ def build_split_feeds(catalog):
             for c in catalog["categories"]
         ],
         "feeds": {
-            "catalog": {
-                "file": "catalog.json",
-                "url": f"{SITE_URL}feeds/catalog.json",
-                "count": catalog["count"],
-                "product_count": total_products,
-                "bytes": catalog_size,
-            },
+            "catalog": catalog_entry,
             "by_locale": {e["locale"]: e["file"] for e in locale_entries.values()},
             "by_category": {e["category"]: e["file"] for e in cat_entries},
             "by_category_slug": {e["slug"]: e["file"] for e in cat_entries},
         },
         "files": files,
+        "parts_policy": {
+            "max_bytes": PART_MAX_BYTES,
+            "split_threshold_bytes": PART_SPLIT_THRESHOLD_BYTES,
+            "target_bytes": PART_TARGET_BYTES,
+            "parts_dir": f"{PARTS_DIR_NAME}/",
+            "naming": "feeds/parts/<feed-stem>-part-NN.json (NN = 01..total_parts)",
+            "part_keys": [
+                "schema_version", "version", "site_name", "site_url", "updated_at",
+                "part", "total_parts", "feed", "feed_file", "feed_url", "guides_count",
+                "count", "product_count", "locale_counts", "guides", "review_queue_top5",
+            ],
+            "how_to": (
+                "1,000,000바이트를 넘는 피드는 1MB 이하 조각으로 자동 분할됩니다. "
+                "feeds.catalog.parts[] 또는 files[].parts[] 에서 조각 파일 경로·바이트 크기·가이드 수를 확인하고 "
+                "part 1..total_parts 순서로 이어 읽으세요. parts 가 빈 배열이면 원본 파일이 이미 1,000,000바이트 이하입니다. "
+                "조각의 guides[] 는 전체 피드의 items[] 와 같은 항목 스키마입니다. "
+                "원본 파일(catalog.json·catalog-ko.json·catalog-en.json·cat-*.json)은 하위 호환을 위해 그대로 유지됩니다."
+            ),
+        },
+        "parts_total": len(all_parts),
+        "excluded_expired": excluded_expired,
+        "excluded_expired_note": (
+            "시즌 종료 안내 배너(data-season-status=\"expired\")가 붙은 가이드입니다. "
+            "HTML 페이지와 배너는 그대로 열람할 수 있지만 활성 피드·분할 조각·count·제품 수에서 제외했습니다."
+            if excluded_expired else None
+        ),
         "compatibility": (
             "catalog-ko.json·catalog-en.json·cat-*.json 은 catalog.json 과 같은 최상위 키(schema_version, site_name, "
             "site_url, updated_at, description, count, locale_counts, categories, items, review_queue_top5)를 가집니다. "
-            "기존 feeds/catalog.json 은 변경 없이 유지됩니다."
+            "기존 feeds/catalog.json 원본 파일은 삭제하지 않고 유지합니다. "
+            "1,000,000바이트를 넘는 피드는 feeds/parts/ 조각으로 나뉘어 조각은 version·part·total_parts·"
+            "guides_count·guides 키를 가집니다. excluded_expired[]·parts[] 는 이 index.json 에 기록합니다."
         ),
     }
     index_size = _write_feed_file(FEEDS_INDEX_PATH, index_doc)
-    return {"index_bytes": index_size, "files": files, "catalog_bytes": catalog_size}
+    return {
+        "index_bytes": index_size,
+        "files": files,
+        "catalog_bytes": catalog_size,
+        "index_doc": index_doc,
+        "parts_total": len(all_parts),
+        "catalog_parts": len(catalog_entry.get("parts") or []),
+    }
+
+
+# --------------------------------------------------------------------------
+# feeds/index.html · llms.txt 에 분할 피드 진입점(feeds/index.json)과 조각 사용 안내 반영
+# --------------------------------------------------------------------------
+FEEDS_INDEX_HTML_PATH = FEED_DIR / "index.html"
+SPLIT_MARK_START = "<!-- split-feeds:start -->"
+SPLIT_MARK_END = "<!-- split-feeds:end -->"
+
+LLMS_SPLIT_LINE_PREFIX = "- 경량 분할 피드(전체 피드와 같은 스키마):"
+LLMS_PARTS_LINE_PREFIX = "- 1MB 이하 자동 분할 조각:"
+LLMS_EXCLUDED_LINE_PREFIX = "- 시즌 종료 제외(활성 피드·분할 조각 미포함, HTML 열람 가능):"
+
+
+def _size_label(n):
+    if n is None:
+        return "-"
+    if n >= 1_000_000:
+        return f"약 {n / 1_000_000:.2f} MB ({n:,} bytes)"
+    return f"약 {n / 1024:.0f} KB ({n:,} bytes)"
+
+
+def render_split_feeds_html(index_doc):
+    """feeds/index.html 의 분할 피드 안내 블록(표·조각 링크·제외 목록)을 만듭니다."""
+    esc = html_lib.escape
+    cat = index_doc["feeds"]["catalog"]
+    rows_src = [("전체", cat)]
+    for e in index_doc.get("files", []):
+        rows_src.append((e.get("category") or ("한국어" if e.get("locale") == "ko" else "영문"), e))
+    rows = []
+    for label, e in rows_src:
+        parts = e.get("parts") or []
+        if parts:
+            part_links = " · ".join(
+                f'<a href="{esc(p["file"])}">{esc(Path(p["file"]).stem)}</a> '
+                f'({_size_label(p["bytes"])} · {p["guides_count"]}개)'
+                for p in parts
+            )
+            status = f"{len(parts)}개 조각"
+        else:
+            part_links = "분할 불필요(원본 1,000,000바이트 이하)"
+            status = "—"
+        rows.append(
+            f'              <tr><th scope="row"><a href="{esc(e["file"])}">{esc(e["file"])}</a></th>'
+            f'<td>{esc(_size_label(e.get("bytes")))}</td>'
+            f'<td>{e.get("count", 0)}페이지 · {e.get("product_count", 0)}제품</td>'
+            f'<td>{esc(status)}</td><td>{part_links}</td></tr>'
+        )
+    parts_total = index_doc.get("parts_total", 0)
+    excluded = index_doc.get("excluded_expired") or []
+    if excluded:
+        ex_items = "\n".join(
+            f'            <li><a href="../{esc(e["slug"])}.html">{esc(e.get("title") or e["slug"])}</a>'
+            f' — {esc(e.get("reason") or "")}'
+            + (f' <span class="tag tag--plain">시즌 종료 {esc(str(e.get("season_ends_at")))}</span>' if e.get("season_ends_at") else "")
+            + "</li>"
+            for e in excluded
+        )
+        excluded_block = (
+            "          <h4>활성 피드에서 제외된 만료 가이드 (excluded_expired)</h4>\n"
+            "          <p>시즌 종료 안내 배너(<code>data-season-status=\"expired\"</code>)가 붙은 가이드는 "
+            "HTML 페이지와 배너를 그대로 두고 활성 피드·분할 조각·규모 수치에서만 뺐습니다.</p>\n"
+            "          <ul class=\"notes\">\n" + ex_items + "\n          </ul>\n"
+        )
+    else:
+        excluded_block = ""
+    return (
+        "        <p>\n"
+        "          <strong>1MB 이하 자동 분할</strong> — 1,000,000바이트를 넘는 피드는 "
+        "<code>feeds/parts/&lt;피드&gt;-part-NN.json</code> 조각으로 자동 분할됩니다(조각당 1,000,000바이트 이하). "
+        "각 조각은 <code>schema_version</code>·<code>version</code>·<code>updated_at</code>·<code>part</code>·"
+        "<code>total_parts</code>·<code>guides_count</code>·<code>guides</code>를 담은 유효한 JSON이며, "
+        "어느 조각을 읽을지는 <code>index.json</code>의 <code>feeds.catalog.parts[]</code>·<code>files[].parts[]</code>"
+        "(경로·바이트 크기·가이드 수)로 확인합니다. 원본 파일은 그대로 유지됩니다.\n"
+        "        </p>\n"
+        "        <div class=\"table-wrap\">\n"
+        "          <table>\n"
+        f"            <caption>분할 피드 — 원본·1MB 이하 조각 {parts_total}개 (index.json parts[])</caption>\n"
+        "            <thead>\n"
+        "              <tr><th scope=\"col\">피드</th><th scope=\"col\">크기</th><th scope=\"col\">내용</th>"
+        "<th scope=\"col\">조각</th><th scope=\"col\">조각 파일 (크기 · 가이드 수)</th></tr>\n"
+        "            </thead>\n"
+        "            <tbody>\n"
+        + "\n".join(rows) + "\n"
+        "            </tbody>\n"
+        "          </table>\n"
+        "        </div>\n"
+        + excluded_block
+    )
+
+
+def sync_feeds_index_html(index_doc):
+    """feeds/index.html 의 <!-- split-feeds:start --> … <!-- split-feeds:end --> 블록을 다시 씁니다."""
+    path = FEEDS_INDEX_HTML_PATH
+    if not path.exists():
+        return False
+    text = path.read_text(encoding="utf-8")
+    a = text.find(SPLIT_MARK_START)
+    b = text.find(SPLIT_MARK_END)
+    if a == -1 or b == -1 or b < a:
+        return False
+    block = SPLIT_MARK_START + "\n" + render_split_feeds_html(index_doc) + "\n        " + SPLIT_MARK_END
+    new_text = text[:a] + block + text[b + len(SPLIT_MARK_END):]
+    return _write_if_changed(path, new_text, text)
+
+
+def _replace_or_insert_line(lines, prefix, new_line, insert_after=None, insert_before=None):
+    for i, line in enumerate(lines):
+        if line.startswith(prefix):
+            lines[i] = new_line
+            return i
+    idx = None
+    if insert_after:
+        for i, line in enumerate(lines):
+            if line.startswith(insert_after):
+                idx = i + 1
+                break
+    if idx is None and insert_before:
+        for i, line in enumerate(lines):
+            if line.startswith(insert_before):
+                idx = i
+                break
+    if idx is None:
+        idx = len(lines)
+    lines.insert(idx, new_line)
+    return idx
+
+
+def sync_llms_feed_guidance(index_doc):
+    """llms.txt 의 '## AI 에이전트용 데이터·API' 절에 분할 피드 진입점·1MB 조각 안내·제외 목록을 반영합니다."""
+    if not LLMS_PATH.exists():
+        return False
+    text = LLMS_PATH.read_text(encoding="utf-8")
+    lines = text.split("\n")
+    cat = index_doc["feeds"]["catalog"]
+    split_parts = []
+    if cat.get("parts"):
+        split_parts.append(f"catalog {len(cat['parts'])}개")
+    for e in index_doc.get("files", []):
+        if e.get("parts"):
+            split_parts.append(f"{e['id']} {len(e['parts'])}개")
+
+    split_line = (
+        f"{LLMS_SPLIT_LINE_PREFIX} https://a2alabs.dev/feeds/index.json "
+        "(메타·분할 파일 목록·1MB 이하 조각 parts[]·excluded_expired) · 한국어 https://a2alabs.dev/feeds/catalog-ko.json · "
+        "영문 https://a2alabs.dev/feeds/catalog-en.json · 카테고리별 https://a2alabs.dev/feeds/cat-<slug>.json "
+        "(home-appliances·travel-tickets·hotels·ai-tools·ai-tools-en·travel-tickets-en)"
+    )
+    _replace_or_insert_line(
+        lines, LLMS_SPLIT_LINE_PREFIX, split_line,
+        insert_before="## 카테고리별 비교 가이드",
+    )
+    parts_line = (
+        f"{LLMS_PARTS_LINE_PREFIX} 1,000,000바이트를 넘는 피드는 https://a2alabs.dev/feeds/parts/<피드>-part-NN.json "
+        "조각으로 자동 분할됩니다(조각당 ≤ 1,000,000바이트 · version·updated_at·part·total_parts·guides_count·guides). "
+        "조각 경로·바이트 크기·가이드 수는 https://a2alabs.dev/feeds/index.json 의 "
+        "feeds.catalog.parts[]·files[].parts[] 에서 확인하고 part 1..total_parts 순서로 읽으세요."
+        + (f" 현재 조각: {' · '.join(split_parts)}." if split_parts else "")
+    )
+    _replace_or_insert_line(lines, LLMS_PARTS_LINE_PREFIX, parts_line, insert_after=LLMS_SPLIT_LINE_PREFIX)
+
+    excluded = index_doc.get("excluded_expired") or []
+    if excluded:
+        desc = []
+        for e in excluded:
+            desc.append(
+                f"https://a2alabs.dev/{e['slug']}.html — {e.get('title') or e['slug']} — {e.get('reason') or ''}"
+            )
+        _replace_or_insert_line(
+            lines, LLMS_EXCLUDED_LINE_PREFIX,
+            f"{LLMS_EXCLUDED_LINE_PREFIX} " + " / ".join(desc),
+            insert_after=LLMS_PARTS_LINE_PREFIX,
+        )
+        for slug in {e["slug"] for e in excluded}:
+            url_prefix = f"- https://a2alabs.dev/{slug}.html — "
+            for k, line in enumerate(lines):
+                if line.startswith(url_prefix) and "시즌 종료" not in line:
+                    lines[k] = line.rstrip() + " · 시즌 종료 — 활성 피드 제외(HTML 열람 가능)"
+    else:
+        lines = [line for line in lines if not line.startswith(LLMS_EXCLUDED_LINE_PREFIX)]
+
+    new_text = "\n".join(lines)
+    return _write_if_changed(LLMS_PATH, new_text, text)
+
+
+def _reuse_previous_updated_at(catalog):
+    """내용이 직전 feeds/catalog.json 과 같으면(updated_at 제외) 기존 updated_at 을 그대로 씁니다.
+
+    같은 입력으로 build_catalog.py 를 다시 돌렸을 때 피드·조각·index.json·openapi.json 이
+    바이트 단위로 동일하게 나오도록(멱등성) 하기 위해서입니다.
+    내용이 달라졌을 때만 새 생성 시각으로 바뀝니다.
+    """
+    if not OUT_PATH.exists():
+        return False
+    try:
+        prev = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    if not isinstance(prev, dict) or not prev.get("updated_at"):
+        return False
+    cur_cmp = {k: v for k, v in catalog.items() if k not in ("updated_at", "excluded_expired")}
+    prev_cmp = {k: v for k, v in prev.items() if k != "updated_at"}
+    if cur_cmp == prev_cmp:
+        catalog["updated_at"] = prev["updated_at"]
+        return True
+    return False
 
 
 def main():
     catalog = build_catalog()
+    reused = _reuse_previous_updated_at(catalog)
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    # excluded_expired 는 빌드 내부용(통계·index.json·llms.txt 용)이라 활성 피드 파일에는 쓰지 않습니다.
+    catalog_out = {k: v for k, v in catalog.items() if k != "excluded_expired"}
     OUT_PATH.write_text(
-        json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(catalog_out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     product_total = sum(item["product_count"] for item in catalog["items"])
     print(
         f"wrote {OUT_PATH.relative_to(ROOT)} — pages={catalog['count']}, "
-        f"products={product_total}, categories={len(catalog['categories'])}"
+        f"products={product_total}, categories={len(catalog['categories'])}, "
+        f"updated_at={catalog['updated_at']}" + (" (unchanged — reused)" if reused else "")
     )
     for c in catalog["categories"]:
         print(f"  - {c['name']}: {c['count']}")
@@ -5639,8 +6151,9 @@ def main():
     )
     split = build_split_feeds(catalog)
     print(
-        f"wrote feeds/index.json — bytes={split['index_bytes']}, split_files={len(split['files'])} "
-        f"(catalog.json bytes={split['catalog_bytes']})"
+        f"wrote feeds/index.json — bytes={split['index_bytes']}, split_files={len(split['files'])}, "
+        f"parts={split['parts_total']} (catalog {split['catalog_parts']}), "
+        f"catalog.json bytes={split['catalog_bytes']}"
     )
     en_index = build_en_index(catalog)
     if en_index:
@@ -5663,9 +6176,14 @@ def main():
     print(
         f"synced site stats — guides={stats['total_guides']} (ko {stats['ko_guides']} / en {stats['en_guides']}), "
         f"products={stats['total_products']} (ko {stats['ko_products']} / en {stats['en_products']}), "
+        f"excluded_expired={stats.get('excluded_expired_count', 0)}, "
         f"as_of={stats['latest_iso']} — files_changed={len(stats_changed)}"
         + (f" [{', '.join(stats_changed)}]" if stats_changed else "")
     )
+    if sync_feeds_index_html(split["index_doc"]):
+        print("synced feeds/index.html — split feeds / parts / excluded_expired")
+    if sync_llms_feed_guidance(split["index_doc"]):
+        print("synced llms.txt — feeds/index.json parts guidance / excluded_expired")
 
 
 if __name__ == "__main__":

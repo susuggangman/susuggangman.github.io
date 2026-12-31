@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "site_name": "A2A Labs 비교 가이드",
   "site_url": "https://a2alabs.dev/",
-  "updated_at": "2026-12-31T08:28:22+09:00",
-  "description": "A2A Labs 비교 가이드 분할 피드 안내입니다. 전체 카탈로그(feeds/catalog.json, 561개 페이지·1954개 제품)가 커져서, 같은 스키마를 유지한 채 언어별(catalog-ko.json·catalog-en.json)과 카테고리별(cat-<slug>.json)로 나눈 경량 피드를 함께 제공합니다. 분할 파일은 모든 필드를 그대로 담고 있으며, 전체 피드는 기존 그대로 유지됩니다.",
-  "count": 561,
-  "product_count": 1954,
+  "updated_at": "2026-12-31T12:16:53+09:00",
+  "description": "A2A Labs 비교 가이드 분할 피드 안내입니다. 활성 카탈로그(feeds/catalog.json, 560개 페이지·1950개 제품)가 커져서, 같은 스키마를 유지한 채 언어별(catalog-ko.json·catalog-en.json)과 카테고리별(cat-<slug>.json)로 나눈 경량 피드를 함께 제공합니다. 1,000,000바이트(약 1MB)를 넘는 피드는 feeds/parts/<피드>-part-NN.json 조각(각 ≤ 1,000,000바이트)으로 자동 분할되며, 각 피드의 parts[] 에 조각 경로·바이트 크기·가이드 수를 기록했습니다. 원본 전체 피드는 하위 호환을 위해 그대로 유지됩니다. 시즌 종료 안내 배너가 붙어 활성 피드에서 제외한 페이지 1건은 excluded_expired 에 기록했습니다.",
+  "count": 560,
+  "product_count": 1950,
   "locale_counts": {
-    "ko": 374,
+    "ko": 373,
     "en": 187
   },
   "categories": [
@@ -22,7 +22,7 @@
       "id": "여행·티켓·투어",
       "name": "여행·티켓·투어",
       "locale": "ko",
-      "count": 55,
+      "count": 54,
       "description": "마이리얼트립·클룩·트립닷컴·KKday 4사 가격·후기·포함 조건으로 비교하는 입장권·패스·버스투어·온천"
     },
     {
@@ -56,11 +56,115 @@
   ],
   "feeds": {
     "catalog": {
+      "id": "catalog",
+      "type": "all",
       "file": "catalog.json",
       "url": "https://a2alabs.dev/feeds/catalog.json",
-      "count": 561,
-      "product_count": 1954,
-      "bytes": 7105213
+      "count": 560,
+      "product_count": 1950,
+      "bytes": 7089473,
+      "needs_split": true,
+      "parts": [
+        {
+          "part": 1,
+          "total_parts": 9,
+          "file": "parts/catalog-part-01.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-part-01.json",
+          "bytes": 839391,
+          "guides_count": 83,
+          "product_count": 331,
+          "first_id": "adjustable-dumbbell",
+          "last_id": "office-chair-ergonomic"
+        },
+        {
+          "part": 2,
+          "total_parts": 9,
+          "file": "parts/catalog-part-02.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-part-02.json",
+          "bytes": 842001,
+          "guides_count": 67,
+          "product_count": 266,
+          "first_id": "parents-massager-massage-gun-lunar-gift",
+          "last_id": "hong-kong-esim-7-days"
+        },
+        {
+          "part": 3,
+          "total_parts": 9,
+          "file": "parts/catalog-part-03.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-part-03.json",
+          "bytes": 846800,
+          "guides_count": 46,
+          "product_count": 180,
+          "first_id": "hongkong-macau-tickets",
+          "last_id": "fukuoka-hakata-tenjin-hotels"
+        },
+        {
+          "part": 4,
+          "total_parts": 9,
+          "file": "parts/catalog-part-04.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-part-04.json",
+          "bytes": 847577,
+          "guides_count": 58,
+          "product_count": 203,
+          "first_id": "gangneung-sokcho-hotels",
+          "last_id": "calendly-vs-cal-com-vs-savvycal"
+        },
+        {
+          "part": 5,
+          "total_parts": 9,
+          "file": "parts/catalog-part-05.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-part-05.json",
+          "bytes": 842525,
+          "guides_count": 82,
+          "product_count": 256,
+          "first_id": "calm-vs-headspace-vs-balance-pricing",
+          "last_id": "schlage-encode-plus-vs-yale-assure-lock-2-vs-aqara-smart-lock"
+        },
+        {
+          "part": 6,
+          "total_parts": 9,
+          "file": "parts/catalog-part-06.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-part-06.json",
+          "bytes": 831878,
+          "guides_count": 71,
+          "product_count": 222,
+          "first_id": "scispace-vs-elicit-vs-consensus",
+          "last_id": "en-bangkok-tours-tickets"
+        },
+        {
+          "part": 7,
+          "total_parts": 9,
+          "file": "parts/catalog-part-07.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-part-07.json",
+          "bytes": 844289,
+          "guides_count": 64,
+          "product_count": 208,
+          "first_id": "en-barcelona-tours-tickets",
+          "last_id": "en-linear-vs-jira-vs-shortcut"
+        },
+        {
+          "part": 8,
+          "total_parts": 9,
+          "file": "parts/catalog-part-08.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-part-08.json",
+          "bytes": 844907,
+          "guides_count": 62,
+          "product_count": 198,
+          "first_id": "en-linkedin-premium-vs-coursera-plus-vs-masterclass",
+          "last_id": "en-svix-vs-hookdeck-vs-convoy"
+        },
+        {
+          "part": 9,
+          "total_parts": 9,
+          "file": "parts/catalog-part-09.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-part-09.json",
+          "bytes": 354287,
+          "guides_count": 27,
+          "product_count": 86,
+          "first_id": "en-sydney-tours-tickets",
+          "last_id": "en-zerobounce-vs-neverbounce-vs-millionverifier"
+        }
+      ]
     },
     "by_locale": {
       "ko": "catalog-ko.json",
@@ -90,9 +194,78 @@
       "locale": "ko",
       "file": "catalog-ko.json",
       "url": "https://a2alabs.dev/feeds/catalog-ko.json",
-      "count": 374,
-      "product_count": 1351,
-      "bytes": 4616970
+      "count": 373,
+      "product_count": 1347,
+      "bytes": 4601675,
+      "needs_split": true,
+      "parts": [
+        {
+          "part": 1,
+          "total_parts": 6,
+          "file": "parts/catalog-ko-part-01.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-ko-part-01.json",
+          "bytes": 839424,
+          "guides_count": 83,
+          "product_count": 331,
+          "first_id": "adjustable-dumbbell",
+          "last_id": "office-chair-ergonomic"
+        },
+        {
+          "part": 2,
+          "total_parts": 6,
+          "file": "parts/catalog-ko-part-02.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-ko-part-02.json",
+          "bytes": 842034,
+          "guides_count": 67,
+          "product_count": 266,
+          "first_id": "parents-massager-massage-gun-lunar-gift",
+          "last_id": "hong-kong-esim-7-days"
+        },
+        {
+          "part": 3,
+          "total_parts": 6,
+          "file": "parts/catalog-ko-part-03.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-ko-part-03.json",
+          "bytes": 846833,
+          "guides_count": 46,
+          "product_count": 180,
+          "first_id": "hongkong-macau-tickets",
+          "last_id": "fukuoka-hakata-tenjin-hotels"
+        },
+        {
+          "part": 4,
+          "total_parts": 6,
+          "file": "parts/catalog-ko-part-04.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-ko-part-04.json",
+          "bytes": 847610,
+          "guides_count": 58,
+          "product_count": 203,
+          "first_id": "gangneung-sokcho-hotels",
+          "last_id": "calendly-vs-cal-com-vs-savvycal"
+        },
+        {
+          "part": 5,
+          "total_parts": 6,
+          "file": "parts/catalog-ko-part-05.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-ko-part-05.json",
+          "bytes": 842558,
+          "guides_count": 82,
+          "product_count": 256,
+          "first_id": "calm-vs-headspace-vs-balance-pricing",
+          "last_id": "schlage-encode-plus-vs-yale-assure-lock-2-vs-aqara-smart-lock"
+        },
+        {
+          "part": 6,
+          "total_parts": 6,
+          "file": "parts/catalog-ko-part-06.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-ko-part-06.json",
+          "bytes": 386400,
+          "guides_count": 37,
+          "product_count": 111,
+          "first_id": "scispace-vs-elicit-vs-consensus",
+          "last_id": "zerobounce-vs-neverbounce-vs-millionverifier"
+        }
+      ]
     },
     {
       "id": "catalog-en",
@@ -102,7 +275,43 @@
       "url": "https://a2alabs.dev/feeds/catalog-en.json",
       "count": 187,
       "product_count": 603,
-      "bytes": 2488559
+      "bytes": 2487872,
+      "needs_split": true,
+      "parts": [
+        {
+          "part": 1,
+          "total_parts": 3,
+          "file": "parts/catalog-en-part-01.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-en-part-01.json",
+          "bytes": 839108,
+          "guides_count": 64,
+          "product_count": 206,
+          "first_id": "en-acrobat-vs-foxit-pdf-editor-vs-smallpdf-pricing",
+          "last_id": "en-doppler-vs-infisical-vs-hcp-vault"
+        },
+        {
+          "part": 2,
+          "total_parts": 3,
+          "file": "parts/catalog-en-part-02.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-en-part-02.json",
+          "bytes": 833912,
+          "guides_count": 62,
+          "product_count": 204,
+          "first_id": "en-dubai-tours-tickets",
+          "last_id": "en-pagerduty-vs-incident-io-vs-rootly"
+        },
+        {
+          "part": 3,
+          "total_parts": 3,
+          "file": "parts/catalog-en-part-03.json",
+          "url": "https://a2alabs.dev/feeds/parts/catalog-en-part-03.json",
+          "bytes": 816060,
+          "guides_count": 61,
+          "product_count": 193,
+          "first_id": "en-paris-tours-tickets",
+          "last_id": "en-zerobounce-vs-neverbounce-vs-millionverifier"
+        }
+      ]
     },
     {
       "id": "cat-home-appliances",
@@ -114,7 +323,32 @@
       "url": "https://a2alabs.dev/feeds/cat-home-appliances.json",
       "count": 133,
       "product_count": 531,
-      "bytes": 1351733
+      "bytes": 1351733,
+      "needs_split": true,
+      "parts": [
+        {
+          "part": 1,
+          "total_parts": 2,
+          "file": "parts/cat-home-appliances-part-01.json",
+          "url": "https://a2alabs.dev/feeds/parts/cat-home-appliances-part-01.json",
+          "bytes": 839523,
+          "guides_count": 83,
+          "product_count": 331,
+          "first_id": "adjustable-dumbbell",
+          "last_id": "office-chair-ergonomic"
+        },
+        {
+          "part": 2,
+          "total_parts": 2,
+          "file": "parts/cat-home-appliances-part-02.json",
+          "url": "https://a2alabs.dev/feeds/parts/cat-home-appliances-part-02.json",
+          "bytes": 513241,
+          "guides_count": 50,
+          "product_count": 200,
+          "first_id": "parents-massager-massage-gun-lunar-gift",
+          "last_id": "yoga-mat-comparison"
+        }
+      ]
     },
     {
       "id": "cat-travel-tickets",
@@ -124,9 +358,11 @@
       "locale": "ko",
       "file": "cat-travel-tickets.json",
       "url": "https://a2alabs.dev/feeds/cat-travel-tickets.json",
-      "count": 55,
-      "product_count": 214,
-      "bytes": 996450
+      "count": 54,
+      "product_count": 210,
+      "bytes": 981881,
+      "needs_split": false,
+      "parts": []
     },
     {
       "id": "cat-hotels",
@@ -138,7 +374,9 @@
       "url": "https://a2alabs.dev/feeds/cat-hotels.json",
       "count": 32,
       "product_count": 128,
-      "bytes": 680505
+      "bytes": 680505,
+      "needs_split": false,
+      "parts": []
     },
     {
       "id": "cat-ai-tools",
@@ -150,7 +388,32 @@
       "url": "https://a2alabs.dev/feeds/cat-ai-tools.json",
       "count": 154,
       "product_count": 478,
-      "bytes": 1589801
+      "bytes": 1589075,
+      "needs_split": true,
+      "parts": [
+        {
+          "part": 1,
+          "total_parts": 2,
+          "file": "parts/cat-ai-tools-part-01.json",
+          "url": "https://a2alabs.dev/feeds/parts/cat-ai-tools-part-01.json",
+          "bytes": 848026,
+          "guides_count": 83,
+          "product_count": 261,
+          "first_id": "acrobat-vs-foxit-pdf-editor-vs-smallpdf-pricing",
+          "last_id": "linkedin-premium-vs-coursera-plus-vs-masterclass"
+        },
+        {
+          "part": 2,
+          "total_parts": 2,
+          "file": "parts/cat-ai-tools-part-02.json",
+          "url": "https://a2alabs.dev/feeds/parts/cat-ai-tools-part-02.json",
+          "bytes": 742007,
+          "guides_count": 71,
+          "product_count": 217,
+          "first_id": "logitech-mx-vs-keychron-vs-razer-pro-pricing",
+          "last_id": "zerobounce-vs-neverbounce-vs-millionverifier"
+        }
+      ]
     },
     {
       "id": "cat-ai-tools-en",
@@ -162,7 +425,43 @@
       "url": "https://a2alabs.dev/feeds/cat-ai-tools-en.json",
       "count": 154,
       "product_count": 478,
-      "bytes": 1866007
+      "bytes": 1865338,
+      "needs_split": true,
+      "parts": [
+        {
+          "part": 1,
+          "total_parts": 3,
+          "file": "parts/cat-ai-tools-en-part-01.json",
+          "url": "https://a2alabs.dev/feeds/parts/cat-ai-tools-en-part-01.json",
+          "bytes": 845227,
+          "guides_count": 70,
+          "product_count": 220,
+          "first_id": "en-acrobat-vs-foxit-pdf-editor-vs-smallpdf-pricing",
+          "last_id": "en-gopro-hero13-black-vs-insta360-x6-vs-dji-osmo-pocket-3"
+        },
+        {
+          "part": 2,
+          "total_parts": 3,
+          "file": "parts/cat-ai-tools-en-part-02.json",
+          "url": "https://a2alabs.dev/feeds/parts/cat-ai-tools-en-part-02.json",
+          "bytes": 839598,
+          "guides_count": 69,
+          "product_count": 213,
+          "first_id": "en-hcaptcha-vs-turnstile-vs-recaptcha",
+          "last_id": "en-transactional-email-api-pricing"
+        },
+        {
+          "part": 3,
+          "total_parts": 3,
+          "file": "parts/cat-ai-tools-en-part-03.json",
+          "url": "https://a2alabs.dev/feeds/parts/cat-ai-tools-en-part-03.json",
+          "bytes": 182290,
+          "guides_count": 15,
+          "product_count": 45,
+          "first_id": "en-turbotax-vs-hr-block-vs-freetaxusa-pricing",
+          "last_id": "en-zerobounce-vs-neverbounce-vs-millionverifier"
+        }
+      ]
     },
     {
       "id": "cat-travel-tickets-en",
@@ -174,8 +473,57 @@
       "url": "https://a2alabs.dev/feeds/cat-travel-tickets-en.json",
       "count": 33,
       "product_count": 125,
-      "bytes": 623064
+      "bytes": 623046,
+      "needs_split": false,
+      "parts": []
     }
   ],
-  "compatibility": "catalog-ko.json·catalog-en.json·cat-*.json 은 catalog.json 과 같은 최상위 키(schema_version, site_name, site_url, updated_at, description, count, locale_counts, categories, items, review_queue_top5)를 가집니다. 기존 feeds/catalog.json 은 변경 없이 유지됩니다."
+  "parts_policy": {
+    "max_bytes": 1000000,
+    "split_threshold_bytes": 1000000,
+    "target_bytes": 850000,
+    "parts_dir": "parts/",
+    "naming": "feeds/parts/<feed-stem>-part-NN.json (NN = 01..total_parts)",
+    "part_keys": [
+      "schema_version",
+      "version",
+      "site_name",
+      "site_url",
+      "updated_at",
+      "part",
+      "total_parts",
+      "feed",
+      "feed_file",
+      "feed_url",
+      "guides_count",
+      "count",
+      "product_count",
+      "locale_counts",
+      "guides",
+      "review_queue_top5"
+    ],
+    "how_to": "1,000,000바이트를 넘는 피드는 1MB 이하 조각으로 자동 분할됩니다. feeds.catalog.parts[] 또는 files[].parts[] 에서 조각 파일 경로·바이트 크기·가이드 수를 확인하고 part 1..total_parts 순서로 이어 읽으세요. parts 가 빈 배열이면 원본 파일이 이미 1,000,000바이트 이하입니다. 조각의 guides[] 는 전체 피드의 items[] 와 같은 항목 스키마입니다. 원본 파일(catalog.json·catalog-ko.json·catalog-en.json·cat-*.json)은 하위 호환을 위해 그대로 유지됩니다."
+  },
+  "parts_total": 25,
+  "excluded_expired": [
+    {
+      "slug": "lotteworld-everland-christmas",
+      "id": "lotteworld-everland-christmas",
+      "url": "https://a2alabs.dev/lotteworld-everland-christmas.html",
+      "html_url": "https://a2alabs.dev/lotteworld-everland-christmas.html",
+      "title": "2026 크리스마스 롯데월드·에버랜드 종일권·셔틀 4종 실속 비교",
+      "locale": "ko",
+      "category": "여행·티켓·투어",
+      "page_updated_at": "2026-12-20T11:00:00+09:00",
+      "product_count": 4,
+      "banner_status": "expired",
+      "season_ends_at": "2026-12-25",
+      "season_status": "expired",
+      "season_note": "2026 크리스마스 시즌(2026-12-25) 경과 — 페이지 상단에 시즌 종료 안내를 표기함. 조사 기준일 2026-12-20, 페이지 본문의 가격·일정은 시즌 종료 후 달라질 수 있음.",
+      "reason": "시즌 종료 안내 배너(data-season-status=\"expired\") 부착 · 시즌 종료일 2026-12-25 — HTML 페이지와 배너는 유지하되 활성 피드·분할 조각·규모 수치에서 제외",
+      "banner_text": "시즌 종료 안내: 이 가이드의 2026 크리스마스 시즌은 2026년 12월 25일 날짜로 종료되었습니다(2026-12-30 기준). 아래 가격·퍼레이드 일정·운영시간은 2026년 12월 20일 조사 시점 기준이므로 시즌 종료 후 달라질 수 있습니다. 롯데월드 AFTER4(유효 12/2~2027-01-10)와 에버랜드 종일이용권(유효 12/1~2027-01-31)은 안내된 유효기간 안에서 사용할 수 있으나, 결제 전 각 상품 페이지에서 당일 가격·운영 여부를 다시 확인하세요."
+    }
+  ],
+  "excluded_expired_note": "시즌 종료 안내 배너(data-season-status=\"expired\")가 붙은 가이드입니다. HTML 페이지와 배너는 그대로 열람할 수 있지만 활성 피드·분할 조각·count·제품 수에서 제외했습니다.",
+  "compatibility": "catalog-ko.json·catalog-en.json·cat-*.json 은 catalog.json 과 같은 최상위 키(schema_version, site_name, site_url, updated_at, description, count, locale_counts, categories, items, review_queue_top5)를 가집니다. 기존 feeds/catalog.json 원본 파일은 삭제하지 않고 유지합니다. 1,000,000바이트를 넘는 피드는 feeds/parts/ 조각으로 나뉘어 조각은 version·part·total_parts·guides_count·guides 키를 가집니다. excluded_expired[]·parts[] 는 이 index.json 에 기록합니다."
 }

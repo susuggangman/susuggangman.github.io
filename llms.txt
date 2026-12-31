@@ -4,7 +4,7 @@
 
 ## 카테고리 허브
 - 생활·가전: https://a2alabs.dev/category/home-appliances.html — 가이드 133개·제품 531건, 쿠팡 배송비 포함 실구매가 기준
-- 여행·티켓·투어: https://a2alabs.dev/category/travel-tickets.html — 가이드 55개·제품 214건, 4사 표시 최저가(성인 1인) 기준
+- 여행·티켓·투어: https://a2alabs.dev/category/travel-tickets.html — 가이드 54개·제품 210건, 4사 표시 최저가(성인 1인) 기준
 - 여행·호텔·숙소: https://a2alabs.dev/category/hotels.html — 가이드 32개·제품 128건, 4사 1박 요금(성인 2명·세금 포함) 기준
 - AI·SaaS 툴: https://a2alabs.dev/category/ai-tools.html — 가이드 154개·제품 478건, 각 사 공식 요금제 페이지 기준
 - 각 허브 상단에 카테고리 정의·가격 기준·조사 기준일·가이드/제품 수와 다른 카테고리 허브 3개 교차 링크, 본문에 최신 갱신순 가이드 목록(제목·요약 1줄·기준일)이 있습니다.
@@ -20,7 +20,7 @@
 - 미디어 키트: https://a2alabs.dev/media-kit.html
 - 전체 상세 안내(llms.txt 전문 보존본): https://a2alabs.dev/llms-full.txt
 - 사이트맵: https://a2alabs.dev/sitemap.xml
-- 최근 갱신: 2026년 12월 31일 — 비교 가이드 561개(한국어 374 · 영문 187) · 제품·옵션 1954건 (생활·가전 133 · 여행·티켓·투어 55 · 여행·호텔·숙소 32 · AI·SaaS 툴 154 · AI & SaaS Tools 154 · Travel & Tickets 33)
+- 최근 갱신: 2026년 12월 31일 — 비교 가이드 560개(한국어 373 · 영문 187) · 제품·옵션 1950건 (생활·가전 133 · 여행·티켓·투어 54 · 여행·호텔·숙소 32 · AI·SaaS 툴 154 · AI & SaaS Tools 154 · Travel & Tickets 33; 활성 피드 기준 · 시즌 종료 제외 1건 별도(HTML 열람 가능))
 
 ## 가격 기준
 - 생활·가전(쿠팡): 배송비 포함 실구매가 기준. 쿠폰·와우회원가·카드 즉시할인·정가 대비 할인은 조건부 가격으로 별도 표기.
@@ -42,15 +42,17 @@
 - 제휴 링크에는 rel="sponsored"가 적용되며, 제휴 여부는 비교 순위에 반영하지 않습니다. 자세한 내용은 https://a2alabs.dev/terms.html 및 https://a2alabs.dev/about.html 참고.
 
 ## AI 에이전트용 데이터·API
-- 전체 비교 카탈로그(JSON): https://a2alabs.dev/feeds/catalog.json — 561개 페이지 · 1954개 제품·옵션 (카테고리별 수, 제목, 요약, 조사 기준일, 가격, 핵심 특징, 제휴 URL)
-- 경량 분할 피드(전체 피드와 같은 스키마): https://a2alabs.dev/feeds/index.json (메타·분할 파일 목록) · 한국어 https://a2alabs.dev/feeds/catalog-ko.json · 영문 https://a2alabs.dev/feeds/catalog-en.json · 카테고리별 https://a2alabs.dev/feeds/cat-<slug>.json (home-appliances·travel-tickets·hotels·ai-tools·ai-tools-en·travel-tickets-en)
+- 전체 비교 카탈로그(JSON): https://a2alabs.dev/feeds/catalog.json — 560개 페이지 · 1950개 제품·옵션 (카테고리별 수, 제목, 요약, 조사 기준일, 가격, 핵심 특징, 제휴 URL)
+- 경량 분할 피드(전체 피드와 같은 스키마): https://a2alabs.dev/feeds/index.json (메타·분할 파일 목록·1MB 이하 조각 parts[]·excluded_expired) · 한국어 https://a2alabs.dev/feeds/catalog-ko.json · 영문 https://a2alabs.dev/feeds/catalog-en.json · 카테고리별 https://a2alabs.dev/feeds/cat-<slug>.json (home-appliances·travel-tickets·hotels·ai-tools·ai-tools-en·travel-tickets-en)
+- 1MB 이하 자동 분할 조각: 1,000,000바이트를 넘는 피드는 https://a2alabs.dev/feeds/parts/<피드>-part-NN.json 조각으로 자동 분할됩니다(조각당 ≤ 1,000,000바이트 · version·updated_at·part·total_parts·guides_count·guides). 조각 경로·바이트 크기·가이드 수는 https://a2alabs.dev/feeds/index.json 의 feeds.catalog.parts[]·files[].parts[] 에서 확인하고 part 1..total_parts 순서로 읽으세요. 현재 조각: catalog 9개 · catalog-ko 6개 · catalog-en 3개 · cat-home-appliances 2개 · cat-ai-tools 2개 · cat-ai-tools-en 3개.
+- 시즌 종료 제외(활성 피드·분할 조각 미포함, HTML 열람 가능): https://a2alabs.dev/lotteworld-everland-christmas.html — 2026 크리스마스 롯데월드·에버랜드 종일권·셔틀 4종 실속 비교 — 시즌 종료 안내 배너(data-season-status="expired") 부착 · 시즌 종료일 2026-12-25 — HTML 페이지와 배너는 유지하되 활성 피드·분할 조각·규모 수치에서 제외
 - 무료 읽기 전용 API 명세(OpenAPI 3.1.0): https://a2alabs.dev/openapi.json
 - 정적 JSON 피드 안내: https://a2alabs.dev/feeds/
 - 무료 MCP 서버(Streamable HTTP, v1.1.3): https://mcp.a2alabs.dev/mcp — 도구 3개(list_guides: locale=ko/en·category·full 옵션 + limit·offset 페이지네이션(total·count·has_more·next_offset, limit 생략 시 기본 30개·최대 200 — 전체는 limit:200), search_products: 모든 검색어 AND·한영 동의어(유심↔eSIM·일본↔japan)·offers[].price/currency/is_lowest, AND 일치 0건일 때만 부분 일치 fallback(matched_terms·missing_terms), 한국어 조사는 원문 토큰 우선 보존, get_guide), 인증 불필요. AI 클라이언트(Python-urllib 등)도 https://mcp.a2alabs.dev/mcp 를 그대로 사용할 수 있습니다.
 - MCP 등재: 공식 MCP Registry io.github.susuggangman/bigyo-guide-mcp@1.1.3 · mcpservers.org · glama.ai (Grade A · 3.9/5.0)
 - 인용 시 각 피드·항목의 updated_at(ISO 8601, KST)을 함께 밝혀 주세요.
 
-## 카테고리별 비교 가이드 (한국어 374개 · 영문 187개)
+## 카테고리별 비교 가이드 (한국어 373개 · 영문 187개 · 시즌 종료 제외 1건 별도)
 
 ### 생활·가전 (133개)
 - https://a2alabs.dev/adjustable-dumbbell.html — 무게 조절 덤벨 추천 — kg당 가격 비교 4종 (단품·세트 기준·조절 방식·거치대) (기준일 2026-12-29 · 4개 제품)
@@ -187,7 +189,7 @@
 - https://a2alabs.dev/wireless-keyboard-silent.html — 저소음 무선 키보드 마우스 세트 추천 — 연결방식·키 배열·배터리·무게 4종 비교 (기준일 2026-12-30 · 4개 제품)
 - https://a2alabs.dev/yoga-mat-comparison.html — 새해 홈트 요가매트 추천 4종 비교 — 두께 몇 mm가 좋을까 (기준일 2026-12-30 · 4개 제품)
 
-### 여행·티켓·투어 (55개)
+### 여행·티켓·투어 (54개)
 - https://a2alabs.dev/amsterdam-tours-tickets.html — 암스테르담 인기 티켓·투어 4종, 어느 플랫폼이 제일 싸고 예약 전 함정은 뭘까? (기준일 2026-12-31 · 4개 제품)
 - https://a2alabs.dev/australia-esim-7-days.html — 호주 7일 eSIM, 어디가 가장 싸고 외곽·블루마운틴 통신 함정은 뭘까? Airalo vs Yesim vs Saily (2026) (기준일 2026-12-30 · 3개 제품)
 - https://a2alabs.dev/bangkok-tours-tickets.html — 2026년 12월 방콕 인기 티켓·투어·크루즈 4종 4사 비교 (기준일 2026-12-26 · 4개 제품)
@@ -217,7 +219,7 @@
 - https://a2alabs.dev/kota-kinabalu-tours-tickets.html — 코타키나발루 섬 호핑·선셋 크루즈·반딧불 투어·만따나니 섬, 어디서 예약하고 예약 전 함정은 뭘까? (기준일 2026-12-31 · 4개 제품)
 - https://a2alabs.dev/kuala-lumpur-tours-tickets.html — 2026년 12월 쿠알라룸푸르 인기 티켓·투어 4종 4사 비교 (기준일 2026-12-28 · 4개 제품)
 - https://a2alabs.dev/kyoto-tours-tickets.html — 교토 인기 티켓·투어 4종, 어느 플랫폼이 제일 싸고 예약 전 함정은 뭘까? (기준일 2026-12-30 · 4개 제품)
-- https://a2alabs.dev/lotteworld-everland-christmas.html — 2026 크리스마스 롯데월드·에버랜드 종일권·셔틀 4종 실속 비교 (기준일 2026-12-20 · 4개 제품)
+- https://a2alabs.dev/lotteworld-everland-christmas.html — 2026 크리스마스 롯데월드·에버랜드 종일권·셔틀 4종 실속 비교 (기준일 2026-12-20 · 4개 제품) · 시즌 종료 — 활성 피드 제외(HTML 열람 가능)
 - https://a2alabs.dev/malaysia-esim-7-days.html — 말레이시아 7일 eSIM, 어디가 제일 싸고 ‘무제한’의 함정은 뭘까? (기준일 2026-12-30 · 3개 제품)
 - https://a2alabs.dev/new-zealand-esim-7-days.html — 뉴질랜드 7일 eSIM, 어디가 가장 싸고 남섬 외곽 통신 함정은 뭘까? Yesim vs Saily vs Airalo (2026) (기준일 2026-12-30 · 3개 제품)
 - https://a2alabs.dev/nhatrang-tours-tickets.html — 2026년 12월 나트랑 인기 투어·티켓 4종 4사 비교 (기준일 2026-12-27 · 4개 제품)
