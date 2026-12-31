@@ -63,17 +63,19 @@ LARGE_CHANGE_PCT = 10.0    # 이 비율을 넘는 가격 변동은 자동 반영
 COUPANG_HOST = "https://api-gateway.coupang.com"
 COUPANG_SEARCH_PATH = "/v2/providers/affiliate_open_api/apis/openapi/products/search"
 COUPANG_KEYWORDS = ("COUPANG_PARTNERS_ACCESS_KEY", "COUPANG_PARTNERS_SECRET_KEY")
-COUPANG_WORKERS = 3
-COUPANG_DELAY_S = 0.22       # 워커당 호출 간격 — 하루 555건이면 약 40~60초
+COUPANG_WORKERS = 2
+COUPANG_DELAY_S = 0.8        # 워커당 호출 간격 — 검색 API 호출 한도를 지키려고 느리게(하루 예산만큼만)
+COUPANG_DAILY_BUDGET = 60     # 하루에 실제로 확인할 쿠팡 오퍼 수(하루 1회씩 돌려 모든 오퍼를 며칠에 걸쳐 확인)
+COUPANG_MAX_KEYWORDS = 2      # 오퍼 1건당 검색어 시도 횟수 상한(호출 수 절약)
 COUPANG_TIMEOUT_S = 20
 COUPANG_MATCH_THRESHOLD = 70  # 이름 유사도 점수(0~100)가 이 이상일 때만 같은 상품으로 인정
 COUPANG_SEARCH_LIMIT = 10
 
 STATUS_VOCABULARY = {
-    "Verified": "오늘 쿠팡 파트너스 API(products/search)로 실제 확인했고 카탈로그 가격과 같음 (verified_at=오늘)",
-    "Updated": "오늘 실제 확인했고 가격이 달라짐 — 관측가를 history 에 기록만 하고 카탈로그는 수정하지 않음(±10% 초과는 needs_review)",
-    "Unconfirmed": "재확인 수단이 없는 플랫폼(네이버·여행사·AI/SaaS 공식가 등)이거나 오늘 미확인 — 조사 기준일에서 60일 이내",
-    "Stale": "재확인하지 못했고 조사 기준일(또는 마지막 verified_at)에서 60일 초과 경과 — 가격이 바뀌었을 수 있음",
+    "Verified": "쿠팡 파트너스 API(products/search)로 실제 확인한 가격이 카탈로그 가격과 같음 — verified_at 이 마지막 실제 확인일이며 60일 이내",
+    "Updated": "실제 확인한 가격이 카탈로그와 다름 — 관측가를 history 에 기록만 하고 카탈로그는 수정하지 않음(±10% 초과는 needs_review, verified_at 60일 이내)",
+    "Unconfirmed": "확인된 적이 없음(재확인 수단이 없는 네이버·여행사·AI/SaaS 공식가 등) 또는 기준일에서 60일 이내라 아직 신선함 — Verified 아님",
+    "Stale": "마지막 실제 확인(verified_at) 또는 조사 기준일에서 60일 초과 경과 — 가격이 바뀌었을 수 있음",
     "Unavailable": "가격 없음·접근 차단(링크 403 등)·링크 깨짐(404)으로 확인 불가",
 }
 
@@ -253,7 +255,11 @@ def _coupang_auth(creds: tuple[str, str], method: str, signed_path: str) -> str:
 
 
 def _coupang_search(creds: tuple[str, str], keyword: str, limit: int = COUPANG_SEARCH_LIMIT):
-    """products/search 1회 호출 → (http_status | None, productData 리스트, error 메시지)."""
+    """products/search 1회 호출 → (http_status | None, productData 리스트, error dict | None).
+
+    쿠팡 파트너스 API 는 호출 한도 초과도 HTTP 200 + body rCode(403) + rMessage 로 돌려줍니다.
+    (rCode 0 = 성공) rCode 가 0 이 아니면 한도 초과(quota)와 그 밖의 오류(error)로 나눕니다.
+    """
     query = urllib.parse.urlencode({"keyword": keyword, "limit": limit}, quote_via=urllib.parse.quote)
     signed = COUPANG_SEARCH_PATH + "?" + query
     req = urllib.request.Request(COUPANG_HOST + signed, method="GET")
@@ -261,13 +267,21 @@ def _coupang_search(creds: tuple[str, str], keyword: str, limit: int = COUPANG_S
     req.add_header("Content-Type", "application/json;charset=UTF-8")
     try:
         with urllib.request.urlopen(req, timeout=COUPANG_TIMEOUT_S) as res:
+            status = res.status
             data = json.loads(res.read().decode("utf-8"))
-            rows = ((data.get("data") or {}).get("productData")) or []
-            return res.status, rows, None
     except urllib.error.HTTPError as exc:
-        return exc.code, [], f"HTTP {exc.code}"
+        return exc.code, [], {"kind": "error", "message": f"HTTP {exc.code}"}
     except Exception as exc:  # noqa: BLE001 - 네트워크 오류는 결과로 기록
-        return None, [], f"{type(exc).__name__}: {exc}"
+        return None, [], {"kind": "error", "message": f"{type(exc).__name__}: {exc}"}
+    if not isinstance(data, dict):
+        return status, [], {"kind": "error", "message": "unexpected response"}
+    rcode = data.get("rCode")
+    message = str(data.get("rMessage") or "")
+    rows = ((data.get("data") or {}).get("productData")) or []
+    if str(rcode) != "0":
+        quota = any(k in message for k in ("사용 횟수", "한도", "초과", "제한"))
+        return status, [], {"kind": "quota" if quota else "error", "rcode": rcode, "message": message}
+    return status, rows, None
 
 
 def _norm_name(text) -> str:
@@ -384,20 +398,18 @@ def verify_coupang(meta_list: list[dict], *, max_lookups: int | None = None,
             return meta["key"], {"result": "error", "reason": "api_rate_limited", "price": None, "http": None}
         catalog_price = meta.get("price")
         last = {"result": "not_found", "price": None, "http": None}
-        for keyword in _keyword_variants(meta.get("product_name") or ""):
+        for keyword in _keyword_variants(meta.get("product_name") or "")[:COUPANG_MAX_KEYWORDS]:
             polite()
             http_status, rows, err = _coupang_search(creds, keyword)
-            if http_status == 429:
+            if http_status == 429 or (isinstance(err, dict) and err.get("kind") == "quota"):
+                # 호출 한도 초과 — 더 부르면 경고가 쌓이므로 즉시 멈추고, 남은 오퍼는 '확인 못 함'으로 둡니다.
                 stop.set()
                 return meta["key"], {"result": "error", "reason": "api_rate_limited", "price": None,
-                                     "http": 429, "keyword": keyword}
-            if http_status is None or http_status >= 500:
+                                     "http": http_status, "keyword": keyword,
+                                     "error": (err or {}).get("message")}
+            if err is not None or http_status is None or http_status != 200:
                 last = {"result": "error", "reason": "api_error", "price": None, "http": http_status,
-                        "keyword": keyword, "error": err}
-                continue
-            if http_status != 200:
-                last = {"result": "error", "reason": "api_error", "price": None, "http": http_status,
-                        "keyword": keyword, "error": err}
+                        "keyword": keyword, "error": (err or {}).get("message") if isinstance(err, dict) else str(err)}
                 continue
             verdict = match_coupang_product(meta.get("product_name") or "", catalog_price, rows)
             verdict["keyword"] = keyword
@@ -424,10 +436,12 @@ def verify_coupang(meta_list: list[dict], *, max_lookups: int | None = None,
         "not_found": stats.get("not_found", 0),
         "errors": stats.get("error", 0),
         "elapsed_s": elapsed,
-        "stop_reason": "http_429" if stop.is_set() else None,
+        "stop_reason": "api_rate_limited" if stop.is_set() else None,
         "note": (
             "쿠팡 파트너스 products/search 로 상품명을 검색해 같은 상품을 찾은 경우에만 가격을 대조했습니다. "
-            "검색 결과에서 찾지 못한 경우(not_found)는 품절·단종 가능성으로만 보고하고 상태를 Verified 로 올리지 않습니다."
+            "검색 결과에서 찾지 못한 경우(not_found)는 품절·단종 가능성으로만 보고하고 상태를 Verified 로 올리지 않습니다. "
+            "검색 API 호출 한도(시간당 사용 횟수 초과)에 걸리면 즉시 중단하고 남은 오퍼는 api_rate_limited(확인 못 함)로 둡니다. "
+            "호출 한도를 지키려고 하루 " + str(COUPANG_DAILY_BUDGET) + "개 오퍼만 돌려가며 확인합니다."
         ),
     }
     if log:
@@ -476,6 +490,8 @@ def _status_by_age(record: dict, today: dt.date, reason: str) -> tuple[str, str]
 
 def update(catalog: dict, moment: dt.datetime, *, links_state: dict | None = None,
            normalize_url=None, coupang: bool = True, coupang_max: int | None = None,
+           coupang_skip_reason: str = "coupang_api_skipped_no_credentials",
+           coupang_skip_summary: dict | None = None,
            history_path: Path = HISTORY_PATH, status_path: Path = STATUS_PATH,
            write: bool = True, log=print) -> dict:
     """가격 이력·상태를 갱신하고 요약을 돌려줍니다. write=False 이면 파일을 쓰지 않습니다."""
@@ -544,17 +560,41 @@ def update(catalog: dict, moment: dt.datetime, *, links_state: dict | None = Non
         }
 
     # ---- 쿠팡: 파트너스 API 로 실제 확인 ----
-    coupang_meta = [m for m in meta.values() if m["platform"] == "coupang" and m["price"] is not None]
-    if coupang:
+    # 검색 API 호출 한도(시간당 사용 횟수 초과)를 지키려고 하루 COUPANG_DAILY_BUDGET 건만 돌려가며 확인합니다.
+    # 시작 위치를 날짜로 정해 매일 다른 오퍼를 골라(로테이션) 며칠에 걸쳐 모든 오퍼를 확인합니다.
+    coupang_meta = sorted((m for m in meta.values() if m["platform"] == "coupang" and m["price"] is not None),
+                          key=lambda m: m["key"])
+    budget = COUPANG_DAILY_BUDGET if coupang_max is None else max(0, int(coupang_max))
+    if coupang and coupang_meta and budget > 0:
+        n = len(coupang_meta)
+        start = (today.toordinal() * budget) % n
+        selected = [coupang_meta[(start + i) % n] for i in range(min(budget, n))]
         observations, api_summary = verify_coupang([{
             "key": m["key"], "product_name": m["product_name"], "price": m["price"],
-        } for m in coupang_meta], max_lookups=coupang_max, log=log)
-    else:
+        } for m in selected], log=log)
+        api_summary["budget"] = budget
+        api_summary["rotation_start"] = start
+        api_summary["coupang_offers_total"] = n
+    elif coupang and coupang_meta:
         observations, api_summary = {}, {
-            "status": "skipped", "reason": "disabled_by_option", "lookups": 0, "matched": 0,
-            "changed": 0, "not_found": 0, "ambiguous": 0, "errors": 0,
-            "note": "이번 실행에서는 쿠팡 API 확인을 끄고 진행했습니다.",
+            "status": "skipped", "reason": "budget_zero", "lookups": 0, "matched": 0,
+            "changed": 0, "not_found": 0, "ambiguous": 0, "errors": 0, "budget": budget,
+            "note": "오늘 쿠팡 API 확인 예산이 0이라 건너뜄니다.",
         }
+    else:
+        observations = {}
+        api_summary = dict(coupang_skip_summary) if isinstance(coupang_skip_summary, dict) else {}
+        api_summary.update({
+            "status": api_summary.get("status") or "skipped",
+            "reason": coupang_skip_reason, "lookups": api_summary.get("lookups", 0),
+            "matched": api_summary.get("matched", 0), "changed": api_summary.get("changed", 0),
+            "not_found": api_summary.get("not_found", 0), "ambiguous": api_summary.get("ambiguous", 0),
+            "errors": api_summary.get("errors", 0),
+        })
+        api_summary.setdefault(
+            "note",
+            "이번 실행에서는 쿠팡 API 확인을 건너뛰었습니다(상태는 경과 기간과 지난 실제 확인만으로 계산).",
+        )
 
     changes_today: list[dict] = []
     review_needed: list[dict] = []
@@ -564,10 +604,22 @@ def update(catalog: dict, moment: dt.datetime, *, links_state: dict | None = Non
         price = record.get("price")
         platform = record["platform"]
         flags = set(record.get("flags") or [])
-        reason = record.get("reason") or ""
+        prev_status = record.get("status") or ""
+        prev_reason = record.get("reason") or ""
+        reason = prev_reason
         # 이전 실행에서 붙은 일시적 플래그는 매 실행 다시 계산합니다.
         flags -= {"price_changed", "large_change", "not_found_in_search", "api_error", "link_blocked", "link_broken", "no_price"}
         status = None
+
+        # 최근 60일 안에 실제 확인(verified_at)이 있으면, 오늘 확인을 못 했거나(키 없음·API 오류·미검색)
+        # 그 결과가 나빴다는 이유만으로 Verified/Updated 를 지우지 않습니다(성격: '마지막 실제 확인' 기준).
+        # 다만 확인에서 '다름'이 발견되면 Updated 로 바꾸고, 60일을 넘기면 _status_by_age 가 Stale 로 내립니다.
+        def keep_verified(reason_code: str) -> tuple[str, str] | None:
+            d = _date(record.get("verified_at"))
+            if prev_status in ("Verified", "Updated") and d is not None and (today - d).days <= STALE_AFTER_DAYS:
+                base_reason = prev_reason.split(";")[0] or reason_code
+                return prev_status, base_reason if base_reason == reason_code else f"{base_reason};{reason_code}"
+            return None
 
         if price is None:
             flags.add("no_price")
@@ -575,10 +627,12 @@ def update(catalog: dict, moment: dt.datetime, *, links_state: dict | None = Non
         elif platform == "coupang":
             obs = observations.get(key)
             if obs is None:
-                if api_summary.get("status") == "skipped":
-                    status, reason = _status_by_age(record, today, "coupang_api_skipped_no_credentials")
+                code = "coupang_api_skipped_no_credentials" if api_summary.get("status") == "skipped" else "api_no_match"
+                kept = keep_verified(code)
+                if kept:
+                    status, reason = kept
                 else:
-                    status, reason = _status_by_age(record, today, "api_no_match")
+                    status, reason = _status_by_age(record, today, code)
             elif obs["result"] == "matched":
                 observed = obs.get("price")
                 record["observed"] = observed
@@ -600,15 +654,23 @@ def update(catalog: dict, moment: dt.datetime, *, links_state: dict | None = Non
                     status, reason = "Updated", "api_price_changed"
                 else:
                     status, reason = "Verified", "api_price_match"
-            elif obs["result"] == "ambiguous":
-                status, reason = _status_by_age(record, today, "api_option_ambiguous")
-                flags.add("not_found_in_search")
-            elif obs["result"] == "not_found":
-                flags.add("not_found_in_search")
-                status, reason = _status_by_age(record, today, "api_no_match")
-            else:  # error
+            elif obs["result"] in ("ambiguous", "not_found"):
+                code = "api_option_ambiguous" if obs["result"] == "ambiguous" else "api_no_match"
+                if obs["result"] == "not_found":
+                    flags.add("not_found_in_search")
+                kept = keep_verified(code)
+                if kept:
+                    status, reason = kept
+                else:
+                    status, reason = _status_by_age(record, today, code)
+            else:  # error — 오늘 API 호출 실패(429 포함)
                 flags.add("api_error")
-                status, reason = "Unavailable", obs.get("reason") or "api_error"
+                code = obs.get("reason") or "api_error"
+                kept = keep_verified(code)
+                if kept:
+                    status, reason = kept
+                else:
+                    status, reason = _status_by_age(record, today, code)
         else:
             # API 없음·봇 차단 플랫폼 — 절대 Verified 로 올리지 않습니다.
             bucket = bucket_for(m["offer_url"])

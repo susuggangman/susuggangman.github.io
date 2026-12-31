@@ -1217,6 +1217,8 @@ def build_parser() -> argparse.ArgumentParser:
                         help="쿠팡 파트너스 API 가격 확인을 건너뜀(가격 이력은 경과 기간만 반영)")
     parser.add_argument("--coupang-max", type=int, default=None,
                         help="쿠팡 API 가격 확인을 이 횟수까지만 수행(시험용)")
+    parser.add_argument("--reuse-link-state", action="store_true",
+                        help="링크 점검을 건너뛰고 직전 auto_check_state.json 의 링크 결과를 재사용(가격 이력·쿠팡 확인만 다시 돌릴 때)")
     return parser
 
 
@@ -1255,20 +1257,41 @@ def main(argv=None) -> int:
     n_ok = 0
     n_pricing_pages = sum(1 for t in targets if is_pricing_page(t["url"]))
 
+    reuse_link_state = bool(args.reuse_link_state and not args.no_network and prev_links)
+
     if args.no_network:
         print("INFO: --no-network — 외부 HTTP 점검과 가격 스냅샷은 건너뜁니다.")
         for t in targets:
             if is_pricing_page(t["url"]):
                 price_snapshot_skipped.append({"url": t["url"], "reason": "no_network_mode", "http_status": None})
     else:
-        # 1) 호스트별 직렬 + 호스트 간 병렬로 모든 대상 URL 을 먼저 점검한다.
-        workers = max(1, min(MAX_WORKERS, len(targets)))
-        print(f"INFO: URL {len(targets)}개 병렬 점검 시작 (workers={workers}, host별 직렬·간격 {POLITE_DELAY_S}s)", flush=True)
         results: list[dict | None] = [None] * len(targets)
-        with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="autocheck") as pool:
-            future_to_idx = {pool.submit(probe_target, t): i for i, t in enumerate(targets)}
-            for fut in as_completed(future_to_idx):
-                results[future_to_idx[fut]] = fut.result()
+        if reuse_link_state:
+            # 링크 점검을 건너뛰고 직전 상태(auto_check_state.json 의 links)를 그대로 재사용합니다.
+            # 점검 시각(checked_at_kst)도 직전 상태의 값을 그대로 유지합니다.
+            print("INFO: --reuse-link-state — 링크 점검을 건너뛰고 직전 auto_check_state.json 의 링크 결과를 재사용합니다.")
+            for i, t in enumerate(targets):
+                e = prev_links.get(t["key"]) if isinstance(prev_links.get(t["key"]), dict) else None
+                if e:
+                    results[i] = {
+                        "status": e.get("http_status"), "final_url": e.get("final_url") or t["url"],
+                        "error": (e.get("reason") if e.get("bucket") == "broken" else None),
+                        "attempts": 0, "elapsed_s": 0.0, "truncated": False, "html": None,
+                    }
+                else:
+                    results[i] = {
+                        "status": 200, "final_url": t["url"], "error": None,
+                        "attempts": 0, "elapsed_s": 0.0, "truncated": False, "html": None,
+                        "reused_missing": True,
+                    }
+        else:
+            # 1) 호스트별 직렬 + 호스트 간 병렬로 모든 대상 URL 을 먼저 점검한다.
+            workers = max(1, min(MAX_WORKERS, len(targets)))
+            print(f"INFO: URL {len(targets)}개 병렬 점검 시작 (workers={workers}, host별 직렬·간격 {POLITE_DELAY_S}s)", flush=True)
+            with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="autocheck") as pool:
+                future_to_idx = {pool.submit(probe_target, t): i for i, t in enumerate(targets)}
+                for fut in as_completed(future_to_idx):
+                    results[future_to_idx[fut]] = fut.result()
 
         # 2) 결과 리포트는 대상 순서 그대로 결정적으로 만든다.
         for idx, t in enumerate(targets):
@@ -1294,7 +1317,8 @@ def main(argv=None) -> int:
                 "reason": reason,
                 "http_status": status,
                 "final_url": final_url,
-                "checked_at_kst": now_s,
+                # 재사용 모드에서는 직전 상태의 점검 시각을 그대로 유지합니다(오늘 점검한 것처럼 보이지 않게).
+                "checked_at_kst": ((prev_entry or {}).get("checked_at_kst") if reuse_link_state else None) or now_s,
             }
 
             base = {
@@ -1325,7 +1349,7 @@ def main(argv=None) -> int:
                         # 등록 도메인이 다른 브랜드로 넘어간 리다이렉트 = 주의 대상(삭제하지 말고 확인만)
                         "needs_attention": cross_domain,
                     })
-                if pricing:
+                if pricing and not reuse_link_state:
                     counter = extract_usd_values(res.get("html"))
                     if counter:
                         captured[url] = counter
@@ -1438,6 +1462,7 @@ def main(argv=None) -> int:
         "checked_at_kst": now_s,
         "checked_at_utc": utc_s,
         "trigger": args.trigger,
+        "link_probe_mode": "reused_previous_state" if reuse_link_state else ("no_network" if args.no_network else "live"),
         "workflow_run_url": os.environ.get("AUTO_CHECK_RUN_URL") or None,
         "catalog_updated_at": catalog.get("updated_at"),
         "catalog_count": catalog.get("count"),
