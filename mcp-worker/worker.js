@@ -4,6 +4,7 @@
 // 1.1.1: search_products 검색 정밀화(슬러그 가중치 8·제목 5, 검색어별 최소 점수 5 — highlights·verdict 부수 언급만으로는 매치 안 함) / list_guides 전체·필터 건수 분리 / get_guide 없는 id → 도구 레벨 isError:true
 // 1.1.2: search_products 검색어에서 추천·가격·요금·비교·후기 같은 일반어(노이즈)·한글 조사 제거(전부 일반어면 원문 유지) / 메이크↔make·오푸스클립↔opusclip 등 한글 음차 동의어 추가 / 한글 3글자 이상 복합어 부분 일치(가중치 60%) 허용
 // 1.1.3: search_products — 한국어 조사(로·이·도·은·는·가·을·를…)로 끝나는 토큰은 원문을 그대로 보존하고 조사를 뗀 형태는 보조 대안으로만 시도(삿포로·하노이·영종도·손난로 등 고유명사·명사 끝글자를 자르지 않음) / 모든 검색어 AND 일치가 0건일 때만 부분 일치(fallback, matched_terms·missing_terms) 반환 / list_guides 에 limit·offset 페이지네이션(total·has_more·next_offset) 추가 — limit 생략 시 기본 30개(최대 200), limit=200 이면 전체 한 번에 조회 가능
+// 1.1.3(annotations): tools/list 도구 3종에 title·annotations 추가(readOnlyHint:true, destructiveHint:false, idempotentHint:true, openWorldHint:false) — 읽기 전용 도구임을 MCP 클라이언트·디렉터리에 명시
 
 const CATALOG_URL = "https://a2alabs.dev/feeds/catalog.json";
 const SERVER_NAME = "bigyo-guide-mcp";
@@ -24,6 +25,7 @@ const CORS = {
 const TOOLS = [
   {
     name: "list_guides",
+    title: "List Comparison Guides",
     description: "비교 가이드(a2alabs.dev)에 공개된 전체 비교 페이지 목록과 카테고리별 요약을 반환합니다. category(카테고리)와 locale(ko/en)로 필터링할 수 있습니다. 기본은 compact 목록(요약 140자)이며 full:true 로 전체 요약·제품명을 받습니다. limit·offset 으로 쪽 단위로 나눠 받으며, limit 을 생략하면 기본 30개(최대 200)를 반환하고 응답의 total·has_more·next_offset 으로 다음 쪽을 확인합니다. 전체를 한 번에 받으려면 limit:200 을 주세요. / List all comparison guides with per-category summaries; filter by category and locale (ko/en). Compact by default; set full:true for full summaries and product names. limit defaults to 30 (max 200); use limit/offset with total, has_more, next_offset to page through results, or limit:200 to get all at once.",
     inputSchema: {
       type: "object",
@@ -54,10 +56,18 @@ const TOOLS = [
         }
       },
       additionalProperties: false
+    },
+    annotations: {
+      title: "List Comparison Guides",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
     }
   },
   {
     name: "search_products",
+    title: "Search Products & Offers",
     description: "비교 가이드 전체에서 제목·제품명·핵심 특징·결론(verdict)을 키워드로 검색해 가격, 제휴처별 offers(provider·url·price·currency·is_lowest), 대가성 고지(disclosure)를 반환합니다. 모든 검색어가 포함된 상품을 먼저 찾는 AND 검색이며 한영 동의어(유심↔eSIM, 호텔↔hotel, 일본↔japan 등)를 자동 확장합니다. AND 일치가 0건일 때만 일부 검색어가 맞는 관련 상품을 부분 일치(fallback, matched_terms·missing_terms)로 반환합니다. / Keyword search across guide titles, product names, highlights and verdicts. All query terms must match (AND); Korean/English synonyms (유심↔eSIM, 호텔↔hotel, 일본↔japan) are expanded automatically; when no product matches all terms, a partial-match fallback (matched_terms/missing_terms) is returned; returns offer-level prices and sponsor disclosure.",
     inputSchema: {
       type: "object",
@@ -72,10 +82,18 @@ const TOOLS = [
       },
       required: ["query"],
       additionalProperties: false
+    },
+    annotations: {
+      title: "Search Products & Offers",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
     }
   },
   {
     name: "get_guide",
+    title: "Get Comparison Guide Detail",
     description: "특정 비교 페이지 하나의 전체 정보(제품명·가격·핵심 특징·결론·제휴처별 offers(provider·url·price·currency·is_lowest)·대가성 고지)를 id로 조회합니다. / Get the full product list, prices, highlights, verdicts and per-provider offers for one guide by id.",
     inputSchema: {
       type: "object",
@@ -84,6 +102,13 @@ const TOOLS = [
       },
       required: ["id"],
       additionalProperties: false
+    },
+    annotations: {
+      title: "Get Comparison Guide Detail",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
     }
   }
 ];
