@@ -5074,10 +5074,9 @@ def _sync_stats_index(st):
         r'(<li class="hot">최종 갱신 )\d{4}년 \d{1,2}월 \d{1,2}일(</li>)',
         lambda m: f"{m.group(1)}{st['latest_date_ko']}{m.group(2)}", text, count=1,
     )
-    text = re.sub(
-        r"<li>비교 가이드 \d+개 · 제품 \d+건</li>",
-        lambda m: f"<li>비교 가이드 {st['total_guides']}개 · 제품 {st['total_products']}건</li>", text, count=1,
-    )
+    # (2027-01-01) index.html 히어로 칩의 비교 가이드·제품 수 줄은 mcpservers.org 문서 섹션이
+    # 긁어가는 값이라 고정 숫자 대신 상시 문구(「…개 이상 — 최신 수치는 llms.txt」)로 바꿨다.
+    # 이 줄은 빌드마다 숫자를 치환하지 않고 그대로 둔다(실시간 정확한 숫자는 llms.txt·about.html·feeds/* 에서 유지).
     text = re.sub(
         r"\d{4}-\d{2}-\d{2} 기준 \d+개 페이지 · 제품 \d+건",
         lambda m: f"{st['latest_iso']} 기준 {st['total_guides']}개 페이지 · 제품 {st['total_products']}건", text,
