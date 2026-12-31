@@ -5,6 +5,7 @@
 // 1.1.2: search_products 검색어에서 추천·가격·요금·비교·후기 같은 일반어(노이즈)·한글 조사 제거(전부 일반어면 원문 유지) / 메이크↔make·오푸스클립↔opusclip 등 한글 음차 동의어 추가 / 한글 3글자 이상 복합어 부분 일치(가중치 60%) 허용
 // 1.1.3: search_products — 한국어 조사(로·이·도·은·는·가·을·를…)로 끝나는 토큰은 원문을 그대로 보존하고 조사를 뗀 형태는 보조 대안으로만 시도(삿포로·하노이·영종도·손난로 등 고유명사·명사 끝글자를 자르지 않음) / 모든 검색어 AND 일치가 0건일 때만 부분 일치(fallback, matched_terms·missing_terms) 반환 / list_guides 에 limit·offset 페이지네이션(total·has_more·next_offset) 추가 — limit 생략 시 기본 30개(최대 200), limit=200 이면 전체 한 번에 조회 가능
 // 1.1.3(annotations): tools/list 도구 3종에 title·annotations 추가(readOnlyHint:true, destructiveHint:false, idempotentHint:true, openWorldHint:false) — 읽기 전용 도구임을 MCP 클라이언트·디렉터리에 명시
+// 1.1.3(2027-01-01 보강): get_guide 는 /en/ URL(예: https://a2alabs.dev/en/<slug>.html)을 받으면 영문 가이드 id(en-<slug>)로 정확히 매칭하고, 없으면 한국어 슬러그로 되돌립니다(한국어 URL·슬러그·id 기존 동작 유지). list_guides 응답 상단에 카테고리별 가이드 건수 요약(category_counts·category_counts_total·category_counts_scope)을 추가했습니다. 버전은 1.1.3 유지(공식 Registry @1.1.3 동기화).
 
 const CATALOG_URL = "https://a2alabs.dev/feeds/catalog.json";
 const SERVER_NAME = "bigyo-guide-mcp";
@@ -26,7 +27,7 @@ const TOOLS = [
   {
     name: "list_guides",
     title: "List Comparison Guides",
-    description: "비교 가이드(a2alabs.dev)에 공개된 전체 비교 페이지 목록과 카테고리별 요약을 반환합니다. category(카테고리)와 locale(ko/en)로 필터링할 수 있습니다. 기본은 compact 목록(요약 140자)이며 full:true 로 전체 요약·제품명을 받습니다. limit·offset 으로 쪽 단위로 나눠 받으며, limit 을 생략하면 기본 30개(최대 200)를 반환하고 응답의 total·has_more·next_offset 으로 다음 쪽을 확인합니다. 전체를 한 번에 받으려면 limit:200 을 주세요. / List all comparison guides with per-category summaries; filter by category and locale (ko/en). Compact by default; set full:true for full summaries and product names. limit defaults to 30 (max 200); use limit/offset with total, has_more, next_offset to page through results, or limit:200 to get all at once.",
+    description: "비교 가이드(a2alabs.dev)에 공개된 전체 비교 페이지 목록과 카테고리별 요약을 반환합니다. category(카테고리)와 locale(ko/en)로 필터링할 수 있습니다. 응답 상단의 category_counts 에 카테고리별 가이드 건수 요약이 들어 있습니다(locale 필터를 주면 그 언어 기준). 기본은 compact 목록(요약 140자)이며 full:true 로 전체 요약·제품명을 받습니다. limit·offset 으로 쪽 단위로 나눠 받으며, limit 을 생략하면 기본 30개(최대 200)를 반환하고 응답의 total·has_more·next_offset 으로 다음 쪽을 확인합니다. 전체를 한 번에 받으려면 limit:200 을 주세요. / List all comparison guides with per-category summaries; filter by category and locale (ko/en). The response starts with category_counts (number of guides per category, scoped to the locale filter when given). Compact by default; set full:true for full summaries and product names. limit defaults to 30 (max 200); use limit/offset with total, has_more, next_offset to page through results, or limit:200 to get all at once.",
     inputSchema: {
       type: "object",
       properties: {
@@ -94,11 +95,11 @@ const TOOLS = [
   {
     name: "get_guide",
     title: "Get Comparison Guide Detail",
-    description: "특정 비교 페이지 하나의 전체 정보(제품명·가격·핵심 특징·결론·제휴처별 offers(provider·url·price·currency·is_lowest)·대가성 고지)를 id로 조회합니다. / Get the full product list, prices, highlights, verdicts and per-provider offers for one guide by id.",
+    description: "특정 비교 페이지 하나의 전체 정보(제품명·가격·핵심 특징·결론·제휴처별 offers(provider·url·price·currency·is_lowest)·대가성 고지)를 id 또는 페이지 URL로 조회합니다. 영문 페이지 URL(/en/…)을 주면 영문 가이드(en-<슬러그>)로 정확히 매칭합니다. / Get the full product list, prices, highlights, verdicts and per-provider offers for one guide by id or by its page URL; an /en/... URL is matched to the English guide (en-<slug>).",
     inputSchema: {
       type: "object",
       properties: {
-        id: { type: "string", description: "비교 페이지 id. 예: microwave, fukuoka-hakata-tenjin-hotels. 전체 목록은 list_guides로 확인." }
+        id: { type: "string", description: "비교 페이지 id 또는 페이지 URL. 예: microwave, en-microwave, https://a2alabs.dev/microwave.html, https://a2alabs.dev/en/microwave.html. 전체 목록은 list_guides로 확인." }
       },
       required: ["id"],
       additionalProperties: false
@@ -250,6 +251,26 @@ async function getCatalog() {
   return data;
 }
 
+// 카테고리별 가이드 건수 요약(2027-01-01). locale 이 주어지면 그 언어 가이드만 셉니다.
+// 카테고리 필터와 무관하게 locale 기준 카탈로그 전체를 세어, 필터를 좁혀도 카테고리별 규모를 볼 수 있게 합니다.
+function countGuidesByCategory(catalog, locale) {
+  const counts = {};
+  for (const it of catalog.items) {
+    if (locale && String(it.locale || "ko").toLowerCase() !== locale) continue;
+    const c = it.category || "기타";
+    counts[c] = (counts[c] || 0) + 1;
+  }
+  const out = {};
+  for (const c of catalog.categories || []) {
+    const name = c.name || c.id;
+    if (counts[name] !== undefined) out[name] = counts[name];
+  }
+  for (const name of Object.keys(counts)) {
+    if (!(name in out)) out[name] = counts[name];
+  }
+  return out;
+}
+
 function listCategories(catalog) {
   const counts = {};
   for (const it of catalog.items) {
@@ -335,12 +356,17 @@ function runListGuides(args, catalog) {
   if (raw) filter.category = raw;
   if (locale) filter.locale = locale;
   const filtered = Object.keys(filter).length > 0;
+  const categoryCounts = countGuidesByCategory(catalog, locale);
+  const categoryCountsTotal = Object.keys(categoryCounts).reduce(function (n, k) { return n + categoryCounts[k]; }, 0);
   const result = {
     site_name: catalog.site_name || "비교 가이드",
     site_url: catalog.site_url || SITE_URL,
     catalog_url: CATALOG_URL,
     catalog_updated_at: catalog.updated_at,
     total_guides: catalog.items.length,
+    category_counts: categoryCounts,
+    category_counts_total: categoryCountsTotal,
+    category_counts_scope: locale ? "locale=" + locale : "all",
     matched_guides: matchedTotal,
     total: matchedTotal,
     count: pageItems.length,
@@ -351,6 +377,7 @@ function runListGuides(args, catalog) {
     count_note: (filtered
       ? "total_guides = 카탈로그 전체 가이드 수(필터 적용 전) · matched_guides(및 total) = filter(locale/category)에 맞는 가이드 수 · count = 이번 응답의 guides 배열 길이"
       : "total_guides = 카탈로그 전체 가이드 수 · matched_guides(및 total) = 이번 응답에 담긴 가이드 수(필터 없음) · count = 이번 응답의 guides 배열 길이")
+      + " · category_counts = 카테고리별 가이드 수(" + (locale ? "locale=" + locale + " 기준" : "전체 카탈로그 기준") + ", category 필터와 무관) · category_counts_total = 그 합계"
       + " · limit 생략 시 기본 " + DEFAULT_LIST_LIMIT + "개(최대 " + MAX_LIST_LIMIT + "): has_more=true 이면 next_offset 을 offset 으로 다시 호출하세요(전체는 limit:200).",
     categories: cats,
     compact: !full,
@@ -710,20 +737,47 @@ function runGetGuide(args, catalog) {
       available_ids: catalog.items.map(function (it) { return it.id; })
     });
   }
-  let id = rawId.toLowerCase();
-  if (id.includes("/")) {
-    id = id.split("/").pop();
+  // 입력 형태(2027-01-01 보강): 가이드 id('microwave'), 한국어 URL('https://a2alabs.dev/microwave.html'),
+  //   영문 URL('https://a2alabs.dev/en/microwave.html' → 영문 가이드 id 'en-microwave'),
+  //   경로만('en/microwave', '/en/microwave.html'), 페이지별 JSON('feeds/pages/en-microwave.json').
+  //   /en/ 경로가 들어오면 영문 가이드(en-<slug>)를 먼저 찾고, 그런 영문 가이드가 없을 때만 한국어 슬러그로 되돌립니다.
+  const normalized = rawId.toLowerCase().split("#")[0].split("?")[0].replace(/^https?:\/\/[^/]+/, "");
+  const enPath = /(^|\/)en\//.test(normalized);
+  let slug = normalized;
+  if (slug.includes("/")) {
+    slug = slug.split("/").filter(Boolean).pop() || "";
   }
-  if (id.endsWith(".html")) {
-    id = id.slice(0, -5);
+  if (slug.endsWith(".html")) {
+    slug = slug.slice(0, -5);
   }
-  const item = catalog.items.find(function (it) { return String(it.id).toLowerCase() === id; });
+  if (slug.endsWith(".json")) {
+    slug = slug.slice(0, -5);
+  }
+  const candidates = [];
+  const addCandidate = function (v) { if (v && candidates.indexOf(v) === -1) candidates.push(v); };
+  if (enPath && slug && slug.indexOf("en-") !== 0) addCandidate("en-" + slug);
+  addCandidate(slug);
+  addCandidate(normalized);
+  let item = null;
+  for (const cand of candidates) {
+    item = catalog.items.find(function (it) { return String(it.id).toLowerCase() === cand; });
+    if (item) break;
+  }
+  if (!item && normalized.indexOf("/") !== -1) {
+    // 슬러그와 id 가 다른 예외 페이지 — 카탈로그의 공개 페이지 URL 경로로 한 번 더 대조합니다.
+    const want = "/" + normalized.replace(/^\/+/, "");
+    const wantNoHtml = want.replace(/\.html$/, "");
+    item = catalog.items.find(function (it) {
+      const u = String(it.url || "").toLowerCase().replace(/^https?:\/\/[^/]+/, "");
+      return u === want || u === wantNoHtml || u === wantNoHtml + ".html";
+    });
+  }
   if (!item) {
     throw toolError("Guide not found: " + rawId, {
       error: "guide_not_found",
       requested_id: rawId,
       message: "Guide not found: " + rawId,
-      hint: "list_guides 도구로 전체 id 목록을 확인하세요. / Use list_guides to see valid guide ids.",
+      hint: "list_guides 도구로 전체 id 목록을 확인하세요(영문 가이드는 en- 접두어). id 대신 페이지 URL(예: https://a2alabs.dev/en/microwave.html)을 주어도 됩니다. / Use list_guides to see valid guide ids; a page URL with /en/ is also accepted.",
       available_ids: catalog.items.map(function (it) { return it.id; })
     });
   }
@@ -791,7 +845,7 @@ async function handleRpc(msg) {
       protocolVersion: protocolVersion,
       capabilities: { tools: {} },
       serverInfo: { name: SERVER_NAME, version: SERVER_VERSION },
-      instructions: "비교 가이드(무료 비교·추천 가이드)의 비교 페이지를 조회하는 무료 MCP 서버(v1.1.3)입니다. list_guides로 목록을 보고(locale: ko/en, full:true로 전체 요약, limit·offset으로 쪽 단위 조회 — limit 생략 시 기본 30개·최대 200, total·has_more·next_offset 반환), search_products로 키워드 검색(모든 검색어 AND·한영 동의어 자동, AND 일치가 없으면 부분 일치 fallback과 matched_terms), get_guide로 전체 제품·가격·제휴 링크를 확인하세요. offers에는 제휴처별 price·currency·is_lowest가 들어 있습니다. 가격은 조사 기준일 기준이며 결과에는 제휴 링크와 대가성 고지가 포함됩니다."
+      instructions: "비교 가이드(무료 비교·추천 가이드)의 비교 페이지를 조회하는 무료 MCP 서버(v1.1.3)입니다. list_guides로 목록을 보고(locale: ko/en, full:true로 전체 요약, limit·offset으로 쪽 단위 조회 — limit 생략 시 기본 30개·최대 200, total·has_more·next_offset 반환, 응답 상단 category_counts에 카테고리별 가이드 수), search_products로 키워드 검색(모든 검색어 AND·한영 동의어 자동, AND 일치가 없으면 부분 일치 fallback과 matched_terms), get_guide로 전체 제품·가격·제휴 링크를 확인하세요(id 또는 페이지 URL — /en/… URL은 영문 가이드 en-<슬러그>로 매칭). offers에는 제휴처별 price·currency·is_lowest가 들어 있습니다. 가격은 조사 기준일 기준이며 결과에는 제휴 링크와 대가성 고지가 포함됩니다."
     });
   }
 
