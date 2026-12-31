@@ -34,6 +34,8 @@ jobs:
           AUTO_CHECK_TRIGGER: ${{ github.event_name }}
           AUTO_CHECK_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           TZ: Asia/Seoul
+          COUPANG_PARTNERS_ACCESS_KEY: ${{ secrets.COUPANG_PARTNERS_ACCESS_KEY }}
+          COUPANG_PARTNERS_SECRET_KEY: ${{ secrets.COUPANG_PARTNERS_SECRET_KEY }}
         run: python3 scripts/auto_check.py
 
       - name: Validate report JSON
@@ -53,8 +55,6 @@ jobs:
             exit 0
           fi
           DAY_KST="$(TZ=Asia/Seoul date +%Y-%m-%d)"
-          COUPANG_PARTNERS_ACCESS_KEY: ${{ secrets.COUPANG_PARTNERS_ACCESS_KEY }}
-          COUPANG_PARTNERS_SECRET_KEY: ${{ secrets.COUPANG_PARTNERS_SECRET_KEY }}
           git commit -m "chore(auto-check): 07:00 KST 일일 자동 점검 리포트 ${DAY_KST} [skip ci]"
           for attempt in 1 2 3; do
             if git pull --rebase --autostash origin main && git push origin HEAD:main; then
