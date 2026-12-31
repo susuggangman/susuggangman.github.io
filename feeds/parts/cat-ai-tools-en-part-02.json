@@ -3,7 +3,7 @@
   "version": "1.0",
   "site_name": "A2A Labs 비교 가이드",
   "site_url": "https://a2alabs.dev/",
-  "updated_at": "2027-01-01T06:22:09+09:00",
+  "updated_at": "2027-01-01T08:16:32+09:00",
   "part": 2,
   "total_parts": 3,
   "feed": "cat-ai-tools-en",
@@ -21,6 +21,330 @@
     "en": 69
   },
   "guides": [
+    {
+      "id": "en-google-maps-platform-vs-mapbox-vs-radar",
+      "locale": "en",
+      "currency": "USD",
+      "category": "AI & SaaS Tools",
+      "title": "Google Maps Platform vs Mapbox vs Radar 2027: What Map Loads, Geocoding and Routes Really Cost per 1,000 Calls",
+      "url": "https://a2alabs.dev/en/google-maps-platform-vs-mapbox-vs-radar.html",
+      "summary": "Building an app that shows a map, geocodes addresses and computes routes in 2027? We opened the official pricing pages of Google Maps Platform, Mapbox and Radar in USD on 2026-12-30 and read how each one meters usage — map loads, geocoding requests, route calls, monthly active users and free caps — line by line. The headline: Google Maps Platform charges pay-as-you-go per SKU with 10,000 free calls a month on each Essentials SKU (5,000 Pro, 1,000 Enterprise) — Dynamic Maps $7.00 per 1,000 after that, Geocoding $5.00 per 1,000 , Routes Essentials $5.00 per 1,000 — and sells fixed subscriptions at $100 (Starter), $275 (Essentials) and $1,200 (Pro) a month . Mapbox gives 50,000 free map loads a month (then $5.00 per 1,000), 100,000 free Temporary Geocoding requests (then $0.75 per 1,000), and 100,000 free Directions, Matrix and Isochrone calls — but Permanent Geocoding has no free tier and costs $5.00 per 1,000 . Radar has no free tier at all : plans are annual agreements quoted from $0.50 per 1,000 Core Maps calls and $2.00 per 1,000 Premium Maps calls .",
+      "updated_at": "2026-12-30T23:10:00+09:00",
+      "disclosure": "No affiliate or sponsored links on this page. Every outbound link goes directly to the provider's official pricing page or documentation; we earn no commission. We did not buy or test any plan, and the figures are the providers' published list prices in USD before tax.",
+      "product_count": 3,
+      "products": [
+        {
+          "name": "Google Maps Platform — per-SKU free caps, tiered pay-as-you-go, and fixed subscriptions from $100 a month",
+          "anchor": "googlemaps",
+          "badge": "10,000 free per Essentials SKU · Geocoding $5/1,000 · Dynamic Maps $7/1,000 · Subscriptions $100–$1,200/mo",
+          "price": "$0–$1,200/mo",
+          "price_note": "Pay-as-you-go: 10,000 free calls per Essentials SKU a month (5,000 Pro, 1,000 Enterprise); Dynamic Maps $7.00 per 1,000, Geocoding $5.00 per 1,000, Routes Essentials $5.00 per 1,000, Place Details Pro $17.00, Text Search Pro $32.00; subscriptions Starter $100/month (50,000 calls), Essentials $275/month (100,000 calls), Pro $1,200/month (250,000 calls)",
+          "price_detail": "Official pricing: mapsplatform.google.com/pricing · tier list: developers.google.com/maps/billing-and-pricing/pricing · checked 2026-12-30 23:10 KST",
+          "highlights": [
+            "Free caps (pay-as-you-go): 10,000 free billable events a month per Essentials SKU; 5,000 per Pro SKU; 1,000 per Enterprise SKU. Maps SDK for Android/iOS, Embed, Places IDs-only and Street View metadata: unlimited free. Map Tiles API 2D: 100,000 free (then $0.60 per 1,000). The USD $200 monthly cred…",
+            "Essentials rates per 1,000: Geocoding $5.00 → $4.00 → $3.00 → $1.50 → $0.38; Dynamic Maps $7.00 → $5.60 → $4.20 → $2.10 → $0.53; Routes Compute Routes Essentials $5.00 → $4.00 → $3.00 → $1.50 → $0.38; Static Maps $2.00 → $1.60 → $1.20 → $0.60 → $0.15; Autocomplete $2.83 → $2.27 → $1.70 → $0.85 → $0…",
+            "Pro & Enterprise rates per 1,000: Place Details Pro $17.00; Text Search Pro and Nearby Search Pro $32.00; Address Validation Pro $17.00; Routes Compute Routes Pro $10.00 (5,000 free), Route Matrix Pro $10.00; Routes Enterprise $15.00 (1,000 free); Navigation Request $25.00; Aerial View $16.00; Dyna…",
+            "Subscriptions: Starter $100/month: 50,000 monthly calls (Dynamic Maps + Geocoding), “save up to $180 vs pay as you go”; Essentials $275/month: 100,000 monthly calls across popular products in Maps, Routes, Places and Environment, “save up to $625”; Pro $1,200/month: 250,000 monthly calls with advan…",
+            "Prototyping & billing: Maps Demo Key lets you prototype core APIs (Maps JavaScript, Places API (New), Places UI Kit, Routes computeRoutes, Geocoding v4, Weather, Maps Experience agent tools) with daily limits without a billing account — requires signing in with a personal Google Account. Volume tie…"
+          ],
+          "verdict": "The broadest product range and a clear per-SKU free allowance, with fixed subscriptions that tame the bill if you use Dynamic Maps and Geocoding heavily. The catch is that Pro SKUs (places search, validation, advanced routes) cost 3–6× more with only 5,000 free calls.",
+          "url": "https://mapsplatform.google.com/pricing/",
+          "offers": [
+            {
+              "provider": "Google Maps Platform",
+              "url": "https://mapsplatform.google.com/pricing/",
+              "price": 0.0,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        },
+        {
+          "name": "Mapbox — the biggest free tiers, unless you need to store geocoding results or run huge matrices",
+          "anchor": "mapbox",
+          "badge": "50,000 free map loads · 100,000 free temporary geocodes · permanent geocoding $5/1,000, no free tier",
+          "price": "$0–$5.00/1,000",
+          "price_note": "GL JS map loads 50,000 free then $5.00 per 1,000 · Temporary Geocoding 100,000 free then $0.75 per 1,000 · Permanent Geocoding $5.00 per 1,000 (no free tier) · Directions/Matrix/Isochrone 100,000 free then $2.00 per 1,000 · Mobile SDKs 25,000 MAU free then $4.00 per 1,000 · Search Box 500 free sessions then $3.00 per 1,000 · Support from $50/month",
+          "price_detail": "Official pricing: mapbox.com/pricing · checked 2026-12-30 23:10 KST",
+          "highlights": [
+            "Maps: GL JS map loads: 50,000 free, then $5.00 / $4.00 / $3.00 / $2.50 per 1,000; each load includes unlimited Vector Tiles and Raster Tiles requests. GL JS Map Seats: 3 MAU free, 4–125 $4.00 per seat, 126–250 $3.20, 251–1,250 $2.40. Mobile SDKs: 25,000 MAU free, then $4.00 / $3.20 / $2.40 per 1,00…",
+            "Geocoding: Temporary Geocoding API: 100,000 free a month, then $0.75 / $0.60 / $0.45 per 1,000 — results for temporary use only, cannot be stored or cached. Permanent Geocoding API (permanent=true): no free tier, $5.00 per 1,000 (1–500,000), $4.00 (500,001–1,000,000), 1M+ contact sales; results may…",
+            "Routing & search: Directions API, Map Matching, Optimization, Matrix API (per element) and Isochrone API: 100,000 free a month each, then $2.00 / $1.60 / $1.20 per 1,000. Search Box API: 500 free sessions then $3.00 per 1,000 (introductory preview pricing); 50,000 free requests then $1.00 / $0.85 /…",
+            "Support & licensing: Support: Individual $50/month; Business 10% of monthly spend ($500/month minimum, $6,000/year); Premium by contact. A Commercial Application License is required for production use in vehicle, business-intelligence, analytics, real-estate and similar applications (annual subscri…"
+          ],
+          "verdict": "Unbeatable free tiers for web maps, temporary geocoding and routing — if you never cache geocodes and your matrix is modest. Permanent geocoding ($5 per 1,000, no free tier) and map seats (3 free) quickly flip the value.",
+          "url": "https://www.mapbox.com/pricing",
+          "offers": [
+            {
+              "provider": "Mapbox",
+              "url": "https://www.mapbox.com/pricing",
+              "price": 0.0,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        },
+        {
+          "name": "Radar — the lowest per-call rate for geocoding and routing, sold only as an annual contract with no free tier",
+          "anchor": "radar",
+          "badge": "No free tier · Core Maps from $0.50/1,000 · Premium Maps from $2.00/1,000 · annual contract",
+          "price": "$0.02–$2.00",
+          "price_note": "Core Maps from $0.50 per 1,000 API calls (geocoding, IP geocoding, autocomplete, static maps, distance, directions, matrix) · Premium Maps from $2.00 per 1,000 (address validation, places search, route matching, route optimization, satellite maps) · Geofencing from $0.02 per MTU · Fraud/location verification from $0.04 per MTU or $2.00 per 1,000 · Geo-compliance from $0.04 per MTU",
+          "price_detail": "Official pricing: radar.com/pricing · checked 2026-12-30 23:10 KST",
+          "highlights": [
+            "Free tier: None. FAQ: “No, Radar doesn’t offer a free tier. Every plan starts with a quote based on your expected usage, and teams can start with a technical validation period to test Radar in their own app before committing.”",
+            "Contracts: Annual agreements: “You commit to a yearly volume, which is allotted to you monthly, and usage is billed at your contracted per-unit rates.” Volume discounts step down as volume grows but “aren’t applied automatically” — set by sales.",
+            "Core Maps ($0.50 per 1,000 starting): Forward geocoding, reverse geocoding, IP geocoding, address autocomplete, static maps, distance, directions and matrix. Every endpoint in the tier shares the tier rate.",
+            "Premium Maps ($2.00 per 1,000 starting): Address validation, places search, route matching, route optimization and satellite maps.",
+            "MTU products: Geofencing and location tracking SDKs from $0.02 per MTU; fraud prevention and location verification from $0.04 per MTU (or $2.00 per 1,000 API calls for device intelligence); geo-compliance for gaming and predictions from $0.04 per MTU. One MTU = one unique user tracked or verified a…"
+          ],
+          "verdict": "A very low published per-call rate ($0.50 per 1,000 Core Maps) and strong location-fraud tools, but you must sign an annual contract through sales with no free tier — hard to compare without a quote, and the “starting at” rates are not automatic.",
+          "url": "https://radar.com/pricing",
+          "offers": [
+            {
+              "provider": "Radar",
+              "url": "https://radar.com/pricing",
+              "price": 0.02,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        }
+      ],
+      "price_basis": {
+        "type": "listed_price",
+        "currency": "USD",
+        "conditions": "Maps · geocoding · routing API · 3 services · per 1,000 calls, free caps, annual contracts · USD list price before tax",
+        "checked_at": "2026-12-30T23:10:00+09:00",
+        "checked_at_kst": "2026-12-30 23:10 KST",
+        "checked_at_utc": "2026-12-30T14:10Z",
+        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+        "basis_line": "Checked 2026-12-30 23:10 KST · USD · maps, geocoding & routing API · per 1,000 calls, free caps, annual contracts · Sources: mapsplatform.google.com, developers.google.com, mapbox.com, radar.com · official pricing pages · Prices may change"
+      },
+      "sources": [
+        {
+          "provider": "Google Maps Platform — Pricing overview",
+          "url": "https://mapsplatform.google.com/pricing/",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T23:10:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Google Maps Platform — Core services pricing list",
+          "url": "https://developers.google.com/maps/billing-and-pricing/pricing",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T23:10:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Mapbox — Pricing",
+          "url": "https://www.mapbox.com/pricing",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T23:10:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Radar — Pricing",
+          "url": "https://radar.com/pricing",
+          "type": "official_pricing",
+          "checked_at": "2026-12-30T23:10:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        }
+      ],
+      "last_checked_at": "2026-12-30T23:10:00+09:00",
+      "price_checked_at": "2026-12-30T23:10:00+09:00",
+      "link_status": "ok",
+      "freshness_tier": "A",
+      "next_review_at": "2027-01-13",
+      "freshness_status": "fresh",
+      "effective_review_at": "2027-01-13",
+      "review_reason": "scheduled_refresh",
+      "promo_expires_at": null,
+      "promo_note": null,
+      "season_ends_at": null,
+      "season_status": null,
+      "season_note": null,
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
+      "link_status_counts": {
+        "ok": 4,
+        "redirect": 0,
+        "blocked": 0,
+        "broken": 0,
+        "unchecked": 0
+      }
+    },
+    {
+      "id": "en-gopro-hero13-black-vs-insta360-x6-vs-dji-osmo-pocket-3",
+      "locale": "en",
+      "currency": "USD",
+      "category": "AI & SaaS Tools",
+      "title": "GoPro HERO13 Black vs Insta360 X6 vs DJI Osmo Pocket 3 2027: What the Cloud Subscription and the Missing HERO14 Cost You",
+      "url": "https://a2alabs.dev/en/gopro-hero13-black-vs-insta360-x6-vs-dji-osmo-pocket-3.html",
+      "summary": "Buying a creator camera for 2027? On 2026-12-31 00:20 KST (15:20 UTC, 2026-12-30) we opened the official US stores and service pages of GoPro, Insta360 and DJI in USD and read what is actually on sale, what the camera ships with, which extras you must buy, and what the cloud subscription and damage plan add over two years. The three cover different jobs — an action camera (GoPro HERO13 Black), a 360 camera (Insta360 X6) and a gimbal vlog camera (DJI Osmo Pocket 3) — so the body price is only the start. The surprises are in the lineup: GoPro's 2026 flagship is not called HERO, and DJI's 2026 Pocket 4 is not sold in DJI's own US store. Add the memory card (none of the three includes one), the cloud subscription and the replacement plan, and the gap between the cheapest and priciest two-year setup widens.",
+      "updated_at": "2026-12-31T00:20:00+09:00",
+      "disclosure": "No affiliate or sponsored links on this page. Every outbound link goes directly to the provider's official pricing page or documentation; we earn no commission. We did not buy or test any plan, and the figures are the providers' published list prices in USD before tax.",
+      "product_count": 3,
+      "products": [
+        {
+          "name": "GoPro HERO13 Black — the current HERO, with a cloud-and-replacement subscription",
+          "anchor": "gopro",
+          "badge": "HERO13 Black $499.99 · no HERO14 · Premium $59.99/yr",
+          "price": "$499.99",
+          "price_note": "HERO13 Black $499.99 on GoPro's US buy page · MISSION 1 $599.99 · MISSION 1 PRO $699.99 · MAX2 $499.99 · HERO $219.99 · LIT HERO $269.99 · GoPro Premium $59.99/yr · Premium+ $99.99/yr",
+          "price_detail": "Official pages checked 2026-12-31 00:20 KST",
+          "highlights": [
+            "Lineup: GoPro's 2026 new cameras are the MISSION 1 series (MISSION 1 $599.99, MISSION 1 PRO $699.99, MISSION 1 PRO ILS $699.99 per the camera page); the current HERO is the HERO13 Black",
+            "Price history: HERO13 Black launched in September 2024 at $399.99 and is listed at $499.99 on GoPro's US buy page at check",
+            "Box and extras: 1900 mAh Enduro battery and USB-C cable included; microSD card (V30/UHS-3, up to 1 TB) sold separately; HB-Series lenses sold separately",
+            "GoPro Premium: $59.99/year: unlimited GoPro cloud + 100 GB non-GoPro, auto upload and highlights, guaranteed camera replacement (up to 2 per year, same model, fees apply), up to 50% off accessories (10 items/12 months), up to $150 off next GoPro on renewal, live streaming",
+            "GoPro Premium+: $99.99/year: the same benefits with 500 GB of non-GoPro footage storage",
+            "Cancel: Cancel anytime; benefits end with the subscription"
+          ],
+          "verdict": "The most complete action-camera ecosystem, and the only one of the three whose $59.99/year subscription bundles cloud and replacement. Budget a microSD card and remember the HERO13 has no built-in storage either.",
+          "url": "https://gopro.com/en/us/shop/cameras/buy/hero13black/CHDHX-131-master.html",
+          "offers": [
+            {
+              "provider": "GoPro",
+              "url": "https://gopro.com/en/us/shop/cameras/buy/hero13black/CHDHX-131-master.html",
+              "price": 499.99,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        },
+        {
+          "name": "Insta360 X6 — the newest 8K 360 flagship, with cloud plans and FlexiCare",
+          "anchor": "insta360",
+          "badge": "X6 $699.99 · Insta360+ from $29.99/yr · FlexiCare $74.99",
+          "price": "$699.99",
+          "price_note": "X6 Standard Bundle $699.99 (no microSD card) · Insta360+ 200 GB $29.99/yr, 500 GB $59.99, 1 TB $89.99, 2 TB $119.99 · FlexiCare X6 2-year $74.99",
+          "price_detail": "Official pages checked 2026-12-31 00:20 KST",
+          "highlights": [
+            "Lineup (US): X6 $699.99 (New), Luna series $729.99 (from $769.99), GO Ultra $449.99, Ace Pro 2 $389.99, X5 $549.99, X4 Air $399.99, GO 3S $349.99, X4 $424.99, X3 $299.99; banner teases an Ace Pro 3 early-bird offer not yet in the lineup",
+            "X6 bundle: Standard Bundle, Midnight Black, 'No microSD Card' selected on the product page at $699.99; bundle options available",
+            "Insta360+ annual: 200 GB $29.99, 500 GB $59.99, 1 TB $89.99, 2 TB $119.99; 500 GB + Moments Pro $89.98; auto-backup, cloud editing/export, 360 sharing, extended warranty, priority shipping",
+            "Insta360+ monthly: 200 GB $2.99, 500 GB $5.99, 1 TB $8.99, 2 TB $11.99 — separate plans, not annual divided by 12",
+            "Replacement camera: Listed for the 1 TB and 2 TB plans; the 200 GB plan includes extended warranty and priority shipping but not the replacement camera",
+            "FlexiCare X6: 2-Year Plan $74.99: up to 4 replacements over 2 years with accidental damage, fee per claim (₩72,000 in Korea), free two-way shipping; buy within 30 days of activation; no theft or loss"
+          ],
+          "verdict": "The pick for 360 creators who want the newest hardware. Add a microSD card, and note the replacement-camera cloud perk needs the $89.99 1 TB plan — not the $29.99 entry plan.",
+          "url": "https://store.insta360.com/product/x6",
+          "offers": [
+            {
+              "provider": "Insta360",
+              "url": "https://store.insta360.com/product/x6",
+              "price": 699.99,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        },
+        {
+          "name": "DJI Osmo Pocket 3 — the cheapest body, but the 2026 Pocket 4 is not sold in the US store",
+          "anchor": "dji",
+          "badge": "Osmo Pocket 3 $439/$549 · Pocket 4 not listed in DJI's US store",
+          "price": "$439",
+          "price_note": "Standard Combo $439.00 · Creator Combo $549.00 · also Osmo Action 6 $436.00, Osmo 360 $466.99, Osmo Nano $389.00 · DJI Care Refresh USD not disclosed (Korea ₩40,900 1-year / ₩64,900 2-year)",
+          "price_detail": "Official pages checked 2026-12-31 00:20 KST",
+          "highlights": [
+            "US lineup: Osmo Pocket 3 (Standard Combo $439.00, Creator Combo $549.00), Osmo Action 6 from $436.00, Osmo 360 $466.99, Osmo Nano $389.00; no Osmo Pocket 4 in DJI's US store product list",
+            "Osmo Pocket 4 (not USD): Listed on DJI's Korea store: Standard ₩662,000, Creator Combo ₩835,000, 4P ₩895,000; 16 mm 1-inch CMOS, 4K/240fps, 107 GB built-in storage",
+            "Camera: 1-inch CMOS, 3-axis mechanical stabilization, 4K, ActiveTrack 6.0, full-pixel fast focusing, rotating touchscreen; a 2-second hand motion turns it on/off",
+            "Storage: No built-in storage on the Pocket 3 — a microSD card is required (DJI recommends SanDisk Extreme Pro and Kingston Canvas Go! Plus UHS-I cards)",
+            "Care: DJI Care Refresh for the Osmo Pocket 3 is not listed in DJI's US Shopify product list at check (Not disclosed); DJI Korea lists ₩40,900 (1-year) and ₩64,900 (2-year)",
+            "Accessories: Osmo Pocket 3 Battery Handle $79, Wide-Angle Lens $49, ND Filter Set $59, Carrying Bag $49, Mini Tripod $16, Expansion Adapter $19"
+          ],
+          "verdict": "The lowest US body price for a 1-inch gimbal camera. If you specifically want the 2026 Pocket 4's built-in storage and 4K/240fps, DJI's US store cannot sell it to you today.",
+          "url": "https://us.store.dji.com/products/osmo-pocket-3",
+          "offers": [
+            {
+              "provider": "DJI",
+              "url": "https://us.store.dji.com/products/osmo-pocket-3",
+              "price": 439.0,
+              "currency": "USD",
+              "is_lowest": true
+            }
+          ]
+        }
+      ],
+      "price_basis": {
+        "type": "listed_price",
+        "currency": "USD",
+        "conditions": "Action, 360 and vlog cameras · 3 cameras · cloud subscriptions, care plans and hidden extras · USD list price before tax",
+        "checked_at": "2026-12-31T00:20:00+09:00",
+        "checked_at_kst": "2026-12-31 00:20 KST",
+        "checked_at_utc": "2026-12-30T15:20Z",
+        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+        "basis_line": "Checked 2026-12-31 00:20 KST · USD · Action/360/vlog cameras · cloud subscriptions, care plans, missing extras · Sources: gopro.com/en/us, gopro.com subscription terms, store.insta360.com, us.store.dji.com · official store and service pages · Prices may change"
+      },
+      "sources": [
+        {
+          "provider": "GoPro — HERO13 Black buy page (US)",
+          "url": "https://gopro.com/en/us/shop/cameras/buy/hero13black/CHDHX-131-master.html",
+          "type": "official_pricing",
+          "checked_at": "2026-12-31T00:20:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "GoPro — Cameras and MISSION 1",
+          "url": "https://gopro.com/en/us/shop/cameras",
+          "type": "official_pricing",
+          "checked_at": "2026-12-31T00:20:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "GoPro — Subscription",
+          "url": "https://gopro.com/en/us/shop/subscriptions",
+          "type": "official_pricing",
+          "checked_at": "2026-12-31T00:20:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Insta360 — X6 and US store",
+          "url": "https://store.insta360.com/product/x6",
+          "type": "official_pricing",
+          "checked_at": "2026-12-31T00:20:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Insta360 — Insta360+ and FlexiCare X6",
+          "url": "https://store.insta360.com/product/insta360plus",
+          "type": "official_pricing",
+          "checked_at": "2026-12-31T00:20:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "DJI — Osmo Pocket 3 (US store)",
+          "url": "https://us.store.dji.com/products/osmo-pocket-3",
+          "type": "official_pricing",
+          "checked_at": "2026-12-31T00:20:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        }
+      ],
+      "last_checked_at": "2026-12-31T00:20:00+09:00",
+      "price_checked_at": "2026-12-31T00:20:00+09:00",
+      "link_status": "blocked",
+      "freshness_tier": "A",
+      "next_review_at": "2027-01-14",
+      "freshness_status": "fresh",
+      "effective_review_at": "2027-01-14",
+      "review_reason": "scheduled_refresh",
+      "promo_expires_at": null,
+      "promo_note": null,
+      "season_ends_at": null,
+      "season_status": null,
+      "season_note": null,
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
+      "link_status_counts": {
+        "ok": 5,
+        "redirect": 0,
+        "blocked": 1,
+        "broken": 0,
+        "unchecked": 0
+      }
+    },
     {
       "id": "en-hcaptcha-vs-turnstile-vs-recaptcha",
       "locale": "en",
@@ -159,7 +483,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -309,7 +633,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -325,7 +649,7 @@
       "category": "AI & SaaS Tools",
       "title": "Inngest vs Trigger.dev vs Temporal Cloud Pricing 2027: Executions, Credits and Actions — Which Serverless Workflow Bill Explodes First?",
       "url": "https://a2alabs.dev/en/inngest-vs-trigger-dev-vs-temporal-cloud.html",
-      "summary": "",
+      "summary": "What does a 5-step background job actually cost at 100,000 or 1 million runs a month? We opened the official pricing pages of Inngest, Trigger.dev and Temporal Cloud in USD on 2026-12-30 and read how each one counts a run, a step and a wait. The headline: Inngest Free gives 50,000 executions a month and Pro is $99/month with 1M executions then $50 per million — but an execution is metered per function run and per step, so 5 step.run() calls use 6 executions . Trigger.dev Free gives $5 of credits a month, Hobby is $10 and Pro is $50/month with $50 of credits , plus $0.000025 per run and compute from $0.0000338 per second (Small 1x). Temporal Cloud has no base fee: $150 in credits for 90 days, then $50 per million actions for the first 5M falling to $25, active storage $0.042/GB-hour, and developer support at 10% of usage.",
       "updated_at": "2026-12-30T22:35:00+09:00",
       "disclosure": "No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.",
       "product_count": 3,
@@ -459,7 +783,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -637,7 +961,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 6,
         "redirect": 0,
@@ -815,7 +1139,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 5,
         "redirect": 2,
@@ -993,7 +1317,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 7,
         "redirect": 0,
@@ -1126,7 +1450,7 @@
       ],
       "last_checked_at": "2026-12-30T23:40:00+09:00",
       "price_checked_at": "2026-12-30T23:40:00+09:00",
-      "link_status": "broken",
+      "link_status": "blocked",
       "freshness_tier": "A",
       "next_review_at": "2027-01-13",
       "freshness_status": "fresh",
@@ -1137,12 +1461,12 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
-        "ok": 0,
+        "ok": 1,
         "redirect": 0,
         "blocked": 2,
-        "broken": 1,
+        "broken": 0,
         "unchecked": 0
       }
     },
@@ -1281,7 +1605,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -1428,7 +1752,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -1653,7 +1977,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 6,
         "redirect": 3,
@@ -1817,7 +2141,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 1,
@@ -1973,7 +2297,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 0,
@@ -2144,7 +2468,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 5,
         "redirect": 0,
@@ -2369,7 +2693,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 7,
         "redirect": 3,
@@ -2516,7 +2840,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -2667,7 +2991,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -2838,7 +3162,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 6,
         "redirect": 0,
@@ -3000,7 +3324,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 0,
         "redirect": 0,
@@ -3167,7 +3491,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 0,
@@ -3321,7 +3645,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 0,
@@ -3485,13 +3809,13 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
-        "ok": 2,
+        "ok": 3,
         "redirect": 0,
         "blocked": 2,
         "broken": 0,
-        "unchecked": 1
+        "unchecked": 0
       }
     },
     {
@@ -3636,7 +3960,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 5,
         "redirect": 0,
@@ -3783,7 +4107,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -3960,7 +4284,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 2,
@@ -4124,7 +4448,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 1,
@@ -4302,7 +4626,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 3,
@@ -4449,7 +4773,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -4599,13 +4923,254 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 2,
         "redirect": 0,
         "blocked": 1,
         "broken": 0,
         "unchecked": 0
+      }
+    },
+    {
+      "id": "en-nuphy-vs-lofree-vs-wooting-keyboard-pricing",
+      "locale": "en",
+      "currency": "USD",
+      "category": "AI & SaaS Tools",
+      "title": "NuPhy vs Lofree vs Wooting 2027: What Does a Low-Profile or Rapid-Trigger Keyboard Really Cost With Extras, Warranty and Returns?",
+      "url": "https://a2alabs.dev/en/nuphy-vs-lofree-vs-wooting-keyboard-pricing.html",
+      "summary": "A keyboard's sticker price rarely covers the whole desk: switches, keycaps, a case or wrist rest, shipping and a return can each add to the bill. On 2027-01-01 06:00 KST we opened the product pages, warranty, return and shipping policies of NuPhy, Lofree and Wooting , and read the prices, what is in the box, the add-on prices shown on the product pages, warranty length, return windows and who pays return shipping. Every amount is the vendor's published USD price before tax unless it says otherwise. The three brands build for different desks. NuPhy sells thin low-profile wireless boards — the Air75 V3 is $139.95 in the Holiday Sale — with a 30-day no-questions-asked return and a 1-year warranty. Lofree sells designer low-profile boards; Flow Lite 2 84 is $109 with tri-mode wireless, VIA support and a 1-year warranty, but change-of-mind returns last only 7 days and the original shipping fee is deducted. Wooting sells wired analog Hall-effect boards with rapid trigger; the 60HE v2 starts at $179.99, carries a 4-year warranty and a 30-day return, and its Wootility software runs in the browser at no charge.",
+      "updated_at": "2027-01-01T06:00:00+09:00",
+      "disclosure": "No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.",
+      "product_count": 3,
+      "products": [
+        {
+          "name": "NuPhy — Air75 V3 $139.95 in the Holiday Sale (regular $159.95 calculated); 1-year warranty, 30-day return",
+          "anchor": "nuphy",
+          "badge": "Cheapest low-profile add-ons · 30-day return · 1-year warranty",
+          "price": "$139.95",
+          "price_note": "Holiday Sale, $20 off automatically · NuFolio $20.97 · wrist rest $13.30 · keycaps $20.93 · USD before tax",
+          "price_detail": "Board with case and wrist rest: $173.92 before tax (calculated)",
+          "highlights": [
+            "Air75 V3 price: $139.95 with an automatic $20 Holiday Sale discount; the page showed the sale ending in about 3 days; regular price about $159.95 (calculated)",
+            "In the box: Air75 V3 keyboard, USB-C to USB-C cable, 2.4GHz dongle, high-profile and low-profile knob modules, screwdriver, keycap and switch puller, extra keycaps (10 for ANSI-US), manual",
+            "Build: 75% layout, 13.2 mm body, 3.5 mm travel, gasket mount, hot-swappable low-profile switches, double-shot PBT keycaps, aluminium top and PC bottom, 1,000 Hz polling, 20 RGB modes",
+            "Switches and layouts: Blush nano (best seller), Red nano, Brown nano; layouts ANSI-US, JIS, ISO-DE, ISO-UK and ISO-FR; macOS, Windows, Android and iOS",
+            "Add-on prices: NuFolio keyboard case $20.97 (was $29.95); Mono wrist rest $13.30 (was $19.00); keycaps $20.93 (was $29.90); desk mat $13.30 (was $19.00)",
+            "Software: NuPhyIO 2.0 for key, light and macro settings; the page does not state whether it runs in a browser or only as an installed app"
+          ],
+          "verdict": "Pick NuPhy if you want a thin low-profile wireless board with a 30-day return and cheap add-ons. Remember that the $139.95 price is a Holiday Sale, the board is not rapid trigger, and a non-defective return means you pay the shipping.",
+          "url": "https://nuphy.com/products/nuphy-air75-v3",
+          "offers": [
+            {
+              "provider": "nuphy.com — Air75 V3",
+              "url": "https://nuphy.com/products/nuphy-air75-v3",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            },
+            {
+              "provider": "nuphy.com — Return Policy",
+              "url": "https://nuphy.com/pages/return-policy",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            }
+          ]
+        },
+        {
+          "name": "Lofree — Flow Lite 2 84 $109, Flow Lite 2 100 $119, Flow 2 84 from $159, Hyzen from $269",
+          "anchor": "lofree",
+          "badge": "Cheapest board $109 · 7-day return · 1-year warranty",
+          "price": "$109–$269",
+          "price_note": "Flow Lite 2 84 $109 · 100 $119 · Flow 2 84 from $159 · Hyzen from $269 · USD before tax",
+          "price_detail": "Flow Lite 2 84 adds $10 less than the 100-key version and $70 less than the Hyzen (calculated)",
+          "highlights": [
+            "Flow Lite 2 84: $109; 75% layout with 84 keys, 45g POM Echo switches, PBT keycaps, display screen, flip-out kickstand, 3,000 mAh battery up to 100 hours, tri-mode 2.4GHz, Bluetooth and wired USB-C",
+            "Flow Lite 2 100: $119; 100-key layout with the same switches, keycaps and connectivity",
+            "Other boards: Flow 2 84 from $159 in several switch and colour options (a Mac variant is also listed at $159); 432Hz Polar Moss $199; Wanderfree $149; Lipstick from $189; Hyzen magnetic from $269",
+            "Software: Compatible with Lofree Hub and VIA for customisation and macros; VIA is a free browser configurator for supported boards",
+            "Extras: Keycap sets from $49.99 to $59 (Retrowave, Tarot, Mecha, Bronze, Meow, Retro, Van Gogh, Dear Kitty, Matrix); Prism and Clouds palm rests $39; numpad $79; desk mat $39; switches sold separately",
+            "Warranty: 1-year limited warranty (12 months); battery covered for 12 months; separately sold accessories such as cables and leather straps are not covered"
+          ],
+          "verdict": "Pick Lofree if you want the cheapest low-profile wireless board or a designer look with VIA support. Remember that change-of-mind returns last only 7 days, the return shipping and original shipping fee are on you, and separately sold accessories are outside the warranty.",
+          "url": "https://www.lofree.co/products/flow-lite-2-84-low-profile-mechanical-keyboard",
+          "offers": [
+            {
+              "provider": "lofree.co — Flow Lite 2 84",
+              "url": "https://www.lofree.co/products/flow-lite-2-84-low-profile-mechanical-keyboard",
+              "price": 109.0,
+              "currency": "USD",
+              "is_lowest": true
+            },
+            {
+              "provider": "lofree.co — Refund Policy",
+              "url": "https://www.lofree.co/pages/refund-policy",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            }
+          ]
+        },
+        {
+          "name": "Wooting — 60HE v2 $179.99–$239.99, 80HE+ from $199.99, 60HE+ from $154.99, 4-year warranty",
+          "anchor": "wooting",
+          "badge": "Rapid trigger · 4-year warranty · 30-day return · free web Wootility",
+          "price": "$179.99–$239.99",
+          "price_note": "80HE+ from $199.99 · 60HE+ from $154.99 · wrist rest $32.99 · Optimum Case $139.99 · UwU $39.99 · USD before tax",
+          "price_detail": "60HE v2 at $179.99 costs about $90 less than Lofree's Hyzen at $269 (calculated)",
+          "highlights": [
+            "60HE v2: $179.99 to $239.99 by configuration; 60% layout, True 8 kHz polling, rapid trigger, 0.1 mm adjustable actuation, Lekker Tikken switches, FR4 plate, PBT keycaps, aluminium or ABS case, classic or split-spacebar layout",
+            "80HE+: From $199.99; tenkeyless analog Hall-effect keyboard with Lekker Tikken Medium switches and true 8 kHz polling",
+            "60HE+ (previous model): From $154.99; 60% analog keyboard with Lekker L60 switches; a standalone module with PCB and essentials is sold without keycaps, switches or case",
+            "Accessories: 60HE (v2) wrist rest $32.99; Optimum Case $139.99 (built for the 60HE+, keycaps sold separately); Wooting UwU macropad $39.99 with Lekker Tikken Light switches",
+            "Warranty: 4-year warranty on most keyboards, modules and keyboard cases, 2 years on LED components, 2 years on most accessories, from the date of shipment; valid for Wooting store orders registered to your email",
+            "Returns: 30-day return from delivery; defective items get return shipping covered (replacement or full refund); change of mind means you pay return shipping — the return label fee is not covered worldwide except in the Netherlands"
+          ],
+          "verdict": "Pick Wooting if you want rapid trigger, 8 kHz polling and the longest warranty here. Remember it is wired only, the price is a range that changes with configuration, and a change-of-mind return pays the return shipping outside the Netherlands.",
+          "url": "https://wooting.io/wooting-60he-v2",
+          "offers": [
+            {
+              "provider": "wooting.io — 60HE v2",
+              "url": "https://wooting.io/wooting-60he-v2",
+              "price": 179.99,
+              "currency": "USD",
+              "is_lowest": true
+            },
+            {
+              "provider": "wooting.io — Warranty Policy",
+              "url": "https://wooting.io/policies/warranty-policy",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            }
+          ]
+        }
+      ],
+      "price_basis": {
+        "type": "listed_price",
+        "currency": "USD",
+        "conditions": "Mechanical keyboards · 3 brands · low-profile wireless, rapid trigger, extras, warranty and return fees · USD list price before tax",
+        "checked_at": "2027-01-01T06:00:00+09:00",
+        "checked_at_kst": "2027-01-01 06:00 KST",
+        "checked_at_utc": "2026-12-31T21:00Z",
+        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+        "basis_line": "2027-01-01 06:00 KST · USD · NuPhy vs Lofree vs Wooting · low-profile wireless, rapid trigger, extras, warranty, return fees, web configurators · sources: nuphy.com product pages and support pages, lofree.co product and policy pages, wooting.io product and policy pages · official pages · prices may change"
+      },
+      "sources": [
+        {
+          "provider": "NuPhy — Air75 V3 product page",
+          "url": "https://nuphy.com/products/nuphy-air75-v3",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "NuPhy — home page and gaming keyboards",
+          "url": "https://nuphy.com/collections/gaming-keyboards",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "NuPhy — Return Policy",
+          "url": "https://nuphy.com/pages/return-policy",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "NuPhy — 1-year warranty",
+          "url": "https://nuphy.com/pages/1-year-warranty",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Lofree — Flow Lite 2 84 product page",
+          "url": "https://www.lofree.co/products/flow-lite-2-84-low-profile-mechanical-keyboard",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Lofree — home and keyboard collection",
+          "url": "https://www.lofree.co/collections/keyboards",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Lofree — Refund Policy",
+          "url": "https://www.lofree.co/pages/refund-policy",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Lofree — Warranty Policy",
+          "url": "https://www.lofree.co/pages/warranty",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Wooting — home page",
+          "url": "https://wooting.io/",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Wooting — 60HE v2 product page",
+          "url": "https://wooting.io/wooting-60he-v2",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Wooting — 60HE+ product page",
+          "url": "https://wooting.io/wooting-60he",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Wooting — Warranty Policy",
+          "url": "https://wooting.io/policies/warranty-policy",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Wooting — Return and Cancellation Policy",
+          "url": "https://wooting.io/policies/return-and-cancellation-policy",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        }
+      ],
+      "last_checked_at": "2027-01-01T06:00:00+09:00",
+      "price_checked_at": "2027-01-01T06:00:00+09:00",
+      "link_status": "unchecked",
+      "freshness_tier": "A",
+      "next_review_at": "2027-01-15",
+      "freshness_status": "fresh",
+      "effective_review_at": "2027-01-15",
+      "review_reason": "scheduled_refresh",
+      "promo_expires_at": null,
+      "promo_note": null,
+      "season_ends_at": null,
+      "season_status": null,
+      "season_note": null,
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
+      "link_status_counts": {
+        "ok": 0,
+        "redirect": 0,
+        "blocked": 0,
+        "broken": 0,
+        "unchecked": 13
       }
     },
     {
@@ -4748,7 +5313,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -4926,7 +5491,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 0,
@@ -5073,7 +5638,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -5232,7 +5797,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -5386,7 +5951,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 0,
@@ -5550,7 +6115,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 6,
         "redirect": 0,
@@ -5704,7 +6269,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 0,
@@ -5852,13 +6417,226 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
         "blocked": 0,
         "broken": 0,
         "unchecked": 0
+      }
+    },
+    {
+      "id": "en-patreon-vs-buy-me-a-coffee-vs-ko-fi-pricing",
+      "locale": "en",
+      "currency": "USD",
+      "category": "AI & SaaS Tools",
+      "title": "Patreon vs Buy Me a Coffee vs Ko-fi 2027: Which “0% to 10%” Creator Platform Actually Leaves You the Most From a $5 Member?",
+      "url": "https://a2alabs.dev/en/patreon-vs-buy-me-a-coffee-vs-ko-fi-pricing.html",
+      "summary": "“No monthly fee” and “0% fees” rarely mean you keep the whole payment. On 2027-01-01 06:00 KST we opened the pricing pages, creator-fee breakdowns, terms and help articles of Patreon, Buy Me a Coffee and Ko-fi , and read every fee that applies to a creator's income: platform fee, payment processing, micropayment rates, currency conversion, payout fees, subscription surcharges and the Apple fee on iOS purchases. Every rate is the vendor's published USD rate before tax unless it says otherwise. The three platforms take money at different steps. Patreon charges a platform fee of 10% on its standard plan, then processing by payment method, a 2.5% conversion fee for other currencies, a payout fee and a 30% Apple cut on iOS in-app purchases. Buy Me a Coffee charges a flat 5% platform fee on every payment and passes Stripe's card and payout fees through, with small surcharges for international cards and subscriptions. Ko-fi charges 0% on one-time tips on Free, 5% on memberships, shop sales and commissions, and 0% on everything with Gold at $12 a month — while payment processing stays in your own PayPal or Stripe account.",
+      "updated_at": "2027-01-01T06:00:00+09:00",
+      "disclosure": "No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.",
+      "product_count": 3,
+      "products": [
+        {
+          "name": "Patreon — 10% platform fee, 2.9% + $0.30 processing, 2.5% conversion, payout fees, 30% Apple on iOS",
+          "anchor": "patreon",
+          "badge": "10% standard plan · processing by method · 30% Apple on iOS",
+          "price": "10% + processing",
+          "price_note": "PayPal 1% payout · $0.25 US direct deposit · iOS Apple fee 30% · USD before tax",
+          "price_detail": "A $5 US card payment leaves about $4.06 before payout; a $3 tier leaves about $2.45 (calculated)",
+          "highlights": [
+            "Platform fee: 10% of successfully processed membership and one-time purchases on the standard plan for pages published after August 4, 2025; legacy Founders 5%, Pro 8% and Pro + Merch 11% are closed to new creators",
+            "Processing — USD: Card or Apple Pay 2.9% + $0.30; PayPal or Venmo US 2.9% + $0.30; PayPal or Venmo non-US 3.9% + $0.30",
+            "Micropayments — USD: Tiers priced at $3 or less: 5% + $0.10 (card, Apple Pay, US PayPal or Venmo) or 6% + $0.10 (non-US PayPal or Venmo)",
+            "Non-USD processing: EUR 3.4% + €0.35, GBP 3.4% + £0.35, CAD 3.2% + CA$0.35, AUD 3% + A$0.30, and 13 currencies in total",
+            "Currency conversion: 2.5% on any payment in a currency different from your payout currency, calculated on the full amount including tax",
+            "Payout fees: US direct deposit via Stripe $0.25 per payout; PayPal 1% (min $0.25, cap $20, $10 minimum payout); non-US USD creators: Payoneer wallet $1.00 ($25 minimum), USD bank $0.50 per payout, or $0.25 + 1.55% for USD-to-local-currency payouts"
+          ],
+          "verdict": "Pick Patreon if you need tiers, annual memberships and community tools and can accept the highest standard fees here. Remember that 10% is only the platform's share, that tiers of $3 or less pay a different processing rate, and that iOS in-app purchases carry Apple's 30% fee.",
+          "url": "https://www.patreon.com/pricing",
+          "offers": [
+            {
+              "provider": "patreon.com/pricing",
+              "url": "https://www.patreon.com/pricing",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            },
+            {
+              "provider": "support.patreon.com — Creator fees overview",
+              "url": "https://support.patreon.com/hc/en-us/articles/11111747095181-Creator-fees-overview",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            }
+          ]
+        },
+        {
+          "name": "Buy Me a Coffee — 5% per payment plus Stripe 2.9% + $0.30, +1.5% non-US card, +0.7% subscription",
+          "anchor": "buymeacoffee",
+          "badge": "5% flat · Stripe 2.9% + $0.30 · surcharges on non-US cards and subscriptions",
+          "price": "5% + Stripe",
+          "price_note": "Payout 0.5% + $0.50 US or 1.25% + $0.50 cross-border · minimum payout $10 · USD before tax",
+          "price_detail": "A $5 US one-time coffee leaves about $4.31 before payout; a $10 one leaves about $8.91 (calculated)",
+          "highlights": [
+            "Platform fee: 5% per transaction on every payment: coffees, memberships, shop items and commissions; no monthly fee",
+            "Card processing: Stripe 2.9% + $0.30 per successful transaction",
+            "Surcharges: +1.5% for international (outside the US) card transactions; +0.7% for subscription payments",
+            "Payout fee: Stripe payout fee of 0.5% + $0.50 per payout for US accounts and 1.25% + $0.50 per cross-border payout (outside the US)",
+            "Payouts: Payouts go to your Stripe account and then your bank; minimum payout $10; the first payout takes about 7 to 14 days with account review; after that about 3 to 5 business days",
+            "Covering the fee: You can choose whether supporters cover the credit card fee; the 5% platform fee stays yours either way"
+          ],
+          "verdict": "Pick Buy Me a Coffee if you want no monthly fee and the simplest 5% rate on every kind of payment. Remember that Stripe's 2.9% + $0.30, the 1.5% non-US card surcharge, the 0.7% subscription surcharge and a per-payout fee are all added on top.",
+          "url": "https://help.buymeacoffee.com/en/articles/8105744-how-to-calculate-charges-on-your-payment",
+          "offers": [
+            {
+              "provider": "help.buymeacoffee.com — Charges",
+              "url": "https://help.buymeacoffee.com/en/articles/8105744-how-to-calculate-charges-on-your-payment",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            },
+            {
+              "provider": "buymeacoffee.com/terms",
+              "url": "https://buymeacoffee.com/terms",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            }
+          ]
+        },
+        {
+          "name": "Ko-fi — 0% on one-time tips (Free), 5% on memberships and shop sales, Gold $12/mo for 0%",
+          "anchor": "kofi",
+          "badge": "0% on tips · 5% on memberships · Gold $12/mo for 0%",
+          "price": "0–5% + processor",
+          "price_note": "Gold $12/mo · your own PayPal or Stripe fees (usually around 3% + $0.30) · USD before tax",
+          "price_detail": "Gold breaks even at about $240 a month in payments at a 5% fee (calculated)",
+          "highlights": [
+            "Free: $0/mo; 0% service fee on one-time tips and crowdfunding goals; 5% on monthly tips, membership tiers, commissions and shop sales",
+            "Standard (default for new creators): $0/mo; 5% service fee on everything including one-time tips; unlocks supporter-only content, scheduled posts, shorter page name, custom branding and colours",
+            "Gold: $12/mo; 0% service fee on tips, memberships, shop sales and commissions; perks of Standard included",
+            "Processor fees: Ko-fi does not process payments: you connect your own PayPal or Stripe, and their usual fees still apply, typically around 3% + $0.30",
+            "Payouts: Payments go straight into your own PayPal or Stripe account; Ko-fi never holds the money and charges no payout fee",
+            "Currencies: 10 currencies: USD, EUR, GBP, AUD, BRL, CAD, JPY, SGD, THB and NZD; only payments in a different currency are converted by your processor"
+          ],
+          "verdict": "Pick Ko-fi if you want the lowest fee on one-time tips or a direct relationship with Stripe or PayPal. Remember that Free's 0% covers tips only, memberships and shop sales cost 5% unless you pay $12 a month for Gold, and the processor's own fees always apply.",
+          "url": "https://ko-fi.com/pricing",
+          "offers": [
+            {
+              "provider": "ko-fi.com/pricing",
+              "url": "https://ko-fi.com/pricing",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            },
+            {
+              "provider": "help.ko-fi.com — Does Ko-fi take a fee?",
+              "url": "https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            }
+          ]
+        }
+      ],
+      "price_basis": {
+        "type": "listed_price",
+        "currency": "USD",
+        "conditions": "Creator membership platforms · 3 services · platform fees, payment processing, iOS 30%, payout and currency fees · USD list price before tax",
+        "checked_at": "2027-01-01T06:00:00+09:00",
+        "checked_at_kst": "2027-01-01 06:00 KST",
+        "checked_at_utc": "2026-12-31T21:00Z",
+        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+        "basis_line": "2027-01-01 06:00 KST · USD · Patreon vs Buy Me a Coffee vs Ko-fi · platform fee, processing, iOS 30%, payout, currency conversion · sources: patreon.com/pricing, support.patreon.com creator fees and iOS in-app articles, help.buymeacoffee.com, buymeacoffee.com/terms, ko-fi.com/pricing, help.ko-fi.com · official pages · rates may change"
+      },
+      "sources": [
+        {
+          "provider": "Patreon — Pricing",
+          "url": "https://www.patreon.com/pricing",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Patreon Help Center — Creator fees overview",
+          "url": "https://support.patreon.com/hc/en-us/articles/11111747095181-Creator-fees-overview",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Patreon Help Center — How iOS in-app purchases work on Patreon",
+          "url": "https://support.patreon.com/hc/en-us/articles/27991664769677-How-iOs-in-app-purchases-work-on-Patreon",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Buy Me a Coffee Help Center — How to calculate charges on your payment?",
+          "url": "https://help.buymeacoffee.com/en/articles/8105744-how-to-calculate-charges-on-your-payment",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Buy Me a Coffee Help Center — Frequently Asked Questions",
+          "url": "https://help.buymeacoffee.com/en/articles/4539170-frequently-asked-questions",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Buy Me a Coffee — Terms of Use",
+          "url": "https://buymeacoffee.com/terms",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Ko-fi — Pricing",
+          "url": "https://ko-fi.com/pricing",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Ko-fi Help — Does Ko-fi take a fee?",
+          "url": "https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Ko-fi Help — Supporter payments FAQ",
+          "url": "https://help.ko-fi.com/hc/en-us/articles/360013140633-Supporter-payments-FAQ",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        }
+      ],
+      "last_checked_at": "2027-01-01T06:00:00+09:00",
+      "price_checked_at": "2027-01-01T06:00:00+09:00",
+      "link_status": "unchecked",
+      "freshness_tier": "A",
+      "next_review_at": "2027-01-15",
+      "freshness_status": "fresh",
+      "effective_review_at": "2027-01-15",
+      "review_reason": "scheduled_refresh",
+      "promo_expires_at": null,
+      "promo_note": null,
+      "season_ends_at": null,
+      "season_status": null,
+      "season_note": null,
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
+      "link_status_counts": {
+        "ok": 0,
+        "redirect": 0,
+        "blocked": 0,
+        "broken": 0,
+        "unchecked": 9
       }
     },
     {
@@ -6016,7 +6794,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 5,
         "redirect": 0,
@@ -6201,11 +6979,11 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 7,
-        "redirect": 0,
-        "blocked": 2,
+        "redirect": 1,
+        "blocked": 1,
         "broken": 0,
         "unchecked": 0
       }
@@ -6351,7 +7129,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -6518,7 +7296,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 0,
@@ -6666,7 +7444,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -6813,7 +7591,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 2,
         "redirect": 1,
@@ -6984,7 +7762,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 6,
         "redirect": 0,
@@ -7169,7 +7947,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 8,
         "redirect": 0,
@@ -7333,7 +8111,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 0,
@@ -7497,7 +8275,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 2,
         "redirect": 0,
@@ -7673,11 +8451,11 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
-        "ok": 6,
+        "ok": 7,
         "redirect": 0,
-        "blocked": 2,
+        "blocked": 1,
         "broken": 0,
         "unchecked": 0
       }
@@ -7820,7 +8598,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -7967,7 +8745,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 2,
         "redirect": 1,
@@ -8117,13 +8895,226 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
         "blocked": 0,
         "broken": 0,
         "unchecked": 0
+      }
+    },
+    {
+      "id": "en-sider-vs-monica-vs-merlin-pricing",
+      "locale": "en",
+      "currency": "USD",
+      "category": "AI & SaaS Tools",
+      "title": "Sider vs Monica vs Merlin 2027: Which AI Sidebar Free Plan Runs Out First and What Do Credits Cost?",
+      "url": "https://a2alabs.dev/en/sider-vs-monica-vs-merlin-pricing.html",
+      "summary": "An AI sidebar looks free until the daily credits stop and a yearly charge leaves your card. On 2027-01-01 06:00 KST we opened the pricing pages, help-center credit articles, terms and refund policies of Sider, Monica and Merlin , switched Sider's billing toggle to both positions, and read the plan prices, free allowances, credit rules, renewal terms and refund windows. Every amount is the vendor's published USD price before tax unless it says otherwise. The three sell the same browser sidebar in different ways. Sider is the cheapest to start — Nano is $10 a month, or $90 a year with 2,500 bonus credits a month — but its free plan's YouTube, image and PDF allowances are one-off lifetime totals. Monica has the largest free daily allowance (40 basic-model queries a day) and sells Pro at $99 a year, Max at $199 for the first year and Ultra at $995 a year, all shown as yearly prices. Merlin sells Pro at $29 a month or $228 a year and advertises “unlimited” basic models, which its own FAQ says are bound by fair-use limits.",
+      "updated_at": "2027-01-01T06:00:00+09:00",
+      "disclosure": "No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.",
+      "product_count": 3,
+      "products": [
+        {
+          "name": "Sider — free 30 credits a day; Nano $10/mo, Lite $25, Pro $50, Max $70 for two months then $100",
+          "anchor": "sider",
+          "badge": "Cheapest paid entry · free lifetime caps · yearly refund 7 days less 7%",
+          "price": "$0–$100/mo",
+          "price_note": "Yearly: $90–$900 billed today · 25% off + bonus credits · USD before tax",
+          "price_detail": "Every yearly tier works out to $0.00075 per credit before tax (calculated)",
+          "highlights": [
+            "Free plan: 30 basic credits a day; 5 YouTube summaries, 10 Painter images, 10 PDF, file or link chats in total; 200 pages per PDF",
+            "Nano: $10/mo (7,500 credits/mo) or $90/yr, shown as $7.50/mo, with 2,500 bonus credits a month; temporary cloud computer on demand",
+            "Lite: $25/mo (15,000 credits/mo) or $225/yr, shown as $18.75/mo, with 10,000 bonus credits a month; dedicated cloud computer 2 vCPU, 2 GB RAM, 40 GB SSD (worth $10/mo)",
+            "Pro: $50/mo (35,000 credits/mo) or $450/yr, shown as $37.50/mo, with 15,000 bonus credits a month; 2 vCPU, 4 GB RAM, 40 GB SSD (worth $15/mo)",
+            "Max: $70/mo for the first two months then $100/mo (80,000 credits/mo), or $900/yr, shown as $75/mo, with 20,000 bonus credits a month; 4 vCPU, 8 GB RAM, 40 GB SSD (worth $20/mo)",
+            "All plans include: Chat with GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Neon, DeepSeek and more; Hand browser agent; Code; Create images, videos, slides and documents; audio to text; commercial use"
+          ],
+          "verdict": "Pick Sider if you want the lowest paid entry price and a browser sidebar that does many jobs. Remember that free image and PDF allowances are lifetime totals, monthly fees do not come back, and a yearly refund needs a request within 7 days and fewer than 500 credits used.",
+          "url": "https://sider.ai/pricing",
+          "offers": [
+            {
+              "provider": "sider.ai/pricing",
+              "url": "https://sider.ai/pricing",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            },
+            {
+              "provider": "sider.ai help center — Credit Issue",
+              "url": "https://sider.ai/help-center/faqs/sider-credit-issue",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            }
+          ]
+        },
+        {
+          "name": "Monica — free 40 queries a day; Pro $99/yr, Max $199 first year, Ultra $995/yr",
+          "anchor": "monica",
+          "badge": "Largest free daily allowance · yearly prices only · payments final",
+          "price": "$0–$995/yr",
+          "price_note": "Pro $8.3/mo · Max $16.6/mo (first year, $299/yr after) · Ultra $82.9/mo · yearly billing shown",
+          "price_detail": "Pro saves 17% on yearly billing by the page’s own label (calculated monthly equivalent $8.3/mo)",
+          "highlights": [
+            "Free: 40 accesses to basic models a day; Claude Haiku 5.5, Gemini 3.5 Flash-Lite, GPT-6 Luna; basic writing, translation and summaries; limited trials of image and video generation, ChatPDF, web search and advanced features; 3 login devices",
+            "Pro: $99/yr shown as $8.3/mo; 5,000 basic-model queries and 200 advanced-model queries a month; 1,500 Advanced Credits; 5 login devices; priority email support",
+            "Max: $199/yr first year shown as $16.6/mo against $299/yr (Flash Sale 33%); unlimited basic and advanced models under beta rules; 4,500 Advanced Credits; 5 login devices; Max remains in beta testing",
+            "Ultra: $995/yr shown as $82.9/mo; unlimited basic and advanced models; 20,000 Advanced Credits; 10 login devices; the page says it was added for heavier AI Agent use",
+            "Advanced Credits: Pay for Deep Research, Create Slides, Image Studio, Browser Operator, image and video generation, ChatPDF and the custom context limit; each plan includes a monthly number",
+            "Billing: The pricing page shows annual billing; annual billing saves 17% on Pro and Ultra and 33% on Max by the page’s own labels; the monthly-billing price is not printed"
+          ],
+          "verdict": "Pick Monica if you want the biggest free daily allowance or unlimited advanced models on a yearly plan. Keep in mind that the page shows yearly prices only, Advanced Credits run the agent features, and payments are final unless your local law says otherwise.",
+          "url": "https://monica.im/pricing",
+          "offers": [
+            {
+              "provider": "monica.im/pricing",
+              "url": "https://monica.im/pricing",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            },
+            {
+              "provider": "monica.im — Terms of Use",
+              "url": "https://monica.im/terms",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            }
+          ]
+        },
+        {
+          "name": "Merlin — free with limited models; Pro $29/mo or $228/yr ($19/mo); Teams $15 per seat a month yearly",
+          "anchor": "merlin",
+          "badge": "Many premium models on one bill · fair-use ceiling · 3-day refund",
+          "price": "$0–$228/yr",
+          "price_note": "Monthly $29 · yearly $19/mo billed $228 · Teams $19/seat monthly, $15/seat yearly ($180/yr)",
+          "price_detail": "Yearly Pro saves $120 a year against monthly (calculated); yearly Teams saves $48 a seat a year (calculated)",
+          "highlights": [
+            "Free: $0; limited access to Basic models and Plus-level models, basic image generation, limited access to 70+ AI tools and Chrome extension features",
+            "Pro monthly: $29/mo; “unlimited” Basic models under fair use, 50x usage on Plus-level models, GPT 6.1 Sol and Claude Opus 5.5, advanced image and video generation, 70+ AI tools, 100k-token context window",
+            "Pro yearly: $19/mo billed $228 a year (save 35%); same features as monthly Pro",
+            "Teams: $19 per seat a month on monthly billing, $15 per seat a month billed yearly at $180 a seat; minimum team size 2 on the English page and 5 on the Korean page; adds team management, a larger context window and a usage dashboard",
+            "Fair use: The page says limits are directly proportional to the price paid after discount; the terms say plans bought after 15 August 2026 have limits communicated on the plan pages",
+            "Older Pro accounts: The terms give $16 a day and $100 a month as the default limits for standard Pro accounts bought before 15 August 2026 ($29 a month or $228 a year), measured as Merlin's own cost"
+          ],
+          "verdict": "Pick Merlin if you want several premium models on one bill at $19 a month on the yearly plan. Know that “unlimited” is fair-use, a discounted purchase lowers your cap in proportion, and the refund window is only 3 days.",
+          "url": "https://www.getmerlin.in/pricing",
+          "offers": [
+            {
+              "provider": "getmerlin.in/pricing",
+              "url": "https://www.getmerlin.in/pricing",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            },
+            {
+              "provider": "Merlin — Refund Policy",
+              "url": "https://www.getmerlin.in/refund-policy",
+              "price": null,
+              "currency": "USD",
+              "is_lowest": null
+            }
+          ]
+        }
+      ],
+      "price_basis": {
+        "type": "listed_price",
+        "currency": "USD",
+        "conditions": "AI browser assistants · 3 services · free credits, credit deductions, annual auto-renewal · USD list price before tax",
+        "checked_at": "2027-01-01T06:00:00+09:00",
+        "checked_at_kst": "2027-01-01 06:00 KST",
+        "checked_at_utc": "2026-12-31T21:00Z",
+        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+        "basis_line": "2027-01-01 06:00 KST · USD · Sider vs Monica vs Merlin · free credits, credit deductions, yearly billing, refunds · sources: sider.ai/pricing, sider.ai help center, monica.im/pricing, monica.im/terms, getmerlin.in/pricing, getmerlin.in/refund-policy, getmerlin.in/terms-and-conditions · official pages · prices may change"
+      },
+      "sources": [
+        {
+          "provider": "Sider — Pricing & Plans",
+          "url": "https://sider.ai/pricing",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Sider Help Center — Credit Issue",
+          "url": "https://sider.ai/help-center/faqs/sider-credit-issue",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Sider Help Center — Credits Calculation Rules",
+          "url": "https://sider.ai/help-center/credits/New-Credits-Calculation-Rules",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Monica — Plans & Pricing",
+          "url": "https://monica.im/pricing",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Monica — Terms of Use",
+          "url": "https://monica.im/terms",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Monica — Help Center: Common Questions",
+          "url": "https://monica.im/help/FAQs/common_question",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Merlin — Pricing",
+          "url": "https://www.getmerlin.in/pricing",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Merlin — Refund Policy",
+          "url": "https://www.getmerlin.in/refund-policy",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        },
+        {
+          "provider": "Merlin — Terms and Conditions",
+          "url": "https://www.getmerlin.in/terms-and-conditions",
+          "type": "official_pricing",
+          "checked_at": "2027-01-01T06:00:00+09:00",
+          "note": "Official pricing, FAQ and help pages, USD"
+        }
+      ],
+      "last_checked_at": "2027-01-01T06:00:00+09:00",
+      "price_checked_at": "2027-01-01T06:00:00+09:00",
+      "link_status": "unchecked",
+      "freshness_tier": "A",
+      "next_review_at": "2027-01-15",
+      "freshness_status": "fresh",
+      "effective_review_at": "2027-01-15",
+      "review_reason": "scheduled_refresh",
+      "promo_expires_at": null,
+      "promo_note": null,
+      "season_ends_at": null,
+      "season_status": null,
+      "season_note": null,
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
+      "link_status_counts": {
+        "ok": 0,
+        "redirect": 0,
+        "blocked": 0,
+        "broken": 0,
+        "unchecked": 9
       }
     },
     {
@@ -8309,7 +9300,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 7,
         "redirect": 0,
@@ -8480,7 +9471,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 0,
@@ -8496,7 +9487,7 @@
       "category": "AI & SaaS Tools",
       "title": "Snowflake vs BigQuery vs ClickHouse Cloud Pricing 2027: Credits, Slot-Hours, Compute Units and What 1 TB a Month Really Costs",
       "url": "https://a2alabs.dev/en/snowflake-vs-bigquery-vs-clickhouse-cloud.html",
-      "summary": "",
+      "summary": "What does a 1 TB data warehouse cost for a month? We opened the official pricing pages of Snowflake, BigQuery and ClickHouse Cloud in USD on 2026-12-30 and read the credit table, the slot-hour rates and the compute-unit definition line by line. The headline: Snowflake sells credits at $2.00 Standard, $3.00 Enterprise, $4.00 Business Critical (AWS US East; $2.75/$4.05/$5.50 in Seoul) and bills on-demand storage at $23 per TB per month; a Standard XS warehouse burns 1 credit an hour, M 4, L 8. BigQuery on-demand is $6.25 per TiB scanned after the first 1 TiB free each month , or slot-based editions at $0.04 (Standard), $0.06 (Enterprise), $0.10 (Enterprise Plus) per slot-hour . ClickHouse Cloud charges $0.2181 (Basic), $0.2985 (Scale) or $0.3903 (Enterprise) per compute-unit-hour and $25.30 per TB-month of storage, where one compute unit is 8 GiB RAM and 2 vCPU.",
       "updated_at": "2026-12-30T22:35:00+09:00",
       "disclosure": "No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.",
       "product_count": 3,
@@ -8630,7 +9621,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 2,
         "redirect": 0,
@@ -8784,7 +9775,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 0,
@@ -8962,7 +9953,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 7,
         "redirect": 0,
@@ -9113,7 +10104,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 0,
@@ -9264,7 +10255,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 0,
@@ -9411,7 +10402,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -9575,7 +10566,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 5,
         "redirect": 0,
@@ -9722,7 +10713,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -9872,7 +10863,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -10024,7 +11015,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 1,
@@ -10171,7 +11162,7 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 3,
         "redirect": 0,
@@ -10328,835 +11319,11 @@
       "season_ends_at": null,
       "season_status": null,
       "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
+      "link_status_checked_at": "2027-01-01T07:33:14+09:00",
       "link_status_counts": {
         "ok": 4,
         "redirect": 0,
         "blocked": 1,
-        "broken": 0,
-        "unchecked": 0
-      }
-    },
-    {
-      "id": "en-teachable-vs-thinkific-vs-podia-pricing",
-      "locale": "en",
-      "currency": "USD",
-      "category": "AI & SaaS Tools",
-      "title": "Teachable vs Thinkific vs Podia Pricing 2027: Monthly Fees vs Transaction Fees and Where the Total Cost Flips",
-      "url": "https://a2alabs.dev/en/teachable-vs-thinkific-vs-podia-pricing.html",
-      "summary": "Selling a course in 2027? We opened the official pricing pages of Teachable, Thinkific and Podia in USD on 2026-12-31 and read the monthly fee, the transaction fee, the annual discount and the limit on products, students and email subscribers that changes at each tier. The headline: Teachable Starter is $39/month or $29/month billed yearly with a 7.5% transaction fee ; Builder is $89 or $69 with 0%. Thinkific Start is $109/month or $82/month billed yearly with no platform transaction fee (if you use Thinkific Payments; otherwise a 2.0% third-party gateway fee applies on Start). Podia Mover is $49/month or $42/month billed yearly ($504) with a 5% transaction fee ; Shaker is $99 or $84 with 0%. The break-even points: at $6,240 a year in course sales the cheapest plan flips from Teachable Starter to Podia Mover, and at $6,480 from Podia Mover to Teachable Builder (calculated).",
-      "updated_at": "2026-12-31T05:40:00+09:00",
-      "disclosure": "No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.",
-      "product_count": 3,
-      "products": [
-        {
-          "name": "Teachable — the cheapest entry, with a 7.5% cut that ends at Builder",
-          "anchor": "teachable",
-          "badge": "Starter $39/mo ($29 yearly, 7.5% fee) · Builder $89 ($69, 0%) · Growth $189 ($139) · Custom · 7-day trial, 30-day guarantee",
-          "price": "$29–$139",
-          "price_note": "Starter $39/month or $29/month billed yearly ($348/yr) with 7.5% fee, 5 products · Builder $89 or $69 ($828/yr) with 0%, 10 products · Growth $189 or $139 ($1,668/yr), 50 products · Custom quote · 7-day free trial, 30-day money-back guarantee",
-          "price_detail": "Official pricing page: teachable.com/pricing · checked 2026-12-31 05:40 KST",
-          "highlights": [
-            "Starter ($39 monthly / $29 yearly): Basic tools for getting started: 5 products, create with AI, iOS and Android student apps, global payments and taxes, upsells and cart recovery, 7.5% transaction fee. “7-day free trial. 30-day guarantee.” Yearly saves $120.",
-            "Builder ($89 monthly / $69 yearly): Essential features for a multi-product offering: 10 products, 0% transaction fee, affiliate program, real-time support. Yearly saves $240.",
-            "Growth ($189 monthly / $139 yearly): Powerful tools for growing revenue: 50 products, course certificates, remove Teachable branding, imported students, custom admin permissions, free subtitles and translations. Yearly saves $600. The page asks “Selling more than $12k/yr? Contact sales to get speci…",
-            "Custom: High-volume education businesses: everything in Growth plus dedicated success manager, seamless bulk sales, flexible product/student/admin seats, sandbox school, priority SLA-based support, automated international tax handling, white-glove onboarding, migration assistance.",
-            "Fees on top of the plan: Processing fees: 2.9% + 30¢ US credit/debit cards, 3.9% + 30¢ international cards, 3.49% + 49¢ US PayPal, 4.99% + 49¢ international PayPal; chargeback fee $15; optional BackOffice fee 2–2.8%; payouts daily. Transaction fee: 7.5% on Starter only; 0% on Builder, Growth and Cu…",
-            "Billing and cancellation: Plans auto-renew each billing cycle until cancelled; you may cancel any time and cancellation takes effect at the end of the current billing cycle. Annual billing saves 22% compared with monthly. The page displays a “Get 3 months for the price of 1” promotion."
-          ],
-          "verdict": "The best entry price: $348/year plus 7.5%. Once sales pass $6,240 a year, Builder at $828/year with 0% fees is cheaper than Starter (calculated) — and it is the cheapest of the nine plans above $6,480.",
-          "url": "https://teachable.com/pricing",
-          "offers": [
-            {
-              "provider": "Teachable",
-              "url": "https://teachable.com/pricing",
-              "price": 29.0,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        },
-        {
-          "name": "Thinkific — no platform transaction fee, but the highest monthly entry ($82–$109) and no free plan",
-          "anchor": "thinkific",
-          "badge": "Start $109/mo ($82 annual) · Grow $219 ($164) · Expand $499 ($374) · Enterprise Plus custom · no free plan, 30-day trial · 2.0%/1.0%/0.5% third-party gateway fee",
-          "price": "$82–$499",
-          "price_note": "Start $109/month or $82/month billed annually ($978/yr) · Grow $219 or $164 ($1,968/yr) · Expand $499 or $374 ($4,488/yr) · Enterprise Plus custom · 25% annual saving · 30-day free trial",
-          "price_detail": "Official pricing page: thinkific.com/pricing · checked 2026-12-31 05:40 KST",
-          "highlights": [
-            "Start ($109 monthly / $82 annual): Everything to sell, engage and grow: unlimited courses, live cohorts and coaching, unlimited Zoom sessions, quizzes/assignments/certificates, bundles/upsells/payment plans, memberships and subscriptions, custom domain; 10,000 current students; 1 community and 10 s…",
-            "Grow ($219 monthly / $164 annual): More selling power: removes Thinkific branding, 3 communities, bulk enrollment and imports, B2B sales and invoicing, phone and priority chat support, API access and webhooks, student engagement reports; 400 GB/mo video; max group size 100; 6 administrators.",
-            "Expand ($499 monthly / $374 annual): Fully branded platform: 10 communities with 200 spaces, 1,000 GB/mo video, unlimited group sizes, email white-labeling and custom SSL, 15 administrator accounts, revenue sharing with up to 10 partners, dedicated launch support; phone and priority chat support.",
-            "Enterprise Plus (custom): Dedicated end-to-end support, AI teaching assistant, single sign-on (SSO), SCORM support, learning paths, exams and credentialing, CRM integrations (HubSpot, Salesforce), custom roles and additional administrators, custom analytics dashboards.",
-            "Fees and add-ons: Thinkific Payments is the default processor in the US, Canada, UK, EU, Australia and more: no platform gateway fee, card fees per country (US/Canada 2.9% + 30¢; Australia 1.75% + A$0.30; EU 1.7% + €0.25, etc.). If you use a third-party gateway (own Stripe/PayPal): 2.0% on Start, 1…",
-            "Trial, cancellation and price history: No free plan; Start, Grow and Expand each begin with a 30-day trial, and you can upgrade, downgrade or cancel at any time including during the trial. A support article says prices rose on 13 August 2026: Start $99 → $109 monthly ($888 → $978 annual), Grow $199…"
-          ],
-          "verdict": "The most course and community features per dollar at the entry tier (live cohorts, unlimited Zoom, 10,000 students) and 0% platform fees with Thinkific Payments — but it costs $978/year versus $348 for Teachable Starter, and using your own Stripe/PayPal adds 2.0% on Start.",
-          "url": "https://www.thinkific.com/pricing/",
-          "offers": [
-            {
-              "provider": "Thinkific",
-              "url": "https://www.thinkific.com/pricing/",
-              "price": 82.0,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        },
-        {
-          "name": "Podia — a 14-day no-card trial, a 5% fee on the entry plan and email subscribers tied to each tier",
-          "anchor": "podia",
-          "badge": "Mover $49/mo ($42 yearly, 5% fee) · Shaker $99 ($84, 0%) · Earthquaker $179 ($150) · 14-day free trial, no card · 100/500/1,000 email subscribers",
-          "price": "$42–$150",
-          "price_note": "Mover $49/month or $42/month billed yearly ($504/yr) with 5% fee, 100 email subscribers, 50 products · Shaker $99 or $84 ($1,008/yr) with 0% fees, 500 subscribers, 150 products · Earthquaker $179 or $150 ($1,800/yr) with 0% fees, 1,000 subscribers, unlimited products",
-          "price_detail": "Official pricing page: podia.com/pricing · checked 2026-12-31 05:40 KST",
-          "highlights": [
-            "Mover ($49 monthly / $42 yearly): Just getting started: 100 email subscribers, 5% transaction fees, unlimited customers, 50 products, 500 videos, 25 spaces, Podia Agent. Everyone gets online courses, events, website and blog, custom domain, landing pages, 1,900+ embeds, Podia AI tools, sales tax (2…",
-            "Shaker ($99 monthly / $84 yearly): More room to grow: 500 email subscribers, no Podia transaction fees, 150 products, 1,000 videos, 100 spaces, 1 assistant, affiliate marketing, upsells, PayPal, Zapier.",
-            "Earthquaker ($179 monthly / $150 yearly): Going all-in, no limits: 1,000 email subscribers, no Podia fees, unlimited products, unlimited videos, unlimited spaces, unlimited assistants.",
-            "Trial, refunds and plan changes: 14-day free trial with no credit card and no plan chosen until you are ready. Upgrade, downgrade or switch from monthly to annual at any time. If you cancel after paying, write within 72 hours of your most recent payment for a refund; no partial refunds on annual pl…",
-            "Fees and migration: 5% transaction fee on Mover only; no Podia fees on Shaker or Earthquaker. Your processor (Stripe or PayPal) charges the standard 2.9% + 30¢, which may vary by location. Migration: Mover up to 50 products; Shaker and Earthquaker up to 150 products.",
-            "What the page does not show: Podia Email pricing above the included subscriber allowances (the page says you can add more anytime but gives no price); the price of “Podia Agent”; any enterprise tier."
-          ],
-          "verdict": "The most forgiving start (14-day trial with no card, no plan picked) and the cheapest 0%-fee plan at $1,008/year (Shaker). Mover’s 5% is the cheapest option only in the narrow $6,240–$6,480 band of annual sales, and the subscriber caps (100/500/1,000) are low.",
-          "url": "https://www.podia.com/pricing",
-          "offers": [
-            {
-              "provider": "Podia",
-              "url": "https://www.podia.com/pricing",
-              "price": 42.0,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        }
-      ],
-      "price_basis": {
-        "type": "listed_price",
-        "currency": "USD",
-        "conditions": "Online course platform pricing · 3 platforms · monthly fee vs transaction fee, break-even point · USD list price before tax",
-        "checked_at": "2026-12-31T05:40:00+09:00",
-        "checked_at_kst": "2026-12-31 05:40 KST",
-        "checked_at_utc": "2026-12-30T20:40Z",
-        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
-        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
-        "basis_line": "Checked 2026-12-31 05:40 KST · USD · online course platform pricing · monthly fee vs transaction fee, break-even · official pricing pages · Prices may change"
-      },
-      "sources": [
-        {
-          "provider": "Teachable pricing",
-          "url": "https://teachable.com/pricing",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T05:40:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Thinkific pricing",
-          "url": "https://www.thinkific.com/pricing/",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T05:40:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Podia pricing",
-          "url": "https://www.podia.com/pricing",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T05:40:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        }
-      ],
-      "last_checked_at": "2026-12-31T05:40:00+09:00",
-      "price_checked_at": "2026-12-31T05:40:00+09:00",
-      "link_status": "blocked",
-      "freshness_tier": "A",
-      "next_review_at": "2027-01-14",
-      "freshness_status": "fresh",
-      "effective_review_at": "2027-01-14",
-      "review_reason": "scheduled_refresh",
-      "promo_expires_at": null,
-      "promo_note": null,
-      "season_ends_at": null,
-      "season_status": null,
-      "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
-      "link_status_counts": {
-        "ok": 2,
-        "redirect": 0,
-        "blocked": 1,
-        "broken": 0,
-        "unchecked": 0
-      }
-    },
-    {
-      "id": "en-time-tracking-apps-pricing",
-      "locale": "en",
-      "currency": "USD",
-      "category": "AI & SaaS Tools",
-      "title": "Time Tracking App Pricing Compared 2027: Toggl Track vs Clockify vs Harvest",
-      "url": "https://a2alabs.dev/en/time-tracking-apps-pricing.html",
-      "summary": "Planning a new year of billed hours? We opened the official pricing pages of Clockify, Toggl Track and Harvest in USD on 2026-12-30 and read every plan, free-user limit and seat rule line by line. The headline: Clockify has the largest free plan — up to 5 users — and the cheapest paid seat at $3.99/seat/month billed annually ($4.99 monthly) , with Standard (invoicing and time off) at $5.49 and Pro at $7.99 . Toggl Track is free for up to 3 users , then Starter $9/user/month billed annually ($12 monthly) and Premium $16 ($24 monthly) . Harvest is free for 1 seat and 2 projects ; Teams is $9/seat/month billed annually ($11 monthly) and Enterprise $14 ($17.50) — annual billing takes 20% off.",
-      "updated_at": "2026-12-30T20:00:00+09:00",
-      "disclosure": "No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.",
-      "product_count": 3,
-      "products": [
-        {
-          "name": "Clockify — the largest free plan and the cheapest paid seat, but every invited user is a paid seat",
-          "anchor": "clockify",
-          "badge": "Free up to 5 users · Basic $3.99 · Standard $5.49 · Pro $7.99 · Enterprise $11.99 (annual)",
-          "price": "$0–$11.99/seat/mo",
-          "price_note": "Free up to 5 users · Basic $3.99 ($4.99 monthly) · Standard $5.49 ($6.99) · Pro $7.99 ($9.99) · Enterprise $11.99 ($14.99) · Bundle $12.99 ($15.99)",
-          "price_detail": "Official pricing page: clockify.me/pricing (USD; annual and monthly prices shown side by side)",
-          "highlights": [
-            "Price: Basic $3.99/seat/month billed annually, or $4.99 billed monthly. Standard $5.49 annually, or $6.99 monthly. Pro $7.99 annually, or $9.99 monthly. Enterprise $11.99 annually, or $14.99 monthly. The Cake.com Productivity Suite bundle (time tracking, team communication, project management) is $…",
-            "Free tier: Free for up to 5 users with unlimited tracking, time tracker, timesheet, auto tracker, calendar, mobile and desktop apps, Pomodoro timer, idle detection and reminders, team activity and time reports. The FAQ says you can “invite up to 4 people for free” and that the data range on the FRE…",
-            "Seat rule: “Every active or invited user listed on your Team page occupies one paid seat. This includes the Owner, Admins, Managers, and Members. Deactivated users do not occupy a seat.” Kiosk-only limited seats are cheaper: $0.79 to $2.39 a month billed annually ($0.99 to $2.99 monthly).",
-            "What each tier adds: Basic: add time for others, hide time and pages, required fields, bulk edit, kiosk, time audit, estimates, templates, import, billable rates. Standard: time off, invoicing, recurring invoices, approval, lock time, attendance and overtime, targets, manager role, task rates, roun…",
-            "Billing: Monthly or annual; when a subscription expires the account is downgraded to the free version.",
-            "Verdict: The cheapest paid seat ($3.99) and the largest free plan (5 users). Invoicing starts on Standard at $5.49, and you must deactivate people you are not billing for to free up seats."
-          ],
-          "verdict": "A team of up to 5 users can stay on Clockify Free; beyond that, Standard at $5.49/seat/month billed annually is the cheapest plan that includes invoicing, approvals and time off.",
-          "url": "https://clockify.me/pricing",
-          "offers": [
-            {
-              "provider": "Clockify",
-              "url": "https://clockify.me/pricing",
-              "price": 0.0,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        },
-        {
-          "name": "Toggl Track — free for 3 users, billable rates at $9, profitability and approvals at $16",
-          "anchor": "toggl",
-          "badge": "Free up to 3 users · Starter $9/user/mo · Premium $16/user/mo (annual)",
-          "price": "$0–$16/user/mo",
-          "price_note": "Free up to 3 users · Starter $9/user/mo billed annually ($12 monthly) · Premium $16 ($24 monthly) · Enterprise: contact us",
-          "price_detail": "Official pricing page: toggl.com/pricing (USD; annual prices shown first)",
-          "highlights": [
-            "Price: Starter $9 per user per month billed annually, or $12 billed monthly. Premium $16 per user per month billed annually, or $24 billed monthly. Enterprise is contact-sales only. The page says “Save up to 33% a year”.",
-            "Free tier: Free for up to 3 users: manual and real-time timers, focus mode, calendar integrations, simple planning with tasks, boards and task estimates, Toggl AI, and personal-level insights. The FAQ says the free plan is built to be usable solo and for teams “up to 3 users”.",
-            "What each tier adds: Starter: billable rates, team-level productivity and revenue reports, timeline views and milestones, project dashboards, capacity basics (PTO, public holidays, flexible hours). Premium: labor costs and profitability reports, fixed fee projects and project expenses, budget and c…",
-            "Add-ons & trial: Time Off Management $2 per user per month; Capacity Management $6 per user per month ($5 billed annually, save 17%). Both Starter and Premium come with a 30-day trial. On Free you can assign tasks only to yourself and enter invoice amounts manually.",
-            "Billing: Monthly or annual; the free plan is free forever.",
-            "Verdict: The simplest path from free to billable rates: Starter at $9 a user is the same annual price as Harvest Teams, with Toggl AI included on every plan. Premium at $16 is the step for profitability, budgets and approvals."
-          ],
-          "verdict": "For a team that bills hourly, Toggl Track Starter at $9/user/month billed annually adds billable rates and team reports; choose Premium ($16) only if you need labor-cost profitability or timesheet approvals.",
-          "url": "https://toggl.com/pricing",
-          "offers": [
-            {
-              "provider": "Toggl Track",
-              "url": "https://toggl.com/pricing",
-              "price": 0.0,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        },
-        {
-          "name": "Harvest — the only free plan with invoicing, and an enterprise tier with SSO at $14",
-          "anchor": "harvest",
-          "badge": "Free 1 seat, 2 projects · Teams $9/seat/mo · Enterprise $14/seat/mo (annual)",
-          "price": "$0–$14/seat/mo",
-          "price_note": "Free 1 seat, 2 projects · Teams $9/seat/mo billed annually ($11 monthly) · Enterprise $14/seat/mo ($17.50 monthly) · Enterprise Plus: custom",
-          "price_detail": "Official pricing page: getharvest.com/pricing (USD; 20% off annual)",
-          "highlights": [
-            "Price: Teams: from $9 per seat per month billed annually ($108 per seat a year) or from $11 billed monthly. Enterprise: from $14 per seat per month billed annually ($168 per seat a year) or from $17.50 billed monthly. Enterprise Plus is custom pricing. “All prices in USD.” Paying for the year gives…",
-            "Free tier: Free forever for 1 seat and 2 projects: time tracking, invoicing, expense tracking, Mac and iOS apps, up to 4 custom reports and 50+ core integrations.",
-            "What each tier adds: Teams: unlimited seats, team reporting, team capacity, invoicing, accounting and payment integrations (Stripe, QuickBooks Online, Xero, Deel), billable and cost rates. Enterprise: unlimited custom reports, profitability reporting, timesheet approvals, activity log, SAML-based S…",
-            "Usage and seats: “Your base rate includes core features. As your team grows, additional invoices, projects, clients, and tasks are billed based on what you use.” Seats can be added at any time with a prorated charge, but you cannot remove seats during your current billing cycle — you can indicate t…",
-            "Trial: 30-day free trial, no credit card; if you do not upgrade, the trial account is deactivated after 30 days and your data is kept. SAML SSO cannot be enabled during the trial.",
-            "Verdict: The only free plan of the three that includes invoicing — good for a solo freelancer with two projects. Teams at $9 a seat is the same annual price as Toggl Starter, with invoicing included; Enterprise at $14 adds SSO and profitability."
-          ],
-          "verdict": "A solo freelancer can invoice for free on Harvest Free; for a team that invoices clients, Teams at $9/seat/month billed annually covers unlimited seats and accounting integrations at the same price as Toggl Starter.",
-          "url": "https://www.getharvest.com/pricing",
-          "offers": [
-            {
-              "provider": "Harvest",
-              "url": "https://www.getharvest.com/pricing",
-              "price": 0.0,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        }
-      ],
-      "price_basis": {
-        "type": "listed_price",
-        "currency": "USD",
-        "conditions": "Time tracking · Clockify · Toggl Track · Harvest · USD list price before tax",
-        "checked_at": "2026-12-30T20:00:00+09:00",
-        "checked_at_kst": "2026-12-30 20:00 KST",
-        "checked_at_utc": "2026-12-30T11:00Z",
-        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
-        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
-        "basis_line": "Checked 2026-12-30 20:00 KST · USD · Time tracking · Sources: clockify.me, toggl.com, getharvest.com · official pricing pages · Prices may change"
-      },
-      "sources": [
-        {
-          "provider": "Clockify",
-          "url": "https://clockify.me/pricing",
-          "type": "official_pricing",
-          "checked_at": "2026-12-30T20:00:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Toggl Track",
-          "url": "https://toggl.com/pricing",
-          "type": "official_pricing",
-          "checked_at": "2026-12-30T20:00:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Harvest",
-          "url": "https://www.getharvest.com/pricing",
-          "type": "official_pricing",
-          "checked_at": "2026-12-30T20:00:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        }
-      ],
-      "last_checked_at": "2026-12-30T20:00:00+09:00",
-      "price_checked_at": "2026-12-30T20:00:00+09:00",
-      "link_status": "ok",
-      "freshness_tier": "A",
-      "next_review_at": "2027-01-13",
-      "freshness_status": "fresh",
-      "effective_review_at": "2027-01-13",
-      "review_reason": "scheduled_refresh",
-      "promo_expires_at": null,
-      "promo_note": null,
-      "season_ends_at": null,
-      "season_status": null,
-      "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
-      "link_status_counts": {
-        "ok": 3,
-        "redirect": 0,
-        "blocked": 0,
-        "broken": 0,
-        "unchecked": 0
-      }
-    },
-    {
-      "id": "en-tinder-vs-bumble-vs-hinge-pricing",
-      "locale": "en",
-      "currency": "USD",
-      "category": "AI & SaaS Tools",
-      "title": "Tinder vs Bumble vs Hinge 2027: Why Can Two People Pay Different Prices for the Same Plan?",
-      "url": "https://a2alabs.dev/en/tinder-vs-bumble-vs-hinge-pricing.html",
-      "summary": "Thinking about paying for a dating app for the new year? On 2026-12-31 01:45 KST we read Tinder's, Bumble's and Hinge's terms, help articles and US App Store listings to see what each plan costs, how the billing works and where the price you see can differ from the price someone else sees. The short answer: the companies deliberately keep prices out of their public pages. Tinder's terms reserve the right to vary promotional rates by region, length, bundle size, past purchases and account activity, and Match Group agreed to a $60.5 million California settlement over age-based pricing (final approval 2026-06-05). Bumble says prices may vary by tier, duration and package size and only appear in the app. Hinge publishes tiers and features, not prices, in its help centre. So this guide separates what the stores list, what the companies say, and what third parties reported.",
-      "updated_at": "2026-12-31T01:45:00+09:00",
-      "disclosure": "No affiliate or sponsored links on this page. Every outbound link goes directly to the provider's official pricing page or documentation; we earn no commission. We did not buy or test any plan, and the figures are the providers' published list prices in USD before tax.",
-      "product_count": 3,
-      "products": [
-        {
-          "name": "Tinder — the biggest app, the most personalised price, and weekly plans that renew on their own",
-          "anchor": "tinder",
-          "badge": "No price list · pricing varies by region, length, past purchases, account activity · promo renews at full price · $60.5M age-pricing settlement (final 2026-06-05)",
-          "price": "$13.99–$24.99",
-          "price_note": "US App Store Gold items (no durations) · third-party US monthly: Plus $24.99, Gold $39.99, Platinum $49.99 · weekly from $12.99",
-          "price_detail": "help.tinder.com and tinder.com/terms/intl/en read 2026-12-31 01:45 KST",
-          "highlights": [
-            "Tiers: Plus: unlimited likes, rewinds, Passport, hide ads, incognito, Search. Gold: adds See Who Likes You, weekly Super Likes, 1 Boost a month. Platinum: adds Prioritized Likes",
-            "Terms: Pricing varies by region, subscription length, bundle size, past purchases, account activity and more; promotional rates can vary; renewal at the full price shown when purchased",
-            "App Store items (2026-12-31): Tinder Plus $9.99; Tinder Gold $13.99, $14.99, $18.99, $24.99; 1 Boost $3.99, $6.99, $7.99; 3 Super Likes $9.99; 5 Super Likes $4.99 — durations not shown",
-            "Third-party US prices (Nov 2025): Plus $24.99/mo, $16.66/mo on 6 months, $12.99/wk; Gold $39.99/mo, $23.33/mo on 6 months, $18.99/wk; Platinum $49.99/mo, $29.99/mo on 6 months, $24.99/wk; Select $499/mo by invitation",
-            "Refunds: Generally nonrefundable; EU/EEA/UK/Switzerland 14 days; Korea 7 days; listed US states 3 business days; Tinder.com purchases can be raised within 14 days",
-            "Cancellation: In App Store, Google Play or tinder.com; uninstalling the app does not cancel; plans do not transfer between iOS and Android"
-          ],
-          "verdict": "Best if you want the largest pool and are willing to check your own in-app price. The one-month price is the number to compare; weekly costs about twice as much over four weeks, and promotional rates renew at the price printed when you bought.",
-          "url": "https://tinder.com/",
-          "offers": [
-            {
-              "provider": "Tinder",
-              "url": "https://tinder.com/",
-              "price": 13.99,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        },
-        {
-          "name": "Bumble — no published prices at all, and the most disagreement between official and third-party numbers",
-          "anchor": "bumble",
-          "badge": "App-only price list (Pay plan tab) · Premium $17.99–$32.99 App Store items · weekly perks expire · generally nonrefundable",
-          "price": "$17.99–$32.99",
-          "price_note": "US App Store Bumble Premium items (no durations) · Boost $2.99–$12.99 · Premium+ third-party $79.99/mo",
-          "price_detail": "support.bumble.com and bumble.com/terms read 2026-12-31 01:45 KST",
-          "highlights": [
-            "Tiers: Boost: unlimited likes, 5 SuperSwipes and 1 Spotlight a week, 72-hour extensions, rematch, unlimited Backtrack. Premium: adds see who liked you, advanced filters, Incognito, Travel Mode. Premium+: adds photo insights, fast-tracked likes, daily priority, 2 Notes, 10 SuperSwipes, 2 Spotlights…",
-            "Pricing article (2026-08-03): Cost may vary by tier, duration and package size; see the Pay plan tab in the app; no promo codes; special offers appear as in-app banners",
-            "App Store items (2026-12-31): Bumble Premium $17.99, $19.99, $32.99; Bumble Boost $2.99, $7.99, $8.99, $9.99, $10.99, $12.99; Pack of 1 BumbleCoins $1.99 — durations not shown",
-            "Terms (updated 2026-12-21): Auto-renews at Bumble's then-current price unless cancelled; price changes notified in advance; generally nonrefundable; deleting the account cancels immediately with no refund",
-            "Refunds: Outside the US: weekly subscriptions refundable within 6 days, monthly or longer within 14 days, minus the value used; no refunds for renewals; UK cooling-off rights from 2027-01-01",
-            "Cancellation: At least 24 hours before renewal; through Apple, Google, or Subscription details in the app"
-          ],
-          "verdict": "Watch the in-app price, not the internet's. The App Store's $17.99–$32.99 Premium items are the only printed numbers, and third parties quote one-month Premium anywhere from $39.99 to $79.99. Weekly SuperSwipes, Spotlights and Notes reset every seven days on your purchase weekday.",
-          "url": "https://bumble.com/",
-          "offers": [
-            {
-              "provider": "Bumble",
-              "url": "https://bumble.com/",
-              "price": 17.99,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        },
-        {
-          "name": "Hinge — the only one of the three with a clear public price ladder, and a new cheaper tier",
-          "anchor": "hinge",
-          "badge": "HingeOne $29.99/mo (new 2026-12-09) · Hinge+ $49.99 · HingeX $59.99 · weekly/monthly/3-month/6-month auto-renew · generally nonrefundable",
-          "price": "$29.99/mo",
-          "price_note": "HingeOne · Hinge+ $49.99/mo · HingeX $59.99/mo · six months: $89.99 / $149.99 / $179.99",
-          "price_detail": "help.hinge.co, hinge.co/terms and TechCrunch (2026-12-28) read 2026-12-31 01:45 KST",
-          "highlights": [
-            "Tiers: HingeOne: filters, dating map, unlimited location changes, 10 saved profiles a week. Hinge+: unlimited Likes and all incoming Likes at once. HingeX: always-on boost, See Compatible People Sooner, Priority Likes for 7 days",
-            "Billing: Weekly plan (auto-renews weekly), monthly, three-month billed upfront, six-month billed upfront; all auto-renew",
-            "US prices: HingeOne $29.99 / $54.99 (3 mo) / $89.99 (6 mo); Hinge+ $49.99 / $89.99 / $149.99; HingeX $59.99 / $99.99 / $179.99 (TechCrunch 2026-12-28 for monthly; Mashable 2026-12-09 for 3 and 6 months)",
-            "App Store items (2026-12-31): Hinge Subscription $14.99, $29.99, $34.99; Hinge+ Subscription $16.99, $19.99; Boost $9.99, $19.99; Bundle of three Roses $9.99; Bundle of twelve Roses $29.99",
-            "Payment: iOS: Hinge payment (Stripe) or App Store; Android: Google Play",
-            "Refunds: Most purchases nonrefundable; virtual items final; Stripe purchases within 14 days via support; 3-business-day right to cancel in listed states; EU/EEA/UK/Switzerland 14 days"
-          ],
-          "verdict": "Easiest of the three to price before buying: $29.99 / $49.99 / $59.99 a month, and six months brings the top tier to about $30 a month. Note that HingeOne still caps daily likes — unlimited Likes only start at Hinge+.",
-          "url": "https://hinge.co/",
-          "offers": [
-            {
-              "provider": "Hinge",
-              "url": "https://hinge.co/",
-              "price": 29.99,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        }
-      ],
-      "price_basis": {
-        "type": "listed_price",
-        "currency": "USD",
-        "conditions": "Dating app subscriptions · 3 apps · weekly auto-billing, personalised pricing, app-only price lists, refund rules · USD list price before tax",
-        "checked_at": "2026-12-31T01:45:00+09:00",
-        "checked_at_kst": "2026-12-31 01:45 KST",
-        "checked_at_utc": "2026-12-30T16:45Z",
-        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
-        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
-        "basis_line": "Checked 2026-12-31 01:45 KST · USD · dating app subscriptions · weekly auto-billing, personalised pricing, app-only price lists, refund rules · Sources: help.tinder.com, tinder.com/terms/intl/en, support.bumble.com, bumble.com/terms, help.hinge.co, hinge.co/terms, US App Store listings, TechCrunch (2026-12-28) · official pages + dated news · Prices may change"
-      },
-      "sources": [
-        {
-          "provider": "Tinder — Terms of Use (effective 2026-03-05)",
-          "url": "https://tinder.com/terms/intl/en/",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:45:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Tinder — Help: Tinder subscriptions (updated 2026-12-08)",
-          "url": "https://www.help.tinder.com/hc/en-us/articles/115004487406",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:45:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Tinder — Help: Cancel your subscription; Refund Requests (updated 2026-09-09)",
-          "url": "https://www.help.tinder.com/hc/en-us/articles/115003554466",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:45:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Tinder — US App Store listing (in-app purchases)",
-          "url": "https://apps.apple.com/us/app/tinder-dating-app/id547702041",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:45:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Bumble — Support: Understanding Bumble's paid features; Pricing information for paid features; Managing and Canceling subscriptions (2026-08/09)",
-          "url": "https://support.bumble.com/hc/en-us/articles/32668790872733",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:45:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Bumble — Terms (updated 2026-12-21)",
-          "url": "https://bumble.com/terms",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:45:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Bumble — US App Store listing (in-app purchases)",
-          "url": "https://apps.apple.com/us/app/bumble-dating-app/id930441707",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:45:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Hinge — Help: Subscription and Purchase Benefits; Subscribing; Adjusting or Canceling; How can I request a refund? (updated 2026-12-10 to 12-15)",
-          "url": "https://help.hinge.co/hc/en-us/articles/38014282744595",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:45:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "TechCrunch — How Hinge is courting an AI-wary Gen Z (2026-12-28)",
-          "url": "https://techcrunch.com/2026/12/28/how-hinge-is-courting-an-ai-wary-gen-z/",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:45:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Hinge — US App Store listing (in-app purchases)",
-          "url": "https://apps.apple.com/us/app/hinge-dating-app/id595287172",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:45:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        }
-      ],
-      "last_checked_at": "2026-12-31T01:45:00+09:00",
-      "price_checked_at": "2026-12-31T01:45:00+09:00",
-      "link_status": "blocked",
-      "freshness_tier": "A",
-      "next_review_at": "2027-01-14",
-      "freshness_status": "fresh",
-      "effective_review_at": "2027-01-14",
-      "review_reason": "scheduled_refresh",
-      "promo_expires_at": null,
-      "promo_note": null,
-      "season_ends_at": null,
-      "season_status": null,
-      "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
-      "link_status_counts": {
-        "ok": 6,
-        "redirect": 3,
-        "blocked": 4,
-        "broken": 0,
-        "unchecked": 0
-      }
-    },
-    {
-      "id": "en-todoist-vs-ticktick-vs-things-3-pricing",
-      "locale": "en",
-      "currency": "USD",
-      "category": "AI & SaaS Tools",
-      "title": "Todoist vs TickTick vs Things 3 2027: Which To-Do App Is Cheaper After Year One?",
-      "url": "https://a2alabs.dev/en/todoist-vs-ticktick-vs-things-3-pricing.html",
-      "summary": "Budgeting for a to-do app in 2027? On 2026-12-31 01:15 KST we opened the pricing pages, App Store listing and support articles of Todoist, TickTick and Things 3 and read exactly how each one charges: monthly and yearly prices, what the free tier allows, which features sit behind the paywall, and what happens when a trial ends or a plan is cancelled. All three are personal task managers used on phones and computers; only Todoist and TickTick sell team features. The three price models pull in different directions. Todoist is a subscription with a free Beginner tier that caps projects at five. TickTick is a single Premium subscription — $49.99 a year, after a 39% rise from $35.99 — that covers every device you sign in on. Things 3 is a one-time purchase sold separately for each Apple platform, with no subscription, no team sharing and no Windows, Android or web app. The trap is rarely the headline price; it is the project cap, the hidden monthly option, the platform you did not buy and the renewal you did not notice.",
-      "updated_at": "2026-12-31T01:15:00+09:00",
-      "disclosure": "No affiliate or sponsored links on this page. Every outbound link goes directly to the provider's official pricing page or documentation; we earn no commission. We did not buy or test any plan, and the figures are the providers' published list prices in USD before tax.",
-      "product_count": 3,
-      "products": [
-        {
-          "name": "Todoist — the most usable free team plan, and the only one here with a real free trial",
-          "anchor": "todoist",
-          "badge": "Pro 7-day trial → $5/mo billed yearly ($60) · free plan stops at 5 projects · yearly plans refundable 30 days",
-          "price": "$60/yr",
-          "price_note": "$5/month billed yearly · $7/month monthly · Free: 5 personal projects, 10 AI captures a month",
-          "price_detail": "todoist.com/pricing read 2026-12-31 01:15 KST",
-          "highlights": [
-            "Free (Beginner): 5 personal projects, 5 team projects, 1 connected calendar, 5 MB file uploads, 3 custom filters, 1 week of reporting history, automatic reminders on dated tasks, 10 AI-powered task capture sessions a month, 120+ integrations, Todoist Comms, apps on every device",
-            "Pro: 300 personal projects, 3 connected calendars, 100 MB file uploads, 150 filter views, custom reminders, calendar and table layouts, task duration, deadlines, unlimited AI task capture and Ramble (fair use), full reporting history, Todoist Automations (beta), auto backups",
-            "Business: Everything in Pro for every member, up to 500 team projects, People tab, advanced project insights, team activity reporting, shared templates, 1,000 team members and guests, team roles and permissions, centralized team billing; $8 per user a month billed yearly ($96) or $10 monthly, plus…",
-            "Trials: Pro 7 days, Business 14 days; the free Beginner plan needs no payment method",
-            "Cancelling: Cancel from billing settings anytime; paid features last to the end of the billing period; data stays, but projects above the new plan's limits become view-only. Yearly subscriptions can be refunded within 30 days of purchase or renewal",
-            "Price changes: Todoist says it will let you know before any price change applies at your next renewal"
-          ],
-          "verdict": "Best for people who want a strong free plan or team projects; Pro at $60 a year is the priciest subscription here, and the free tier's 5-project cap arrives quickly.",
-          "url": "https://www.todoist.com/pricing",
-          "offers": [
-            {
-              "provider": "Todoist",
-              "url": "https://www.todoist.com/pricing",
-              "price": 60.0,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        },
-        {
-          "name": "TickTick — the cheapest paid year, with a price rise the page does not mention",
-          "anchor": "ticktick",
-          "badge": "Yearly price up from $35.99 to $49.99 in 2026 · $4.99 monthly only in the App Store · 14-day refund on web purchases",
-          "price": "$49.99/yr",
-          "price_note": "less than $4.17/month billed yearly · $4.99/month in the US App Store · Free: 9 lists, 99 tasks per list",
-          "price_detail": "ticktick.com/about/upgrade, ticktick.com/education and the US App Store listing read 2026-12-31 01:15 KST",
-          "highlights": [
-            "Free: 9 lists, 99 tasks per list, 2 reminders per task, 19 checklist items per task, 1 attachment a day, 2 members per shared list, 5 habits, 5 countdowns, list and Kanban views, NLP dates, cross-platform sync",
-            "Premium: 299 lists, 999 tasks per list, 5 reminders per task, 199 attachments a day, 29 members per shared list, 299 habits, 299 countdowns, multiple calendar views, timeline view, task duration, email reminders, AI Features, MCP servers, AI assistant, AI voice capture, recording summary, themes, f…",
-            "Price: US$49.99 a year (less than US$4.17 a month); $4.99 a month appears in the US App Store listing and in the web app's upgrade window, not on ticktick.com; students, faculty and staff get 25% off one year at US$37.99 after document review",
-            "Cancelling: Cancel from the TickTick web app for Stripe, PayPal or Google Play subscriptions, or from Apple account settings for App Store subscriptions; refunds within 14 days of purchase on Google Play, PayPal or Stripe only; App Store refunds via Apple",
-            "After expiry: All data is retained; you continue as a free user without Premium features"
-          ],
-          "verdict": "The best value subscription for one person across phone and desktop — if you accept that the yearly price jumped 39% in 2026 and there is no trial.",
-          "url": "https://ticktick.com/about/upgrade",
-          "offers": [
-            {
-              "provider": "TickTick",
-              "url": "https://ticktick.com/about/upgrade",
-              "price": 49.99,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        },
-        {
-          "name": "Things 3 — pay once per Apple device and never see a renewal again",
-          "anchor": "things3",
-          "badge": "One-time purchase per platform · no trial on iPhone, iPad or Vision · free Things Cloud sync",
-          "price": "$49.99",
-          "price_note": "Mac one-time · iPhone + Watch $9.99 · iPad $19.99 · Vision Pro $29.99 · no subscription",
-          "price_detail": "culturedcode.com/things/lookup.json and Cultured Code support pages read 2026-12-31 01:15 KST",
-          "highlights": [
-            "Pricing (US): Mac $49.99 · iPhone and Watch $9.99 · iPad $19.99 · Vision Pro $29.99; each a one-time purchase, sold separately; the Apple Watch app is included with the iPhone app; extra devices of the same kind install at no extra charge",
-            "Trial: 15 days on Mac only with all features, then read-only mode; no trial on iPhone, iPad or Vision because the apps are paid up front without in-app purchases; after expiry data is kept and picked up on purchase",
-            "Sync and platforms: Things Cloud is free with the purchase and syncs Mac, iPad, iPhone, Apple Watch and Vision Pro; macOS 13.3, iOS/iPadOS 16.4, visionOS 27 or later; no Windows, Android, Linux or web app",
-            "Sharing: No real-time sharing or collaboration of lists; Apple Family Sharing is supported so family members can use the app at no extra cost",
-            "Discounts and refunds: No discounts, no bundles, no upgrade discount; students can check Apple's Education program and businesses Apple's Volume Purchase Program; refunds are handled by Apple",
-            "AI (Things 3.26): Public beta MCP support from 22 December 2026: a local MCP server on the Mac and a cloud MCP server for iPhone and iPad; all AI connections are off unless you enable them"
-          ],
-          "verdict": "The cheapest option after the first year for iPhone and Mac owners, and the only one you can never be auto-renewed on — at the cost of Apple-only platforms and no shared lists.",
-          "url": "https://culturedcode.com/things/",
-          "offers": [
-            {
-              "provider": "Things 3 (Cultured Code)",
-              "url": "https://culturedcode.com/things/",
-              "price": 49.99,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        }
-      ],
-      "price_basis": {
-        "type": "listed_price",
-        "currency": "USD",
-        "conditions": "To-do and habit apps · 3 apps · subscription vs one-time purchase, TickTick's 2026 price rise, per-platform pricing · USD list price before tax",
-        "checked_at": "2026-12-31T01:15:00+09:00",
-        "checked_at_kst": "2026-12-31 01:15 KST",
-        "checked_at_utc": "2026-12-30T16:15Z",
-        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
-        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
-        "basis_line": "Checked 2026-12-31 01:15 KST · USD · to-do and habit apps · subscription vs one-time purchase, TickTick's 2026 price rise, per-platform pricing · Sources: todoist.com/pricing, ticktick.com/about/upgrade, ticktick.com/education, TickTick US App Store listing, culturedcode.com/things/lookup.json, culturedcode.com/things/support · official pages · Prices may change"
-      },
-      "sources": [
-        {
-          "provider": "Todoist — Pricing (plans, comparison table and FAQ)",
-          "url": "https://www.todoist.com/pricing",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:15:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "TickTick — Upgrade (plans, comparison and FAQ)",
-          "url": "https://ticktick.com/about/upgrade",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:15:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "TickTick — Education discount",
-          "url": "https://ticktick.com/education",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:15:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "TickTick — US App Store listing (in-app purchases)",
-          "url": "https://apps.apple.com/us/app/ticktick-to-do-list-calendar/id626144601",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:15:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Cultured Code — Things pricing lookup (US)",
-          "url": "https://culturedcode.com/things/lookup.json",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:15:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Cultured Code — Getting Things, Trying the App and Syncing with Things Cloud",
-          "url": "https://culturedcode.com/things/support/",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:15:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Cultured Code — Things blog: Things 3.26 adds MCP support (22 December 2026)",
-          "url": "https://culturedcode.com/things/blog/",
-          "type": "official_pricing",
-          "checked_at": "2026-12-31T01:15:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        }
-      ],
-      "last_checked_at": "2026-12-31T01:15:00+09:00",
-      "price_checked_at": "2026-12-31T01:15:00+09:00",
-      "link_status": "ok",
-      "freshness_tier": "A",
-      "next_review_at": "2027-01-14",
-      "freshness_status": "fresh",
-      "effective_review_at": "2027-01-14",
-      "review_reason": "scheduled_refresh",
-      "promo_expires_at": null,
-      "promo_note": null,
-      "season_ends_at": null,
-      "season_status": null,
-      "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
-      "link_status_counts": {
-        "ok": 8,
-        "redirect": 0,
-        "blocked": 0,
-        "broken": 0,
-        "unchecked": 0
-      }
-    },
-    {
-      "id": "en-transactional-email-api-pricing",
-      "locale": "en",
-      "currency": "USD",
-      "category": "AI & SaaS Tools",
-      "title": "Postmark vs Mailgun vs Resend Pricing 2027: Free Limits, Overage Rates and the Real Cost per 1,000 Emails",
-      "url": "https://a2alabs.dev/en/transactional-email-api-pricing.html",
-      "summary": "Sending password resets and receipts is free until it is not. We opened the official pricing pages of Postmark, Mailgun and Resend in USD on 2026-12-30 and read the free tier, the paid tiers and the overage rate per 1,000 emails line by line. The headline: Postmark Free sends 100 emails a month and allows no overages; paid starts at Basic $15/month for 10,000 emails (extra $1.80 per 1,000). Mailgun Free sends 3,000 a month but caps you at 100 a day; Basic is $15/month for 10,000 , and with the page’s volume selector set to 50,000 emails/month it shows Foundation at $35/month (free for the first month) and Scale at $90/month for 100,000 . Resend Free also sends 3,000 a month (100 a day); Pro is $20/month for 50,000 with overage at $0.90 per 1,000, and Scale is $90/month for 100,000 — with no annual plan at all.",
-      "updated_at": "2026-12-30T20:00:00+09:00",
-      "disclosure": "No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.",
-      "product_count": 3,
-      "products": [
-        {
-          "name": "Postmark — a 100-email free plan, then $15 for 10,000 with the priciest overage",
-          "anchor": "postmark",
-          "badge": "Free 100/mo · Basic $15/mo · Pro $16.50/mo · Platform $18/mo",
-          "price": "$0–$18+",
-          "price_note": "Free 100 emails/mo · Basic 10,000 emails at $15/mo · extra $1.80 per 1,000",
-          "price_detail": "Official pricing page: postmarkapp.com/pricing · checked 2026-12-30 20:00 KST",
-          "highlights": [
-            "Price: Free $0.00/month. Basic $15.00/month. Pro $16.50/month. Platform $18.00/month. All paid tiers start at 10,000 emails/month; Enterprise/custom for high volume.",
-            "Free plan: 100 emails/month, 10 custom sending domains, no card needed, never expires. “No overages allowed in this plan” — sending stops at 100.",
-            "Overage: Basic $1.80 per 1,000 extra; Pro $1.30 per 1,000; Platform $1.20 per 1,000. Extra emails are calculated at the end of the billing cycle and added to the next month’s plan cost.",
-            "Included features: Basic: 45-day retention, 5 custom sending domains, unlimited emails/day. Pro: retention customizable up to 365 days (45-day default), 10 custom sending domains, inbound email processing. Platform: unlimited custom sending domains and users.",
-            "Add-ons: Dedicated IPs from $50/month per IP (only for 300,000+ emails/month senders, Pro and above); custom activity retention from $5/month (Pro and above); DMARC monitoring from $14/month per domain.",
-            "Verdict: Great delivery tooling and transparent cards, but the entry tier only covers 10,000 emails: at 50,000 the same Basic plan is $87/month ($15 + 40 × $1.80) while Platform is $66 and Resend Pro is $20."
-          ],
-          "verdict": "Pick Postmark when deliverability and 45-day retention matter; at 50,000+ emails compare the overage math first — Platform or a competitor is cheaper.",
-          "url": "https://postmarkapp.com/pricing/",
-          "offers": [
-            {
-              "provider": "Postmark",
-              "url": "https://postmarkapp.com/pricing/",
-              "price": 0.0,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        },
-        {
-          "name": "Mailgun — free is 3,000 a month but 100 a day; price follows the volume selector",
-          "anchor": "mailgun",
-          "badge": "Free 3,000/mo (100/day) · Basic $15/mo · Foundation $35/mo · Scale $90/mo",
-          "price": "$0–$90+",
-          "price_note": "Free 3,000/mo (100/day) · Basic $15 for 10,000 · Foundation $35 for 50,000 · Scale $90 for 100,000",
-          "price_detail": "Official pricing page: mailgun.com/pricing · checked 2026-12-30 20:00 KST (50,000 selector)",
-          "highlights": [
-            "Price: Free $0/month. Basic starting at $15/month (10,000 emails). Foundation free for 1 month, then $35/month (50,000 included at the 50,000 selector). Scale free for 1 month, then $90/month (100,000 included at the 50,000 selector). Enterprise/custom by quote.",
-            "Free plan: 3,000 emails/month included, 100 emails/day, REST API and SMTP relay, 1 custom sending domain, 1 API key, 1-day log retention, 1 inbound route, ticket support.",
-            "Overage and add-ons: Extra emails from $1.80 per 1,000 (Basic), from $1.30 (Foundation), from $1.10 (Scale); email validations from $1.20 per 100 (from $0.80 per 100 on Scale); dedicated IPs available at 50k volumes, one included at 100K+ volumes.",
-            "Logs and retention: 1-day logs on Free and Basic; 5-day logs and 1-day message retention on Foundation; 30-day logs and up to 7-day message retention on Scale. Basic has no daily email limit; Free is capped at 100/day.",
-            "Verdict: Mailgun’s value is Foundation at 50,000 emails for $35/month (first month free) and Scale at 100,000 for $90 with a dedicated IP included — but its plans are 1-month trials that continue at the listed price."
-          ],
-          "verdict": "Pick Mailgun when you want SMTP/API basics cheaply at 50,000 emails (Foundation $35) or 100,000 with SSO and a dedicated IP (Scale $90) — and remember to cancel the trial if you do not upgrade.",
-          "url": "https://www.mailgun.com/pricing/",
-          "offers": [
-            {
-              "provider": "Mailgun",
-              "url": "https://www.mailgun.com/pricing/",
-              "price": 0.0,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        },
-        {
-          "name": "Resend — the cheapest 50,000-email plan, with no annual discount and no trial",
-          "anchor": "resend",
-          "badge": "Free 3,000/mo (100/day) · Pro $20/mo (50,000) · Scale $90/mo (100,000)",
-          "price": "$0–$90+",
-          "price_note": "Free 3,000/mo (100/day) · Pro $20 for 50,000 · Scale $90 for 100,000 · overage $0.90 per 1,000",
-          "price_detail": "Official pricing page: resend.com/pricing · checked 2026-12-30 20:00 KST (50,000 selector)",
-          "highlights": [
-            "Price: Free $0/month. Pro $20/month (50,000 emails included, extra $0.90 per 1,000). Scale $90/month (100,000 emails included, extra $0.90 per 1,000). Enterprise custom with a 99.99% uptime SLA. No annual plans: “we only provide monthly plans”.",
-            "Free plan: 3,000 emails/month, 100 emails/day, 3 domains, 3 inboxes, 30-day data retention, 10,000 automation runs, 1 webhook endpoint, ticket support.",
-            "Paid tiers: Pro adds 10 domains, no daily limit, 5 webhook endpoints, 100 AI credits/month. Scale adds 1,000 domains, dedicated Slack channel, 10 webhook endpoints, 500 AI credits/month, SSO and dedicated IP add-ons.",
-            "Add-ons: More domains $20/month per 100; dedicated IPs $30/month (Scale only, for senders over 3,000 emails/day); Single Sign-On $150/month (Scale add-on, included on Enterprise); extra inboxes $1/inbox/month; automations $0.0015/run beyond 10,000; overages opt-in, billed per 1,000-email bucket.",
-            "Verdict: The lowest cost per 1,000 emails: $0.40 on Pro at 50,000, and $65 for 100,000 by staying on Pro with overage instead of moving to Scale at $90. No annual plan exists, so budget monthly."
-          ],
-          "verdict": "Pick Resend for the lowest monthly sticker at 50,000 and 100,000 emails; check the add-on prices before you need extra domains, SSO or a dedicated IP.",
-          "url": "https://resend.com/pricing",
-          "offers": [
-            {
-              "provider": "Resend",
-              "url": "https://resend.com/pricing",
-              "price": 0.0,
-              "currency": "USD",
-              "is_lowest": true
-            }
-          ]
-        }
-      ],
-      "price_basis": {
-        "type": "listed_price",
-        "currency": "USD",
-        "conditions": "Transactional email API pricing · 3 providers · USD list price before tax",
-        "checked_at": "2026-12-30T20:00:00+09:00",
-        "checked_at_kst": "2026-12-30 20:00 KST",
-        "checked_at_utc": "2026-12-30T11:00Z",
-        "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
-        "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
-        "basis_line": "Checked 2026-12-30 20:00 KST · USD · transactional email API free limits and pricing · Sources: postmarkapp.com, mailgun.com, resend.com · official pricing and help pages · Prices may change"
-      },
-      "sources": [
-        {
-          "provider": "Postmark",
-          "url": "https://postmarkapp.com/pricing/",
-          "type": "official_pricing",
-          "checked_at": "2026-12-30T20:00:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Mailgun",
-          "url": "https://www.mailgun.com/pricing/",
-          "type": "official_pricing",
-          "checked_at": "2026-12-30T20:00:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        },
-        {
-          "provider": "Resend",
-          "url": "https://resend.com/pricing",
-          "type": "official_pricing",
-          "checked_at": "2026-12-30T20:00:00+09:00",
-          "note": "Official pricing, FAQ and help pages, USD"
-        }
-      ],
-      "last_checked_at": "2026-12-30T20:00:00+09:00",
-      "price_checked_at": "2026-12-30T20:00:00+09:00",
-      "link_status": "ok",
-      "freshness_tier": "A",
-      "next_review_at": "2027-01-13",
-      "freshness_status": "fresh",
-      "effective_review_at": "2027-01-13",
-      "review_reason": "scheduled_refresh",
-      "promo_expires_at": null,
-      "promo_note": null,
-      "season_ends_at": null,
-      "season_status": null,
-      "season_note": null,
-      "link_status_checked_at": "2026-12-31T08:30:32+09:00",
-      "link_status_counts": {
-        "ok": 3,
-        "redirect": 0,
-        "blocked": 0,
         "broken": 0,
         "unchecked": 0
       }
