@@ -3,7 +3,7 @@
   "name": "A2A Labs 비교 가이드 — 가격 검증 상태 요약 (가이드 단위)",
   "site_url": "https://a2alabs.dev/",
   "detail_url": "https://a2alabs.dev/feeds/price_history.json",
-  "updated_at": "2027-01-01T06:47:40+09:00",
+  "updated_at": "2027-01-01T07:06:23+09:00",
   "checked_date": "2027-01-01",
   "description": "가이드별·플랫폼별 가격 검증 상태 요약입니다. 상세 이력·이유 코드는 feeds/price_history.json 에 있습니다. Verified 는 오늘 쿠팡 파트너스 API 로 실제 확인된 경우에만 붙습니다.",
   "policy": {
@@ -24,27 +24,27 @@
   },
   "guide_status_rule": "Verified(전체 Verified) > Updated(오늘 가격 변동 확인) > Partial(일부만 Verified) > Unavailable(전체 확인 불가) > Stale > Unconfirmed",
   "coupang_api": {
-    "status": "ok",
-    "reason": "api_rate_limited_quota",
-    "lookups": 555,
-    "matched": 216,
-    "ambiguous": 7,
+    "status": "skipped",
+    "reason": "credentials_missing",
+    "note": "환경변수 COUPANG_PARTNERS_ACCESS_KEY·COUPANG_PARTNERS_SECRET_KEY 가 없어 쿠팡 API 확인을 건너뜁니다(상태는 경과 기간으로만 계산).",
+    "lookups": 0,
+    "matched": 0,
+    "changed": 0,
     "not_found": 0,
+    "ambiguous": 0,
     "errors": 0,
-    "elapsed_s": 243.9,
-    "stop_reason": "api_rate_limited",
-    "note": "2027-01-01 로컬 확인: 쿠팡 파트너스 products/search 로 조회 — 검색 API '시간당 사용 횟수' 한도에 걸려 일부만 실제 확인됐습니다(일치 216·가격 변동 관측 91·모호 7). 한도에 걸린 뒤의 오퍼는 '못 찾음(api_no_match)'이 아니라 확인 불가(api_rate_limited_quota)로 정정했고, 일치로 확인된 Verified/Updated 는 verified_at 2027-01-01 그대로 둡니다. 호출 한도를 지키려고 다음 실행부터는 하루 60건만 돌려가며 확인합니다.",
-    "changed": 91,
-    "quota_or_unknown": 332
+    "budget": 60,
+    "rotation_start": 30,
+    "coupang_offers_total": 555
   },
   "counts": {
     "records": 2826,
     "by_status": {
       "Verified": 125,
       "Updated": 91,
-      "Unconfirmed": 2465,
+      "Unconfirmed": 2468,
       "Stale": 0,
-      "Unavailable": 145
+      "Unavailable": 142
     },
     "by_platform": {
       "coupang": {
@@ -72,9 +72,9 @@
         "by_status": {
           "Verified": 0,
           "Updated": 0,
-          "Unconfirmed": 819,
+          "Unconfirmed": 822,
           "Stale": 0,
-          "Unavailable": 137
+          "Unavailable": 134
         }
       },
       "travel": {
@@ -720,13 +720,13 @@
         "Unconfirmed": 2
       },
       "Amazon": {
-        "Unavailable": 2
+        "Unconfirmed": 2
       },
       "Amazon Fire TV Cube (3rd generation)": {
-        "Unavailable": 1
+        "Unconfirmed": 1
       },
       "Amazon Prime": {
-        "Unavailable": 2
+        "Unconfirmed": 2
       },
       "Amazon Textract": {
         "Unconfirmed": 2
@@ -735,7 +735,7 @@
         "Unconfirmed": 1
       },
       "AncestryDNA": {
-        "Unconfirmed": 1
+        "Unavailable": 1
       },
       "AnyDesk": {
         "Unavailable": 2
@@ -798,7 +798,7 @@
         "Unconfirmed": 2
       },
       "BOOX": {
-        "Unavailable": 2
+        "Unconfirmed": 2
       },
       "Babbel": {
         "Unconfirmed": 2
@@ -1302,13 +1302,13 @@
         "Unavailable": 1
       },
       "Kindle+ (formerly Kindle Unlimited)": {
-        "Unavailable": 1
+        "Unconfirmed": 1
       },
       "Kindle+ (옛 Kindle Unlimited)": {
-        "Unavailable": 1
+        "Unconfirmed": 1
       },
       "Kit": {
-        "Unconfirmed": 2
+        "Unavailable": 2
       },
       "Klap": {
         "Unconfirmed": 1
@@ -1521,7 +1521,7 @@
         "Unconfirmed": 2
       },
       "Pabbly Connect": {
-        "Unconfirmed": 1
+        "Unavailable": 1
       },
       "Paddle": {
         "Unconfirmed": 2
@@ -1806,7 +1806,7 @@
         "Unconfirmed": 1
       },
       "Substack": {
-        "Unconfirmed": 2
+        "Unavailable": 2
       },
       "Supabase": {
         "Unconfirmed": 2
@@ -2245,7 +2245,7 @@
         "Unconfirmed": 1
       },
       "아마존 파이어 TV 큐브(3세대)": {
-        "Unavailable": 1
+        "Unconfirmed": 1
       },
       "아우라": {
         "Unconfirmed": 1
@@ -2266,7 +2266,7 @@
         "Unconfirmed": 1
       },
       "앤세스트리DNA": {
-        "Unconfirmed": 1
+        "Unavailable": 1
       },
       "어도비": {
         "Unconfirmed": 2
@@ -2619,8 +2619,7 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-30",
       "counts": {
-        "Unconfirmed": 2,
-        "Unavailable": 1
+        "Unconfirmed": 3
       }
     },
     "amsterdam-tours-tickets": {
@@ -2638,7 +2637,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 3
+        "Unconfirmed": 2,
+        "Unavailable": 1
       }
     },
     "antivirus-renewal-pricing": {
@@ -2676,8 +2676,7 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 2,
-        "Unavailable": 1
+        "Unconfirmed": 3
       }
     },
     "apple-watch-series-12-vs-galaxy-watch9-vs-garmin": {
@@ -2704,8 +2703,7 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 2,
-        "Unavailable": 1
+        "Unconfirmed": 3
       }
     },
     "aura-vs-experian-identityworks-vs-identity-guard-pricing": {
@@ -2798,7 +2796,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 3
+        "Unconfirmed": 1,
+        "Unavailable": 2
       }
     },
     "bidet-rental-vs-buy-3y5y": {
@@ -3628,8 +3627,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-28",
       "counts": {
-        "Unconfirmed": 3,
-        "Unavailable": 1
+        "Unconfirmed": 2,
+        "Unavailable": 2
       }
     },
     "en-airpods-max-2-vs-wh-1000xm6-vs-quietcomfort-ultra": {
@@ -3667,8 +3666,7 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-30",
       "counts": {
-        "Unconfirmed": 2,
-        "Unavailable": 1
+        "Unconfirmed": 3
       }
     },
     "en-amsterdam-tours-tickets": {
@@ -3686,7 +3684,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 3
+        "Unconfirmed": 2,
+        "Unavailable": 1
       }
     },
     "en-antivirus-renewal-pricing": {
@@ -3724,8 +3723,7 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 2,
-        "Unavailable": 1
+        "Unconfirmed": 3
       }
     },
     "en-apple-watch-series-12-vs-galaxy-watch9-vs-garmin": {
@@ -3752,8 +3750,7 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 2,
-        "Unavailable": 1
+        "Unconfirmed": 3
       }
     },
     "en-aura-vs-experian-identityworks-vs-identity-guard-pricing": {
@@ -3834,7 +3831,8 @@
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-31",
       "counts": {
-        "Unconfirmed": 3
+        "Unconfirmed": 1,
+        "Unavailable": 2
       }
     },
     "en-bitly-vs-dub-vs-shortio": {
@@ -4336,12 +4334,13 @@
       }
     },
     "en-kindle-paperwhite-vs-kobo-libra-colour-vs-boox-go-color-7": {
-      "status": "Unavailable",
+      "status": "Unconfirmed",
       "verified_at": null,
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-30",
       "counts": {
-        "Unavailable": 3
+        "Unconfirmed": 2,
+        "Unavailable": 1
       }
     },
     "en-kong-vs-zuplo-vs-tyk": {
@@ -5825,12 +5824,13 @@
       }
     },
     "kindle-paperwhite-vs-kobo-libra-colour-vs-boox-go-color-7": {
-      "status": "Unavailable",
+      "status": "Unconfirmed",
       "verified_at": null,
       "last_checked": "2027-01-01",
       "baseline_at": "2026-12-30",
       "counts": {
-        "Unavailable": 3
+        "Unconfirmed": 2,
+        "Unavailable": 1
       }
     },
     "kitchen-knife-set": {
@@ -8676,7 +8676,7 @@
       "anchor": "bath-comet",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8690,7 +8690,7 @@
       "anchor": "jump-vendict-anyboost",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8704,7 +8704,7 @@
       "anchor": "jump-bullsone-allinone",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8718,7 +8718,7 @@
       "anchor": "chain-vendict",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8732,7 +8732,7 @@
       "anchor": "coffee-kanu-pebble",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8746,7 +8746,7 @@
       "anchor": "coffee-dolce-inf",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8760,7 +8760,7 @@
       "anchor": "vc-vivre",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8774,7 +8774,7 @@
       "anchor": "dehum-duplex-d11",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8788,7 +8788,7 @@
       "anchor": "cable-dejaka",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8802,7 +8802,7 @@
       "anchor": "ls-tripour",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8816,7 +8816,7 @@
       "anchor": "ds-enex-royal",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8830,7 +8830,7 @@
       "anchor": "eg-ebutton",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8844,7 +8844,7 @@
       "anchor": "mat-bokuk",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8858,7 +8858,7 @@
       "anchor": "sh-joas-js7000",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8872,7 +8872,7 @@
       "anchor": "tb-philips-3100",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8886,7 +8886,7 @@
       "anchor": "bp-yuemaiyd-waterproof",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8900,7 +8900,7 @@
       "anchor": "fh-haan",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8914,7 +8914,7 @@
       "anchor": "chair-campfender",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8928,7 +8928,7 @@
       "anchor": "ct-lala-xl",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8942,7 +8942,7 @@
       "anchor": "gift-tablet",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8956,7 +8956,7 @@
       "anchor": "hc-iptime-c400gs",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8970,7 +8970,7 @@
       "anchor": "gift-foodwarmer",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8984,7 +8984,7 @@
       "anchor": "hy-tapo",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -8998,7 +8998,7 @@
       "anchor": "cb-bamkel-fold",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -9012,7 +9012,7 @@
       "anchor": "mask-levens",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -9026,7 +9026,7 @@
       "anchor": "chair-trendigo",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -9040,7 +9040,7 @@
       "anchor": "chair-ible-height",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -9054,7 +9054,7 @@
       "anchor": "ks-denlife",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -9068,7 +9068,7 @@
       "anchor": "hamper-homeb",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -9082,7 +9082,7 @@
       "anchor": "lint-sihom-shsk97",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -9096,7 +9096,7 @@
       "anchor": "carrier-brighton-v-24",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -9110,7 +9110,7 @@
       "anchor": "gift-sajo",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -9124,7 +9124,7 @@
       "anchor": "topper-soheim-microfiber7",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -9138,7 +9138,7 @@
       "anchor": "topper-riboa-memoryfoam7",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -9152,7 +9152,7 @@
       "anchor": "mw-cuchen",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -9166,7 +9166,7 @@
       "anchor": "ms-comet",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -9180,7 +9180,7 @@
       "anchor": "ms-glasslock",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
@@ -9194,7 +9194,7 @@
       "anchor": "ms-sillymann",
       "provider": "쿠팡",
       "status": "Updated",
-      "reason": "api_price_changed",
+      "reason": "api_price_changed;coupang_api_skipped_no_credentials",
       "flags": [
         "large_change",
         "price_changed"
