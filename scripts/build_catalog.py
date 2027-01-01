@@ -72,12 +72,21 @@ LLMS_PATH = ROOT / "llms.txt"
 EN_GUIDES_HEADING = "## English Guides"
 
 # MCP Registry 공개 버전 동기화 — 공식 레지스트리에 **실제 게시되어 라이브로 조회되는** 버전
-# (mcp-worker/registry_live.json 의 published_version)을 기준으로 llms.txt·about.html·media-kit.html 의
+# (mcp-worker/registry_live.json 의 published_version)을 기준으로 llms.txt·llms-full.txt·about.html·media-kit.html 의
 # `bigyo-guide-mcp@X.Y.Z` 표기를 맞춥니다. mcp-worker/server.json 은 다음 게시용 버전이라
 # 게시가 성공하기 전에는 이 표기에 쓰지 않습니다(라이브보다 앞선 버전을 표기하지 않음).
 MCP_SERVER_JSON_PATH = ROOT / "mcp-worker" / "server.json"
 MCP_REGISTRY_LIVE_PATH = ROOT / "mcp-worker" / "registry_live.json"
-MCP_REGISTRY_VERSION_FILES = [LLMS_PATH, ROOT / "about.html", ROOT / "media-kit.html"]
+MCP_REGISTRY_VERSION_FILES = [LLMS_PATH, ROOT / "llms-full.txt", ROOT / "about.html", ROOT / "media-kit.html"]
+
+# llms-full.txt 는 llms.txt 의 전체 상세 보존본입니다. llms.txt 에서 관리하는 아래 절들은
+# 빌드마다 llms.txt 원문 그대로 llms-full.txt 에 복사해 두 파일이 어긋나지 않게 합니다.
+LLMS_FULL_COPIED_SECTIONS = [
+    "## 가격 기준",
+    "## 갱신 주기",
+    "## 제휴 고지",
+    "## MCP 서버 변경 로그·호출 안내",
+]
 MCP_REGISTRY_REF_RE = re.compile(r"(bigyo-guide-mcp@)\d+\.\d+\.\d+")
 
 # Cloudflare Web Analytics (a2alabs.dev, 쿠키 없음) JS 비콘 — scripts/inject_cf_analytics.py 와 동일 토큰.
@@ -5370,23 +5379,47 @@ def _insert_en_category_rows(text, st, desc_index, anchor_re, indent_re):
     return text[: m.end()] + "".join(rows) + text[m.end():]
 
 
-def _sync_stats_llms(st):
-    if not LLMS_PATH.exists():
-        return False
-    text = LLMS_PATH.read_text(encoding="utf-8")
-    orig = text
+def _stats_latest_line(st):
+    """llms.txt·llms-full.txt 가 함께 쓰는 `- 최근 갱신:` 한 줄."""
     breakdown = " · ".join(f"{n} {st['cat_guides'].get(n, 0)}" for n in st["categories"])
     excluded_count = st.get("excluded_expired_count", 0)
     excluded_note = (
         f" · 시즌 종료 제외 {excluded_count}건 별도(HTML 열람 가능)" if excluded_count else ""
     )
+    return (
+        f"- 최근 갱신: {st['latest_date_ko']} — 비교 가이드 {st['total_guides']}개"
+        f"(한국어 {st['ko_guides']} · 영문 {st['en_guides']}) · 제품·옵션 {st['total_products']}건 "
+        f"({breakdown}; 활성 피드 기준{excluded_note})"
+    )
+
+
+def _markdown_section(text, heading):
+    """`## 제목` 줄로 시작하는 절 본문(제목 줄 포함, 다음 `## ` 절 전까지)을 반환합니다."""
+    m = re.search(rf"^{re.escape(heading)}$.*?(?=^## |\Z)", text, flags=re.M | re.S)
+    return m.group(0).strip("\n") if m else ""
+
+
+def _replace_markdown_section(text, heading, section):
+    """`## 제목` 절을 `section` 으로 바꿉니다(절이 없으면 그대로 반환)."""
+    body = section.strip("\n")
+    if not body:
+        return text
+    m = re.search(rf"^{re.escape(heading)}$.*?(?=^## |\Z)", text, flags=re.M | re.S)
+    if not m:
+        return text
+    tail = text[m.end():]
+    return text[: m.start()] + body + ("\n\n" if tail else "\n") + tail
+
+
+def _sync_stats_llms(st):
+    if not LLMS_PATH.exists():
+        return False
+    text = LLMS_PATH.read_text(encoding="utf-8")
+    orig = text
+    excluded_count = st.get("excluded_expired_count", 0)
     text = re.sub(
         r"^- 최근 갱신: .*$",
-        lambda m: (
-            f"- 최근 갱신: {st['latest_date_ko']} — 비교 가이드 {st['total_guides']}개"
-            f"(한국어 {st['ko_guides']} · 영문 {st['en_guides']}) · 제품·옵션 {st['total_products']}건 "
-            f"({breakdown}; 활성 피드 기준{excluded_note})"
-        ),
+        lambda m: _stats_latest_line(st),
         text, count=1, flags=re.M,
     )
     text = re.sub(
@@ -5426,9 +5459,14 @@ def _sync_stats_llms_full(st):
         return False
     text = path.read_text(encoding="utf-8")
     orig = text
+    # llms.txt 에서 관리하는 절(가격 기준·갱신 주기·제휴 고지·MCP 변경 로그)을 원문 그대로 복사
+    if LLMS_PATH.exists():
+        llms_text = LLMS_PATH.read_text(encoding="utf-8")
+        for heading in LLMS_FULL_COPIED_SECTIONS:
+            text = _replace_markdown_section(text, heading, _markdown_section(llms_text, heading))
     text = re.sub(
-        r"^(- 최근 갱신: )\d{4}년 \d{1,2}월 \d{1,2}일$",
-        lambda m: f"{m.group(1)}{st['latest_date_ko']}", text, count=1, flags=re.M,
+        r"^- 최근 갱신: .*$",
+        lambda m: _stats_latest_line(st), text, count=1, flags=re.M,
     )
     text = re.sub(
         r"(— 전체 비교 페이지 카탈로그 피드 \(비교 페이지 )\d+(건·제품 )\d+(건:)",
@@ -5467,8 +5505,9 @@ def _sync_stats_about(st):
     )
     for name in list(st["cat_guides"]):
         esc = html_lib.escape(name)
+        # 영문 카테고리 행은 `AI &amp; SaaS Tools (영문)` 처럼 ` (영문)` 접미사가 붙어 있어 함께 맞춥니다.
         text = re.sub(
-            rf"(<tr><td>{re.escape(esc)}</td><td>)\d+(</td><td>)",
+            rf"(<tr><td>{re.escape(esc)}(?: \(영문\))?</td><td>)\d+(</td><td>)",
             lambda m, n=name: f"{m.group(1)}{st['cat_guides'].get(n, 0)}{m.group(2)}",
             text,
         )
@@ -5615,8 +5654,9 @@ def _sync_stats_media_kit(st):
     )
     for name in list(st["cat_guides"]):
         esc = html_lib.escape(name)
+        # 영문 카테고리 행은 `AI &amp; SaaS Tools (영문)` 처럼 ` (영문)` 접미사가 붙어 있어 함께 맞춥니다.
         text = re.sub(
-            rf"(<tr><td>{re.escape(esc)}</td><td>)\d+(</td><td>)",
+            rf"(<tr><td>{re.escape(esc)}(?: \(영문\))?</td><td>)\d+(</td><td>)",
             lambda m, n=name: f"{m.group(1)}{st['cat_guides'].get(n, 0)}{m.group(2)}",
             text,
         )
