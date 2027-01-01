@@ -1240,6 +1240,156 @@ OFFER_OPTION_NOTES = {
     },
 }
 
+# ---------------------------------------------------------------------------
+# 오퍼 가격 1:1 지정(2027-01-02) — 한 카드 안에 서로 다른 상품·권종·운항사의 오퍼가
+# 섞여 있어, 제휴처 스펙 행의 '첫 금액'이 다른 상품의 가격으로 잘못 붙는 경우만 고칩니다.
+#   · 카드 본문(dt/dd)에 상품 번호와 함께 적힌, 그 상품·그 옵션의 금액만 옮깁니다(추정 금지).
+#   · offer URL(제휴 리다이렉트는 풀어서) 경로의 상품 번호가 product_id 와 같을 때만 적용합니다.
+#   · verify 문구가 페이지 본문(script/style 제외)에 없으면 조용히 넘기지 않고 오류를 냅니다.
+#   · compare_group 을 적은 항목은 같은 권종·옵션끼리만 is_lowest 를 다시 계산합니다.
+#     (다른 권종은 compare_group 이 달라 서로 최저가로 묶이지 않습니다.)
+# ---------------------------------------------------------------------------
+OFFER_PRICE_OVERRIDES = {
+    # 빈 패스 2일 ↔ 빈 시티카드 48시간: 한 카드에 두 권종이 섞여 있어 제휴처 행의 1일·24시간
+    # 첫 금액(티켓츠 1일 $115.48 / KKday 1일 152,977원)이 두 권종에 똑같이 붙던 것 → 각 권종의
+    # 대표 옵션(빈 패스 2일 · 빈 시티카드 48시간) 금액으로 1:1 지정. 두 권종은 대체재가 아니라
+    # 서로 다른 compare_group(vienna_pass_2day · vienna_city_card_48h)으로 나눠 같은 권종의
+    # 제휴처끼리만 is_lowest 를 계산합니다.
+    ("vienna-tours-tickets", "vienna-pass"): [
+        {
+            "provider": "빈 패스 · Tiqets",
+            "product_id": "974542",
+            "price": 210550,
+            "currency": "KRW",
+            "compare_group": "vienna_pass_2day",
+            "verify": ["빈 패스(p974542): 1일 $115.48·2일 $157.85(≈ 210,550원)"],
+        },
+        {
+            "provider": "빈 패스 · KKday",
+            "product_id": "6825",
+            "price": 209115,
+            "currency": "KRW",
+            "compare_group": "vienna_pass_2day",
+            "verify": ["빈 패스(6825): 1일 152,977원·2일 209,115원"],
+        },
+        {
+            "provider": "빈 시티카드 · Tiqets",
+            "product_id": "1098272",
+            "price": 46490,
+            "currency": "KRW",
+            "compare_group": "vienna_city_card_48h",
+            "verify": ["빈 시티카드(p1098272): 24시간 $21.08(≈ 28,120원)·48시간 $34.85(≈ 46,490원)"],
+        },
+        {
+            "provider": "빈 시티카드 · KKday",
+            "product_id": "182995",
+            "price": 46173,
+            "currency": "KRW",
+            "compare_group": "vienna_city_card_48h",
+            "verify": ["빈 시티카드(182995): 24시간 27,928원·48시간 46,173원"],
+        },
+    ],
+    ("en-vienna-tours-tickets", "vienna-pass"): [
+        {
+            "provider": "Vienna PASS · Tiqets",
+            "product_id": "974542",
+            "price": 157.85,
+            "currency": "USD",
+            "compare_group": "vienna_pass_2day",
+            "verify": ["Vienna PASS (p974542): 1 day $115.48, 2 days $157.85"],
+        },
+        {
+            "provider": "Vienna PASS · KKday",
+            "product_id": "6825",
+            "price": 156.77,
+            "currency": "USD",
+            "compare_group": "vienna_pass_2day",
+            "verify": ["2 days KRW 209,115", "KRW 209,115 (≈ $156.77)"],
+        },
+        {
+            "provider": "Vienna City Card · Tiqets",
+            "product_id": "1098272",
+            "price": 34.85,
+            "currency": "USD",
+            "compare_group": "vienna_city_card_48h",
+            "verify": ["Vienna City Card (p1098272): 24 h $21.08, 48 h $34.85"],
+        },
+        {
+            "provider": "Vienna City Card · KKday",
+            "product_id": "182995",
+            "price": 34.62,
+            "currency": "USD",
+            "compare_group": "vienna_city_card_48h",
+            "verify": ["48 h KRW 46,173", "KRW 46,173 (≈ $34.62)"],
+        },
+    ],
+    # 겨울 전기선 피오르드 크루즈: KKday 오퍼 두 개(610414 브림 · 585513 보리얼)가 같은 'KKday'
+    # 행의 첫 금액(브림 65,962원)을 함께 받아 보리얼까지 브림 가격이 되던 것 → 상품 번호별로
+    # 1:1 지정. Tiqets 두 오퍼(1114890 브림 · 1041446 보리얼)는 행 제목('Tiqets 1114890(브림)')이
+    # 제공처 이름과 달라 가격이 비어 있던 것 → 본문에 적힌 금액으로 지정.
+    # 네 오퍼 모두 '겨울 전기선 크루즈' 한 묶음에서 가장 싼 곳(보리얼 KKday)을 최저가로 계산합니다.
+    ("oslo-tours-tickets", "fjord"): [
+        {
+            "provider": "KKday",
+            "product_id": "610414",
+            "price": 65962,
+            "currency": "KRW",
+            "verify": ["KKday 610414(브림)", "65,962원(2027년 1·2월 모든 날짜 같은 가격)"],
+        },
+        {
+            "provider": "KKday",
+            "product_id": "585513",
+            "price": 56897,
+            "currency": "KRW",
+            "verify": ["KKday 585513·Tiqets 1041446(보리얼)", "2027-01-16 11:00 라이브 가이드 옵션 56,897원"],
+        },
+        {
+            "provider": "Tiqets · 브림",
+            "product_id": "1114890",
+            "price": 91893,
+            "currency": "KRW",
+            "verify": ["Tiqets 1114890(브림)", "$69.11(91,893원)"],
+        },
+        {
+            "provider": "Tiqets · 보리얼",
+            "product_id": "1041446",
+            "price": 66324,
+            "currency": "KRW",
+            "verify": ["Tiqets 1041446 'Oslofjord Sightseeing Yacht Cruise'는 $49.88(66,324원)"],
+        },
+    ],
+    ("en-oslo-tours-tickets", "fjord"): [
+        {
+            "provider": "KKday",
+            "product_id": "610414",
+            "price": 49.61,
+            "currency": "USD",
+            "verify": ["KKday 610414 (Brim)", "65,962 KRW ($49.61)"],
+        },
+        {
+            "provider": "KKday",
+            "product_id": "585513",
+            "price": 42.79,
+            "currency": "USD",
+            "verify": ["KKday 585513 and Tiqets 1041446 (Boreal)", "56,897 KRW ($42.79)"],
+        },
+        {
+            "provider": "Tiqets · Brim",
+            "product_id": "1114890",
+            "price": 69.11,
+            "currency": "USD",
+            "verify": ["Tiqets 1114890 (Brim)", "$69.11 (91,893 KRW)"],
+        },
+        {
+            "provider": "Tiqets · Boreal",
+            "product_id": "1041446",
+            "price": 49.88,
+            "currency": "USD",
+            "verify": ["Tiqets 1041446", "$49.88 (66,324 KRW)"],
+        },
+    ],
+}
+
 # 상품별 최저가 객실 유형 — 카드 본문에 실제로 적힌 객실명만 옮겼습니다.
 # 카드 안에서 이 문자열이 확인되지 않으면 "unknown"으로 남깁니다(추측 금지).
 # 평일·주말 2날짜 가이드는 room_type(평일 최저가)과 room_type_weekend(주말 최저가)를 함께 둡니다.
@@ -4104,6 +4254,7 @@ def extract_page(path, locale="ko"):
         apply_tour_structure(page)
     elif page_id in KO_ESIM_PRICE_BASIS:
         apply_ko_esim_structure(page)
+    apply_offer_price_overrides(page, dom, cards)
     apply_offer_option_notes(page, cards)
     return page
 
@@ -4268,6 +4419,67 @@ def apply_offer_option_notes(page, cards):
             for o in offers:
                 o["compare_group"] = "unknown"
             recompute_group_lowest(offers)
+
+
+def _offer_path_digits(offer):
+    """offer URL(제휴 리다이렉트는 풀어서) 경로에 있는 숫자 덩어리(상품 번호 등) 목록."""
+    target = unwrap_affiliate_redirect(offer.get("url") or "")
+    path = urlparse(target).path or ""
+    return re.findall(r"\d+", path)
+
+
+def apply_offer_price_overrides(page, dom, cards):
+    """OFFER_PRICE_OVERRIDES 대상 카드의 offer 가격을 본문 스펙의 그 상품·그 옵션 금액으로 1:1 지정합니다.
+
+    · 항목마다 제공처(provider)가 같고 offer URL 경로의 상품 번호가 product_id 와 같은 offer를 정확히 하나 찾습니다.
+    · verify 문구가 페이지 본문(script/style 제외)에 모두 있을 때만 적용하고, 없으면 오류를 냅니다.
+    · 카드의 모든 offer 가 빠짐없이 지정됐는지 확인합니다(지정되지 않은 offer 가 남으면 오류).
+    · compare_group 을 적은 항목은 그 값을 offer.compare_group 에 넣고, 그룹별로 is_lowest 를 다시 계산합니다.
+    """
+    guide_id = page.get("id")
+    page_text = None
+    for card, product in zip(cards, page.get("products") or []):
+        key = (guide_id, product.get("anchor") or "")
+        specs = OFFER_PRICE_OVERRIDES.get(key)
+        if not specs:
+            continue
+        if page_text is None:
+            page_text = clean(node_text(dom))
+        offers = product.get("offers") or []
+        used = set()
+        for spec in specs:
+            provider = spec["provider"]
+            product_id = spec["product_id"]
+            matches = [
+                i
+                for i, o in enumerate(offers)
+                if i not in used
+                and o.get("provider") == provider
+                and product_id in _offer_path_digits(o)
+            ]
+            if len(matches) != 1:
+                raise ValueError(
+                    f"{guide_id}/{key[1]}: OFFER_PRICE_OVERRIDES 대상 offer({provider} · 상품 {product_id})를 "
+                    f"정확히 하나 찾지 못했습니다({len(matches)}건) — 페이지·URL 확인 후 갱신하세요."
+                )
+            missing = [phrase for phrase in spec.get("verify", []) if phrase not in page_text]
+            if missing:
+                raise ValueError(
+                    f"{guide_id}/{key[1]}: OFFER_PRICE_OVERRIDES 근거 문구가 페이지 본문에 없습니다 {missing} — "
+                    "페이지 확인 후 갱신하세요."
+                )
+            offer = offers[matches[0]]
+            used.add(matches[0])
+            offer["price"] = normalize_price_value(spec["price"], spec["currency"])
+            offer["currency"] = spec["currency"]
+            if spec.get("compare_group"):
+                offer["compare_group"] = spec["compare_group"]
+        if len(used) != len(offers):
+            raise ValueError(
+                f"{guide_id}/{key[1]}: OFFER_PRICE_OVERRIDES 가 지정하지 않은 offer 가 남았습니다 "
+                f"({len(offers)}개 중 {len(used)}개 지정) — 페이지 확인 후 갱신하세요."
+            )
+        recompute_group_lowest(offers)
 
 
 def apply_en_structure(page, html, cards):
