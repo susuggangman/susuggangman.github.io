@@ -5160,6 +5160,13 @@ def sync_openapi(catalog):
         desc,
     )
     info["description"] = desc
+    mcp_meta = info.get("x-mcp-server")
+    if isinstance(mcp_meta, dict) and isinstance(mcp_meta.get("list_guides_default"), str):
+        mcp_meta["list_guides_default"] = re.sub(
+            r"\(guides total \d+\)",
+            f"(guides total {count})",
+            mcp_meta["list_guides_default"],
+        )
     try:
         example = (
             data["paths"]["/feeds/catalog.json"]["get"]["responses"]["200"]
