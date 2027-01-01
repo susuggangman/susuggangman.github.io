@@ -3013,7 +3013,31 @@ def parse_amount_for_currency(text, currency):
     return None
 
 
-def offer_price_from_provider_specs(provider, specs, currency=None):
+# 가격 문장의 원화·달러 금액 표기 판별 (2027-01-01) — 페이지 기본 통화가 USD 인 카드라도
+# '월 ₩22,580'·'₩14,000–₩31,000/mo' 처럼 원화 표기만 있는 가격은 offer.currency 를 KRW 로 기록합니다.
+# '₩63,250 ≈ $48'·'$147 (₩227,609)'·'$35.99/yr · 한국 웹 연 ₩37,000' 처럼 달러 표기가 함께 있으면
+# 기본 통화(USD)를 유지해 환산가·기준가와 혼동하지 않습니다.
+KRW_PRICE_TEXT_RE = re.compile(r"₩\s*[0-9]|[0-9][0-9,]*(?:\.[0-9]+)?\s*원")
+USD_PRICE_TEXT_RE = re.compile(
+    r"(?:US)?\$\s*[0-9]|USD\s*[0-9]|[0-9][0-9,]*(?:\.[0-9]+)?\s*USD\b"
+)
+
+
+def detect_offer_currency(text, default_currency):
+    """offer 가격을 읽은 문장(text)의 통화 표기로 offer.currency 를 판별합니다.
+
+    기본 통화가 USD 인 가이드에서도 문장에 원화(₩·원) 금액만 있고 달러($·USD) 금액이
+    함께 적히지 않았으면 KRW 로 봅니다. 두 표기가 섞인 문장은 기본 통화를 그대로 둡니다.
+    """
+    if default_currency != "USD" or not text:
+        return default_currency
+    if KRW_PRICE_TEXT_RE.search(text) and not USD_PRICE_TEXT_RE.search(text):
+        return "KRW"
+    return default_currency
+
+
+def provider_spec_price_text(provider, specs):
+    """제휴처 이름과 맞는 카드 스펙 행의 가격 문장을 돌려줍니다(없으면 None)."""
     if not provider or not specs:
         return None
     p = provider.strip().lower()
@@ -3022,23 +3046,30 @@ def offer_price_from_provider_specs(provider, specs, currency=None):
         if not d:
             continue
         if p == d or p in d or d in p:
-            text = clean_price_noise(dd)
-            if currency:
-                return parse_amount_for_currency(text, currency)
-            return parse_first_amount(text)
+            return clean_price_noise(dd)
     return None
 
 
-def offer_price_from_note(provider, note, headline=None, currency=None):
-    """카드 스펙 행이 없는 제휴처는 price_note 를 ' · ' 조각으로 나눠 찾습니다.
+def offer_price_from_provider_specs(provider, specs, currency=None):
+    text = provider_spec_price_text(provider, specs)
+    if text is None:
+        return None
+    if currency:
+        return parse_amount_for_currency(text, currency)
+    return parse_first_amount(text)
+
+
+def offer_price_and_source_from_note(provider, note, headline=None, headline_text=None, currency=None):
+    """카드 스펙 행이 없는 제휴처는 price_note 를 ' · ' 조각으로 나눠 가격과 그 문장을 찾습니다.
 
     - 조각 안에 제공처 별칭과 금액이 함께 있으면 그 금액(예: '마이리얼트립·트립닷컴 66,800원',
       'B기간은 클룩 3시간 43,900원').
     - 첫 조각(헤드라인 바로 뒤)에 제공처만 있고 금액이 없으면 헤드라인 가격이 그 제공처의
       가격이다(예: '42,900원  A기간 3시간 마이리얼트립 · 4시간 47,400원 …').
+    반환값은 (가격, 가격을 읽은 문장) 이며, 찾지 못하면 (None, None) 입니다.
     """
     if not provider or not note:
-        return None
+        return None, None
     aliases = {provider}
     if provider == "트립닷컴":
         aliases.add("트립")
@@ -3050,10 +3081,10 @@ def offer_price_from_note(provider, note, headline=None, currency=None):
             continue
         val = parse_amount_for_currency(clause, currency) if currency else parse_first_amount(clause)
         if val is not None:
-            return val
+            return val, clause
         if i == 0 and headline is not None:
-            return headline
-    return None
+            return headline, headline_text
+    return None, None
 
 
 def offer_price_from_headline_provider(provider, provider_specs, headline):
@@ -3129,23 +3160,37 @@ def enrich_offer_prices(product, provider_specs, currency):
             offer["price"] = None
             offer.setdefault("currency", currency)
             continue
+        price_text = None
         if len(offers) == 1 or (not is_naver_offer(offer) and len(non_naver_offers) == 1):
             # 단일 제휴처 상품(또는 네이버 링크만 곁들인 기존 단일 제휴처)은
             # 카드 대표 표시가(헤드라인)가 곧 그 상품의 표시 최저가입니다.
             # (스펙 행이 '정가 → 할인가' 서술형인 페이지에서 정가를 집지 않도록 헤드라인을 우선)
             price = headline
+            price_text = headline_text
             if price is None and not headline_is_rate:
-                price = offer_price_from_provider_specs(provider, provider_specs, currency)
+                spec_text = provider_spec_price_text(provider, provider_specs)
+                price = parse_amount_for_currency(spec_text, currency) if spec_text is not None else None
+                if price is not None:
+                    price_text = spec_text
         else:
-            price = offer_price_from_provider_specs(provider, provider_specs, currency)
+            spec_text = provider_spec_price_text(provider, provider_specs)
+            price = parse_amount_for_currency(spec_text, currency) if spec_text is not None else None
+            price_text = spec_text if price is not None else None
             if price is None:
-                price = offer_price_from_note(
-                    provider, product.get("price_note", ""), headline, currency
+                price, price_text = offer_price_and_source_from_note(
+                    provider, product.get("price_note", ""), headline, headline_text, currency
                 )
             if price is None:
-                price = offer_price_from_headline_provider(provider, provider_specs, headline)
-        offer["price"] = normalize_price_value(price, currency)
-        offer["currency"] = currency
+                headline_provider_price = offer_price_from_headline_provider(
+                    provider, provider_specs, headline
+                )
+                if headline_provider_price is not None:
+                    price = headline_provider_price
+                    price_text = headline_text
+        # 가격을 읽은 문장이 원화(₩·원) 표기뿐이면 페이지 기본 통화(USD) 대신 KRW 로 기록합니다.
+        offer_currency = detect_offer_currency(price_text, currency) if price is not None else currency
+        offer["price"] = normalize_price_value(price, offer_currency)
+        offer["currency"] = offer_currency
     recompute_group_lowest(offers)
 
 
@@ -3183,6 +3228,8 @@ def extract_offers(card):
                 offer_price = parse_first_amount(rest)
                 if "$" in rest:
                     offer_currency = "USD"
+                elif KRW_PRICE_TEXT_RE.search(rest) and not USD_PRICE_TEXT_RE.search(rest):
+                    offer_currency = "KRW"
                 provider = canon
                 break
         offer = {"provider": provider, "url": href}
