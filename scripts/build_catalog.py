@@ -2841,8 +2841,9 @@ def classify_category(disclosure, title, chips_text, page_id):
 NON_LOWEST_COMPARE_GROUPS = {"unknown", "lowest_option", "other_pass_type", "entry_only", "substitute_product", "other_grade"}
 
 # 페이지 카드의 <dt>제휴처</dt><dd>가격 문장</dd> 행에서 첫 금액을 읽습니다(추측 금지: 금액이 없으면 null).
+# 영문 호텔 페이지의 `KRW 174,606`(앞) · `163,329 KRW`(뒤) 표기도 읽습니다.
 AMOUNT_RE = re.compile(
-    r"(?:US\$|\$|₩)\s*([0-9][0-9,]*(?:\.[0-9]+)?)|([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:원|won\b)"
+    r"(?:US\$|\$|₩|KRW\s*)\s*([0-9][0-9,]*(?:\.[0-9]+)?)|([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:원|won\b|KRW\b)"
 )
 # 가림 문자(X/x/*/＊)와 '끝자리 가림' 문구. 통화 기호(₩·$·원)·쉼표 유무와 관계없이 감지합니다.
 # (곱셈·치수 표기 기호 '×'와 '1.25x'·'3x' 같은 소문자 배수 표기는 마스킹이 아니므로 제외)
@@ -2938,6 +2939,16 @@ def clean_price_noise(text):
     return DISCOUNT_NOISE_RE.sub(" ", text)
 
 
+def _amount_currency(match):
+    """AMOUNT_RE 매치가 어느 통화 표기인지 반환합니다("USD" | "KRW" | None)."""
+    s = match.group(0)
+    if "$" in s:
+        return "USD"
+    if "₩" in s or "원" in s or "KRW" in s or "won" in s:
+        return "KRW"
+    return None
+
+
 def _krw_amount_after_usd(text, end):
     """`$14.01(≈ 18,650원)`·`$135.69(180,650원)`처럼 달러 금액 **바로 뒤 괄호**에 적힌 원화 환산만 읽습니다."""
     m = re.match(r"\s*\(\s*[^()]{0,40}?(?:≈\s*|약\s*)?([0-9][0-9,]*)\s*원", text[end:])
@@ -2947,6 +2958,50 @@ def _krw_amount_after_usd(text, end):
         return float(m.group(1).replace(",", ""))
     except ValueError:
         return None
+
+
+def _usd_amount_after_krw(text, end):
+    """`₩63,250 ≈ $48`·`KRW 244,110 ($183; …)`처럼 원화 금액 바로 뒤에 적힌 달러 환산만 읽습니다."""
+    m = re.match(
+        r"^[\s(]*(?:≈|~|about\b|약)?\s*(?:US)?\$\s*([0-9][0-9,]*(?:\.[0-9]+)?)",
+        text[end:],
+    )
+    if not m:
+        return None
+    try:
+        return float(m.group(1).replace(",", ""))
+    except ValueError:
+        return None
+
+
+def parse_amount_for_currency(text, currency):
+    """통화 표기가 대상 통화와 다르면 바로 뒤에 적힌 환산만 씁니다(없으면 None, 추측 금지)."""
+    if not text:
+        return None
+    text = clean_price_noise(text)
+    while text:
+        value = parse_first_amount(text)
+        if value is None:
+            return None
+        m = AMOUNT_RE.search(text)
+        if m is None:
+            return None
+        amount_cur = _amount_currency(m)
+        if currency == "KRW" and amount_cur == "USD":
+            # 원화 가이드인데 스펙 행이 달러 표시가로 시작하면, 같은 행에 바로 적힌 원화 환산만 씁니다.
+            # 바로 뒤에 환산이 없으면(예: Go City 패스의 '패스 없이 기준가 up to $36(A$55)') 가격 없음(None).
+            return _krw_amount_after_usd(text, m.end())
+        if currency == "USD" and amount_cur == "KRW":
+            # 달러 가이드인데 스펙 행이 원화 표시가로 시작하면, 같은 행에 바로 적힌 달러 환산만 씁니다.
+            converted = _usd_amount_after_krw(text, m.end())
+            if converted is not None:
+                return converted
+            if "KRW" in m.group(0):
+                # 새로 읽는 'KRW 123' 형식: 달러 환산이 없으면 건너뛰고 기존처럼 뒤쪽 달러 금액을 찾습니다.
+                text = text[m.end():]
+                continue
+        return value
+    return None
 
 
 def offer_price_from_provider_specs(provider, specs, currency=None):
@@ -2959,20 +3014,13 @@ def offer_price_from_provider_specs(provider, specs, currency=None):
             continue
         if p == d or p in d or d in p:
             text = clean_price_noise(dd)
-            value = parse_first_amount(text)
-            if value is None:
-                return None
-            if currency == "KRW":
-                # 원화 가이드인데 스펙 행이 달러 표시가로 시작하면, 같은 행에 바로 적힌 원화 환산만 씁니다.
-                # 바로 뒤에 환산이 없으면(예: Go City 패스의 '패스 없이 기준가 up to $36(A$55)') 가격 없음(None).
-                m = AMOUNT_RE.search(text)
-                if m is not None and "$" in m.group(0):
-                    return _krw_amount_after_usd(text, m.end())
-            return value
+            if currency:
+                return parse_amount_for_currency(text, currency)
+            return parse_first_amount(text)
     return None
 
 
-def offer_price_from_note(provider, note, headline=None):
+def offer_price_from_note(provider, note, headline=None, currency=None):
     """카드 스펙 행이 없는 제휴처는 price_note 를 ' · ' 조각으로 나눠 찾습니다.
 
     - 조각 안에 제공처 별칭과 금액이 함께 있으면 그 금액(예: '마이리얼트립·트립닷컴 66,800원',
@@ -2991,7 +3039,7 @@ def offer_price_from_note(provider, note, headline=None):
     for i, clause in enumerate(clauses):
         if not any(alias in clause for alias in aliases):
             continue
-        val = parse_first_amount(clause)
+        val = parse_amount_for_currency(clause, currency) if currency else parse_first_amount(clause)
         if val is not None:
             return val
         if i == 0 and headline is not None:
@@ -3053,7 +3101,7 @@ def enrich_offer_prices(product, provider_specs, currency):
     if not offers:
         return
     headline_text = product.get("price", "") or ""
-    headline = parse_first_amount(headline_text)
+    headline = parse_amount_for_currency(headline_text, currency)
     # 헤드라인이 금액이 아니라 요율(예: '0.7%')이면 그 요율은 가격이 아닙니다 —
     # 아래 스펙 행의 무료 한도 달러 금액($100,000 등)을 가격으로 끌어오지 않습니다.
     headline_is_rate = headline is None and bool(re.match(r"^\s*\d+(?:[.,]\d+)?\s*%", headline_text))
@@ -3082,7 +3130,9 @@ def enrich_offer_prices(product, provider_specs, currency):
         else:
             price = offer_price_from_provider_specs(provider, provider_specs, currency)
             if price is None:
-                price = offer_price_from_note(provider, product.get("price_note", ""), headline)
+                price = offer_price_from_note(
+                    provider, product.get("price_note", ""), headline, currency
+                )
             if price is None:
                 price = offer_price_from_headline_provider(provider, provider_specs, headline)
         offer["price"] = normalize_price_value(price, currency)
