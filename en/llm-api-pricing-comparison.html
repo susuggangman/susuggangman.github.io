@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Travelpayouts Drive (site ownership verification) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM API Token Pricing Compared 2026: OpenAI API vs Anthropic Claude API vs Google Gemini API (Input, Output, Caching, Batch &amp; Long-Context Premiums)</title>
+  <meta name="description" content="Checked 2026-12-29 23:30 KST in USD per 1M tokens on the official pricing pages: OpenAI gpt-6.3-astra $8/$40 (Short ≤272K; Long $16/$60), gpt-6.2-sol $2/$10, gpt-6.1-terra $1/$5, gpt-6-luna $0.10/$0.50; Claude Fable 5.2 $8/$40, Opus 5.6 $4/$20, Sonnet 5.6 $2/$10, Haiku 5.5 $0.10/$0.50 up to 100K; Gemini 4 Carbon $4/$20, Neon $3/$15, Helium and Hydrogen $1.50/$7.50, 3.8 Flash $0.75/$3.75 until Dec 31, 2026.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/llm-api-pricing-comparison.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/llm-api-pricing-comparison.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/llm-api-pricing-comparison.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/llm-api-pricing-comparison.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/llm-api-pricing-comparison.html">
+  <meta property="og:title" content="LLM API Token Pricing 2026: OpenAI vs Anthropic vs Gemini">
+  <meta property="og:description" content="OpenAI $8/$40 with a 272K cliff, Claude $2/$10 with 1M context, Gemini $4/$20 — caching, batch and long-context traps.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/llm-api-pricing-comparison.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Comparison of OpenAI, Anthropic Claude and Google Gemini API token pricing, checked 2026-12-29">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LLM API Token Pricing 2026: OpenAI vs Anthropic vs Gemini">
+  <meta name="twitter:description" content="OpenAI $8/$40 with a 272K cliff, Claude $2/$10 with 1M context, Gemini $4/$20 — caching, batch and long-context traps.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/llm-api-pricing-comparison.png">
+
+  <!-- Schema.org: ItemList (flattened ListItem list) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "LLM API Token Pricing Compared 2026: OpenAI API vs Anthropic Claude API vs Google Gemini API (Input, Output, Caching, Batch & Long-Context Premiums)",
+  "url": "https://a2alabs.dev/en/llm-api-pricing-comparison.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2026-12-29 23:30 KST in USD per 1M tokens on the official pricing pages: OpenAI gpt-6.3-astra $8/$40 (Short ≤272K; Long $16/$60), gpt-6.2-sol $2/$10, gpt-6.1-terra $1/$5, gpt-6-luna $0.10/$0.50; Claude Fable 5.2 $8/$40, Opus 5.6 $4/$20, Sonnet 5.6 $2/$10, Haiku 5.5 $0.10/$0.50 up to 100K; Gemini 4 Carbon $4/$20, Neon $3/$15, Helium and Hydrogen $1.50/$7.50, 3.8 Flash $0.75/$3.75 until Dec 31, 2026.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "OpenAI gpt-6.3-astra $8 input / $40 output per 1M (Short ≤272K; Long $16/$60) — Batch $4/$20, cached input $0.40",
+      "description": "OpenAI checked 2026-12-29 on platform.openai.com/docs/pricing: gpt-6.3-astra $8.00/$40.00 Short (≤272,000 input tokens, cached input included), Long $16.00/$60.00 applied to all input and output tokens above 272K; cached input $0.40; cache writes 30m $10 / 12h $20; Batch $4/$20; Fast 2× $16/$80; regional/FedRAMP +10%, Private Inference +40%; gpt-6.2-sol $2/$10, gpt-6.1-terra $1/$5, gpt-6-luna $0.10/$0.50.",
+      "url": "https://platform.openai.com/docs/pricing"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Anthropic Claude Fable 5.2 $8/$40, Opus 5.6 $4/$20, Sonnet 5.6 $2/$10 — 1M context at standard price, cache hits $0.10–$0.20",
+      "description": "Anthropic checked 2026-12-29 on platform.claude.com/docs/en/about-claude/pricing: Claude Fable 5.2 $8/$40, Opus 5.6 $4/$20, Sonnet 5.6 $2/$10, Haiku 5.5 $0.10/$0.50 up to 100K prompt tokens then $0.50/$2.50; full 1M-token context at standard pricing on Claude 4.6+ except Haiku 5.5; prompt caching 5m write 1.25×, 1h write 2×, hits 0.025×–0.1× ($0.20 on Fable 5.2 and Opus 5.6); Batch 50% off ($4/$20, $2/$10, $1/$5); Fast mode 2× ($16/$80 on Fable 5.2); US data residency 1.1×; newer tokenizer ≈30% more tokens.",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Google Gemini 4 Carbon $4/$20, Neon $3/$15, Helium and Hydrogen $1.50/$7.50, 3.8 Flash $0.75/$3.75 to 31 Dec 2026",
+      "description": "Google checked 2026-12-29 on ai.google.dev/gemini-api/docs/pricing: Gemini 4 Carbon $4/$20, Neon $3/$15, Helium and 4 Hydrogen $1.50/$7.50, 3.8 Flash and 3.6 Flash $0.75/$3.75 through 31 December 2026 then $1.50/$7.50; output includes thinking tokens; context caching implicit only (Carbon $0.20, Neon $0.15, Helium/Hydrogen $0.075); Batch 50% off; Grounding with Google Search 5,000 free requests/month shared then $14 per 1,000 (daily cap 1,500); cache writes 1.25× from 12 January 2027; free tier available on some models with content used to improve products.",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/llm-api-pricing-comparison.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does OpenAI gpt-6.3-astra cost per million tokens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "gpt-6.3-astra costs $8.00 per 1M input tokens and $40.00 per 1M output tokens in Standard mode for requests with up to 272,000 input tokens (Short). Above 272,000 input tokens, Long rates apply to all input and output tokens in that request: $16.00 input and $60.00 output. Cached input is $0.40; Batch is $4.00 / $20.00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when I cross OpenAI’s 272,000-token threshold?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenAI says that above 272,000 input tokens (including cached input), Long rates apply to all input and output tokens in that request — not just the tokens above the line. For gpt-6.3-astra that doubles the input price from $8 to $16 and raises output from $40 to $60; for gpt-6.2-sol it moves $2/$10 to $4/$15."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much are Claude API tokens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Fable 5.2 is $8 per 1M input and $40 per 1M output tokens; Opus 5.6 $4 / $20; Sonnet 5.6 $2 / $10; Haiku 5.5 $0.10 / $0.50 for prompts up to 100,000 tokens and $0.50 / $2.50 above 100,000 tokens. Claude 4.6+ models other than Haiku 5.5 include the full 1M-token context at standard pricing, Batch is 50% off, and US-only inference applies a 1.1× multiplier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Anthropic prompt caching change the price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Anthropic charges 1.25× the base input price for a 5-minute cache write and 2× for a 1-hour cache write. Cache reads cost 0.025×–0.1× of input: $0.20 per 1M tokens on Fable 5.2 and Opus 5.6, $0.10 on Sonnet 5.6. Anthropic says the 5-minute cache saves money after one read and the 1-hour cache after two; discounts stack with Batch and data residency."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Google Gemini API cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gemini 4 Carbon is $4 per 1M input and $20 per 1M output tokens; Gemini 4 Neon $3 / $15; Gemini Helium and Gemini 4 Hydrogen $1.50 / $7.50; Gemini 3.8 Flash and 3.6 Flash are $0.75 / $3.75 through 31 December 2026 and $1.50 / $7.50 from 1 January 2027; Gemini 3.5 Flash-Lite $0.30 / $2.50. Output prices include thinking tokens, Batch is 50% off, and Carbon and Neon are not on the free tier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Gemini API free tier really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gemini’s free tier offers free input and output tokens on eligible models, limited access to certain models and Google AI Studio, but content used on the free tier is used to improve Google’s products and you do not get context caching, the Batch API or the most advanced models. Carbon, Neon and 3.1 Pro Preview are not available on the Free tier; the paid tier adds higher limits and states that content is not used to improve Google’s products."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do prompt caching and Batch discounts compare across the three providers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cache reads: OpenAI cached input is 10% of Short input (gpt-6.3-astra $0.40), Anthropic hits are 0.025×–0.1× ($0.20 on Fable 5.2), Gemini 4 implicit caching is $0.20 on Carbon. Cache writes: OpenAI 1.25× (30m) or 2.5× (12h); Anthropic 1.25× (5m) or 2× (1h); Gemini 4 implicit only with 1.25× writes planned from 12 January 2027. Batch is 50% off input and output at all three; OpenAI also discounts eligible background requests 30–40%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which provider is cheapest for long context?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude 4.6+ models (except Haiku 5.5) include the full 1M-token context at standard pricing — Sonnet 5.6 at $2 / $10 and Opus 5.6 at $4 / $20. OpenAI applies Long rates to the entire request above 272,000 input tokens (gpt-6.3-astra $16 / $60), and Gemini 3.1 Pro Preview doubles input above 200K ($2 to $4) and raises output from $12 to $18. Gemini 4 models list no long-context premium."
+      }
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "LLM API pricing comparison",
+      "item": "https://a2alabs.dev/en/llm-api-pricing-comparison.html"
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "LLM API Token Pricing Compared 2026: OpenAI API vs Anthropic Claude API vs Google Gemini API (Input, Output, Caching, Batch & Long-Context Premiums)",
+  "description": "Checked 2026-12-29 23:30 KST in USD per 1M tokens on the official pricing pages: OpenAI gpt-6.3-astra $8/$40 (Short ≤272K; Long $16/$60), gpt-6.2-sol $2/$10, gpt-6.1-terra $1/$5, gpt-6-luna $0.10/$0.50; Claude Fable 5.2 $8/$40, Opus 5.6 $4/$20, Sonnet 5.6 $2/$10, Haiku 5.5 $0.10/$0.50 up to 100K; Gemini 4 Carbon $4/$20, Neon $3/$15, Helium and Hydrogen $1.50/$7.50, 3.8 Flash $0.75/$3.75 until Dec 31, 2026.",
+  "url": "https://a2alabs.dev/en/llm-api-pricing-comparison.html",
+  "image": "https://a2alabs.dev/en/og/llm-api-pricing-comparison.png",
+  "inLanguage": "en",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+  <style>
+    /* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+
+  </style>
+
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2026-12-29 23:30 KST · USD</li>
+      <li>LLM API · token pricing</li>
+      <li>3 providers · 11 models</li>
+      <li>OpenAI · Anthropic Claude · Google Gemini</li>
+    </ul>
+    <h1>
+      LLM API Token Pricing Compared 2026: OpenAI API vs Anthropic Claude API vs Google Gemini API
+      <span class="h1-sub">Per-million-token rates — input, output, prompt caching, batch discounts, thinking tokens and the long-context cliff that re-prices the whole request</span>
+    </h1>
+    <p class="lede">
+<p>We opened the official API pricing pages of OpenAI, Anthropic (Claude) and Google (Gemini Developer API) in USD on 2026-12-29 and read the model tables, prompt-caching multipliers, batch discounts, long-context rules and tool fees line by line. All three quote prices <strong>per million tokens</strong> (MTok), but the number you pay for the same request can differ by several times depending on which side of a context threshold it lands, how much of it is cached, and how many thinking tokens the model spends.</p>
+      <p>The short version: OpenAI’s current flagship gpt-6.3-astra is $8 input / $40 output per 1M tokens for requests up to 272,000 input tokens, and then <strong>every token in the request</strong> moves to Long rates of $16 / $60. Anthropic’s Claude Fable 5.2 is $8 / $40, Opus 5.6 $4 / $20 and Sonnet 5.6 $2 / $10, with the full 1M context at standard pricing (only Haiku 5.5 charges more above 100K). Gemini 4 Carbon is $4 / $20, Neon $3 / $15, Helium and Hydrogen $1.50 / $7.50, and 3.8 Flash is $0.75 / $3.75 only through 31 December 2026 — it doubles on 1 January 2027.</p>
+    </p>
+    <ul class="meta-row" aria-label="Basis">
+      <li><strong>Checked</strong><time datetime="2026-12-29T23:30+09:00">2026-12-29 23:30 KST</time> (2026-12-29 14:30 UTC)</li>
+      <li><strong>Basis</strong>1M tokens · flagship + mid + budget model per provider · standard pay-as-you-go tier</li>
+      <li><strong>Currency</strong>USD list price per 1M tokens · before taxes</li>
+      <li><strong>Models</strong>OpenAI (gpt-6.3-astra · gpt-6.2-sol · gpt-6.1-terra · gpt-6-luna) · Claude (Fable 5.2 · Opus 5.6 · Sonnet 5.6) · Gemini (4 Carbon · 4 Neon · Helium / Hydrogen · 3.8 Flash)</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2026-12-29 23:30 KST · USD · LLM API token pricing · Sources: platform.openai.com/docs/pricing, platform.claude.com/docs/en/about-claude/pricing, ai.google.dev/gemini-api/docs/pricing — official API pricing pages · Prices may change; Gemini 3.8 Flash and 3.6 Flash are promotional through 31 Dec 2026</p>
+        <p>Disclosure: No affiliate or sponsored links on this page. Every outbound link goes directly to the provider's official pricing page and we earn no commission. We did not buy or test any API, and the figures are the providers' published list prices in USD before tax.</p>
+      </div>
+    </div>
+
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which LLM API is cheapest per token in 2026 — OpenAI, Anthropic Claude or Google Gemini?</h2>
+      <p class="section-lead">Price depends on model class, context length, caching and whether you use the Batch API. Compare the model you would actually use, then read the long-context and caching rules in section 02 before you commit.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by situation">
+        <p class="qa-label">QUICK ANSWER · LLM API TOKEN PRICING BY SITUATION · CHECKED 2026-12-29 23:30 KST · USD per 1M tokens</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by what you need (USD per 1M tokens, standard tier, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD per 1M)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">You want a cheap workhorse for high-volume text</th>
+                <td><strong>Gemini 3.8 Flash</strong><br>Paid tier · promo through 31 Dec 2026</td>
+                <td><span class="price-main">$0.75 / $3.75<br><small>doubles to $1.50 / $7.50 on 1 Jan 2027</small></span></td>
+                <td>Low-cost Flash model, free tier available, Batch API 50% off, implicit context caching at $0.075</td>
+                <td class="qa-trap">The price doubles on 1 January 2027; output includes thinking tokens; cache storage is billed per hour ($0.50 → $1.00 per 1M tokens per hour); cache writes cost 1.25× base input from 12 January 2027</td>
+              </tr>
+              <tr>
+                <th scope="row">You want the best intelligence-per-dollar mid model</th>
+                <td><strong>Claude Sonnet 5.6</strong><br>Standard tier</td>
+                <td><span class="price-main">$2.00 / $10.00<br><small>full 1M context at standard price</small></span></td>
+                <td>Sonnet-class quality, full 1M-token context at standard pricing, Batch $1 / $5, cache hits $0.10, cache writes 1.25× (5m) or 2× (1h)</td>
+                <td class="qa-trap">Claude 4.7+ uses a newer tokenizer that produces about 30% more tokens for the same text; cache writes cost extra; US data residency multiplies all token prices by 1.1</td>
+              </tr>
+              <tr>
+                <th scope="row">You want the lowest price on OpenAI’s current flagship</th>
+                <td><strong>gpt-6.3-astra</strong><br>Short context ≤272K</td>
+                <td><span class="price-main">$8.00 / $40.00<br><small>Long (&gt;272K): $16 / $60 · Batch $4 / $20</small></span></td>
+                <td>Flagship reasoning/coding model, cached input $0.40, batch 50% off, background requests 30–40% off, 12h cache write $20</td>
+                <td class="qa-trap">Pass 272,000 input tokens (cached input counts) and the Long rate applies to all input and output tokens in that request — output rises from $40 to $60 and input doubles to $16; a 12h cache write costs $20, 2.5× the input price</td>
+              </tr>
+              <tr>
+                <th scope="row">You need the cheapest capable budget model</th>
+                <td><strong>gpt-6-luna</strong><br>Standard tier</td>
+                <td><span class="price-main">$0.10 / $0.50<br><small>Batch $0.05 / $0.25 · Long $0.20 / $0.75</small></span></td>
+                <td>Lowest OpenAI list price, cached input $0.01, Batch $0.05 / $0.25, Fast mode $0.20 / $1.00</td>
+                <td class="qa-trap">Long rates still apply above 272K input tokens ($0.20 / $0.75); cache writes $0.125 (30m) / $0.25 (12h); Fast mode doubles the rates</td>
+              </tr>
+              <tr>
+                <th scope="row">You send huge contexts and want one flat price</th>
+                <td><strong>Claude Opus 5.6 or Sonnet 5.6</strong><br>Claude 4.6+ models</td>
+                <td><span class="price-main">$4 / $20 or $2 / $10<br><small>up to 1M tokens at standard pricing</small></span></td>
+                <td>Full 1M-token context at standard pricing; only Haiku 5.5 is priced higher above 100K prompt tokens</td>
+                <td class="qa-trap">The newer tokenizer on Claude 4.7+ means the same text becomes about 30% more tokens; the 1M window is a capacity limit, not a discount; Fast mode ($8 / $40 on Opus 5.6) costs 2×</td>
+              </tr>
+              <tr>
+                <th scope="row">You want the best efficiency on repeated prompts (caching)</th>
+                <td><strong>Claude Fable 5.2 or Opus 5.6</strong><br>Prompt caching</td>
+                <td><span class="price-main">hit $0.20 / 1M<br><small>Fable 5.2 0.025× input · Opus 5.6 0.05× input</small></span></td>
+                <td>Cache reads at $0.20 per 1M tokens (Fable 5.2, Opus 5.6), 5-minute write 1.25×, 1-hour write 2×, cache discounts stack with Batch and data residency</td>
+                <td class="qa-trap">You pay 1.25× or 2× the input price to write the cache; Anthropic says the 5-minute cache pays off after one read and the 1-hour cache after two; writes and reads must stay within the TTL</td>
+              </tr>
+              <tr>
+                <th scope="row">You want the top reasoning model at the lowest top-tier price</th>
+                <td><strong>Gemini 4 Carbon</strong><br>Standard paid tier</td>
+                <td><span class="price-main">$4.00 / $20.00<br><small>no free tier · implicit caching $0.20</small></span></td>
+                <td>Google’s most capable reasoning model for complex software, maths and science; unified long-decode up to 1M tokens; Batch API 50% off</td>
+                <td class="qa-trap">No free tier; implicit caching only (explicit caching not supported); thinking tokens are billed as output; Google Search grounding is $14 per 1,000 queries after 5,000 free shared monthly requests</td>
+              </tr>
+              <tr>
+                <th scope="row">You want free tokens to prototype</th>
+                <td><strong>Gemini API free tier</strong><br>Free tier</td>
+                <td><span class="price-main">$0<br><small>free input and output on eligible models</small></span></td>
+                <td>Free input and output tokens on selected Gemini models in Google AI Studio; free tier available on Helium, Hydrogen, 3.8 Flash, 3.5 Flash-Lite and others</td>
+                <td class="qa-trap">Free-tier content is used to improve Google’s products; no context caching, no Batch API and no access to the most advanced models (Carbon, Neon, 3.1 Pro are not on the free tier)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">How to read this: all figures are USD list prices per 1 million tokens (per 1M) before tax, on the standard pay-as-you-go tier unless stated. Not disclosed marks a figure the official page did not publish at check time. Verification: we did not buy or test any API. Links: every outbound link is the official pricing page; no affiliate links.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR · The answer first</p>
+        <p class="tldr-answer">
+<strong>2026-12-29, official API pricing pages in USD per 1M tokens.</strong> OpenAI: gpt-6.3-astra $8 input / $40 output (Short, up to 272,000 input tokens), Long $16 / $60 applied to every token once you pass 272K; gpt-6.2-sol $2 / $10; gpt-6.1-terra $1 / $5; gpt-6-luna $0.10 / $0.50; Batch is 50% off. Anthropic: Claude Fable 5.2 $8 / $40, Opus 5.6 $4 / $20, Sonnet 5.6 $2 / $10, Haiku 5.5 $0.10 / $0.50 up to 100K (then $0.50 / $2.50); Batch 50% off; caching writes 1.25× (5m) or 2× (1h). Google: Gemini 4 Carbon $4 / $20, Neon $3 / $15, Helium and Hydrogen $1.50 / $7.50, 3.8 Flash $0.75 / $3.75 through 31 Dec 2026 (then $1.50 / $7.50); Batch 50% off; thinking tokens are billed as output.
+        </p>
+        <ul class="tldr-points">
+          <li><strong>OpenAI</strong> — Short vs Long at 272,000 input tokens: above the line every input and output token in that request is billed at Long rates (gpt-6.3-astra $8/$40 → $16/$60). Prompt caching: cached input $0.40, write 30m $10 / 12h $20. Batch 50% off ($4/$20 for 6.3-astra). Fast 2×; Ultrafast 3× promo (6× from 1 March 2027); regional +10%; Private Inference +40%.</li>
+          <li><strong>Anthropic Claude</strong> — Fable 5.2 $8/$40, Opus 5.6 $4/$20, Sonnet 5.6 $2/$10, Haiku 5.5 $0.10/$0.50 (prompts above 100K: $0.50/$2.50). Full 1M-token context at standard pricing on Claude 4.6+ except Haiku 5.5. Cache: 5-minute write 1.25×, 1-hour write 2×, reads 0.025×–0.1× ($0.20 on Fable 5.2 and Opus 5.6). Batch 50% off; Fast mode 2× ($16/$80 on Fable 5.2); US data residency 1.1×.</li>
+          <li><strong>Google Gemini</strong> — Gemini 4 Carbon $4/$20, Neon $3/$15, Helium and Hydrogen $1.50/$7.50, 3.8 Flash $0.75/$3.75 until 31 Dec 2026 then $1.50/$7.50, 3.5 Flash-Lite $0.30/$2.50. Thinking tokens are billed at the output rate. Context caching is implicit-only on Gemini 4 at $0.20/$0.15/$0.075; from 12 Jan 2027 cache writes cost 1.25× base input. Batch 50% off; free tier exists but content is used to improve Google’s products.</li>
+          <li><strong>The usual trap</strong> — context thresholds re-price the whole request, not just the excess: OpenAI’s 272K cliff doubles input and lifts output from $40 to $60; Gemini 3.1 Pro Preview doubles input to $4 and lifts output to $18 above 200K; Claude Haiku 5.5 jumps from $0.10/$0.50 to $0.50/$2.50 above 100K prompt tokens.</li>
+          <li><strong>Hidden multipliers</strong> — cache writes (OpenAI $10–$20 per 1M; Anthropic 1.25×–2× the input price; Gemini storage per hour), Fast/Ultrafast modes (2×–3×), data residency (+10% or 1.1×), thinking tokens on Gemini (billed as output) and Claude’s newer tokenizer (about 30% more tokens for the same text).</li>
+          <li>We did not buy or test any API. Items marked Not disclosed were not published on the official pages at check time.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+        <article class="pick">
+          <span class="pick-tag tag--accent">Best value frontier-tier</span>
+          <h3>Claude Sonnet 5.6</h3>
+          <p class="pick-price">$2 / $10 <small>per 1M tokens · 1M context at standard price</small></p>
+          <p>Sonnet-class quality at $2 input / $10 output with the full 1M-token context at the standard price and Batch at $1 / $5. Budget for the newer tokenizer (about 30% more tokens) and cache writes.</p>
+          <a class="pick-link" href="#claude">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Best cheap high-volume model</span>
+          <h3>Gemini 3.8 Flash</h3>
+          <p class="pick-price">$0.75 / $3.75 <small>through 31 Dec 2026 · $1.50 / $7.50 from 1 Jan 2027</small></p>
+          <p>A low-cost Flash model with a free tier and 50% Batch discount. The promotional price doubles on 1 January 2027 and thinking tokens count as output.</p>
+          <a class="pick-link" href="#gemini">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Best top-tier reasoning on OpenAI</span>
+          <h3>OpenAI gpt-6.3-astra</h3>
+          <p class="pick-price">$8 / $40 <small>Short ≤272K · Long $16 / $60 · Batch $4 / $20</small></p>
+          <p>OpenAI’s flagship at $8 / $40 while every request stays at or under 272,000 input tokens. Cache reads are $0.40 and Batch halves the price — but cross 272K and all tokens move to Long rates.</p>
+          <a class="pick-link" href="#openai">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> What makes the real cost per token higher than the list price?</h2>
+      <div class="callout" role="note" aria-label="Buying cautions">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Five multipliers that change the per-token bill</p>
+            <p>Every provider publishes a single input/output pair per model. The invoice is built from several other lines: where a request sits against the long-context threshold, how much of it is a cache write rather than a read, whether it ran in Batch or a faster mode, and whether the model spends thinking tokens.</p>
+          <p class="quote">
+            ““Above 272,000 input tokens, Long rates apply to all input and output tokens in that request.” — OpenAI API pricing page, read 2026-12-29”
+          </p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><strong>The long-context cliff re-prices everything.</strong> OpenAI: once a request passes 272,000 input tokens (cached input included), every input and output token in that request is billed at the Long rate — gpt-6.3-astra moves from $8/$40 to $16/$60, a 100% input and 50% output increase. Gemini 3.1 Pro Preview (≤200K: $2/$12; >200K: $4/$18) follows the same pattern. Claude 4.6+ models (except Haiku 5.5) keep 1M context at standard pricing; Haiku 5.5 charges $0.50/$2.50 above a 100,000-token prompt, counting cache reads and writes.</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><strong>Cache writes cost more than normal input.</strong> OpenAI 30-minute writes cost 1.25× input and 12-hour writes 2.5×: on gpt-6.3-astra, $10 and $20 per 1M tokens versus $8 input. Anthropic: 5-minute writes 1.25× and 1-hour writes 2×; cache reads are 0.025×–0.1× (Fable 5.2 $0.20, Opus 5.6 $0.20, Sonnet 5.6 $0.10). Anthropic says the 5-minute cache pays off after one read and the 1-hour cache after two. Gemini 4 models support implicit caching only (Carbon $0.20, Neon $0.15, Helium/Hydrogen $0.075 per 1M tokens) — no explicit cache control — and 3.8 Flash also bills a storage price per 1M tokens per hour ($0.50, $1.00 from 1 Jan 2027).</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><strong>Faster modes double or triple the price.</strong> OpenAI Fast is 2× Standard ($16/$80 for gpt-6.3-astra); Ultrafast on gpt-6.2-astra and gpt-6.2-sol is 3× Standard during a promotion that ends on 28 February 2027, after which it costs 6× Standard for those models. Anthropic Fast mode (up to 2.5× output tokens per second) is 2× on Fable 5.2 and Opus 5.6 ($16/$80 and $8/$40) and cannot be combined with Batch.</span></li>
+            <li><span class="step" aria-hidden="true">4</span><span><strong>Thinking tokens are billable output.</strong> Gemini lists output prices as “including thinking tokens” — every token the model thinks with is charged at the output rate on Carbon, Neon, Helium, Hydrogen and Flash. OpenAI and Anthropic bill reasoning/extended thinking as output tokens at the output rate too. Gemini also says “every token the model processes is counted and billed, including thinking tokens and internal tool system instructions” when grounding is used.</span></li>
+            <li><span class="step" aria-hidden="true">5</span><span><strong>Small multipliers add up.</strong> OpenAI adds 10% for regional processing (data residency) on models released on or after 5 March 2026, 10% for FedRAMP (10% total when both apply on gpt-6.3-astra) and 40% for Private Inference (alpha). Anthropic applies a 1.1× multiplier on all token categories for US-only inference on Claude 4.6+, and says its newer tokenizer (Claude 4.7+, Mythos Preview) produces about 30% more tokens for the same text. Tool fees sit on top: OpenAI web search $10 per 1,000 calls plus search content tokens; Google Search grounding $14 per 1,000 requests after 5,000 free requests a month (daily cap 1,500) shared across all Gemini 3 and newer models.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> LLM API pricing table — OpenAI, Anthropic Claude and Google Gemini models side by side</h2>
+      <p class="section-lead">USD list prices per 1 million tokens read on platform.openai.com/docs/pricing, platform.claude.com/docs/en/about-claude/pricing and ai.google.dev/gemini-api/docs/pricing on 2026-12-29 23:30 KST (2026-12-29 14:30 UTC), standard pay-as-you-go tier, before tax.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 10 columns: input/output price, cache read/write, batch price, long-context rule, other multipliers, thinking tokens, free tier, Trap / Catch and best for.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>LLM API token pricing — checked 2026-12-29 23:30 KST (2026-12-29 14:30 UTC) · USD per 1M tokens, standard tier, before tax · official pricing pages</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model · Provider<br><span class="th-sub">Ordered: budget → flagship</span></th>
+              <th scope="col">Input / output (USD per 1M)<br><span class="th-sub">Standard tier · before tax</span></th>
+              <th scope="col">Cache read / write<br><span class="th-sub">Per 1M tokens</span></th>
+              <th scope="col">Batch price<br><span class="th-sub">50% off list</span></th>
+              <th scope="col">Long-context rule<br><span class="th-sub">Threshold · how it applies</span></th>
+              <th scope="col">Other multipliers<br><span class="th-sub">Fast · residency · tools</span></th>
+              <th scope="col">Thinking / reasoning tokens<br><span class="th-sub">How they are billed</span></th>
+              <th scope="col">Free tier<br><span class="th-sub">Credits · data use</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">What the headline hides</span></th>
+              <th scope="col">Best for<br><span class="th-sub">Who should pick it</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">OpenAI</span>
+                <span class="prod-name">gpt-6.3-astra — $8 / $40</span>
+              </th>
+              <td><span class="price-main">$8.00 / $40.00</span><span class="price-sub">Short ≤272K input tokens · Long: $16.00 / $60.00 · per 1M tokens</span><span class="cta-cell"><a class="cta-sm" href="https://platform.openai.com/docs/pricing" data-tool="openai" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — OpenAI API official pricing page">Check price</a></span></td>
+              <td>Cached input $0.40 Short / $0.80 Long · cache write 30m $10.00 / 12h $20.00 (Short), $20.00 / $40.00 (Long)</td>
+              <td>Batch $4.00 / $20.00 (Short) · Long $8.00 / $30.00 · background requests 30% off for a 2-hour completion window, 40% off for 8 hours</td>
+              <td>Above 272,000 input tokens (cached input included) the Long rate applies to ALL input and output tokens in that request</td>
+              <td>Fast (2×) $16.00 / $80.00 · regional processing +10% · FedRAMP +10% (10% total when both apply) · Private Inference (alpha) +40%</td>
+              <td>Reasoning tokens billed as output; audio input $8.00/1M tokens (about 1,200 input tokens per audio minute)</td>
+              <td>No free API credit published; usage tiers apply</td>
+              <td class="trap-cell">Crossing 272K input tokens doubles every input token ($16) and lifts output from $40 to $60 for the entire request; a 12h cache write ($20) costs 2.5× the input price; Fast mode doubles everything</td>
+              <td>Top-tier reasoning, coding and long-horizon agent work on OpenAI</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">OpenAI</span>
+                <span class="prod-name">gpt-6.2-sol — $2 / $10</span>
+              </th>
+              <td><span class="price-main">$2.00 / $10.00</span><span class="price-sub">Short ≤272K · Long: $4.00 / $15.00 · per 1M tokens</span><span class="cta-cell"><a class="cta-sm" href="https://platform.openai.com/docs/pricing" data-tool="openai" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — OpenAI API official pricing page">Check price</a></span></td>
+              <td>Cached input $0.10 Short / $0.20 Long · cache write 30m $2.50 / 12h $5.00 (Short)</td>
+              <td>Batch $1.00 / $5.00 (Short) · Long $2.00 / $7.50 · background requests 30–40% off</td>
+              <td>Above 272,000 input tokens the Long rate applies to all input and output tokens in that request</td>
+              <td>Fast (2×) $4.00 / $20.00 · Ultrafast $6.00 / $30.00 (promo; 6× Standard from 1 Mar 2027) · regional +10%</td>
+              <td>Reasoning tokens billed as output</td>
+              <td>No free API credit published</td>
+              <td class="trap-cell">Ultrafast promotional pricing ends 28 February 2027 and becomes 6× Standard for this model; Fast mode is 2×; the 272K Long cliff more than doubles input ($2 → $4)</td>
+              <td>Mid-tier OpenAI work at a quarter of flagship prices</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">OpenAI</span>
+                <span class="prod-name">gpt-6.1-terra — $1 / $5</span>
+              </th>
+              <td><span class="price-main">$1.00 / $5.00</span><span class="price-sub">Short ≤272K · Long: $2.00 / $7.50 · per 1M tokens</span><span class="cta-cell"><a class="cta-sm" href="https://platform.openai.com/docs/pricing" data-tool="openai" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — OpenAI API official pricing page">Check price</a></span></td>
+              <td>Cached input $0.05 Short / $0.10 Long · cache write 30m $1.25 / 12h $2.50 (Short)</td>
+              <td>Batch $0.50 / $2.50 (Short) · Long $1.00 / $3.75 · background requests 30–40% off</td>
+              <td>Above 272,000 input tokens the Long rate applies to all input and output tokens in that request</td>
+              <td>Fast (2×) $2.00 / $10.00 · regional +10% · Private Inference +40%</td>
+              <td>Reasoning tokens billed as output</td>
+              <td>No free API credit published</td>
+              <td class="trap-cell">The $1 / $5 price is Short-context only; Long is $2 / $7.50 on the whole request; the 12h cache write is $2.50 per 1M, 2.5× input</td>
+              <td>Fast, cheap mid-tier OpenAI traffic (chat, extraction, classification)</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">OpenAI</span>
+                <span class="prod-name">gpt-6-luna — $0.10 / $0.50</span>
+              </th>
+              <td><span class="price-main">$0.10 / $0.50</span><span class="price-sub">Short ≤272K · Long: $0.20 / $0.75 · per 1M tokens</span><span class="cta-cell"><a class="cta-sm" href="https://platform.openai.com/docs/pricing" data-tool="openai" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — OpenAI API official pricing page">Check price</a></span></td>
+              <td>Cached input $0.01 Short / $0.02 Long · cache write 30m $0.125 / 12h $0.25 (Short)</td>
+              <td>Batch $0.05 / $0.25 (Short) · Long $0.10 / $0.375 · background requests 30–40% off</td>
+              <td>Above 272,000 input tokens the Long rate applies to all input and output tokens in that request</td>
+              <td>Fast (2×) $0.20 / $1.00 · regional +10%</td>
+              <td>Reasoning tokens billed as output</td>
+              <td>No free API credit published</td>
+              <td class="trap-cell">Long rates double the cheap $0.10 input to $0.20; Fast doubles again; cached input $0.01 is the only line below $0.10</td>
+              <td>High-volume low-cost OpenAI workloads</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">Claude</span>
+                <span class="prod-name">Fable 5.2 — $8 / $40</span>
+              </th>
+              <td><span class="price-main">$8.00 / $40.00</span><span class="price-sub">per 1M tokens · full 1M context at standard pricing</span><span class="cta-cell"><a class="cta-sm" href="https://platform.claude.com/docs/en/about-claude/pricing" data-tool="claude" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Claude official API pricing page">Check price</a></span></td>
+              <td>Cache hit $0.20 (0.025×) · 5-minute write $10.00 (1.25×) · 1-hour write $16.00 (2×)</td>
+              <td>Batch $4.00 / $20.00 (50% off input and output)</td>
+              <td>Claude 4.6+ models (except Haiku 5.5) include the full 1M-token context at standard pricing — no long-context premium</td>
+              <td>Fast mode $16.00 / $80.00 (up to 2.5× output tokens/s, not with Batch) · US data residency 1.1× · new tokenizer ≈30% more tokens for the same text · server-side tools billed per use</td>
+              <td>Extended thinking billed as output tokens at the output rate</td>
+              <td>No free API credit on the pricing page; Max $100/mo includes $100/mo API credits, Ultra $200/mo includes $200/mo</td>
+              <td class="trap-cell">Claude 4.7+’s newer tokenizer produces about 30% more tokens for the same text; the 1-hour cache write doubles input price; Fast mode costs 2× and cannot be combined with Batch</td>
+              <td>Anthropic’s top model for demanding reasoning and long-horizon agentic work</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">6</span>
+                <span class="prod-brand">Claude</span>
+                <span class="prod-name">Opus 5.6 — $4 / $20</span>
+              </th>
+              <td><span class="price-main">$4.00 / $20.00</span><span class="price-sub">per 1M tokens · full 1M context at standard pricing</span><span class="cta-cell"><a class="cta-sm" href="https://platform.claude.com/docs/en/about-claude/pricing" data-tool="claude" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Claude official API pricing page">Check price</a></span></td>
+              <td>Cache hit $0.20 (0.05×) · 5-minute write $5.00 (1.25×) · 1-hour write $8.00 (2×)</td>
+              <td>Batch $2.00 / $10.00</td>
+              <td>Full 1M-token context at standard pricing (Claude 4.6+)</td>
+              <td>Fast mode $8.00 / $40.00 (2×) · US data residency 1.1× · newer tokenizer ≈30% more tokens</td>
+              <td>Extended thinking billed as output tokens</td>
+              <td>No free API credit on the pricing page; subscription API credits as above</td>
+              <td class="trap-cell">Fast mode doubles the price; cache writes cost 1.25×–2×; tokenizer inflation of about 30% makes the effective price per word higher than the list price suggests</td>
+              <td>Long-running agentic coding and knowledge work where Fable 5.2 is overkill</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">7</span>
+                <span class="prod-brand">Claude</span>
+                <span class="prod-name">Sonnet 5.6 — $2 / $10</span>
+              </th>
+              <td><span class="price-main">$2.00 / $10.00</span><span class="price-sub">per 1M tokens · full 1M context at standard pricing</span><span class="cta-cell"><a class="cta-sm" href="https://platform.claude.com/docs/en/about-claude/pricing" data-tool="claude" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Claude official API pricing page">Check price</a></span></td>
+              <td>Cache hit $0.10 (0.05×) · 5-minute write $2.50 (1.25×) · 1-hour write $4.00 (2×)</td>
+              <td>Batch $1.00 / $5.00</td>
+              <td>Full 1M-token context at standard pricing (Claude 4.6+)</td>
+              <td>US data residency 1.1× · newer tokenizer ≈30% more tokens · Batch discount stacks with cache multipliers</td>
+              <td>Extended thinking billed as output tokens</td>
+              <td>No free API credit on the pricing page</td>
+              <td class="trap-cell">Same newer tokenizer (~30% more tokens); 1-hour cache write is 2× input; Haiku 5.5 — not this model — is the one Claude model with a long-context premium</td>
+              <td>Everyday high-quality work at a mid-tier price with 1M context</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">8</span>
+                <span class="prod-brand">Gemini</span>
+                <span class="prod-name">Gemini 4 Carbon — $4 / $20</span>
+              </th>
+              <td><span class="price-main">$4.00 / $20.00</span><span class="price-sub">per 1M tokens · output includes thinking tokens</span><span class="cta-cell"><a class="cta-sm" href="https://ai.google.dev/gemini-api/docs/pricing" data-tool="gemini" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Gemini API official pricing page">Check price</a></span></td>
+              <td>Context caching $0.20 — implicit caching only (explicit caching is not supported)</td>
+              <td>Batch API 50% cost reduction (paid tier feature)</td>
+              <td>No long-context premium is listed; long-decode generation up to 1M tokens</td>
+              <td>From 12 Jan 2027 cache writes cost 1.25× base input (opt-out available) · Google Search grounding 5,000 free requests/mo shared, then $14 per 1,000 (daily cap 1,500) · Google Maps grounding same</td>
+              <td>Thinking tokens are billed at the output price; internal tool instructions and function declarations are counted when grounding</td>
+              <td>Not available on the Free tier</td>
+              <td class="trap-cell">No free tier; no explicit cache control; every thinking token is billed as output; cache writes become 1.25× on 12 January 2027</td>
+              <td>Google’s most capable reasoning model for complex software, maths and science</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">9</span>
+                <span class="prod-brand">Gemini</span>
+                <span class="prod-name">Gemini 4 Neon — $3 / $15</span>
+              </th>
+              <td><span class="price-main">$3.00 / $15.00</span><span class="price-sub">per 1M tokens · output includes thinking tokens</span><span class="cta-cell"><a class="cta-sm" href="https://ai.google.dev/gemini-api/docs/pricing" data-tool="gemini" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Gemini API official pricing page">Check price</a></span></td>
+              <td>Context caching $0.15 — implicit caching only</td>
+              <td>Batch API 50% cost reduction</td>
+              <td>No long-context premium listed; unified 1M-token context window</td>
+              <td>From 12 Jan 2027 cache writes cost 1.25× base input · Google Search grounding 5,000 free/mo shared then $14 per 1,000</td>
+              <td>Thinking tokens billed at the output price</td>
+              <td>Not available on the Free tier</td>
+              <td class="trap-cell">Not on the free tier; output includes thinking tokens; implicit caching only; search grounding is shared across all Gemini 3+ models</td>
+              <td>Frontier-level Gemini work at three-quarters of Carbon’s price</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Gemini</span>
+                <span class="prod-name">Gemini Helium / Hydrogen — $1.50 / $7.50</span>
+              </th>
+              <td><span class="price-main">$1.50 / $7.50</span><span class="price-sub">per 1M tokens · output includes thinking tokens</span><span class="cta-cell"><a class="cta-sm" href="https://ai.google.dev/gemini-api/docs/pricing" data-tool="gemini" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Gemini API official pricing page">Check price</a></span></td>
+              <td>Context caching $0.075 — implicit caching only</td>
+              <td>Batch API 50% cost reduction</td>
+              <td>No long-context premium listed; unified 1M-token context window</td>
+              <td>From 12 Jan 2027 cache writes cost 1.25× base input · Google Search grounding 5,000 free/mo shared then $14 per 1,000</td>
+              <td>Thinking tokens billed at the output price</td>
+              <td>Free tier available (free of charge; content used to improve Google’s products)</td>
+              <td class="trap-cell">Free tier content is used to improve Google’s products; the low price covers thinking tokens as output; explicit caching is not supported</td>
+              <td>High-volume workloads that want frontier-class Gemini models at Flash-level prices</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Gemini</span>
+                <span class="prod-name">Gemini 3.8 Flash — $0.75 / $3.75 (promo)</span>
+              </th>
+              <td><span class="price-main">$0.75 / $3.75</span><span class="price-sub">through 31 Dec 2026 · $1.50 / $7.50 from 1 Jan 2027 · per 1M tokens</span><span class="cta-cell"><a class="cta-sm" href="https://ai.google.dev/gemini-api/docs/pricing" data-tool="gemini" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Gemini API official pricing page">Check price</a></span></td>
+              <td>Context caching $0.075 ($0.15 from 1 Jan 2027) + storage $0.50 per 1M tokens per hour ($1.00 from 1 Jan 2027)</td>
+              <td>Batch API 50% cost reduction</td>
+              <td>No long-context premium listed for this model</td>
+              <td>From 12 Jan 2027 cache writes cost 1.25× base input · Google Search grounding 5,000 free/mo shared then $14 per 1,000</td>
+              <td>Thinking tokens billed at the output price</td>
+              <td>Free tier available (content used to improve Google’s products)</td>
+              <td class="trap-cell">The promotional price doubles on 1 January 2027; cache storage is billed per hour; free-tier data is used to improve Google’s products; free tier has no context caching or Batch API</td>
+              <td>Cheap high-volume text where a Flash-class model is enough</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Notes: OpenAI prices are Short-context rates (requests up to 272,000 input tokens, cached input included) unless marked Long. Anthropic prices are per MTok with full 1M context at standard pricing except Claude Haiku 5.5 ($0.10/$0.50 up to 100K prompt tokens; $0.50/$2.50 above 100K). Gemini output prices include thinking tokens; Gemini 3.8 Flash and 3.6 Flash prices double on 1 January 2027. Batch discounts are 50% at all three providers; OpenAI also discounts eligible background requests 30% (2-hour window) or 40% (8-hour window). All prices USD before tax. “Not disclosed” means the official page did not publish the figure at check time.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> Plan details — how each number was reached</h2>
+      <p class="section-lead">Model names, token prices, cache multipliers, batch rates, long-context rules and multipliers exactly as listed on the official API pricing pages read on 2026-12-29 23:30 KST.</p>
+
+      <div class="cards">
+        <article class="card" id="openai" aria-labelledby="card-openai-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">gpt-6.3-astra $8/$40 · gpt-6.2-sol $2/$10 · gpt-6.1-terra $1/$5 · gpt-6-luna $0.10/$0.50</span>
+          </div>
+          <h3 id="card-openai-title">OpenAI API — Short/Long at 272K, cache writes priced, Fast and Ultrafast multipliers</h3>
+          <p class="card-price">$0.10–$80 per 1M tokens <small>gpt-6.3-astra $8/$40 Short · $16/$60 Long · Batch $4/$20</small><span class="coupon">Official pricing: platform.openai.com/docs/pricing · prices per 1M tokens, excl. tax · Short vs Long rule applies to models with Long rates</span></p>
+          <dl class="specs">
+            <dt>Flagship rates (Standard)</dt><dd>gpt-6.3-astra: Short $8.00 input / $40.00 output · Long $16.00 / $60.00; cached $0.40 / $0.80; cache write 30m $10.00 / 12h $20.00 (Short), $20.00 / $40.00 (Long). gpt-6.2-sol: $2.00 / $10.00 (Long $4.00 / $15.00). gpt-6.1-terra: $1.00 / $5.00 (Long $2.00 / $7.50). gpt-6-luna: $0.10 / $0.50 (Long $0.20 / $0.75).</dd>
+            <dt>Long-context rule</dt><dd>Short applies to requests with up to 272,000 input tokens including cached input. Above 272,000 input tokens, Long rates apply to all input and output tokens in that request. Example: gpt-6.3-astra input doubles from $8 to $16 and output rises from $40 to $60 on the whole request.</dd>
+            <dt>Prompt caching</dt><dd>Cached input costs 10% of input on Short rates (gpt-6.3-astra $0.40, sol $0.10, terra $0.05, luna $0.01). Cache writes are billed: 30-minute writes at 1.25× input ($10.00 on gpt-6.3-astra) and 12-hour writes at 2.5× ($20.00). Long-context cached input and writes are doubled accordingly.</dd>
+            <dt>Batch, background, speed</dt><dd>Batch API is 50% off ($4.00/$20.00 on gpt-6.3-astra Short; Long $8.00/$30.00). Eligible background requests are 30% below Standard for a 2-hour completion window and 40% below for an 8-hour window. Fast mode is 2× Standard ($16/$80 on gpt-6.3-astra). Ultrafast on gpt-6.2-astra ($24/$120) and gpt-6.2-sol ($6/$30) is promotional until 28 February 2027, then 6× Standard for those models.</dd>
+            <dt>Multipliers</dt><dd>Regional processing (data residency) adds 10% for models released on or after 5 March 2026; FedRAMP adds 10% (gpt-6.3-astra: 10% total when both apply); Private Inference (alpha) adds 40%. Specialized models: gpt-6.2-cyber $40/$200, gpt-6-cyber $20/$100, gpt-6-rosalind $10/$50, chat-latest $5/$30, gpt-image-2.6-sunburst/flare image $8/$30 (batch $4/$15). Fine-tuning is closed to new users from 15 December 2026.</dd>
+            <dt>Tools &amp; audio</dt><dd>Web search $10 per 1,000 calls plus search content tokens at model rates (preview on other models $25 per 1,000 calls). Containers 1 GB $0.03, 4 GB $0.12, 16 GB $0.48, 64 GB $1.92 per 20-minute session. File search storage $0.10/GB-day (1 GB free) + $2.50 per 1,000 calls. Audio: gpt-6.3-astra audio input $8/1M tokens (about 1,200 input tokens per minute); gpt-audio-1.5 audio $32/$64; gpt-realtime-2.1 audio $32/$64; gpt-live-1.2 $0.05/min.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict</strong> Clear structure and the deepest set of discounts (Batch, background windows, caching) — but the 272K cliff re-prices the whole request and cache writes cost 1.25×–2.5× the input price.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">OpenAI</span>
+                <a class="cta" href="https://platform.openai.com/docs/pricing" data-tool="openai" data-placement="card" rel="noopener" target="_blank" aria-label="Open OpenAI API pricing page">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="claude" aria-labelledby="card-claude-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Fable 5.2 $8/$40 · Opus 5.6 $4/$20 · Sonnet 5.6 $2/$10 · Haiku 5.5 $0.10/$0.50</span>
+          </div>
+          <h3 id="card-claude-title">Anthropic Claude API — 1M context at standard price, cache hits at 2.5%–10%, Batch 50% off</h3>
+          <p class="card-price">$0.10–$80 per 1M tokens <small>Sonnet 5.6 $2/$10 · Opus 5.6 $4/$20 · Fable 5.2 $8/$40 · Haiku 5.5 $0.10/$0.50 (≤100K)</small><span class="coupon">Official pricing: platform.claude.com/docs/en/about-claude/pricing · USD per MTok · prices exclude tax</span></p>
+          <dl class="specs">
+            <dt>Flagship rates</dt><dd>Claude Fable 5.2: $8.00 in / $40.00 out. Claude Opus 5.6: $4.00 / $20.00. Claude Sonnet 5.6: $2.00 / $10.00. Claude Haiku 5.5: $0.10 / $0.50 for prompts up to 100,000 tokens, $0.50 / $2.50 above 100,000 tokens. Older models range from Opus 4.1/4 at $15/$75 down to Sonnet 4.6 at $3/$15 and Haiku 4.5 at $1/$5.</dd>
+            <dt>Prompt caching</dt><dd>5-minute cache write 1.25× base input; 1-hour cache write 2×; cache read 0.025×–0.1×. Per-model hits: Fable 5.2 and Mythos 5.2 $0.20 (0.025×); Fable 5.1 / Mythos 5.1 $0.25; Opus 5.6 and Opus 5.5 $0.20 (0.05×); Sonnet 5.6 and Sonnet 5.5 $0.10 (0.05×); all others 0.1×. Anthropic says the 5-minute cache pays off after one read and the 1-hour cache after two; multipliers stack with Batch and data residency.</dd>
+            <dt>Batch processing</dt><dd>Batch API is 50% off both input and output: Fable 5.2 $4.00 / $20.00 · Opus 5.6 $2.00 / $10.00 · Sonnet 5.6 $1.00 / $5.00 · Haiku 5.5 $0.05 / $0.25 (≤100K) or $0.25 / $1.25 (over 100K).</dd>
+            <dt>Long context &amp; tokenizer</dt><dd>Claude 4.6 and later models (except Haiku 5.5) include the full 1M-token context at standard pricing — a 900k-token request costs the same per token as a 9k-token one. Haiku 5.5 is priced by prompt length: over 100,000 tokens (counting cache reads and writes) it charges the higher rates. Claude 4.7 and later models and Mythos Preview use a newer tokenizer that produces about 30% more tokens for the same text.</dd>
+            <dt>Fast mode &amp; residency</dt><dd>Fast mode gives up to 2.5× higher output tokens per second at premium pricing: Fable 5.2 and Mythos 5.2 $16 / $80; Opus 5.6 and Opus 5.5 $8 / $40; Opus 5 $10 / $50. It applies across the full context window including >200k tokens and cannot be used with the Batch API. US-only inference (inference_geo “us”) on Claude 4.6+ applies a 1.1× multiplier to all token categories.</dd>
+            <dt>Subscriptions &amp; tools</dt><dd>Usage is pay-as-you-go; the pricing page lists no free API credit grant. Max $100/mo includes $100/mo in Claude Platform API credits and Ultra $200/mo includes $200/mo. Team: standard seat $20/mo billed annually ($25 monthly), premium seat $100/mo ($125 monthly), up to $500/mo pooled API credits; Enterprise $20/seat/mo + usage at API rates, 20-seat minimum. Server-side tools add usage-based fees (e.g., web search per search).</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict</strong> The most generous long-context rule (1M tokens at standard price) and the lowest cache-hit multiplier (0.025× on Fable 5.2) — but the newer tokenizer quietly adds about 30% more tokens and 1-hour cache writes double input price.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Claude</span>
+                <a class="cta" href="https://platform.claude.com/docs/en/about-claude/pricing" data-tool="claude" data-placement="card" rel="noopener" target="_blank" aria-label="Open Claude official API pricing page">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="gemini" aria-labelledby="card-gemini-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">4 Carbon $4/$20 · 4 Neon $3/$15 · Helium/Hydrogen $1.50/$7.50 · 3.8 Flash $0.75/$3.75</span>
+          </div>
+          <h3 id="card-gemini-title">Google Gemini API — thinking tokens in output, implicit-only caching, price rises on 1 Jan 2027</h3>
+          <p class="card-price">$0.25–$20 per 1M tokens <small>3.8 Flash $0.75/$3.75 (to 31 Dec 2026) · Carbon $4/$20 · Neon $3/$15</small><span class="coupon">Official pricing: ai.google.dev/gemini-api/docs/pricing · USD per 1M tokens · prices exclude tax · free tier available on some models</span></p>
+          <dl class="specs">
+            <dt>Gemini 4 models (paid tier)</dt><dd>Gemini 4 Carbon $4.00 in / $20.00 out · Gemini 4 Neon $3.00 / $15.00 · Gemini Helium $1.50 / $7.50 · Gemini 4 Hydrogen $1.50 / $7.50. Output prices include thinking tokens. Carbon and Neon are not available on the Free tier. Context caching is implicit only: Carbon $0.20, Neon $0.15, Helium/Hydrogen $0.075 per 1M tokens (explicit caching is not supported).</dd>
+            <dt>Flash &amp; Flash-Lite</dt><dd>Gemini 3.8 Flash and Gemini 3.6 Flash: $0.75 / $3.75 through 31 December 2026, then $1.50 / $7.50 from 1 January 2027; caching $0.075 → $0.15 plus storage $0.50 → $1.00 per 1M tokens per hour. Gemini 3.5 Flash-Lite $0.30 / $2.50 (cache $0.03); Gemini 3.1 Flash-Lite $0.25 / $1.50 (cache $0.025). Gemini 3.1 Pro Preview: $2.00 / $12.00 up to 200k prompt tokens and $4.00 / $18.00 above 200k; caching $0.20 / $0.40 + $4.50 storage per 1M tokens per hour; not on the free tier.</dd>
+            <dt>Upcoming change (12 Jan 2027)</dt><dd>Starting 12 January 2027, cache writes on all Gemini 4 models cost 1.25× the service tier’s base input rate. In exchange, prompt caching becomes more predictable with a default minimum 5-minute TTL for the 95% read discount (0.05×). You can opt out of cache writes ahead of time.</dd>
+            <dt>Batch, thinking &amp; tools</dt><dd>Batch API gives a 50% cost reduction on the paid tier. Every token the model processes is counted, including thinking tokens and internal tool system instructions and function declarations when using grounding. Grounding with Google Search: 5,000 free search requests per month shared across all Gemini 3 and newer models, then $14 per 1,000 requests (daily cap 1,500); one customer request may trigger several billed searches. Google Maps grounding: 5,000 free per month then $14 per 1,000.</dd>
+            <dt>Free tier</dt><dd>Free of charge for eligible models (Helium, Hydrogen, 3.8 Flash, 3.6 Flash, 3.5 Flash-Lite, 3.1 Flash-Lite, Gemini 3 Flash Preview and others); limited access to certain models; Google AI Studio. Free-tier content is used to improve Google’s products. Paid tier adds higher rate limits, context caching, Batch API and the most advanced models; Enterprise adds provisioned throughput and volume discounts.</dd>
+            <dt>Other listed models</dt><dd>Gemini 4 Live $0.75 text / $3.00 audio in and $4.50 text / $12.00 audio out; Gemini Transcribe 1 $1.25 in / $7.50 out per 1M tokens (about $0.0032 per audio minute); Gemini 3 Pro Image $2.00 in / $12.00 text+thinking and $120.00 images per 1M tokens.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict</strong> The lowest-priced frontier and Flash models, and the free tier is real — but the 3.8 Flash price doubles in January 2027, thinking tokens count as output, and caching is implicit-only with storage billed hourly.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Gemini</span>
+                <a class="cta" href="https://ai.google.dev/gemini-api/docs/pricing" data-tool="gemini" data-placement="card" rel="noopener" target="_blank" aria-label="Open Gemini API official pricing page">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What the official pricing pages do not tell you</h2>
+      <p class="section-lead">These figures were not published on the official API pricing pages at check time. We did not estimate them.</p>
+      <div class="callout" role="note" aria-label="Not published items">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the official pages (2026-12-29 23:30 KST)</p>
+          <ul class="plain">
+              <li><strong>OpenAI free API credits</strong> — the pricing page lists no free credit grant for the API and usage tiers are spend-based.</li>
+              <li><strong>OpenAI gpt-6.2-astra standard rate</strong> — the model appears under Ultrafast ($24/$120) and healthcare configurations, but a Standard Short/Long row for it is not listed in the flagship table.</li>
+              <li><strong>Anthropic per-search tool price</strong> — the pricing page says server-side tools add usage-based fees (for example web search per search performed) but does not list the amount.</li>
+              <li><strong>Gemini per-model Batch prices</strong> — the page states a 50% Batch reduction; individual Batch columns per model are not shown for the Gemini 4 models.</li>
+              <li><strong>Gemini Flex and Priority tiers for Gemini 4 models</strong> — Flex/Priority are mentioned for some older models (for example Priority on Gemini 2.5 Flash Image), but not listed for the Gemini 4 family.</li>
+              <li><strong>Anthropic Fast mode availability list</strong> — prices are listed for five models, but which platforms offer Fast mode is not stated on the pricing page.</li>
+          </ul>
+          <p>“Not disclosed” means the official pricing page did not publish the figure when we read it on 2026-12-29. We did not buy or test any API to measure them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What we verified and what remains unconfirmed</h2>
+      <p class="section-lead">Every number on this page comes from the official API pricing pages read on 2026-12-29 23:30 KST (14:30 UTC) in USD.</p>
+      <div class="tldr">
+        <p class="tldr-label">What We Verified · What Remains Unconfirmed · Checked 2026-12-29 23:30 KST (2026-12-29 14:30 UTC)</p>
+        <p class="tldr-answer">
+<strong>Verified:</strong> model names, input and output prices per 1M tokens, Short/Long thresholds, prompt-caching read and write prices, Batch discounts, Fast/Ultrafast multipliers, data-residency and privacy premiums, thinking-token rules, tool and audio rates, and free-tier conditions shown on the official pages of OpenAI, Anthropic and Google.
+        </p>
+        <ul class="tldr-points">
+          <li>OpenAI: API pricing page — flagship Standard/Fast/Ultrafast/Batch tables with cached input and 30m/12h cache writes, the Short vs Long 272K rule, background completion windows, regional/FedRAMP/Private Inference premiums, tools (web search, containers, file search), audio and image models, fine-tuning notice (2026-12-29).</li>
+          <li>Anthropic: Claude Platform pricing docs — model table (Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 and older models), prompt caching multipliers, batch table, long-context pricing rule, data-residency 1.1×, fast-mode table, tokenizer note, tool-use pricing; claude.com/pricing for Max/Ultra API credits and Team/Enterprise seats (2026-12-29).</li>
+          <li>Google: Gemini Developer API pricing page — Gemini 4 Carbon/Neon/Helium/Hydrogen, 3.8 Flash, 3.6 Flash, Flash-Lite and 3.1 Pro Preview rates, context caching and storage prices, the 12 January 2027 cache-write change, Grounding with Google Search/Maps pricing, free tier vs paid tier features and Batch 50% (2026-12-29).</li>
+          <li><strong>Unconfirmed:</strong> OpenAI free API credits and a Standard row for gpt-6.2-astra, Anthropic’s per-search tool price and Fast-mode availability list, and Gemini per-model Batch/Flex/Priority prices for Gemini 4 — not published; we did not buy or test any API.</li>
+          <li>A threshold inconsistency we left as published: OpenAI’s Long rule re-prices the entire request above 272,000 input tokens, while Gemini 3.1 Pro Preview lists separate ≤200K and >200K columns and Claude prices only Haiku 5.5 by prompt length — the three providers apply long-context pricing in different ways.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> Checklist before you choose an LLM API</h2>
+      <p class="section-lead">Five checks that move the bill more than the headline input/output pair does.</p>
+      <ol class="steps">
+        <li><strong>Check the long-context threshold on your real prompt lengths.</strong> OpenAI: 272,000 input tokens (cached input included) moves the whole request to Long rates ($8/$40 → $16/$60 on gpt-6.3-astra). Gemini 3.1 Pro Preview: 200K ($2/$12 → $4/$18). Claude: only Haiku 5.5 has a 100K threshold; Claude 4.6+ keep 1M at standard pricing.</li>
+        <li><strong>Count thinking tokens as output.</strong> Gemini states output prices include thinking tokens and that internal tool instructions are counted when grounding; OpenAI and Anthropic bill reasoning/extended thinking as output tokens too.</li>
+        <li><strong>Do the cache maths.</strong> OpenAI cache writes cost 1.25× (30m) or 2.5× (12h) input; Anthropic writes 1.25× (5m) or 2× (1h) and reads 0.025×–0.1×; Gemini 4 caching is implicit-only and 3.8 Flash adds hourly storage ($0.50 per 1M tokens per hour).</li>
+        <li><strong>Use Batch only when latency allows.</strong> All three cut 50% for Batch; OpenAI also discounts eligible background requests 30–40%; Anthropic Fast mode and OpenAI Fast/Ultrafast (2×–3×, 6× from 1 March 2027) cost more and do not combine with Batch.</li>
+        <li><strong>Check the free tier and residency.</strong> Only Gemini has a free tier (content used to improve Google’s products; no caching or Batch there). OpenAI regional processing +10%, FedRAMP +10%, Private Inference +40%; Anthropic US-only inference 1.1×.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> LLM API token pricing — frequently asked questions</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does OpenAI gpt-6.3-astra cost per million tokens?</span></h3>
+          <p>gpt-6.3-astra costs $8.00 per 1M input tokens and $40.00 per 1M output tokens in Standard mode for requests with up to 272,000 input tokens (Short). Above 272,000 input tokens, Long rates apply to all input and output tokens in that request: $16.00 input and $60.00 output. Cached input is $0.40; Batch is $4.00 / $20.00.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What happens when I cross OpenAI’s 272,000-token threshold?</span></h3>
+          <p>OpenAI says that above 272,000 input tokens (including cached input), Long rates apply to all input and output tokens in that request — not just the tokens above the line. For gpt-6.3-astra that doubles the input price from $8 to $16 and raises output from $40 to $60; for gpt-6.2-sol it moves $2/$10 to $4/$15.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much are Claude API tokens?</span></h3>
+          <p>Claude Fable 5.2 is $8 per 1M input and $40 per 1M output tokens; Opus 5.6 $4 / $20; Sonnet 5.6 $2 / $10; Haiku 5.5 $0.10 / $0.50 for prompts up to 100,000 tokens and $0.50 / $2.50 above 100,000 tokens. Claude 4.6+ models other than Haiku 5.5 include the full 1M-token context at standard pricing, Batch is 50% off, and US-only inference applies a 1.1× multiplier.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How does Anthropic prompt caching change the price?</span></h3>
+          <p>Anthropic charges 1.25× the base input price for a 5-minute cache write and 2× for a 1-hour cache write. Cache reads cost 0.025×–0.1× of input: $0.20 per 1M tokens on Fable 5.2 and Opus 5.6, $0.10 on Sonnet 5.6. Anthropic says the 5-minute cache saves money after one read and the 1-hour cache after two; discounts stack with Batch and data residency.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Google Gemini API cost?</span></h3>
+          <p>Gemini 4 Carbon is $4 per 1M input and $20 per 1M output tokens; Gemini 4 Neon $3 / $15; Gemini Helium and Gemini 4 Hydrogen $1.50 / $7.50; Gemini 3.8 Flash and 3.6 Flash are $0.75 / $3.75 through 31 December 2026 and $1.50 / $7.50 from 1 January 2027; Gemini 3.5 Flash-Lite $0.30 / $2.50. Output prices include thinking tokens, Batch is 50% off, and Carbon and Neon are not on the free tier.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is the Gemini API free tier really free?</span></h3>
+          <p>Gemini’s free tier offers free input and output tokens on eligible models, limited access to certain models and Google AI Studio, but content used on the free tier is used to improve Google’s products and you do not get context caching, the Batch API or the most advanced models. Carbon, Neon and 3.1 Pro Preview are not available on the Free tier; the paid tier adds higher limits and states that content is not used to improve Google’s products.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How do prompt caching and Batch discounts compare across the three providers?</span></h3>
+          <p>Cache reads: OpenAI cached input is 10% of Short input (gpt-6.3-astra $0.40), Anthropic hits are 0.025×–0.1× ($0.20 on Fable 5.2), Gemini 4 implicit caching is $0.20 on Carbon. Cache writes: OpenAI 1.25× (30m) or 2.5× (12h); Anthropic 1.25× (5m) or 2× (1h); Gemini 4 implicit only with 1.25× writes planned from 12 January 2027. Batch is 50% off input and output at all three; OpenAI also discounts eligible background requests 30–40%.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which provider is cheapest for long context?</span></h3>
+          <p>Claude 4.6+ models (except Haiku 5.5) include the full 1M-token context at standard pricing — Sonnet 5.6 at $2 / $10 and Opus 5.6 at $4 / $20. OpenAI applies Long rates to the entire request above 272,000 input tokens (gpt-6.3-astra $16 / $60), and Gemini 3.1 Pro Preview doubles input above 200K ($2 to $4) and raises output from $12 to $18. Gemini 4 models list no long-context premium.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources — official API pricing pages checked on 2026-12-29</h2>
+      <p class="section-lead">All figures come from the pages below, read on 2026-12-29 23:30 KST (14:30 UTC). Prices and terms are as listed on those pages at check time.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>OpenAI — API pricing (platform.openai.com/docs/pricing)</span></h3>
+          <p>Flagship Standard, Fast, Ultrafast and Batch tables for gpt-6.3-astra, gpt-6.2-sol, gpt-6.1-terra and gpt-6-luna (input, output, cached input, 30m/12h cache writes, Short/Long), the Short vs Long 272,000-token rule, background completion windows, regional/FedRAMP/Private Inference premiums, tools (web search, containers, file search), image and audio models, fine-tuning closure notice. Read 2026-12-29.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Anthropic — Claude Platform pricing (platform.claude.com/docs/en/about-claude/pricing) and claude.com/pricing</span></h3>
+          <p>Model pricing table (Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 and older models), prompt caching multipliers and per-model cache-hit prices, batch table, long-context pricing rule, data residency 1.1×, fast mode table, tokenizer note (≈30% more tokens), tool-use pricing; subscriptions: Max $100 includes $100/mo API credits, Ultra $200 includes $200/mo, Team seats $20–$125, Enterprise $20/seat + usage. Read 2026-12-29.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Google — Gemini Developer API pricing (ai.google.dev/gemini-api/docs/pricing)</span></h3>
+          <p>Gemini 4 Carbon/Neon/Helium/Hydrogen, 3.8 Flash, 3.6 Flash, 3.5 Flash-Lite, 3.1 Flash-Lite and 3.1 Pro Preview rates; context caching and storage prices; the 12 January 2027 cache-write 1.25× change; Grounding with Google Search and Maps pricing (5,000 free requests/month, $14 per 1,000, daily cap 1,500); free vs paid tier features; Batch API 50%. Read 2026-12-29.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Token prices, long-context thresholds, prompt-caching rates, batch discounts, speed multipliers and tool fees are as listed on OpenAI, Anthropic and Google’s official API pricing pages on <time datetime="2026-12-29">2026-12-29</time> at 23:30 KST (14:30 UTC), in USD per 1 million tokens, before tax, and may change at any time. Gemini 3.8 Flash and 3.6 Flash prices double on 1 January 2027 and OpenAI’s Ultrafast promotion ends 28 February 2027, as stated on the official pages. Items marked “Not disclosed” were not published on the official pages at check time; we did not buy or test any API.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All comparison guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

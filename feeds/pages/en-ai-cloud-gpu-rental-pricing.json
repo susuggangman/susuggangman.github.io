@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0",
+  "kind": "page",
+  "site_name": "A2A Labs 비교 가이드",
+  "site_url": "https://a2alabs.dev/",
+  "id": "en-ai-cloud-gpu-rental-pricing",
+  "locale": "en",
+  "currency": "USD",
+  "category": "AI & SaaS Tools",
+  "title": "AI Cloud GPU Rental Pricing 2026: RunPod vs Lambda vs Vast.ai",
+  "url": "https://a2alabs.dev/en/ai-cloud-gpu-rental-pricing.html",
+  "summary": "A $2–$4 H100 hour looks simple until the invoice includes a stopped volume, egress bytes and a paused interruptible instance. We opened the official pricing and billing documentation of RunPod, Lambda and Vast.ai on 2026-12-30 02:40 KST (2026-12-29 17:40 UTC) and compared the same two GPUs — H100 80GB and A100 80GB — in USD before tax. The headline: RunPod lists an H100 PCIe 80GB at $2.89/hr and H100 SXM at $4.39/hr , bills compute and storage per second and charges nothing for ingress or egress. Lambda lists H100 SXM instances at $4.59–$4.89/hr per GPU and A100 80GB (HGX) at $3.19/hr , bills by the minute, has no egress fees and no stop button — only launch, restart or terminate. Vast.ai is a marketplace: at check time H100 SXM offers started at $2.27/hr (median $3.13/hr) and A100 SXM4 at $0.40/hr (median $0.79/hr) — but storage bills continuously while an instance exists, bandwidth is charged per byte in both directions, and the cheapest rows are interruptible or from unverified hosts.",
+  "updated_at": "2026-12-30T02:40:00+09:00",
+  "page_url": "https://a2alabs.dev/feeds/pages/en-ai-cloud-gpu-rental-pricing.json",
+  "index_url": "https://a2alabs.dev/feeds/index.json",
+  "source_feed": "https://a2alabs.dev/feeds/catalog.json",
+  "description": "A2A Labs 비교 가이드 — 'AI Cloud GPU Rental Pricing 2026: RunPod vs Lambda vs Vast.ai' 가이드 1개만 담은 페이지별 JSON입니다. 전체 피드(feeds/catalog.json) items[] 의 해당 가이드 항목과 같은 스키마를 guide 에 담았습니다.",
+  "guide": {
+    "id": "en-ai-cloud-gpu-rental-pricing",
+    "locale": "en",
+    "currency": "USD",
+    "category": "AI & SaaS Tools",
+    "title": "AI Cloud GPU Rental Pricing 2026: RunPod vs Lambda vs Vast.ai",
+    "url": "https://a2alabs.dev/en/ai-cloud-gpu-rental-pricing.html",
+    "summary": "A $2–$4 H100 hour looks simple until the invoice includes a stopped volume, egress bytes and a paused interruptible instance. We opened the official pricing and billing documentation of RunPod, Lambda and Vast.ai on 2026-12-30 02:40 KST (2026-12-29 17:40 UTC) and compared the same two GPUs — H100 80GB and A100 80GB — in USD before tax. The headline: RunPod lists an H100 PCIe 80GB at $2.89/hr and H100 SXM at $4.39/hr , bills compute and storage per second and charges nothing for ingress or egress. Lambda lists H100 SXM instances at $4.59–$4.89/hr per GPU and A100 80GB (HGX) at $3.19/hr , bills by the minute, has no egress fees and no stop button — only launch, restart or terminate. Vast.ai is a marketplace: at check time H100 SXM offers started at $2.27/hr (median $3.13/hr) and A100 SXM4 at $0.40/hr (median $0.79/hr) — but storage bills continuously while an instance exists, bandwidth is charged per byte in both directions, and the cheapest rows are interruptible or from unverified hosts.",
+    "updated_at": "2026-12-30T02:40:00+09:00",
+    "disclosure": "No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.",
+    "product_count": 4,
+    "products": [
+      {
+        "name": "RunPod — per-second compute and storage, no ingress or egress fees",
+        "anchor": "runpod",
+        "badge": "H100 PCIe $2.89/hr · H100 SXM $4.39/hr · A100 PCIe $2.09/hr · Serverless H100 $5.89/hr",
+        "price": "$2.09–$9.29/hr",
+        "price_note": "A100 PCIe 80GB $2.09 · H100 PCIe $2.89 · H100 SXM $4.39 · H200 $5.29 · B200 $8.99 · B300 $9.29",
+        "price_detail": "Official pricing page: runpod.io/pricing (updated 2026-12-15) · docs.runpod.io/pods/pricing",
+        "highlights": [
+          "Pods (on-demand): H100 PCIe 80GB $2.89/hr (16 vCPU, 188GB RAM); H100 SXM 80GB $4.39/hr (20 vCPU, 125GB RAM); H100 NVL 94GB $3.19/hr; A100 PCIe 80GB $2.09/hr (8 vCPU, 117GB RAM); A100 SXM 80GB $2.19/hr; H200 $5.29/hr; B200 $8.99/hr; B300 $9.29/hr; L40S $1.09/hr; RTX 4090 $0.89/hr.",
+          "Serverless: H100 80GB $5.89/hr, A100 80GB $2.99/hr, H200 $6.99/hr, B200 $12.19/hr, B300 $13.99/hr. Endpoints start with zero active workers and scale up on demand; active workers bill continuously; per-second billing for flex and active workers.",
+          "Billing & storage: Compute and storage billed per second; no fees for data ingress or egress. Container disk $0.10/GB/mo (not charged when stopped, erased when the Pod stops); volume disk $0.10/GB/mo running, $0.20/GB/mo stopped; network volume $0.09/GB/mo (billing overview: $0.07/GB/mo under 1TB,…",
+          "Account rules: Need at least one hour's worth of credits for the configuration to deploy. At $0 balance all Pods stop: with a network volume data is preserved; without one the Pod is terminated and data cannot be recovered. Default spend limit $80/hour across all resources; concurrency limits by us…",
+          "Cold start: Serverless scales from zero, so cold starts apply; set active workers above zero to remove them (billed continuously). Network volumes reduce cold starts by avoiding model re-downloads; for Pods they are supported only in Secure Cloud and pin the Pod to that datacenter."
+        ],
+        "verdict": "The best fixed-rate value for single-GPU work — H100 PCIe at $2.89/hr with per-second billing and free egress. Watch the stopped-volume rate and the $0-balance rule: attach a network volume if the data matters.",
+        "url": "https://www.runpod.io/pricing",
+        "offers": [
+          {
+            "provider": "RunPod",
+            "url": "https://www.runpod.io/pricing",
+            "price": 2.09,
+            "currency": "USD",
+            "is_lowest": true
+          }
+        ]
+      },
+      {
+        "name": "Lambda — per-minute billing, no egress fees, no stop button",
+        "anchor": "lambda",
+        "badge": "H100 SXM $4.89/hr 1x to $4.59/hr 8x · HGX A100 80GB $3.19/hr · 1CC H100 from $6.16/GPU/hr",
+        "price": "$4.59–$4.89/hr",
+        "price_note": "H100 SXM per GPU/hr · A100 40GB $1.99 · A100 80GB $3.19 · B200 $7.69–$7.99 · B300 $9.50",
+        "price_detail": "Official pricing page: lambda.ai/pricing · docs.lambda.com billing & instances · read 2026-12-30",
+        "highlights": [
+          "On-demand instances: H100 SXM: 8x $4.59, 4x $4.69, 2x $4.79, 1x $4.89 per GPU/hr. H100 PCIe 1x $3.79. HGX A100 80GB 8x $3.19. A100 40GB (SXM/PCIe) $1.99. GH200 96GB $2.59. B200 SXM: 8x $7.69, 4x $7.79, 2x $7.89, 1x $7.99. B300 SXM6 8x $9.50. A6000 $1.09; A10 $1.29; V100 $0.79.",
+          "1-Click Clusters: 16–2,000+ GPUs, reservation 2 weeks–1 year: H100 16 GPUs $6.16, 64 $5.85, 256 $5.54 per GPU/hr; B200 16 $9.86, 64 $9.36, 256+ $8.87; 1 year+ quote only. Billed per GPU per hour in weekly increments; invoice after approval payable in 10 days.",
+          "Billing rules: Instances are priced hourly and billed in one-minute increments; billing starts when the instance launches and passes health checks and ends at termination; billed while running regardless of use; weekly invoices; sales tax/VAT/GST added. Instances can only be launched, restarted or…",
+          "Storage & transfer: Each instance comes with a root volume (22 TiB SSD on 8x HGX H100, 2.75 TiB on 1x). Separate filesystems bill per GiB used per month in one-hour increments and keep billing while they exist even unmounted; no minimum storage period; no ingress or egress charges.",
+          "Availability: Self-serve, first-come access. New accounts have a launch quota that increases as invoices are paid. Filesystems must be attached at instance creation and be in the same region/workspace."
+        ],
+        "verdict": "Fixed H100 SXM pricing with clean per-minute billing and free egress — but no pause, a self-serve quota on new accounts, and clusters start at 16 GPUs.",
+        "url": "https://lambda.ai/pricing",
+        "offers": [
+          {
+            "provider": "Lambda",
+            "url": "https://lambda.ai/pricing",
+            "price": 4.59,
+            "currency": "USD",
+            "is_lowest": true
+          }
+        ]
+      },
+      {
+        "name": "Vast.ai — live marketplace: cheapest headline rates, pay for storage and every byte",
+        "anchor": "vastai",
+        "badge": "H100 SXM from $2.27/hr (median $3.13) · A100 SXM4 from $0.40 (median $0.79) · interruptible 50%+ cheaper",
+        "price": "$0.27–$9.38/hr",
+        "price_note": "H100 / A100 live rates · on-demand · reserved up to 50% off · interruptible bidding",
+        "price_detail": "Official pricing page: vast.ai/pricing · docs.vast.ai pricing & billing · read 2026-12-30",
+        "highlights": [
+          "Live GPU rates: H100 SXM from $2.27/hr (median $3.13); H100 NVL from $2.33 (median $2.89); H100 PCIe from $2.53; A100 SXM4 from $0.40 (median $0.79); A100 PCIe from $0.27 (median $0.75); H200 from $3.29 (median $4.01); B200 from $6.24 (median $7.50); B300 from $6.00 (median $8.76); RTX 4090 from $0…",
+          "Rental models: On-demand: fixed price, guaranteed resources, high priority. Reserved: prepay an on-demand instance for up to 50% off; same priority; credits locked to the instance. Interruptible: bidding, low priority, often 50%+ cheaper, may be paused if outbid or if an on-demand customer wants th…",
+          "Billing: Charged per second for active compute; storage charged for every second the instance exists and is online (stopped or not); bandwidth charged per byte sent or received in any state. Not charged active rental or storage while offline. Delete the instance to stop storage billing.",
+          "Host tiers & reliability: Machine tiers: Unverified (filtered out by default), Verified (passed internal tests), Secure Cloud datacenter (Tier 2/3 or ISO 27001). Reliability score reflects historical uptime and health; all machines start at 60%. Each offer shows a maximum rental duration; expired i…",
+          "Serverless: Vast Serverless rents the same marketplace capacity with no surcharge; you pay underlying compute, storage and bandwidth. Inactive or still-being-recruited workers bill only storage and bandwidth."
+        ],
+        "verdict": "The cheapest H100 and A100 headline rates anywhere — if you filter for verified or Secure Cloud hosts, check the max duration, checkpoint interruptible work and watch bandwidth charges.",
+        "url": "https://vast.ai/pricing",
+        "offers": [
+          {
+            "provider": "Vast.ai",
+            "url": "https://vast.ai/pricing",
+            "price": 0.27,
+            "currency": "USD",
+            "is_lowest": true
+          }
+        ]
+      },
+      {
+        "name": "Cold start, scale-to-zero and idle storage — where the hourly rate stops being the whole bill",
+        "anchor": "serverless-coldstart",
+        "badge": "Deep dive · serverless, cold start and storage after the GPU stops",
+        "price": "$0.05–$0.20/GB/mo",
+        "price_note": "Storage rates while stopped · RunPod Serverless H100 $5.89/hr vs Pods $2.89–$4.39/hr",
+        "price_detail": "Official billing docs: docs.runpod.io/pods/pricing · docs.lambda.com/platform/billing · docs.vast.ai/guides/reference/billing",
+        "highlights": [
+          "RunPod storage: Container disk $0.10/GB/mo (erased on stop); volume disk $0.10/GB/mo running, $0.20/GB/mo stopped; network volume $0.09/GB/mo (billing overview: $0.07 under 1TB, $0.05 over 1TB); high-performance network storage $0.14/GB/mo.",
+          "Lambda storage: Filesystems per GiB used per month in one-hour increments; billing continues even if not mounted; worked example $0.20/GiB/month (actual price shown when creating). Root volume is included with the instance.",
+          "Vast.ai storage & bandwidth: Storage billed per second while the instance exists, stopped or not; bandwidth per byte for both ingress and egress at host-set rates; no active rental or storage while the instance is offline.",
+          "Cold start: RunPod Serverless starts at zero workers and scales up; active workers bill continuously; network volumes reduce cold starts. Lambda on-demand is first-come with account quotas; 1CC reserves capacity from 16 GPUs. Vast.ai on-demand is high priority; interruptible may be paused."
+        ],
+        "verdict": "Price per GPU-hour is a compute-only number. Delete idle instances and volumes, or move weights to a network volume, before leaving a project dormant.",
+        "url": "https://docs.runpod.io/pods/pricing",
+        "offers": [
+          {
+            "provider": "RunPod",
+            "url": "https://docs.runpod.io/pods/pricing",
+            "price": 0.05,
+            "currency": "USD",
+            "is_lowest": true
+          }
+        ]
+      }
+    ],
+    "price_basis": {
+      "type": "listed_price",
+      "currency": "USD",
+      "conditions": "AI cloud GPU rental · RunPod · Lambda · Vast.ai · USD list price before tax",
+      "checked_at": "2026-12-30T02:40:00+09:00",
+      "checked_at_kst": "2026-12-30 02:40 KST",
+      "checked_at_utc": "2026-12-29T17:40Z",
+      "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+      "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+      "basis_line": "Checked 2026-12-30 02:40 KST · USD · AI cloud GPU rental · Sources: runpod.io/pricing, lambda.ai/pricing, vast.ai/pricing · official pricing and billing docs · Prices may change"
+    },
+    "sources": [
+      {
+        "provider": "RunPod — GPU Cloud Pricing",
+        "url": "https://www.runpod.io/pricing",
+        "type": "official_pricing",
+        "checked_at": "2026-12-30T02:40:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "RunPod — Pricing & billing documentation",
+        "url": "https://docs.runpod.io/pods/pricing",
+        "type": "official_pricing",
+        "checked_at": "2026-12-30T02:40:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Lambda — AI cloud pricing & billing docs",
+        "url": "https://lambda.ai/pricing",
+        "type": "official_pricing",
+        "checked_at": "2026-12-30T02:40:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Vast.ai — GPU pricing & billing docs",
+        "url": "https://vast.ai/pricing",
+        "type": "official_pricing",
+        "checked_at": "2026-12-30T02:40:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      }
+    ],
+    "last_checked_at": "2026-12-30T02:40:00+09:00",
+    "price_checked_at": "2026-12-30T02:40:00+09:00",
+    "link_status": "unchecked",
+    "freshness_tier": "A",
+    "next_review_at": "2027-01-13",
+    "freshness_status": "fresh",
+    "effective_review_at": "2027-01-13",
+    "review_reason": "scheduled_refresh",
+    "promo_expires_at": null,
+    "promo_note": null,
+    "season_ends_at": null,
+    "season_status": null,
+    "season_note": null,
+    "link_status_checked_at": "2027-01-01T07:33:14+09:00",
+    "link_status_counts": {
+      "ok": 0,
+      "redirect": 0,
+      "blocked": 0,
+      "broken": 0,
+      "unchecked": 4
+    }
+  }
+}

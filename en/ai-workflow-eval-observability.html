@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Travelpayouts Drive (site ownership verification) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LLM Observability & Evaluation Pricing Compared 2026: LangSmith vs Langfuse vs Helicone (Traces, Units, Retention & Seat Costs)</title>
+  <meta name="description" content="Checked 2026-12-30 01:00 KST in USD on the official pricing and docs pages: LangSmith Developer $0 (1 seat, 5,000 base traces/mo, 14-day retention), Plus $39/seat/mo (10,000 base traces total, then 0.005 LSU per trace = $0.005; extended 180-day retention adds 0.0025 LSU per trace). Langfuse Hobby $0 (50,000 units/mo, 2 users, 30-day access), Core $29/mo (100,000 units, unlimited users, 90-day access; then $8/100k units), Pro $199/mo (3-year access, 20,000 req/min), Teams add-on $300/mo. Helicone Hobby $0 (10,000 requests, 1 GB, 7-day retention, 1 seat), Pro $79/mo (unlimited seats, 1-month retention; requests $0.0007 → $0.00002 each, storage $3.25/GB → $0.50/GB), Team $799/mo.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/ai-workflow-eval-observability.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/ai-workflow-eval-observability.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/ai-workflow-eval-observability.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/ai-workflow-eval-observability.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/ai-workflow-eval-observability.html">
+  <meta property="og:title" content="LLM Observability Pricing 2026: LangSmith vs Langfuse vs Helicone">
+  <meta property="og:description" content="LangSmith: 5,000 free base traces (1 seat, 14 days), Plus $39/seat with 10,000 traces then $0.005 each. Langfuse: 50,000 units free, Core $29 for 100,000 units. Helicone: 10,000 requests free, Pro $79 with usage tiers. Checked 2026-12-30.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/ai-workflow-eval-observability.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LLM observability pricing compared 2026 — LangSmith vs Langfuse vs Helicone, traces, units, retention and seat costs, checked 2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LLM Observability Pricing 2026: LangSmith vs Langfuse vs Helicone">
+  <meta name="twitter:description" content="LangSmith $0 for 1 seat and 5,000 traces, Plus $39/seat. Langfuse Hobby 50,000 units, Core $29 for 100,000 units. Helicone 10,000 requests free, Pro $79. Three different meters. Checked 2026-12-30.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/ai-workflow-eval-observability.png">
+
+  <!-- Schema.org: ItemList (flattened ListItem list) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "LLM Observability & Evaluation Pricing Compared 2026: LangSmith vs Langfuse vs Helicone",
+  "url": "https://a2alabs.dev/en/ai-workflow-eval-observability.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2026-12-30 01:00 KST in USD on the official pricing and docs pages: LangSmith Developer $0 (1 seat, 5,000 base traces/mo, 14-day retention), Plus $39/seat/mo (10,000 base traces total, then 0.005 LSU per trace = $0.005; extended 180-day retention adds 0.0025 LSU per trace). Langfuse Hobby $0 (50,000 units/mo, 2 users, 30-day access), Core $29/mo (100,000 units, unlimited users, 90-day access; then $8/100k units), Pro $199/mo (3-year access, 20,000 req/min), Teams add-on $300/mo. Helicone Hobby $0 (10,000 requests, 1 GB, 7-day retention, 1 seat), Pro $79/mo (unlimited seats, 1-month retention; requests $0.0007 → $0.00002 each, storage $3.25/GB → $0.50/GB), Team $799/mo.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "LangSmith",
+      "description": "LLM observability and evals: Developer $0 (1 seat, 5,000 base traces/mo, 14-day retention); Plus $39/seat/mo (10,000 traces, 0.005 LSU per additional trace, 180-day extended +0.0025 LSU).",
+      "url": "https://www.langchain.com/pricing",
+      "sameAs": [
+        "https://docs.langchain.com/langsmith/usage-and-billing"
+      ]
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Langfuse",
+      "description": "Open-source LLM observability: Hobby $0 (50,000 units, 2 users, 30 days); Core $29/mo (100,000 units, unlimited users, 90 days); Pro $199/mo (3-year access); each trace, observation, score and facet is one unit.",
+      "url": "https://langfuse.com/pricing",
+      "sameAs": [
+        "https://langfuse.com/pricing-self-host"
+      ]
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Helicone",
+      "description": "LLM observability and gateway: Hobby $0 (10,000 requests, 1 GB, 7-day retention, 1 seat); Pro $79/mo (unlimited seats, 1-month retention; requests $0.0007 → $0.00002, storage $3.25 → $0.50/GB); Team $799/mo.",
+      "url": "https://www.helicone.ai/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <!-- Schema.org: FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/ai-workflow-eval-observability.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What counts as a trace, a unit and a request on each platform?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LangSmith: one trace is a single execution of your application (agent, evaluator or playground session) and can contain many steps — it still counts as one trace. Langfuse: each trace, observation, score and facet result is one billable unit, so one agent run with 20 observations and 3 scores is 24 units. Helicone: one logged request counts, plus storage estimated at 4 bytes per token."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does LangSmith charge per seat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes on Plus: $39 per seat per month, with unlimited seats available and 10,000 base traces a month included for the whole organization (pooled, not per seat). Developer is $0 but capped at 1 seat. A seat is a distinct user in your organization, including invited users, and seats are billed monthly on the 1st."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does 100,000 traces a month cost on LangSmith and Langfuse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LangSmith Plus with one seat: $39 includes 10,000 base traces; the other 90,000 cost 0.005 LSU ($0.005) each, so 90,000 × $0.005 = $450, for about $489 a month (14-day base retention). Langfuse Core: if each trace also has one observation (200,000 units), that is $29 plus $8 for the extra 100,000 units, about $37 a month with unlimited users for 90-day access. The meters count different things, so compare on your real instrumentation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long is data kept on each platform?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LangSmith keeps base traces 14 days and extended traces 180 days (an extra 0.0025 LSU per trace; auto-upgraded by online evaluators, automation rules and API feedback with extend_trace_retention=true). Langfuse: data access 30 days on Hobby, 90 days on Core, 3 years on Pro and Enterprise — older data is still stored and becomes viewable again after an upgrade, while permanent deletion is opt-in on Pro and Enterprise. Helicone: 7 days on Hobby, 1 month on Pro, 3 months on Team, forever on Enterprise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free plan that works for a small team?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Langfuse Hobby is free with 50,000 units a month, 30 days of data access, 2 users and no credit card. Helicone Hobby is free with 10,000 requests a month, 1 GB storage, 7-day retention and 1 seat. LangSmith Developer is free for 1 seat with 5,000 base traces a month and 14-day retention. For a team of more than two people, Langfuse Core at $29/month (unlimited users, 100,000 units) is the cheapest paid step."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when I exceed the free tier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Langfuse Hobby has no overage: you need a paid plan to go past 50,000 units. LangSmith Developer charges 0.005 LSU ($0.005) per base trace beyond 5,000. Helicone Hobby keeps logging in the background past 10,000 requests or 1 GB, but you cannot access the data until you upgrade to Pro; on Pro and Team extra usage is billed automatically at the tiered request and storage rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is SSO included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not on the cheaper plans. Langfuse offers Enterprise SSO, SSO enforcement and fine-grained RBAC through the $300/month Teams add-on; Enterprise ($2,499/month) adds audit logs, SCIM, custom rate limits and SLAs. LangSmith has custom SSO only on Enterprise (Developer offers Google and GitHub sign-in). Helicone lists SAML SSO as an Enterprise feature."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What changed recently at Helicone and Langfuse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Helicone's pricing page carries a banner: “Helicone is now part of Experiential Labs. Details to come soon.” No pricing change was announced at check time, so the published rates still apply. Langfuse's pricing page notes a new AI Gateway and lists Hobby, Core, Pro, Teams add-on and Enterprise ($2,499/month with yearly commitment), plus $2,000 in credits for early-stage startups and for research or students."
+      }
+    }
+  ]
+}
+  </script>
+  <!-- Schema.org: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "LLM observability pricing: LangSmith vs Langfuse vs Helicone",
+      "item": "https://a2alabs.dev/en/ai-workflow-eval-observability.html"
+    }
+  ]
+}
+  </script>
+  <!-- Schema.org: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "LLM Observability & Evaluation Pricing Compared 2026: LangSmith vs Langfuse vs Helicone",
+  "description": "Checked 2026-12-30 01:00 KST in USD on the official pricing and docs pages: LangSmith Developer $0 (1 seat, 5,000 base traces/mo, 14-day retention), Plus $39/seat/mo (10,000 base traces total, then 0.005 LSU per trace = $0.005; extended 180-day retention adds 0.0025 LSU per trace). Langfuse Hobby $0 (50,000 units/mo, 2 users, 30-day access), Core $29/mo (100,000 units, unlimited users, 90-day access; then $8/100k units), Pro $199/mo (3-year access, 20,000 req/min), Teams add-on $300/mo. Helicone Hobby $0 (10,000 requests, 1 GB, 7-day retention, 1 seat), Pro $79/mo (unlimited seats, 1-month retention; requests $0.0007 → $0.00002 each, storage $3.25/GB → $0.50/GB), Team $799/mo.",
+  "url": "https://a2alabs.dev/en/ai-workflow-eval-observability.html",
+  "image": "https://a2alabs.dev/en/og/ai-workflow-eval-observability.png",
+  "inLanguage": "en",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+
+<style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+  <style>
+    /* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+
+  </style>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2026-12-30 01:00 KST · USD</li>
+      <li>LLM observability · 3 tools · traces, units & requests</li>
+      <li>LangSmith · Langfuse · Helicone</li>
+    </ul>
+    <h1>
+      LLM Observability Tools Compared 2026: LangSmith vs Langfuse vs Helicone
+      <span class="h1-sub">Why a “trace”, a Langfuse “unit” and a Helicone “request” are three different bills, how long your data really stays, which plans add seats — and the retention, seat and overage catches</span>
+    </h1>
+    <p class="lede">
+<p>Choosing an LLM observability tool and wondering what tracing your agents will actually cost? On 2026-12-30 we opened the official pricing, billing and docs pages of <strong>LangSmith, Langfuse and Helicone</strong> in USD and read the trace, unit and request meters, retention periods, seats and rate limits line by line.</p>
+      <p>The short version: <strong>LangSmith</strong> Developer is $0 for 1 seat with 5,000 base traces a month and 14-day retention; <strong>Plus</strong> is $39 per seat per month with 10,000 base traces included (pooled across the team) and then 0.005 LSU — $0.005 — per additional base trace, with a 180-day extended trace adding 0.0025 LSU. <strong>Langfuse</strong> Hobby is free with 50,000 units a month, 2 users and 30-day data access; <strong>Core</strong> is $29/month for 100,000 units, unlimited users and 90-day access, then $8 per 100,000 units (dropping to $6 at 50M+); <strong>Pro</strong> is $199/month with 3-year access and 20,000 requests/min ingestion. <strong>Helicone</strong> Hobby is free with 10,000 requests, 1 GB storage, 7-day retention and 1 seat; <strong>Pro</strong> is $79/month with unlimited seats and 1-month retention plus usage-based requests ($0.0007 down to $0.00002 each) and storage ($3.25/GB down to $0.50/GB); <strong>Team</strong> is $799/month with SOC-2, HIPAA and 3-month retention.</p>
+    </p>
+    <ul class="meta-row" aria-label="Basis">
+      <li><strong>Checked</strong><time datetime="2026-12-30T01:00+09:00">2026-12-30 01:00 KST</time> (2026-12-29 16:00 UTC)</li>
+      <li><strong>Basis</strong>1 project · 1 team · monthly self-serve billing unless noted</li>
+      <li><strong>Currency</strong>USD list price · before tax</li>
+      <li><strong>Plans</strong>LangSmith · Langfuse · Helicone</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2026-12-30 01:00 KST · USD · LLM observability pricing · Sources: langchain.com, langfuse.com, helicone.ai · Official pricing, billing and docs pages · Prices can change</p>
+        <p>Disclosure: No affiliate or sponsored links on this page. Every outbound link goes directly to the provider's official pricing page, help center or terms; we earn no commission. We did not buy or test any plan, and the figures are the providers' published list prices in USD before tax.</p>
+      </div>
+    </div>
+
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which LLM observability tool is cheapest once you count traces, spans and seats — LangSmith, Langfuse or Helicone? — Quick Answer</h2>
+      <p class="section-lead">Decide first how many runs a month you trace, how long you need the data, and how many people must log in — then compare the three meters in the rows below.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by situation">
+        <p class="qa-label">Quick answer · LLM observability pricing · checked 2026-12-30 01:00 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Swipe the table sideways to see every column.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by situation (USD list price, 1 project, before tax; billing rules as published on 2026-12-30)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Solo developer tracing an app for free</th>
+                <td>LangSmith Developer</td>
+                <td>$0</td>
+                <td>1 seat, 5,000 base traces/month, 14-day retention, community support</td>
+                <td class="qa-trap">Only 1 seat; base traces disappear after 14 days; 180-day retention costs +0.0025 LSU per trace</td>
+              </tr>
+              <tr>
+                <th scope="row">Small team, 50k events, 30-day history, 2 users</th>
+                <td>Langfuse Hobby</td>
+                <td>$0</td>
+                <td>50,000 units/month, 30 days data access, 2 users, 1 annotation queue, 2 alerts</td>
+                <td class="qa-trap">Every trace, observation, score and facet counts as a unit; 2-user limit</td>
+              </tr>
+              <tr>
+                <th scope="row">Production with unlimited users and 90-day history</th>
+                <td>Langfuse Core</td>
+                <td>$29 / month</td>
+                <td>100,000 units/month, unlimited users, 90-day data access, 4,000 req/min ingestion</td>
+                <td class="qa-trap">Overage $8/100k units; SSO and RBAC are a $300/month Teams add-on</td>
+              </tr>
+              <tr>
+                <th scope="row">Team of 5 with evals, one trace per run</th>
+                <td>LangSmith Plus</td>
+                <td>$39 / seat / month</td>
+                <td>10,000 base traces/month total, 0.005 LSU ($0.005) per extra trace, unlimited seats, 1 free small Agent Server</td>
+                <td class="qa-trap">10,000 traces is pooled, not per seat; every invited user is a $39 seat; extended retention adds $0.0025/trace</td>
+              </tr>
+              <tr>
+                <th scope="row">High volume API logs with unlimited seats</th>
+                <td>Helicone Pro</td>
+                <td>$79 / month</td>
+                <td>Unlimited seats, 1-month retention, HQL, alerts; 10K free requests then $0.0007 → $0.00002 each; storage $3.25 → $0.50/GB</td>
+                <td class="qa-trap">Usage-based applies on top of $79; 10K free requests then tiered rates; no API access on Hobby</td>
+              </tr>
+              <tr>
+                <th scope="row">Compliance: SOC-2, HIPAA, dedicated Slack</th>
+                <td>Helicone Team</td>
+                <td>$799 / month</td>
+                <td>Everything in Pro + 5 organizations, SOC-2 & HIPAA, dedicated Slack, 3-month retention, 15,000 logs/min</td>
+                <td class="qa-trap">10× the Pro price for 5 orgs and compliance; SAML SSO and on-prem are Enterprise-only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">All figures are the providers' published USD list prices before tax, read on 2026-12-30 01:00 KST (2026-12-29 16:00 UTC). Monthly cost examples are our arithmetic from published rates and are rounded.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR · checked 2026-12-30 01:00 KST (16:00 UTC)</p>
+        <p class="tldr-answer">
+The meters are not comparable unit-for-unit: <strong>LangSmith</strong> bills per <strong>trace</strong> (one execution of your app, however many steps it has) at $0.005 past 5,000 (Developer, 1 seat) or 10,000 (Plus, $39/seat) base traces; <strong>Langfuse</strong> bills each <strong>trace, observation, score and facet result</strong> as one unit — 50,000 units free on Hobby (2 users), 100,000 units on Core at $29/month, then $8 per 100,000 units; <strong>Helicone</strong> bills per <strong>request</strong> (10,000 free, then $0.0007 down to $0.00002) plus <strong>storage</strong> ($3.25/GB down to $0.50/GB; 4 bytes per token estimate), with unlimited seats on Pro at $79/month.
+        </p>
+        <ul class="tldr-points">
+          <li><strong>LangSmith:</strong> Developer $0 (1 seat, 5,000 base traces/mo, 14-day retention) · Plus $39/seat/mo (10,000 base traces included, 0.005 LSU per extra trace, 180-day extended +0.0025 LSU, Tuned Evaluators 0.015 LSU/run) · Enterprise custom (self-hosted/hybrid, annual invoice).</li>
+          <li><strong>Langfuse:</strong> Hobby $0 (50,000 units, 2 users, 30-day access) · Core $29/mo (100,000 units, unlimited users, 90-day access, $8/100k overage) · Pro $199/mo (3-year access, 20,000 req/min) · Teams add-on $300/mo · Enterprise $2,499/mo · self-hosted open source free.</li>
+          <li><strong>Helicone:</strong> Hobby $0 (10,000 requests, 1 GB storage, 7-day retention, 1 seat) · Pro $79/mo (unlimited seats, 1-month retention, usage-based requests and storage) · Team $799/mo (5 orgs, SOC-2 & HIPAA, 3-month retention) · Enterprise custom · banner: “Helicone is now part of Experiential Labs.”</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+        <article class="pick">
+          <span class="pick-tag tag--green">Cheapest full production plan</span>
+          <h3>Langfuse Core</h3>
+          <p class="pick-price">$29 / month <small>100,000 units · unlimited users · 90-day data access</small></p>
+          <p>The lowest-priced paid plan of the three: $29/month for 100,000 units, unlimited users, 90 days of data access and 4,000 requests/min ingestion. Beyond 100,000 units it is $8 per 100,000, falling to $6 at 50M+.</p>
+          <a class="pick-link" href="https://langfuse.com/pricing">See Langfuse pricing →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Best free tier for a solo developer</span>
+          <h3>LangSmith Developer</h3>
+          <p class="pick-price">$0 <small>1 seat · 5,000 base traces a month · 14-day retention</small></p>
+          <p>One execution of your app is one trace, no matter how many steps it holds, and 5,000 base traces a month are free on one seat. Base retention is 14 days; keeping a trace 180 days adds 0.0025 LSU per trace.</p>
+          <a class="pick-link" href="https://www.langchain.com/pricing">See LangSmith pricing →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Unlimited seats, cheap request overage</span>
+          <h3>Helicone Pro</h3>
+          <p class="pick-price">$79 / month <small>unlimited seats · 10K free requests then $0.0007 → $0.00002</small></p>
+          <p>Unlimited seats, HQL, alerts and 1-month retention. Request overage is tiered from $0.0007 down to $0.00002 per request, and storage from $3.25/GB (first 30 GB) down to $0.50/GB; Pro includes 1 GB of storage free.</p>
+          <a class="pick-link" href="https://www.helicone.ai/pricing">See Helicone pricing →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Watch out — a trace, a Langfuse unit and a Helicone request are three different bills, and retention ends at 14 days, 30 days or 7 days</h2>
+      <div class="callout" role="note" aria-label="Buying cautions">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">The headline is “free traces” — the bill is decided by how many observations, scores and gigabytes each run creates</p>
+            <p><strong>LangSmith bills one trace per execution — Langfuse bills every observation and score.</strong> LangSmith defines a trace as a single execution of your application (an agent, evaluator or playground session) that can include many steps; 5,000 base traces a month are free on Developer and 10,000 on Plus, then 0.005 LSU ($0.005) per additional base trace. Langfuse's billable unit is “each trace, observation, score, and facet result”: an agent run with a trace, 20 observations and 3 scores is 24 units, not 1. At 100,000 units on Core ($29) that is about 4,000 such runs; on Hobby (50,000 units) about 2,000. Same workload, very different meter.</p>
+            <p><strong>Retention is the quiet limit.</strong> LangSmith base traces are kept 14 days; extended traces 180 days for an additional 0.0025 LSU per trace — and LangSmith auto-upgrades traces to extended when an online evaluator scores them, an automation rule with retention extension matches any run, or feedback is sent through the API with extend_trace_retention=true (experiments are created at extended retention by default). Langfuse sells “data access”, not deletion: 30 days on Hobby, 90 days on Core, 3 years on Pro and Enterprise; older data is still stored and becomes accessible again when you upgrade, while data retention management (actually deleting it) is an opt-in Pro/Enterprise feature. Helicone keeps 7 days on Hobby, 1 month on Pro, 3 months on Team and forever on Enterprise.</p>
+            <p><strong>Seats are counted differently.</strong> LangSmith Plus is $39 per seat per month and the Developer plan is limited to 1 seat; a seat is a distinct user inside your organization, including invited users, and the included 10,000 base traces are pooled across the whole team, not per seat. Langfuse Hobby allows 2 users; Core and Pro have unlimited users, but Enterprise SSO, SSO enforcement and fine-grained RBAC are a $300/month Teams add-on (Enterprise $2,499/month adds audit logs, SCIM, custom rate limits and SLAs). Helicone Hobby is 1 seat and 1 organization; Pro and Team have unlimited seats.</p>
+            <p><strong>Rate limits and free-tier behaviour differ too.</strong> Langfuse ingestion is 1,000 requests/min on Hobby, 4,000 on Core and 20,000 on Pro; general API 30 / 100 / 1,000 requests/min; annotation queues 1 / 3 / unlimited; alerts 2 / 20 / 50. Helicone logs 10 logs/min on Hobby (and no API access), 1,000 logs/min and 10 API calls/min on Pro, 15,000 logs/min and 60 API calls/min on Team. On Helicone Hobby, when you exceed 10,000 requests or 1 GB, Helicone keeps logging in the background but you cannot access the data until you upgrade to Pro; on Pro and Team extra usage is billed automatically at the tiered rates.</p>
+            <p><strong>Helicone has news, and it does not change prices yet.</strong> The pricing page carries a banner: “Helicone is now part of Experiential Labs. Details to come soon.” No price change is announced at check time; the published rates are what this guide uses. Helicone also discounts 50% off the first year for startups under 2 years old and under $5M in funding, offers non-profit discounts, a $100 credit for open-source companies and free access for most students and educators. Langfuse offers $2,000 in credits for early-stage startups (first year) and $2,000 for research/students; LangSmith offers up to $10,000 in credits for VC-backed startups.</p>
+            <p><strong>“Free” is not the same as “self-hosted free”.</strong> Langfuse is open source and can be self-hosted for free (Docker Compose locally or Kubernetes in production), with an Enterprise edition sold separately. LangSmith offers self-hosted and hybrid deployment only on its Enterprise plan (annual invoice, custom SSO/ABAC/RBAC, support SLA). Helicone is open source but its on-prem deployment is listed as an Enterprise feature. If cost is the driver and you have the ops capacity, self-hosted Langfuse is the zero-licence route.</p>
+          <p class="quote">
+            ““On 2026-12-30 the entry prices were: LangSmith Developer $0 for 1 seat with 5,000 base traces a month (14-day retention) and Plus $39 per seat a month with 10,000 base traces then 0.005 LSU ($0.005) each; Langfuse Hobby $0 with 50,000 units and 2 users, Core $29 a month for 100,000 units with unlimited users and 90-day access; Helicone Hobby $0 with 10,000 requests, 1 GB storage and 7-day retention, Pro $79 a month with unlimited seats and tiered request and storage pricing.””
+          </p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><strong>Estimate in the right unit.</strong> One 20-step agent run with 3 scores = 1 LangSmith base trace ($0.005 past the allowance) but 24 Langfuse units (24,000 units per 1,000 runs → $8 per 100,000 units beyond 100k on Core) and 1 Helicone request (plus storage: at 8,000 tokens per request and 4 bytes per token, 1,000 runs ≈ 0.03 GB).</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><strong>Check retention against your debugging window.</strong> 14 days (LangSmith base), 30 / 90 days / 3 years (Langfuse Hobby / Core / Pro), 7 days / 1 month / 3 months / forever (Helicone Hobby / Pro / Team / Enterprise). Extended LangSmith retention adds 0.0025 LSU per trace and can be switched on automatically by online evaluators and automation rules.</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><strong>Count seats before picking a plan.</strong> LangSmith Plus $39 per user (Developer is 1 seat only), Langfuse Hobby 2 users then unlimited on Core ($29), Helicone Hobby 1 seat then unlimited on Pro ($79). SSO at Langfuse costs the $300/month Teams add-on; at Helicone it is Enterprise-only.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> LLM observability pricing comparison table — LangSmith, Langfuse and Helicone</h2>
+      <p class="section-lead">USD list prices read on langchain.com/pricing, langfuse.com/pricing and helicone.ai/pricing on 2026-12-30 01:00 KST (2026-12-29 16:00 UTC), one project, before tax. Per-run and per-month examples are our arithmetic from the providers' published rates and are rounded.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 10 columns: price, free allowance, included usage & overage, retention, seats, billable unit, limits, Trap / Catch and best for.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>LLM observability plans — checked 2026-12-30 01:00 KST (2026-12-29 16:00 UTC) · USD list price, 1 project, before tax · official pricing and docs pages</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tool · Plan<br><span class="th-sub">Ordered: free tier, then entry paid</span></th>
+              <th scope="col">Price (USD)<br><span class="th-sub">Monthly · annual</span></th>
+              <th scope="col">Free allowance<br><span class="th-sub">What you get for $0</span></th>
+              <th scope="col">Included usage &amp; overage<br><span class="th-sub">Allowance · rate</span></th>
+              <th scope="col">Retention / data access<br><span class="th-sub">How long you can view</span></th>
+              <th scope="col">Seats<br><span class="th-sub">Included users</span></th>
+              <th scope="col">Billable unit<br><span class="th-sub">What counts as one</span></th>
+              <th scope="col">Limits<br><span class="th-sub">Ingestion · API · quotas</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">What the headline hides</span></th>
+              <th scope="col">Best for<br><span class="th-sub">Who should pick it</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Langfuse</span>
+                <span class="prod-name">Hobby — $0 (50,000 units, 2 users)</span>
+              </th>
+              <td>$0</td>
+              <td>Hobby plan free, no credit card</td>
+              <td>50,000 units/month included; no overage — upgrade to a paid plan to go past it</td>
+              <td>30 days data access</td>
+              <td>2 users</td>
+              <td>Each trace, observation, score and facet result = 1 unit</td>
+              <td>1,000 requests/min ingestion; 30 requests/min API; 1 annotation queue; 2 alerts</td>
+              <td class="trap-cell">A 20-observation run with 3 scores is 24 units, not 1; 2-user limit</td>
+              <td>Hobby projects and proofs of concept</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">Langfuse</span>
+                <span class="prod-name">Core — $29/mo (100,000 units)</span>
+              </th>
+              <td>$29/mo; yearly commitment optional above a minimum contract value</td>
+              <td>—</td>
+              <td>100,000 units included; then $8/100k (100k–1M), $7/100k (1M–10M), $6.5/100k (10M–50M), $6/100k (50M+)</td>
+              <td>90 days data access</td>
+              <td>Unlimited users</td>
+              <td>Each trace, observation, score and facet result = 1 unit</td>
+              <td>4,000 requests/min ingestion; 100 requests/min API; 3 annotation queues; 20 alerts</td>
+              <td class="trap-cell">Instrumentation volume decides the bill; SSO and RBAC are a $300/mo Teams add-on</td>
+              <td>Production projects needing 90-day history</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">Langfuse</span>
+                <span class="prod-name">Pro — $199/mo (3-year access)</span>
+              </th>
+              <td>$199/mo; Teams add-on $300/mo; Enterprise $2,499/mo</td>
+              <td>—</td>
+              <td>100,000 units included; same graduated rates; data retention management included</td>
+              <td>3 years data access; opt-in data retention deletion</td>
+              <td>Unlimited users</td>
+              <td>Each trace, observation, score and facet result = 1 unit</td>
+              <td>20,000 requests/min ingestion; 1,000 requests/min API; unlimited queues; 50 alerts; SOC2 & ISO27001, HIPAA-ready region</td>
+              <td class="trap-cell">SSO/RBAC still needs the Teams add-on; Enterprise adds audit logs, SCIM, SLA</td>
+              <td>Scaling teams needing history and high rate limits</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">LangSmith</span>
+                <span class="prod-name">Developer — $0 (1 seat, 5,000 traces)</span>
+              </th>
+              <td>$0 per seat/month</td>
+              <td>1 seat, 5,000 base traces/mo, 14-day retention, community support</td>
+              <td>5,000 base traces/month included; then 0.005 LSU ($0.005) per base trace; extended trace upgrade +0.0025 LSU</td>
+              <td>14 days (base); 180 days extended for an extra fee</td>
+              <td>1 seat maximum</td>
+              <td>One trace per app execution — any number of steps counts as 1 trace; 1 LSU = $1</td>
+              <td>Hourly trace ingestion and trace event limits (listed in docs); Cloud US or EU</td>
+              <td class="trap-cell">1 seat only; base traces vanish after 14 days; auto-upgrades to extended can raise the bill</td>
+              <td>Solo developers tracing an app</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">LangSmith</span>
+                <span class="prod-name">Plus — $39/seat/mo (10,000 traces)</span>
+              </th>
+              <td>$39 per seat/month; monthly self-serve</td>
+              <td>—</td>
+              <td>10,000 base traces/month included (pooled); 0.005 LSU per additional base trace; extended upgrade +0.0025 LSU/trace; Tuned Evaluators 0.015 LSU/eval run (beta, US)</td>
+              <td>14 days base; 180 days extended</td>
+              <td>Unlimited seats at $39 each; a seat is any user incl. invited users</td>
+              <td>One trace per app execution; 1 LSU = $1</td>
+              <td>Monthly: seats billed on the 1st, traces in arrears; includes 1 free small serverless Agent Server; Fleet 37 LSU/mo included</td>
+              <td class="trap-cell">10,000 traces is total, not per seat; extended upgrades triggered by evaluators/rules add cost</td>
+              <td>Teams that want one trace per run with evals</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">6</span>
+                <span class="prod-brand">Helicone</span>
+                <span class="prod-name">Hobby — $0 (10,000 requests, 1 GB)</span>
+              </th>
+              <td>$0</td>
+              <td>10,000 requests/mo, 1 GB storage, 1 seat, 1 organization, 7-day retention, 10 logs/min, community support</td>
+              <td>No overage — above the free limits Helicone keeps logging in the background; you need Pro to access it</td>
+              <td>7 days</td>
+              <td>1 seat, 1 organization</td>
+              <td>One logged request (storage estimated at 4 bytes per token)</td>
+              <td>10 logs/min ingestion; no API access</td>
+              <td class="trap-cell">Exceeding 10k requests or 1 GB hides the data until you upgrade; 1 seat only</td>
+              <td>Small projects and testing the proxy</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">7</span>
+                <span class="prod-brand">Helicone</span>
+                <span class="prod-name">Pro — $79/mo (unlimited seats)</span>
+              </th>
+              <td>$79/mo; usage-based applies</td>
+              <td>7-day free trial</td>
+              <td>10,000 free requests then usage-based: $0.0007 (10,001–30,000), $0.00035 (30,001–90,000), $0.000175 (90,001–250,000), $0.0000875 (250,001–800,000), $0.00004375 (800,001–2.5M), $0.00002 (2.5M+); storage 1 GB free + $3.25/GB (first 30 GB) down to $0.50/GB (450+ GB)</td>
+              <td>1 month</td>
+              <td>Unlimited seats</td>
+              <td>Requests plus storage (4 bytes per token estimate)</td>
+              <td>1,000 logs/min ingestion; 10 API calls/min; HQL, alerts & reports</td>
+              <td class="trap-cell">The $79 is a platform fee — requests and storage are billed on top; storage at $3.25/GB is often the larger line</td>
+              <td>Growing teams wanting observability with alerts</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">8</span>
+                <span class="prod-brand">Helicone</span>
+                <span class="prod-name">Team — $799/mo (5 orgs, SOC-2, HIPAA)</span>
+              </th>
+              <td>$799/mo; usage-based applies</td>
+              <td>7-day free trial</td>
+              <td>Same 10K free requests + usage-based tiers; 5 organizations; SOC-2 & HIPAA; dedicated Slack</td>
+              <td>3 months</td>
+              <td>Unlimited seats</td>
+              <td>Requests plus storage</td>
+              <td>15,000 logs/min ingestion; 60 API calls/min</td>
+              <td class="trap-cell">10× the Pro price for 5 orgs and compliance; SAML SSO, on-prem and forever retention are Enterprise-only</td>
+              <td>Scaling companies needing compliance</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Monthly cost examples are our arithmetic from the published rates. LangSmith's 1 LSU = $1. Langfuse's billable unit counts traces, observations, scores and facet results separately. Helicone's storage estimate uses 4 bytes per token; actual storage depends on payloads. Helicone's pricing page carries the banner “Helicone is now part of Experiential Labs. Details to come soon.” — no price change was published at check time.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> Tool details — how each number was reached</h2>
+      <p class="section-lead">Plan names, meters, rates, retention and limits exactly as listed on the official pricing, billing and docs pages read on 2026-12-30 01:00 KST.</p>
+
+      <div class="cards">
+        <article class="card" id="langsmith" aria-labelledby="card-langsmith-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Developer $0 (1 seat) · Plus $39/seat · Enterprise custom</span>
+          </div>
+          <h3 id="card-langsmith-title">LangSmith — one trace per execution, seats at $39, retention sold in 14-day and 180-day tiers</h3>
+          <p class="card-price">$0–$39+ / seat / month <small>5,000 / 10,000 base traces included · $0.005 per extra trace · 1 LSU = $1</small><span class="coupon">Official pricing page: langchain.com/pricing · Usage and billing docs: docs.langchain.com/langsmith/usage-and-billing</span></p>
+          <dl class="specs">
+            <dt>Plans</dt><dd>Developer $0/seat/month: maximum 1 seat (free), up to 5,000 base traces/month then pay-as-you-go, community support. Plus $39/seat/month: up to 10,000 base traces/month included, add unlimited seats, 1 free small serverless Agent Server, access to Agent Server, Engine and more. Enterprise: custom pricing; self-hosted or hybrid deployment, custom SSO/ABAC/RBAC, support SLA, annual invoice.</dd>
+            <dt>Trace rates</dt><dd>1 LSU = $1. Base traces: 0.005 LSU per trace above the plan allowance (about $5 per 1,000). Extended traces (180-day retention): base charge plus 0.0025 LSU per trace upgrade. Tuned Evaluators: 0.015 LSU per evaluation run, billed only when the evaluator runs successfully (public beta, Plus and Cloud Enterprise, US).</dd>
+            <dt>What counts</dt><dd>A trace is a single execution of your application — agent, evaluator or playground session — and can include many steps (LLM calls and other tracked events). A seat is a distinct user in your organization, including invited users; seats are billed monthly on the 1st and traces monthly in arrears. Lifetime of a base trace: 14 days.</dd>
+            <dt>Auto-upgrades</dt><dd>Online evaluators with retention extension on (default for new evaluators), automation rules with retention extension matching any run, API/SDK feedback sent with extend_trace_retention=true, and experiments (runs created at extended retention by default) upgrade a base trace to the 180-day extended tier and its extra charge.</dd>
+            <dt>Other meters & privacy</dt><dd>Agent Server: 1 free small serverless on Plus, extra usage metered (Runtime Compute 0.0675 LSU/vCPU-hr, Runtime Memory 0.0090 LSU/GiB-hr, Database Compute 0.177 LSU/vCPU-hr, Database Memory 0.025 LSU/GiB-hr). Fleet: 7 LSU/month included on Developer, 37 LSU on Plus. Engine: about 7–45 LSU per run, scheduled every 6 hours. LangSmith says it does not train on your data. Startups can get up to $10,000 in credits.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> LangSmith Developer is the best free tracing tier for a single developer and Plus is the easiest way to get evals and one-trace-per-run billing, but the $39 seat, the pooled 10k traces and the 14-day base retention add up quickly for teams.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">LangSmith</span>
+                <a class="cta" href="https://www.langchain.com/pricing" data-tool="langsmith" data-placement="card" rel="noopener" target="_blank" aria-label="Open LangSmith official pricing page">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="langfuse" aria-labelledby="card-langfuse-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Hobby $0 (50k units) · Core $29/mo (100k) · Pro $199/mo</span>
+          </div>
+          <h3 id="card-langfuse-title">Langfuse — every trace, observation, score and facet is one unit; Core at $29 is the cheapest paid plan of the three</h3>
+          <p class="card-price">$0–$199+ / month <small>50k / 100k / 100k units included · $8/100k units · unlimited users from Core</small><span class="coupon">Official pricing page: langfuse.com/pricing · Self-hosted: langfuse.com/pricing-self-host</span></p>
+          <dl class="specs">
+            <dt>Plans</dt><dd>Hobby $0: all platform features with limits, 50,000 units/month included, 30 days data access, 2 users, community support. Core $29/month: 100,000 units/month included, 90 days data access, unlimited users, in-app support. Pro $199/month: 100,000 units included, 3 years data access, data retention management, unlimited annotation queues, high rate limits, SOC2 & ISO27001 reports, HIPAA-ready region, prioritized in-app support. Teams add-on $300/month: Enterprise SSO, SSO enforcement, fine-grained RBAC, dedicated Slack/Teams channel. Enterprise $2,499/month: everything in Pro + Teams, audit logs, SCIM API, custom rate limits, uptime and support SLA, named lead support engineer; yearly commitment.</dd>
+            <dt>Billable unit & overage</dt><dd>Each trace, observation, score and facet result counts as one billable unit. First 100k units are included in paid plans; then $8/100k units (100k–1M), $7/100k (1M–10M), $6.5/100k (10M–50M), $6/100k (50M+). Multi-modal is free while in beta. Hobby has no overage — you upgrade to go past 50,000 units.</dd>
+            <dt>Data access vs retention</dt><dd>Data access determines how many days of historic data you can view: Hobby 30 days, Core 90 days, Pro and Enterprise 3 years. Older data is still stored and becomes accessible again when you upgrade. Data retention (permanent deletion after a custom period) is a separate opt-in feature on Pro and Enterprise.</dd>
+            <dt>Rate limits & quotas</dt><dd>Ingestion throughput: 1,000 requests/min (Hobby), 4,000 (Core), 20,000 (Pro), custom (Enterprise). General API: 30 / 100 / 1,000 requests/min; Datasets API 100 / 200 / 1,000 per min; Metrics API v2 100/day (Hobby) vs 200/hour (Core) vs 1,000/hour (Pro). Annotation queues 1 / 3 / unlimited; alerts 2 / 20 / 50 / 100. Data regions: US, EU or JP; HIPAA region on Pro and Enterprise.</dd>
+            <dt>Billing, discounts & self-hosting</dt><dd>One bill each month: the plan is charged at the start of the month and usage at the end. Yearly commitments are available on Core, Pro and Teams above a minimum contract value and always on Enterprise; AWS Marketplace billing with a yearly commitment (Core, Pro, Enterprise). Discounts: $2,000 in credits for early-stage startups (first year) and $2,000 for research/students. Self-hosted Langfuse is open source and free (Docker Compose or Kubernetes); a self-hosted Enterprise edition is sold separately.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Langfuse Core at $29/month is the cheapest way to get unlimited users and 90-day history, and the graduated unit price drops fast at volume — just count observations and scores, because a single agent run can be dozens of units.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Langfuse</span>
+                <a class="cta" href="https://langfuse.com/pricing" data-tool="langfuse" data-placement="card" rel="noopener" target="_blank" aria-label="Open Langfuse official pricing page">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="helicone" aria-labelledby="card-helicone-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Hobby $0 · Pro $79/mo · Team $799/mo · Enterprise custom</span>
+          </div>
+          <h3 id="card-helicone-title">Helicone — $79 Pro with unlimited seats, tiered per-request pricing and storage per gigabyte</h3>
+          <p class="card-price">$0–$799+ / month <small>10,000 free requests · $0.0007 → $0.00002 per request · $3.25 → $0.50/GB</small><span class="coupon">Official pricing page: helicone.ai/pricing · Banner: “Helicone is now part of Experiential Labs. Details to come soon.”</span></p>
+          <dl class="specs">
+            <dt>Plans</dt><dd>Hobby $0: 10,000 free requests/month, 1 GB storage, 1 seat, 1 organization, 7-day retention, 10 logs/min ingestion, community support. Pro $79/month: everything in Hobby, unlimited seats, alerts & reports, HQL (query language), 1-month retention, 1,000 logs/min ingestion, 10 API calls/min, 7-day free trial. Team $799/month: everything in Pro, 5 organizations, SOC-2 & HIPAA compliance, dedicated Slack channel, 3-month retention, 15,000 logs/min, 60 API calls/min, 7-day free trial. Enterprise: custom MSA, SAML SSO, on-prem deployment, bulk cloud discounts, forever retention, 30,000 logs/min, 1,000 API calls/min, dedicated support engineer, SLAs.</dd>
+            <dt>Request pricing</dt><dd>First 10,000 free; 10,001–30,000: $0.0007 per request; 30,001–90,000: $0.00035; 90,001–250,000: $0.000175; 250,001–800,000: $0.0000875; 800,001–2,500,000: $0.00004375; 2,500,000+: $0.00002.</dd>
+            <dt>Storage pricing</dt><dd>Storage is estimated at 4 bytes per token. Tiers: first 30 GB $3.25/GB; 31–80 GB $2.00/GB; 81–200 GB $1.25/GB; 201–450 GB $0.75/GB; 450+ GB $0.50/GB. Pro and Team include 1 GB free, then usage-based. Calculator example: 10,000 requests of 8,000 tokens each ≈ 0.30 GB ≈ $0.97/month.</dd>
+            <dt>Exceeding limits</dt><dd>On Hobby, above 10,000 requests or 1 GB Helicone keeps logging requests in the background, and you can access them by upgrading to Pro. On Pro and Team, additional usage is billed automatically at the tiered rates.</dd>
+            <dt>Discounts & news</dt><dd>Startups under 2 years old and under $5M in funding: 50% off the first year. Non-profits: discounts depending on org size. Open-source companies: $100 credit for the first year. Students and educators: free for most. The pricing page banner says Helicone is now part of Experiential Labs with details to come; no price change was announced at check time.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Helicone Pro at $79 with unlimited seats and request prices that fall to $0.00002 is the cheapest seat model of the three for large teams — but storage at $3.25/GB can outweigh request costs for long prompts.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Helicone</span>
+                <a class="cta" href="https://www.helicone.ai/pricing" data-tool="helicone" data-placement="card" rel="noopener" target="_blank" aria-label="Open Helicone official pricing page">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="langfuse-selfhost" aria-labelledby="card-langfuse-selfhost-title">
+          <div class="card-head">
+            <span class="card-rank">04</span>
+            <span class="card-badge tag--slate">Open source · free to self-host · Enterprise edition separately</span>
+          </div>
+          <h3 id="card-langfuse-selfhost-title">Self-hosted Langfuse — the zero-licence route when you have the ops capacity</h3>
+          <p class="card-price">$0 licence (self-hosted) <small>Docker Compose locally or Kubernetes in production · Enterprise edition sold separately</small><span class="coupon">Source: langfuse.com/pricing · langfuse.com/pricing-self-host</span></p>
+          <dl class="specs">
+            <dt>What it is</dt><dd>Langfuse is open source and can be self-hosted for free; Langfuse's FAQ says you can run it locally with Docker Compose or use one of their templates to self-host in production on Kubernetes.</dd>
+            <dt>Cost</dt><dd>No licence fee for the open-source edition; you pay only for the infrastructure you run it on (not priced by Langfuse). A self-hosted Enterprise edition is offered separately — its price is not published on the pricing page.</dd>
+            <dt>Trade-off</dt><dd>Langfuse Cloud includes hosting, upgrades and support; self-hosting means you run ClickHouse, the database, object storage and upgrades yourself. Data stays in your infrastructure, which also suits data-residency requirements.</dd>
+            <dt>What is not disclosed</dt><dd>The self-hosted Enterprise edition price and the usage limits of the open-source edition at scale are not listed on the pricing page.</dd>
+            <dt>Who should consider it</dt><dd>Teams with DevOps capacity who trace large volumes and want no per-unit bill, or who must keep trace data inside their own cloud.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> If your trace volume is large and you can run Kubernetes and ClickHouse, self-hosted Langfuse is the only option here with no per-unit charge; otherwise Cloud Core at $29 is simpler.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Langfuse self-hosted pricing</span>
+                <a class="cta" href="https://langfuse.com/pricing-self-host" data-tool="langfuse" data-placement="card" rel="noopener" target="_blank" aria-label="Open Langfuse self-hosted pricing official pricing page">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> Not published — and why we left it out of the comparison</h2>
+      <p class="section-lead">Items that exist but have no public price or figure on the official pages, so they are not in the tables above.</p>
+      <div class="callout" role="note" aria-label="Not published items">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Prices and figures the official pages do not publish</p>
+          <ul class="plain">
+              <li><strong>Enterprise prices</strong> — LangSmith (custom), Helicone (contact us) and Langfuse's self-hosted Enterprise edition do not publish a list price; Langfuse Cloud Enterprise is listed at $2,499/month with a yearly commitment.</li>
+              <li><strong>LangSmith hourly trace ingestion and trace event limits</strong> — the pricing page links to docs rather than showing numbers.</li>
+              <li><strong>LangSmith Tuned Evaluators outside the US</strong> — public beta for Plus and Cloud Enterprise in the US only; availability elsewhere is not priced.</li>
+              <li><strong>Helicone Enterprise price</strong> — custom MSA and bulk cloud discounts; no list price.</li>
+              <li><strong>Helicone credits per $100 or discount amounts</strong> — non-profit discounts and startup 50% are described without exact figures; storage per request is an estimate (4 bytes per token), not a fixed rate.</li>
+              <li><strong>Langfuse self-hosted Enterprise price and open-source edition limits</strong> — not listed on the pricing page.</li>
+              <li><strong>Tax at checkout</strong> — every page lists prices before tax; whether VAT or sales tax is added in a given country was not confirmed.</li>
+          </ul>
+          <p>None of these are included in the monthly cost examples. “Not disclosed” in the tables means the official page published no figure at check time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What we verified &amp; what remains unconfirmed</h2>
+      <p class="section-lead">What the numbers in this guide rest on, what we could not confirm, and what can change before you buy.</p>
+      <div class="tldr">
+        <p class="tldr-label">What We Verified · What Remains Unconfirmed · Checked 2026-12-30 01:00 KST (2026-12-29 16:00 UTC)</p>
+        <p class="tldr-answer">
+We read the official pricing pages of LangSmith, Langfuse and Helicone in a browser session exiting in Korea, plus LangSmith's usage-and-billing docs, Langfuse's pricing FAQ and self-hosted pricing page, and Helicone's pricing calculator and FAQ. We did not create an account, send a trace or run an evaluation. The items below were not confirmed or may change.
+        </p>
+        <ul class="tldr-points">
+          <li><strong>When and how we checked</strong> — 2026-12-30, 00:35–01:00 KST (2026-12-29, 15:35–16:00 UTC), from a browser session exiting in Korea; pricing pages displayed in USD. LangSmith pricing page and usage-and-billing docs; Langfuse pricing page (Cloud tab, calculator, FAQ) and self-hosted pricing page; Helicone pricing page, calculator and FAQ.</li>
+          <li><strong>Not confirmed</strong> — ① checkout tax/VAT in any country; ② LangSmith's hourly trace ingestion/event limits (docs-only); ③ LangSmith Practitioner/Enterprise and Helicone Enterprise contract terms; ④ the impact of Helicone's acquisition by Experiential Labs on future pricing (no change published at check time); ⑤ real ingestion/query performance at scale.</li>
+          <li><strong>Figures that differ between sources</strong> — LangSmith's pricing page describes 5,000 (Developer) and 10,000 (Plus) base traces included, while the calculator shows “$39 / seat / mo · includes 10K traces total · 0.005 LSU / additional trace” — the allowance is pooled per organization, not per seat. Langfuse distinguishes “data access” (viewing window: 30 days / 90 days / 3 years) from “data retention” (deletion, Pro+). Helicone's Hobby page says 10,000 requests while the comparison table says “10,000/mo”; Pro lists “10K free + usage-based”.</li>
+          <li><strong>Variable factors</strong> — number of observations and scores per trace (Langfuse units), number of traces per month and how many are auto-upgraded to extended retention (LangSmith), request volume and token length (Helicone storage), seats (LangSmith $39 each; Langfuse unlimited from Core; Helicone unlimited from Pro), retention needs, SSO/compliance requirements, and monthly vs yearly commitment.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> Before you pay — 5-point checklist</h2>
+      <p class="section-lead">Five checks that stop the usual “free traces”, “per unit” and “retention” surprises when choosing an LLM observability tool.</p>
+      <ol class="steps">
+        <li><strong>Translate your workload into each meter.</strong> 1 LangSmith trace = 1 app execution (any number of steps); 1 Langfuse unit = 1 trace + each observation + each score + each facet result; 1 Helicone request = 1 logged request plus storage at 4 bytes per token. Count a real run before comparing prices.</li>
+        <li><strong>Check the included allowance and overage rate.</strong> LangSmith: 5,000 base traces free (1 seat) or 10,000 on Plus ($39/seat), then 0.005 LSU ($0.005) per trace, extended +0.0025 LSU. Langfuse: 50,000 units on Hobby, 100,000 on Core ($29) then $8/100k falling to $6/100k. Helicone: 10,000 requests free, then $0.0007 falling to $0.00002, plus storage $3.25/GB falling to $0.50/GB.</li>
+        <li><strong>Check how long data stays and how it expires.</strong> LangSmith base 14 days / extended 180 days (+0.0025 LSU, auto-upgraded by online evaluators and automation rules). Langfuse data access 30 days (Hobby), 90 days (Core), 3 years (Pro); older data is stored and returns when you upgrade. Helicone 7 days (Hobby), 1 month (Pro), 3 months (Team), forever (Enterprise).</li>
+        <li><strong>Count seats and SSO.</strong> LangSmith Developer 1 seat only; Plus $39/user/month (invited users count) with 10,000 traces pooled. Langfuse Hobby 2 users; Core/Pro unlimited users, but SSO and RBAC need the $300/month Teams add-on. Helicone Hobby 1 seat/1 org; Pro unlimited seats; SAML SSO and on-prem only on Enterprise.</li>
+        <li><strong>Check the free-tier cut-off and limits.</strong> Langfuse Hobby has no overage (upgrade to continue) and allows 1 annotation queue, 2 alerts and 1,000 requests/min ingestion. LangSmith Developer has 1 seat and community support; base traces are deleted after 14 days. Helicone Hobby keeps logging above 10,000 requests but you cannot access the data until you upgrade to Pro; Pro and Team bill overage automatically.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions (FAQ)</h2>
+      <p class="section-lead">Short answers to the questions people ask before paying for LangSmith, Langfuse or Helicone — based on the official pricing and docs pages checked on 2026-12-30 01:00 KST.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What counts as a trace, a unit and a request on each platform?</span></h3>
+          <p>LangSmith: one trace is a single execution of your application (agent, evaluator or playground session) and can contain many steps — it still counts as one trace. Langfuse: each trace, observation, score and facet result is one billable unit, so one agent run with 20 observations and 3 scores is 24 units. Helicone: one logged request counts, plus storage estimated at 4 bytes per token.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does LangSmith charge per seat?</span></h3>
+          <p>Yes on Plus: $39 per seat per month, with unlimited seats available and 10,000 base traces a month included for the whole organization (pooled, not per seat). Developer is $0 but capped at 1 seat. A seat is a distinct user in your organization, including invited users, and seats are billed monthly on the 1st.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does 100,000 traces a month cost on LangSmith and Langfuse?</span></h3>
+          <p>LangSmith Plus with one seat: $39 includes 10,000 base traces; the other 90,000 cost 0.005 LSU ($0.005) each, so 90,000 × $0.005 = $450, for about $489 a month (14-day base retention). Langfuse Core: if each trace also has one observation (200,000 units), that is $29 plus $8 for the extra 100,000 units, about $37 a month with unlimited users for 90-day access. The meters count different things, so compare on your real instrumentation.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How long is data kept on each platform?</span></h3>
+          <p>LangSmith keeps base traces 14 days and extended traces 180 days (an extra 0.0025 LSU per trace; auto-upgraded by online evaluators, automation rules and API feedback with extend_trace_retention=true). Langfuse: data access 30 days on Hobby, 90 days on Core, 3 years on Pro and Enterprise — older data is still stored and becomes viewable again after an upgrade, while permanent deletion is opt-in on Pro and Enterprise. Helicone: 7 days on Hobby, 1 month on Pro, 3 months on Team, forever on Enterprise.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is there a free plan that works for a small team?</span></h3>
+          <p>Langfuse Hobby is free with 50,000 units a month, 30 days of data access, 2 users and no credit card. Helicone Hobby is free with 10,000 requests a month, 1 GB storage, 7-day retention and 1 seat. LangSmith Developer is free for 1 seat with 5,000 base traces a month and 14-day retention. For a team of more than two people, Langfuse Core at $29/month (unlimited users, 100,000 units) is the cheapest paid step.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What happens when I exceed the free tier?</span></h3>
+          <p>Langfuse Hobby has no overage: you need a paid plan to go past 50,000 units. LangSmith Developer charges 0.005 LSU ($0.005) per base trace beyond 5,000. Helicone Hobby keeps logging in the background past 10,000 requests or 1 GB, but you cannot access the data until you upgrade to Pro; on Pro and Team extra usage is billed automatically at the tiered request and storage rates.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is SSO included?</span></h3>
+          <p>Not on the cheaper plans. Langfuse offers Enterprise SSO, SSO enforcement and fine-grained RBAC through the $300/month Teams add-on; Enterprise ($2,499/month) adds audit logs, SCIM, custom rate limits and SLAs. LangSmith has custom SSO only on Enterprise (Developer offers Google and GitHub sign-in). Helicone lists SAML SSO as an Enterprise feature.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What changed recently at Helicone and Langfuse?</span></h3>
+          <p>Helicone's pricing page carries a banner: “Helicone is now part of Experiential Labs. Details to come soon.” No pricing change was announced at check time, so the published rates still apply. Langfuse's pricing page notes a new AI Gateway and lists Hobby, Core, Pro, Teams add-on and Enterprise ($2,499/month with yearly commitment), plus $2,000 in credits for early-stage startups and for research or students.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Every official page we read for this guide, checked 2026-12-30 01:00 KST (2026-12-29 16:00 UTC). Prices and terms are as listed on those pages at check time.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>LangSmith</span></h3>
+          <p>Pricing: <a href="https://www.langchain.com/pricing" rel="noopener">https://www.langchain.com/pricing</a> · Usage and billing docs: <a href="https://docs.langchain.com/langsmith/usage-and-billing" rel="noopener">https://docs.langchain.com/langsmith/usage-and-billing</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Langfuse</span></h3>
+          <p>Pricing: <a href="https://langfuse.com/pricing" rel="noopener">https://langfuse.com/pricing</a> · Self-hosted pricing: <a href="https://langfuse.com/pricing-self-host" rel="noopener">https://langfuse.com/pricing-self-host</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Helicone</span></h3>
+          <p>Pricing: <a href="https://www.helicone.ai/pricing" rel="noopener">https://www.helicone.ai/pricing</a> · Pricing calculator, request and storage tiers, plan comparison and FAQ on the same page.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices, allowances, licence terms, rollover rules and limits are as listed on LangSmith, Langfuse and Helicone's official pricing, billing and docs pages on <time datetime="2026-12-30">2026-12-30</time> at 23:55 KST (14:55 UTC), in USD, before tax, and may change at any time. Items marked “Not disclosed” were not published on the official pages at check time; we did not buy or test any plan. Figures described as “about” are our calculations from published rates and are rounded. Monthly cost examples marked “about” are our arithmetic from the published rates and are rounded. LangSmith's 1 LSU = $1. Helicone's pricing page carries the banner “Helicone is now part of Experiential Labs. Details to come soon.”
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All comparison guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

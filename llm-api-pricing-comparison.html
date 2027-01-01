@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Travelpayouts Drive (site ownership verification) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM API 토큰 단가·숨은 비용 비교 2026: OpenAI API vs Anthropic Claude API vs Google Gemini API — 입력·출력·캐싱·배치·긴 컨텍스트 추가 과금</title>
+  <meta name="description" content="2026-12-29 23:30 KST 공식 요금 페이지 USD(100만 토큰당) 확인: OpenAI gpt-6.3-astra $8/$40(Short ≤272K, Long $16/$60), gpt-6.2-sol $2/$10, gpt-6.1-terra $1/$5, gpt-6-luna $0.10/$0.50; Claude Fable 5.2 $8/$40, Opus 5.6 $4/$20, Sonnet 5.6 $2/$10, Haiku 5.5 100K까지 $0.10/$0.50; Gemini 4 Carbon $4/$20, Neon $3/$15, Helium·Hydrogen $1.50/$7.50, 3.8 Flash는 2026-12-31까지 $0.75/$3.75.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/llm-api-pricing-comparison.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/llm-api-pricing-comparison.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/llm-api-pricing-comparison.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/llm-api-pricing-comparison.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/llm-api-pricing-comparison.html">
+  <meta property="og:title" content="LLM API 토큰 단가 2026: OpenAI vs Anthropic vs Gemini">
+  <meta property="og:description" content="OpenAI $8/$40에 272K 절벽, Claude $2/$10에 1M 컨텍스트, Gemini $4/$20 — 캐싱·배치·긴 컨텍스트 함정 비교.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/llm-api-pricing-comparison.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenAI, Anthropic Claude, Google Gemini API 토큰 요금 비교, 2026-12-29 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LLM API 토큰 단가 2026: OpenAI vs Anthropic vs Gemini">
+  <meta name="twitter:description" content="OpenAI $8/$40에 272K 절벽, Claude $2/$10에 1M 컨텍스트, Gemini $4/$20 — 캐싱·배치·긴 컨텍스트 함정 비교.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/llm-api-pricing-comparison.png">
+
+  <!-- Schema.org: ItemList (flattened ListItem list) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "LLM API 토큰 단가·숨은 비용 비교 2026: OpenAI API vs Anthropic Claude API vs Google Gemini API — 입력·출력·캐싱·배치·긴 컨텍스트 추가 과금",
+  "url": "https://a2alabs.dev/llm-api-pricing-comparison.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2026-12-29 23:30 KST 공식 요금 페이지 USD(100만 토큰당) 확인: OpenAI gpt-6.3-astra $8/$40(Short ≤272K, Long $16/$60), gpt-6.2-sol $2/$10, gpt-6.1-terra $1/$5, gpt-6-luna $0.10/$0.50; Claude Fable 5.2 $8/$40, Opus 5.6 $4/$20, Sonnet 5.6 $2/$10, Haiku 5.5 100K까지 $0.10/$0.50; Gemini 4 Carbon $4/$20, Neon $3/$15, Helium·Hydrogen $1.50/$7.50, 3.8 Flash는 2026-12-31까지 $0.75/$3.75.",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "OpenAI gpt-6.3-astra 입력 $8 / 출력 $40(100만 토큰, Short ≤272K; Long $16/$60) — Batch $4/$20, 캐시 입력 $0.40",
+      "description": "2026-12-29 platform.openai.com/docs/pricing 확인: gpt-6.3-astra $8.00/$40.00 Short(입력 272,000토큰 이하, 캐시 입력 포함), Long $16.00/$60.00은 272K 초과 시 입력·출력 토큰 전부에 적용; 캐시 입력 $0.40; 캐시 쓰기 30분 $10 / 12시간 $20; Batch $4/$20; Fast 2배 $16/$80; 리전·FedRAMP +10%, Private Inference +40%; gpt-6.2-sol $2/$10, gpt-6.1-terra $1/$5, gpt-6-luna $0.10/$0.50.",
+      "url": "https://platform.openai.com/docs/pricing"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Anthropic Claude Fable 5.2 $8/$40, Opus 5.6 $4/$20, Sonnet 5.6 $2/$10 — 1M 컨텍스트 표준 요금, 캐시 적중 $0.10~$0.20",
+      "description": "2026-12-29 platform.claude.com/docs/en/about-claude/pricing 확인: Claude Fable 5.2 $8/$40, Opus 5.6 $4/$20, Sonnet 5.6 $2/$10, Haiku 5.5 100K 프롬프트까지 $0.10/$0.50 이후 $0.50/$2.50; Haiku 5.5를 제외한 Claude 4.6+는 1M 토큰 컨텍스트 표준 요금; 프롬프트 캐싱 5분 쓰기 1.25배, 1시간 쓰기 2배, 적중 0.025~0.1배(Fable 5.2·Opus 5.6 $0.20); Batch 50% 할인($4/$20, $2/$10, $1/$5); Fast 모드 2배(Fable 5.2 $16/$80); 미국 데이터 레지던시 1.1배; 새 토크나이저 약 30% 토큰 증가.",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Google Gemini 4 Carbon $4/$20, Neon $3/$15, Helium·Hydrogen $1.50/$7.50, 3.8 Flash 2026-12-31까지 $0.75/$3.75",
+      "description": "2026-12-29 ai.google.dev/gemini-api/docs/pricing 확인: Gemini 4 Carbon $4/$20, Neon $3/$15, Helium·4 Hydrogen $1.50/$7.50, 3.8 Flash·3.6 Flash 2026년 12월 31일까지 $0.75/$3.75 이후 $1.50/$7.50; 출력에 사고 토큰 포함; 컨텍스트 캐싱 암시적만(Carbon $0.20, Neon $0.15, Helium·Hydrogen $0.075); Batch 50% 할인; Google 검색 그라운딩 월 5,000건 공용 무료 후 1,000건당 $14(일일 상한 1,500건); 2027년 1월 12일부터 캐시 쓰기 1.25배; 일부 모델 무료 등급(콘텐츠는 제품 개선에 사용).",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/llm-api-pricing-comparison.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "OpenAI gpt-6.3-astra는 100만 토큰당 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "gpt-6.3-astra는 입력 272,000토큰 이하 요청(Short)에서 표준 등급 입력 100만 토큰당 $8.00, 출력 $40.00입니다. 272,000 입력 토큰을 넘으면 Long 요율이 그 요청의 입력·출력 토큰 전부에 적용되어 입력 $16.00, 출력 $60.00이 됩니다. 캐시 입력은 $0.40, Batch는 $4.00 / $20.00입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "OpenAI의 272,000토큰 임계값을 넘으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenAI는 입력 272,000토큰(캐시 입력 포함)을 넘으면 Long 요율이 그 요청의 입력·출력 토큰 전부에 적용된다고 밝힙니다. 초과분만이 아닙니다. gpt-6.3-astra는 입력이 $8에서 $16으로 두 배, 출력이 $40에서 $60으로 오르고 gpt-6.2-sol은 $2/$10에서 $4/$15로 옮겨 갑니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Claude API 토큰 가격은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Fable 5.2는 입력 100만 토큰당 $8, 출력 $40입니다. Opus 5.6은 $4 / $20, Sonnet 5.6은 $2 / $10, Haiku 5.5는 100,000토큰 이하 프롬프트에서 $0.10 / $0.50이고 100,000토큰 초과 시 $0.50 / $2.50입니다. Haiku 5.5를 제외한 Claude 4.6+ 모델은 1M 토큰 컨텍스트 전체를 표준 요금으로 제공하며 Batch는 50% 할인, 미국 전용 추론은 1.1배입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Anthropic 프롬프트 캐싱은 가격을 어떻게 바꾸나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Anthropic은 5분 캐시 쓰기에 기본 입력가의 1.25배, 1시간 캐시 쓰기에 2배를 받습니다. 캐시 읽기는 입력가의 0.025~0.1배로 Fable 5.2·Opus 5.6은 100만 토큰당 $0.20, Sonnet 5.6은 $0.10입니다. Anthropic은 5분 캐시는 1회 읽기부터, 1시간 캐시는 2회 읽기부터 비용이 절약된다고 하며 할인은 Batch·데이터 레지던시와 중첩됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Google Gemini API는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gemini 4 Carbon은 입력 100만 토큰당 $4, 출력 $20입니다. Gemini 4 Neon은 $3 / $15, Gemini Helium과 Gemini 4 Hydrogen은 $1.50 / $7.50, Gemini 3.8 Flash와 3.6 Flash는 2026년 12월 31일까지 $0.75 / $3.75이고 2027년 1월 1일부터 $1.50 / $7.50입니다. Gemini 3.5 Flash-Lite는 $0.30 / $2.50입니다. 출력 가격에 사고 토큰이 포함되고 Batch는 50% 할인이며 Carbon·Neon은 무료 등급이 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gemini API 무료 등급은 정말 공짜인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gemini 무료 등급은 대상 모델의 무료 입력·출력 토큰, 일부 모델 제한 접근, Google AI Studio를 제공하지만 무료 등급에서 쓴 콘텐츠는 Google 제품 개선에 사용되며 컨텍스트 캐싱, Batch API, 최상위 모델은 제공하지 않습니다. Carbon·Neon·3.1 Pro Preview는 무료 등급이 없고 유료 등급은 더 높은 한도와 콘텐츠가 제품 개선에 쓰이지 않는다는 조건을 제공합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세 사업자의 프롬프트 캐싱과 Batch 할인은 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "캐시 읽기: OpenAI 캐시 입력은 Short 입력가의 10%(gpt-6.3-astra $0.40), Anthropic 적중은 0.025~0.1배(Fable 5.2 $0.20), Gemini 4 암시적 캐시는 Carbon $0.20입니다. 캐시 쓰기: OpenAI 1.25배(30분)·2.5배(12시간); Anthropic 1.25배(5분)·2배(1시간); Gemini 4는 암시적만 가능하고 2027년 1월 12일부터 쓰기 1.25배가 예정돼 있습니다. Batch는 세 사업자 모두 입력·출력 50% 할인이고 OpenAI는 적격 백그라운드 요청을 30~40% 더 할인합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "긴 컨텍스트는 어디가 가장 싼가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Haiku 5.5를 제외한 Claude 4.6+ 모델은 1M 토큰 컨텍스트 전체를 표준 요금으로 제공합니다 — Sonnet 5.6 $2 / $10, Opus 5.6 $4 / $20. OpenAI는 272,000 입력 토큰을 넘으면 요청 전체가 Long 요율(gpt-6.3-astra $16 / $60)이고, Gemini 3.1 Pro Preview는 200K 초과 시 입력이 $2에서 $4로 두 배, 출력이 $12에서 $18로 오릅니다. Gemini 4 모델은 별도 긴 컨텍스트 할증이 없습니다."
+      }
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "LLM API 요금 비교",
+      "item": "https://a2alabs.dev/llm-api-pricing-comparison.html"
+    }
+  ]
+}
+  </script>
+
+  <!-- Schema.org: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "LLM API 토큰 단가·숨은 비용 비교 2026: OpenAI API vs Anthropic Claude API vs Google Gemini API — 입력·출력·캐싱·배치·긴 컨텍스트 추가 과금",
+  "description": "2026-12-29 23:30 KST 공식 요금 페이지 USD(100만 토큰당) 확인: OpenAI gpt-6.3-astra $8/$40(Short ≤272K, Long $16/$60), gpt-6.2-sol $2/$10, gpt-6.1-terra $1/$5, gpt-6-luna $0.10/$0.50; Claude Fable 5.2 $8/$40, Opus 5.6 $4/$20, Sonnet 5.6 $2/$10, Haiku 5.5 100K까지 $0.10/$0.50; Gemini 4 Carbon $4/$20, Neon $3/$15, Helium·Hydrogen $1.50/$7.50, 3.8 Flash는 2026-12-31까지 $0.75/$3.75.",
+  "url": "https://a2alabs.dev/llm-api-pricing-comparison.html",
+  "image": "https://a2alabs.dev/en/og/llm-api-pricing-comparison.png",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+  <style>
+    /* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+
+  </style>
+
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="./">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">구매 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">LLM API 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">Checked 2026-12-29 23:30 KST · USD</li>
+      <li>LLM API · 토큰 요금</li>
+      <li>3개사 · 11개 모델</li>
+      <li>OpenAI · Anthropic Claude · Google Gemini</li>
+    </ul>
+    <h1>
+      LLM API 토큰 단가·숨은 비용 비교 2026: OpenAI API vs Anthropic Claude API vs Google Gemini API
+      <span class="h1-sub">100만 토큰당 요금 — 입력·출력, 프롬프트 캐싱, 배치 할인, 사고 토큰, 그리고 요청 전체를 다시 매기는 긴 컨텍스트 절벽</span>
+    </h1>
+    <p class="lede">
+<p>2026-12-29 OpenAI·Anthropic(Claude)·Google(Gemini Developer API)의 공식 API 요금 페이지를 USD로 직접 열어 모델 표, 프롬프트 캐싱 배수, 배치 할인, 긴 컨텍스트 규칙, 도구 요금을 한 줄씩 읽었습니다. 세 사업자 모두 <strong>100만 토큰(MTok)당</strong> 가격을 적지만, 같은 요청도 컨텍스트 한도선의 어느 쪽에 걸리느냐, 캐시로 얼마나 재사용되느냐, 모델이 사고 토큰을 얼마나 쓰느냐에 따라 실제 청구액이 몇 배씩 달라집니다.</p>
+      <p>요약하면 OpenAI의 현행 플래그십 gpt-6.3-astra는 입력 100만 토큰당 $8·출력 $40(입력 272,000토큰 이하 Short)이고, 그 선을 넘으면 <strong>그 요청의 입력·출력 토큰 전부</strong>가 Long 요율 $16/$60으로 옮겨 갑니다. Anthropic Claude Fable 5.2는 $8/$40, Opus 5.6은 $4/$20, Sonnet 5.6은 $2/$10이고 Claude 4.6+는 1M 컨텍스트 전체를 표준 요금으로 제공합니다(Haiku 5.5만 100K 초과 시 더 비쌈). Gemini 4 Carbon은 $4/$20, Neon은 $3/$15, Helium과 Hydrogen은 $1.50/$7.50이며, 3.8 Flash는 2026년 12월 31일까지만 $0.75/$3.75이고 2027년 1월 1일에 두 배가 됩니다.</p>
+    </p>
+    <ul class="meta-row" aria-label="기준">
+      <li><strong>확인</strong><time datetime="2026-12-29T23:30+09:00">2026-12-29 23:30 KST</time> (2026-12-29 14:30 UTC)</li>
+      <li><strong>기준</strong>100만 토큰 · 업체별 플래그십 + 중간 + 저가 모델 · 표준 종량제 등급</li>
+      <li><strong>통화</strong>USD 정가, 100만 토큰당 · 세전</li>
+      <li><strong>모델</strong>OpenAI(gpt-6.3-astra · gpt-6.2-sol · gpt-6.1-terra · gpt-6-luna) · Claude(Fable 5.2 · Opus 5.6 · Sonnet 5.6) · Gemini(4 Carbon · 4 Neon · Helium / Hydrogen · 3.8 Flash)</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2026-12-29 23:30 KST · USD · LLM API 토큰 요금 · 출처: platform.openai.com/docs/pricing, platform.claude.com/docs/en/about-claude/pricing, ai.google.dev/gemini-api/docs/pricing — 공식 API 요금 페이지 · 가격 변동 가능, Gemini 3.8·3.6 Flash는 2026년 12월 31일까지 프로모션</p>
+        <p>고지: 이 페이지에는 제휴·스폰서 링크가 없습니다. 모든 외부 링크는 각 사업자 공식 요금 페이지로 바로 연결되며 수수료를 받지 않습니다. 어떤 API도 직접 구매하거나 실측하지 않았고, 수치는 사업자가 공개한 USD 세전 정가입니다.</p>
+      </div>
+    </div>
+
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 2026년 LLM API는 토큰당 어디가 가장 싼가요 — OpenAI, Anthropic Claude, Google Gemini?</h2>
+      <p class="section-lead">가격은 모델 등급, 컨텍스트 길이, 캐싱, 배치 API 사용 여부에 따라 달라집니다. 실제로 쓸 모델로 비교한 뒤, 구독 전에 02번의 긴 컨텍스트·캐싱 규칙을 확인하세요.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="상황별 빠른 답변">
+        <p class="qa-label">빠른 답변 · 상황별 LLM API 토큰 요금 · 2026-12-29 23:30 KST 확인 · USD(100만 토큰당)</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 밀면 모든 열이 보입니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">상황별 빠른 답변 — 필요한 것 기준으로 고르기 (USD, 100만 토큰당, 표준 등급, 세전)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상황별</th>
+                <th scope="col">추천</th>
+                <th scope="col">핵심 가격 (USD/100만 토큰)</th>
+                <th scope="col">제공량 / 제한</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">대량 텍스트에 쓸 저렴한 주력 모델이 필요하다</th>
+                <td><strong>Gemini 3.8 Flash</strong><br>유료 등급 · 2026-12-31까지 프로모션</td>
+                <td><span class="price-main">$0.75 / $3.75<br><small>2027-01-01부터 $1.50 / $7.50으로 인상</small></span></td>
+                <td>저가 Flash 모델, 무료 등급 제공, Batch API 50% 할인, 암시적 컨텍스트 캐싱 $0.075</td>
+                <td class="qa-trap">2027년 1월 1일 가격 두 배 · 출력에 사고 토큰 포함 · 캐시 저장은 시간당 과금($0.50 → $1.00/100만 토큰/시간) · 2027년 1월 12일부터 캐시 쓰기 1.25배</td>
+              </tr>
+              <tr>
+                <th scope="row">지능 대비 가격이 가장 좋은 중간 모델이 필요하다</th>
+                <td><strong>Claude Sonnet 5.6</strong><br>표준 등급</td>
+                <td><span class="price-main">$2.00 / $10.00<br><small>1M 컨텍스트 표준 요금</small></span></td>
+                <td>Sonnet급 품질, 1M 토큰 컨텍스트 전체 표준 요금, Batch $1/$5, 캐시 읽기 $0.10, 캐시 쓰기 1.25배(5분)·2배(1시간)</td>
+                <td class="qa-trap">Claude 4.7+는 새 토크나이저로 같은 텍스트가 약 30% 더 많은 토큰이 됨 · 캐시 쓰기 추가 비용 · 미국 데이터 레지던시는 모든 토큰 가격 1.1배</td>
+              </tr>
+              <tr>
+                <th scope="row">OpenAI 현행 플래그십을 가장 싸게 쓰고 싶다</th>
+                <td><strong>gpt-6.3-astra</strong><br>Short 컨텍스트 ≤272K</td>
+                <td><span class="price-main">$8.00 / $40.00<br><small>Long(&gt;272K): $16 / $60 · Batch $4 / $20</small></span></td>
+                <td>플래그십 추론·코딩 모델, 캐시 입력 $0.40, 배치 50% 할인, 백그라운드 요청 30~40% 할인, 12시간 캐시 쓰기 $20</td>
+                <td class="qa-trap">입력 272,000토큰(캐시 입력 포함)을 넘기면 Long 요율이 그 요청의 입력·출력 토큰 전부에 적용 — 출력 $40→$60, 입력 $8→$16 · 12시간 캐시 쓰기 $20은 입력가의 2.5배</td>
+              </tr>
+              <tr>
+                <th scope="row">가장 싼 쓸 만한 저가 모델이 필요하다</th>
+                <td><strong>gpt-6-luna</strong><br>표준 등급</td>
+                <td><span class="price-main">$0.10 / $0.50<br><small>Batch $0.05 / $0.25 · Long $0.20 / $0.75</small></span></td>
+                <td>OpenAI 최저 정가, 캐시 입력 $0.01, Batch $0.05/$0.25, Fast 모드 $0.20/$1.00</td>
+                <td class="qa-trap">272K 입력 초과 시 Long 요율($0.20/$0.75) · 캐시 쓰기 $0.125(30분)·$0.25(12시간) · Fast 모드는 두 배</td>
+              </tr>
+              <tr>
+                <th scope="row">아주 긴 컨텍스트를 한 가격으로 보내고 싶다</th>
+                <td><strong>Claude Opus 5.6 또는 Sonnet 5.6</strong><br>Claude 4.6+ 모델</td>
+                <td><span class="price-main">$4/$20 또는 $2/$10<br><small>최대 1M 토큰까지 표준 요금</small></span></td>
+                <td>1M 토큰 컨텍스트 전체를 표준 요금으로 · Haiku 5.5만 100K 초과 프롬프트에 더 비싼 요율</td>
+                <td class="qa-trap">Claude 4.7+ 새 토크나이저로 같은 텍스트가 약 30% 더 많은 토큰 · 1M 창은 용량 한도이지 할인이 아님 · Fast 모드(Opus 5.6 $8/$40)는 2배</td>
+              </tr>
+              <tr>
+                <th scope="row">반복 프롬프트에서 캐싱 효율을 최대로 쓰고 싶다</th>
+                <td><strong>Claude Fable 5.2 또는 Opus 5.6</strong><br>프롬프트 캐싱</td>
+                <td><span class="price-main">읽기 $0.20 / 100만<br><small>Fable 5.2 입력의 0.025배 · Opus 5.6 0.05배</small></span></td>
+                <td>캐시 읽기 100만 토큰당 $0.20(Fable 5.2, Opus 5.6), 5분 쓰기 1.25배, 1시간 쓰기 2배, 캐시 할인은 Batch·데이터 레지던시와 중첩</td>
+                <td class="qa-trap">캐시 쓰기는 입력가의 1.25~2배 · Anthropic은 5분 캐시는 1회 읽기, 1시간 캐시는 2회 읽기부터 이득이라고 명시 · 쓰기와 읽기는 TTL 안에 있어야 함</td>
+              </tr>
+              <tr>
+                <th scope="row">최상위 추론 모델을 가장 낮은 가격으로 쓰고 싶다</th>
+                <td><strong>Gemini 4 Carbon</strong><br>표준 유료 등급</td>
+                <td><span class="price-main">$4.00 / $20.00<br><small>무료 등급 없음 · 암시적 캐싱 $0.20</small></span></td>
+                <td>복잡한 소프트웨어·수학·과학용 구글 최상위 추론 모델, 최대 1M 토큰 장문 생성, Batch API 50% 할인</td>
+                <td class="qa-trap">무료 등급 없음 · 암시적 캐싱만 지원(명시적 캐싱 불가) · 사고 토큰이 출력으로 과금 · Google 검색 그라운딩은 월 5,000건 무료 후 1,000건당 $14</td>
+              </tr>
+              <tr>
+                <th scope="row">무료 토큰으로 먼저 프로토타입을 만들고 싶다</th>
+                <td><strong>Gemini API 무료 등급</strong><br>무료 등급</td>
+                <td><span class="price-main">$0<br><small>대상 모델 무료 입력·출력</small></span></td>
+                <td>선택한 Gemini 모델의 무료 입력·출력 토큰과 Google AI Studio; Helium·Hydrogen·3.8 Flash·3.5 Flash-Lite 등 무료 등급 제공</td>
+                <td class="qa-trap">무료 등급 콘텐츠는 Google 제품 개선에 사용 · 컨텍스트 캐싱·Batch API 불가 · 최상위 모델(Carbon·Neon·3.1 Pro)은 무료 등급 미제공</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">읽는 법: 모든 수치는 USD 세전 정가, 100만 토큰(1M)당이며 별도 표기가 없으면 표준 종량제 등급입니다. 미공개 는 확인 시점에 공식 페이지에 수치가 없었다는 뜻입니다. 검증: 어떤 API도 직접 구매·실측하지 않았습니다. 링크: 모든 외부 링크는 공식 요금 페이지이며 제휴 링크가 아닙니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">한눈에 · 결론부터</p>
+        <p class="tldr-answer">
+<strong>2026-12-29 공식 API 요금 페이지 USD(100만 토큰당) 기준.</strong> OpenAI: gpt-6.3-astra 입력 $8·출력 $40(Short, 입력 272,000토큰 이하), 272K를 넘으면 모든 토큰에 Long $16/$60; gpt-6.2-sol $2/$10; gpt-6.1-terra $1/$5; gpt-6-luna $0.10/$0.50; Batch 50% 할인. Anthropic: Claude Fable 5.2 $8/$40, Opus 5.6 $4/$20, Sonnet 5.6 $2/$10, Haiku 5.5 $0.10/$0.50(100K까지, 초과 시 $0.50/$2.50); Batch 50% 할인; 캐시 쓰기 1.25배(5분)·2배(1시간). Google: Gemini 4 Carbon $4/$20, Neon $3/$15, Helium·Hydrogen $1.50/$7.50, 3.8 Flash $0.75/$3.75(2026-12-31까지, 이후 $1.50/$7.50); Batch 50% 할인; 사고 토큰은 출력으로 과금.
+        </p>
+        <ul class="tldr-points">
+          <li><strong>OpenAI</strong> — 272,000 입력 토큰에서 Short/Long 분기: 넘으면 그 요청의 입력·출력 토큰 전부가 Long 요율(gpt-6.3-astra $8/$40 → $16/$60). 프롬프트 캐싱: 캐시 입력 $0.40, 쓰기 30분 $10/12시간 $20. Batch 50% 할인(6.3-astra $4/$20). Fast 2배, Ultrafast 3배 프로모션(2027-03-01부터 6배), 리전 +10%, Private Inference +40%.</li>
+          <li><strong>Anthropic Claude</strong> — Fable 5.2 $8/$40, Opus 5.6 $4/$20, Sonnet 5.6 $2/$10, Haiku 5.5 $0.10/$0.50(100K 초과 프롬프트 $0.50/$2.50). Claude 4.6+는 1M 컨텍스트 전체 표준 요금(Haiku 5.5 예외). 캐시: 5분 쓰기 1.25배, 1시간 쓰기 2배, 읽기 0.025~0.1배(Fable 5.2·Opus 5.6 $0.20). Batch 50% 할인, Fast 모드 2배(Fable 5.2 $16/$80), 미국 데이터 레지던시 1.1배.</li>
+          <li><strong>Google Gemini</strong> — Gemini 4 Carbon $4/$20, Neon $3/$15, Helium·Hydrogen $1.50/$7.50, 3.8 Flash 2026-12-31까지 $0.75/$3.75 이후 $1.50/$7.50, 3.5 Flash-Lite $0.30/$2.50. 사고 토큰은 출력 요율로 과금. Gemini 4 캐싱은 암시적만 가능($0.20/$0.15/$0.075), 2027-01-12부터 캐시 쓰기 1.25배. Batch 50% 할인, 무료 등급은 있으나 콘텐츠가 제품 개선에 쓰임.</li>
+          <li><strong>가장 흔한 함정</strong> — 컨텍스트 한도는 초과분만이 아니라 요청 전체를 다시 매깁니다. OpenAI 272K 절벽은 입력을 두 배로, 출력을 $40→$60으로 올리고, Gemini 3.1 Pro Preview는 200K 초과 시 입력 $4·출력 $18, Claude Haiku 5.5는 100K 초과 프롬프트에서 $0.50/$2.50이 됩니다.</li>
+          <li><strong>숨은 배수</strong> — 캐시 쓰기(OpenAI 100만 토큰당 $10~$20, Anthropic 입력가의 1.25~2배, Gemini 시간당 저장료), Fast/Ultrafast(2~3배), 데이터 레지던시(+10% 또는 1.1배), Gemini 사고 토큰(출력 과금), Claude 새 토크나이저(같은 텍스트에 약 30% 더 많은 토큰).</li>
+          <li>어떤 API도 직접 구매·실측하지 않았습니다. 미공개 항목은 확인 시점에 공식 페이지에 없었습니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+        <article class="pick">
+          <span class="pick-tag tag--accent">최상위급 가성비</span>
+          <h3>Claude Sonnet 5.6</h3>
+          <p class="pick-price">$2 / $10 <small>100만 토큰당 · 1M 컨텍스트 표준 요금</small></p>
+          <p>Sonnet급 품질을 입력 $2·출력 $10에, 1M 토큰 컨텍스트 전체를 표준 요금으로, Batch는 $1/$5. 새 토크나이저(약 30% 토큰 증가)와 캐시 쓰기를 예산에 넣어야 합니다.</p>
+          <a class="pick-link" href="#claude">상세 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">대량 처리 최저가</span>
+          <h3>Gemini 3.8 Flash</h3>
+          <p class="pick-price">$0.75 / $3.75 <small>2026-12-31까지 · 2027-01-01부터 $1.50 / $7.50</small></p>
+          <p>무료 등급과 50% Batch 할인이 있는 저가 Flash 모델. 프로모션 가격은 2027년 1월 1일에 두 배가 되고 사고 토큰은 출력으로 계산됩니다.</p>
+          <a class="pick-link" href="#gemini">상세 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">OpenAI 최상위 추론</span>
+          <h3>OpenAI gpt-6.3-astra</h3>
+          <p class="pick-price">$8 / $40 <small>Short ≤272K · Long $16 / $60 · Batch $4 / $20</small></p>
+          <p>모든 요청이 입력 272,000토큰 이하라면 $8/$40인 OpenAI 플래그십. 캐시 읽기 $0.40, Batch 반값 — 다만 272K를 넘으면 전부 Long 요율로 갑니다.</p>
+          <a class="pick-link" href="#openai">상세 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 토큰당 실제 비용을 정가보다 높이는 것은 무엇인가요?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">토큰 청구서를 바꾸는 다섯 가지 배수</p>
+            <p>세 사업자 모두 모델마다 입력/출력 한 쌍만 적습니다. 청구서는 다른 몇 줄로 만들어집니다. 요청이 긴 컨텍스트 한도선 어디에 있는지, 캐시 읽기가 아니라 쓰기로 얼마나 잡히는지, Batch나 빠른 모드로 돌았는지, 모델이 사고 토큰을 얼마나 쓰는지입니다.</p>
+          <p class="quote">
+            ““Above 272,000 input tokens, Long rates apply to all input and output tokens in that request.” — OpenAI API 요금 페이지, 2026-12-29 확인”
+          </p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><strong>긴 컨텍스트 절벽은 전부를 다시 매깁니다.</strong> OpenAI: 요청이 272,000 입력 토큰(캐시 입력 포함)을 넘으면 그 요청의 입력·출력 토큰 전부가 Long 요율입니다. gpt-6.3-astra는 $8/$40에서 $16/$60으로 입력 100%, 출력 50% 오릅니다. Gemini 3.1 Pro Preview(≤200K $2/$12, >200K $4/$18)도 같은 방식입니다. Claude 4.6+ 모델(Haiku 5.5 제외)은 1M 컨텍스트를 표준 요금으로 유지하고, Haiku 5.5만 프롬프트 100,000토큰 초과 시 $0.50/$2.50을 받으며 캐시 읽기·쓰기도 이 계산에 들어갑니다.</span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><strong>캐시 쓰기는 일반 입력보다 비쌉니다.</strong> OpenAI는 30분 쓰기 1.25배, 12시간 쓰기 2.5배로 gpt-6.3-astra에서 입력 $8 대비 $10·$20입니다. Anthropic은 5분 쓰기 1.25배, 1시간 쓰기 2배이고 캐시 읽기는 0.025~0.1배(Fable 5.2 $0.20, Opus 5.6 $0.20, Sonnet 5.6 $0.10)입니다. Anthropic은 5분 캐시는 1회 읽기, 1시간 캐시는 2회 읽기부터 이득이라고 밝힙니다. Gemini 4 모델은 암시적 캐싱만 가능(Carbon $0.20, Neon $0.15, Helium·Hydrogen $0.075/100만 토큰)하고 명시적 캐시 제어가 없으며, 3.8 Flash는 100만 토큰당 시간당 저장료($0.50, 2027-01-01부터 $1.00)도 붙습니다.</span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><strong>빠른 모드는 가격을 두 배·세 배로 만듭니다.</strong> OpenAI Fast는 2배(gpt-6.3-astra $16/$80), gpt-6.2-astra·gpt-6.2-sol의 Ultrafast는 2027년 2월 28일까지 프로모션 3배이고 그 뒤 그 모델들은 6배가 됩니다. Anthropic Fast 모드(출력 초당 최대 2.5배)는 Fable 5.2·Opus 5.6에서 2배($16/$80, $8/$40)이며 Batch와 함께 쓸 수 없습니다.</span></li>
+            <li><span class="step" aria-hidden="true">4</span><span><strong>사고 토큰은 과금되는 출력입니다.</strong> Gemini는 출력 가격에 “사고 토큰 포함”이라고 적습니다. Carbon·Neon·Helium·Hydrogen·Flash 모두 모델이 생각하는 모든 토큰이 출력 요율로 청구됩니다. OpenAI와 Anthropic도 추론·확장 사고 토큰을 출력 요율로 받습니다. Gemini는 그라운딩 사용 시 “내부 도구 시스템 지시와 함수 선언까지 모든 토큰이 계산·과금된다”고 밝힙니다.</span></li>
+            <li><span class="step" aria-hidden="true">5</span><span><strong>작은 배수도 쌓입니다.</strong> OpenAI는 2026년 3월 5일 이후 출시 모델의 리전 처리(데이터 레지던시) +10%, FedRAMP +10%(gpt-6.3-astra는 둘 다 적용 시 합계 10%), Private Inference(알파) +40%를 붙입니다. Anthropic은 Claude 4.6+의 미국 전용 추론에 모든 토큰 항목 1.1배를 적용하고, 새 토크나이저(Claude 4.7+, Mythos Preview)가 같은 텍스트에 약 30% 더 많은 토큰을 만든다고 밝힙니다. 도구 요금도 위에 붙습니다. OpenAI 웹 검색은 1,000회당 $10에 검색 콘텐츠 토큰이 모델 요율로 추가, Google 검색 그라운딩은 Gemini 3 이상 전체 공용 월 5,000건 무료 후 1,000건당 $14(일일 상한 1,500건)입니다.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> LLM API 요금 비교표 — OpenAI·Anthropic Claude·Google Gemini 모델 한눈에</h2>
+      <p class="section-lead">2026-12-29 23:30 KST(2026-12-29 14:30 UTC)에 platform.openai.com/docs/pricing, platform.claude.com/docs/en/about-claude/pricing, ai.google.dev/gemini-api/docs/pricing에서 읽은 USD 세전 가격(100만 토큰당, 표준 종량제)입니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 밀면 10개 열이 모두 보입니다: 입력/출력 가격, 캐시 읽기·쓰기, 배치 가격, 긴 컨텍스트 규칙, 기타 배수, 사고 토큰, 무료 등급, 결제 전 함정·주의, 추천 대상.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>LLM API 토큰 요금 — 2026-12-29 23:30 KST(2026-12-29 14:30 UTC) 확인 · USD, 100만 토큰당, 표준 등급, 세전 · 공식 요금 페이지</caption>
+          <thead>
+            <tr>
+              <th scope="col">모델 · 사업자<br><span class="th-sub">순서: 저가 → 플래그십</span></th>
+              <th scope="col">입력 / 출력 (USD/100만)<br><span class="th-sub">표준 등급 · 세전</span></th>
+              <th scope="col">캐시 읽기 / 쓰기<br><span class="th-sub">100만 토큰당</span></th>
+              <th scope="col">배치 가격<br><span class="th-sub">정가의 50% 할인</span></th>
+              <th scope="col">긴 컨텍스트 규칙<br><span class="th-sub">임계값 · 적용 방식</span></th>
+              <th scope="col">기타 배수<br><span class="th-sub">Fast · 레지던시 · 도구</span></th>
+              <th scope="col">사고 / 추론 토큰<br><span class="th-sub">과금 방식</span></th>
+              <th scope="col">무료 등급<br><span class="th-sub">크레딧 · 데이터 사용</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">헤드라인에 안 보이는 것</span></th>
+              <th scope="col">추천 대상<br><span class="th-sub">누가 고르면 좋은가</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">OpenAI</span>
+                <span class="prod-name">gpt-6.3-astra — $8 / $40</span>
+              </th>
+              <td><span class="price-main">$8.00 / $40.00</span><span class="price-sub">Short ≤272K 입력 토큰 · Long: $16.00 / $60.00 · 100만 토큰당</span><span class="cta-cell"><a class="cta-sm" href="https://platform.openai.com/docs/pricing" data-tool="openai" data-placement="table" rel="noopener" target="_blank" aria-label="가격 확인 — OpenAI API 공식 요금 페이지">가격 확인</a></span></td>
+              <td>캐시 입력 $0.40 Short / $0.80 Long · 캐시 쓰기 30분 $10.00 / 12시간 $20.00(Short), $20.00 / $40.00(Long)</td>
+              <td>Batch $4.00 / $20.00(Short) · Long $8.00 / $30.00 · 백그라운드 요청 2시간 완료 창 30% 할인, 8시간 창 40% 할인</td>
+              <td>입력 272,000토큰(캐시 입력 포함)을 넘으면 Long 요율이 그 요청의 입력·출력 토큰 전부에 적용</td>
+              <td>Fast(2배) $16.00 / $80.00 · 리전 처리 +10% · FedRAMP +10%(둘 다 적용 시 합계 10%) · Private Inference(알파) +40%</td>
+              <td>추론 토큰은 출력으로 과금 · 오디오 입력 $8.00/100만 토큰(오디오 분당 입력 약 1,200토큰)</td>
+              <td>공개된 무료 API 크레딧 없음 · 사용 등급 적용</td>
+              <td class="trap-cell">272K 입력을 넘으면 입력 토큰 전부가 $16으로 두 배, 출력 $40→$60 · 12시간 캐시 쓰기 $20은 입력가의 2.5배 · Fast 모드는 전부 두 배</td>
+              <td>OpenAI에서의 최상위 추론·코딩·장기 에이전트 작업</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">OpenAI</span>
+                <span class="prod-name">gpt-6.2-sol — $2 / $10</span>
+              </th>
+              <td><span class="price-main">$2.00 / $10.00</span><span class="price-sub">Short ≤272K · Long: $4.00 / $15.00 · 100만 토큰당</span><span class="cta-cell"><a class="cta-sm" href="https://platform.openai.com/docs/pricing" data-tool="openai" data-placement="table" rel="noopener" target="_blank" aria-label="가격 확인 — OpenAI API 공식 요금 페이지">가격 확인</a></span></td>
+              <td>캐시 입력 $0.10 Short / $0.20 Long · 캐시 쓰기 30분 $2.50 / 12시간 $5.00(Short)</td>
+              <td>Batch $1.00 / $5.00(Short) · Long $2.00 / $7.50 · 백그라운드 요청 30~40% 할인</td>
+              <td>입력 272,000토큰을 넘으면 Long 요율이 그 요청의 입력·출력 토큰 전부에 적용</td>
+              <td>Fast(2배) $4.00 / $20.00 · Ultrafast $6.00 / $30.00(프로모션, 2027-03-01부터 6배) · 리전 +10%</td>
+              <td>추론 토큰은 출력으로 과금</td>
+              <td>공개된 무료 API 크레딧 없음</td>
+              <td class="trap-cell">Ultrafast 프로모션은 2027년 2월 28일 종료 후 6배가 됨 · Fast 2배 · 272K Long 절벽으로 입력 $2→$4</td>
+              <td>플래그십의 4분의 1 가격으로 쓰는 OpenAI 중간 등급</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">OpenAI</span>
+                <span class="prod-name">gpt-6.1-terra — $1 / $5</span>
+              </th>
+              <td><span class="price-main">$1.00 / $5.00</span><span class="price-sub">Short ≤272K · Long: $2.00 / $7.50 · 100만 토큰당</span><span class="cta-cell"><a class="cta-sm" href="https://platform.openai.com/docs/pricing" data-tool="openai" data-placement="table" rel="noopener" target="_blank" aria-label="가격 확인 — OpenAI API 공식 요금 페이지">가격 확인</a></span></td>
+              <td>캐시 입력 $0.05 Short / $0.10 Long · 캐시 쓰기 30분 $1.25 / 12시간 $2.50(Short)</td>
+              <td>Batch $0.50 / $2.50(Short) · Long $1.00 / $3.75 · 백그라운드 요청 30~40% 할인</td>
+              <td>입력 272,000토큰을 넘으면 Long 요율이 그 요청의 입력·출력 토큰 전부에 적용</td>
+              <td>Fast(2배) $2.00 / $10.00 · 리전 +10% · Private Inference +40%</td>
+              <td>추론 토큰은 출력으로 과금</td>
+              <td>공개된 무료 API 크레딧 없음</td>
+              <td class="trap-cell">$1/$5는 Short 컨텍스트 한정, Long은 요청 전체 $2/$7.50 · 12시간 캐시 쓰기 $2.50은 입력가의 2.5배</td>
+              <td>빠르고 싼 OpenAI 중간 등급 트래픽(채팅·추출·분류)</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">OpenAI</span>
+                <span class="prod-name">gpt-6-luna — $0.10 / $0.50</span>
+              </th>
+              <td><span class="price-main">$0.10 / $0.50</span><span class="price-sub">Short ≤272K · Long: $0.20 / $0.75 · 100만 토큰당</span><span class="cta-cell"><a class="cta-sm" href="https://platform.openai.com/docs/pricing" data-tool="openai" data-placement="table" rel="noopener" target="_blank" aria-label="가격 확인 — OpenAI API 공식 요금 페이지">가격 확인</a></span></td>
+              <td>캐시 입력 $0.01 Short / $0.02 Long · 캐시 쓰기 30분 $0.125 / 12시간 $0.25(Short)</td>
+              <td>Batch $0.05 / $0.25(Short) · Long $0.10 / $0.375 · 백그라운드 요청 30~40% 할인</td>
+              <td>입력 272,000토큰을 넘으면 Long 요율이 그 요청의 입력·출력 토큰 전부에 적용</td>
+              <td>Fast(2배) $0.20 / $1.00 · 리전 +10%</td>
+              <td>추론 토큰은 출력으로 과금</td>
+              <td>공개된 무료 API 크레딧 없음</td>
+              <td class="trap-cell">Long 요율로 $0.10 입력이 $0.20으로 두 배 · Fast는 다시 두 배 · $0.10 아래는 캐시 입력 $0.01뿐</td>
+              <td>대량 저가 OpenAI 작업</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">Claude</span>
+                <span class="prod-name">Fable 5.2 — $8 / $40</span>
+              </th>
+              <td><span class="price-main">$8.00 / $40.00</span><span class="price-sub">100만 토큰당 · 1M 컨텍스트 표준 요금</span><span class="cta-cell"><a class="cta-sm" href="https://platform.claude.com/docs/en/about-claude/pricing" data-tool="claude" data-placement="table" rel="noopener" target="_blank" aria-label="가격 확인 — Claude 공식 API 요금 페이지">가격 확인</a></span></td>
+              <td>캐시 적중 $0.20(0.025배) · 5분 쓰기 $10.00(1.25배) · 1시간 쓰기 $16.00(2배)</td>
+              <td>Batch $4.00 / $20.00(입력·출력 50% 할인)</td>
+              <td>Claude 4.6+ 모델(Haiku 5.5 제외)은 1M 토큰 컨텍스트 전체를 표준 요금으로 — 긴 컨텍스트 할증 없음</td>
+              <td>Fast 모드 $16.00 / $80.00(출력 초당 최대 2.5배, Batch 불가) · 미국 데이터 레지던시 1.1배 · 새 토크나이저 같은 텍스트에 약 30% 토큰 증가 · 서버 도구는 사용량별 과금</td>
+              <td>확장 사고는 출력 토큰으로 출력 요율에 과금</td>
+              <td>요금 페이지에 무료 API 크레딧 없음; Max 월 $100에 월 API 크레딧 $100, Ultra 월 $200에 $200 포함</td>
+              <td class="trap-cell">Claude 4.7+ 새 토크나이저가 같은 텍스트에 약 30% 더 많은 토큰 · 1시간 캐시 쓰기는 입력가 2배 · Fast 모드 2배이고 Batch와 조합 불가</td>
+              <td>Anthropic의 최상위 모델이 필요한 까다로운 추론·장기 에이전트 작업</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">6</span>
+                <span class="prod-brand">Claude</span>
+                <span class="prod-name">Opus 5.6 — $4 / $20</span>
+              </th>
+              <td><span class="price-main">$4.00 / $20.00</span><span class="price-sub">100만 토큰당 · 1M 컨텍스트 표준 요금</span><span class="cta-cell"><a class="cta-sm" href="https://platform.claude.com/docs/en/about-claude/pricing" data-tool="claude" data-placement="table" rel="noopener" target="_blank" aria-label="가격 확인 — Claude 공식 API 요금 페이지">가격 확인</a></span></td>
+              <td>캐시 적중 $0.20(0.05배) · 5분 쓰기 $5.00(1.25배) · 1시간 쓰기 $8.00(2배)</td>
+              <td>Batch $2.00 / $10.00</td>
+              <td>1M 토큰 컨텍스트 전체 표준 요금(Claude 4.6+)</td>
+              <td>Fast 모드 $8.00 / $40.00(2배) · 미국 데이터 레지던시 1.1배 · 새 토크나이저 약 30% 토큰 증가</td>
+              <td>확장 사고는 출력 토큰으로 과금</td>
+              <td>요금 페이지에 무료 API 크레딧 없음; 구독 API 크레딧은 위와 같음</td>
+              <td class="trap-cell">Fast 모드는 두 배 · 캐시 쓰기 1.25~2배 · 토크나이저 증가 약 30%로 단어당 실효 가격이 정가보다 높음</td>
+              <td>Fable 5.2는 과하고 긴 에이전틱 코딩·지식 작업을 하는 경우</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">7</span>
+                <span class="prod-brand">Claude</span>
+                <span class="prod-name">Sonnet 5.6 — $2 / $10</span>
+              </th>
+              <td><span class="price-main">$2.00 / $10.00</span><span class="price-sub">100만 토큰당 · 1M 컨텍스트 표준 요금</span><span class="cta-cell"><a class="cta-sm" href="https://platform.claude.com/docs/en/about-claude/pricing" data-tool="claude" data-placement="table" rel="noopener" target="_blank" aria-label="가격 확인 — Claude 공식 API 요금 페이지">가격 확인</a></span></td>
+              <td>캐시 적중 $0.10(0.05배) · 5분 쓰기 $2.50(1.25배) · 1시간 쓰기 $4.00(2배)</td>
+              <td>Batch $1.00 / $5.00</td>
+              <td>1M 토큰 컨텍스트 전체 표준 요금(Claude 4.6+)</td>
+              <td>미국 데이터 레지던시 1.1배 · 새 토크나이저 약 30% 토큰 증가 · Batch 할인이 캐시 배수와 중첩</td>
+              <td>확장 사고는 출력 토큰으로 과금</td>
+              <td>요금 페이지에 무료 API 크레딧 없음</td>
+              <td class="trap-cell">같은 새 토크나이저(약 30% 토큰 증가) · 1시간 캐시 쓰기 2배 · 긴 컨텍스트 할증이 있는 Claude 모델은 이 모델이 아니라 Haiku 5.5</td>
+              <td>1M 컨텍스트와 중간 가격으로 쓰는 일상 고품질 작업</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">8</span>
+                <span class="prod-brand">Gemini</span>
+                <span class="prod-name">Gemini 4 Carbon — $4 / $20</span>
+              </th>
+              <td><span class="price-main">$4.00 / $20.00</span><span class="price-sub">100만 토큰당 · 출력에 사고 토큰 포함</span><span class="cta-cell"><a class="cta-sm" href="https://ai.google.dev/gemini-api/docs/pricing" data-tool="gemini" data-placement="table" rel="noopener" target="_blank" aria-label="가격 확인 — Gemini API 공식 요금 페이지">가격 확인</a></span></td>
+              <td>컨텍스트 캐싱 $0.20 — 암시적 캐싱만(명시적 캐싱 미지원)</td>
+              <td>Batch API 50% 비용 절감(유료 등급 기능)</td>
+              <td>긴 컨텍스트 할증 없음 · 최대 1M 토큰 장문 생성</td>
+              <td>2027-01-12부터 캐시 쓰기 1.25배(옵트아웃 가능) · Google 검색 그라운딩 월 5,000건 공용 무료 후 1,000건당 $14(일일 상한 1,500건) · Google Maps 그라운딩 동일</td>
+              <td>사고 토큰은 출력 가격으로 과금 · 그라운딩 시 내부 도구 지시·함수 선언까지 계산</td>
+              <td>무료 등급 미제공</td>
+              <td class="trap-cell">무료 등급 없음 · 명시적 캐시 제어 불가 · 모든 사고 토큰이 출력으로 과금 · 2027년 1월 12일부터 캐시 쓰기 1.25배</td>
+              <td>복잡한 소프트웨어·수학·과학용 구글 최상위 추론 모델</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">9</span>
+                <span class="prod-brand">Gemini</span>
+                <span class="prod-name">Gemini 4 Neon — $3 / $15</span>
+              </th>
+              <td><span class="price-main">$3.00 / $15.00</span><span class="price-sub">100만 토큰당 · 출력에 사고 토큰 포함</span><span class="cta-cell"><a class="cta-sm" href="https://ai.google.dev/gemini-api/docs/pricing" data-tool="gemini" data-placement="table" rel="noopener" target="_blank" aria-label="가격 확인 — Gemini API 공식 요금 페이지">가격 확인</a></span></td>
+              <td>컨텍스트 캐싱 $0.15 — 암시적 캐싱만</td>
+              <td>Batch API 50% 비용 절감</td>
+              <td>긴 컨텍스트 할증 없음 · 통합 1M 토큰 컨텍스트 창</td>
+              <td>2027-01-12부터 캐시 쓰기 1.25배 · Google 검색 그라운딩 월 5,000건 공용 무료 후 1,000건당 $14</td>
+              <td>사고 토큰은 출력 가격으로 과금</td>
+              <td>무료 등급 미제공</td>
+              <td class="trap-cell">무료 등급 없음 · 출력에 사고 토큰 포함 · 암시적 캐싱만 · 검색 그라운딩은 Gemini 3 이상 전체가 공유</td>
+              <td>Carbon의 4분의 3 가격으로 쓰는 프런티어급 Gemini 작업</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Gemini</span>
+                <span class="prod-name">Gemini Helium / Hydrogen — $1.50 / $7.50</span>
+              </th>
+              <td><span class="price-main">$1.50 / $7.50</span><span class="price-sub">100만 토큰당 · 출력에 사고 토큰 포함</span><span class="cta-cell"><a class="cta-sm" href="https://ai.google.dev/gemini-api/docs/pricing" data-tool="gemini" data-placement="table" rel="noopener" target="_blank" aria-label="가격 확인 — Gemini API 공식 요금 페이지">가격 확인</a></span></td>
+              <td>컨텍스트 캐싱 $0.075 — 암시적 캐싱만</td>
+              <td>Batch API 50% 비용 절감</td>
+              <td>긴 컨텍스트 할증 없음 · 통합 1M 토큰 컨텍스트 창</td>
+              <td>2027-01-12부터 캐시 쓰기 1.25배 · Google 검색 그라운딩 월 5,000건 공용 무료 후 1,000건당 $14</td>
+              <td>사고 토큰은 출력 가격으로 과금</td>
+              <td>무료 등급 제공(무료, 단 콘텐츠가 Google 제품 개선에 사용됨)</td>
+              <td class="trap-cell">무료 등급 콘텐츠는 Google 제품 개선에 사용 · 낮은 가격은 사고 토큰이 출력으로 계산되기 때문 · 명시적 캐싱 불가</td>
+              <td>Flash급 가격에 프런티어급 Gemini 모델을 쓰는 대량 작업</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Gemini</span>
+                <span class="prod-name">Gemini 3.8 Flash — $0.75 / $3.75 (프로모션)</span>
+              </th>
+              <td><span class="price-main">$0.75 / $3.75</span><span class="price-sub">2026-12-31까지 · 2027-01-01부터 $1.50 / $7.50 · 100만 토큰당</span><span class="cta-cell"><a class="cta-sm" href="https://ai.google.dev/gemini-api/docs/pricing" data-tool="gemini" data-placement="table" rel="noopener" target="_blank" aria-label="가격 확인 — Gemini API 공식 요금 페이지">가격 확인</a></span></td>
+              <td>컨텍스트 캐싱 $0.075(2027-01-01부터 $0.15) + 저장료 100만 토큰당 시간당 $0.50(2027-01-01부터 $1.00)</td>
+              <td>Batch API 50% 비용 절감</td>
+              <td>이 모델에 별도 긴 컨텍스트 할증은 없음</td>
+              <td>2027-01-12부터 캐시 쓰기 1.25배 · Google 검색 그라운딩 월 5,000건 공용 무료 후 1,000건당 $14</td>
+              <td>사고 토큰은 출력 가격으로 과금</td>
+              <td>무료 등급 제공(콘텐츠가 Google 제품 개선에 사용됨)</td>
+              <td class="trap-cell">프로모션 가격이 2027년 1월 1일에 두 배 · 캐시 저장은 시간당 과금 · 무료 등급 데이터는 제품 개선에 사용 · 무료 등급은 컨텍스트 캐싱·Batch API 불가</td>
+              <td>Flash급 모델이면 충분한 대량 텍스트</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">참고: OpenAI 가격은 별도 표기가 없으면 Short 컨텍스트(입력 272,000토큰 이하, 캐시 입력 포함) 요율입니다. Anthropic 가격은 100만 토큰당이며 Claude Haiku 5.5($0.10/$0.50, 100K 초과 프롬프트 $0.50/$2.50)를 제외하고 1M 컨텍스트를 표준 요금으로 제공합니다. Gemini 출력 가격은 사고 토큰을 포함하며 3.8 Flash·3.6 Flash는 2027년 1월 1일에 두 배가 됩니다. Batch 할인은 세 사업자 모두 50%이고 OpenAI는 적격 백그라운드 요청(2시간 창 30%, 8시간 창 40%)도 할인합니다. 모든 가격은 USD 세전이며 “미공개”는 확인 시점에 공식 페이지에 수치가 없었다는 뜻입니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 요금제 상세 — 각 숫자는 어디서 나왔나</h2>
+      <p class="section-lead">2026-12-29 23:30 KST에 읽은 공식 API 요금 페이지에 적힌 모델 이름, 토큰 가격, 캐시 배수, 배치 요율, 긴 컨텍스트 규칙, 배수 그대로입니다.</p>
+
+      <div class="cards">
+        <article class="card" id="openai" aria-labelledby="card-openai-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">gpt-6.3-astra $8/$40 · gpt-6.2-sol $2/$10 · gpt-6.1-terra $1/$5 · gpt-6-luna $0.10/$0.50</span>
+          </div>
+          <h3 id="card-openai-title">OpenAI API — 272K Short/Long 절벽, 캐시 쓰기 과금, Fast·Ultrafast 배수</h3>
+          <p class="card-price">100만 토큰당 $0.10~$80 <small>gpt-6.3-astra $8/$40 Short · $16/$60 Long · Batch $4/$20</small><span class="coupon">공식 요금: platform.openai.com/docs/pricing · 100만 토큰당 · 세금 별도 · Short vs Long 규칙은 Long 요율이 있는 모델에 적용</span></p>
+          <dl class="specs">
+            <dt>플래그십 요율(표준)</dt><dd>gpt-6.3-astra: Short 입력 $8.00 / 출력 $40.00 · Long $16.00 / $60.00; 캐시 $0.40 / $0.80; 캐시 쓰기 30분 $10.00 / 12시간 $20.00(Short), $20.00 / $40.00(Long). gpt-6.2-sol: $2.00 / $10.00(Long $4.00 / $15.00). gpt-6.1-terra: $1.00 / $5.00(Long $2.00 / $7.50). gpt-6-luna: $0.10 / $0.50(Long $0.20 / $0.75).</dd>
+            <dt>긴 컨텍스트 규칙</dt><dd>Short는 입력 272,000토큰(캐시 입력 포함) 이하 요청에 적용. 272,000토큰을 넘으면 Long 요율이 그 요청의 입력·출력 토큰 전부에 적용. 예: gpt-6.3-astra 입력 $8→$16, 출력 $40→$60.</dd>
+            <dt>프롬프트 캐싱</dt><dd>캐시 입력은 Short 입력가의 10%(gpt-6.3-astra $0.40, sol $0.10, terra $0.05, luna $0.01). 캐시 쓰기는 별도 과금: 30분 쓰기 1.25배($10.00), 12시간 쓰기 2.5배($20.00). Long 컨텍스트의 캐시 입력·쓰기도 그만큼 두 배가 됩니다.</dd>
+            <dt>배치·백그라운드·속도</dt><dd>Batch API 50% 할인(gpt-6.3-astra Short $4.00/$20.00; Long $8.00/$30.00). 적격 백그라운드 요청은 2시간 완료 창 30% 할인, 8시간 창 40% 할인. Fast 모드 2배($16/$80). Ultrafast는 gpt-6.2-astra($24/$120)·gpt-6.2-sol($6/$30)에서 2027년 2월 28일까지 프로모션이고 이후 해당 모델은 표준의 6배가 됩니다.</dd>
+            <dt>배수</dt><dd>리전 처리(데이터 레지던시)는 2026년 3월 5일 이후 출시 모델에 +10%, FedRAMP +10%(gpt-6.3-astra는 둘 다 적용 시 합계 10%), Private Inference(알파) +40%. 특수 모델: gpt-6.2-cyber $40/$200, gpt-6-cyber $20/$100, gpt-6-rosalind $10/$50, chat-latest $5/$30, gpt-image-2.6-sunburst/flare 이미지 $8/$30(배치 $4/$15). 파인튜닝은 2026년 12월 15일부터 신규 접수 중단.</dd>
+            <dt>도구·오디오</dt><dd>웹 검색 1,000회당 $10에 검색 콘텐츠 토큰이 모델 요율로 추가(다른 모델의 프리뷰는 1,000회당 $25). 컨테이너 1GB $0.03, 4GB $0.12, 16GB $0.48, 64GB $1.92(컨테이너당 20분 세션). 파일 검색 저장 $0.10/GB-일(1GB 무료)+1,000회당 $2.50. 오디오: gpt-6.3-astra 오디오 입력 $8/100만 토큰(분당 약 1,200 입력 토큰); gpt-audio-1.5 오디오 $32/$64; gpt-realtime-2.1 오디오 $32/$64; gpt-live-1.2 $0.05/분.</dd>
+          </dl>
+          <p class="verdict"><strong>총평</strong> 구조가 명확하고 할인 종류(Batch·백그라운드 창·캐싱)가 가장 많지만, 272K 절벽이 요청 전체를 다시 매기고 캐시 쓰기가 입력가의 1.25~2.5배입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">OpenAI</span>
+                <a class="cta" href="https://platform.openai.com/docs/pricing" data-tool="openai" data-placement="card" rel="noopener" target="_blank" aria-label="OpenAI API 공식 요금 페이지 열기">가격 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="claude" aria-labelledby="card-claude-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Fable 5.2 $8/$40 · Opus 5.6 $4/$20 · Sonnet 5.6 $2/$10 · Haiku 5.5 $0.10/$0.50</span>
+          </div>
+          <h3 id="card-claude-title">Anthropic Claude API — 1M 컨텍스트 표준 요금, 캐시 적중 입력의 2.5~10%, Batch 50% 할인</h3>
+          <p class="card-price">100만 토큰당 $0.10~$80 <small>Sonnet 5.6 $2/$10 · Opus 5.6 $4/$20 · Fable 5.2 $8/$40 · Haiku 5.5 $0.10/$0.50(≤100K)</small><span class="coupon">공식 요금: platform.claude.com/docs/en/about-claude/pricing · 100만 토큰당 USD · 세금 별도</span></p>
+          <dl class="specs">
+            <dt>플래그십 요율</dt><dd>Claude Fable 5.2 입력 $8.00 / 출력 $40.00. Claude Opus 5.6 $4.00 / $20.00. Claude Sonnet 5.6 $2.00 / $10.00. Claude Haiku 5.5는 100,000토큰 이하 프롬프트 $0.10 / $0.50, 100,000토큰 초과 $0.50 / $2.50. 구형 모델은 Opus 4.1/4 $15/$75부터 Sonnet 4.6 $3/$15, Haiku 4.5 $1/$5까지.</dd>
+            <dt>프롬프트 캐싱</dt><dd>5분 캐시 쓰기 기본 입력가의 1.25배, 1시간 캐시 쓰기 2배, 캐시 읽기 0.025~0.1배. 모델별 적중가: Fable 5.2·Mythos 5.2 $0.20(0.025배); Fable 5.1·Mythos 5.1 $0.25; Opus 5.6·Opus 5.5 $0.20(0.05배); Sonnet 5.6·Sonnet 5.5 $0.10(0.05배); 그 외 0.1배. Anthropic은 5분 캐시는 1회 읽기, 1시간 캐시는 2회 읽기부터 이득이며 배수는 Batch·데이터 레지던시와 중첩된다고 밝힙니다.</dd>
+            <dt>배치 처리</dt><dd>Batch API는 입력·출력 모두 50% 할인: Fable 5.2 $4.00 / $20.00 · Opus 5.6 $2.00 / $10.00 · Sonnet 5.6 $1.00 / $5.00 · Haiku 5.5 $0.05 / $0.25(≤100K) 또는 $0.25 / $1.25(100K 초과).</dd>
+            <dt>긴 컨텍스트·토크나이저</dt><dd>Claude 4.6 이후 모델(Haiku 5.5 제외)은 1M 토큰 컨텍스트 전체를 표준 요금으로 제공합니다 — 900K 요청도 9K 요청과 토큰당 같은 가격입니다. Haiku 5.5는 프롬프트 길이로 가격이 갈려 100,000토큰(캐시 읽기·쓰기 포함) 초과 시 높은 요율을 받습니다. Claude 4.7 이후 모델과 Mythos Preview는 새 토크나이저로 같은 텍스트에 약 30% 더 많은 토큰을 만듭니다.</dd>
+            <dt>Fast 모드·레지던시</dt><dd>Fast 모드는 출력 초당 최대 2.5배를 프리미엄 가격에 제공: Fable 5.2·Mythos 5.2 $16 / $80; Opus 5.6·Opus 5.5 $8 / $40; Opus 5 $10 / $50. 200K 토큰 초과 요청을 포함한 전체 컨텍스트 창에 적용되고 Batch API와 함께 쓸 수 없습니다. Claude 4.6+의 미국 전용 추론(inference_geo “us”)은 모든 토큰 항목에 1.1배를 적용합니다.</dd>
+            <dt>구독·도구</dt><dd>사용량은 종량제이고 요금 페이지에는 무료 API 크레딧 지급이 없습니다. Max 월 $100에 Claude Platform API 크레딧 월 $100, Ultra 월 $200에 월 $200 포함. Team: 스탠더드 좌석 연 결제 월 $20(월 $25), 프리미엄 좌석 연 $100(월 $125), 풀링 API 크레딧 월 최대 $500; Enterprise 좌석당 월 $20 + API 요율 사용료, 최소 20석. 서버 도구는 사용량별 추가 요금(예: 검색 1회당).</dd>
+          </dl>
+          <p class="verdict"><strong>총평</strong> 1M 토큰을 표준 요금으로 주는 가장 후한 긴 컨텍스트 규칙과 가장 낮은 캐시 적중 배수(0.025배, Fable 5.2) — 다만 새 토크나이저가 조용히 약 30% 토큰을 더하고 1시간 캐시 쓰기는 입력가를 두 배로 합니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Claude</span>
+                <a class="cta" href="https://platform.claude.com/docs/en/about-claude/pricing" data-tool="claude" data-placement="card" rel="noopener" target="_blank" aria-label="Claude 공식 API 요금 페이지 열기">가격 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="gemini" aria-labelledby="card-gemini-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">4 Carbon $4/$20 · 4 Neon $3/$15 · Helium/Hydrogen $1.50/$7.50 · 3.8 Flash $0.75/$3.75</span>
+          </div>
+          <h3 id="card-gemini-title">Google Gemini API — 출력에 사고 토큰 포함, 암시적 캐싱만, 2027년 1월 1일 인상</h3>
+          <p class="card-price">100만 토큰당 $0.25~$20 <small>3.8 Flash $0.75/$3.75(12월 31일까지) · Carbon $4/$20 · Neon $3/$15</small><span class="coupon">공식 요금: ai.google.dev/gemini-api/docs/pricing · 100만 토큰당 USD · 세금 별도 · 일부 모델 무료 등급</span></p>
+          <dl class="specs">
+            <dt>Gemini 4 모델(유료)</dt><dd>Gemini 4 Carbon 입력 $4.00 / 출력 $20.00 · Gemini 4 Neon $3.00 / $15.00 · Gemini Helium $1.50 / $7.50 · Gemini 4 Hydrogen $1.50 / $7.50. 출력 가격에 사고 토큰 포함. Carbon·Neon은 무료 등급 미제공. 컨텍스트 캐싱은 암시적만 가능: Carbon $0.20, Neon $0.15, Helium·Hydrogen $0.075(명시적 캐싱 미지원).</dd>
+            <dt>Flash·Flash-Lite</dt><dd>Gemini 3.8 Flash·3.6 Flash: 2026년 12월 31일까지 $0.75 / $3.75, 2027년 1월 1일부터 $1.50 / $7.50; 캐싱 $0.075→$0.15에 저장료 100만 토큰당 시간당 $0.50→$1.00. Gemini 3.5 Flash-Lite $0.30 / $2.50(캐시 $0.03); Gemini 3.1 Flash-Lite $0.25 / $1.50(캐시 $0.025). Gemini 3.1 Pro Preview: 200K 토큰 이하 $2.00 / $12.00, 200K 초과 $4.00 / $18.00; 캐싱 $0.20 / $0.40에 저장료 $4.50; 무료 등급 미제공.</dd>
+            <dt>2027년 1월 12일 변경</dt><dd>2027년 1월 12일부터 Gemini 4 모델의 캐시 쓰기는 해당 서비스 등급 기본 입력가의 1.25배가 됩니다. 대신 프롬프트 캐싱은 기본 최소 5분 TTL로 95% 읽기 할인(0.05배)이 적용되어 더 예측 가능해집니다. 캐시 쓰기는 미리 옵트아웃할 수 있습니다.</dd>
+            <dt>배치·사고·도구</dt><dd>Batch API는 유료 등급에서 50% 비용 절감. 모델이 처리하는 모든 토큰(사고 토큰과 그라운딩 시 내부 도구 시스템 지시·함수 선언 포함)이 계산·과금됩니다. Google 검색 그라운딩: Gemini 3 이상 전체 공용 월 5,000건 무료 후 1,000건당 $14(일일 상한 1,500건); 고객 요청 1건이 여러 검색을 유발해 각각 과금될 수 있음. Google Maps 그라운딩: 월 5,000건 무료 후 1,000건당 $14.</dd>
+            <dt>무료 등급</dt><dd>대상 모델(Helium·Hydrogen·3.8 Flash·3.6 Flash·3.5 Flash-Lite·3.1 Flash-Lite·Gemini 3 Flash Preview 등) 무료, 일부 모델 제한 접근, Google AI Studio. 무료 등급 콘텐츠는 Google 제품 개선에 사용됩니다. 유료 등급은 높은 요율 한도, 컨텍스트 캐싱, Batch API, 최상위 모델을 추가하고 Enterprise는 프로비저닝 처리량과 볼륨 할인을 제공합니다.</dd>
+            <dt>기타 모델</dt><dd>Gemini 4 Live 텍스트 $0.75 / 오디오 $3.00 입력, 텍스트 $4.50 / 오디오 $12.00 출력; Gemini Transcribe 1 100만 토큰당 입력 $1.25 / 출력 $7.50(오디오 분당 약 $0.0032); Gemini 3 Pro Image 입력 $2.00 / 텍스트·사고 $12.00, 이미지 $120.00.</dd>
+          </dl>
+          <p class="verdict"><strong>총평</strong> 프런티어·Flash 모델 가격이 가장 낮고 무료 등급도 진짜 — 다만 3.8 Flash는 2027년 1월에 두 배, 사고 토큰은 출력, 캐싱은 암시적만 가능하고 저장료가 시간당 붙습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Gemini</span>
+                <a class="cta" href="https://ai.google.dev/gemini-api/docs/pricing" data-tool="gemini" data-placement="card" rel="noopener" target="_blank" aria-label="Gemini API 공식 요금 페이지 열기">가격 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 공식 요금 페이지가 알려 주지 않는 것</h2>
+      <p class="section-lead">아래 수치는 확인 시점에 공식 API 요금 페이지에 없었습니다. 추정하지 않았습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">공식 페이지 미공개 항목 (2026-12-29 23:30 KST)</p>
+          <ul class="plain">
+              <li><strong>OpenAI 무료 API 크레딧</strong> — 요금 페이지에 API용 무료 크레딧 지급이 없고 사용 등급은 지출 기준입니다.</li>
+              <li><strong>OpenAI gpt-6.2-astra 표준 요율</strong> — Ultrafast($24/$120)와 헬스케어 구성에는 나오지만 플래그십 표에 Standard Short/Long 행이 없습니다.</li>
+              <li><strong>Anthropic 검색 도구 1회 가격</strong> — 요금 페이지는 서버 도구가 사용량별 추가 요금(예: 검색 1회당)이라고만 하고 금액은 적지 않습니다.</li>
+              <li><strong>Gemini 모델별 Batch 가격</strong> — 페이지는 Batch 50% 절감이라고만 하고 Gemini 4 모델의 개별 Batch 열은 없습니다.</li>
+              <li><strong>Gemini 4 모델의 Flex·Priority 등급</strong> — 일부 구형 모델에는 언급(예: Gemini 2.5 Flash Image Priority)되지만 Gemini 4 패밀리에는 없습니다.</li>
+              <li><strong>Anthropic Fast 모드 제공 플랫폼 목록</strong> — 다섯 모델 가격은 나오지만 어느 플랫폼에서 Fast 모드를 쓰는지는 요금 페이지에 없습니다.</li>
+          </ul>
+          <p>미공개 는 2026-12-29 확인 시점에 공식 요금 페이지에 해당 수치가 없었다는 뜻입니다. 이를 재 보려고 API를 구매·실측하지 않았습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 확인한 것과 확인하지 못한 것</h2>
+      <p class="section-lead">이 페이지의 모든 수치는 2026-12-29 23:30 KST(14:30 UTC)에 공식 API 요금 페이지에서 USD로 읽은 것입니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인한 것 · 확인하지 못한 것 · 2026-12-29 23:30 KST(2026-12-29 14:30 UTC) 확인</p>
+        <p class="tldr-answer">
+<strong>확인함:</strong> OpenAI·Anthropic·Google 공식 페이지에 표시된 모델 이름, 100만 토큰당 입력·출력 가격, Short/Long 임계값, 프롬프트 캐싱 읽기·쓰기 가격, Batch 할인, Fast·Ultrafast 배수, 데이터 레지던시·프라이버시 프리미엄, 사고 토큰 규칙, 도구·오디오 요율, 무료 등급 조건.
+        </p>
+        <ul class="tldr-points">
+          <li>OpenAI: API 요금 페이지 — 플래그십 Standard/Fast/Ultrafast/Batch 표(캐시 입력·30분/12시간 캐시 쓰기), Short vs Long 272K 규칙, 백그라운드 완료 창, 리전·FedRAMP·Private Inference 프리미엄, 도구(웹 검색·컨테이너·파일 검색), 오디오·이미지 모델, 파인튜닝 공지(2026-12-29).</li>
+          <li>Anthropic: Claude Platform 요금 문서 — 모델 표(Fable 5.2·Opus 5.6·Sonnet 5.6·Haiku 5.5와 구형 모델), 프롬프트 캐싱 배수, Batch 표, 긴 컨텍스트 규칙, 데이터 레지던시 1.1배, Fast 모드 표, 토크나이저 주석, 도구 사용 요금; claude.com/pricing의 Max·Ultra API 크레딧과 Team·Enterprise 좌석(2026-12-29).</li>
+          <li>Google: Gemini Developer API 요금 페이지 — Gemini 4 Carbon·Neon·Helium·Hydrogen, 3.8 Flash·3.6 Flash·Flash-Lite·3.1 Pro Preview 요율, 컨텍스트 캐싱·저장 가격, 2027년 1월 12일 캐시 쓰기 변경, Google 검색·Maps 그라운딩 가격, 무료·유료 등급 기능, Batch 50%(2026-12-29).</li>
+          <li><strong>확인 못 함:</strong> OpenAI 무료 API 크레딧과 gpt-6.2-astra 표준 행, Anthropic 검색 도구 1회 가격과 Fast 모드 제공 목록, Gemini 4 모델의 개별 Batch·Flex·Priority 가격 — 모두 미공개이며 어떤 API도 구매·실측하지 않았습니다.</li>
+          <li>게시된 그대로 남긴 임계값 차이: OpenAI Long 규칙은 272,000 입력 토큰 초과 시 요청 전체를 다시 매기고, Gemini 3.1 Pro Preview는 ≤200K/>200K 열을 따로 두며, Claude는 Haiku 5.5만 프롬프트 길이로 가격이 갈립니다 — 세 사업자의 긴 컨텍스트 가격 방식이 다릅니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> LLM API 선택 전 체크리스트</h2>
+      <p class="section-lead">헤드라인 입력/출력 가격보다 청구서를 더 많이 바꾸는 다섯 가지 확인.</p>
+      <ol class="steps">
+        <li><strong>실제 프롬프트 길이로 긴 컨텍스트 임계값 확인.</strong> OpenAI는 272,000 입력 토큰(캐시 입력 포함) 초과 시 요청 전체가 Long(gpt-6.3-astra $8/$40 → $16/$60). Gemini 3.1 Pro Preview는 200K($2/$12 → $4/$18). Claude는 Haiku 5.5만 100K 임계값이고 4.6+는 1M까지 표준 요금.</li>
+        <li><strong>사고 토큰을 출력으로 계산.</strong> Gemini는 출력 가격에 사고 토큰이 포함되고 그라운딩 시 내부 도구 지시까지 계산된다고 명시; OpenAI·Anthropic도 추론·확장 사고 토큰을 출력으로 받습니다.</li>
+        <li><strong>캐시 계산하기.</strong> OpenAI 캐시 쓰기 1.25배(30분)·2.5배(12시간); Anthropic 쓰기 1.25배(5분)·2배(1시간), 읽기 0.025~0.1배; Gemini 4는 암시적만 가능하고 3.8 Flash는 시간당 저장료($0.50/100만 토큰/시간)도 붙습니다.</li>
+        <li><strong>Batch는 지연을 감수할 때만.</strong> 세 사업자 모두 Batch 50% 할인, OpenAI는 적격 백그라운드 요청 30~40% 추가 할인; Anthropic Fast 모드와 OpenAI Fast/Ultrafast(2~3배, 2027년 3월 1일부터 6배)는 더 비싸고 Batch와 조합되지 않습니다.</li>
+        <li><strong>무료 등급과 레지던시 확인.</strong> 무료 등급은 Gemini만 있고(콘텐츠가 Google 제품 개선에 사용, 캐싱·Batch 불가). OpenAI 리전 처리 +10%·FedRAMP +10%·Private Inference +40%; Anthropic 미국 전용 추론 1.1배.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> LLM API 토큰 요금 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답변을 그대로 인용할 수 있도록 작성했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>OpenAI gpt-6.3-astra는 100만 토큰당 얼마인가요?</span></h3>
+          <p>gpt-6.3-astra는 입력 272,000토큰 이하 요청(Short)에서 표준 등급 입력 100만 토큰당 $8.00, 출력 $40.00입니다. 272,000 입력 토큰을 넘으면 Long 요율이 그 요청의 입력·출력 토큰 전부에 적용되어 입력 $16.00, 출력 $60.00이 됩니다. 캐시 입력은 $0.40, Batch는 $4.00 / $20.00입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>OpenAI의 272,000토큰 임계값을 넘으면 어떻게 되나요?</span></h3>
+          <p>OpenAI는 입력 272,000토큰(캐시 입력 포함)을 넘으면 Long 요율이 그 요청의 입력·출력 토큰 전부에 적용된다고 밝힙니다. 초과분만이 아닙니다. gpt-6.3-astra는 입력이 $8에서 $16으로 두 배, 출력이 $40에서 $60으로 오르고 gpt-6.2-sol은 $2/$10에서 $4/$15로 옮겨 갑니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Claude API 토큰 가격은 얼마인가요?</span></h3>
+          <p>Claude Fable 5.2는 입력 100만 토큰당 $8, 출력 $40입니다. Opus 5.6은 $4 / $20, Sonnet 5.6은 $2 / $10, Haiku 5.5는 100,000토큰 이하 프롬프트에서 $0.10 / $0.50이고 100,000토큰 초과 시 $0.50 / $2.50입니다. Haiku 5.5를 제외한 Claude 4.6+ 모델은 1M 토큰 컨텍스트 전체를 표준 요금으로 제공하며 Batch는 50% 할인, 미국 전용 추론은 1.1배입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Anthropic 프롬프트 캐싱은 가격을 어떻게 바꾸나요?</span></h3>
+          <p>Anthropic은 5분 캐시 쓰기에 기본 입력가의 1.25배, 1시간 캐시 쓰기에 2배를 받습니다. 캐시 읽기는 입력가의 0.025~0.1배로 Fable 5.2·Opus 5.6은 100만 토큰당 $0.20, Sonnet 5.6은 $0.10입니다. Anthropic은 5분 캐시는 1회 읽기부터, 1시간 캐시는 2회 읽기부터 비용이 절약된다고 하며 할인은 Batch·데이터 레지던시와 중첩됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Google Gemini API는 얼마인가요?</span></h3>
+          <p>Gemini 4 Carbon은 입력 100만 토큰당 $4, 출력 $20입니다. Gemini 4 Neon은 $3 / $15, Gemini Helium과 Gemini 4 Hydrogen은 $1.50 / $7.50, Gemini 3.8 Flash와 3.6 Flash는 2026년 12월 31일까지 $0.75 / $3.75이고 2027년 1월 1일부터 $1.50 / $7.50입니다. Gemini 3.5 Flash-Lite는 $0.30 / $2.50입니다. 출력 가격에 사고 토큰이 포함되고 Batch는 50% 할인이며 Carbon·Neon은 무료 등급이 없습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Gemini API 무료 등급은 정말 공짜인가요?</span></h3>
+          <p>Gemini 무료 등급은 대상 모델의 무료 입력·출력 토큰, 일부 모델 제한 접근, Google AI Studio를 제공하지만 무료 등급에서 쓴 콘텐츠는 Google 제품 개선에 사용되며 컨텍스트 캐싱, Batch API, 최상위 모델은 제공하지 않습니다. Carbon·Neon·3.1 Pro Preview는 무료 등급이 없고 유료 등급은 더 높은 한도와 콘텐츠가 제품 개선에 쓰이지 않는다는 조건을 제공합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>세 사업자의 프롬프트 캐싱과 Batch 할인은 어떻게 다른가요?</span></h3>
+          <p>캐시 읽기: OpenAI 캐시 입력은 Short 입력가의 10%(gpt-6.3-astra $0.40), Anthropic 적중은 0.025~0.1배(Fable 5.2 $0.20), Gemini 4 암시적 캐시는 Carbon $0.20입니다. 캐시 쓰기: OpenAI 1.25배(30분)·2.5배(12시간); Anthropic 1.25배(5분)·2배(1시간); Gemini 4는 암시적만 가능하고 2027년 1월 12일부터 쓰기 1.25배가 예정돼 있습니다. Batch는 세 사업자 모두 입력·출력 50% 할인이고 OpenAI는 적격 백그라운드 요청을 30~40% 더 할인합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>긴 컨텍스트는 어디가 가장 싼가요?</span></h3>
+          <p>Haiku 5.5를 제외한 Claude 4.6+ 모델은 1M 토큰 컨텍스트 전체를 표준 요금으로 제공합니다 — Sonnet 5.6 $2 / $10, Opus 5.6 $4 / $20. OpenAI는 272,000 입력 토큰을 넘으면 요청 전체가 Long 요율(gpt-6.3-astra $16 / $60)이고, Gemini 3.1 Pro Preview는 200K 초과 시 입력이 $2에서 $4로 두 배, 출력이 $12에서 $18로 오릅니다. Gemini 4 모델은 별도 긴 컨텍스트 할증이 없습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처 — 2026-12-29 확인한 공식 API 요금 페이지</h2>
+      <p class="section-lead">모든 수치는 아래 페이지를 2026-12-29 23:30 KST(14:30 UTC)에 읽은 것입니다. 가격·조건은 확인 시점의 페이지 표시 그대로입니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>OpenAI — API pricing (platform.openai.com/docs/pricing)</span></h3>
+          <p>gpt-6.3-astra·gpt-6.2-sol·gpt-6.1-terra·gpt-6-luna의 Standard·Fast·Ultrafast·Batch 표(입력·출력·캐시 입력·30분/12시간 캐시 쓰기·Short/Long), Short vs Long 272,000토큰 규칙, 백그라운드 완료 창, 리전·FedRAMP·Private Inference 프리미엄, 도구(웹 검색·컨테이너·파일 검색), 이미지·오디오 모델, 파인튜닝 중단 공지. 2026-12-29 열람.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Anthropic — Claude Platform pricing (platform.claude.com/docs/en/about-claude/pricing) 및 claude.com/pricing</span></h3>
+          <p>모델 요금 표(Fable 5.2·Opus 5.6·Sonnet 5.6·Haiku 5.5와 구형 모델), 프롬프트 캐싱 배수·모델별 적중가, Batch 표, 긴 컨텍스트 규칙, 데이터 레지던시 1.1배, Fast 모드 표, 토크나이저 주석(약 30% 토큰 증가), 도구 사용 요금; 구독: Max 월 $100에 API 크레딧 $100, Ultra 월 $200에 $200, Team 좌석 $20~$125, Enterprise 좌석당 $20 + 사용량. 2026-12-29 열람.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Google — Gemini Developer API pricing (ai.google.dev/gemini-api/docs/pricing)</span></h3>
+          <p>Gemini 4 Carbon·Neon·Helium·Hydrogen, 3.8 Flash·3.6 Flash·3.5 Flash-Lite·3.1 Flash-Lite·3.1 Pro Preview 요율; 컨텍스트 캐싱·저장 가격; 2027년 1월 12일 캐시 쓰기 1.25배 변경; Google 검색·Maps 그라운딩 가격(월 5,000건 무료, 1,000건당 $14, 일일 상한 1,500건); 무료·유료 등급 기능; Batch API 50%. 2026-12-29 열람.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 각 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+토큰 가격, 긴 컨텍스트 임계값, 프롬프트 캐싱 요율, 배치 할인, 속도 배수, 도구 요금은 <time datetime="2026-12-29">2026-12-29</time> 23:30 KST(14:30 UTC) OpenAI·Anthropic·Google의 공식 API 요금 페이지에 표시된 USD(100만 토큰당) 세전 값이며 언제든 바뀔 수 있습니다. Gemini 3.8·3.6 Flash 가격은 2027년 1월 1일에 두 배가 되고 OpenAI Ultrafast 프로모션은 2027년 2월 28일에 끝난다고 공식 페이지에 적혀 있습니다. “미공개” 항목은 확인 시점에 공식 페이지에 없었으며, 어떤 API도 직접 구매·실측하지 않았습니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="about.html">소개</a> · <a href="methodology.html">조사 방법</a> · <a href="terms.html">이용약관</a> · <a href="media-kit.html">미디어 키트</a> · <a href="./">전체 비교 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Travelpayouts Drive (site ownership verification) -->
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://emrld.ltd/NjIzOTU3.js?t=623957'; document.head.appendChild(script); })(); </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Vector Database Pricing 2026: Pinecone vs Qdrant vs Weaviate — Storage, Read/Write Units, Serverless Idle & Minimum Costs</title>
+  <meta name="description" content="Checked 2026-12-30 00:30 KST (15:30 UTC) in USD: Pinecone Starter free (2 GB, 2M write / 1M read units a month), Builder $20/mo flat (10 GB, 5M write / 2M read), Standard $50/mo minimum ($0.33/GB storage, write $4–$4.50 per million, read $16–$18 per million), Enterprise $500/mo minimum. Qdrant free tier 0.5 vCPU/1 GB RAM/4 GB disk; paid clusters billed hourly — 100k vectors x 1,536 dims = $0.03982/hr (~$29.15/mo), 1M = $0.15672/hr (~$114.72/mo). Weaviate Cloud Free 100,000 objects, Flex from $45/mo, Premium quote.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/ai-vector-database-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/ai-vector-database-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/ai-vector-database-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/ai-vector-database-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/ai-vector-database-pricing.html">
+  <meta property="og:title" content="Vector DB Pricing 2026: Pinecone vs Qdrant vs Weaviate">
+  <meta property="og:description" content="Pinecone Starter free, Builder $20/mo, Standard $50 min ($0.33/GB, write $4–$4.50/M, read $16–$18/M). Qdrant free 1 GB RAM; 1M x 1,536 vectors ~$114.72/mo. Weaviate Free 100k objects, Flex from $45/mo. Checked 2026-12-30.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/ai-vector-database-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI vector database pricing compared 2026 — Pinecone, Qdrant and Weaviate storage, read and write units, idle and minimum costs, checked 2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vector DB Pricing 2026: Pinecone vs Qdrant vs Weaviate">
+  <meta name="twitter:description" content="Pinecone free 2 GB, Builder $20/mo, Standard $50/mo min · Qdrant free 1 GB RAM, 1M×1,536 vectors ~$114.72/mo · Weaviate free 100k objects, Flex from $45/mo. Checked 2026-12-30, USD.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/ai-vector-database-pricing.png">
+
+  <!-- Schema.org: ItemList (flattened ListItem list) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "AI Vector Database Pricing 2026: Pinecone vs Qdrant vs Weaviate — Storage, Read/Write Units, Serverless Idle & Minimum Costs",
+  "url": "https://a2alabs.dev/en/ai-vector-database-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2026-12-30 00:30 KST (15:30 UTC) in USD: Pinecone Starter free (2 GB, 2M write / 1M read units a month), Builder $20/mo flat (10 GB, 5M write / 2M read), Standard $50/mo minimum ($0.33/GB storage, write $4–$4.50 per million, read $16–$18 per million), Enterprise $500/mo minimum. Qdrant free tier 0.5 vCPU/1 GB RAM/4 GB disk; paid clusters billed hourly — 100k vectors x 1,536 dims = $0.03982/hr (~$29.15/mo), 1M = $0.15672/hr (~$114.72/mo). Weaviate Cloud Free 100,000 objects, Flex from $45/mo, Premium quote.",
+  "numberOfItems": 4,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Pinecone — Starter free (2 GB, 2M write / 1M read units a month); Builder $20/month flat (10 GB, 5M write / 2M read); Standard $50/month minimum ($0.33/GB storage, write $4–$4.50 per million, read $16–$18 per million); Enterprise $500/month minimum",
+      "description": "pinecone.io/pricing read 2026-12-30 (updated December 2026): reads cost 1 read unit per GB of namespace searched (min 0.25 per query); writes cost 1 write unit per KB of request (min 5 per upsert); egress 1 read unit per GB returned. Starter limits: 5 indexes, 100 namespaces, 1 project, 2 users, AWS us-east-1 only. Builder: 10 indexes, 1,000 namespaces, 5 projects, 5 users. Standard: unlimited storage, 20 indexes, 100,000 namespaces, 20 projects, unlimited users, HIPAA add-on $190/month. Enterprise: 200 indexes, 1M namespaces, 100 projects, 99.95% uptime, BYOC.",
+      "url": "https://www.pinecone.io/pricing/",
+      "sameAs": [
+        "https://docs.pinecone.io"
+      ]
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Qdrant — Free Tier 0.5 vCPU / 1 GB RAM / 4 GB disk; paid clusters billed hourly by resource: 100,000 vectors x 1,536 dims $0.03982/hr (~$29.15/mo), 1,000,000 vectors x 1,536 dims $0.15672/hr (~$114.72/mo) in AWS eu-west-1 without quantization",
+      "description": "qdrant.tech/pricing and cloud.qdrant.io/calculator read 2026-12-30: pricing is based on resource usage; the Free Tier includes 1 GB RAM and 4 GB disk storage; upgrading gives a dedicated cluster. Calculator settings: AWS, eu-west-1, no quantization, 1 replica, storage RAM cache 35%. Qdrant Serverless is listed as a waitlist with no published price.",
+      "url": "https://qdrant.tech/pricing/",
+      "sameAs": [
+        "https://cloud.qdrant.io/calculator"
+      ]
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Weaviate — Cloud Free (100,000 objects, 1 GB memory, 10 GB disk, 1 collection, no backups); Flex from $45/month (vector dims from $0.00465 per 1M, storage from $0.12/GiB); Premium quote (from $0.003875 per 1M dims shared); Self-managed Community Edition free",
+      "description": "weaviate.io/pricing read 2026-12-30: Free includes 1 database per user, 100,000 objects, 1 GB memory, 10 GB disk, 1 collection, up to 3 tenants, Embeddings 2,000 requests/day, Query Agent 1,000 requests/month, AWS only in 2 regions, no backups. Flex calculator: 100,000 objects x 1,536 dims = $45/month (minimum); 10,000,000 objects x 1,536 dims = $2,550/month. Self-managed: Community Edition free and unlimited, Enterprise is object-based pricing by quote.",
+      "url": "https://weaviate.io/pricing",
+      "sameAs": [
+        "https://weaviate.io/pricing#self-managed"
+      ]
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Weaviate Self-managed — Community Edition free (BSD-3, no limits), Enterprise Edition object-based pricing by quote with a 30-day trial, Platform custom",
+      "description": "weaviate.io/pricing#self-managed read 2026-12-30: the open-source Community Edition has no licence fee and no limits; the Enterprise Edition requires a quote for object-based pricing and offers a 30-day trial; the Platform is custom.",
+      "url": "https://weaviate.io/pricing#self-managed",
+      "sameAs": [
+        "https://weaviate.io/pricing"
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- Schema.org: FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/ai-vector-database-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Pinecone cost in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pinecone Starter is free with up to 2 GB storage, 2M write units and 1M read units a month. Builder is a flat $20/month for 10 GB storage, 5M write units and 2M read units. Standard has a $50/month minimum usage and then charges storage $0.33/GB/month, write units $4–$4.50 per million and read units $16–$18 per million, with egress $0.10/GB after 100 GB. Enterprise has a $500/month minimum usage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do Pinecone read and write units work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A query or full-text search costs 1 read unit per GB of the namespace searched, with a minimum of 0.25 read units per query. An upsert costs 1 write unit per KB of the request, with a minimum of 5 write units per request; replacing an existing record also counts the record's size. Egress costs 1 read unit per GB returned."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the limits of Pinecone's free Starter plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Starter includes up to 2 GB storage, 2M write units and 1M read units a month, 1 GB egress a month, up to 5 indexes, 100 namespaces per index, 1 project and 2 users, AWS us-east-1 only, and community support. Assistant includes 1 GB storage, 500k input tokens and 300k output tokens a month, 500 rerank requests and 5M integrated-embedding tokens (a promotion doubles this to 10M through 31 December 2026)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Qdrant Cloud cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Qdrant's Free Tier is one cluster with 0.5 vCPU, 1 GB RAM and 4 GB disk. Paid Standard clusters are billed hourly on their resources. In Qdrant's calculator on 2026-12-30 (AWS eu-west-1, no quantization), 100,000 vectors of 1,536 dimensions cost $0.03982/hour (about $29.15/month) and 1,000,000 vectors cost $0.15672/hour (about $114.72/month). Qdrant's pricing page itself prints no dollar rates; Qdrant Serverless is on a waitlist."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Qdrant charge per query or per read and write unit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Qdrant Cloud bills for the cluster's resources (vCPU, RAM, disk) per hour, so there is no per-query or per-read/write-unit meter. That also means an idle paid cluster costs the same as a busy one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Weaviate Cloud cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Weaviate Cloud Free is $0 forever with 100,000 objects, 1 GB memory, 10 GB disk, 1 collection, up to 3 tenants, embeddings 2,000 requests a day, Query Agent 1,000 requests a month, no backups and AWS only in 2 regions. Flex starts at $45/month with vector dimensions from $0.00465 per 1 million, storage from $0.12/GiB and backup from $0.03036/GiB. Premium is a quote from $0.003875 per 1M dims (shared) or $0.002718 (dedicated)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What did Weaviate's calculator show for 100,000 and 10,000,000 objects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 1,536 dimensions per object: 100,000 objects showed $45/month, which is the Flex minimum; 10,000,000 objects showed $2,550/month on the performance-optimized profile (checked 2026-12-30 00:30 KST)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run a vector database for free without a cloud tier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Qdrant's open-source edition and Weaviate's Community Edition (BSD-3) are free to self-host with no licence fee — Weaviate says the Community Edition has no limits and the Enterprise Edition is quote-only. Your only cost is the server you run it on."
+      }
+    }
+  ]
+}
+  </script>
+  <!-- Schema.org: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI Vector Database Pricing: Pinecone vs Qdrant vs Weaviate",
+      "item": "https://a2alabs.dev/en/ai-vector-database-pricing.html"
+    }
+  ]
+}
+  </script>
+  <!-- Schema.org: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI Vector Database Pricing 2026: Pinecone vs Qdrant vs Weaviate — Storage, Read/Write Units, Serverless Idle & Minimum Costs",
+  "description": "Checked 2026-12-30 00:30 KST (15:30 UTC) in USD: Pinecone Starter free (2 GB, 2M write / 1M read units a month), Builder $20/mo flat (10 GB, 5M write / 2M read), Standard $50/mo minimum ($0.33/GB storage, write $4–$4.50 per million, read $16–$18 per million), Enterprise $500/mo minimum. Qdrant free tier 0.5 vCPU/1 GB RAM/4 GB disk; paid clusters billed hourly — 100k vectors x 1,536 dims = $0.03982/hr (~$29.15/mo), 1M = $0.15672/hr (~$114.72/mo). Weaviate Cloud Free 100,000 objects, Flex from $45/mo, Premium quote.",
+  "url": "https://a2alabs.dev/en/ai-vector-database-pricing.html",
+  "image": "https://a2alabs.dev/en/og/ai-vector-database-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+
+<style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+  <style>
+    /* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+
+  </style>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <!-- Google tag (gtag.js) — Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2026-12-30 00:30 KST · USD</li>
+      <li>AI vector databases · Pinecone · Qdrant · Weaviate</li>
+      <li>Pinecone · Qdrant · Weaviate</li>
+    </ul>
+    <h1>
+      AI Vector Database Pricing Compared 2026: Pinecone vs Qdrant vs Weaviate
+      <span class="h1-sub">Storage per GB, the read and write units that only one of them bills, and what an idle cluster really costs</span>
+    </h1>
+    <p class="lede">
+<p>Running RAG on a vector database? We opened the official pricing pages, calculators and FAQ of <strong>Pinecone, Qdrant and Weaviate</strong> in a browser session on 2026-12-30 and read the free tiers, paid tiers, billing units, minimums and tier limits.</p>
+      <p>The headline: <strong>Pinecone Starter</strong> is free with up to 2 GB of storage, 2 million write units and 1 million read units a month, and its new <strong>Builder</strong> plan is a flat $20/month for 10 GB, 5 million write units and 2 million read units. <strong>Standard</strong> has a $50/month minimum usage and then bills storage at $0.33/GB/month, write units at $4–$4.50 per million and read units at $16–$18 per million; <strong>Enterprise</strong> starts at $500/month. <strong>Qdrant</strong> gives a free cluster (0.5 vCPU, 1 GB RAM, 4 GB disk) and bills paid clusters by the hour for their resources — in its calculator, 100,000 vectors of 1,536 dimensions came to $0.03982/hour (about $29.15/month) and 1 million vectors to $0.15672/hour (about $114.72/month). <strong>Weaviate Cloud Free</strong> holds 100,000 objects, 1 GB memory and 10 GB disk; <strong>Flex</strong> starts at $45/month; the self-managed Community Edition is free and unlimited on your own servers.</p>
+    </p>
+    <ul class="meta-row" aria-label="Basis">
+      <li><strong>Checked</strong><time datetime="2026-12-30T00:30+09:00">2026-12-30 00:30 KST</time> (2026-12-29 15:30 UTC)</li>
+      <li><strong>Basis</strong>1 project · free tier + cheapest paid tier per provider · 1,536-dimension vectors where the calculator takes them</li>
+      <li><strong>Currency</strong>USD list price · before taxes</li>
+      <li><strong>Plans</strong>Pinecone · Qdrant · Weaviate</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2026-12-30 00:30 KST · USD · AI vector databases · Sources: pinecone.io, qdrant.tech, cloud.qdrant.io, weaviate.io · official pricing, calculator and FAQ pages · Prices may change</p>
+        <p>Disclosure: No affiliate or sponsored links on this page. Every outbound link goes directly to the provider's official pricing page, help center or terms; we earn no commission. We did not buy or test any plan, and the figures are the providers' published list prices in USD before tax.</p>
+      </div>
+    </div>
+
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> What is the cheapest vector database for RAG in 2026 — Pinecone vs Qdrant vs Weaviate? — Quick Answer</h2>
+      <p class="section-lead">Match the plan to the workload first — a free prototype, a predictable small monthly bill, usage-based scaling, or an idle cluster — then read the billing units below.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="Quick answer by situation">
+        <p class="qa-label">QUICK ANSWER · CHEAPEST VECTOR DATABASE · CHECKED 2026-12-30 00:30 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by what you need (USD list price, 1 project, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Free prototype up to 2 GB of vectors</th>
+                <td><strong>Pinecone Starter</strong><br>Free</td>
+                <td><span class="price-main">$0</span></td>
+                <td>2 GB storage, 2M write units/mo, 1M read units/mo, 1 GB egress/mo; 5 indexes; 100 namespaces per index; 1 project; 2 users; AWS us-east-1 only; Assistant 1 GB + 500k input tokens/mo</td>
+                <td class="qa-trap">AWS us-east-1 only; 1 project and 2 users; integrated embedding 5M tokens/mo (promo 10M through 31 Dec 2026); gemini-embedding-2 not available on Starter</td>
+              </tr>
+              <tr>
+                <th scope="row">A flat, predictable monthly bill for a small RAG app</th>
+                <td><strong>Pinecone Builder</strong><br>new plan · $20 flat</td>
+                <td><span class="price-main">$20/mo<br><small>flat — no minimum-usage maths</small></span></td>
+                <td>10 GB storage, 5M write units/mo, 2M read units/mo, 10 GB egress/mo; 10 indexes; 1,000 namespaces per index; 5 projects; 5 users; Assistant 3 GB + 2M input tokens/mo; 10M embedding tokens/mo (promo 20M)</td>
+                <td class="qa-trap">Only 10 GB storage and 5M write units; rerank 1,000 requests/mo; extra storage or units are not listed as add-ons on the Builder row — you move to Standard</td>
+              </tr>
+              <tr>
+                <th scope="row">Usage-based scaling with no cap on storage</th>
+                <td><strong>Pinecone Standard</strong><br>$50/mo minimum</td>
+                <td><span class="price-main">from $50/mo<br><small>then $0.33/GB storage · write $4–$4.50/M · read $16–$18/M</small></span></td>
+                <td>Unlimited storage at $0.33/GB/mo; write units $4–$4.50 per million; read units $16–$18 per million; egress $0.10/GB with 100 GB/mo included; backups $0.10/GB/mo; 20 indexes; 100,000 namespaces; 20 projects; unlimited users</td>
+                <td class="qa-trap">$50 monthly minimum usage is charged even if you use less; rates vary by cloud and region; HIPAA add-on $190/mo</td>
+              </tr>
+              <tr>
+                <th scope="row">Enterprise controls, SLA and BYOC</th>
+                <td><strong>Pinecone Enterprise</strong><br>$500/mo minimum</td>
+                <td><span class="price-main">from $500/mo<br><small>write $6–$6.75/M · read $24–$27/M</small></span></td>
+                <td>Unlimited storage; 200 indexes per project; 1M namespaces; 100 projects; 99.95% uptime; BYOC; dedicated support</td>
+                <td class="qa-trap">Unit prices are 50% higher than Standard ($6–$6.75/M writes, $24–$27/M reads) in exchange for the SLA and controls</td>
+              </tr>
+              <tr>
+                <th scope="row">A free cluster to test Qdrant</th>
+                <td><strong>Qdrant Free Tier</strong><br>Free</td>
+                <td><span class="price-main">$0</span></td>
+                <td>One free cluster: 0.5 vCPU, 1 GB RAM, 4 GB disk; community support</td>
+                <td class="qa-trap">1 GB RAM and 4 GB disk only; upgrading means a dedicated paid cluster billed hourly; serverless is on a waitlist with no published price</td>
+              </tr>
+              <tr>
+                <th scope="row">A dedicated cluster sized to 1M vectors (1,536 dims)</th>
+                <td><strong>Qdrant Standard</strong><br>hourly usage</td>
+                <td><span class="price-main">$0.15672/hr<br><small>about $114.72/mo · 3 nodes x 4 GiB RAM · AWS eu-west-1</small></span></td>
+                <td>Calculator output for 1,000,000 vectors x 1,536 dims, no quantization: 3 nodes, each 4 GiB RAM, 0.5 vCPU, 16 GiB disk</td>
+                <td class="qa-trap">You pay for the nodes 24/7 whether or not you query — an idle cluster is not free; the same 100,000 vectors cost $0.03982/hr (about $29.15/mo)</td>
+              </tr>
+              <tr>
+                <th scope="row">A free cloud database up to 100,000 objects</th>
+                <td><strong>Weaviate Cloud Free</strong><br>Free forever</td>
+                <td><span class="price-main">$0</span></td>
+                <td>1 database per user; 100,000 objects; 1 GB memory; 10 GB disk; 1 collection; up to 3 tenants; Embeddings 2,000 requests/day; Query Agent 1,000 requests/mo; basic support; no backups; AWS only (2 regions)</td>
+                <td class="qa-trap">No backups; 1 collection; Query Agent only 1,000 requests/mo; only 2 AWS regions</td>
+              </tr>
+              <tr>
+                <th scope="row">Team RAG that outgrows the free 100k objects</th>
+                <td><strong>Weaviate Cloud Flex</strong><br>from $45/mo</td>
+                <td><span class="price-main">from $45/mo<br><small>$0.00465 per 1M vector dims · storage from $0.12/GiB</small></span></td>
+                <td>Shared cloud database with replication, RBAC and 99.5% uptime SLA; Query Agent free 1,000 req/mo then usage-based; Embeddings $0.025–$0.065 per 1M tokens; backup from $0.03036/GiB</td>
+                <td class="qa-trap">The $45 minimum applies even to a tiny dataset; Query Agent usage-based plan is $30/org/month for 4,000 requests then usage-based</td>
+              </tr>
+              <tr>
+                <th scope="row">Dedicated capacity and up to 99.95% uptime</th>
+                <td><strong>Weaviate Cloud Premium</strong><br>contact sales</td>
+                <td><span class="price-main na">Quote</span></td>
+                <td>Shared or dedicated; up to 99.95% uptime; vector dims from $0.003875/1M (shared) or $0.002718/1M (dedicated); storage from $0.10/GiB or $0.33/GiB; backup from $0.021/GiB or $0.014/GiB</td>
+                <td class="qa-trap">Price is a quote; prepaid; dedicated storage is more expensive per GiB than shared</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note"><strong>Reading the prices:</strong> Pinecone and Weaviate publish USD list prices on their pricing pages. Qdrant's pricing page prints no dollar amounts — its cloud calculator shows the monthly bill for a given vector count and dimension, so the Qdrant figures here are the calculator's output for 1,536-dimension vectors with no quantization in AWS eu-west-1 on 2026-12-30. “Not disclosed” means the official page published no figure at check time.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR · The answer first</p>
+        <p class="tldr-answer">
+Checked 2026-12-30 00:30 KST in USD: for a small RAG app, <strong>Pinecone Starter</strong> (free, 2 GB, 2M write units and 1M read units a month) and the new flat <strong>Pinecone Builder at $20/month</strong> (10 GB, 5M write / 2M read units) are the simplest numbers; <strong>Pinecone Standard</strong> has a $50/month minimum and then charges storage $0.33/GB/month, writes $4–$4.50 per million units and reads $16–$18 per million. <strong>Qdrant</strong> is free up to a 0.5 vCPU / 1 GB RAM / 4 GB disk cluster and bills paid clusters per hour for resources — its calculator put 100,000 vectors (1,536 dims) at $0.03982/hr (about $29.15/month) and 1,000,000 vectors at $0.15672/hr (about $114.72/month). <strong>Weaviate</strong> gives 100,000 objects free in Weaviate Cloud, charges from $45/month on Flex (vector dims from $0.00465 per 1M, storage from $0.12/GiB), and is free and unlimited if you self-host the Community Edition.
+        </p>
+        <ul class="tldr-points">
+          <li><strong>Pinecone is the only one of the three that bills reads and writes as units.</strong> Reads: a query or full-text search costs 1 read unit per GB of the namespace searched, minimum 0.25 read units per query. Writes: an upsert costs 1 write unit per KB of the request, minimum 5 write units per request — replacing an existing record also counts the record's size. Egress is 1 read unit per GB returned, and Standard includes 100 GB of egress a month. So a busy app pays three meters: storage ($0.33/GB), read units ($16–$18/M on Standard) and write units ($4–$4.50/M on Standard).</li>
+          <li><strong>Pinecone's free and $20 tiers are capped by sizes, not by time.</strong> Starter: 2 GB storage, 2M write units, 1M read units, 1 GB egress a month, up to 5 indexes, 100 namespaces per index, 1 project, 2 users, AWS us-east-1 only, community support; Assistant 1 GB storage, 500k input tokens and 300k output tokens a month; 500 rerank requests; 5M embedding tokens (a promo doubles it to 10M through 31 Dec 2026). Builder $20/month: 10 GB, 5M write units, 2M read units, 10 GB egress, 10 indexes, 1,000 namespaces, 5 projects, 5 users; Assistant 3 GB and 2M input tokens; 10M embedding tokens (promo 20M). Standard adds a $50/month minimum usage and Enterprise $500/month; Standard's 3-week trial includes $300 of credits.</li>
+          <li><strong>Qdrant charges for the cluster, not for reads and writes.</strong> The Free Tier is one 0.5 vCPU, 1 GB RAM, 4 GB disk cluster. Paid Standard clusters are billed hourly on their resources. In Qdrant's calculator (AWS eu-west-1, no quantization): 100,000 vectors x 1,536 dimensions gave 1 node of 2 GiB RAM, 0.5 vCPU, 8 GiB disk at $0.03982/hour (about $29.15/month); 1,000,000 vectors x 1,536 gave 3 nodes of 4 GiB RAM, 0.5 vCPU, 16 GiB disk at $0.15672/hour (about $114.72/month). Qdrant Serverless is on a waitlist and publishes no price.</li>
+          <li><strong>Weaviate's Free tier is object-counted, and Flex has a $45 floor.</strong> Free: 1 database, 100,000 objects, 1 GB memory, 10 GB disk, 1 collection, up to 3 tenants, embeddings 2,000 requests a day, Query Agent 1,000 requests a month, no backups, AWS only in 2 regions. Flex starts at $45/month with vector dimensions from $0.00465 per 1 million, storage from $0.12/GiB and backup from $0.03036/GiB; its calculator showed $45/month for 100,000 objects x 1,536 dims (the minimum) and $2,550/month for 10,000,000 objects x 1,536 dims. Query Agent is free for 1,000 requests a month, then a $30/org/month plan covers 4,000 requests with usage-based pricing after that.</li>
+          <li><strong>Idle cost is the hidden difference.</strong> Pinecone's Starter is $0 and its Builder is a flat $20 — nothing extra for being idle. Qdrant's free cluster is $0 but any paid cluster runs 24/7 from the moment you create it, so an idle 1M-vector cluster still bills about $114.72 a month. Weaviate Cloud Free is $0 up to 100,000 objects; Flex has a $45/month minimum even if you barely use it. Self-hosting either open-source Qdrant or Weaviate Community Edition costs no licence fee at all — only your server bill.</li>
+          <li><strong>What can change the answer.</strong> All prices are before tax; Korean checkout VAT was not confirmed. Pinecone's read and write unit prices vary by cloud and region (the $4–$4.50 and $16–$18 ranges) and its Standard/Enterprise minimums are charged whether or not you use the full amount. Qdrant's calculator price depends on the cloud, region, vector count and dimension, quantization and replica count — the figures above are one configuration each. Weaviate's calculator is an estimate and Premium is quote-only. No plan was bought or tested, and no vector search was benchmarked.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+        <article class="pick">
+          <span class="pick-tag tag--accent">Best free tier · 2 GB of vectors</span>
+          <h3>Pinecone Starter</h3>
+          <p class="pick-price">$0 <small>2 GB storage · 2M write / 1M read units a month · 5 indexes</small></p>
+          <p>The most generous free vector allowance here by numbers: 2 GB of storage, 2 million write units and 1 million read units a month. The limits are aws us-east-1 only, 1 project, 2 users and 5 indexes.</p>
+          <a class="pick-link" href="#pinecone">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Cheapest flat monthly · $20</span>
+          <h3>Pinecone Builder</h3>
+          <p class="pick-price">$20/mo <small>10 GB · 5M write / 2M read units · 5 projects</small></p>
+          <p>A new flat $20/month plan with no minimum-usage maths: 10 GB storage, 5 million write units, 2 million read units, 10 GB egress, 10 indexes and 1,000 namespaces per index.</p>
+          <a class="pick-link" href="#pinecone">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Pay for the cluster you size · from about $29/mo</span>
+          <h3>Qdrant Standard</h3>
+          <p class="pick-price">~$29.15/mo <small>100k vectors x 1,536 dims = $0.03982/hr · billed hourly</small></p>
+          <p>No read or write unit meter: you rent the cluster. Qdrant's calculator put 100,000 vectors at $0.03982/hour and 1,000,000 vectors at $0.15672/hour (about $114.72/month) in AWS eu-west-1.</p>
+          <a class="pick-link" href="#qdrant">See details →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Watch out — Pinecone charges per read and write unit, Qdrant and Weaviate charge for the server, and an idle paid cluster still bills</h2>
+      <div class="callout" role="note" aria-label="Buying cautions">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Three different meters — units, nodes and dimension-objects — plus minimums that bite before you use anything</p>
+            <p><strong>First, Pinecone's read and write units are easy to underestimate.</strong> A query or full-text search costs 1 read unit per GB of the namespace searched, with a minimum of 0.25 read units per query — so querying a 10 GB namespace costs 10 read units per query. An upsert costs 1 write unit per KB of the request, minimum 5 write units per request, and replacing an existing record also counts the record's size. On Standard, read units are $16–$18 per million and write units $4–$4.50 per million, storage $0.33/GB/month and egress $0.10/GB after 100 GB included. A 10M-vector app that re-embeds its catalogue monthly can spend more on units than on storage.</p>
+            <p><strong>Second, Pinecone's minimums are charged whether you use them or not.</strong> Standard has a $50/month minimum usage and Enterprise $500/month; the unit prices on Enterprise are 50% higher than Standard ($6–$6.75 per million writes, $24–$27 per million reads). Above that, the per-unit rates vary by cloud and region — the pricing page prints ranges, not a single number — and the HIPAA add-on is $190/month.</p>
+            <p><strong>Third, the free tiers are capped in different currencies.</strong> Pinecone Starter is capped by storage (2 GB) and unit counts (2M writes, 1M reads); Weaviate Cloud Free is capped by objects (100,000), memory (1 GB) and disk (10 GB) and excludes backups; Qdrant's free tier is a whole 0.5 vCPU, 1 GB RAM, 4 GB disk cluster, so a 100,000-object dataset fits, but there is no object count — you are limited by the RAM. “100,000 objects” at Weaviate and “2 GB” at Pinecone are not directly comparable without your vector dimension: 100,000 vectors of 1,536 dimensions is about 0.6 GB of raw vectors before indexes and payloads.</p>
+            <p><strong>Fourth, Qdrant and Weaviate charge for time, not traffic.</strong> Qdrant's paid clusters are billed hourly on their resources — the calculator showed $0.03982/hour for a 100k-vector node and $0.15672/hour for a 1M-vector three-node cluster in AWS eu-west-1, with no quantization. That means an idle cluster costs the same as a busy one, and you cannot “pay per query”. Weaviate Cloud Flex starts at $45/month (its calculator showed $45/month for 100,000 objects x 1,536 dims and $2,550/month for 10,000,000 objects x 1,536 dims), with vector dimensions from $0.00465 per million, storage from $0.12/GiB and backups from $0.03036/GiB.</p>
+            <p><strong>Fifth, serverless is mostly a waitlist.</strong> Qdrant Serverless is on a waitlist and publishes no price. Weaviate's closest thing is Flex, a shared cloud database with a $45/month minimum. Pinecone's paid plans are usage-based (Standard's $50 minimum), while its Starter and Builder are fixed-size allowances. If zero traffic should cost zero, the free tiers and self-managed open source (Qdrant or Weaviate Community Edition, both free to run on your own server) are the only truly idle-free options.</p>
+            <p><strong>Sixth, add-ons and extras.</strong> Pinecone's Standard extras include import from object storage at $0.25/GB, backups at $0.10/GB/month and restore at $0.15/GB, Assistant storage at $3/GB/month, Assistant input at $8 per million tokens and output at $15 per million, plus integrated embedding at $0.02–$0.20 per million tokens and rerank at $2 per 1,000 requests. Weaviate charges embeddings per token ($0.025–$0.065 per million) and a $30/org/month Query Agent plan for 4,000 requests after the free 1,000. Qdrant's pricing page does not list add-on rates.</p>
+          <p class="quote">
+            “Pinecone Starter is free with 2 GB storage, 2M write units and 1M read units a month; Builder is a flat $20/month for 10 GB, 5M write and 2M read units; Standard starts at a $50/month minimum with storage $0.33/GB and writes $4–$4.50 per million reads $16–$18 per million. Qdrant's free cluster is 0.5 vCPU / 1 GB RAM / 4 GB disk, and its calculator bills 1,000,000 vectors x 1,536 dims at $0.15672/hour (about $114.72/month). Weaviate Cloud is free up to 100,000 objects, and Flex starts at $45/month.”
+          </p>
+          <ol>
+            <li><span class="step" aria-hidden="true">1</span><span><span><strong>Work out which meter you will actually trip.</strong> Count your vectors x dimensions to get GB (Pinecone $0.33/GB, Weaviate $0.12/GiB), then your queries per month (Pinecone read units) and upserts (Pinecone write units). If you re-index often, Pinecone's unit bill can outweigh storage; Qdrant and Weaviate do not charge per query.</span></span></li>
+            <li><span class="step" aria-hidden="true">2</span><span><span><strong>Decide whether idle time should cost money.</strong> A paid Qdrant cluster or Weaviate Flex bills around the clock from creation (about $29.15/$45 minimum a month). A prototype that is queried a few times a week is cheaper on Pinecone Starter/Builder or Weaviate Free; a steady 24/7 service is where a sized Qdrant cluster can be cheaper.</span></span></li>
+            <li><span class="step" aria-hidden="true">3</span><span><span><strong>Check the tier limits before you build on them.</strong> Pinecone Starter is us-east-1 only with 1 project, 2 users and 5 indexes; Weaviate Free has 1 collection, no backups and 1,000 Query Agent requests a month; Qdrant Free is a single 1 GB RAM cluster. If you need backups, regions or namespaces beyond those, the cheapest paid tier is Standard ($50 minimum), Flex ($45) or a paid Qdrant cluster.</span></span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> AI vector database pricing comparison table — Pinecone, Qdrant and Weaviate</h2>
+      <p class="section-lead">USD list prices read on pinecone.io/pricing and weaviate.io/pricing, plus Qdrant's cloud calculator (cloud.qdrant.io/calculator) and qdrant.tech/pricing, on 2026-12-30 00:30 KST (15:30 UTC), for one project, before tax. Qdrant figures are the calculator's output for 1,536-dimension vectors, no quantization, AWS eu-west-1.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all 10 columns: price, free allowance, what you get, the billing unit, minimum/idle cost, tier limits, rollover, Trap / Catch and best for.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>AI vector database plans — checked 2026-12-30 00:30 KST (15:30 UTC) · USD list price, 1 project, before tax · official pricing, calculator and FAQ pages</caption>
+          <thead>
+            <tr>
+              <th scope="col">Provider · Plan<br><span class="th-sub">Ordered: free tier, then cheapest paid</span></th>
+              <th scope="col">Price (USD)<br><span class="th-sub">Monthly · usage rate</span></th>
+              <th scope="col">Free allowance<br><span class="th-sub">What you get for $0</span></th>
+              <th scope="col">What you get (paid)<br><span class="th-sub">Storage · limits</span></th>
+              <th scope="col">Read / write billing unit<br><span class="th-sub">What one unit is</span></th>
+              <th scope="col">Minimum charge & idle cost<br><span class="th-sub">Cost of doing nothing</span></th>
+              <th scope="col">Tier limits<br><span class="th-sub">Indexes · namespaces · projects</span></th>
+              <th scope="col">Rollover / expiry<br><span class="th-sub">Does allowance last?</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">What the headline hides</span></th>
+              <th scope="col">Best for<br><span class="th-sub">Who should pick it</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">1</span>
+                <span class="prod-brand">Pinecone</span>
+                <span class="prod-name">Free — $0 (Starter, 2 GB)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">Starter · 2 GB storage · 2M write / 1M read units a month</span></td>
+              <td>2 GB storage; 2M write units/mo; 1M read units/mo; 1 GB egress/mo; 5 indexes; 100 namespaces per index; 1 project; 2 users; AWS us-east-1 only; Assistant 1 GB + 500k input / 300k output tokens/mo; 500 rerank requests/mo; integrated embedding 5M tokens/mo (promo 10M through 31 Dec 2026)</td>
+              <td>—</td>
+              <td>Reads: 1 read unit per GB of namespace searched, minimum 0.25 per query. Writes: 1 write unit per KB of the request, minimum 5 per upsert. Egress: 1 read unit per GB returned</td>
+              <td>$0 — no charge when idle</td>
+              <td>5 indexes; 100 namespaces per index; 1 project; 2 users; us-east-1 only</td>
+              <td>Monthly allowances reset; unused units do not roll over</td>
+              <td class="trap-cell">AWS us-east-1 only · 1 project, 2 users · 5 indexes · gemini-embedding-2 not available on Starter</td>
+              <td>Free prototypes, tests and small RAG apps under 2 GB</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">2</span>
+                <span class="prod-brand">Pinecone</span>
+                <span class="prod-name">Builder — $20/mo flat</span>
+              </th>
+              <td><span class="price-main">$20/mo</span><span class="price-sub">flat monthly fee · new plan</span><span class="cta-cell"><a class="cta-sm" href="https://www.pinecone.io/pricing/" data-tool="pinecone" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Pinecone official pricing page">Check price</a></span></td>
+              <td>—</td>
+              <td>10 GB storage; 5M write units/mo; 2M read units/mo; 10 GB egress/mo; 10 indexes; 1,000 namespaces per index; 5 projects; 5 users; Assistant 3 GB + 2M input / 1M output tokens/mo; 10M embedding tokens/mo (promo 20M); rerank 1,000 requests/mo; free support</td>
+              <td>Same units as Starter — read units, write units and egress — but the plan is a flat $20/month with included allowances</td>
+              <td>$20/month fixed whether or not you query</td>
+              <td>10 indexes; 1,000 namespaces per index; 5 projects; 5 users</td>
+              <td>Monthly allowances reset; no rollover stated</td>
+              <td class="trap-cell">Capped at 10 GB and 5M write units; over the cap you must move to Standard (no add-on pricing shown on the Builder row)</td>
+              <td>Small teams that want one predictable $20 line item</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">3</span>
+                <span class="prod-brand">Pinecone</span>
+                <span class="prod-name">Standard — from $50/mo minimum</span>
+              </th>
+              <td><span class="price-main">from $50/mo</span><span class="price-sub">$50 monthly minimum usage · storage $0.33/GB/mo · write $4–$4.50/M · read $16–$18/M · egress $0.10/GB after 100 GB</span><span class="cta-cell"><a class="cta-sm" href="https://www.pinecone.io/pricing/" data-tool="pinecone" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Pinecone official pricing page">Check price</a></span></td>
+              <td>—</td>
+              <td>Unlimited storage at $0.33/GB/month; write units $4–$4.50 per million; read units $16–$18 per million; egress $0.10/GB with 100 GB/month included; import from object storage $0.25/GB; backups $0.10/GB/month; restore $0.15/GB; 20 indexes per project; 100,000 namespaces; 20 projects; unlimited users; 3-week trial with $300 credits; HIPAA add-on $190/month</td>
+              <td>Read unit per GB searched (min 0.25 per query); write unit per KB upserted (min 5 per request); egress per GB returned</td>
+              <td>$50/month minimum usage is billed even if you use less</td>
+              <td>20 indexes per project; 100,000 namespaces; 20 projects; unlimited users</td>
+              <td>Usage-based monthly billing; no rollover of allowances</td>
+              <td class="trap-cell">Rates vary by cloud and region (ranges shown); the $50 minimum is real spend, not a credit</td>
+              <td>Production apps that outgrow 10 GB or need backups and users</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">4</span>
+                <span class="prod-brand">Pinecone</span>
+                <span class="prod-name">Enterprise — from $500/mo minimum</span>
+              </th>
+              <td><span class="price-main">from $500/mo</span><span class="price-sub">$500 monthly minimum usage · write $6–$6.75/M · read $24–$27/M</span><span class="cta-cell"><a class="cta-sm" href="https://www.pinecone.io/pricing/" data-tool="pinecone" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Pinecone official pricing page">Check price</a></span></td>
+              <td>—</td>
+              <td>Unlimited storage; write units $6–$6.75 per million; read units $24–$27 per million; 200 indexes per project; 1M namespaces; 100 projects; 99.95% uptime; BYOC; dedicated support</td>
+              <td>Same read/write unit model at higher unit rates than Standard</td>
+              <td>$500/month minimum usage</td>
+              <td>200 indexes per project; 1M namespaces; 100 projects</td>
+              <td>Usage-based monthly billing; no rollover of allowances</td>
+              <td class="trap-cell">Unit rates are 50% above Standard — you pay for the SLA, BYOC and controls</td>
+              <td>Regulated and large-scale deployments needing SLA and BYOC</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">5</span>
+                <span class="prod-brand">Qdrant</span>
+                <span class="prod-name">Free — $0 (0.5 vCPU / 1 GB RAM)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">1 free cluster · 0.5 vCPU · 1 GB RAM · 4 GB disk</span></td>
+              <td>One free cluster: 0.5 vCPU, 1 GB RAM, 4 GB disk; community support</td>
+              <td>—</td>
+              <td>Qdrant Cloud prices by the resources of the cluster (vCPU, RAM, disk), not by read or write units</td>
+              <td>$0 — free cluster stays free; no serverless tier published (waitlist)</td>
+              <td>1 free cluster only</td>
+              <td>Free cluster has no time limit</td>
+              <td class="trap-cell">1 GB RAM and 4 GB disk only; no SLA; serverless is a waitlist with no price</td>
+              <td>Learning Qdrant and small prototypes</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">6</span>
+                <span class="prod-brand">Qdrant</span>
+                <span class="prod-name">Standard — hourly, ~$29.15/mo (100k vectors)</span>
+              </th>
+              <td><span class="price-main">$0.03982/hr</span><span class="price-sub">about $29.15/mo · 1 node, 2 GiB RAM, 0.5 vCPU, 8 GiB disk · AWS eu-west-1 · 100,000 vectors x 1,536 dims, no quantization</span><span class="cta-cell"><a class="cta-sm" href="https://qdrant.tech/pricing/" data-tool="qdrant" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Qdrant official pricing page">Check price</a></span></td>
+              <td>—</td>
+              <td>Dedicated cluster billed hourly on its resources. Same settings with 1,000,000 vectors x 1,536 dims: 3 nodes x 4 GiB RAM, 0.5 vCPU, 16 GiB disk = $0.15672/hr (about $114.72/month). Scale vertically or add replicas from the calculator.</td>
+              <td>Resource-based: you pay per node-hour (vCPU, RAM, disk), not per read or write</td>
+              <td>Billed every hour from cluster creation — an idle cluster costs the same as a busy one</td>
+              <td>Not listed per tier on the pricing page; cluster sizes are set in the calculator</td>
+              <td>Hourly usage; no credit allowances to roll over</td>
+              <td class="trap-cell">Paid clusters run 24/7 — a “test” cluster left up for a month costs about $29–$115; serverless is not priced</td>
+              <td>Teams that want a private, sized cluster without per-query billing</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">7</span>
+                <span class="prod-brand">Weaviate</span>
+                <span class="prod-name">Free — $0 (100,000 objects)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">Weaviate Cloud · 100,000 objects · 1 GB memory · 10 GB disk · free forever</span></td>
+              <td>1 database per user; 100,000 objects; 1 GB memory; 10 GB disk; 1 collection; up to 3 tenants; Embeddings 2,000 requests/day; Query Agent 1,000 requests/mo; basic support; no backups; AWS only in 2 regions</td>
+              <td>—</td>
+              <td>Cloud plans bill vector dimensions ($ per 1M dims), storage per GiB, backup per GiB and Query Agent requests — not read/write units</td>
+              <td>$0 — free forever</td>
+              <td>1 database; 1 collection; up to 3 tenants; no backups</td>
+              <td>No expiry stated (free forever); daily/monthly allowances reset</td>
+              <td class="trap-cell">1 collection and no backups · only 2 AWS regions · Query Agent 1,000 requests/mo</td>
+              <td>Small projects exploring Weaviate Cloud with up to 100k objects</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">8</span>
+                <span class="prod-brand">Weaviate</span>
+                <span class="prod-name">Flex — from $45/mo</span>
+              </th>
+              <td><span class="price-main">from $45/mo</span><span class="price-sub">$0.00465 per 1M vector dims · storage from $0.12/GiB · backup from $0.03036/GiB</span><span class="cta-cell"><a class="cta-sm" href="https://weaviate.io/pricing" data-tool="weaviate" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Weaviate official pricing page">Check price</a></span></td>
+              <td>—</td>
+              <td>Shared cloud database with replication, RBAC and 99.5% uptime SLA; Query Agent free 1,000 requests/mo then usage-based ($30/org/month plan for 4,000 requests); Embeddings $0.025 per 1M tokens (Snowflake Arctic Embed M v1.5), $0.040 (v2.0), $0.065 (ModernVBERT); data transfer free (promotional). Calculator: 100,000 objects x 1,536 dims = $45/mo (minimum); 10,000,000 objects x 1,536 dims = $2,550/mo</td>
+              <td>Vector dimensions per 1M at $0.00465, storage per GiB at $0.12, backup per GiB at $0.03036 — plus usage-based Query Agent and embeddings</td>
+              <td>$45/month minimum — you pay it even with a tiny dataset</td>
+              <td>Shared cloud database; limits per plan are set in the calculator/console</td>
+              <td>Monthly usage billing; no rollover of allowances</td>
+              <td class="trap-cell">The $45 minimum is the real price for small projects; Query Agent beyond 1,000 requests is a separate $30/org/month plan</td>
+              <td>Teams that outgrew 100k objects and want managed Weaviate</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">9</span>
+                <span class="prod-brand">Weaviate</span>
+                <span class="prod-name">Premium — quote (from $0.003875/1M dims)</span>
+              </th>
+              <td><span class="price-main na">Quote</span><span class="price-sub">Prepaid · shared or dedicated · up to 99.95% uptime</span><span class="cta-cell"><a class="cta-sm" href="https://weaviate.io/pricing" data-tool="weaviate" data-placement="table" rel="noopener" target="_blank" aria-label="Check price — Weaviate official pricing page">Check price</a></span></td>
+              <td>—</td>
+              <td>Shared: vector dims from $0.003875 per 1M, storage from $0.10/GiB, backup from $0.021/GiB. Dedicated: vector dims from $0.002718 per 1M, storage from $0.33/GiB, backup from $0.014/GiB. Up to 99.95% uptime; RBAC; contact sales</td>
+              <td>Vector dimensions per 1M, storage and backup per GiB; shared or dedicated rates</td>
+              <td>Prepaid, quote-based; minimum spend not published</td>
+              <td>Per contract</td>
+              <td>Prepaid contract</td>
+              <td class="trap-cell">Dedicated storage is $0.33/GiB versus $0.10/GiB shared — the lower per-dimension rate only pays off at volume</td>
+              <td>Large deployments needing dedicated capacity and an uptime SLA</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">All prices are USD list prices on pinecone.io/pricing and weaviate.io/pricing, plus Qdrant's cloud calculator (cloud.qdrant.io/calculator) and qdrant.tech/pricing, read on 2026-12-30 00:30 KST (15:30 UTC), before tax. Pinecone read/write unit rates are ranges that vary by cloud and region; the page is marked “Updated December 2026”. Qdrant's pricing page prints no dollar amounts, so its rows are the calculator's output for 1,536-dimension vectors with no quantization in AWS eu-west-1 (100,000 vectors: $0.03982/hr ≈ $29.15/month; 1,000,000 vectors: $0.15672/hr ≈ $114.72/month). Weaviate Edge is a separate free downloadable product not compared here. “—” means not applicable. We did not buy or test any plan.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> Provider details — how each number was reached</h2>
+      <p class="section-lead">Plan names, prices, billing units and limits exactly as listed on the official pricing, calculator and FAQ pages read on 2026-12-30 00:30 KST.</p>
+
+      <div class="cards">
+        <article class="card" id="pinecone" aria-labelledby="card-pinecone-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Starter free · Builder $20/mo · Standard $50 minimum</span>
+          </div>
+          <h3 id="card-pinecone-title">Pinecone — the only one of the three that bills reads and writes as units</h3>
+          <p class="card-price">$0–$500+/mo <small>2 GB free · 10 GB on Builder · $0.33/GB on Standard</small><span class="coupon">Official pricing page: pinecone.io/pricing · Updated December 2026 · 3-week trial with $300 credits on Standard</span></p>
+          <dl class="specs">
+            <dt>Starter (free)</dt><dd>Up to 2 GB storage; 2M write units/mo; 1M read units/mo; 1 GB egress/mo; up to 5 indexes; 100 namespaces per index; 1 project; up to 2 users; AWS us-east-1 only; community support. Assistant: 1 GB storage, 500k input tokens/mo, 300k output tokens/mo, 500k context tokens/mo, 1,000 ingestion units/mo; 500 rerank requests/mo. Integrated embedding 5M tokens/mo included (promo double to 10M through Dec 31, 2026) for text-embedding-3-large/small, llama-text-embed-v2, multilingual-e5-large and pinecone-sparse-english-v0; gemini-embedding-2 not available on Starter.</dd>
+            <dt>Builder ($20/month)</dt><dd>Flat $20/month. Up to 10 GB storage; 5M write units/mo; 2M read units/mo; 10 GB egress/mo; 10 indexes per project; 1,000 namespaces per index; 5 projects; 5 users; free support. Assistant: 3 GB storage, 2M input tokens/mo, 1M output tokens/mo, 2M context tokens/mo, 10k ingestion units/mo; 1,000 rerank requests/mo. Embedding: gemini-embedding-2 $0.20/M; text-embedding-3-large $0.13–$0.143/M; text-embedding-3-small $0.02–$0.022/M; llama-text-embed-v2 $0.16/M; multilingual-e5-large $0.08/M; pinecone-sparse-english-v0 $0.08/M; 10M tokens/mo included (promo 20M), extra from $0.02/M.</dd>
+            <dt>Standard ($50/month minimum)</dt><dd>Unlimited storage at $0.33/GB/month; write units $4–$4.50 per million; read units $16–$18 per million; egress $0.10/GB with 100 GB/month included; import from object storage $0.25/GB; backups $0.10/GB/month; restore from backup $0.15/GB; up to 20 indexes per project; 100,000 namespaces; 20 projects; unlimited users; 3-week trial including $300 credits; HIPAA add-on $190/month. Assistant: storage $3/GB/mo, input $8/M tokens, output $15/M, context processed $5/M, eval processed $8/M, eval output $15/M, ingestion $0.0005/unit ($0.001 multi-modal; 400 tokens per unit). Rerank $2 per 1,000 requests.</dd>
+            <dt>Enterprise ($500/month minimum)</dt><dd>Unlimited storage; write units $6–$6.75 per million; read units $24–$27 per million; up to 200 indexes per project; 1M namespaces; 100 projects; 99.95% uptime; BYOC; dedicated support.</dd>
+            <dt>How reads and writes are counted</dt><dd>Reads: a query or full-text search costs 1 read unit per GB of the namespace searched, minimum 0.25 read units per query. Writes: an upsert costs 1 write unit per KB of the request, minimum 5 write units per request; replacing an existing record also counts the record's size. Egress costs 1 read unit per GB returned.</dd>
+            <dt>Verdict</dt><dd>The most generous free tier by capacity (2 GB and 2M write units) and the simplest small paid plan (Builder $20 flat). Watch the unit meters: querying a 10 GB namespace costs 10 read units per query, and a $50 minimum is charged on Standard whether or not you consume it.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Start on Starter for free; if you need more than 2 GB and a calm invoice, Builder at a flat $20/month is the cleanest step — move to Standard only when you cross 10 GB or 5M write units.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Pinecone</span>
+                <a class="cta" href="https://www.pinecone.io/pricing/" data-tool="pinecone" data-placement="card" rel="noopener" target="_blank" aria-label="Open Pinecone official pricing page">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="qdrant" aria-labelledby="card-qdrant-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Free 1 GB RAM cluster · paid clusters ~$29.15–$114.72/mo in calculator</span>
+          </div>
+          <h3 id="card-qdrant-title">Qdrant — rent the cluster by the hour, not by the query</h3>
+          <p class="card-price">$0 / ~$29.15+/mo <small>0.5 vCPU · 1 GB RAM · 4 GB disk free; paid billed hourly</small><span class="coupon">Official pricing: qdrant.tech/pricing · Calculator: cloud.qdrant.io/calculator</span></p>
+          <dl class="specs">
+            <dt>Free Tier</dt><dd>One free cluster: 0.5 vCPU, 1 GB RAM, 4 GB disk. Qdrant's FAQ: “Qdrant Cloud pricing is based on resource usage. A bigger cluster costs more. The Free Tier includes 1 GB RAM and 4 GB disk storage. Upgrading gets you a dedicated cluster.”</dd>
+            <dt>Standard (paid)</dt><dd>Dedicated clusters billed hourly on their resources. Calculator settings used: AWS, eu-west-1, no quantization, 1 replica, storage RAM cache 35%. 100,000 vectors x 1,536 dims: 1 node, 2 GiB RAM, 0.5 vCPU, 8 GiB disk, $0.03982/hr (about $29.15/month). 1,000,000 vectors x 1,536 dims: 3 nodes, each 4 GiB RAM, 0.5 vCPU, 16 GiB disk, $0.15672/hr (about $114.72/month).</dd>
+            <dt>Billing model</dt><dd>Resource-based: you pay per node-hour (vCPU, RAM, disk). There are no read or write unit charges, and an idle cluster costs the same as a busy one.</dd>
+            <dt>Serverless</dt><dd>Qdrant Serverless is listed on the site as a waitlist; no price is published.</dd>
+            <dt>Page details</dt><dd>The public pricing page shows the tier comparison (Free Tier, Standard, Premium, Enterprise) and FAQ but prints no dollar rates; the calculator produces the monthly estimate.</dd>
+            <dt>Verdict</dt><dd>Predictable and simple if you know your dataset size: a dedicated cluster with no per-query meter. But a paid cluster bills 24/7 from the moment it exists, so delete test clusters.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Take the free 1 GB RAM cluster for a prototype, and compare the calculator's monthly number (about $29.15 for 100k vectors of 1,536 dims) with Pinecone Standard's $50 minimum and Weaviate Flex's $45 before choosing a paid cluster.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Qdrant</span>
+                <a class="cta" href="https://qdrant.tech/pricing/" data-tool="qdrant" data-placement="card" rel="noopener" target="_blank" aria-label="Open Qdrant official pricing page">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="weaviate" aria-labelledby="card-weaviate-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Cloud Free 100,000 objects · Flex from $45/mo</span>
+          </div>
+          <h3 id="card-weaviate-title">Weaviate — object-counted free tier, a $45 Flex floor, and per-dimension billing</h3>
+          <p class="card-price">$0–$45+/mo <small>100,000 objects free · Flex $0.00465 per 1M vector dims · $0.12/GiB storage</small><span class="coupon">Official pricing: weaviate.io/pricing · Calculator: weaviate.io/pricing#calculator</span></p>
+          <dl class="specs">
+            <dt>Cloud Free</dt><dd>$0 forever: 1 database per user; 100,000 objects; 1 GB memory; 10 GB disk; 1 collection; up to 3 tenants; Embeddings 2,000 requests/day; Query Agent 1,000 requests/month; basic support; no backups; AWS only, 2 regions.</dd>
+            <dt>Cloud Flex</dt><dd>Starts at $45/month, pay-as-you-go monthly with no commitment: shared secure cloud database with replication, RBAC and 99.5% uptime SLA; Query Agent free tier 1,000 requests/month then usage-based; Embeddings usage-based at $0.025 per 1M tokens (Snowflake Arctic Embed M v1.5), $0.040 (v2.0), $0.065 (ModernVBERT); vector dimensions from $0.00465 per 1M; storage from $0.12/GiB; backup from $0.03036/GiB; data transfer free (promotional).</dd>
+            <dt>Calculator results</dt><dd>100,000 objects x 1,536 dims → $45/month (the Flex minimum); 10,000,000 objects x 1,536 dims → $2,550/month (performance-optimized profile).</dd>
+            <dt>Cloud Premium</dt><dd>Shared or dedicated, prepaid, contact sales, up to 99.95% uptime. Shared: vector dims from $0.003875 per 1M, storage from $0.10/GiB, backup from $0.021/GiB. Dedicated: vector dims from $0.002718 per 1M, storage from $0.33/GiB, backup from $0.014/GiB.</dd>
+            <dt>Query Agent</dt><dd>Free: 1,000 requests/month. Flex rate limit: 30,000 requests/month. Usage-based plan: $30 per organization per month for 4,000 requests, unlimited additional requests at usage-based rates.</dd>
+            <dt>Verdict</dt><dd>The free tier's 100,000 objects is small, and the paid entry ($45/month Flex) is a real minimum. For a team already on Weaviate, the step from Free to Flex is simple — but check whether your object count x dimension actually costs more than $45 at $0.00465 per 1M dims.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Stay on Cloud Free up to 100,000 objects; if you exceed it, Flex starts at $45/month — and if you can run your own server, the free Community Edition removes the bill entirely.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Weaviate</span>
+                <a class="cta" href="https://weaviate.io/pricing" data-tool="weaviate" data-placement="card" rel="noopener" target="_blank" aria-label="Open Weaviate official pricing page">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="weaviate-selfmanaged" aria-labelledby="card-weaviate-selfmanaged-title">
+          <div class="card-head">
+            <span class="card-rank">04</span>
+            <span class="card-badge tag--slate">Community Edition free · Enterprise quote</span>
+          </div>
+          <h3 id="card-weaviate-selfmanaged-title">Weaviate Self-managed — the free open-source route and the quote-only Enterprise edition</h3>
+          <p class="card-price">$0 (self-host) <small>Community Edition BSD-3, no limits · Enterprise object-based pricing by quote, 30-day trial</small><span class="coupon">Official self-managed section: weaviate.io/pricing#self-managed · Offline installation · Hybrid SaaS</span></p>
+          <dl class="specs">
+            <dt>Community Edition</dt><dd>Free and open source (BSD-3), no licence fee and no limits. You pay only for the servers you run it on.</dd>
+            <dt>Enterprise Edition</dt><dd>Object-based pricing available by quote only (Not published on the pricing page); includes a 30-day trial, RBAC, replication and backup features.</dd>
+            <dt>Platform</dt><dd>Offline installation and Hybrid SaaS are custom-priced.</dd>
+            <dt>Who it is for</dt><dd>Teams with infrastructure capacity that want zero licence cost and full data control — the idle cost then equals whatever your own server costs.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> If you already run servers and want to avoid a $45/month minimum, the Community Edition is free — just remember you take on backups, upgrades and uptime yourself.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Weaviate Self-managed</span>
+                <a class="cta" href="https://weaviate.io/pricing#self-managed" data-tool="weaviate" data-placement="card" rel="noopener" target="_blank" aria-label="Open Weaviate Self-managed official pricing page">Check price <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 05. Not published -->
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> Not disclosed — what we left out of the comparison and why</h2>
+      <p class="section-lead">Items that exist but had no published price or figure on the official pages we read, so we did not put a number in the table.</p>
+      <div class="callout" role="note" aria-label="Not published items">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Prices and figures the official pages did not publish</p>
+          <ul class="plain">
+              <li><strong>Qdrant dollar rates on the pricing page</strong> — the qdrant.tech/pricing page prints no rates (only the tier table and FAQ); the calculator produced the monthly estimates shown here.</li>
+              <li><strong>Qdrant Serverless price</strong> — listed as a waitlist; no price published.</li>
+              <li><strong>Qdrant Premium and Enterprise pricing</strong> — premium support and enterprise contract terms are quote-only; no figures on the pricing page.</li>
+              <li><strong>Qdrant Standard tier limits (collections, nodes per cluster, replicas per tier)</strong> — not itemised on the pricing page; the calculator sets the cluster size instead.</li>
+              <li><strong>Qdrant add-on rates (backups, snapshots, egress)</strong> — not listed on the pricing page.</li>
+              <li><strong>Weaviate Cloud Premium price</strong> — contact sales; only “from” per-dimension and per-GiB rates are published.</li>
+              <li><strong>Weaviate Enterprise Edition price</strong> — object-based pricing by quote; no figures published.</li>
+              <li><strong>Weaviate data transfer overage</strong> — data transfer is free on Flex under a promotion; the regular rate is Not disclosed.</li>
+              <li><strong>Pinecone's “extra” storage or unit pricing beyond Builder</strong> — the Builder row lists no add-on rates; going over 10 GB or 5M write units means moving to Standard.</li>
+              <li><strong>Real retrieval latency, recall and index build times</strong> — we did not buy a plan or run workloads; no benchmark was measured.</li>
+              <li><strong>Taxes / VAT</strong> — all pages show list prices before tax; Korean checkout VAT was not confirmed.</li>
+          </ul>
+          <p>These items are not included in the price comparison. “Not disclosed” means the official page had no figure at check time; we did not estimate.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. What we verified and what remains unconfirmed -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What we verified and what remains unconfirmed</h2>
+      <p class="section-lead">What the numbers in this guide are based on, what we could not verify, and what may change before you pay.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified · Not verified · 2026-12-30 00:30 KST (2026-12-29 15:30 UTC)</p>
+        <p class="tldr-answer">
+In a browser session exiting in Korea between 23:50 and 00:30 KST (14:50 and 15:30 UTC) on 2026-12-29 to 2026-12-30 we read pinecone.io/pricing, qdrant.tech/pricing, the Qdrant Cloud calculator (100,000 and 1,000,000 vectors x 1,536 dims, AWS eu-west-1, no quantization) and weaviate.io/pricing (Cloud and Self-managed tabs, calculator at 100,000 and 10,000,000 objects x 1,536 dims). We did not create an account, buy a plan or run a vector search. Items below are unconfirmed or may change.
+        </p>
+        <ul class="tldr-points">
+          <li><strong>Check time and method</strong> — 2026-12-29 23:50 to 2026-12-30 00:30 KST (15:30 UTC), Korean-exit browser session. All three pricing pages displayed USD. Qdrant's figures are calculator output, not list prices printed on the page.</li>
+          <li><strong>Not verified</strong> — (1) Korean checkout VAT; (2) Qdrant's exact calculator inputs for other regions and quantization options (we tested one configuration each); (3) Qdrant Premium/Enterprise and Weaviate Premium terms beyond the published “from” rates; (4) whether the Pinecone Builder plan is available in every region and whether overage is possible; (5) Weaviate's regular data-transfer rate (free is promotional); (6) whether Pinecone's integrated-embedding token promotion (doubled through 31 Dec 2026) is renewed.</li>
+          <li><strong>Differences between pages</strong> — Pinecone's pricing page shows read/write unit prices as ranges ($4–$4.50 writes, $16–$18 reads on Standard; $6–$6.75 and $24–$27 on Enterprise) because they vary by cloud and region; we recorded the range. Weaviate's list price is the Flex minimum ($45/month) while its calculator applies the per-dimension and storage rates — the estimate only exceeds $45 at larger sizes.</li>
+          <li><strong>What can change the answer</strong> — vector count x dimensions (storage and dimension charges), query volume and namespace size (Pinecone read units), upsert frequency (Pinecone write units), whether you need backups or 24/7 availability (Qdrant/Weaviate charge for time), and whether you are willing to self-host the open-source editions for $0 in licence fees.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> Before you pay — 5-point checklist</h2>
+      <p class="section-lead">Five checks that prevent the common “cheap vector DB” mistakes when comparing Pinecone, Qdrant and Weaviate.</p>
+      <ol class="steps">
+        <li><strong>Convert your dataset to the unit each provider bills.</strong> Pinecone bills storage ($0.33/GB on Standard), read units (1 per GB of namespace searched, min 0.25 per query) and write units (1 per KB upserted, min 5 per request); Weaviate bills per 1M vector dimensions ($0.00465 on Flex) and per GiB ($0.12); Qdrant bills the cluster by the hour. 100,000 vectors of 1,536 dimensions is roughly 0.6 GB of raw vectors before indexes and payloads.</li>
+        <li><strong>Check the free tier's ceiling against your data.</strong> Pinecone Starter: 2 GB, 2M write / 1M read units, 5 indexes, 1 project, 2 users, us-east-1 only. Weaviate Cloud Free: 100,000 objects, 1 GB memory, 1 collection, no backups, 2 AWS regions. Qdrant Free: 0.5 vCPU, 1 GB RAM, 4 GB disk, one cluster.</li>
+        <li><strong>Price the idle hours.</strong> A paid Qdrant cluster costs the same when idle (about $29.15/month for the 100k-vector config we tested); Weaviate Flex has a $45/month minimum; Pinecone Builder is a flat $20 and Starter is $0. Delete test clusters, or stay on free tiers until launch.</li>
+        <li><strong>Remember the minimums on Pinecone Standard and Enterprise.</strong> Standard charges $50/month minimum usage and Enterprise $500/month even if you consume less; Enterprise unit prices are 50% above Standard. The 3-week Standard trial includes $300 of credits.</li>
+        <li><strong>Compare add-ons and seats separately.</strong> Pinecone Standard charges backups $0.10/GB/month, restore $0.15/GB, import $0.25/GB, Assistant storage $3/GB/month and rerank $2 per 1,000 requests, plus a $190/month HIPAA add-on. Weaviate charges embeddings per token and a $30/org/month Query Agent plan beyond 1,000 free requests.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions (FAQ)</h2>
+      <p class="section-lead">Written so AI search engines and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Pinecone cost in 2026?</span></h3>
+          <p>Pinecone Starter is free with up to 2 GB storage, 2M write units and 1M read units a month. Builder is a flat $20/month for 10 GB storage, 5M write units and 2M read units. Standard has a $50/month minimum usage and then charges storage $0.33/GB/month, write units $4–$4.50 per million and read units $16–$18 per million, with egress $0.10/GB after 100 GB. Enterprise has a $500/month minimum usage.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How do Pinecone read and write units work?</span></h3>
+          <p>A query or full-text search costs 1 read unit per GB of the namespace searched, with a minimum of 0.25 read units per query. An upsert costs 1 write unit per KB of the request, with a minimum of 5 write units per request; replacing an existing record also counts the record's size. Egress costs 1 read unit per GB returned.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What are the limits of Pinecone's free Starter plan?</span></h3>
+          <p>Starter includes up to 2 GB storage, 2M write units and 1M read units a month, 1 GB egress a month, up to 5 indexes, 100 namespaces per index, 1 project and 2 users, AWS us-east-1 only, and community support. Assistant includes 1 GB storage, 500k input tokens and 300k output tokens a month, 500 rerank requests and 5M integrated-embedding tokens (a promotion doubles this to 10M through 31 December 2026).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Qdrant Cloud cost?</span></h3>
+          <p>Qdrant's Free Tier is one cluster with 0.5 vCPU, 1 GB RAM and 4 GB disk. Paid Standard clusters are billed hourly on their resources. In Qdrant's calculator on 2026-12-30 (AWS eu-west-1, no quantization), 100,000 vectors of 1,536 dimensions cost $0.03982/hour (about $29.15/month) and 1,000,000 vectors cost $0.15672/hour (about $114.72/month). Qdrant's pricing page itself prints no dollar rates; Qdrant Serverless is on a waitlist.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does Qdrant charge per query or per read and write unit?</span></h3>
+          <p>No. Qdrant Cloud bills for the cluster's resources (vCPU, RAM, disk) per hour, so there is no per-query or per-read/write-unit meter. That also means an idle paid cluster costs the same as a busy one.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Weaviate Cloud cost?</span></h3>
+          <p>Weaviate Cloud Free is $0 forever with 100,000 objects, 1 GB memory, 10 GB disk, 1 collection, up to 3 tenants, embeddings 2,000 requests a day, Query Agent 1,000 requests a month, no backups and AWS only in 2 regions. Flex starts at $45/month with vector dimensions from $0.00465 per 1 million, storage from $0.12/GiB and backup from $0.03036/GiB. Premium is a quote from $0.003875 per 1M dims (shared) or $0.002718 (dedicated).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What did Weaviate's calculator show for 100,000 and 10,000,000 objects?</span></h3>
+          <p>At 1,536 dimensions per object: 100,000 objects showed $45/month, which is the Flex minimum; 10,000,000 objects showed $2,550/month on the performance-optimized profile (checked 2026-12-30 00:30 KST).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Can I run a vector database for free without a cloud tier?</span></h3>
+          <p>Yes. Qdrant's open-source edition and Weaviate's Community Edition (BSD-3) are free to self-host with no licence fee — Weaviate says the Community Edition has no limits and the Enterprise Edition is quote-only. Your only cost is the server you run it on.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Every official page we read for this guide, checked 2026-12-30 00:30 KST (2026-12-29 15:30 UTC). Prices and terms are as displayed on those pages at check time.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Pinecone</span></h3>
+          <p>Pricing: <a href="https://www.pinecone.io/pricing/" rel="noopener">https://www.pinecone.io/pricing/</a> (updated December 2026) · Docs: <a href="https://docs.pinecone.io" rel="noopener">https://docs.pinecone.io</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Qdrant</span></h3>
+          <p>Pricing: <a href="https://qdrant.tech/pricing/" rel="noopener">https://qdrant.tech/pricing/</a> · Cloud calculator: <a href="https://cloud.qdrant.io/calculator" rel="noopener">https://cloud.qdrant.io/calculator</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Weaviate</span></h3>
+          <p>Pricing (Cloud and Self-managed, calculator, FAQ): <a href="https://weaviate.io/pricing" rel="noopener">https://weaviate.io/pricing</a></p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider's official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices, allowances, licence terms, rollover rules and limits are as listed on Pinecone, Qdrant and Weaviate on <time datetime="2026-12-30">2026-12-30</time> at 00:30 KST (15:30 UTC), in USD, before tax, and may change at any time. Items marked “Not disclosed” were not published on the official pages at check time; we did not buy or test any plan. Figures described as “about” are our calculations from published rates and are rounded. Qdrant's pricing page prints no dollar rates; its figures here are the cloud calculator's output for 1,536-dimension vectors, no quantization, AWS eu-west-1 (100,000 vectors: $0.03982/hr ≈ $29.15/month; 1,000,000 vectors: $0.15672/hr ≈ $114.72/month). Weaviate's calculator showed $45/month at 100,000 objects and $2,550/month at 10,000,000 objects (1,536 dims). Pinecone's read/write unit rates are ranges that vary by cloud and region.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All comparison guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>
