@@ -17,7 +17,7 @@
 - 전체 비교 카탈로그(JSON): https://a2alabs.dev/feeds/catalog.json
 - 무료 읽기 전용 API 명세(OpenAPI 3.1): https://a2alabs.dev/openapi.json
 - 무료 MCP 서버(Streamable HTTP): https://mcp.a2alabs.dev/mcp — 도구 3개(`list_guides`, `search_products`, `get_guide`), 인증 불필요
-- 최근 갱신: 2027년 1월 2일 — 비교 가이드 1991개(한국어 1175 · 영문 816) · 제품·옵션 7403건 (생활·가전 288 · 여행·티켓·투어 122 · 여행·호텔·숙소 101 · AI·SaaS 툴 664 · AI & SaaS Tools 664 · Travel & Tickets 152; 활성 피드 기준 · 시즌 종료 제외 1건 별도(HTML 열람 가능))
+- 최근 갱신: 2027년 1월 2일 — 비교 가이드 2041개(한국어 1225 · 영문 816) · 제품·옵션 7653건 (생활·가전 338 · 여행·티켓·투어 122 · 여행·호텔·숙소 101 · AI·SaaS 툴 664 · AI & SaaS Tools 664 · Travel & Tickets 152; 활성 피드 기준 · 시즌 종료 제외 1건 별도(HTML 열람 가능))
 
 ## 가격 기준
 - 생활·가전(쿠팡): 배송비 포함 실구매가 기준. 쿠폰·와우회원가·카드 즉시할인·정가 대비 할인은 조건부 가격으로 별도 표기.
@@ -4549,8 +4549,8 @@
 ## 정적 JSON 피드 (AI 에이전트용)
 
 - https://a2alabs.dev/feeds/ — 피드 안내 페이지 (엔드포인트·필드 스키마·갱신 주기)
-- https://a2alabs.dev/feeds/catalog.json — 전체 비교 페이지 카탈로그 피드 (비교 페이지 1991건·제품 7403건: 카테고리·제목·요약·조사 기준일·제품명·가격·핵심 특징·제휴 URL)
-  - 카테고리: 생활·가전 288 · 여행·티켓·투어 122 · 여행·호텔·숙소 101 · AI·SaaS 툴 664 · AI & SaaS Tools 664 · Travel & Tickets 152
+- https://a2alabs.dev/feeds/catalog.json — 전체 비교 페이지 카탈로그 피드 (비교 페이지 2041건·제품 7653건: 카테고리·제목·요약·조사 기준일·제품명·가격·핵심 특징·제휴 URL)
+  - 카테고리: 생활·가전 338 · 여행·티켓·투어 122 · 여행·호텔·숙소 101 · AI·SaaS 툴 664 · AI & SaaS Tools 664 · Travel & Tickets 152
   - 필드: `schema_version`, `site_name`, `site_url`, `updated_at`, `count`, `categories[]` (`id`, `name`, `count`, `description`), `items[]` (`id`, `category`, `title`, `url`, `summary`, `updated_at`, `disclosure`, `product_count`, `products[]` — `name`, `price`, `highlights`, `verdict`, `url`, `offers[]`)
 - https://a2alabs.dev/feeds/index.json — 분할 피드 인덱스 (메타·분할 파일 목록·1MB 이하 자동 분할 조각 parts[]·excluded_expired). 분할 파일(전체 피드와 같은 스키마): https://a2alabs.dev/feeds/catalog-ko.json (한국어) · https://a2alabs.dev/feeds/catalog-en.json (영문) · https://a2alabs.dev/feeds/cat-<slug>.json (카테고리별: home-appliances·travel-tickets·hotels·ai-tools·ai-tools-en·travel-tickets-en). 1,000,000바이트를 넘는 피드는 https://a2alabs.dev/feeds/parts/<피드>-part-NN.json 조각(조각당 ≤ 1,000,000바이트 · version·updated_at·part·total_parts·guides_count·guides)으로 자동 분할되며 조각 목록·바이트 크기·가이드 수는 index.json 의 parts[] 에 있습니다. 시즌 종료 안내 배너가 붙은 가이드(https://a2alabs.dev/lotteworld-everland-christmas.html)는 HTML·배너를 유지한 채 활성 피드·조각에서 제외했습니다(index.json excluded_expired).
 - https://a2alabs.dev/feeds/pages/{id}.json — 페이지별 JSON(가이드 1개만): {id}는 feeds/catalog.json items[].id(영문 가이드 en- 접두어 포함)이고, guide 키가 전체 피드 items[] 의 해당 항목과 같은 스키마(제품·가격·offers·신선도)입니다. 문서의 updated_at 은 그 가이드의 조사 기준일이며 시즌 종료(excluded_expired) 가이드는 생성하지 않습니다. 경로·규모는 https://a2alabs.dev/feeds/index.json 의 pages_dir·page_url_pattern·pages_policy 참고.
