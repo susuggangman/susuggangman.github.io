@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오픈미터(콩 코넥트) vs 앰버플로 vs 차지비 2027: 사용 기록 한도·과금액 비율·초과 요금 함정</title>
+  <meta name="description" content="2027-01-02 확인한 오픈미터(OpenMeter, 콩 코넥트 미터링·빌링)·앰버플로(Amberflo)·차지비(Chargebee) 요금: 콩 코넥트 플러스는 월 $25부터 시작해 사용 기록 100만 건당 $20(최대 1,000만 건)과 과금 금액의 0.4%(최대 $250,000)를 받고, 앰버플로는 스타트업 월 $99·성장형 월 $599에 추가 기록 1만 건당 $5와 추가 과금액 0.54%, 차지비 플로우는 월 청구 금액의 0.80% 또는 월 $99에 0.65%이고 사용 기록 1억 건이 포함됩니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/openmeter-vs-amberflo-vs-chargebee-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/openmeter-vs-amberflo-vs-chargebee-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/openmeter-vs-amberflo-vs-chargebee-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/openmeter-vs-amberflo-vs-chargebee-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/openmeter-vs-amberflo-vs-chargebee-pricing.html">
+  <meta property="og:title" content="오픈미터(콩 코넥트) vs 앰버플로 vs 차지비 2027: 사용 기록 한도·과금액 비율·초과 요금 함정">
+  <meta property="og:description" content="사용 기록 500만 건·월 과금액 5만 달러 기준으로 미터링·과금 엔진 비교: 건당 요율, 과금액 비율, 기록 상한, 3년 총액.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/openmeter-vs-amberflo-vs-chargebee-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="오픈미터(콩 코넥트)·앰버플로·차지비 요금 비교 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="오픈미터(콩 코넥트) vs 앰버플로 vs 차지비 2027: 사용 기록 한도·과금액 비율·초과 요금 함정">
+  <meta name="twitter:description" content="사용 기록 500만 건·월 과금액 5만 달러 기준으로 미터링·과금 엔진 비교: 건당 요율, 과금액 비율, 기록 상한, 3년 총액.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/openmeter-vs-amberflo-vs-chargebee-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "오픈미터(콩 코넥트) vs 앰버플로 vs 차지비 2027: 사용 기록 한도·과금액 비율·초과 요금 함정",
+  "url": "https://a2alabs.dev/openmeter-vs-amberflo-vs-chargebee-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2027-01-02 확인한 오픈미터(OpenMeter, 콩 코넥트 미터링·빌링)·앰버플로(Amberflo)·차지비(Chargebee) 요금: 콩 코넥트 플러스는 월 $25부터 시작해 사용 기록 100만 건당 $20(최대 1,000만 건)과 과금 금액의 0.4%(최대 $250,000)를 받고, 앰버플로는 스타트업 월 $99·성장형 월 $599에 추가 기록 1만 건당 $5와 추가 과금액 0.54%, 차지비 플로우는 월 청구 금액의 0.80% 또는 월 $99에 0.65%이고 사용 기록 1억 건이 포함됩니다.",
+  "numberOfItems": 11,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "오픈미터 오픈 소스(아파치 2.0) — 라이선스 $0 직접 운영, 카프카·클릭하우스·포스트그레스·인력 부담",
+      "description": "사용 기록 수집, 측정기와 실시간 집계, 요금제, 구독, 크레딧, 이용 권한, 고객 포털, 스트라이프 연동, 응용 프로그램 인터페이스와 개발 도구.",
+      "url": "https://github.com/openmeterio/openmeter",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "콩 코넥트 플러스(미터링·빌링 요율) — 월 $25부터 + 이용료 기록 100만 건당 $20 · 과금액의 0.4%",
+      "description": "관리형 오픈미터 엔진: 사용 기록 수집, 측정기, 요금, 청구서, 토큰 예산·현황 파악, 30일 무료 체험, 카드 불필요.",
+      "url": "https://www.konghq.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "콩 코넥트 엔터프라이즈(미터링·빌링) — 맞춤 견적, 연 결제 기록·과금액 규모 할인",
+      "description": "플러스 기능에 접근 제어, 감사 기록, 높은 한도, 전담 지원, 맞춤 사용량을 더함.",
+      "url": "https://www.konghq.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "앰버플로 스타트업 — 월 $99 사용 기록 1만 건, 과금액 $10,000까지",
+      "description": "클라우드 미터링·과금 플랫폼, 측정기, 요금제, 청구서, 대시보드, 30일 무료 체험(무료 요금제 없음).",
+      "url": "https://www.amberflo.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "앰버플로 성장형 — 월 $599 기록 50만 건, 과금액 $100,000, 추가 기록 1만 건당 $5, 추가 과금액 0.54%",
+      "description": "스타트업 기능에 더 큰 사용량과 작업 흐름, 지원을 더함.",
+      "url": "https://www.amberflo.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "앰버플로 맞춤(및 에센셜) — 견적 월 과금액 100만 달러 이상, 기록 무제한",
+      "description": "맞춤 가격에 작업 흐름 무제한, 대량 할인, 통합 로그인, 역할 기반 접근 권한. 에센셜은 시연 신청으로 표시.",
+      "url": "https://www.amberflo.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "차지비 플로우 — 종량형 — 월 청구 금액의 0.80% $50,000이면 월 $400, $100,000이면 월 $800",
+      "description": "가격표·청구서, 사용 기록 수집·과금, 실시간 사용 한도·알림, 사용량·매출 분석, 가격표 실험, 결제 대행사 40곳 넘게 연동.",
+      "url": "https://www.chargebee.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "차지비 플로우 — 월 약정형 — 월 $99 + 0.65% $50,000이면 월 $424, $100,000이면 월 $749",
+      "description": "종량형 플로우와 같은 기능에 월 $99를 내고 비율을 낮춤.",
+      "url": "https://www.chargebee.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "차지비 엔터프라이즈 — 견적 유료 추가 항목으로 사용 기록 최대 5억 건",
+      "description": "다중 사업체 관리, 최대 30단계 계정 계층, 계약 조건, 즉시 할인. 유료 추가 항목으로 월 사용 기록 5억 건, 엔터프라이즈 접근 제어, 클라우드 저장소·스노우플레이크 데이터 내보내기.",
+      "url": "https://www.chargebee.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "콩 코넥트 중복 제거·보관 규칙 — 요금에 포함된 규칙 중복 제거 24시간, 보관 2년",
+      "description": "이벤트 식별자와 발생원이 같은 기록은 24시간 안에서 한 번만 처리하고, 기록은 기본 2년 보관.",
+      "url": "https://developer.konghq.com/metering-and-billing/events/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "차지비 결제 대행·세금 수수료 — 별도 연결한 결제 대행사가 청구",
+      "description": "결제 대행사 40곳 넘게 연결, 결제 페이지, 고객 포털, 자동 재청구.",
+      "url": "https://www.chargebee.com/pricing/",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/openmeter-vs-amberflo-vs-chargebee-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "오픈미터 요금은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "직접 운영하면 아파치 2.0으로 무료입니다. 관리형인 콩 코넥트 미터링·빌링은 플러스 요금제에서 월 $25부터 시작해 수집 기록 100만 건당 $20(최대 1,000만 건)과 과금 금액의 0.4%(최대 $250,000)를 받고, 그 이상은 엔터프라이즈입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "오픈미터 클라우드는 계속 쓸 수 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "오픈미터는 2025년 9월 콩에 합류했고 클라우드 서비스는 콩 코넥트 미터링·빌링이 되었습니다. 기존 오픈미터 클라우드 고객은 openmeter.cloud에서 환경을 계속 사용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "앰버플로 요금은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "스타트업 월 $99(사용 기록 1만 건, 과금액 $10,000까지), 성장형 월 $599(기록 50만 건, 과금액 $100,000까지)이며 추가 기록 1만 건당 $5와 추가 과금액 0.54%가 붙습니다. 맞춤은 월 과금액 100만 달러 이상과 기록 무제한에 견적입니다. 확인일에는 요금 페이지가 보안 연결에 실패해 2026-09-19 기록 값을 인용했습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "차지비 플로우 요금은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월 청구 금액의 0.80%에 기본료 $0, 또는 월 $99에 0.65%이며 둘 다 월 사용 기록 1억 건과 결제 대행사 40곳 넘는 연결을 포함합니다. 차지비 슬라이더는 월 청구 금액 $66,000을 두 방식의 손익분기점으로 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "포함된 기록을 넘으면 어떻게 되나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "콩 플러스는 기록 1,000만 건·과금액 $250,000을 넘으면 엔터프라이즈 업그레이드를 안내합니다. 앰버플로 성장형은 추가 기록 1만 건당 $5와 추가 과금액 0.54%를 받습니다. 차지비는 1억 건 초과 요금을 공개하지 않고 엔터프라이즈에서 최대 5억 건을 추가 항목으로 팝니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "콩은 중복 기록을 세나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이벤트 식별자와 발생원이 같은 기록은 24시간 안에서만 중복 제거합니다. 그보다 오래 전 기록을 다시 보내면 새 기록으로 세고, 구독이 만들어지기 전에 보낸 기록은 청구되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사용 기록 500만 건·월 과금액 5만 달러에서 가장 싼 곳은?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "콩 코넥트 플러스가 월 약 $325, 차지비 플로우가 종량형 $400 또는 월 약정형 $424, 앰버플로 성장형이 월 $2,849입니다. 앰버플로는 50만 건 포함량을 넘는 450만 건에 추가 팩 $2,250이 붙기 때문입니다. 3년 총액은 $11,700, $14,400, $102,564입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "차지비는 세금을 대신 처리하는 공식 판매 대행인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 차지비는 결제 대행사 40곳 넘게와 세금 서비스에 연결되는 청구·결제 계층입니다. 결제 대행·세금 서비스 수수료는 별도이고 차지비 자체 요금은 청구 금액의 비율입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "오픈미터를 무료로 직접 운영할 수 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아파치 2.0으로 무료로 운영할 수 있지만 문서상 카프카에서 클릭하우스로 흐르는 구성이 필요하고 배포판이 베타라 호환되지 않는 변경이 있을 수 있습니다. 클라우드·모니터링·업그레이드 비용은 직접 부담하며 결제 처리나 세금 엔진이 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "앰버플로는 AI 토큰 사용량을 어떻게 과금하나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "응용 프로그램 인터페이스 호출이나 언어 모델 토큰을 모델·입출력 종류 같은 차원과 함께 기록하고, 단가·구간·선불 요금제로 계산합니다. 다만 공개 요금제의 기록 상한은 1만 건과 50만 건이라 무거운 토큰 미터링은 성장형 초과 팩이나 맞춤 견적이 됩니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "오픈미터 vs 앰버플로 vs 차지비 요금 비교",
+      "item": "https://a2alabs.dev/openmeter-vs-amberflo-vs-chargebee-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "오픈미터(콩 코넥트) vs 앰버플로 vs 차지비 2027: 사용 기록 한도·과금액 비율·초과 요금 함정",
+  "description": "2027-01-02 확인한 오픈미터(OpenMeter, 콩 코넥트 미터링·빌링)·앰버플로(Amberflo)·차지비(Chargebee) 요금: 콩 코넥트 플러스는 월 $25부터 시작해 사용 기록 100만 건당 $20(최대 1,000만 건)과 과금 금액의 0.4%(최대 $250,000)를 받고, 앰버플로는 스타트업 월 $99·성장형 월 $599에 추가 기록 1만 건당 $5와 추가 과금액 0.54%, 차지비 플로우는 월 청구 금액의 0.80% 또는 월 $99에 0.65%이고 사용 기록 1억 건이 포함됩니다.",
+  "url": "https://a2alabs.dev/openmeter-vs-amberflo-vs-chargebee-pricing.html",
+  "image": "https://a2alabs.dev/en/og/openmeter-vs-amberflo-vs-chargebee-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">오픈미터 vs 앰버플로 vs 차지비 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2027-01-02 03:15 KST 확인 · 미국 달러</li>
+      <li>사용량 미터링·과금 엔진 · 사용 기록·과금 금액·초과 요금</li>
+      <li>오픈미터(콩 코넥트) · 앰버플로 · 차지비</li>
+    </ul>
+    <h1>
+      오픈미터(콩 코넥트) vs 앰버플로 vs 차지비 2027: 사용 기록 한도·과금액 비율·초과 요금 함정
+      <span class="h1-sub">매달 수백만 건의 사용 기록이 쌓일 때 가장 싼 과금 엔진은 어디이고, 청구 금액의 몇 퍼센트를 떼는 곳은 어디일까?</span>
+    </h1>
+    <div class="lede">
+      <p>오픈미터(OpenMeter)와 앰버플로(Amberflo), 차지비(Chargebee)는 모두 AI·소프트웨어 제품의 사용 기록을 청구서로 바꿔 준다고 말하지만, 청구서를 만드는 단위가 서로 다릅니다. 오픈미터는 아파치 2.0 오픈 소스 프로젝트로 2025년 9월 콩(Kong)에 합류했고, 관리형 서비스인 콩 코넥트 미터링·빌링은 플러스 요금제에서 월 $25부터 시작해 사용 기록 100만 건당 $20(최대 1,000만 건)과 과금 금액의 0.4%(최대 $250,000)를 받습니다. 앰버플로는 월 $99와 $599 요금제를 공개하면서 사용 기록 수와 과금 금액에 각각 상한을 두고, 추가 기록 1만 건당 $5와 추가 과금액의 0.54%를 받습니다. 차지비 플로우는 월 청구 금액의 0.80% 또는 월 $99에 0.65%를 받고 사용 기록 1억 건을 포함합니다.</p>
+      <p>이 글은 같은 두 가지 상황(사용 기록 500만 건·월 과금액 5만 달러, 사용 기록 1,000만 건·월 과금액 10만 달러)을 각 업체가 공개한 요율에 그대로 적용해 비교하고, 상한·초과 요율·보관 규칙·무료 체험 조건까지 정리합니다. 브리프에 있던 오브(Orb)는 라이브 A2A Labs 가이드 ‘오브 vs 라고 vs 메트로놈’이 이미 다루고 있어 차지비로 바꿨으며, 모든 링크는 업체 공식 페이지로 바로 연결되고 제휴 링크는 쓰지 않았습니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-02T03:15+09:00">2027-01-02 03:15 KST</time> (18:15 UTC)</li>
+      <li><strong>기준</strong>공식 요금 페이지, 요율표, 제품 문서, 개발자 문서</li>
+      <li><strong>통화</strong>미국 달러, 세금 전</li>
+      <li><strong>플랜</strong>오픈미터 아파치 2.0 무료 · 콩 코넥트 플러스 월 $25부터 이용료 별도 · 앰버플로 스타트업 $99, 성장형 $599, 맞춤 · 차지비 플로우 $0 + 0.80% 또는 $99 + 0.65%, 엔터프라이즈 견적</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-02 03:15 KST · USD · 사용량 미터링·과금 엔진 요금 · official pages · Prices may change</p>
+        <p>수치는 2027-01-02 03:15 KST에 오픈미터 요금·소개 페이지, 콩 요금 페이지(미터링·빌링 요율과 플러스·엔터프라이즈 요금표), 콩 개발자 문서, 차지비 요금 페이지, 앰버플로 문서에서 직접 읽었습니다. 앰버플로 요금 페이지는 확인일에 우리 네트워크에서 보안 연결 협상이 실패해 불러오지 못했고, $99·$599 요금은 2026-09-19에 마지막으로 기록된 업체 요금 페이지 값이며 직접 다시 읽지 못한 항목으로 표시했습니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 사용 기록 500만 건·월 과금액 5만 달러일 때 오픈미터·앰버플로·차지비 요금은 각각 얼마일까?</h2>
+      <p class="section-lead">가격은 2027-01-02 03:15 KST에 확인한 공식 정가입니다. 상황 A는 사용 기록 500만 건과 월 과금액 5만 달러, 상황 B는 1,000만 건과 10만 달러, 상황 C는 50만 건과 1만 달러입니다. 각각 기본 이용료에 기록 요금과 과금액 요금을 더한 값입니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · 오픈미터 vs 앰버플로 vs 차지비 · 확인 2027-01-02 03:15 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">한눈에 보기: 사용 기록 500만 건·월 과금액 5만 달러 기준 오픈미터(콩 코넥트)·앰버플로·차지비(미국 달러, 세금 전)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">사용 기록 50만 건·월 과금액 1만 달러의 작은 제품</th>
+                <td><strong>콩 코넥트 플러스</strong></td>
+                <td><span class="price-main">월 $75</span><br><span class="price-sub">기본 $25 + 기록 $10 + 과금액 $40</span></td>
+                <td>콩 코넥트 미터링·빌링: 사용 기록 수집, 측정기 정의, 요금 설계, 청구서, 30일 무료 체험.</td>
+                <td class="qa-trap">플러스 요금제에는 월 상한(사용 기록 1,000만 건, 과금액 $250,000)이 있어 넘으면 상위 요금제 안내가 나오고 결국 엔터프라이즈 계약으로 가야 합니다. $25는 시작가일 뿐 상한이 아닙니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">매달 수백만 건이 쌓이고 엔지니어가 직접 서버를 운영할 수 있는 팀</th>
+                <td><strong>오픈미터 오픈 소스</strong></td>
+                <td><span class="price-main">라이선스 $0</span><br><span class="price-sub">카프카·클릭하우스·포스트그레스·서버·인력은 직접 부담</span></td>
+                <td>아파치 2.0 미터링·과금 엔진: 실시간 집계, 요금제, 구독, 선불 크레딧, 이용 권한, 고객 포털, 스트라이프 연동.</td>
+                <td class="qa-trap">배포판은 베타로 표시되어 호환되지 않는 변경이 있을 수 있고, 결제 처리·세금·회계 시스템이 아닙니다. 서버 운영 비용은 이용자 몫입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">사용 기록 500만 건·월 과금액 5만 달러의 AI 제품</th>
+                <td><strong>차지비 플로우(종량형)</strong></td>
+                <td><span class="price-main">월 $400</span><br><span class="price-sub">$50,000의 0.80% · 3년 $14,400</span></td>
+                <td>사용 기록 1억 건 포함, 사용 기록 수집·과금, 가격표·청구서, 실시간 사용 한도, 40곳 넘는 결제 대행사 연동.</td>
+                <td class="qa-trap">청구하는 금액의 비율이라 가격을 올리거나 갱신 매출이 늘면 그만큼 요금도 오르고, 엔터프라이즈 전까지 상한이 없습니다. 이 규모에서 월 약정형은 월 $424이며 손익분기점은 $66,000입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">공개된 구간제 요금과 기록 초과 단가를 원하는 팀</th>
+                <td><strong>앰버플로 성장형</strong></td>
+                <td><span class="price-main">월 $599 + 기록 1만 건당 $5</span><br><span class="price-sub">사용 기록 500만 건이면 월 $2,849(추가 팩 450개) · 3년 $102,564</span></td>
+                <td>월 사용 기록 50만 건과 과금액 $100,000까지 포함, 추가 과금액 0.54%, 추가 기록 1만 건당 $5.</td>
+                <td class="qa-trap">성장형에 포함된 기록은 50만 건뿐이라 500만 건이면 초과 팩으로 매달 $2,250이 더 붙습니다. 스타트업은 1만 건만 포함해 실제 AI 사용량에는 쓸 수 없습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">사용 기록 1,000만 건·월 과금액 10만 달러, 또는 월 과금액 100만 달러</th>
+                <td><strong>콩 코넥트 엔터프라이즈 / 차지비 엔터프라이즈 / 앰버플로 맞춤</strong></td>
+                <td><span class="price-main">견적</span><br><span class="price-sub">세 곳 모두 상한을 넘으면 영업 견적</span></td>
+                <td>콩 엔터프라이즈는 규모 할인과 접근 제어, 플러스 상한 해제. 차지비 엔터프라이즈는 사용 기록 5억 건 추가, 계정 계층, 다중 사업체. 앰버플로 맞춤은 월 과금액 100만 달러 이상과 기록 무제한.</td>
+                <td class="qa-trap">엔터프라이즈 요율은 어디도 공개하지 않습니다. 사용 기록 1,000만 건·과금액 10만 달러에서는 콩 플러스 $625, 차지비 $749~$800, 앰버플로 성장형 $5,349입니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">2027-01-02 03:15 KST에 콩 요금 페이지와 오픈미터 요금·소개 페이지, 차지비 요금 페이지, 2026-09-19에 마지막으로 기록된 앰버플로 요금 페이지 값(확인일에는 보안 연결 실패)에서 확인했습니다. 사용 기록 1건은 청구서 항목이 아니라 수집된 사용 기록 1건을 뜻합니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">사용 기록 500만 건·월 과금액 5만 달러일 때 콩 코넥트 플러스는 월 약 $325(3년 $11,700), 차지비 플로우는 종량형 월 $400(3년 $14,400) 또는 월 약정형 월 $424(3년 $15,264)입니다. 앰버플로 성장형은 포함 기록이 50만 건뿐이라 추가 팩 450개에 $2,250이 더해져 월 $2,849(3년 $102,564)가 됩니다. 사용 기록 1,000만 건·과금액 10만 달러에서는 콩 플러스 $625, 차지비 $749~$800, 앰버플로 $5,349로 격차가 더 벌어집니다. 오픈미터 자체는 아파치 2.0으로 무료이며 카프카와 클릭하우스를 직접 운영하면 됩니다.</p>
+        <ul class="tldr-points">
+          <li>오픈미터는 2025년 9월 콩에 합류했습니다. 오픈 소스 프로젝트는 깃허브에서 아파치 2.0으로 남아 있고, 관리형 서비스는 콩 코넥트 미터링·빌링으로 팝니다.</li>
+          <li>콩 코넥트 플러스는 월 $25부터 이용료를 더하는 구조입니다. 미터링·빌링은 수집한 사용 기록 100만 건당 $20(최대 1,000만 건)과 과금 금액의 0.4%(최대 $250,000)를 받고, 엔터프라이즈에서는 규모 할인이 가능합니다.</li>
+          <li>콩 엔터프라이즈는 연 단위 맞춤 견적입니다. 문서에 통합 로그인·감사 기록·높은 한도는 엔터프라이즈 전용이라고 적혀 있고, 플러그인 문서는 미터링·빌링 플러그인을 별도 구매해야 한다고 해 플러스 요율표와 충돌합니다.</li>
+          <li>콩은 이벤트 식별자와 발생원이 같은 기록을 24시간 안에서만 중복 제거합니다. 24시간이 지난 뒤 다시 보낸 기록은 새 기록으로 세고, 구독이 만들어진 전에 보낸 기록은 청구되지 않습니다.</li>
+          <li>콩의 사용 기록 보관 기간은 기본 2년이며 설정할 수 없고, 늘리려면 콩 지원에 문의해야 합니다.</li>
+          <li>앰버플로 스타트업은 월 $99에 사용 기록 1만 건과 과금액 $10,000까지, 성장형은 월 $599에 기록 50만 건과 과금액 $100,000까지이며, 이후 추가 기록 1만 건당 $5와 추가 과금액 0.54%가 붙습니다.</li>
+          <li>앰버플로 요금 페이지에는 고정 가격이 없는 에센셜·맞춤 항목도 있고, 맞춤은 월 과금액 100만 달러 이상과 기록 무제한이라고 적혀 있습니다. 에센셜이 스타트업·성장형과 어떤 관계인지는 설명이 없습니다.</li>
+          <li>차지비 플로우는 월 청구 금액의 0.80%에 기본료 $0, 또는 월 $99에 0.65%이며 사용 기록 1억 건이 포함됩니다. 요금 페이지 슬라이더에는 손익분기점이 $66,000으로 표시되어 있습니다.</li>
+          <li>차지비 엔터프라이즈는 유료 추가 항목으로 사용 기록을 최대 5억 건까지 늘릴 수 있지만, 1억 건을 넘었을 때의 초과 요율·이월·차단 규칙과 무료 체험 기간은 공개하지 않습니다.</li>
+          <li>차지비는 단순한 측정기가 아니라 청구·결제 계층입니다. 결제 대행사 40곳 넘게 연결되고 그 수수료는 별도이며, 포함 기록을 넘는 초과 사용 요금은 페이지에 없습니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">기록 500만 건 최저 청구액 · 월 $325</span>
+          <h3>콩 코넥트 미터링·빌링</h3>
+          <p class="pick-price">월 $25 + 기록 100만 건당 $20 + 과금액의 0.4%</p>
+          <p>기록 500만 건·과금액 5만 달러면 월 $325, 1,000만 건·10만 달러면 월 $625입니다. 무료 오픈미터 엔진도 이 위에서 돌아갑니다. 플러스 상한(기록 1,000만 건, 과금액 $250,000)과 24시간 중복 제거 규칙을 확인하세요.</p>
+          <a class="pick-link" href="#card-openmeter">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">무료 라이선스, 직접 운영 · $0</span>
+          <h3>오픈미터(아파치 2.0)</h3>
+          <p class="pick-price">라이선스 $0 + 카프카·클릭하우스·서버 비용</p>
+          <p>기술 스택을 직접 소유하려는 개발팀에 맞습니다. 사용 기록 수집, 실시간 집계, 요금제, 크레딧, 이용 권한, 스트라이프 연동을 아파치 2.0으로 쓸 수 있습니다. 배포판이 베타이므로 업그레이드와 서버 운영에 드는 공수를 예산에 넣어야 합니다.</p>
+          <a class="pick-link" href="#card-openmeter">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">기록 1억 건 포함 · 0.80% 또는 $99 + 0.65%</span>
+          <h3>차지비 플로우</h3>
+          <p class="pick-price">월 청구 금액의 0.80% 또는 월 $99 + 0.65%</p>
+          <p>플로우에는 사용 기록 1억 건이 포함되고 청구서·가격표·결제 대행사 연결까지 한 번에 제공됩니다. 콩 플러스나 앰버플로 성장형보다 훨씬 많은 기록이지만, 청구하는 달러마다 비율이 붙어 가격 인상만으로도 청구서가 커집니다.</p>
+          <a class="pick-link" href="#card-chargebee">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 어떤 상한과 비율이 미터링 청구서를 갑자기 키우는가?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">기록 포함량, 청구 금액 비율, 그리고 24시간 중복 제거 창</p>
+            <p>앰버플로 성장형 $599는 스타트업 $99보다 넉넉해 보이지만 포함된 사용 기록은 50만 건뿐입니다. 요청마다 토큰 기록을 남기는 AI 제품은 월 500만 건에 쉽게 닿고, 공개된 초과 요율 1만 건당 $5를 적용하면 $599에 $2,250이 더 붙습니다. 스타트업은 1만 건만 포함해 바쁜 하루 만에 소진됩니다. 요금 페이지에는 가격 없는 에센셜·맞춤 항목도 있는데, 에센셜이 스타트업을 대체하는지 옆에 있는 것인지 설명하지 않습니다.</p>
+            <p>차지비 플로우는 위험을 매출 쪽으로 옮깁니다. 사용 기록 1억 건이 포함되어 기록이 갑자기 늘어도 대부분 문제가 없지만, 요금은 월 청구 금액의 0.80%(또는 0.65% + $99)입니다. 단가를 올리거나 연간 선불, 큰 기업 계약을 넣으면 사용량이 그대로여도 차지비 요금이 커집니다. 1억 건을 넘었을 때의 규칙도 페이지에 없습니다. 엔터프라이즈가 최대 5억 건까지 추가 항목을 팔 뿐, 초과 요율·이월·차단 규칙은 공개하지 않습니다.</p>
+            <p>콩의 위험은 상한과 정의에 있습니다. 플러스는 미터링·빌링을 월 수집 기록 1,000만 건과 과금액 $250,000으로 제한하고, 넘으면 맞춤 견적인 엔터프라이즈로 올리라고 안내합니다. 중복 제거는 이벤트 식별자와 발생원 기준으로 24시간 안에서만 이루어지므로, 하루 뒤 도착한 재전송이나 과거 기록 보충은 새 사용량으로 청구됩니다. 구독이 생기기 전에 보낸 기록은 아예 청구되지 않습니다. 콩 문서에는 게이트웨이 플러그인을 별도 구매해야 한다고 적혀 있어 플러스 요금에 무엇이 포함되는지 확인이 필요합니다.</p>
+          <p class="quote">“수집된 이벤트 … 100만 건당 $20, 최대 1,000만 건 · 과금 금액 … 과금 금액의 0.4%, 최대 $250,000.” — 콩 코넥트 요금 페이지 ‘미터링·빌링’, 2027-01-02 03:15 KST 확인</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> 세 서비스의 요금제·기록 포함량·과금 비율은 나란히 어떻게 다른가?</h2>
+      <p class="section-lead">별도 표기가 없으면 미국 달러 기준입니다. 앰버플로 수치는 확인일에 요금 페이지가 보안 연결에 실패해 2026-09-19에 마지막으로 기록된 업체 요금 페이지 값이며, 다른 행은 2027-01-02 03:15 KST에 직접 읽었습니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>사용량 미터링·과금 요금제·기록 포함량·과금 비율(2027-01-02 03:15 KST 확인)</caption>
+          <thead>
+            <tr>
+              <th scope="col">요금제<br><span class="th-sub">업체, 과금 방식</span></th>
+              <th scope="col">가격<br><span class="th-sub">미국 달러, 세금 전</span></th>
+              <th scope="col">포함 범위<br><span class="th-sub">제공 기능</span></th>
+              <th scope="col">한도<br><span class="th-sub">사용 기록, 과금 금액</span></th>
+              <th scope="col">청구<br><span class="th-sub">약정, 계산 단위</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 감추는 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">오픈미터</span>
+                <span class="prod-name">오픈 소스(아파치 2.0)</span>
+              </th>
+              <td><span class="price-main">라이선스 $0</span><span class="price-sub">직접 운영, 카프카·클릭하우스·포스트그레스·인력 부담</span><span class="cta-cell"><a class="cta-sm" href="https://github.com/openmeterio/openmeter" data-tool="openmeter" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 오픈미터">요금 확인</a></span></td>
+              <td>사용 기록 수집, 측정기와 실시간 집계, 요금제, 구독, 크레딧, 이용 권한, 고객 포털, 스트라이프 연동, 응용 프로그램 인터페이스와 개발 도구.</td>
+              <td>업체 상한 없음, 서버 한도는 직접 관리.</td>
+              <td>무료 라이선스, 클라우드·인건비는 직접 부담.</td>
+              <td class="trap-cell">배포판은 베타이며 호환되지 않는 변경이 있을 수 있습니다. 결제 처리·세금·회계 시스템이 아니고 서버 비용 추정치도 공개하지 않습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">콩 코넥트</span>
+                <span class="prod-name">플러스(미터링·빌링 요율)</span>
+              </th>
+              <td><span class="price-main">월 $25부터 + 이용료</span><span class="price-sub">기록 100만 건당 $20 · 과금액의 0.4%</span><span class="cta-cell"><a class="cta-sm" href="https://www.konghq.com/pricing" data-tool="openmeter" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 콩 코넥트">요금 확인</a></span></td>
+              <td>관리형 오픈미터 엔진: 사용 기록 수집, 측정기, 요금, 청구서, 토큰 예산·현황 파악, 30일 무료 체험, 카드 불필요.</td>
+              <td>플러스는 월 수집 기록 1,000만 건, 과금액 $250,000까지.</td>
+              <td>매달 뒤늦게 청구, 카드만 미국 달러로 결제, 사용량은 시간 단위 비례 계산.</td>
+              <td class="trap-cell">플러스는 상한이지 무제한이 아닙니다. 넘으면 맞춤 견적인 엔터프라이즈로 올리라는 안내가 나옵니다. 플러그인 문서는 별도 구매라고 해 플러스 요율표와 충돌합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">콩 코넥트</span>
+                <span class="prod-name">엔터프라이즈(미터링·빌링)</span>
+              </th>
+              <td><span class="price-main">맞춤 견적, 연 결제</span><span class="price-sub">기록·과금액 규모 할인</span><span class="cta-cell"><a class="cta-sm" href="https://www.konghq.com/pricing" data-tool="openmeter" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 콩 코넥트">요금 확인</a></span></td>
+              <td>플러스 기능에 접근 제어, 감사 기록, 높은 한도, 전담 지원, 맞춤 사용량을 더함.</td>
+              <td>기록 1,000만 건, 과금액 $250,000을 넘는 사용량 맞춤 설정.</td>
+              <td>연간 계약서, 송장·구매 주문서 결제 가능.</td>
+              <td class="trap-cell">공개 요율이 없고 규모 할인은 견적입니다. 통합 로그인·감사 기록 같은 기능은 이 요금제에만 있습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">앰버플로</span>
+                <span class="prod-name">스타트업</span>
+              </th>
+              <td><span class="price-main">월 $99</span><span class="price-sub">사용 기록 1만 건, 과금액 $10,000까지</span><span class="cta-cell"><a class="cta-sm" href="https://www.amberflo.io/pricing" data-tool="amberflo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 앰버플로">요금 확인</a></span></td>
+              <td>클라우드 미터링·과금 플랫폼, 측정기, 요금제, 청구서, 대시보드, 30일 무료 체험(무료 요금제 없음).</td>
+              <td>월 사용 기록 1만 건, 과금액 $10,000.</td>
+              <td>월 결제, 스타트업 초과 요율은 공개되지 않음.</td>
+              <td class="trap-cell">1만 건은 토큰 단위 AI 제품이라면 몇 시간 만에 소진됩니다. 가격 없는 에센셜·맞춤 항목과의 관계도 설명이 없습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">앰버플로</span>
+                <span class="prod-name">성장형</span>
+              </th>
+              <td><span class="price-main">월 $599</span><span class="price-sub">기록 50만 건, 과금액 $100,000, 추가 기록 1만 건당 $5, 추가 과금액 0.54%</span><span class="cta-cell"><a class="cta-sm" href="https://www.amberflo.io/pricing" data-tool="amberflo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 앰버플로">요금 확인</a></span></td>
+              <td>스타트업 기능에 더 큰 사용량과 작업 흐름, 지원을 더함.</td>
+              <td>월 사용 기록 50만 건, 과금액 $100,000.</td>
+              <td>월 결제, 초과분은 기록 1만 건당 $5와 과금액 0.54%로 청구.</td>
+              <td class="trap-cell">사용 기록 500만 건이면 포함량을 450만 건 넘어 추가 팩에 매달 $2,250이 $599 위에 붙습니다. 1만 건 단위 초과 요율이라 토큰 미터링에 비쌉니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">앰버플로</span>
+                <span class="prod-name">맞춤(및 에센셜)</span>
+              </th>
+              <td><span class="price-main">견적</span><span class="price-sub">월 과금액 100만 달러 이상, 기록 무제한</span><span class="cta-cell"><a class="cta-sm" href="https://www.amberflo.io/pricing" data-tool="amberflo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 앰버플로">요금 확인</a></span></td>
+              <td>맞춤 가격에 작업 흐름 무제한, 대량 할인, 통합 로그인, 역할 기반 접근 권한. 에센셜은 시연 신청으로 표시.</td>
+              <td>월 과금액 100만 달러 이상, 사용 기록 무제한.</td>
+              <td>맞춤 계약.</td>
+              <td class="trap-cell">두 항목 모두 공개 요율이 없고, 에센셜이 스타트업·성장형과 어떤 관계인지 페이지에 없습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">차지비</span>
+                <span class="prod-name">플로우 — 종량형</span>
+              </th>
+              <td><span class="price-main">월 청구 금액의 0.80%</span><span class="price-sub">$50,000이면 월 $400, $100,000이면 월 $800</span><span class="cta-cell"><a class="cta-sm" href="https://www.chargebee.com/pricing/" data-tool="chargebee" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 차지비">요금 확인</a></span></td>
+              <td>가격표·청구서, 사용 기록 수집·과금, 실시간 사용 한도·알림, 사용량·매출 분석, 가격표 실험, 결제 대행사 40곳 넘게 연동.</td>
+              <td>월 사용 기록 1억 건 포함.</td>
+              <td>월 결제, 기본료 없음, 청구 금액에 비율 적용.</td>
+              <td class="trap-cell">사용량이 아니라 청구하는 금액을 따라갑니다. 가격 인상과 큰 계약이 요금을 올립니다. 결제 대행 수수료는 별도이고 1억 건 초과 기록 요금은 공개되지 않습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">차지비</span>
+                <span class="prod-name">플로우 — 월 약정형</span>
+              </th>
+              <td><span class="price-main">월 $99 + 0.65%</span><span class="price-sub">$50,000이면 월 $424, $100,000이면 월 $749</span><span class="cta-cell"><a class="cta-sm" href="https://www.chargebee.com/pricing/" data-tool="chargebee" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 차지비">요금 확인</a></span></td>
+              <td>종량형 플로우와 같은 기능에 월 $99를 내고 비율을 낮춤.</td>
+              <td>월 사용 기록 1억 건 포함.</td>
+              <td>월 결제, 손익분기점은 청구 금액 $66,000으로 표시.</td>
+              <td class="trap-cell">월 $66,000 아래에서는 절약되는 0.15%포인트보다 $99가 더 큽니다. 매출이 적은 달에도 $99는 나갑니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">차지비</span>
+                <span class="prod-name">엔터프라이즈</span>
+              </th>
+              <td><span class="price-main">견적</span><span class="price-sub">유료 추가 항목으로 사용 기록 최대 5억 건</span><span class="cta-cell"><a class="cta-sm" href="https://www.chargebee.com/pricing/" data-tool="chargebee" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 차지비">요금 확인</a></span></td>
+              <td>다중 사업체 관리, 최대 30단계 계정 계층, 계약 조건, 즉시 할인. 유료 추가 항목으로 월 사용 기록 5억 건, 엔터프라이즈 접근 제어, 클라우드 저장소·스노우플레이크 데이터 내보내기.</td>
+              <td>월 사용 기록 최대 5억 건까지 추가 가능.</td>
+              <td>시연과 견적, 무료 체험 기간은 요금 페이지에 없음.</td>
+              <td class="trap-cell">플로우의 1억 건을 넘는 기록에 대한 초과 요율·이월·차단 규칙이 공개되지 않습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">콩 코넥트</span>
+                <span class="prod-name">중복 제거·보관 규칙</span>
+              </th>
+              <td><span class="price-main">요금에 포함된 규칙</span><span class="price-sub">중복 제거 24시간, 보관 2년</span><span class="cta-cell"><a class="cta-sm" href="https://developer.konghq.com/metering-and-billing/events/" data-tool="openmeter" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 콩 코넥트">요금 확인</a></span></td>
+              <td>이벤트 식별자와 발생원이 같은 기록은 24시간 안에서 한 번만 처리하고, 기록은 기본 2년 보관.</td>
+              <td>보관 기간은 설정 불가, 구독 생성 전 기록은 청구하지 않음.</td>
+              <td>100만 건당 $20으로 세는 모든 기록에 적용.</td>
+              <td class="trap-cell">24시간이 지난 보충이나 재전송은 새 기록으로 다시 청구됩니다. 보관 연장은 콩 지원 문의가 필요합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">차지비</span>
+                <span class="prod-name">결제 대행·세금 수수료</span>
+              </th>
+              <td><span class="price-main">별도</span><span class="price-sub">연결한 결제 대행사가 청구</span><span class="cta-cell"><a class="cta-sm" href="https://www.chargebee.com/pricing/" data-tool="chargebee" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 차지비">요금 확인</a></span></td>
+              <td>결제 대행사 40곳 넘게 연결, 결제 페이지, 고객 포털, 자동 재청구.</td>
+              <td>차지비는 청구 계층이며 공식 판매 대행이 아님.</td>
+              <td>결제 대행 수수료는 대행사가 청구하고 차지비 요금은 청구 금액에 붙음.</td>
+              <td class="trap-cell">비율이 두 겹으로 붙을 수 있습니다. 청구 금액의 0.80% 또는 0.65%에 결제 대행사 거래 수수료와 연결한 세금 서비스 요금이 더해집니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">2027-01-02 03:15 KST 확인. 앰버플로 가격은 2026-09-19에 기록된 요금 페이지 값입니다. 확인일에는 요금 페이지가 보안 연결 협상에 실패해 직접 다시 읽지 못했습니다. 콩 코넥트 가격은 공식 요금 페이지 기준이며, 개발자 문서에는 미터링·빌링 게이트웨이 플러그인을 별도 구매해야 한다고 되어 있어 요율표의 플러스 항목과 다릅니다. 차지비 가격은 공식 요금 페이지의 미국 달러 세금 전 값이고 무료 체험 기간과 1억 건 초과 기록 요금은 공개되지 않았습니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 엔진의 청구서는 어떻게 만들어지고 어디서 뛰는가?</h2>
+      <p class="section-lead">과금 단위가 셋으로 다릅니다. 콩은 수집 기록 100만 건당 요금에 과금액의 일부를 더하고, 앰버플로는 기록·과금액 풀을 팔고 팩 단위 초과 요금을 받으며, 차지비는 큰 기록 포함량과 함께 청구 금액의 비율을 받습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-openmeter" aria-labelledby="card-card-openmeter-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">아파치 2.0 무료 · $25 + 기록 100만 건당 $20 + 과금액 0.4%</span>
+          </div>
+          <h3 id="card-card-openmeter-title">오픈미터와 콩 코넥트 — 무료 엔진과 사용량 기준 관리형 서비스</h3>
+          <p class="card-price">오픈 소스 라이선스 $0 · 콩 코넥트 플러스 월 $25부터 + 기록 100만 건당 $20 + 과금액의 0.4%</p>
+          <dl class="specs">
+            <dt>두 가지 운영 방식</dt><dd>오픈미터는 깃허브의 아파치 2.0 프로젝트이고, 관리형 배포는 콩 코넥트 미터링·빌링입니다. 기존 오픈미터 클라우드 고객은 openmeter.cloud에서 계속 사용합니다.</dd>
+            <dt>콩 코넥트 플러스 가격</dt><dd>월 $25부터 이용료를 더하며 매달 뒤늦게 청구합니다. 카드 없이 30일 무료 체험이고 미국 달러 카드 결제만 지원합니다.</dd>
+            <dt>미터링·빌링 요율</dt><dd>월 수집 기록 100만 건당 $20(최대 1,000만 건)과 월 과금 금액의 0.4%(최대 $250,000). 엔터프라이즈에서는 규모 할인이 가능합니다.</dd>
+            <dt>상한</dt><dd>플러스는 월 기록 1,000만 건과 과금액 $250,000까지이며, 넘으면 연 단위 맞춤 견적인 엔터프라이즈로 올리라는 안내가 나옵니다.</dd>
+            <dt>기록 규칙</dt><dd>사용 기록 수집, 24시간 안 이벤트 식별자·발생원 기준 중복 제거, 기본 2년 보관(설정 불가). 구독 생성 전에 보낸 기록은 청구하지 않습니다.</dd>
+            <dt>오픈 소스 구성</dt><dd>문서상 카프카에서 클릭하우스로 흐르는 스트림 처리와 고 언어 소비자로 구성됩니다. 직접 운영하면 카프카·클릭하우스·포스트그레스·운영 인력을 부담하고, 배포판은 베타로 호환 변경이 있을 수 있습니다.</dd>
+            <dt>플러스 포함 기능</dt><dd>측정기, 요금제, 구독, 선불 크레딧, 이용 권한, 사용 한도, 고객 포털, 알림, 스트라이프 같은 연동. 토큰 예산·현황 파악도 미터링·빌링 기능으로 안내됩니다.</dd>
+            <dt>충돌</dt><dd>콩 플러그인 문서는 미터링·빌링을 별도 구매하고 영업에 문의하라고 하지만, 콩 요금 페이지는 플러스 아래에 요율을 공개합니다. 내 배포에 어느 쪽이 적용되는지 확인해야 합니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 기록 500만 건과 1,000만 건에서는 관리형 청구액이 월 $325와 $625로 가장 쌉니다. 무료 오픈미터 엔진도 개발팀이 직접 운영할 만한 선택지입니다. 다만 기록 1,000만 건 상한, 24시간 중복 제거 창, 게이트웨이 플러그인 포함 여부를 먼저 확인하세요.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">콩 공식 요금 페이지</span>
+                <a class="cta" href="https://www.konghq.com/pricing" data-tool="openmeter" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 오픈미터(콩 코넥트)">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">오픈미터 요금 페이지</span>
+                <a class="cta" href="https://openmeter.io/pricing" data-tool="openmeter" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 오픈미터 요금 페이지">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-amberflo" aria-labelledby="card-card-amberflo-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">스타트업 $99 · 성장형 $599 · 추가 기록 1만 건당 $5</span>
+          </div>
+          <h3 id="card-card-amberflo-title">앰버플로 — 작은 기록 포함량과 팩 단위 초과 요금</h3>
+          <p class="card-price">스타트업 $99(기록 1만 건, 과금액 $10,000) · 성장형 $599(기록 50만 건, 과금액 $100,000) · 맞춤 견적</p>
+          <dl class="specs">
+            <dt>스타트업</dt><dd>월 $99에 사용 기록 1만 건과 과금액 $10,000까지. 카드 없이 30일 무료 체험이며 무료 요금제는 없습니다.</dd>
+            <dt>성장형</dt><dd>월 $599에 기록 50만 건과 과금액 $100,000까지. 추가 기록은 1만 건당 $5, 추가 과금액은 0.54%.</dd>
+            <dt>맞춤·에센셜</dt><dd>맞춤은 월 과금액 100만 달러 이상과 기록 무제한에 대량 할인, 통합 로그인, 역할 기반 접근 권한을 제공합니다. 에센셜은 시연 신청으로 표시됩니다.</dd>
+            <dt>미터링 방식</dt><dd>측정기를 요금·청구와 분리해 운영합니다. 사용 기록을 수집하고 단가·구간·용량·차원별·선불 요금제를 정의해 청구서를 만듭니다.</dd>
+            <dt>AI 활용</dt><dd>모델과 입력·출력 종류별 토큰 측정, AI 비용 추적, 마진 분석을 고객 청구와 함께 제공한다고 문서에 적혀 있습니다.</dd>
+            <dt>결제 연동</dt><dd>앰버플로가 사용량을 단가로 계산해 청구하고, 스트라이프로 달력 월 또는 계약 기념일 기준 결제를 받을 수 있습니다.</dd>
+            <dt>직접 확인 불가</dt><dd>2027-01-02에 amberflo.io/pricing이 보안 연결 협상에 실패했습니다. 요금은 2026-09-19에 마지막으로 기록된 업체 요금 페이지 값입니다.</dd>
+            <dt>불명확한 조건</dt><dd>스타트업·성장형 옆에 에센셜·맞춤이 설명 없이 놓여 있고, 스타트업 초과 요율은 공개되지 않았습니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 세밀한 미터링과 AI 비용 분석 플랫폼이지만 공개 요금제의 기록 포함량이 1만 건과 50만 건에 그칩니다. 수백만 건 규모에서는 1만 건당 $5 초과 요금이 전체 비용을 지배하므로 실제 월 기록량을 담은 성장형 또는 맞춤 견적을 받아야 합니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">앰버플로 요금 페이지</span>
+                <a class="cta" href="https://www.amberflo.io/pricing" data-tool="amberflo" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 앰버플로">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">앰버플로 문서</span>
+                <a class="cta" href="https://docs.amberflo.io/" data-tool="amberflo" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 앰버플로 문서">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-chargebee" aria-labelledby="card-card-chargebee-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">기록 1억 건 포함 · 0.80% 또는 $99 + 0.65%</span>
+          </div>
+          <h3 id="card-card-chargebee-title">차지비 플로우 — 큰 기록 포함량과 청구 금액 비율</h3>
+          <p class="card-price">플로우: $0 + 0.80% 또는 월 $99 + 0.65% · 월 사용 기록 1억 건 포함</p>
+          <dl class="specs">
+            <dt>플로우 가격</dt><dd>종량형은 기본료 $0에 월 청구 금액의 0.80%. 월 약정형은 월 $99에 0.65%. 둘 다 월 사용 기록 1억 건을 포함합니다.</dd>
+            <dt>손익분기점</dt><dd>요금 페이지 슬라이더는 월 청구 금액 $66,000을 두 방식의 손익분기점으로 표시합니다. 그 아래에서는 $0 + 0.80%가 더 쌉니다.</dd>
+            <dt>사용량 기능</dt><dd>실시간 또는 일괄 사용 기록 수집, 근실시간 집계, 스키마 없는 사용 데이터, 사용자 정의 쿼리 측정기, 구간·블록 요금, 포함 사용량, 초과 기준, 사용 알림.</dd>
+            <dt>청구와 결제</dt><dd>가격표, 청구서, 구독, 고객 포털, 대변 메모, 자동 재청구, 스트라이프·아디언·페이팔·고카드리스 등 결제 대행사 40곳 넘게 연결.</dd>
+            <dt>엔터프라이즈</dt><dd>다중 사업체, 최대 30단계 계정 계층, 계약 조건, 즉시 할인. 유료 추가 항목으로 월 사용 기록 5억 건, 엔터프라이즈 접근 제어, 데이터 내보내기.</dd>
+            <dt>미공개 조건</dt><dd>월 사용 기록 1억 건을 넘는 초과 요율과 차단 규칙이 없고, 무료 체험 기간도 요금 페이지에 없습니다.</dd>
+            <dt>결제 대행 수수료</dt><dd>결제 대행사와 세금 서비스 요금은 차지비의 0.80% 또는 0.65%와 별도이며 포함되지 않습니다.</dd>
+            <dt>맞는 경우</dt><dd>미터링·구독 청구·청구서·결제 대행사 연결을 한 사업자에서 해결하고 월 기록 1억 건 아래에 머물 팀.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 이 가격대에서는 경쟁사보다 훨씬 많은 기록을 포함하고 청구·결제 기능도 완비되어 있습니다. 다만 청구하는 달러마다 비율이 붙어 단가 인상이나 큰 연간 계약만으로도 사용량이 그대로인데 청구서가 커지고, 1억 건을 넘으면 조건은 엔터프라이즈로 넘어갑니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">차지비 공식 요금 페이지</span>
+                <a class="cta" href="https://www.chargebee.com/pricing/" data-tool="chargebee" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 차지비">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">차지비 결제 수단 문서</span>
+                <a class="cta" href="https://www.chargebee.com/docs/payments/2.0/payment-method-overview" data-tool="chargebee" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 차지비 결제 수단 문서">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 공식 페이지에 없어서 비교할 수 없는 항목은 무엇인가?</h2>
+      <p class="section-lead">몇몇 요율은 견적에만 있고, 한 페이지는 직접 다시 읽지 못했으며, 공개된 포함량을 넘는 기록 처리 규칙도 빠져 있습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>앰버플로 요금 페이지 직접 확인</strong> — 2027-01-02에 amberflo.io/pricing이 보안 연결 협상에 실패했습니다. $99·$599 수치는 2026-09-19에 마지막으로 기록된 업체 요금 페이지 값입니다.</li>
+              <li><strong>앰버플로 에센셜·맞춤 요율</strong> — 두 항목 모두 시연 신청 또는 문의로 표시되어 있고, 에센셜이 스타트업·성장형과 어떤 관계인지 설명이 없습니다.</li>
+              <li><strong>앰버플로 스타트업 초과 요율</strong> — 스타트업의 기록·과금액 초과 요율이 공개되지 않았습니다.</li>
+              <li><strong>콩 코넥트 엔터프라이즈 가격</strong> — 연 단위 맞춤 견적이며 기록 1,000만 건·과금액 $250,000 초과분의 규모 할인은 협의입니다.</li>
+              <li><strong>콩 플러그인 구매 조건</strong> — 게이트웨이 플러그인 문서는 미터링·빌링을 별도 구매하고 영업에 문의하라고 하지만 플러스 요율표와의 차이를 설명하지 않습니다.</li>
+              <li><strong>콩 기록 보관 연장</strong> — 기록 보관은 기본 2년이며 설정할 수 없고 연장은 콩 지원 문의가 필요합니다.</li>
+              <li><strong>차지비 1억 건 초과 기록</strong> — 초과 요율·이월·차단 규칙이 없고 엔터프라이즈가 최대 5억 건을 추가 항목으로 팝니다.</li>
+              <li><strong>차지비 무료 체험 기간·세금 기준</strong> — 체험 버튼은 있지만 기간이 없고, 비율이 세금 전후 어느 금액에 적용되는지 페이지에 없습니다.</li>
+              <li><strong>오픈미터 직접 운영 비용</strong> — 오픈미터는 서버 비용 추정치를 공개하지 않으며 카프카·클릭하우스·포스트그레스 비용은 클라우드와 규모에 따라 다릅니다.</li>
+          </ul>
+          <p>업체가 비율을 공개하지 않으면 다른 업체 가격으로 추정하지 않고 미공개로 적었습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 이 비교에서 실제로 확인한 가격·사용량·가정은 무엇인가?</h2>
+      <p class="section-lead">아래 모든 수치는 2027-01-02 03:15 KST에 업체 공식 요금 페이지, 요율표, 문서에서 직접 읽었고, 앰버플로 요금제 값만 별도로 표시한 대로 기록했습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">아래 모든 수치는 2027-01-02 03:15 KST에 업체 공식 요금 페이지, 요율표, 문서에서 직접 읽었고, 앰버플로 요금제 값만 별도로 표시한 대로 기록했습니다.</p>
+        <ul class="tldr-points">
+          <li>확인 시각은 2027-01-02 03:15 KST(협정 세계시 18:15)이며 가격은 미국 달러 세금 전이고 바뀔 수 있습니다.</li>
+          <li>콩 코넥트 요율은 공식 요금 페이지에서, 기록 규칙(24시간 중복 제거, 2년 보관, 구독 생성 전 기록 제외)은 콩 개발자 문서에서 가져왔습니다.</li>
+          <li>오픈미터 라이선스와 프로젝트 정보는 공식 소개·요금 페이지와 깃허브 저장소(아파치 2.0)에서 가져왔습니다.</li>
+          <li>앰버플로 요금제 가격은 확인일에 amberflo.io/pricing이 보안 연결에 실패해 2026-09-19에 마지막으로 기록된 값이며, 제품 동작은 docs.amberflo.io에서 가져왔습니다.</li>
+          <li>차지비 플로우·엔터프라이즈 기능과 가격은 공식 요금 페이지에서 가져왔고, $66,000 손익분기점은 차지비 자체 슬라이더 표시입니다.</li>
+          <li>상황 A는 사용 기록 500만 건과 월 과금액 5만 달러, B는 1,000만 건과 10만 달러, C는 50만 건과 1만 달러이며 연간 할인·세금·결제 대행 수수료는 제외했습니다.</li>
+          <li>어떤 요금제도 구매하거나 시험하지 않았고 콩 30일 체험, 앰버플로 체험, 차지비 체험도 시작하지 않았습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 가격만 보고 사용량 과금 엔진을 고르기 전에 무엇을 확인해야 할까?</h2>
+      <p class="section-lead">기본 이용료를 비교하기 전에 실제 월 사용 기록 수와 청구 금액으로 아래 여섯 가지를 확인해 보세요.</p>
+      <ol class="steps">
+          <li>고객 수가 아니라 기록 수를 세세요. 요청마다 토큰 기록을 남기는 AI 제품은 월 수백만 건에 달해 앰버플로 스타트업(1만 건)·성장형(50만 건) 포함량을 크게 넘지만 콩 플러스(1,000만 건)와 차지비 플로우(1억 건)에는 들어갑니다.</li>
+          <li>무엇이 기록 1건인지 확인하세요. 콩은 24시간 안에서만 중복을 제거하고 구독 생성 전 기록은 청구하지 않으므로, 과거 보충이나 재전송이 비용을 더할 수 있습니다.</li>
+          <li>청구 금액 비율을 계산하세요. 차지비는 청구 금액의 0.80% 또는 0.65%를 받아 가격 인상이나 큰 연간 계약만으로 사용량이 그대로여도 요금이 올라갑니다.</li>
+          <li>상한에 닿을 때의 견적을 미리 요청하세요. 콩은 기록 1,000만 건·과금액 $250,000, 차지비는 기록 1억 건, 앰버플로는 과금액 $100,000을 넘으면 맞춤 가격으로 넘어갑니다.</li>
+          <li>구매하는 요금제에 무엇이 포함되는지 확인하세요. 콩 플러그인 문서는 미터링·빌링을 별도 구매라고 하고, 차지비의 결제 대행·세금 서비스 요금도 별도입니다.</li>
+          <li>직접 운영 비용을 솔직히 계산하세요. 오픈미터 라이선스는 무료지만 카프카·클릭하우스·포스트그레스·모니터링·베타 배포판 업그레이드에 드는 공수와 클라우드 비용이 듭니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>오픈미터 요금은 얼마인가?</span></h3>
+          <p>직접 운영하면 아파치 2.0으로 무료입니다. 관리형인 콩 코넥트 미터링·빌링은 플러스 요금제에서 월 $25부터 시작해 수집 기록 100만 건당 $20(최대 1,000만 건)과 과금 금액의 0.4%(최대 $250,000)를 받고, 그 이상은 엔터프라이즈입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>오픈미터 클라우드는 계속 쓸 수 있나?</span></h3>
+          <p>오픈미터는 2025년 9월 콩에 합류했고 클라우드 서비스는 콩 코넥트 미터링·빌링이 되었습니다. 기존 오픈미터 클라우드 고객은 openmeter.cloud에서 환경을 계속 사용합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>앰버플로 요금은 얼마인가?</span></h3>
+          <p>스타트업 월 $99(사용 기록 1만 건, 과금액 $10,000까지), 성장형 월 $599(기록 50만 건, 과금액 $100,000까지)이며 추가 기록 1만 건당 $5와 추가 과금액 0.54%가 붙습니다. 맞춤은 월 과금액 100만 달러 이상과 기록 무제한에 견적입니다. 확인일에는 요금 페이지가 보안 연결에 실패해 2026-09-19 기록 값을 인용했습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>차지비 플로우 요금은 얼마인가?</span></h3>
+          <p>월 청구 금액의 0.80%에 기본료 $0, 또는 월 $99에 0.65%이며 둘 다 월 사용 기록 1억 건과 결제 대행사 40곳 넘는 연결을 포함합니다. 차지비 슬라이더는 월 청구 금액 $66,000을 두 방식의 손익분기점으로 표시합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>포함된 기록을 넘으면 어떻게 되나?</span></h3>
+          <p>콩 플러스는 기록 1,000만 건·과금액 $250,000을 넘으면 엔터프라이즈 업그레이드를 안내합니다. 앰버플로 성장형은 추가 기록 1만 건당 $5와 추가 과금액 0.54%를 받습니다. 차지비는 1억 건 초과 요금을 공개하지 않고 엔터프라이즈에서 최대 5억 건을 추가 항목으로 팝니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>콩은 중복 기록을 세나?</span></h3>
+          <p>이벤트 식별자와 발생원이 같은 기록은 24시간 안에서만 중복 제거합니다. 그보다 오래 전 기록을 다시 보내면 새 기록으로 세고, 구독이 만들어지기 전에 보낸 기록은 청구되지 않습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>사용 기록 500만 건·월 과금액 5만 달러에서 가장 싼 곳은?</span></h3>
+          <p>콩 코넥트 플러스가 월 약 $325, 차지비 플로우가 종량형 $400 또는 월 약정형 $424, 앰버플로 성장형이 월 $2,849입니다. 앰버플로는 50만 건 포함량을 넘는 450만 건에 추가 팩 $2,250이 붙기 때문입니다. 3년 총액은 $11,700, $14,400, $102,564입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>차지비는 세금을 대신 처리하는 공식 판매 대행인가?</span></h3>
+          <p>아닙니다. 차지비는 결제 대행사 40곳 넘게와 세금 서비스에 연결되는 청구·결제 계층입니다. 결제 대행·세금 서비스 수수료는 별도이고 차지비 자체 요금은 청구 금액의 비율입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>오픈미터를 무료로 직접 운영할 수 있나?</span></h3>
+          <p>아파치 2.0으로 무료로 운영할 수 있지만 문서상 카프카에서 클릭하우스로 흐르는 구성이 필요하고 배포판이 베타라 호환되지 않는 변경이 있을 수 있습니다. 클라우드·모니터링·업그레이드 비용은 직접 부담하며 결제 처리나 세금 엔진이 아닙니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>앰버플로는 AI 토큰 사용량을 어떻게 과금하나?</span></h3>
+          <p>응용 프로그램 인터페이스 호출이나 언어 모델 토큰을 모델·입출력 종류 같은 차원과 함께 기록하고, 단가·구간·선불 요금제로 계산합니다. 다만 공개 요금제의 기록 상한은 1만 건과 50만 건이라 무거운 토큰 미터링은 성장형 초과 팩이나 맞춤 견적이 됩니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-02 03:15 KST에 확인한 업체 공식 페이지와 문서입니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>오픈미터 — 요금·소개</span></h3>
+          <p>https://openmeter.io/pricing 및 https://openmeter.io/about — 오픈미터 클라우드는 콩 코넥트 미터링·빌링으로 전환, 2025년 9월 콩 합류, 아파치 2.0 프로젝트 유지, 기존 클라우드 고객은 openmeter.cloud 사용.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>오픈미터 — 깃허브 저장소</span></h3>
+          <p>https://github.com/openmeterio/openmeter — 아파치 라이선스 2.0, 기능과 한계, 배포판 베타·호환 변경 가능성.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>콩 — 요금</span></h3>
+          <p>https://www.konghq.com/pricing — 콩 코넥트 플러스 월 $25부터 이용료 별도, 30일 무료 체험, 엔터프라이즈 맞춤. 미터링·빌링 기록 100만 건당 $20(최대 1,000만 건)과 과금액 0.4%(최대 $250,000).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>콩 — 이벤트·미터링·빌링 플러그인 문서</span></h3>
+          <p>https://developer.konghq.com/metering-and-billing/events/ 및 https://developer.konghq.com/plugins/metering-and-billing/ — 사용 기록 수집, 24시간 중복 제거, 2년 보관, 구독 생성 시점 규칙, 별도 구매 안내.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>차지비 — 요금제</span></h3>
+          <p>https://www.chargebee.com/pricing/ — 플로우 $0 + 0.80% 또는 $99 + 0.65%, 월 사용 기록 1억 건, $66,000 손익분기점 슬라이더, 엔터프라이즈 기능·추가 항목.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>앰버플로 — 요금 페이지(2026-09-19 마지막 기록)</span></h3>
+          <p>https://www.amberflo.io/pricing — 스타트업 $99(기록 1만 건, 과금액 $10,000), 성장형 $599(기록 50만 건, 과금액 $100,000, 추가 기록 1만 건당 $5, 추가 과금액 0.54%), 맞춤은 월 과금액 100만 달러 이상.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>앰버플로 — 문서</span></h3>
+          <p>https://docs.amberflo.io/ — 측정기와 요금·청구 분리, AI 토큰 미터링, 요금제, 선불 크레딧, 스트라이프 청구 연동.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격은 2027-01-02 03:15 KST에 확인한 세금 전 정가이며 바뀔 수 있습니다. 제휴·협찬 링크가 없습니다: 이 페이지의 모든 링크는 업체 공식 사이트로 바로 연결되며 수수료를 받지 않습니다. 앰버플로 요금 페이지는 확인일에 보안 연결 협상에 실패해 2026-09-19에 마지막으로 기록된 값을 썼습니다. 오브는 라이브 A2A Labs 가이드가 이미 오브·라고·메트로놈을 비교해 차지비로 바꿨고, 어떤 요금제도 구매하거나 시험하지 않았습니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

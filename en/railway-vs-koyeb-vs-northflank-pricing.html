@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Railway vs Koyeb vs Northflank Pricing 2027: Free Tiers, Minimum Spend and Egress Traps</title>
+  <meta name="description" content="Checked 2027-01-01 23:00 KST in USD before tax. Railway Free is $0 with $5 of monthly credits but sleeps when idle and has no managed databases; Hobby has a $5 minimum and Pro a $20 minimum. Koyeb now starts at Pro $29/mo with $10 of compute included — new accounts can no longer sign up for the free Starter plan since Koyeb agreed to join Mistral AI in February 2026. Northflank Sandbox is free with up to $20/mo of resources, always on, but needs a card. For a 0.5 vCPU / 1 GB always-on app with 5 GB disk and 100 GB egress, three-year totals are Northflank $668.98, Railway Hobby $758.76 and Koyeb Pro $1,069.56.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/railway-vs-koyeb-vs-northflank-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/railway-vs-koyeb-vs-northflank-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/railway-vs-koyeb-vs-northflank-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/railway-vs-koyeb-vs-northflank-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/railway-vs-koyeb-vs-northflank-pricing.html">
+  <meta property="og:title" content="Railway vs Koyeb vs Northflank Pricing 2027: Free Tiers, Minimum Spend and Egress Traps">
+  <meta property="og:description" content="Railway Hobby $5 min · Railway Pro $20 min · Koyeb Pro $29/mo incl. $10 compute · Northflank Sandbox free to $20/mo · egress $0.05–$0.06/GB">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/railway-vs-koyeb-vs-northflank-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Railway vs Koyeb vs Northflank cloud pricing comparison, checked 2027-01-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Railway vs Koyeb vs Northflank Pricing 2027: Free Tiers, Minimum Spend and Egress Traps">
+  <meta name="twitter:description" content="Railway Hobby $5 min · Railway Pro $20 min · Koyeb Pro $29/mo incl. $10 compute · Northflank Sandbox free to $20/mo · egress $0.05–$0.06/GB">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/railway-vs-koyeb-vs-northflank-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Railway vs Koyeb vs Northflank Pricing 2027: Free Tiers, Minimum Spend and Egress Traps",
+  "url": "https://a2alabs.dev/en/railway-vs-koyeb-vs-northflank-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2027-01-01 23:00 KST in USD before tax. Railway Free is $0 with $5 of monthly credits but sleeps when idle and has no managed databases; Hobby has a $5 minimum and Pro a $20 minimum. Koyeb now starts at Pro $29/mo with $10 of compute included — new accounts can no longer sign up for the free Starter plan since Koyeb agreed to join Mistral AI in February 2026. Northflank Sandbox is free with up to $20/mo of resources, always on, but needs a card. For a 0.5 vCPU / 1 GB always-on app with 5 GB disk and 100 GB egress, three-year totals are Northflank $668.98, Railway Hobby $758.76 and Koyeb Pro $1,069.56.",
+  "numberOfItems": 17,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Railway Free — $0 with $5 of monthly usage credits",
+      "description": "Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume, 1 project, 3 services, 1 replica, static websites on the Railway CDN, GitHub and Docker deploys",
+      "url": "https://railway.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Railway Hobby — $5 minimum usage per month, includes $5 credit",
+      "description": "Up to 48 vCPU / 48 GB per service, up to 5 GB volume storage, up to 5 replicas, managed Postgres/Redis/MySQL/MongoDB, 50 projects, 50 services per project, 7-day logs, global regions, 99.9% availability target",
+      "url": "https://railway.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Railway Pro — $20 minimum usage per month, includes $20 credit",
+      "description": "Up to 1,000 vCPU / 1 TB RAM per service, up to 42 replicas at 24 vCPU / 24 GB, 1 TB storage, unlimited workspace seats, Railway support, 30-day logs, 99.99% availability target, concurrent global regions",
+      "url": "https://railway.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Railway Enterprise — Custom not disclosed",
+      "description": "90-day log history, SSO, SCIM directory provisioning, 18-month audit log retention, RBAC, HIPAA BAAs, support SLOs, 99.999% availability target, dedicated VMs, bring your own cloud, up to 2,400 vCPU / 2.4 TB RAM per service, up to 50 replicas",
+      "url": "https://railway.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Railway Usage — CPU and memory — $0.00000772 per vCPU-second; memory $0.00000386 per GB-second",
+      "description": "Metered by the second on actual use, no overprovisioning",
+      "url": "https://railway.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Railway Usage — volumes and egress — $0.05 per GB egress for services; volumes $0.00000006/GB-sec",
+      "description": "Egress billed per GB; volumes about $0.1577 per GB-month at 730 hours",
+      "url": "https://railway.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Koyeb Pro — $29 per month plus compute; $10 compute included",
+      "description": "10 users, 100 services, NVMe volumes and snapshots, 5 concurrent builds, email and chat support, 7 regions, autoscaling, scale-to-zero, 1 free web service and 1 free Postgres per organization",
+      "url": "https://www.koyeb.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Koyeb Scale — $299 per month plus compute; $100 compute included",
+      "description": "50 users, 1,000 services, AWS regions, Slack cross-connect, 99.9% uptime SLA, NVMe volumes and snapshots, 20 concurrent builds",
+      "url": "https://www.koyeb.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Koyeb Enterprise — $1,000+ per month plus compute; custom",
+      "description": "Private dedicated locations, unlimited users, SSO, RBAC, audit trail, custom RAM/CPU/GPU, ISO27001 and SOC2, 99.99% uptime SLA, 24x7 premium support",
+      "url": "https://www.koyeb.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Koyeb Free instance (included with all plans) — $0 one free web service per organization",
+      "description": "0.1 vCPU, 512 MB RAM, 2 GB SSD, Frankfurt or Washington, D.C., web service only, no volumes",
+      "url": "https://www.koyeb.com/docs/faqs/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Koyeb Eco instances — eNano to e2XLarge — $1.61 eNano per month; eSmall $5.36; eMedium $10.71",
+      "description": "eNano 1 vCPU (0.1 share) / 256 MB / 2 GB · eMicro 512 MB / 4 GB $2.68 · eSmall 1 GB / 8 GB $5.36 · eMedium 2 GB / 16 GB $10.71 · eLarge 2 vCPU / 4 GB $21.43 · eXLarge 4 / 8 $42.85 · e2XLarge 8 / 16 $85.71",
+      "url": "https://www.koyeb.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Koyeb Standard instances — Nano to 3XLarge — $10.71 Small (1 vCPU, 1 GB, 10 GB); Medium $21.43; Nano $2.68",
+      "description": "Nano 256 MB $2.68 · Micro 512 MB $5.36 · Small 1 vCPU / 1 GB / 10 GB $10.71 · Medium 2 vCPU / 2 GB $21.43 · Large 4 / 4 $42.85 · XLarge 8 / 8 $85.71 · 2XLarge 16 / 16 $172 · 3XLarge 24 / 32 $343",
+      "url": "https://www.koyeb.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Koyeb Serverless Postgres — $29.76 Small per month; Free 5h $0; storage $0.50/GB-month",
+      "description": "Free 5h: 0.25 vCPU, 1 GB RAM, 1 GB storage, $0; Small 0.25 vCPU / 1 GB $29.76; Medium 0.5 / 2 GB $59.52; Large 1 / 4 GB $119.04; XLarge 2 / 8 GB $238.08",
+      "url": "https://www.koyeb.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Northflank Sandbox — $0 free, up to $20/mo of resources",
+      "description": "2 services, 2 jobs, 1 database, 2 projects, 1 BYOC cluster up to 12 vCPU / 48 GB, always on, no sleeping, unlimited users, microVM/gVisor sandboxing",
+      "url": "https://northflank.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "Northflank Pay as you go — compute plans — $12.00 nf-compute-50 (0.5 vCPU / 1 GB); 1 vCPU / 2 GB $24",
+      "description": "nf-compute-50 0.5 vCPU / 1 GB $12.00/mo · nf-compute-100-2 1 / 2 $24 · nf-compute-200 2 / 4 $48 · nf-compute-400 4 / 8 $96 · nf-compute-800-16 8 / 16 $192; unlimited users, deployments and workloads",
+      "url": "https://northflank.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "name": "Northflank Storage and egress rates — $0.06 per GB egress; persistent disk $0.11657/GiB-month",
+      "description": "Ingress free; persistent NVMe disk $0.11657/GiB-month; first 3,000 IOPS and 140 MiB/s included per disk",
+      "url": "https://northflank.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "name": "Northflank GPUs and Enterprise — $0.80 per hour (L4 24 GB); Enterprise custom",
+      "description": "L4 24 GB $0.80/hr · A100 40 GB $1.42 · A100 80 GB $1.76 · H100 80 GB $2.74 · RTX PRO 6000 96 GB $3.00 · H200 141 GB $3.14 · B200 180 GB $5.87; Enterprise adds SSO/SAML, SCIM, audit logging, custom SLA and dedicated Slack",
+      "url": "https://northflank.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/railway-vs-koyeb-vs-northflank-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much is Railway Free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Railway Free costs $0 a month and includes $5 of monthly usage credits. It allows up to 1 vCPU and 0.5 GB RAM per service, 0.5 GB of volume storage, 1 project, 3 services and 1 replica, and services sleep when idle and wake on request. Managed databases are not included, custom domains are trial only, logs last 3 days, and no credit card is required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is Railway Hobby and Pro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Railway Hobby is $5 minimum usage a month with $5 of monthly usage credits included, up to 48 vCPU / 48 GB per service, 5 GB storage, managed databases and global regions. Pro is $20 minimum usage a month with $20 of credits included, up to 1,000 vCPU / 1 TB RAM per service, 42 replicas, 1 TB storage and unlimited workspace seats. Usage above the credits is billed by the second."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Railway charge for CPU, memory and egress?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Railway bills CPU at $0.00000772 per vCPU-second (about $20.29 per vCPU-month at 730 hours), memory at $0.00000386 per GB-second (about $10.14 per GB-month), volumes at $0.00000006 per GB-second (about $0.16 per GB-month) and egress at $0.05 per GB for services. Object storage is $0.015 per GB-month with free egress."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Koyeb still free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for new accounts. Since Koyeb announced on 17 February 2026 that it agreed to join Mistral AI, new users must subscribe to Pro, Scale or Enterprise with a valid payment method; the Starter plan is kept only for existing organizations. Every organization still gets one free web service (0.1 vCPU, 512 MB RAM, 2 GB SSD, Frankfurt or Washington, D.C., scales to zero after 1 hour) and one free Postgres with 5 hours of compute and 1 GB storage a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is Koyeb Pro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Koyeb Pro costs $29 a month plus compute, with $10 of compute included, 10 users, 100 services, NVMe volumes and snapshots, 5 concurrent builds and email and chat support. Scale is $299 a month plus compute with $100 included, and Enterprise starts at $1,000 a month. Koyeb places a $29 pre-authorization hold on the card at sign-up and charges the pro-rated Pro plan immediately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much are Koyeb instances and Postgres?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eco instances start at $1.61 a month (eNano) and Standard instances at $2.68 (Nano); a Standard Small with 1 vCPU, 1 GB RAM and 10 GB disk is $10.71 a month. Serverless Postgres is free for 5 hours of compute a month with 1 GB storage, then Small is $29.76 a month, Medium $59.52, Large $119.04, and storage is $0.50 per GB a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Northflank Sandbox really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with limits: 2 services, 2 jobs, 1 database, 2 projects, up to $20 a month of resources on Northflank Cloud, one BYOC cluster up to 12 vCPU and 48 GB, always on with no sleeping. A valid payment method is required to prevent abuse, compute is limited, and horizontal scaling, autoscaling, high availability and zonal redundancy are not included."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Northflank cost for a small app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Northflank pay-as-you-go lists nf-compute-50 (0.5 vCPU, 1 GB) at $12.00 a month. Adding 5 GB of persistent disk at $0.11657/GiB-month ($0.58) and 100 GB egress at $0.06/GB ($6.00) gives about $18.58 a month, or $668.98 over three years. There are no seat fees; billing is by the second and charged at the end of the month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheapest over three years for an always-on 0.5 vCPU / 1 GB app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With 5 GB disk and 100 GB egress a month: Northflank $18.58 a month ($668.98 over three years), Railway Hobby about $21.08 a month ($758.76) after its $5 credit, and Koyeb Pro $29.71 a month ($1,069.56). Northflank Sandbox can cost $0 if the whole workload stays within its $20 a month of resources and its service limits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does egress cost on each platform?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Railway charges $0.05 per GB for services. Northflank charges $0.06 per GB with ingress free, plus $15 a month for a dedicated egress IP gateway. Koyeb includes 100 GB a month and then lists $0.04 per GB, but its pricing FAQ says outbound bandwidth is not charged yet and Koyeb will notify customers before charging."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Railway vs Koyeb vs Northflank Cloud Pricing Compared",
+      "item": "https://a2alabs.dev/en/railway-vs-koyeb-vs-northflank-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Railway vs Koyeb vs Northflank Pricing 2027: Free Tiers, Minimum Spend and Egress Traps",
+  "description": "Checked 2027-01-01 23:00 KST in USD before tax. Railway Free is $0 with $5 of monthly credits but sleeps when idle and has no managed databases; Hobby has a $5 minimum and Pro a $20 minimum. Koyeb now starts at Pro $29/mo with $10 of compute included — new accounts can no longer sign up for the free Starter plan since Koyeb agreed to join Mistral AI in February 2026. Northflank Sandbox is free with up to $20/mo of resources, always on, but needs a card. For a 0.5 vCPU / 1 GB always-on app with 5 GB disk and 100 GB egress, three-year totals are Northflank $668.98, Railway Hobby $758.76 and Koyeb Pro $1,069.56.",
+  "url": "https://a2alabs.dev/en/railway-vs-koyeb-vs-northflank-pricing.html",
+  "image": "https://a2alabs.dev/en/og/railway-vs-koyeb-vs-northflank-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-01 23:00 KST · USD</li>
+      <li>Container cloud · compute, memory, disk, egress</li>
+      <li>Railway · Koyeb · Northflank</li>
+    </ul>
+    <h1>
+      Railway vs Koyeb vs Northflank Pricing 2027: Free Tiers, Minimum Spend and Egress Traps
+      <span class="h1-sub">What do minimum spend, sleeping services, included compute and egress charges add over three years?</span>
+    </h1>
+    <div class="lede">
+      <p>Container clouds advertise a small monthly number, then bill by the second for CPU, memory, disk and outbound data. Railway has a $5 Hobby minimum and a $20 Pro minimum; Koyeb now starts at Pro $29 a month with $10 of compute included after it agreed to join Mistral AI; Northflank has a free Sandbox capped at $20 a month of resources and then pure usage pricing. We read the official pricing pages of <strong>Railway</strong>, <strong>Koyeb</strong> and <strong>Northflank</strong> on 2027-01-01 23:00 KST.</p>
+      <p>For one always-on web app at <strong>0.5 vCPU, 1 GB RAM, 5 GB disk and 100 GB egress a month</strong>, our arithmetic gives <strong>Northflank $18.58/mo ($668.98 over three years)</strong>, <strong>Railway Hobby about $21.08/mo ($758.76)</strong> and <strong>Koyeb Pro $29.71/mo ($1,069.56)</strong>. Railway Free and Koyeb’s free instance do not run this app: Railway Free sleeps and allows only 0.5 GB RAM per service, and Koyeb charges $29 a month before any extra compute.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-01T23:00+09:00">2027-01-01 23:00 KST</time> (14:00 UTC)</li>
+      <li><strong>Basis</strong>1 always-on app · 0.5 vCPU / 1 GB · 5 GB disk · 100 GB egress/mo</li>
+      <li><strong>Currency</strong>USD before tax</li>
+      <li><strong>Plans</strong>Railway · Koyeb · Northflank</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-01 23:00 KST · USD · Container cloud · compute, memory, disk, egress · official pages · Prices may change</p>
+        <p>No affiliate or sponsored links on this page. Every link goes directly to the provider’s official pricing page and we earn no commission. We did not deploy or benchmark an app; every price and limit below is what the official page showed at 2027-01-01 23:00 KST in USD before tax. The three-year totals are our own arithmetic for one stated app (0.5 vCPU, 1 GB RAM, 5 GB disk, 100 GB egress a month, always on, 730 hours a month).</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which container cloud is cheapest for an always-on 0.5 vCPU / 1 GB app? — Quick Answer</h2>
+      <p class="section-lead">For a small always-on web app, <strong>Northflank pay-as-you-go is the cheapest at about $18.58 a month ($668.98 over three years)</strong>, and its free Sandbox covers up to $20 a month of resources if you can live with 2 services, 2 jobs and 1 database. <strong>Railway Hobby at a $5 minimum</strong> comes to about $21.08 a month after the included $5 credit, but its Free plan sleeps when idle and has no managed databases. <strong>Koyeb Pro at $29 a month with $10 of compute included</strong> is the highest bill here because new accounts can no longer use the free Starter plan, and a 1 vCPU / 1 GB standard instance already exceeds the included compute.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · RAILWAY VS KOYEB VS NORTHFLANK · CHECKED 2027-01-01 23:00 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by workload, free tier and team size (USD, checked 2027-01-01 23:00 KST)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Lowest three-year bill for a small always-on app</th>
+                <td><strong>Northflank pay-as-you-go</strong></td>
+                <td><span class="price-main">$12.00</span><br><span class="price-sub">per month for nf-compute-50 (0.5 vCPU / 1 GB)</span></td>
+                <td>Billed to the second, no seat fees, unlimited users, deployments and workloads, disks and databases available, autoscaling, GPU, RBAC and platform SDK</td>
+                <td class="qa-trap">Egress is $0.06/GB — the highest of the three — and a dedicated egress IP adds $15/mo.</td>
+              </tr>
+              <tr>
+                <th scope="row">Free and always on, with $20 a month of resources</th>
+                <td><strong>Northflank Sandbox</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">free plan, up to $20/mo of resources</span></td>
+                <td>2 services, 2 jobs, 1 database, 2 projects, 1 BYOC cluster (12 vCPU / 48 GB), always on, no sleeping, no seat fees</td>
+                <td class="qa-trap">A valid card is required to stop abuse, and the plan has no autoscaling or high availability.</td>
+              </tr>
+              <tr>
+                <th scope="row">Free without a card, for a small app that can wake on request</th>
+                <td><strong>Railway Free</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">with $5 of monthly usage credits</span></td>
+                <td>Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume, 1 project, 3 services, 1 replica, deployments from GitHub or Docker, static websites on the CDN</td>
+                <td class="qa-trap">The free app is not always on — services sleep when idle, and managed databases are not included.</td>
+              </tr>
+              <tr>
+                <th scope="row">Cheapest paid Railway plan with global regions and managed databases</th>
+                <td><strong>Railway Hobby</strong></td>
+                <td><span class="price-main">$5</span><br><span class="price-sub">minimum usage per month, includes $5 of credits</span></td>
+                <td>Up to 48 vCPU / 48 GB per service, up to 5 GB storage, up to 5 replicas, managed Postgres/Redis/MySQL/MongoDB, 50 projects, 50 services per project, 7-day logs, 99.9% target, global regions</td>
+                <td class="qa-trap">The $5 minimum buys only $5 of usage: a 0.5 vCPU / 1 GB always-on app with 5 GB disk and 100 GB egress is about $21.08/mo.</td>
+              </tr>
+              <tr>
+                <th scope="row">Production team with seats, more replicas and longer logs</th>
+                <td><strong>Railway Pro</strong></td>
+                <td><span class="price-main">$20</span><br><span class="price-sub">minimum usage per month, includes $20 of credits</span></td>
+                <td>Up to 1,000 vCPU / 1 TB RAM per service, up to 42 replicas, 1 TB storage, unlimited workspace seats, 30-day logs, 99.99% availability target, concurrent global regions, Railway support</td>
+                <td class="qa-trap">Pro is a $20 minimum-spend plan, not a flat $20 bill; compliance and dedicated VMs sit behind $1,000–$10,000 monthly commitments.</td>
+              </tr>
+              <tr>
+                <th scope="row">A new team that wants Koyeb’s managed platform and paid support</th>
+                <td><strong>Koyeb Pro</strong></td>
+                <td><span class="price-main">$29</span><br><span class="price-sub">per month plus compute; $10 of compute included</span></td>
+                <td>10 users, 100 services, NVMe volumes and snapshots, 5 concurrent builds, email and chat support, 7 regions, autoscaling and scale-to-zero, one free web service and one free 5-hour Postgres included</td>
+                <td class="qa-trap">A $29 credit-card pre-authorization is placed at sign-up and you are charged pro-rata for Pro immediately.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Prices are USD list prices checked 2027-01-01 23:00 KST, before tax. Three-year totals use 730 hours a month for an always-on app: 0.5 vCPU, 1 GB RAM, 5 GB disk, 100 GB egress. Northflank: nf-compute-50 $12.00 + 5 GB disk x $0.11657 ($0.58) + 100 GB x $0.06 ($6.00) = $18.58/mo, x 36 = $668.98. Railway Hobby: CPU 0.5 x $20.29 + memory 1 GB x $10.14 + volume 5 GB x $0.1577 ($0.79) + egress 100 GB x $0.05 ($5.00) = $26.08, less the $5 credit = $21.08/mo, x 36 = $758.76. Koyeb Pro: $29 + $0.71 over the $10 compute credit (Small instance $10.71) = $29.71/mo, x 36 = $1,069.56.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">Three-year total for an always-on 0.5 vCPU / 1 GB app with 5 GB disk and 100 GB egress a month: <strong>Northflank $668.98</strong> (or $0 in Sandbox while the total stays under $20/mo of resources), <strong>Railway Hobby $758.76</strong>, <strong>Koyeb Pro $1,069.56</strong>. Railway Free is $0 but sleeps and has no managed databases. Koyeb no longer offers its free Starter plan to new accounts.</p>
+        <ul class="tldr-points">
+          <li><strong>Railway plans:</strong> Free $0 ($5 monthly usage credits, services sleep when idle, 1 vCPU / 0.5 GB per service, 0.5 GB volume, 1 project, 3 services, no managed databases, 3-day logs) · Hobby $5 minimum usage with $5 monthly credits (48 vCPU / 48 GB per service, 5 GB storage, managed databases, 50 projects, 50 services, 7-day logs, 99.9% target) · Pro $20 minimum usage with $20 monthly credits (1,000 vCPU / 1 TB RAM per service, 42 replicas, 1 TB storage, unlimited seats, 30-day logs, 99.99% target) · Enterprise custom (90-day logs, SSO, SCIM, RBAC, HIPAA, 99.999% target, dedicated VMs, up to 2,400 vCPU / 2.4 TB RAM).</li>
+          <li><strong>Railway usage rates:</strong> memory $0.00000386 per GB-sec (about $10.14 per GB-month at 730 hours) · CPU $0.00000772 per vCPU-sec (about $20.29 per vCPU-month) · volumes $0.00000006 per GB-sec (about $0.1577 per GB-month) · egress $0.05/GB for services · object storage $0.015/GB-month with free egress · VMs/sandboxes: memory $20/GB-month ($0.000463/GB-min while awake), CPU $40/vCPU-month ($0.000926/vCPU-min active only), egress $0.05/GB. Unlock commitments: HIPAA $1,000, logs/RBAC/SSO/SCIM/audit $2,000, enterprise support $5,000, dedicated VMs $10,000 a month.</li>
+          <li><strong>Koyeb plans:</strong> Pro $29/mo + compute ($10 compute included, 10 users, 100 services, NVMe volumes and snapshots, 5 concurrent builds, email and chat support) · Scale $299/mo + compute ($100 compute included, 50 users, 1,000 services, AWS regions, Slack cross-connect, 99.9% uptime SLA) · Enterprise custom + compute from $1,000/mo (unlimited users, SSO, RBAC, audit trail, 99.99% uptime SLA, 24x7 support) · Startup credits up to $30,000 · savings plans up to 50% off. The Starter pay-as-you-go plan is kept only for existing organizations; new sign-ups need Pro, Scale or Enterprise.</li>
+          <li><strong>Koyeb included free tier and instances:</strong> each organization gets one free web service (0.1 vCPU, 512 MB RAM, 2 GB SSD, Frankfurt or Washington, D.C., scales to zero after 1 hour without traffic) and one free Postgres (5 hours of compute a month, 1 GB storage, sleeps after 5 minutes idle). Eco instances: eNano $1.61/mo, eMicro $2.68, eSmall $5.36, eMedium $10.71, eLarge $21.43, eXLarge $42.85, e2XLarge $85.71 (no volumes, no light sleep, fra/was/sin only). Standard instances: Nano $2.68, Micro $5.36, Small $10.71, Medium $21.43, Large $42.85, XLarge $85.71, 2XLarge $172, 3XLarge $343 (volumes and light sleep supported).</li>
+          <li><strong>Koyeb Postgres and network:</strong> Serverless Postgres Free 5h $0/mo (0.25 vCPU, 1 GB RAM, 1 GB storage) · Small $29.76/mo ($0.04/hr) · Medium $59.52 · Large $119.04 · XLarge $238.08 · 2XLarge $476.16 · 3XLarge $952.32; storage $0.50/mo per GB. Outbound bandwidth: 100 GB a month free then $0.04/GB (FAQ says not charged yet and Koyeb will notify before charging); 100 custom domains in Pro and 500 in Scale; card verification places a $29 pre-authorization hold and charges the pro-rated Pro plan immediately.</li>
+          <li><strong>Northflank plans:</strong> Sandbox free (valid payment method required, 2 services, 2 jobs, 1 database, 2 projects, up to $20/mo of resources on Northflank Cloud, 1 BYOC cluster up to 12 vCPU / 48 GB, always on, no sleeping, no horizontal scaling or autoscaling) · Pay as you go (usage-based from $0.01667 per vCPU hour, unlimited users, deployments and workloads, GPUs, autoscaling, RBAC, platform SDK) · Enterprise custom (platform fee, usage, support and SLA; SSO/SAML, SCIM, audit logging, dedicated Slack). Compute plans: nf-compute-50 (0.5 vCPU / 1 GB) $12.00/mo · nf-compute-100-2 (1 / 2) $24 · nf-compute-200 (2 / 4) $48 · nf-compute-400 (4 / 8) $96 · nf-compute-800-16 (8 / 16) $192. Rates: CPU $0.01667/vCPU/hr, memory $0.00833/GB/hr, persistent disk $0.11657/GiB-month, egress $0.06/GB, dedicated egress gateway $15/mo, extra IOPS $7.37 per 1,000 IOPS a month; BYOC $0.02083 per node vCPU hour.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Lowest 3-year bill · $18.58/mo</span>
+          <h3>Northflank</h3>
+          <p class="pick-price">Sandbox free (up to $20/mo resources) · nf-compute-50 $12.00/mo (0.5 vCPU / 1 GB) · nf-compute-100-2 $24/mo · usage from $0.01667/vCPU-hour</p>
+          <p>The cheapest paid path for a small always-on app and the only one with a free plan that never sleeps. Egress at $0.06/GB is the highest of the three, and the Sandbox needs a card and gives up autoscaling and high availability.</p>
+          <a class="pick-link" href="#card-northflank">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Cheapest paid entry, usage by the second · $5 minimum</span>
+          <h3>Railway</h3>
+          <p class="pick-price">Free $0 · Hobby $5 minimum incl. $5 credits · Pro $20 minimum incl. $20 credits · Enterprise custom</p>
+          <p>Hobby costs at least $5 a month and Pro at least $20, but you get global regions, managed databases, simple GitHub/Docker deploys and 48 vCPU / 48 GB per service on Hobby. Free is $0 with $5 credits but sleeps and has no managed databases.</p>
+          <a class="pick-link" href="#card-railway">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Managed platform with free instance and Postgres · $29/mo</span>
+          <h3>Koyeb</h3>
+          <p class="pick-price">Pro $29/mo + compute ($10 included) · Scale $299/mo + compute ($100 included) · Enterprise from $1,000/mo</p>
+          <p>New sign-ups must subscribe to Pro or above since Koyeb agreed to join Mistral AI in February 2026. Pro includes 10 users, 100 services, one free web service and one free 5-hour Postgres; a 1 vCPU / 1 GB standard instance at $10.71/mo already exceeds the $10 compute credit.</p>
+          <a class="pick-link" href="#card-koyeb">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Where do Railway, Koyeb and Northflank hide the real cost of hosting?</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Eight catches behind the container cloud price</p>
+            <p><strong>Railway Free is not always on.</strong> The Free plan includes $5 of monthly usage credits but services sleep when idle and wake on request, with up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume, 1 project, 3 services and 1 replica. Managed databases are listed as “No” on Free, custom domains are trial only, and log retention is 3 days. A production app with a database needs Hobby at least.</p>
+            <p><strong>Railway’s $5 Hobby and $20 Pro prices are minimum spend, not the bill.</strong> Hobby includes $5 of monthly usage credits and bills anything above at the per-second rates; Pro includes $20. A 0.5 vCPU / 1 GB always-on app with 5 GB disk and 100 GB egress comes to about $26.08 of usage, so Hobby actually costs about $21.08 a month — and Hobby is capped at 5 GB of volume storage, so a larger disk pushes you to Pro.</p>
+            <p><strong>Railway meters CPU and memory separately.</strong> At 730 hours a month, CPU is about $20.29 per vCPU-month and memory about $10.14 per GB-month, volumes about $0.16 per GB-month and egress $0.05/GB. Leftover limits, replicas or a database you forget to delete keep adding up by the second. Compliance and scale features are sold as monthly commitments: HIPAA BAA $1,000, logs/RBAC/SSO/SCIM/audit $2,000, enterprise support $5,000 and dedicated VMs $10,000.</p>
+            <p><strong>Koyeb’s free Starter plan is gone for new accounts.</strong> Koyeb announced on 17 February 2026 that it had agreed to join Mistral AI and said it would focus on Pro and above: “The Starter plan will soon be removed and new users will instead need to subscribe to the Pro, Scale, or Enterprise plan.” New users need a valid payment method and a paid plan. Koyeb’s pricing FAQ (updated 27 May 2026) still says a Pro customer can switch to Starter — the two official pages disagree, so ask before counting on Starter.</p>
+            <p><strong>Koyeb Pro includes only $10 of compute, and Koyeb charges at sign-up.</strong> The Pro plan costs $29 a month plus compute with $10 included. The smallest standard instance with volumes, Small (1 vCPU, 1 GB, 10 GB disk), is $10.71 a month, so the bill is $29.71; Medium is $21.43. Koyeb also places a $29 pre-authorization hold on the card to verify it and then charges the pro-rated Pro amount for the rest of the month immediately.</p>
+            <p><strong>Koyeb’s free instance and free Postgres have hard sleep rules.</strong> The free web service is 0.1 vCPU, 512 MB RAM and 2 GB SSD in Frankfurt or Washington, D.C. only, with no volumes, and it scales to zero after 1 hour without traffic. The free Postgres gives 5 hours of compute a month and 1 GB of storage, sleeps after 5 minutes of inactivity, and the page says the free instance should not be used for production. Eco instances are cheaper (eSmall $5.36/mo) but cannot attach volumes and never light-sleep.</p>
+            <p><strong>Northflank Sandbox is free but constrained and needs a card.</strong> Sandbox allows 2 services, 2 jobs, 1 database and 2 projects with up to $20 a month of resources on Northflank Cloud, always on and no sleeping. It requires a valid payment method to prevent abuse, has limited compute, and the comparison table marks horizontal scaling, autoscaling, high availability and zonal redundancy as not included. Support is best effort. Above $20 a month you move to pay-as-you-go.</p>
+            <p><strong>Northflank’s egress and extras are the priciest of the three.</strong> Egress is $0.06/GB (ingress free) against $0.05 on Railway and $0.04 on Koyeb after 100 GB. Persistent disk is $0.11657 per GiB-month, a dedicated egress IP gateway $15 a month, additional IOPS $7.37 per 1,000 IOPS a month and extra throughput $5.85 per 100 MiB/s a month. On a bandwidth-heavy app the cheaper compute plan can lose its advantage.</p>
+          <p class="quote">Koyeb announcement, 17 February 2026: “As we join Mistral AI and prepare for this transition, we’re going to focus on customers on the Pro plan and above. … The Starter plan will soon be removed and new users will instead need to subscribe to the Pro, Scale, or Enterprise plan.” Railway pricing: “Hobby $5 minimum usage … Includes $5 of monthly usage credits. After credits are used, you’ll only be charged for extra resource usage.” Northflank Sandbox: “A valid payment method is required to help prevent abuse. … Up to $20/mo of resources on Northflank Cloud. Always on, no sleeping.”</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do Railway, Koyeb and Northflank compare plan by plan and meter by meter?</h2>
+      <p class="section-lead">Every plan and rate printed on the three pricing pages: Railway Free, Hobby, Pro, Enterprise and its CPU/memory/volume/egress meters, Koyeb Pro, Scale, Enterprise, its free instance, Eco and Standard instances and Postgres tiers, and Northflank Sandbox, pay-as-you-go compute plans, disk, egress and gateway rates — with price, what is included, limits, billing notes and the catch.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Container clouds compared — USD before tax, checked 2027-01-01 23:00 KST</caption>
+          <thead>
+            <tr>
+              <th scope="col">Provider · Plan<br><span class="th-sub">plan or rate</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD, before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">compute, services, features</span></th>
+              <th scope="col">Limit<br><span class="th-sub">caps, sleep, support</span></th>
+              <th scope="col">Billing<br><span class="th-sub">minimum spend, rates, extras</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Railway</span>
+                <span class="prod-name">Free</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">with $5 of monthly usage credits</span><span class="cta-cell"><a class="cta-sm" href="https://railway.com/pricing" data-tool="railway" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Railway">Check pricing</a></span></td>
+              <td>Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume, 1 project, 3 services, 1 replica, static websites on the Railway CDN, GitHub and Docker deploys</td>
+              <td>Services sleep when idle and wake on request; no managed databases; custom domains trial only; 3-day logs; 4 GB build image; 10-minute build timeout</td>
+              <td>No credit card required; trial adds higher limits and $5 credits for 30 days</td>
+              <td class="trap-cell">Free is not always on: services sleep when idle, and managed databases are not available.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Railway</span>
+                <span class="prod-name">Hobby</span>
+              </th>
+              <td><span class="price-main">$5</span><span class="price-sub">minimum usage per month, includes $5 credit</span><span class="cta-cell"><a class="cta-sm" href="https://railway.com/pricing" data-tool="railway" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Railway">Check pricing</a></span></td>
+              <td>Up to 48 vCPU / 48 GB per service, up to 5 GB volume storage, up to 5 replicas, managed Postgres/Redis/MySQL/MongoDB, 50 projects, 50 services per project, 7-day logs, global regions, 99.9% availability target</td>
+              <td>Single developer workspace; community support; 5 GB storage cap; 2 custom domains</td>
+              <td>Above the $5 credit: CPU $0.00000772/vCPU-sec, memory $0.00000386/GB-sec, volumes $0.00000006/GB-sec, egress $0.05/GB</td>
+              <td class="trap-cell">The $5 minimum is not the bill: a 0.5 vCPU / 1 GB always-on app with 5 GB disk and 100 GB egress is about $21.08/mo.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Railway</span>
+                <span class="prod-name">Pro</span>
+              </th>
+              <td><span class="price-main">$20</span><span class="price-sub">minimum usage per month, includes $20 credit</span><span class="cta-cell"><a class="cta-sm" href="https://railway.com/pricing" data-tool="railway" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Railway">Check pricing</a></span></td>
+              <td>Up to 1,000 vCPU / 1 TB RAM per service, up to 42 replicas at 24 vCPU / 24 GB, 1 TB storage, unlimited workspace seats, Railway support, 30-day logs, 99.99% availability target, concurrent global regions</td>
+              <td>Minimum $20 monthly usage; SSO, SCIM, RBAC and audit logs need a $2,000/mo commitment; HIPAA $1,000/mo</td>
+              <td>Same per-second rates above the $20 credit; enterprise support $5,000/mo; dedicated VMs $10,000/mo</td>
+              <td class="trap-cell">Unlimited seats are included, but SSO, RBAC and audit logs are not — they sit behind a $2,000 monthly commitment.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Railway</span>
+                <span class="prod-name">Enterprise</span>
+              </th>
+              <td><span class="price-main">Custom</span><span class="price-sub">not disclosed</span><span class="cta-cell"><a class="cta-sm" href="https://railway.com/pricing" data-tool="railway" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Railway">Check pricing</a></span></td>
+              <td>90-day log history, SSO, SCIM directory provisioning, 18-month audit log retention, RBAC, HIPAA BAAs, support SLOs, 99.999% availability target, dedicated VMs, bring your own cloud, up to 2,400 vCPU / 2.4 TB RAM per service, up to 50 replicas</td>
+              <td>Custom</td>
+              <td>Contact sales; compliance and scale features also unlocked at $1,000–$10,000 monthly commitments</td>
+              <td class="trap-cell">The price is not published, and several features can be unlocked on Pro only by committing $1,000–$10,000 a month.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Railway</span>
+                <span class="prod-name">Usage — CPU and memory</span>
+              </th>
+              <td><span class="price-main">$0.00000772</span><span class="price-sub">per vCPU-second; memory $0.00000386 per GB-second</span><span class="cta-cell"><a class="cta-sm" href="https://railway.com/pricing" data-tool="railway" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Railway">Check pricing</a></span></td>
+              <td>Metered by the second on actual use, no overprovisioning</td>
+              <td>At 730 hours a month CPU is about $20.29 per vCPU-month and memory about $10.14 per GB-month</td>
+              <td>Billed against the plan’s included usage credits; VMs/sandboxes use different rates ($40/vCPU-month, $20/GB-month while awake)</td>
+              <td class="trap-cell">A forgotten replica or idle database keeps billing memory by the second — there is no automatic shutdown on paid plans.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Railway</span>
+                <span class="prod-name">Usage — volumes and egress</span>
+              </th>
+              <td><span class="price-main">$0.05</span><span class="price-sub">per GB egress for services; volumes $0.00000006/GB-sec</span><span class="cta-cell"><a class="cta-sm" href="https://railway.com/pricing" data-tool="railway" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Railway">Check pricing</a></span></td>
+              <td>Egress billed per GB; volumes about $0.1577 per GB-month at 730 hours</td>
+              <td>Hobby caps volume storage at 5 GB; Pro at 1 TB</td>
+              <td>Object storage $0.015/GB-month with free egress; VM egress $0.05/GB</td>
+              <td class="trap-cell">Egress is not included on paid plans — 100 GB a month adds $5.00.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Koyeb</span>
+                <span class="prod-name">Pro</span>
+              </th>
+              <td><span class="price-main">$29</span><span class="price-sub">per month plus compute; $10 compute included</span><span class="cta-cell"><a class="cta-sm" href="https://www.koyeb.com/pricing" data-tool="koyeb" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Koyeb">Check pricing</a></span></td>
+              <td>10 users, 100 services, NVMe volumes and snapshots, 5 concurrent builds, email and chat support, 7 regions, autoscaling, scale-to-zero, 1 free web service and 1 free Postgres per organization</td>
+              <td>New sign-ups only (Starter removed for new users); $10 included compute is used up by the Small instance at $10.71/mo</td>
+              <td>Compute billed per second past $10; $29 pre-authorization hold and pro-rated Pro charge at sign-up</td>
+              <td class="trap-cell">Pro is $29 before compute: a 1 vCPU / 1 GB standard instance brings it to $29.71.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Koyeb</span>
+                <span class="prod-name">Scale</span>
+              </th>
+              <td><span class="price-main">$299</span><span class="price-sub">per month plus compute; $100 compute included</span><span class="cta-cell"><a class="cta-sm" href="https://www.koyeb.com/pricing" data-tool="koyeb" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Koyeb">Check pricing</a></span></td>
+              <td>50 users, 1,000 services, AWS regions, Slack cross-connect, 99.9% uptime SLA, NVMe volumes and snapshots, 20 concurrent builds</td>
+              <td>Still pay-per-use past $100 compute; enterprise features (SSO, RBAC, audit trail) are Enterprise only</td>
+              <td>Saving plans up to 50% off on-demand; startup credits up to $30,000</td>
+              <td class="trap-cell">SSO, RBAC and audit trails are not on Scale — they require Enterprise from $1,000/mo.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Koyeb</span>
+                <span class="prod-name">Enterprise</span>
+              </th>
+              <td><span class="price-main">$1,000+</span><span class="price-sub">per month plus compute; custom</span><span class="cta-cell"><a class="cta-sm" href="https://www.koyeb.com/pricing" data-tool="koyeb" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Koyeb">Check pricing</a></span></td>
+              <td>Private dedicated locations, unlimited users, SSO, RBAC, audit trail, custom RAM/CPU/GPU, ISO27001 and SOC2, 99.99% uptime SLA, 24x7 premium support</td>
+              <td>Starting price $1,000/mo; final quote not disclosed</td>
+              <td>Contact sales; exact platform fee not published</td>
+              <td class="trap-cell">The $1,000 starting figure is published, but the final enterprise price is not disclosed.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Koyeb</span>
+                <span class="prod-name">Free instance (included with all plans)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">one free web service per organization</span><span class="cta-cell"><a class="cta-sm" href="https://www.koyeb.com/docs/faqs/pricing" data-tool="koyeb" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Koyeb">Check pricing</a></span></td>
+              <td>0.1 vCPU, 512 MB RAM, 2 GB SSD, Frankfurt or Washington, D.C., web service only, no volumes</td>
+              <td>One per organization; scales to zero after 1 hour without traffic; not for production per Koyeb; free Postgres 5 hours compute/month and 1 GB storage</td>
+              <td>Never charged for the free web service; outbound within 100 GB/mo then $0.04/GB</td>
+              <td class="trap-cell">The free instance is tiny, has no volumes and sleeps after an hour — it will not run a real app.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Koyeb</span>
+                <span class="prod-name">Eco instances — eNano to e2XLarge</span>
+              </th>
+              <td><span class="price-main">$1.61</span><span class="price-sub">eNano per month; eSmall $5.36; eMedium $10.71</span><span class="cta-cell"><a class="cta-sm" href="https://www.koyeb.com/pricing" data-tool="koyeb" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Koyeb">Check pricing</a></span></td>
+              <td>eNano 1 vCPU (0.1 share) / 256 MB / 2 GB · eMicro 512 MB / 4 GB $2.68 · eSmall 1 GB / 8 GB $5.36 · eMedium 2 GB / 16 GB $10.71 · eLarge 2 vCPU / 4 GB $21.43 · eXLarge 4 / 8 $42.85 · e2XLarge 8 / 16 $85.71</td>
+              <td>No volumes, no light sleep, only Frankfurt, Washington and Singapore; requires a paid plan</td>
+              <td>Billed per second; $0.0022/hr at eNano</td>
+              <td class="trap-cell">The cheapest Eco instances cannot attach volumes and never light-sleep — a stateful app must use Standard.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Koyeb</span>
+                <span class="prod-name">Standard instances — Nano to 3XLarge</span>
+              </th>
+              <td><span class="price-main">$10.71</span><span class="price-sub">Small (1 vCPU, 1 GB, 10 GB); Medium $21.43; Nano $2.68</span><span class="cta-cell"><a class="cta-sm" href="https://www.koyeb.com/pricing" data-tool="koyeb" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Koyeb">Check pricing</a></span></td>
+              <td>Nano 256 MB $2.68 · Micro 512 MB $5.36 · Small 1 vCPU / 1 GB / 10 GB $10.71 · Medium 2 vCPU / 2 GB $21.43 · Large 4 / 4 $42.85 · XLarge 8 / 8 $85.71 · 2XLarge 16 / 16 $172 · 3XLarge 24 / 32 $343</td>
+              <td>Volumes and light sleep supported; 10 regions including Paris, Frankfurt, Washington, San Francisco, Singapore, Tokyo</td>
+              <td>Billed per second; included in the plan’s compute credit ($10 on Pro)</td>
+              <td class="trap-cell">Small at $10.71 already exceeds the $10 compute included in Pro, so the real Pro bill starts at $29.71.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">Koyeb</span>
+                <span class="prod-name">Serverless Postgres</span>
+              </th>
+              <td><span class="price-main">$29.76</span><span class="price-sub">Small per month; Free 5h $0; storage $0.50/GB-month</span><span class="cta-cell"><a class="cta-sm" href="https://www.koyeb.com/pricing" data-tool="koyeb" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Koyeb">Check pricing</a></span></td>
+              <td>Free 5h: 0.25 vCPU, 1 GB RAM, 1 GB storage, $0; Small 0.25 vCPU / 1 GB $29.76; Medium 0.5 / 2 GB $59.52; Large 1 / 4 GB $119.04; XLarge 2 / 8 GB $238.08</td>
+              <td>Free database sleeps after 5 minutes of inactivity and has 5 hours of compute a month</td>
+              <td>Billed per second; storage $0.50 per GB a month</td>
+              <td class="trap-cell">A Small Postgres that never sleeps costs $29.76/mo on top of compute — nearly a second Pro plan.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">Northflank</span>
+                <span class="prod-name">Sandbox</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">free, up to $20/mo of resources</span><span class="cta-cell"><a class="cta-sm" href="https://northflank.com/pricing" data-tool="northflank" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Northflank">Check pricing</a></span></td>
+              <td>2 services, 2 jobs, 1 database, 2 projects, 1 BYOC cluster up to 12 vCPU / 48 GB, always on, no sleeping, unlimited users, microVM/gVisor sandboxing</td>
+              <td>Valid payment method required; limited compute; no horizontal scaling, autoscaling, high availability or zonal redundancy; best-effort support</td>
+              <td>Card verified only; charged at the end of the month once above the $20 of free resources</td>
+              <td class="trap-cell">Free requires a card, and the plan lacks autoscaling and high availability.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">15</span>
+                <span class="prod-brand">Northflank</span>
+                <span class="prod-name">Pay as you go — compute plans</span>
+              </th>
+              <td><span class="price-main">$12.00</span><span class="price-sub">nf-compute-50 (0.5 vCPU / 1 GB); 1 vCPU / 2 GB $24</span><span class="cta-cell"><a class="cta-sm" href="https://northflank.com/pricing" data-tool="northflank" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Northflank">Check pricing</a></span></td>
+              <td>nf-compute-50 0.5 vCPU / 1 GB $12.00/mo · nf-compute-100-2 1 / 2 $24 · nf-compute-200 2 / 4 $48 · nf-compute-400 4 / 8 $96 · nf-compute-800-16 8 / 16 $192; unlimited users, deployments and workloads</td>
+              <td>On-demand rates: CPU $0.01667/vCPU-hour, memory $0.00833/GB-hour; card required; charged at month end</td>
+              <td>Billed to the second; no seat fees; taxes extra; USD</td>
+              <td class="trap-cell">The $12 plan is 0.5 vCPU / 1 GB only — disk and egress are added on top.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">16</span>
+                <span class="prod-brand">Northflank</span>
+                <span class="prod-name">Storage and egress rates</span>
+              </th>
+              <td><span class="price-main">$0.06</span><span class="price-sub">per GB egress; persistent disk $0.11657/GiB-month</span><span class="cta-cell"><a class="cta-sm" href="https://northflank.com/pricing" data-tool="northflank" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Northflank">Check pricing</a></span></td>
+              <td>Ingress free; persistent NVMe disk $0.11657/GiB-month; first 3,000 IOPS and 140 MiB/s included per disk</td>
+              <td>Additional IOPS $7.37 per 1,000 IOPS/month; additional throughput $5.85 per 100 MiB/s/month</td>
+              <td>Egress gateway dedicated IP $15.00 per gateway a month; BYOC billed at $0.02083 per node vCPU hour (memory not billed)</td>
+              <td class="trap-cell">Egress is $0.06/GB, the highest of the three, and a dedicated egress IP adds $15 a month.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">17</span>
+                <span class="prod-brand">Northflank</span>
+                <span class="prod-name">GPUs and Enterprise</span>
+              </th>
+              <td><span class="price-main">$0.80</span><span class="price-sub">per hour (L4 24 GB); Enterprise custom</span><span class="cta-cell"><a class="cta-sm" href="https://northflank.com/pricing" data-tool="northflank" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Northflank">Check pricing</a></span></td>
+              <td>L4 24 GB $0.80/hr · A100 40 GB $1.42 · A100 80 GB $1.76 · H100 80 GB $2.74 · RTX PRO 6000 96 GB $3.00 · H200 141 GB $3.14 · B200 180 GB $5.87; Enterprise adds SSO/SAML, SCIM, audit logging, custom SLA and dedicated Slack</td>
+              <td>Enterprise pricing (platform fee, usage, support, SLA) is custom and not disclosed</td>
+              <td>GPUs billed by the second; BYOC GPUs billed by your cloud, Northflank charges $1.00/GB VRAM/month</td>
+              <td class="trap-cell">Enterprise pricing is not published; on BYOC your cloud provider bills the infrastructure separately.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Prices are USD list prices checked 2027-01-01 23:00 KST and exclude tax. Three-year totals assume an always-on app at 0.5 vCPU, 1 GB RAM, 5 GB disk and 100 GB egress a month, with 730 hours in a month: Northflank $12.00 + $0.58 disk + $6.00 egress = $18.58/mo ($668.98); Railway Hobby $10.14 CPU + $10.14 memory + $0.79 volume + $5.00 egress = $26.08 less the $5 credit = $21.08/mo ($758.76); Koyeb Pro $29 + $0.71 over the $10 compute credit = $29.71/mo ($1,069.56). Koyeb outbound bandwidth is listed as 100 GB free then $0.04/GB, but Koyeb’s FAQ says it is not being charged yet and Koyeb will notify before charging. “Not disclosed” means the official page publishes no price.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What exactly does each cloud give you, and who is it for?</h2>
+      <p class="section-lead">Three platforms in alphabetical order — Koyeb, Northflank and Railway — with the prices, limits, billing rules and a verdict for each.</p>
+
+      <div class="cards">
+        <article class="card" id="card-koyeb" aria-labelledby="card-card-koyeb-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Managed platform, Pro-only for new accounts</span>
+          </div>
+          <h3 id="card-card-koyeb-title">Koyeb — Pro $29/mo with $10 compute, Scale $299/mo, Enterprise from $1,000/mo</h3>
+          <p class="card-price">Pro $29/mo + compute ($10 included) · Scale $299/mo + compute ($100 included) · Enterprise from $1,000/mo · free instance $0 and free Postgres 5h included</p>
+          <dl class="specs">
+            <dt>Pro</dt><dd>$29/mo + compute: $10 compute included, 10 users, 100 services, NVMe volumes and snapshots, 5 concurrent builds, email and chat support, 7 regions, autoscaling and scale-to-zero.</dd>
+            <dt>Scale and Enterprise</dt><dd>Scale $299/mo + compute with $100 included, 50 users, 1,000 services, AWS regions, Slack cross-connect and a 99.9% uptime SLA. Enterprise from $1,000/mo adds SSO, RBAC, audit trail, ISO27001 and SOC2 and a 99.99% uptime SLA; final price is custom.</dd>
+            <dt>New sign-ups</dt><dd>Since 17 February 2026 (the announced agreement to join Mistral AI), new accounts must subscribe to Pro, Scale or Enterprise with a valid payment method; Starter is kept only for existing organizations. A $29 pre-authorization hold is placed at sign-up.</dd>
+            <dt>Instances</dt><dd>Eco (no volumes): eNano 256 MB $1.61/mo, eMicro 512 MB $2.68, eSmall 1 GB $5.36, eMedium 2 GB $10.71, eLarge 4 GB $21.43, eXLarge 8 GB $42.85, e2XLarge 16 GB $85.71. Standard (volumes and light sleep): Nano 256 MB $2.68, Micro 512 MB $5.36, Small 1 GB $10.71, Medium 2 vCPU / 2 GB $21.43, Large 4 / 4 $42.85, XLarge 8 / 8 $85.71, 2XLarge 16 / 16 $172, 3XLarge 24 / 32 $343.</dd>
+            <dt>Free tier included</dt><dd>One free web service per organization: 0.1 vCPU, 512 MB RAM, 2 GB SSD in Frankfurt or Washington, D.C., scales to zero after 1 hour without traffic. One free Postgres: 5 hours of compute a month, 1 GB storage, 0.25 vCPU, 1 GB RAM, sleeps after 5 minutes idle.</dd>
+            <dt>Postgres and network</dt><dd>Serverless Postgres: Free 5h $0, Small $29.76/mo, Medium $59.52, Large $119.04, XLarge $238.08, 2XLarge $476.16, 3XLarge $952.32; storage $0.50/GB-month. Outbound 100 GB/month free then $0.04/GB (not charged yet per the FAQ); 100 custom domains on Pro, 500 on Scale.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The most managed-feeling platform with a free web service and free Postgres on every plan, autoscaling and scale-to-zero included on Pro. But new accounts cannot use the free Starter plan: the entry ticket is $29 a month with only $10 of compute included, so a real 1 vCPU / 1 GB service costs $29.71 and a Small Postgres adds $29.76.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">koyeb.com — pricing</span>
+                <a class="cta" href="https://www.koyeb.com/pricing" data-tool="koyeb" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Koyeb">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">koyeb.com — pricing FAQ</span>
+                <a class="cta" href="https://www.koyeb.com/docs/faqs/pricing" data-tool="koyeb" data-placement="card" rel="noopener" target="_blank" aria-label="Check koyeb.com — pricing FAQ">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-northflank" aria-labelledby="card-card-northflank-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Lowest bill and a free always-on Sandbox</span>
+          </div>
+          <h3 id="card-card-northflank-title">Northflank — Sandbox free to $20/mo, nf-compute-50 $12.00/mo, usage from $0.01667/vCPU-hour</h3>
+          <p class="card-price">Sandbox $0 · nf-compute-50 (0.5 vCPU / 1 GB) $12.00/mo · nf-compute-100-2 (1 / 2) $24/mo · nf-compute-200 (2 / 4) $48/mo · nf-compute-400 (4 / 8) $96/mo · nf-compute-800-16 (8 / 16) $192/mo · Enterprise custom</p>
+          <dl class="specs">
+            <dt>Sandbox</dt><dd>Free: 2 services, 2 jobs, 1 database, 2 projects, up to $20 a month of resources on Northflank Cloud, one BYOC cluster up to 12 vCPU and 48 GB, always on and no sleeping. A valid payment method is required to prevent abuse; compute is limited; no horizontal scaling, autoscaling, high availability or zonal redundancy; best-effort support.</dd>
+            <dt>Pay as you go</dt><dd>Usage-based from $0.01667 per vCPU hour with unlimited users, deployments and workloads, Northflank Cloud or your own cloud, GPUs, autoscaling, RBAC and the Platform SDK. No seat fees on any plan.</dd>
+            <dt>Compute plans</dt><dd>nf-compute-50 0.5 vCPU / 1 GB $12.00/mo ($0.01667/hr) · nf-compute-100-2 1 vCPU / 2 GB $24.00 ($0.03333/hr) · nf-compute-200 2 / 4 $48.00 · nf-compute-400 4 / 8 $96.00 · nf-compute-800-16 8 / 16 $192.00. Custom plans available.</dd>
+            <dt>Usage rates</dt><dd>CPU $0.01667/vCPU/hour · memory $0.00833/GB/hour · ephemeral storage free · persistent NVMe disk $0.11657/GiB-month · egress $0.06/GB (ingress free) · dedicated egress IP gateway $15.00/month · additional IOPS $7.37 per 1,000 IOPS/month · additional throughput $5.85 per 100 MiB/s/month.</dd>
+            <dt>BYOC and GPUs</dt><dd>Bring your own cloud: Northflank bills only node vCPU at $0.02083/hour (memory not billed); your cloud provider bills the infrastructure. Northflank Cloud GPUs: L4 $0.80/hr, A100 40 GB $1.42, A100 80 GB $1.76, H100 $2.74, RTX PRO 6000 $3.00, H200 $3.14, B200 $5.87.</dd>
+            <dt>Billing rules</dt><dd>Billed to the second and charged at the end of the monthly billing cycle; card verified only at sign-up, not charged then; USD; estimates exclude VAT and GST; Enterprise custom with platform fee, usage, support and SLA.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The cheapest paid route for a small always-on app at $18.58 a month all-in, and the only free plan that never sleeps (up to $20 a month of resources, 2 services, 2 jobs, 1 database). The trade-offs are a required card, no autoscaling or high availability on Sandbox, and the highest egress rate of the three at $0.06/GB.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">northflank.com — pricing</span>
+                <a class="cta" href="https://northflank.com/pricing" data-tool="northflank" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Northflank">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">northflank.com — sign up</span>
+                <a class="cta" href="https://app.northflank.com/signup" data-tool="northflank" data-placement="card" rel="noopener" target="_blank" aria-label="Check northflank.com — sign up">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-railway" aria-labelledby="card-card-railway-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Cheapest paid entry and simple deploys</span>
+          </div>
+          <h3 id="card-card-railway-title">Railway — Free $0 with $5 credits, Hobby $5 minimum, Pro $20 minimum</h3>
+          <p class="card-price">Free $0 · Hobby $5 minimum usage (includes $5 credit) · Pro $20 minimum usage (includes $20 credit) · Enterprise custom</p>
+          <dl class="specs">
+            <dt>Free</dt><dd>$0: $5 of monthly usage credits, services sleep when idle and wake on request, up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume, 1 project, 3 services, 1 replica, static websites on the Railway CDN, no managed databases, 3-day logs, custom domains trial only. No credit card required.</dd>
+            <dt>Hobby</dt><dd>$5 minimum usage: includes $5 of monthly usage credits, up to 48 vCPU / 48 GB per service, up to 5 GB volume storage, up to 5 replicas, managed Postgres/Redis/MySQL/MongoDB, 50 projects, 50 services per project, 7-day logs, 99.9% availability target, global regions, single developer workspace, community support.</dd>
+            <dt>Pro</dt><dd>$20 minimum usage: includes $20 of monthly usage credits, up to 1,000 vCPU / 1 TB RAM per service, up to 42 replicas at 24 vCPU / 24 GB, 1 TB storage, unlimited workspace seats, Railway support, 30-day logs, 99.99% availability target, concurrent global regions, 100 projects, 100 services per project.</dd>
+            <dt>Usage rates</dt><dd>CPU $0.00000772 per vCPU-second (about $20.29 per vCPU-month at 730 hours) · memory $0.00000386 per GB-second (about $10.14 per GB-month) · volumes $0.00000006 per GB-second (about $0.16 per GB-month) · egress $0.05/GB for services · object storage $0.015/GB-month with free egress.</dd>
+            <dt>VMs and sandboxes</dt><dd>Memory $20/GB-month ($0.000463/GB-minute while awake) · CPU $40/vCPU-month ($0.000926/vCPU-minute active use only) · egress $0.05/GB. Sleeping or destroyed VMs cost nothing.</dd>
+            <dt>Unlock commitments</dt><dd>HIPAA BAAs $1,000/month · log history, RBAC, SSO & SCIM, audit logs $2,000/month · enterprise support and higher limits $5,000/month · dedicated VMs $10,000/month. Enterprise custom also adds 99.999% target and up to 2,400 vCPU / 2.4 TB RAM per service.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The most straightforward deploy experience with a $5 Hobby entry, managed databases and global regions. But the $5 is only a minimum: real usage on an always-on 0.5 vCPU / 1 GB app with 5 GB disk and 100 GB egress is about $21.08 a month after credits, Hobby caps storage at 5 GB, and Free sleeps and has no managed databases.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">railway.com — pricing</span>
+                <a class="cta" href="https://railway.com/pricing" data-tool="railway" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Railway">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">docs.railway.com — plans</span>
+                <a class="cta" href="https://docs.railway.com/reference/pricing/plans" data-tool="railway" data-placement="card" rel="noopener" target="_blank" aria-label="Check docs.railway.com — plans">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What do these official pages leave unpublished?</h2>
+      <p class="section-lead">The following prices or terms were not disclosed on the pages we checked at 2027-01-01 23:00 KST, so we did not estimate them.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>Railway Enterprise</strong> — Custom pricing; only the unlock commitment tiers ($1,000 to $10,000 a month) are published — the enterprise contract price is not disclosed.</li>
+              <li><strong>Railway additional regions, support tiers and add-ons</strong> — Some support add-ons and non-listed limits have no price on the pricing page — not disclosed.</li>
+              <li><strong>Koyeb Enterprise final price</strong> — Starting at $1,000/mo is published, but the final platform fee and compute pricing are custom — not disclosed.</li>
+              <li><strong>Koyeb NVMe volume and snapshot prices</strong> — The pricing page lists NVMe volumes and snapshots as included features of Pro and Scale but publishes no per-GB volume rate — not disclosed.</li>
+              <li><strong>Koyeb GPU prices beyond the listed table</strong> — N300s and 4x N300s show “Request access” with no price — not disclosed.</li>
+              <li><strong>Northflank build storage, backup storage, logs and metrics, CDN, DDoS</strong> — The pricing page groups these as “Other services” without a dollar rate — not disclosed.</li>
+              <li><strong>Northflank Enterprise platform fee</strong> — Enterprise is custom (platform fee, usage, support, SLA) — not disclosed.</li>
+          </ul>
+          <p>When a price is not disclosed we say so rather than guessing; request a quote or use the published rate for a lower bound.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What exactly did we verify, and what did we not test?</h2>
+      <p class="section-lead">The prices, limits and fine print on this page come from each provider’s official pricing page at a single point in time.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">The prices, limits and fine print on this page come from each provider’s official pricing page at a single point in time.</p>
+        <ul class="tldr-points">
+          <li><strong>Time:</strong> 2027-01-01 23:00 KST (14:00 UTC). Prices, rate cards and plan limits can change at any time.</li>
+          <li><strong>Currency:</strong> USD before tax, as printed on each US pricing page.</li>
+          <li><strong>Three-year method:</strong> our own arithmetic for one always-on web app at 0.5 vCPU, 1 GB RAM, 5 GB disk and 100 GB egress a month, 730 hours a month: Northflank $12.00 + $0.58 + $6.00 = $18.58/mo, x 36 = $668.98; Railway Hobby CPU 0.5 x $20.29 = $10.14, memory $10.14, volume 5 x $0.1577 = $0.79, egress $5.00, total $26.08, less the $5 credit = $21.08/mo, x 36 = $758.76; Koyeb Pro $29 + $0.71 over the $10 compute credit = $29.71/mo, x 36 = $1,069.56.</li>
+          <li><strong>What is excluded from the totals:</strong> backups, snapshots, extra IPv4 addresses, support plans, GPU workloads, paid databases beyond what the instance includes, taxes, and any bandwidth above 100 GB a month.</li>
+          <li><strong>What we did not test:</strong> cold-start latency, real CPU performance, build speed, network throughput, uptime, support response time and how each platform behaves under load.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before paying for a container cloud?</h2>
+      <p class="section-lead">From whether the app can sleep to the egress rate, eight checks in order.</p>
+      <ol class="steps">
+          <li>Decide whether the app must be always on. Railway Free and Koyeb’s free instance sleep or scale to zero; Railway Hobby and Pro, Koyeb paid instances and Northflank Sandbox are always on.</li>
+          <li>Check whether you need a managed database. Railway Free has none; Koyeb includes one free Postgres with 5 hours of compute a month; Northflank Sandbox allows 1 database.</li>
+          <li>Read the minimum spend, not the headline: Railway Hobby $5 and Pro $20 are minimum usage with credits, so real usage above the credit is added; Koyeb Pro is $29 plus compute with only $10 included.</li>
+          <li>Add up CPU and memory for your actual app size. At 730 hours, Railway CPU is about $20.29 per vCPU-month and memory about $10.14 per GB-month; Koyeb’s Small 1 vCPU / 1 GB instance is $10.71 a month; Northflank’s 0.5 vCPU / 1 GB plan is $12.00.</li>
+          <li>Price storage: Railway Hobby is capped at 5 GB of volume storage (about $0.16/GB-month); Northflank disk is $0.11657/GiB-month; Koyeb Eco instances cannot attach volumes.</li>
+          <li>Price egress: Railway $0.05/GB, Northflank $0.06/GB, Koyeb 100 GB free then $0.04/GB (not charged yet per its FAQ). Northflank’s dedicated egress IP is $15/month.</li>
+          <li>Check the sign-up situation: Koyeb no longer offers Starter to new accounts and places a $29 pre-authorization hold; Northflank Sandbox requires a valid card; Railway Free needs no card.</li>
+          <li>Check lock-in features: Railway SSO/RBAC/audit need a $2,000/month commitment and HIPAA $1,000; Koyeb SSO/RBAC/audit need Enterprise from $1,000/month; Northflank Enterprise is custom.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions about Railway, Koyeb and Northflank pricing</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much is Railway Free?</span></h3>
+          <p>Railway Free costs $0 a month and includes $5 of monthly usage credits. It allows up to 1 vCPU and 0.5 GB RAM per service, 0.5 GB of volume storage, 1 project, 3 services and 1 replica, and services sleep when idle and wake on request. Managed databases are not included, custom domains are trial only, logs last 3 days, and no credit card is required.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much is Railway Hobby and Pro?</span></h3>
+          <p>Railway Hobby is $5 minimum usage a month with $5 of monthly usage credits included, up to 48 vCPU / 48 GB per service, 5 GB storage, managed databases and global regions. Pro is $20 minimum usage a month with $20 of credits included, up to 1,000 vCPU / 1 TB RAM per service, 42 replicas, 1 TB storage and unlimited workspace seats. Usage above the credits is billed by the second.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How does Railway charge for CPU, memory and egress?</span></h3>
+          <p>Railway bills CPU at $0.00000772 per vCPU-second (about $20.29 per vCPU-month at 730 hours), memory at $0.00000386 per GB-second (about $10.14 per GB-month), volumes at $0.00000006 per GB-second (about $0.16 per GB-month) and egress at $0.05 per GB for services. Object storage is $0.015 per GB-month with free egress.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is Koyeb still free?</span></h3>
+          <p>Not for new accounts. Since Koyeb announced on 17 February 2026 that it agreed to join Mistral AI, new users must subscribe to Pro, Scale or Enterprise with a valid payment method; the Starter plan is kept only for existing organizations. Every organization still gets one free web service (0.1 vCPU, 512 MB RAM, 2 GB SSD, Frankfurt or Washington, D.C., scales to zero after 1 hour) and one free Postgres with 5 hours of compute and 1 GB storage a month.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much is Koyeb Pro?</span></h3>
+          <p>Koyeb Pro costs $29 a month plus compute, with $10 of compute included, 10 users, 100 services, NVMe volumes and snapshots, 5 concurrent builds and email and chat support. Scale is $299 a month plus compute with $100 included, and Enterprise starts at $1,000 a month. Koyeb places a $29 pre-authorization hold on the card at sign-up and charges the pro-rated Pro plan immediately.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much are Koyeb instances and Postgres?</span></h3>
+          <p>Eco instances start at $1.61 a month (eNano) and Standard instances at $2.68 (Nano); a Standard Small with 1 vCPU, 1 GB RAM and 10 GB disk is $10.71 a month. Serverless Postgres is free for 5 hours of compute a month with 1 GB storage, then Small is $29.76 a month, Medium $59.52, Large $119.04, and storage is $0.50 per GB a month.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is Northflank Sandbox really free?</span></h3>
+          <p>Yes, with limits: 2 services, 2 jobs, 1 database, 2 projects, up to $20 a month of resources on Northflank Cloud, one BYOC cluster up to 12 vCPU and 48 GB, always on with no sleeping. A valid payment method is required to prevent abuse, compute is limited, and horizontal scaling, autoscaling, high availability and zonal redundancy are not included.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Northflank cost for a small app?</span></h3>
+          <p>Northflank pay-as-you-go lists nf-compute-50 (0.5 vCPU, 1 GB) at $12.00 a month. Adding 5 GB of persistent disk at $0.11657/GiB-month ($0.58) and 100 GB egress at $0.06/GB ($6.00) gives about $18.58 a month, or $668.98 over three years. There are no seat fees; billing is by the second and charged at the end of the month.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest over three years for an always-on 0.5 vCPU / 1 GB app?</span></h3>
+          <p>With 5 GB disk and 100 GB egress a month: Northflank $18.58 a month ($668.98 over three years), Railway Hobby about $21.08 a month ($758.76) after its $5 credit, and Koyeb Pro $29.71 a month ($1,069.56). Northflank Sandbox can cost $0 if the whole workload stays within its $20 a month of resources and its service limits.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does egress cost on each platform?</span></h3>
+          <p>Railway charges $0.05 per GB for services. Northflank charges $0.06 per GB with ingress free, plus $15 a month for a dedicated egress IP gateway. Koyeb includes 100 GB a month and then lists $0.04 per GB, but its pricing FAQ says outbound bandwidth is not charged yet and Koyeb will notify customers before charging.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official pricing pages and help articles read at 2027-01-01 23:00 KST. No affiliate links.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Railway — pricing</span></h3>
+          <p>Free, Hobby $5, Pro $20, Enterprise, usage rates, feature comparison, unlock commitments: <a href="https://railway.com/pricing" rel="noopener">railway.com/pricing</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Railway — docs plans</span></h3>
+          <p>Plan details and pricing reference: <a href="https://docs.railway.com/reference/pricing/plans" rel="noopener">docs.railway.com — plans</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Koyeb — pricing</span></h3>
+          <p>Pro $29, Scale $299, Enterprise from $1,000, Eco and Standard instances, Serverless Postgres, GPU rates: <a href="https://www.koyeb.com/pricing" rel="noopener">koyeb.com/pricing</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Koyeb — pricing FAQ</span></h3>
+          <p>Free instance, free Postgres, $29 hold, Starter downgrade, outbound bandwidth: <a href="https://www.koyeb.com/docs/faqs/pricing" rel="noopener">koyeb.com — pricing FAQ</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Koyeb — joining Mistral AI</span></h3>
+          <p>17 February 2026 announcement: Pro and above for new users, Starter removed for new sign-ups: <a href="https://www.koyeb.com/blog/koyeb-is-joining-mistral-ai-to-build-the-future-of-ai-infrastructure" rel="noopener">koyeb.com — joining Mistral AI</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Northflank — pricing</span></h3>
+          <p>Sandbox, pay as you go, compute plans, usage rates, GPUs, Enterprise: <a href="https://northflank.com/pricing" rel="noopener">northflank.com/pricing</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>Northflank — sign up</span></h3>
+          <p>Sandbox sign-up page: <a href="https://app.northflank.com/signup" rel="noopener">app.northflank.com/signup</a></p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices and terms were checked on 2027-01-01 23:00 KST (14:00 UTC) in USD before tax and may change. This page is independent research, is not affiliated with Railway, Koyeb or Northflank, and has no affiliate or sponsored links. The three-year totals are our own arithmetic for the stated app. We did not deploy or benchmark any workload.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

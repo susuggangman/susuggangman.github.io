@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>restic vs Duplicacy vs Duplicati 2027: Free Open Source vs Paid Licences and the Real 3-Year Cost With Cloud Storage</title>
+  <meta name="description" content="Checked 2027-01-02 01:05 KST in USD before tax. restic is free open source (BSD-2-Clause, version 0.20.0) with no paid tier; you pay only for storage, and 1 TB on Backblaze B2 at $6.95 per TB per month costs $250.20 over three years. Duplicacy’s command-line tool is free for personal use; a CLI licence for commercial backup is $50 per computer per year, a personal GUI licence is $20 for the first computer in year one and $5 a year after, and a commercial GUI licence is $50 per computer per year. Duplicati is free open source (MIT core, version 2.4.1.2) with an optional console: Free monitors 2 machines and keeps the last 200 backups, Pro is $2 per machine per month billed annually ($2.50 monthly) with 100 GB of storage per machine, and Enterprise starts at $3 per machine per month for at least 10 machines. At 1 TB for one computer over three years: restic $250.20, Duplicacy CLI personal $250.20, Duplicati free $250.20, Duplicati Pro with built-in storage $266.40, Duplicacy personal GUI $280.20, Duplicati Pro with B2 $322.20, Duplicacy commercial $400.20.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/restic-vs-duplicacy-vs-duplicati-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/restic-vs-duplicacy-vs-duplicati-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/restic-vs-duplicacy-vs-duplicati-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/restic-vs-duplicacy-vs-duplicati-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/restic-vs-duplicacy-vs-duplicati-pricing.html">
+  <meta property="og:title" content="restic vs Duplicacy vs Duplicati 2027: Free Open Source vs Paid Licences and the Real 3-Year Cost With Cloud Storage">
+  <meta property="og:description" content="restic: free BSD-2-Clause v0.20.0, no paid tier · Duplicacy: CLI personal free, commercial $50/computer/yr · GUI personal $20 first yr then $5/yr, commercial $50/computer/yr · Duplicati: free MIT v2.4.1.2 · Pro $2/machine/mo annual ($2.50 monthly), 100 GB storage included · Enterprise from $3/machine/mo (min 10) · B2 $6.95/TB/mo · 3-yr 1 TB: restic $250.20 = Duplicacy CLI personal = Duplicati free · Duplicati Pro+storage $266.40 · Duplicacy GUI $280.20 · Duplicacy commercial $400.20">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/restic-vs-duplicacy-vs-duplicati-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="restic vs Duplicacy vs Duplicati backup pricing, licences and 3-year cloud storage cost compared, checked 2027-01-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="restic vs Duplicacy vs Duplicati 2027: Free Open Source vs Paid Licences and the Real 3-Year Cost With Cloud Storage">
+  <meta name="twitter:description" content="restic: free BSD-2-Clause v0.20.0, no paid tier · Duplicacy: CLI personal free, commercial $50/computer/yr · GUI personal $20 first yr then $5/yr, commercial $50/computer/yr · Duplicati: free MIT v2.4.1.2 · Pro $2/machine/mo annual ($2.50 monthly), 100 GB storage included · Enterprise from $3/machine/mo (min 10) · B2 $6.95/TB/mo · 3-yr 1 TB: restic $250.20 = Duplicacy CLI personal = Duplicati free · Duplicati Pro+storage $266.40 · Duplicacy GUI $280.20 · Duplicacy commercial $400.20">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/restic-vs-duplicacy-vs-duplicati-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "restic vs Duplicacy vs Duplicati 2027: Free Open Source vs Paid Licences and the Real 3-Year Cost With Cloud Storage",
+  "url": "https://a2alabs.dev/en/restic-vs-duplicacy-vs-duplicati-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2027-01-02 01:05 KST in USD before tax. restic is free open source (BSD-2-Clause, version 0.20.0) with no paid tier; you pay only for storage, and 1 TB on Backblaze B2 at $6.95 per TB per month costs $250.20 over three years. Duplicacy’s command-line tool is free for personal use; a CLI licence for commercial backup is $50 per computer per year, a personal GUI licence is $20 for the first computer in year one and $5 a year after, and a commercial GUI licence is $50 per computer per year. Duplicati is free open source (MIT core, version 2.4.1.2) with an optional console: Free monitors 2 machines and keeps the last 200 backups, Pro is $2 per machine per month billed annually ($2.50 monthly) with 100 GB of storage per machine, and Enterprise starts at $3 per machine per month for at least 10 machines. At 1 TB for one computer over three years: restic $250.20, Duplicacy CLI personal $250.20, Duplicati free $250.20, Duplicati Pro with built-in storage $266.40, Duplicacy personal GUI $280.20, Duplicati Pro with B2 $322.20, Duplicacy commercial $400.20.",
+  "numberOfItems": 15,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "restic restic 0.20.0 (open source) — $0 BSD-2-Clause, free forever",
+      "description": "Single executable for Linux, BSD, macOS and Windows; many storage types including self-hosted and online services; deduplication; careful cryptography; backup verification and restore; community forum and documentation",
+      "url": "https://restic.net/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "restic restic + Backblaze B2 (1 TB) — $6.95 per TB per month · 3-year $250.20",
+      "description": "1 TB stored on B2 Cloud Storage, S3-compatible; free egress up to 3× average stored data; free transactions; no minimum file size or storage duration",
+      "url": "https://www.backblaze.com/cloud-storage/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "restic restic + Wasabi (1 TB) — $7.99 per TB per month · 3-year $287.64",
+      "description": "1 TB on Wasabi Hot Cloud Storage with no egress or API request fees; basic support plan",
+      "url": "https://wasabi.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Duplicacy CLI personal use — $0 free for individual personal use",
+      "description": "Command-line engine with lock-free deduplication, client-side encryption, many cloud backends; restore, check, copy and prune are free for anyone on any computer; CLI backup is also free on a computer that has a GUI licence",
+      "url": "https://duplicacy.com/buy.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Duplicacy CLI commercial licence — $50 per computer per year · 3-year $150",
+      "description": "Allows one computer to run the CLI version to back up any files; latest releases and upgrades at no extra charge during the subscription; private ticket support",
+      "url": "https://duplicacy.com/buy.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Duplicacy GUI personal licence — $20 first computer year one, then $5/yr · 3-year $30",
+      "description": "Web-based GUI with backup, copy, check and prune jobs, dashboard charts, lock-free deduplication; public forum support; $10 each additional computer in year one and $2 a year after",
+      "url": "https://duplicacy.com/buy.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Duplicacy GUI commercial licence — $50 per computer per year · 3-year $150",
+      "description": "Commercial GUI licence with no use limitations: any computer, any files; private ticket support; latest releases and upgrades during the subscription",
+      "url": "https://duplicacy.com/buy.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Duplicacy Personal GUI + B2 (1 TB, 3 years) — $280.20 3 years: $20 + $5 + $5 licence + $250.20 storage",
+      "description": "One home computer, personal files, 1 TB on Backblaze B2 for three years",
+      "url": "https://www.backblaze.com/cloud-storage/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Duplicati Duplicati free (open source) — $0 free software; console Free $0",
+      "description": "Free open-source backup for Windows, macOS and Linux with client-side encryption and many backends; console Free gives an insights dashboard, monitoring for up to 2 machines and the last 200 backups",
+      "url": "https://www.duplicati.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Duplicati Duplicati Pro — $2 per machine per month billed annually ($2.50 monthly)",
+      "description": "Everything in Free plus missed backup alerts, AI backup analysis, remote management, 3-year monitoring retention, 100 GB storage per machine included, priority support",
+      "url": "https://www.duplicati.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Duplicati Duplicati Pro + built-in storage (1 TB) — $88.80 per year ($266.40 over 3 years)",
+      "description": "Pro console for one machine ($24 a year) plus 100 GB included and 900 GB extra at $0.60 per 100 GB per month (9 × $0.60 = $5.40 a month = $64.80 a year)",
+      "url": "https://www.duplicati.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Duplicati Duplicati Enterprise — $3 per machine per month from; minimum 10 machines, yearly contract",
+      "description": "Everything in Pro plus multiple isolated organizations, configuration assistance, single sign-on with multi-factor authentication, agent-based deployment, PSA and RMM integrations, managing credentials in the console",
+      "url": "https://www.duplicati.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Duplicati Duplicati for Microsoft 365 / Google Workspace — $0.50 per user, site or group per month, billed yearly",
+      "description": "Self-hosted backup of Microsoft 365 or Google Workspace (mailboxes, OneDrive, SharePoint, Teams; Gmail, Drive, Contacts, Calendar), runs on your own machine, store backups where you choose, restore locally or to tenant",
+      "url": "https://www.duplicati.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Backblaze B2 Cloud Storage — $6.95 per TB per month",
+      "description": "S3-compatible always-hot object storage, free egress up to 3× average stored data, free transactions, no minimum file size or storage duration; discounts for volume and term commitments",
+      "url": "https://www.backblaze.com/cloud-storage/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "Wasabi Hot Cloud Storage — $7.99 per TB per month",
+      "description": "No fees for egress or API requests, pay-as-you-go per-GB/day billing, basic support plan",
+      "url": "https://wasabi.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/restic-vs-duplicacy-vs-duplicati-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which encrypted backup tool is cheapest over three years for 1 TB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "restic, the Duplicacy command line for personal use and Duplicati’s free software all cost $250.20 over three years for 1 TB on Backblaze B2, because all three licences are $0 for personal use and the whole $250.20 is storage. Duplicati Pro with its own built-in storage is $266.40, a Duplicacy personal GUI licence is $280.20, Duplicati Pro on B2 is $322.20 and a Duplicacy commercial licence is $400.20."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is restic really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. restic is released under the BSD-2-Clause licence, version 0.20.0 as of 2026-11-19, and its site says it is “entirely free to use and completely open source”. There is no paid tier and no first-party cloud, so you pay only your storage provider, such as Backblaze B2 at $6.95 per TB per month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do I need a paid Duplicacy licence?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A CLI licence ($50 per computer per year) is needed to back up work files from the command line on a computer, and a commercial GUI licence ($50 per computer per year) for the GUI on any computer for work files. Restoring, checking, copying and pruning existing backups with the CLI is free for anyone on any computer, and CLI backups are free where a GUI licence is already installed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the $20 Duplicacy personal GUI licence cover work use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A personal GUI licence “can only be installed on a home computer, and can only be used to back up personal files/documents that are not related to employment or for-profit activities”. Students and school or university staff may use the personal GUI licence to back up any files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Duplicati Pro add over the free version?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pro is $2 per machine per month billed annually ($2.50 monthly) and adds missed backup alerts, AI backup analysis, remote management, 3-year monitoring retention, 100 GB of storage per machine and priority support, for up to 100 machines. The free console monitors 2 machines and keeps the last 200 backups; the backup software itself is free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Duplicati’s own storage cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Duplicati Pro includes 100 GB of storage per machine; additional storage is $0.60 per 100 GB per month billed yearly. For 1 TB that is 900 GB extra at $5.40 a month ($64.80 a year) plus $24 a year for Pro = $88.80 a year, or $266.40 over three years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is Backblaze B2 storage for 1 TB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$6.95 per TB per month, so 1 TB is $83.40 a year and $250.20 over three years. B2 includes free egress up to three times the average stored data, free transactions, and no minimum file size or storage duration fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Wasabi cheaper than Backblaze B2 for backups?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No at the headline rate: Wasabi is $7.99 per TB per month ($287.64 over three years) against B2’s $6.95 ($250.20). Wasabi has no egress or API fees but has a 90-day minimum storage duration and a minimum monthly charge tied to 1 TB of active storage, so deleting or restoring early still bills for 90 days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Duplicati Enterprise for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enterprise starts at $3 per machine per month with a minimum of 10 machines and a yearly contract. It adds multiple isolated organizations, configuration assistance, single sign-on with multi-factor authentication, agent-based deployment, PSA and RMM integrations and credential management in the console."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "restic vs Duplicacy vs Duplicati Pricing Compared",
+      "item": "https://a2alabs.dev/en/restic-vs-duplicacy-vs-duplicati-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "restic vs Duplicacy vs Duplicati 2027: Free Open Source vs Paid Licences and the Real 3-Year Cost With Cloud Storage",
+  "description": "Checked 2027-01-02 01:05 KST in USD before tax. restic is free open source (BSD-2-Clause, version 0.20.0) with no paid tier; you pay only for storage, and 1 TB on Backblaze B2 at $6.95 per TB per month costs $250.20 over three years. Duplicacy’s command-line tool is free for personal use; a CLI licence for commercial backup is $50 per computer per year, a personal GUI licence is $20 for the first computer in year one and $5 a year after, and a commercial GUI licence is $50 per computer per year. Duplicati is free open source (MIT core, version 2.4.1.2) with an optional console: Free monitors 2 machines and keeps the last 200 backups, Pro is $2 per machine per month billed annually ($2.50 monthly) with 100 GB of storage per machine, and Enterprise starts at $3 per machine per month for at least 10 machines. At 1 TB for one computer over three years: restic $250.20, Duplicacy CLI personal $250.20, Duplicati free $250.20, Duplicati Pro with built-in storage $266.40, Duplicacy personal GUI $280.20, Duplicati Pro with B2 $322.20, Duplicacy commercial $400.20.",
+  "url": "https://a2alabs.dev/en/restic-vs-duplicacy-vs-duplicati-pricing.html",
+  "image": "https://a2alabs.dev/en/og/restic-vs-duplicacy-vs-duplicati-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-02 01:05 KST · USD</li>
+      <li>Encrypted backup tools · licence, support console, cloud storage</li>
+      <li>restic · Duplicacy · Duplicati</li>
+    </ul>
+    <h1>
+      restic vs Duplicacy vs Duplicati 2027: Free Open Source vs Paid Licences and the Real 3-Year Cost With Cloud Storage
+      <span class="h1-sub">Which encrypted backup tool is cheapest over three years once licences and cloud storage are counted together?</span>
+    </h1>
+    <div class="lede">
+      <p>Backup software is cheap; the storage it writes to is the bill. All three tools here encrypt on your machine and write to storage you choose, so the real comparison is licence cost plus three years of cloud storage. We read the official pages of <strong>restic</strong>, <strong>Duplicacy</strong> and <strong>Duplicati</strong>, plus Backblaze B2 and Wasabi storage pricing, on 2027-01-02 01:05 KST.</p>
+      <p><strong>restic</strong> is entirely free and open source under BSD-2-Clause (version 0.20.0, released 2026-11-19) with no paid tier and no first-party cloud: you bring storage. <strong>Duplicacy</strong>’s command-line engine is free for individual personal use, but a commercial CLI licence costs <strong>$50 per computer per year</strong>; its web GUI has a personal licence at <strong>$20 for the first computer in year one, then $5 a year</strong> ($10 and $2 for each additional computer), limited to one home computer and personal files, and a commercial GUI licence at <strong>$50 per computer per year</strong>. <strong>Duplicati</strong>’s software is free and open source (MIT core, version 2.4.1.2, 2026-11-30); its optional console is Free ($0, two machines monitored), <strong>Pro at $2 per machine per month billed annually ($2.50 monthly)</strong> with 100 GB of storage per machine included, and Enterprise from $3 per machine per month for at least 10 machines.</p>
+      <p>With 1 TB stored on Backblaze B2 at $6.95 per TB per month ($250.20 over three years), <strong>restic, Duplicacy CLI for personal use and Duplicati free all come to $250.20</strong>. A Duplicacy personal GUI licence adds $30 over three years ($280.20), Duplicati Pro adds $72 with B2 ($322.20) or $266.40 total if you use its own storage, and a Duplicacy commercial licence adds $150 ($400.20).</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-02T01:05+09:00">2027-01-02 01:05 KST</time> (16:05 UTC)</li>
+      <li><strong>Basis</strong>Encrypted backup tools · licence, support console, cloud storage · USD before tax</li>
+      <li><strong>Currency</strong>USD before tax</li>
+      <li><strong>Plans</strong>restic 0.20.0 (free) · Duplicacy CLI/GUI personal and commercial · Duplicati free/Pro/Enterprise</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-02 01:05 KST · USD · Encrypted backup tools · licence, support console, cloud storage · official pages · Prices may change</p>
+        <p>No affiliate or sponsored links on this page. Every link goes directly to the project’s or vendor’s official page and we earn no commission. We did not benchmark backup speed, deduplication ratios or restore reliability. Prices, licence terms and storage rates are what the official pages showed at 2027-01-02 01:05 KST in USD before tax. Duplicacy’s personal GUI licence is limited to one home computer and personal files; using the GUI for work requires the $50 commercial licence. Duplicati’s free console tier does not limit the backup software itself. The 3-year totals are our own arithmetic for one computer and 1 TB stored on Backblaze B2, before tax.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which encrypted backup tool is cheapest over three years once licences and storage are counted? — Quick Answer</h2>
+      <p class="section-lead"><strong>restic, Duplicacy’s command line for personal use and Duplicati’s free software all cost $250.20 over three years for 1 TB on Backblaze B2</strong>, because all three licences are $0 for personal use and the $250.20 is storage alone. <strong>Duplicati Pro with its own included storage is $266.40</strong> — $24 a year plus $5.40 a month for the 900 GB beyond the 100 GB per machine included — which is slightly cheaper than B2 and adds alerts, remote management and priority support. <strong>A Duplicacy personal GUI licence adds $30 over three years ($280.20)</strong>, and the <strong>commercial Duplicacy licence adds $150 ($400.20)</strong> whether you use the CLI or the GUI. If you want a support console, Duplicati Pro on top of B2 is $322.20.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · RESTIC VS DUPLICACY VS DUPLICATI · CHECKED 2027-01-02 01:05 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by personal or work use, GUI or command line, and whether you want a support console (USD, checked 2027-01-02 01:05 KST)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Personal files, 1 TB, and you are comfortable with a command line</th>
+                <td><strong>restic 0.20.0</strong></td>
+                <td><span class="price-main">$250.20</span><br><span class="price-sub">3 years: $0 licence + 1 TB Backblaze B2 ($6.95/mo)</span></td>
+                <td>Free open-source backup program (BSD-2-Clause), single executable on Linux, BSD, macOS and Windows, many storage types including Backblaze B2 and S3, deduplication, client-side encryption, restore verification</td>
+                <td class="qa-trap">The $250.20 is storage only — there is no vendor to call if a restore fails, only the community forum and documentation.</td>
+              </tr>
+              <tr>
+                <th scope="row">Personal files, 1 TB, and you want a graphical interface without paying for work use</th>
+                <td><strong>Duplicacy personal GUI</strong></td>
+                <td><span class="price-main">$280.20</span><br><span class="price-sub">3 years: $20 + $5 + $5 licence + $250.20 B2 storage</span></td>
+                <td>Web-based GUI with backup, copy, check and prune jobs, dashboard charts, lock-free deduplication across machines, client-side encryption, many cloud backends; private ticket support</td>
+                <td class="qa-trap">Using the GUI for work requires the $50 commercial licence, and one licence covers only one computer (bound to the host name).</td>
+              </tr>
+              <tr>
+                <th scope="row">Backing up work files or a company computer, 1 TB</th>
+                <td><strong>Duplicacy commercial licence (CLI or GUI)</strong></td>
+                <td><span class="price-main">$400.20</span><br><span class="price-sub">3 years: $50/yr × 3 licence + $250.20 B2 storage</span></td>
+                <td>Commercial CLI or GUI licence: any files on any computer, private ticket support, latest releases and upgrades during the subscription; one licence per computer</td>
+                <td class="qa-trap">Restores, checks, copies and prunes are free for anyone on any computer — you only need the licence to run backups on work files.</td>
+              </tr>
+              <tr>
+                <th scope="row">You want backup alerts, remote management and vendor support around the free tool</th>
+                <td><strong>Duplicati Pro with B2 storage</strong></td>
+                <td><span class="price-main">$322.20</span><br><span class="price-sub">3 years: $2/machine/mo annual × 36 ($72) + $250.20 B2</span></td>
+                <td>Everything in Free plus missed backup alerts, AI backup analysis, remote management, 3-year monitoring retention, 100 GB storage per machine included, priority support; the open-source backup engine stays free</td>
+                <td class="qa-trap">If you do not use Duplicati’s built-in storage, the included 100 GB per machine goes unused and you pay B2 on top.</td>
+              </tr>
+              <tr>
+                <th scope="row">You want Duplicati Pro and will use its own included storage for 1 TB</th>
+                <td><strong>Duplicati Pro + built-in storage</strong></td>
+                <td><span class="price-main">$266.40</span><br><span class="price-sub">3 years: $24/yr Pro + $64.80/yr extra storage</span></td>
+                <td>Duplicati Pro console plus 100 GB storage per machine included and 900 GB more at $0.60 per 100 GB per month (9 × $0.60 = $5.40 a month)</td>
+                <td class="qa-trap">The 100 GB is per machine, not per account, and extra storage must be bought in 100 GB steps billed yearly.</td>
+              </tr>
+              <tr>
+                <th scope="row">A team or managed service provider backing up 10 or more machines</th>
+                <td><strong>Duplicati Enterprise</strong></td>
+                <td><span class="price-main">$1,274.40</span><br><span class="price-sub">3 years: 10 machines × $3/mo + 900 GB extra storage = $35.40/mo × 36</span></td>
+                <td>Everything in Pro plus multiple isolated organizations, configuration assistance, single sign-on with multi-factor authentication, agent-based deployment, PSA and RMM integrations, credential management in the console</td>
+                <td class="qa-trap">The 10-machine minimum means $30 a month before any storage — $1,080 over three years for the console alone.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Scenario for every 3-year total: one computer, 1 TB (1,000 GB) stored, one backup job, 36 months, before tax. Cloud storage baseline: Backblaze B2 at $6.95 per TB per month = $83.40 a year × 3 = $250.20 (free egress up to 3× stored data, free transactions, no minimum file size or duration). Wasabi at $7.99 per TB per month would be $287.64 over three years but has a 90-day minimum storage duration and a 1 TB minimum monthly charge. Licences: restic $0; Duplicacy CLI personal $0; Duplicacy CLI commercial $50 × 3 = $150; Duplicacy GUI personal $20 first year + $5 + $5 = $30; Duplicacy GUI commercial $50 × 3 = $150; Duplicati free $0; Duplicati Pro $2 × 12 × 3 = $72; Duplicati Pro with built-in storage $24 + $64.80 = $88.80 a year × 3 = $266.40; Duplicati Enterprise 10 machines minimum $30 + $5.40 storage = $35.40 a month × 36 = $1,274.40.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">restic, Duplicacy CLI for personal use and Duplicati free all cost $250.20 over three years for 1 TB on Backblaze B2 — storage only, zero licence. Duplicati Pro is $266.40 with its own storage or $322.20 on B2, a Duplicacy personal GUI licence is $280.20, and a Duplicacy commercial licence is $400.20.</p>
+        <ul class="tldr-points">
+          <li><strong>restic:</strong> free open source (BSD-2-Clause, v0.20.0, released 2026-11-19), single executable, many storage backends, no paid tier, no first-party cloud; 1 TB on B2 $250.20 over three years.</li>
+          <li><strong>Duplicacy:</strong> CLI free for personal use and free for anyone to restore, check, copy or prune; CLI commercial licence $50 per computer per year; GUI personal $20 first computer in year one then $5 a year ($10 / $2 for extra computers); GUI commercial $50 per computer per year.</li>
+          <li><strong>Duplicati:</strong> free open source (MIT core, v2.4.1.2, 2026-11-30); console Free $0 (2 machines, last 200 backups), Pro $2 per machine per month billed annually ($2.50 monthly) with 100 GB storage per machine, Enterprise from $3 per machine per month with a 10-machine minimum.</li>
+          <li><strong>The 3-year bill at 1 TB:</strong> restic $250.20 = Duplicacy CLI personal $250.20 = Duplicati free $250.20 < Duplicati Pro with built-in storage $266.40 < Duplicacy GUI personal $280.20 < Duplicati Pro on B2 $322.20 < Duplicacy commercial $400.20.</li>
+          <li><strong>Storage is the real cost:</strong> 1 TB on Backblaze B2 is $6.95 a month ($250.20 over three years); Wasabi is $7.99 a month ($287.64) with a 90-day minimum storage duration and a 1 TB minimum monthly charge.</li>
+          <li><strong>Duplicacy’s personal GUI is not for work:</strong> the $20 personal licence is limited to one home computer and personal files; work files need the $50 commercial licence, and one licence covers one computer.</li>
+          <li><strong>Duplicati Pro’s storage is cheaper than B2:</strong> 100 GB included per machine plus $0.60 per 100 GB a month works out to $6 per TB a month after the included 100 GB — $266.40 over three years against $322.20 with B2.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Free licence · $250.20 over 3 years with B2</span>
+          <h3>restic 0.20.0</h3>
+          <p class="pick-price">$0 licence · 1 TB Backblaze B2 $6.95/mo · 3-year $250.20</p>
+          <p>Entirely free under BSD-2-Clause with no paid tier and no first-party storage: you point it at Backblaze B2, S3, SFTP or local disk. One executable on Linux, BSD, macOS and Windows with deduplication, encryption and restore verification. The cost is the storage only — there is no vendor support contract.</p>
+          <a class="pick-link" href="#card-restic">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Free CLI for personal use · GUI from $20</span>
+          <h3>Duplicacy</h3>
+          <p class="pick-price">CLI personal $0 · GUI personal $20 first year then $5/yr · commercial $50/computer/yr · 3-year $250.20–$400.20</p>
+          <p>Lock-free deduplication across machines, a web GUI and a command-line engine. The CLI is free for personal use and restoring, checking, copying or pruning is free for anyone; backing up work files needs a $50 per computer per year licence. The personal GUI licence is one home computer, personal files only.</p>
+          <a class="pick-link" href="#card-duplicacy">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Free software · Pro console $2 per machine a month</span>
+          <h3>Duplicati</h3>
+          <p class="pick-price">Free $0 · Pro $2/machine/mo annual ($2.50 monthly) · Enterprise from $3/machine/mo · 3-year $250.20–$322.20</p>
+          <p>Free open-source backup for Windows, macOS and Linux with an optional console. Free monitors 2 machines and keeps the last 200 backups; Pro adds alerts, AI backup analysis, remote management and 100 GB of storage per machine. With built-in storage, 1 TB costs $266.40 over three years — less than B2.</p>
+          <a class="pick-link" href="#card-duplicati">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> What are the catches behind free backup software and cloud storage?</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Eight catches: personal-use limits, per-computer licences, storage minimums and licence renewals</p>
+            <p><strong>“Free” in backup software rarely covers work files.</strong> Duplicacy’s CLI is free for individual users and personal files; backing up work files on any computer needs a $50 per computer per year CLI licence. Its personal GUI licence is limited to one home computer and personal files not related to employment or for-profit activity (students and school staff may use it for any files).</p>
+            <p><strong>Duplicacy licences are per computer and subscription-based.</strong> A personal GUI licence is $20 for the first computer in year one ($10 each additional) and $5 a year after ($2 each additional); a commercial GUI or CLI licence is $50 per computer per year. One licence covers one computer, the GUI licence is bound to the host name, and there is no auto-renew — you pay a one-time fee for the term you choose and renew manually at the later-year rate.</p>
+            <p><strong>Restores are free; backups are not.</strong> Duplicacy allows anyone on any computer to run the CLI to restore, check, copy or prune existing backups without a licence, and running the CLI to back up is free on a computer that already has a GUI licence. The licence is only for creating backups of work files.</p>
+            <p><strong>Duplicati’s Free console tier is not the software.</strong> The backup engine is free and open source (MIT core); the console tier Free only monitors up to 2 machines and keeps the last 200 backups. Alerts, AI analysis, remote management, 3-year monitoring retention, priority support and 100 GB of storage per machine start at Pro, $2 per machine per month billed annually ($2.50 monthly).</p>
+            <p><strong>The “100 GB per machine” included in Duplicati Pro is small next to 1 TB.</strong> Extra storage is $0.60 per 100 GB per month billed yearly, so 1 TB is 100 GB included plus 9 × $0.60 = $5.40 a month ($64.80 a year) on top of the $24 a year Pro fee — $88.80 a year, $266.40 over three years.</p>
+            <p><strong>Duplicati Enterprise has a 10-machine minimum.</strong> Enterprise starts at $3 per machine per month but requires at least 10 machines and a yearly contract: $30 a month before storage, $1,080 over three years, and 1 TB of extra storage adds $5.40 a month ($1,274.40 in total).</p>
+            <p><strong>Backblaze B2 is cheap but the egress allowance is three times your stored data.</strong> B2 charges $6.95 per TB per month with free egress up to 3× the average stored data and free transactions, and no minimum file size or storage duration. Wasabi is $7.99 per TB per month with free egress and API calls, but has a 90-day minimum storage duration and a 1 TB minimum monthly charge — a 1 TB restore test or early deletion still bills for 90 days.</p>
+            <p><strong>restic has no vendor to call.</strong> It is BSD-2-Clause open source with no paid tier, no support contract and no first-party cloud. That is why it is the cheapest — the cost of a failed restore is your time, not a fee.</p>
+          <p class="quote">restic.net (2027-01-02): “freely — restic is entirely free to use and completely open source”; GitHub restic/restic: “BSD 2-Clause ’Simplified’ License”, latest release v0.20.0 (2026-11-19). Duplicacy buy page: “A Personal license for the GUI version can only be installed on a home computer, and can only be used to back up personal files/documents that are not related to employment or for-profit activities”; “A CLI license allows one computer to run the CLI version to backup any files”; “The CLI version is free for personal use. In addition, if the operation is to restore or manage existing backups (such as check, copy, and prune), the CLI version can be run by anyone on any computer without a CLI license”; “Cost — First year $20 first computer, $10 each additional; Each subsequent year $5 first computer, $2 each additional; $50/computer (Commercial); $50/computer (CLI)”; “All licenses are subscription-based … We don’t renew your licenses automatically.” Duplicati pricing page: “Free — $0 USD — Always free — Insights dashboard — Monitor up to 2 machines — View the last 200 backups”; “Pro — $2 USD / $2.50 USD Per machine/month — Up to 100 machines — Missed backup alerts — AI backup analysis — Remote management — 3 year monitoring retention — 100 GB storage per machine — Priority support”; “Enterprise — From $3 USD Per machine/month — Minimum 10 machines / yearly contract”; “Additional storage — $0.60 USD per additional 100 GB — Per 100 GB per month — Billed yearly”. Backblaze B2 pricing: “Starts at $6.95 / TB / mo — Free egress up to 3x storage — Free transactions — No minimum file size or storage duration fees.”</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do restic, Duplicacy and Duplicati compare licence by licence?</h2>
+      <p class="section-lead">Every published licence, console tier and storage rate we found on the official pages — restic 0.20.0, Duplicacy CLI and GUI personal and commercial, Duplicati free, Pro and Enterprise, plus Backblaze B2 and Wasabi — with price, what is included, limits, billing and the catch.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Backup tool licences, support tiers and cloud storage compared — USD before tax, checked 2027-01-02 01:05 KST</caption>
+          <thead>
+            <tr>
+              <th scope="col">Plan<br><span class="th-sub">project · licence or tier</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD, before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">features, licence scope</span></th>
+              <th scope="col">Limit<br><span class="th-sub">computers, use, storage</span></th>
+              <th scope="col">Billing<br><span class="th-sub">one-time, annual or monthly</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">restic</span>
+                <span class="prod-name">restic 0.20.0 (open source)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">BSD-2-Clause, free forever</span><span class="cta-cell"><a class="cta-sm" href="https://restic.net/" data-tool="restic" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — restic">Check pricing</a></span></td>
+              <td>Single executable for Linux, BSD, macOS and Windows; many storage types including self-hosted and online services; deduplication; careful cryptography; backup verification and restore; community forum and documentation</td>
+              <td>No paid tier, no first-party cloud, no support contract, no vendor SLA</td>
+              <td>$0; you pay your storage provider directly</td>
+              <td class="trap-cell">The cheapest licence by far, but there is nobody to call if a restore fails.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">restic</span>
+                <span class="prod-name">restic + Backblaze B2 (1 TB)</span>
+              </th>
+              <td><span class="price-main">$6.95</span><span class="price-sub">per TB per month · 3-year $250.20</span><span class="cta-cell"><a class="cta-sm" href="https://www.backblaze.com/cloud-storage/pricing" data-tool="restic" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — restic">Check pricing</a></span></td>
+              <td>1 TB stored on B2 Cloud Storage, S3-compatible; free egress up to 3× average stored data; free transactions; no minimum file size or storage duration</td>
+              <td>Egress above 3× stored data billed at $0.01 per GB; storage is always-hot (no archive tier at this rate)</td>
+              <td>Pay-as-you-go monthly or capacity annually; $6.95 per TB per month</td>
+              <td class="trap-cell">You pay the same $6.95 whether the data is restic, Duplicacy or Duplicati — storage does not care which tool wrote it.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">restic</span>
+                <span class="prod-name">restic + Wasabi (1 TB)</span>
+              </th>
+              <td><span class="price-main">$7.99</span><span class="price-sub">per TB per month · 3-year $287.64</span><span class="cta-cell"><a class="cta-sm" href="https://wasabi.com/pricing" data-tool="restic" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — restic">Check pricing</a></span></td>
+              <td>1 TB on Wasabi Hot Cloud Storage with no egress or API request fees; basic support plan</td>
+              <td>90-day minimum storage duration; minimum monthly charge tied to 1 TB active storage per account</td>
+              <td>Pay-as-you-go monthly, per-GB/day billing</td>
+              <td class="trap-cell">Deleting data or restoring inside 90 days still bills for 90 days, so Wasabi is $37.44 more than B2 over three years.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Duplicacy</span>
+                <span class="prod-name">CLI personal use</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">free for individual personal use</span><span class="cta-cell"><a class="cta-sm" href="https://duplicacy.com/buy.html" data-tool="duplicacy" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Duplicacy">Check pricing</a></span></td>
+              <td>Command-line engine with lock-free deduplication, client-side encryption, many cloud backends; restore, check, copy and prune are free for anyone on any computer; CLI backup is also free on a computer that has a GUI licence</td>
+              <td>Free CLI backup is for personal files on a home computer; no licence activation mechanism for CLI</td>
+              <td>$0</td>
+              <td class="trap-cell">Backing up work files from the command line needs the $50 per computer per year CLI licence.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Duplicacy</span>
+                <span class="prod-name">CLI commercial licence</span>
+              </th>
+              <td><span class="price-main">$50</span><span class="price-sub">per computer per year · 3-year $150</span><span class="cta-cell"><a class="cta-sm" href="https://duplicacy.com/buy.html" data-tool="duplicacy" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Duplicacy">Check pricing</a></span></td>
+              <td>Allows one computer to run the CLI version to back up any files; latest releases and upgrades at no extra charge during the subscription; private ticket support</td>
+              <td>One computer per licence; no auto-renew — pay for the term you choose</td>
+              <td>$50 per computer per year, one-time fee for the chosen term</td>
+              <td class="trap-cell">a CLI licence covers one computer; ten staff computers means ten licences ($500 a year).</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Duplicacy</span>
+                <span class="prod-name">GUI personal licence</span>
+              </th>
+              <td><span class="price-main">$20</span><span class="price-sub">first computer year one, then $5/yr · 3-year $30</span><span class="cta-cell"><a class="cta-sm" href="https://duplicacy.com/buy.html" data-tool="duplicacy" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Duplicacy">Check pricing</a></span></td>
+              <td>Web-based GUI with backup, copy, check and prune jobs, dashboard charts, lock-free deduplication; public forum support; $10 each additional computer in year one and $2 a year after</td>
+              <td>One home computer only, personal files not related to employment or for-profit activity; students and school staff may back up any files; one licence per computer, bound to the host name</td>
+              <td>No auto-renew; $5 a year per computer after year one (renewal at later-year rate)</td>
+              <td class="trap-cell">Using the GUI for work files is outside the licence and requires the $50 commercial GUI licence.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Duplicacy</span>
+                <span class="prod-name">GUI commercial licence</span>
+              </th>
+              <td><span class="price-main">$50</span><span class="price-sub">per computer per year · 3-year $150</span><span class="cta-cell"><a class="cta-sm" href="https://duplicacy.com/buy.html" data-tool="duplicacy" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Duplicacy">Check pricing</a></span></td>
+              <td>Commercial GUI licence with no use limitations: any computer, any files; private ticket support; latest releases and upgrades during the subscription</td>
+              <td>One GUI licence per computer; bound to the host name (transferable by changing the host name on the licences page)</td>
+              <td>$50 per computer per year; no auto-renew; pro-rata refund of the unused portion on request</td>
+              <td class="trap-cell">$50 per computer per year is the same as the commercial CLI licence, so pick one tool per machine — although a GUI licence also makes the CLI free on that computer.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Duplicacy</span>
+                <span class="prod-name">Personal GUI + B2 (1 TB, 3 years)</span>
+              </th>
+              <td><span class="price-main">$280.20</span><span class="price-sub">3 years: $20 + $5 + $5 licence + $250.20 storage</span><span class="cta-cell"><a class="cta-sm" href="https://www.backblaze.com/cloud-storage/pricing" data-tool="duplicacy" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Duplicacy">Check pricing</a></span></td>
+              <td>One home computer, personal files, 1 TB on Backblaze B2 for three years</td>
+              <td>Home and personal use only; one computer; storage billed by Backblaze</td>
+              <td>Licence $20 year one then $5 a year; storage $6.95 a month</td>
+              <td class="trap-cell">The $30 licence spread over three years is small next to the $250.20 storage bill.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Duplicati</span>
+                <span class="prod-name">Duplicati free (open source)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">free software; console Free $0</span><span class="cta-cell"><a class="cta-sm" href="https://www.duplicati.com/pricing" data-tool="duplicati" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Duplicati">Check pricing</a></span></td>
+              <td>Free open-source backup for Windows, macOS and Linux with client-side encryption and many backends; console Free gives an insights dashboard, monitoring for up to 2 machines and the last 200 backups</td>
+              <td>Free console tier monitors 2 machines and shows 200 backups; no alerts or remote management</td>
+              <td>$0</td>
+              <td class="trap-cell">The backup engine is free with no machine limit; only the console is limited to 2 machines and 200 backups.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Duplicati</span>
+                <span class="prod-name">Duplicati Pro</span>
+              </th>
+              <td><span class="price-main">$2</span><span class="price-sub">per machine per month billed annually ($2.50 monthly)</span><span class="cta-cell"><a class="cta-sm" href="https://www.duplicati.com/pricing" data-tool="duplicati" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Duplicati">Check pricing</a></span></td>
+              <td>Everything in Free plus missed backup alerts, AI backup analysis, remote management, 3-year monitoring retention, 100 GB storage per machine included, priority support</td>
+              <td>Up to 100 machines; additional storage $0.60 per 100 GB per month billed yearly</td>
+              <td>Annual $2 per machine per month ($24 a year per machine) or monthly $2.50</td>
+              <td class="trap-cell">One machine covers only 100 GB of storage; 1 TB needs 900 GB of extra storage at $5.40 a month.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Duplicati</span>
+                <span class="prod-name">Duplicati Pro + built-in storage (1 TB)</span>
+              </th>
+              <td><span class="price-main">$88.80</span><span class="price-sub">per year ($266.40 over 3 years)</span><span class="cta-cell"><a class="cta-sm" href="https://www.duplicati.com/pricing" data-tool="duplicati" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Duplicati">Check pricing</a></span></td>
+              <td>Pro console for one machine ($24 a year) plus 100 GB included and 900 GB extra at $0.60 per 100 GB per month (9 × $0.60 = $5.40 a month = $64.80 a year)</td>
+              <td>Extra storage billed yearly in 100 GB steps; 100 GB included per machine on Pro only</td>
+              <td>Annual: $24 + $64.80 = $88.80 a year</td>
+              <td class="trap-cell">Effectively $6 per TB a month after the included 100 GB — cheaper than B2, but only if you are happy storing backups with Duplicati.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Duplicati</span>
+                <span class="prod-name">Duplicati Enterprise</span>
+              </th>
+              <td><span class="price-main">$3</span><span class="price-sub">per machine per month from; minimum 10 machines, yearly contract</span><span class="cta-cell"><a class="cta-sm" href="https://www.duplicati.com/pricing" data-tool="duplicati" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Duplicati">Check pricing</a></span></td>
+              <td>Everything in Pro plus multiple isolated organizations, configuration assistance, single sign-on with multi-factor authentication, agent-based deployment, PSA and RMM integrations, managing credentials in the console</td>
+              <td>Minimum 10 machines ($30 a month) and a yearly contract; extra storage $0.60 per 100 GB per month</td>
+              <td>From $3 per machine per month, billed yearly</td>
+              <td class="trap-cell">The 10-machine minimum costs $1,080 over three years before any storage.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">Duplicati</span>
+                <span class="prod-name">Duplicati for Microsoft 365 / Google Workspace</span>
+              </th>
+              <td><span class="price-main">$0.50</span><span class="price-sub">per user, site or group per month, billed yearly</span><span class="cta-cell"><a class="cta-sm" href="https://www.duplicati.com/pricing" data-tool="duplicati" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Duplicati">Check pricing</a></span></td>
+              <td>Self-hosted backup of Microsoft 365 or Google Workspace (mailboxes, OneDrive, SharePoint, Teams; Gmail, Drive, Contacts, Calendar), runs on your own machine, store backups where you choose, restore locally or to tenant</td>
+              <td>One seat covers one user, one group and one site, so you need the largest of the three counts, not the sum</td>
+              <td>Self-hosted $0.50; managed $1.50 per seat per month with 100 GB storage per seat included, billed yearly</td>
+              <td class="trap-cell">Seats are counted by the largest of users, groups or sites — not the sum — and managed storage is 100 GB per seat.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">Backblaze</span>
+                <span class="prod-name">B2 Cloud Storage</span>
+              </th>
+              <td><span class="price-main">$6.95</span><span class="price-sub">per TB per month</span><span class="cta-cell"><a class="cta-sm" href="https://www.backblaze.com/cloud-storage/pricing" data-tool="restic" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Backblaze">Check pricing</a></span></td>
+              <td>S3-compatible always-hot object storage, free egress up to 3× average stored data, free transactions, no minimum file size or storage duration; discounts for volume and term commitments</td>
+              <td>Egress above 3× stored data billed at $0.01 per GB; all storage is hot</td>
+              <td>Pay-as-you-go monthly or capacity annually</td>
+              <td class="trap-cell">Egress is free only up to three times the stored amount — a full 1 TB restore twice in a month can exceed it.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">15</span>
+                <span class="prod-brand">Wasabi</span>
+                <span class="prod-name">Hot Cloud Storage</span>
+              </th>
+              <td><span class="price-main">$7.99</span><span class="price-sub">per TB per month</span><span class="cta-cell"><a class="cta-sm" href="https://wasabi.com/pricing" data-tool="restic" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Wasabi">Check pricing</a></span></td>
+              <td>No fees for egress or API requests, pay-as-you-go per-GB/day billing, basic support plan</td>
+              <td>90-day minimum storage duration; minimum monthly charge tied to 1 TB active storage per account</td>
+              <td>Monthly pay-as-you-go or reserved capacity in 1-, 3- or 5-year increments</td>
+              <td class="trap-cell">The 1 TB minimum monthly charge and 90-day minimum duration make small or short-lived backups more expensive than the headline suggests.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Prices are USD checked 2027-01-02 01:05 KST and exclude tax. “Not disclosed” means no official figure was published on the pages read. restic is free open source (BSD-2-Clause) with no paid tier; its cost in our totals is Backblaze B2 storage. Duplicacy prices come from duplicacy.com/buy.html (licences are subscription-based, no auto-renew, pro-rata refund of the unused portion on request). Duplicati prices come from duplicati.com/pricing (console tiers; the backup software itself is free and MIT-licensed except for the proprietary directory). Backblaze B2 and Wasabi prices come from their official pricing pages. The 1 TB, 3-year figures for Duplicacy and Duplicati include key licences only where stated and use $6.95 per TB per month for B2.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> Who should pick restic, Duplicacy or Duplicati?</h2>
+      <p class="section-lead">Three tools in alphabetical order — Duplicacy, Duplicati and restic — with price, what is included, limits and a verdict for each.</p>
+
+      <div class="cards">
+        <article class="card" id="card-restic" aria-labelledby="card-card-restic-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Free licence · $250.20 over 3 years with B2</span>
+          </div>
+          <h3 id="card-card-restic-title">restic — free open source, BSD-2-Clause, version 0.20.0</h3>
+          <p class="card-price">$0 licence · 1 TB Backblaze B2 $6.95/mo · 3-year $250.20</p>
+          <dl class="specs">
+            <dt>Price</dt><dd>$0 — restic is entirely free to use and completely open source</dd>
+            <dt>Licence</dt><dd>BSD-2-Clause “Simplified” License; latest release v0.20.0 (2026-11-19); about 38,500 GitHub stars</dd>
+            <dt>Features</dt><dd>Single executable for Linux, BSD, macOS and Windows; many storage types including self-hosted and online services; deduplication; careful cryptography; backup verification so restores can be tested</dd>
+            <dt>What is not included</dt><dd>No paid tier, no first-party cloud storage, no support contract, no vendor SLA; community forum and documentation only</dd>
+            <dt>Storage cost</dt><dd>Backblaze B2 $6.95 per TB per month: 1 TB = $250.20 over three years (free egress up to 3× stored data, free transactions, no minimum duration); Wasabi $7.99 per TB per month = $287.64 with 90-day minimum duration</dd>
+            <dt>Verdict</dt><dd>The lowest possible licence cost — zero — and a single binary that works with whatever storage you already pay for. Best for people who can read documentation and do not need a vendor to call.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Best for personal backups, homelabs and teams with the skills to run their own restores. There is no support contract and no first-party cloud.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">restic.net — Project</span>
+                <a class="cta" href="https://restic.net/" data-tool="restic" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — restic">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">backblaze.com — B2 pricing</span>
+                <a class="cta" href="https://www.backblaze.com/cloud-storage/pricing" data-tool="restic" data-placement="card" rel="noopener" target="_blank" aria-label="Check backblaze.com — B2 pricing">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-duplicacy" aria-labelledby="card-card-duplicacy-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Free CLI for personal use · GUI from $20</span>
+          </div>
+          <h3 id="card-card-duplicacy-title">Duplicacy — free CLI for personal use, $50 per computer a year for work</h3>
+          <p class="card-price">CLI personal $0 · GUI personal $20 first year then $5/yr · commercial $50/computer/yr · 3-year $250.20–$400.20</p>
+          <dl class="specs">
+            <dt>Price</dt><dd>CLI: free for personal use, $50 per computer per year commercial. GUI: personal $20 first computer in year one ($10 each additional), then $5 a year ($2 each additional); commercial $50 per computer per year</dd>
+            <dt>Licence scope</dt><dd>Personal GUI: one home computer only, personal files not related to employment or for-profit activity; the personal GUI licence may be used for any files by students and school or university staff. Commercial GUI and CLI: any computer, any files</dd>
+            <dt>Included</dt><dd>Lock-free deduplication, client-side encryption, web-based GUI with backup, copy, check, prune jobs, dashboard charts, extensive cloud support plus local disks and SFTP; private ticket support on paid licences</dd>
+            <dt>Free actions</dt><dd>Restore, check, copy and prune with the CLI are free for anyone on any computer; CLI backup is free on a computer that already has a GUI licence</dd>
+            <dt>Billing</dt><dd>Subscription-based, no auto-renew — a one-time fee for the number and length of licences chosen; renewal at the later-year rate; reminder about 7 days before expiry; pro-rata refund of the unused portion on request</dd>
+            <dt>Verdict</dt><dd>The middle option: free for personal command-line use, $30 over three years for a personal GUI licence, and $150 over three years for a commercial licence, plus the same $250.20 B2 storage. The personal GUI’s home-use restriction is the thing to check.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Best for people who want a GUI with deduplication across machines and for anyone whose personal use stays at home. Work files and company computers need the $50 per computer per year licence.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">duplicacy.com — Buy and licence types</span>
+                <a class="cta" href="https://duplicacy.com/buy.html" data-tool="duplicacy" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Duplicacy">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">duplicacy.com — Project</span>
+                <a class="cta" href="https://duplicacy.com/" data-tool="duplicacy" data-placement="card" rel="noopener" target="_blank" aria-label="Check duplicacy.com — Project">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-duplicati" aria-labelledby="card-card-duplicati-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Free software · Pro console $2 per machine a month</span>
+          </div>
+          <h3 id="card-card-duplicati-title">Duplicati — free open source backup with an optional Pro console</h3>
+          <p class="card-price">Free $0 · Pro $2/machine/mo annual ($2.50 monthly) · Enterprise from $3/machine/mo · 3-year $250.20–$322.20</p>
+          <dl class="specs">
+            <dt>Price</dt><dd>Console Free $0; Pro $2 per machine per month billed annually ($2.50 monthly), up to 100 machines; Enterprise from $3 per machine per month, minimum 10 machines and a yearly contract; additional storage $0.60 per 100 GB per month billed yearly</dd>
+            <dt>Licence</dt><dd>Backup engine is free and open source (MIT core; the proprietary directory is licensed separately); latest stable v2.4.1.2 (2026-11-30); runs on Windows, macOS and Linux with client-side encryption and your own choice of backend</dd>
+            <dt>Free console tier</dt><dd>Insights dashboard, monitor up to 2 machines, view the last 200 backups</dd>
+            <dt>Pro adds</dt><dd>Missed backup alerts, AI backup analysis, remote management, 3-year monitoring retention, 100 GB storage per machine included, priority support</dd>
+            <dt>Storage economics</dt><dd>Pro includes 100 GB per machine; 1 TB = 100 GB included + 900 GB at $0.60 per 100 GB per month = $5.40 a month ($64.80 a year) plus $24 a year = $88.80 a year, $266.40 over three years — cheaper than B2</dd>
+            <dt>Verdict</dt><dd>The only one of the three with a vendor-run console for monitoring and remote management. The backup software is free with no machine limit; if you want alerts and remote management, Pro at $2 a machine a month is cheap, and its built-in storage beats B2 at 1 TB.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Best for families, small businesses and IT managers who want backup monitoring and a support contact, and the cheapest total at 1 TB if you use its included storage.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">duplicati.com — Pricing</span>
+                <a class="cta" href="https://www.duplicati.com/pricing" data-tool="duplicati" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Duplicati">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">duplicati.com — Product</span>
+                <a class="cta" href="https://www.duplicati.com/" data-tool="duplicati" data-placement="card" rel="noopener" target="_blank" aria-label="Check duplicati.com — Product">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What did the pricing pages not disclose?</h2>
+      <p class="section-lead">Not every figure is published. We list what was missing rather than estimating it.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>restic — support and cloud</strong> — restic has no paid support tier and no first-party cloud storage, so there is no commercial support price to compare; community support runs through the forum and GitHub.</li>
+              <li><strong>Duplicacy — volume pricing</strong> — Duplicacy mentions volume discounts for service providers and resellers but publishes no figure; custom GUI branding as a managed backup service is contact only.</li>
+              <li><strong>Duplicati — managed storage backend details</strong> — Duplicati’s built-in storage is sold per 100 GB per month; the page does not state which provider or region holds it, or what happens to data if a Pro subscription lapses.</li>
+              <li><strong>Duplicati — managed Postgres price</strong> — Managed Postgres backup is $0.50 per GB per month ($6 per GB per year) billed yearly, but the page does not state storage region or retention terms.</li>
+              <li><strong>Backblaze B2 — egress price beyond the allowance</strong> — B2 says free egress up to 3× storage; the rate above that is listed elsewhere as $0.01 per GB and is not on the headline pricing block read.</li>
+              <li><strong>Wasabi — reserved capacity price</strong> — Reserved Capacity Storage is sold in 1-, 3- and 5-year blocks with discounts that depend on capacity and term; no public rate was shown on the page read.</li>
+              <li><strong>All — taxes</strong> — Prices exclude tax. Meltano-style currency conversion is not needed here; all figures are USD.</li>
+          </ul>
+          <p>Missing prices are marked “Not disclosed” rather than guessed. Confirm licence terms before relying on a personal licence for work files.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What exactly was checked and what was not tested?</h2>
+      <p class="section-lead">We used only published prices and licence terms from 2027-01-02 01:05 KST and one fixed scenario: one computer, 1 TB stored, 36 months.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">We used only published prices and licence terms from 2027-01-02 01:05 KST and one fixed scenario: one computer, 1 TB stored, 36 months.</p>
+        <ul class="tldr-points">
+          <li><strong>Assumptions:</strong> one computer, 1 TB (1,000 GB) stored, one backup job, 36 months, before tax, personal versus commercial use stated per line.</li>
+          <li><strong>Storage baseline:</strong> Backblaze B2 $6.95 per TB per month × 36 = $250.20 (free egress up to 3× stored data, free transactions, no minimum duration); Wasabi $7.99 per TB per month × 36 = $287.64 with a 90-day minimum duration and 1 TB minimum monthly charge.</li>
+          <li><strong>Duplicacy:</strong> CLI personal $0 → $250.20; CLI commercial $50 × 3 = $150 → $400.20; GUI personal $20 + $5 + $5 = $30 → $280.20; GUI commercial $50 × 3 = $150 → $400.20.</li>
+          <li><strong>Duplicati:</strong> free $0 → $250.20; Pro $2 × 12 × 3 = $72 on B2 → $322.20; Pro with built-in storage $24 + $64.80 = $88.80 a year × 3 = $266.40; Enterprise 10 machines minimum $30 + $5.40 storage = $35.40 a month × 36 = $1,274.40.</li>
+          <li><strong>Not tested:</strong> backup and restore speed, deduplication ratios, reliability of each tool’s restore, and whether a cloud provider bills egress if you restore the full 1 TB more than three times a month.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before choosing a backup tool licence?</h2>
+      <p class="section-lead">Eight checks from whether the use is personal or for work to renewal prices and storage minimums, in order.</p>
+      <ol class="steps">
+          <li>Decide whether the backup is personal or for work: Duplicacy’s free CLI and $20 personal GUI licence cover personal files only; work files on any computer need the $50 per computer per year licence.</li>
+          <li>Count the computers, not the users: Duplicacy licences are per computer (GUI licence bound to the host name); 10 staff computers means 10 licences.</li>
+          <li>Check whether you need a GUI at all: restic and the Duplicacy CLI are free for personal use; only the GUI carries a personal licence fee.</li>
+          <li>Price the storage separately: 1 TB on Backblaze B2 is $6.95 a month ($250.20 over three years); Wasabi is $7.99 with a 90-day minimum and a 1 TB minimum monthly charge.</li>
+          <li>If you want Duplicati Pro, compare its included storage: 100 GB per machine included, extra $0.60 per 100 GB per month — 1 TB works out to $266.40 over three years against $322.20 on B2.</li>
+          <li>Check the console tier you need: Duplicati Free monitors 2 machines and the last 200 backups; Pro adds alerts, AI analysis, remote management and priority support at $2 per machine a month annual.</li>
+          <li>Read the renewal terms: Duplicacy does not auto-renew — year two and later cost $5 for a personal GUI licence and $50 for a commercial licence per computer per year.</li>
+          <li>Plan the restore: free egress on B2 is up to 3× stored data; restoring 1 TB more than three times in a month goes beyond the free allowance.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions about restic, Duplicacy and Duplicati pricing</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which encrypted backup tool is cheapest over three years for 1 TB?</span></h3>
+          <p>restic, the Duplicacy command line for personal use and Duplicati’s free software all cost $250.20 over three years for 1 TB on Backblaze B2, because all three licences are $0 for personal use and the whole $250.20 is storage. Duplicati Pro with its own built-in storage is $266.40, a Duplicacy personal GUI licence is $280.20, Duplicati Pro on B2 is $322.20 and a Duplicacy commercial licence is $400.20.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is restic really free?</span></h3>
+          <p>Yes. restic is released under the BSD-2-Clause licence, version 0.20.0 as of 2026-11-19, and its site says it is “entirely free to use and completely open source”. There is no paid tier and no first-party cloud, so you pay only your storage provider, such as Backblaze B2 at $6.95 per TB per month.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>When do I need a paid Duplicacy licence?</span></h3>
+          <p>A CLI licence ($50 per computer per year) is needed to back up work files from the command line on a computer, and a commercial GUI licence ($50 per computer per year) for the GUI on any computer for work files. Restoring, checking, copying and pruning existing backups with the CLI is free for anyone on any computer, and CLI backups are free where a GUI licence is already installed.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does the $20 Duplicacy personal GUI licence cover work use?</span></h3>
+          <p>No. A personal GUI licence “can only be installed on a home computer, and can only be used to back up personal files/documents that are not related to employment or for-profit activities”. Students and school or university staff may use the personal GUI licence to back up any files.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does Duplicati Pro add over the free version?</span></h3>
+          <p>Pro is $2 per machine per month billed annually ($2.50 monthly) and adds missed backup alerts, AI backup analysis, remote management, 3-year monitoring retention, 100 GB of storage per machine and priority support, for up to 100 machines. The free console monitors 2 machines and keeps the last 200 backups; the backup software itself is free.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Duplicati’s own storage cost?</span></h3>
+          <p>Duplicati Pro includes 100 GB of storage per machine; additional storage is $0.60 per 100 GB per month billed yearly. For 1 TB that is 900 GB extra at $5.40 a month ($64.80 a year) plus $24 a year for Pro = $88.80 a year, or $266.40 over three years.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much is Backblaze B2 storage for 1 TB?</span></h3>
+          <p>$6.95 per TB per month, so 1 TB is $83.40 a year and $250.20 over three years. B2 includes free egress up to three times the average stored data, free transactions, and no minimum file size or storage duration fees.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is Wasabi cheaper than Backblaze B2 for backups?</span></h3>
+          <p>No at the headline rate: Wasabi is $7.99 per TB per month ($287.64 over three years) against B2’s $6.95 ($250.20). Wasabi has no egress or API fees but has a 90-day minimum storage duration and a minimum monthly charge tied to 1 TB of active storage, so deleting or restoring early still bills for 90 days.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is Duplicati Enterprise for?</span></h3>
+          <p>Enterprise starts at $3 per machine per month with a minimum of 10 machines and a yearly contract. It adds multiple isolated organizations, configuration assistance, single sign-on with multi-factor authentication, agent-based deployment, PSA and RMM integrations and credential management in the console.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official project pages, licence pages and pricing pages read on 2027-01-02 01:05 KST. No affiliate links.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>restic — Official site</span></h3>
+          <p>https://restic.net/ — “restic is a modern backup program … freely — restic is entirely free to use and completely open source”; single executable on Linux, BSD, Mac and Windows; many storage types; deduplication; cryptography in every part; verification for restores.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>restic — GitHub repository and release</span></h3>
+          <p>https://api.github.com/repos/restic/restic — BSD-2-Clause “Simplified” License; latest release v0.20.0 published 2026-11-19; about 38,470 stars.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Duplicacy — Buy and licence types</span></h3>
+          <p>https://duplicacy.com/buy.html — Personal GUI licence: one home computer, personal files; first year $20 first computer and $10 each additional; subsequent years $5 first computer and $2 each additional. Commercial GUI $50/computer; CLI licence $50/computer. CLI free for personal use; restore, check, copy and prune free for anyone; CLI backup free on a computer with a GUI licence. Subscription-based, no auto-renew, pro-rata refund, GUI licence bound to the host name.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Duplicacy — Project site</span></h3>
+          <p>https://duplicacy.com/ — lock-free deduplication, two-step fossil collection, web-based GUI, command-line interface, source code available on GitHub, CLI version free for individual users and commercial licences at $50 per machine per year; latest CLI v3.3.1 (2026-11-17).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Duplicati — Pricing page</span></h3>
+          <p>https://www.duplicati.com/pricing — Free $0 (insights dashboard, monitor up to 2 machines, last 200 backups); Pro $2 per machine/month billed annually ($2.50 monthly), up to 100 machines, missed backup alerts, AI backup analysis, remote management, 3-year monitoring retention, 100 GB storage per machine, priority support; Enterprise from $3 per machine/month, minimum 10 machines/yearly contract; additional storage $0.60 per 100 GB per month billed yearly; Microsoft 365 and Google Workspace self-hosted $0.50 and managed $1.50 per user, site or group per month; Managed Postgres $0.50 per GB per month ($6 per GB per year).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Duplicati — Licence file and release</span></h3>
+          <p>https://raw.githubusercontent.com/duplicati/duplicati/master/LICENSE — MIT License for Duplicati Inc software, with content under the proprietary/ directory licensed separately; latest stable release v2.4.1.2_stable_2026-11-30 published 2026-11-30.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>Backblaze — B2 Cloud Storage pricing</span></h3>
+          <p>https://www.backblaze.com/cloud-storage/pricing — starts at $6.95 per TB per month; free egress up to 3× storage; free transactions; no minimum file size or storage duration fees; pay-as-you-go monthly or capacity annually.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">8.</span><span>Wasabi — Hot Cloud Storage pricing</span></h3>
+          <p>https://wasabi.com/pricing — pay as you go from $7.99 per TB per month with no fees for egress or API requests, basic support plan; 90-day minimum storage duration; minimum monthly charge tied to 1 TB active storage per account; reserved capacity in 1-, 3- or 5-year increments.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">9.</span><span>European Central Bank — Reference rates (2026-12-31)</span></h3>
+          <p>https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml — used only as the check date context for USD figures; all prices on this page are published in USD.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices and terms were checked on 2027-01-02 at 01:05 KST (16:05 UTC) in USD before tax and may change. This page is independent research and is not affiliated with restic, Duplicacy, Acrosync, Duplicati Inc, Backblaze or Wasabi; there are no affiliate or sponsored links. The 3-year totals are our own arithmetic for one computer, 1 TB stored and one backup job, with Backblaze B2 at $6.95 per TB per month unless stated. We did not test backup speed, deduplication ratios or restore reliability. Duplicacy’s personal licences are limited to home and personal use; Duplicati’s free console tier limits monitoring to 2 machines and the last 200 backups; Duplicati’s built-in storage is sold in 100 GB monthly steps billed yearly.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

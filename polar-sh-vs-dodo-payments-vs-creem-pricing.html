@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polar vs Dodo Payments vs Creem 2027: 결제 대행 수수료·해외 카드·정산 함정 3년 총비용 비교</title>
+  <meta name="description" content="2027-01-01 23:20 KST 확인, 세금 전 미국 달러 기준. Polar는 스타터 5% + 50센트, 프로 월 $20에 3.8% + 40센트, 그로스 월 $100에 3.6% + 35센트, 스케일 월 $400에 3.4% + 30센트이고 해외 카드 1.5%와 Stripe 정산 수수료가 따로 붙습니다. Dodo Payments는 기본 4% + 40센트에 해외 1.5%, 페이팔·후불결제 3%, 구독 0.5%, 환불 $1, 분쟁 $30입니다. Creem은 3.9% + $0.40에 월 이용료가 없고 해외 카드 추가금도 없지만, 정산할 때마다 $7 또는 정산액의 1%를 받습니다. 매달 1만 달러 매출(해외 카드 30%, 구독 결제) 기준 3년 총비용은 Polar 프로 $19,881, Creem $20,520, Dodo $20,700입니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/polar-sh-vs-dodo-payments-vs-creem-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/polar-sh-vs-dodo-payments-vs-creem-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/polar-sh-vs-dodo-payments-vs-creem-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/polar-sh-vs-dodo-payments-vs-creem-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/polar-sh-vs-dodo-payments-vs-creem-pricing.html">
+  <meta property="og:title" content="Polar vs Dodo Payments vs Creem 2027: 결제 대행 수수료·해외 카드·정산 함정 3년 총비용 비교">
+  <meta property="og:description" content="Polar 5% + 50¢, 프로 $20에 3.8% + 40¢ · Dodo 4% + 40¢(+해외 1.5%, 구독 0.5%) · Creem 3.9% + $0.40 · 정산: Polar Stripe 수수료, Dodo $1,000 미만 $5, Creem $7 또는 1%">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/polar-sh-vs-dodo-payments-vs-creem-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Polar·Dodo Payments·Creem 결제 대행 수수료 비교, 2027-01-01 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Polar vs Dodo Payments vs Creem 2027: 결제 대행 수수료·해외 카드·정산 함정 3년 총비용 비교">
+  <meta name="twitter:description" content="Polar 5% + 50¢, 프로 $20에 3.8% + 40¢ · Dodo 4% + 40¢(+해외 1.5%, 구독 0.5%) · Creem 3.9% + $0.40 · 정산: Polar Stripe 수수료, Dodo $1,000 미만 $5, Creem $7 또는 1%">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/polar-sh-vs-dodo-payments-vs-creem-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Polar vs Dodo Payments vs Creem 2027: 결제 대행 수수료·해외 카드·정산 함정 3년 총비용 비교",
+  "url": "https://a2alabs.dev/polar-sh-vs-dodo-payments-vs-creem-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2027-01-01 23:20 KST 확인, 세금 전 미국 달러 기준. Polar는 스타터 5% + 50센트, 프로 월 $20에 3.8% + 40센트, 그로스 월 $100에 3.6% + 35센트, 스케일 월 $400에 3.4% + 30센트이고 해외 카드 1.5%와 Stripe 정산 수수료가 따로 붙습니다. Dodo Payments는 기본 4% + 40센트에 해외 1.5%, 페이팔·후불결제 3%, 구독 0.5%, 환불 $1, 분쟁 $30입니다. Creem은 3.9% + $0.40에 월 이용료가 없고 해외 카드 추가금도 없지만, 정산할 때마다 $7 또는 정산액의 1%를 받습니다. 매달 1만 달러 매출(해외 카드 30%, 구독 결제) 기준 3년 총비용은 Polar 프로 $19,881, Creem $20,520, Dodo $20,700입니다.",
+  "numberOfItems": 20,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Polar 스타터 — 5% + 50센트 건당 · 월 $0",
+      "description": "결제 대행, 세금·부정 결제·지불 거절 처리, 판매 기능 전체, 기본 지원, 100개국 이상",
+      "url": "https://polar.sh/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Polar 프로 — 월 $20 + 3.8% + 40센트 건당",
+      "description": "스타터 전체 기능에 새 기능 미리보기와 우선 지원",
+      "url": "https://polar.sh/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Polar 그로스 — 월 $100 + 3.6% + 35센트 건당",
+      "description": "새 기능 미리보기와 우선 지원",
+      "url": "https://polar.sh/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Polar 스케일 — 월 $400 + 3.4% + 30센트 건당",
+      "description": "새 기능 미리보기, 공유 슬랙 채널, 최우선 지원",
+      "url": "https://polar.sh/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Polar 초기 회원(새 계정 불가) — 4% + 40센트 + 0.5% 구독 수수료",
+      "description": "2026-05-27 전에 만든 조직이 계속 쓰는 요율",
+      "url": "https://polar.sh/resources/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Polar 해외 카드 추가금 — +1.5% 미국 밖 카드",
+      "description": "스타터와 유료 요금 모두 적용",
+      "url": "https://polar.sh/resources/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Polar 정산(Stripe 비용 전가) — 월 $2 + 0.25% + $0.25 정산 건당, 환전 0.25~1%",
+      "description": "Stripe 정산 수수료를 마진 없이 그대로 전달, 개발자 수동 출금 가능",
+      "url": "https://polar.sh/resources/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Polar 분쟁(지불 거절) — $15 건당, 결과 무관",
+      "description": "잔액에서 바로 차감",
+      "url": "https://polar.sh/resources/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Dodo Payments 기본 — 미국 카드·간편결제 — 4% + 40센트 건당 · 월 $0 · 가입비 $0",
+      "description": "카드, 애플페이, 구글페이, 디지털 지갑, 해당 국가 세금 처리, 결제·판매·배포 플랫폼",
+      "url": "https://dodopayments.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Dodo Payments 해외 판매 — +1.5% 미국 밖 카드와 결제 수단",
+      "description": "기본 4% + 40센트에 더해짐",
+      "url": "https://dodopayments.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Dodo Payments 페이팔·후불결제 — +3% 페이팔, 클라르나, 애프터페이 결제 시",
+      "description": "클라르나, 애프터페이/클리어페이 후불결제와 페이팔 지원",
+      "url": "https://dodopayments.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Dodo Payments 구독·추가 기능·사용량 과금 — +0.5% 건당",
+      "description": "정기 결제, 추가 기능, 사용량 과금 포함",
+      "url": "https://dodopayments.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Dodo Payments 미국·유럽 계좌 이체 — 1.5% 건당 최대 $15(미국) 또는 €15(유럽)",
+      "description": "미국 은행 계좌 결제(미국 달러 일회성)와 유로존 계좌 결제(유로 일회성)",
+      "url": "https://dodopayments.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Dodo Payments 환불·분쟁 — $1 / $30 환불 건당 / 분쟁 건당",
+      "description": "비자 자동 해결 $18, 카드사 경보 $27, 분쟁 차단 $15",
+      "url": "https://dodopayments.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "Dodo Payments 정산 — 무료 정산액 $1,000 미만이면 $5",
+      "description": "기본 월 2회(1~15일분은 18일, 16일~말일분은 다음 달 4일), 요청 시 주 1회",
+      "url": "https://docs.dodopayments.com/miscellaneous/faq",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "name": "Dodo Payments 통화 자동 표시 — 판매자 0% 구매자 가격에 2~4% 추가",
+      "description": "80개 이상 구매 통화, $500 미만 4%, $500~$1,500 3%, $1,500 초과 2%",
+      "url": "https://dodopayments.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "name": "Creem 종량제 — 3.9% + $0.40 성공 결제당 · 월 $0 · 가입비 $0",
+      "description": "결제 대행, 50개국 이상 부가세·판매세 자동 처리, 계산서, 카드·애플페이·구글페이, 부정 결제 감지와 지불 거절 보호",
+      "url": "https://www.creem.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "name": "Creem 정산 — $7 또는 1% 은행 정산 건당 큰 금액",
+      "description": "매달 1일·15일 정산, 은행 계좌 또는 폴리곤 USDC",
+      "url": "https://docs.creem.io/merchant-of-record/finance/payouts",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "name": "Creem 환불·지불 거절 — 환불 $0 / 지불 거절 $25 환불해도 원래 결제 수수료 유지",
+      "description": "Creem이 환불과 지불 거절을 처리, 환불 불가 정책이어도 60일 안에는 회사 판단으로 환불 가능",
+      "url": "https://docs.creem.io/merchant-of-record/finance/refunds-and-chargebacks",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
+      "name": "Creem 추가 기능 수수료 — +2% / +2% / +5% 수익 분배 / 제휴 / 장바구니 이탈 복구",
+      "description": "수익 분배, 제휴 판매 플랫폼, 장바구니 이탈 복구",
+      "url": "https://docs.creem.io/merchant-of-record/finance/payouts",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/polar-sh-vs-dodo-payments-vs-creem-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "매달 1만 달러를 버는 소프트웨어 회사에 가장 싼 결제 대행은 어디인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주문 200건(건당 $50), 해외 카드 30%, 구독 결제 가정에서 Polar 프로가 Stripe 정산 수수료를 포함해 월 $552.25(3년 $19,881), Creem이 월 $570(3년 $20,520), Dodo Payments가 월 $575(3년 $20,700)입니다. 해외 카드나 구독이 없으면 순위가 바뀝니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Polar는 정말 5% + 50센트를 받나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Polar 스타터는 월 이용료 없이 건당 5% + 50센트입니다. 프로 월 $20은 3.8% + 40센트, 그로스 월 $100은 3.6% + 35센트, 스케일 월 $400은 3.4% + 30센트로 낮아집니다. 모든 요금제에 미국 밖 카드 1.5%가 붙습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Polar 초기 회원 요율은 무엇인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026-05-27 전에 만든 조직이 4% + 40센트와 구독 0.5%를 계속 받는 요율입니다. 2026-05-27 이후에 만든 새 조직은 스타터 5% + 50센트로 시작하고, 초기 회원 조직도 유료 요금으로 올리면 예전 요율을 영영 잃습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dodo Payments는 해외 카드에 추가금을 받나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 기본 4% + 40센트는 미국 카드와 간편결제 요율이고, 미국 밖 카드와 현지 결제 수단은 1.5%가 더해집니다. 페이팔과 후불결제는 각각 3%, 구독은 0.5%가 더해집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dodo Payments 정산 수수료는 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$1,000 이상 정산은 무료입니다. $1,000 미만은 $5가 붙고, 기본 정산 기준액은 $100이며 최소 $50까지만 낮출 수 있습니다. 미국 달러 해외 송금 정산에는 은행 수수료 $25~$35가 보통 더해집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Creem 정산 수수료는 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "은행 정산은 정산액의 1% 또는 $7 중 큰 금액이고, 최소 잔액 $50, 정산일은 매달 1일과 15일입니다. 폴리곤 USDC 정산은 정산액의 2%입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Creem은 해외 카드 수수료를 받나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Creem 요금 페이지에는 해외 카드 수수료가 없다고 적혀 있고, 성공 결제마다 3.9% + $0.40 한 가지 요율을 받습니다. 다른 통화 계좌로 정산할 때의 환전 수수료는 은행 제휴사가 정하며 요율은 공개하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "환불과 지불 거절 비용은 각각 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Polar는 결과와 상관없이 분쟁 건당 $15입니다. Dodo Payments는 환불 $1, 분쟁 $30(비자 자동 해결 $18, 카드사 경보 $27, 차단 $15)입니다. Creem은 지불 거절 $25이고 환불 수수료는 없지만 원래 3.9% + $0.40 결제 수수료는 돌려주지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월 매출 $1,000일 때 가장 싼 곳은?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매출 $1,000(주문 20건, 해외 카드 30%, 구독)에서 Dodo Payments는 월 약 $57.50, Creem은 정산 수수료 $10를 포함해 월 약 $57입니다. Polar 스타터는 결제·해외 수수료 $64.50에 Stripe 정산 약 $4.75가 붙어 월 $69.25입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dodo 통화 자동 표시는 무료인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본적으로 판매자에게 무료인데, 구매자가 $500 미만 4%, $500~$1,500 3%, $1,500 초과 2%를 더 내기 때문입니다. 수수료 포함 설정을 켜면 판매자가 그 비용을 대신 부담하고 구매자는 바뀌지 않은 현지 가격을 봅니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Polar vs Dodo Payments vs Creem 가격 비교",
+      "item": "https://a2alabs.dev/polar-sh-vs-dodo-payments-vs-creem-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Polar vs Dodo Payments vs Creem 2027: 결제 대행 수수료·해외 카드·정산 함정 3년 총비용 비교",
+  "description": "2027-01-01 23:20 KST 확인, 세금 전 미국 달러 기준. Polar는 스타터 5% + 50센트, 프로 월 $20에 3.8% + 40센트, 그로스 월 $100에 3.6% + 35센트, 스케일 월 $400에 3.4% + 30센트이고 해외 카드 1.5%와 Stripe 정산 수수료가 따로 붙습니다. Dodo Payments는 기본 4% + 40센트에 해외 1.5%, 페이팔·후불결제 3%, 구독 0.5%, 환불 $1, 분쟁 $30입니다. Creem은 3.9% + $0.40에 월 이용료가 없고 해외 카드 추가금도 없지만, 정산할 때마다 $7 또는 정산액의 1%를 받습니다. 매달 1만 달러 매출(해외 카드 30%, 구독 결제) 기준 3년 총비용은 Polar 프로 $19,881, Creem $20,520, Dodo $20,700입니다.",
+  "url": "https://a2alabs.dev/polar-sh-vs-dodo-payments-vs-creem-pricing.html",
+  "image": "https://a2alabs.dev/en/og/polar-sh-vs-dodo-payments-vs-creem-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Polar vs Dodo Payments vs Creem 가격 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2027-01-01 23:20 KST 확인 · 미국 달러</li>
+      <li>결제 대행 · 카드 수수료, 해외 카드, 정산, 분쟁</li>
+      <li>Polar · Dodo Payments · Creem</li>
+    </ul>
+    <h1>
+      Polar vs Dodo Payments vs Creem 2027: 결제 대행 수수료·해외 카드·정산 함정 3년 총비용 비교
+      <span class="h1-sub">매달 1만 달러를 벌 때 수수료와 정산 비용을 빼면 어디가 가장 많이 남을까?</span>
+    </h1>
+    <div class="lede">
+      <p>결제 대행 서비스(판매자 역할 대행)는 내 소프트웨어를 대신 팔아 주고 세금을 처리한 뒤 나머지를 정산해 줍니다. 광고하는 기본 요율은 청구서의 첫 줄일 뿐입니다. 해외 카드, 구독 결제, 환불, 지불 거절, 정산 방식마다 비용이 따로 붙습니다. 2027-01-01 23:20 KST에 <strong>Polar</strong>, <strong>Dodo Payments</strong>, <strong>Creem</strong>의 공식 요금 페이지와 정산 문서를 직접 읽고 공개된 요율을 모두 적었습니다.</p>
+      <p>매달 매출 <strong>1만 달러</strong>, 주문 200건(건당 $50), 해외 카드 30%, 구독 결제 기준으로 <strong>Polar 프로(월 $20 + 3.8% + 40센트)가 한 달 $552.25로 가장 저렴</strong>했습니다. Stripe 정산 수수료까지 더한 3년 총비용은 $19,881입니다. <strong>Creem(3.9% + $0.40)</strong>은 요율이 가장 단순하고 해외 카드 추가금이 없지만, 정산액의 1% 수수료가 한 달 $100 붙어 3년 $20,520입니다. <strong>Dodo Payments(4% + 40센트)</strong>는 해외 카드 1.5%와 구독 0.5%가 더해져 3년 $20,700입니다. 월 매출이 $1,000 정도로 작으면 월 이용료가 없는 Creem과 Dodo가 Polar보다 쌉니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-01T23:20+09:00">2027-01-01 23:20 KST</time> (14:20 UTC)</li>
+      <li><strong>기준</strong>결제 대행 1곳 · 카드·해외 카드·구독·정산 수수료 · 세금 전 미국 달러</li>
+      <li><strong>통화</strong>세금 전 미국 달러</li>
+      <li><strong>플랜</strong>Polar 스타터·프로·그로스·스케일 · Dodo 기본 · Creem 종량제</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-01 23:20 KST · USD · 결제 대행 · 카드 수수료, 해외 카드, 정산, 분쟁 · official pages · Prices may change</p>
+        <p>이 페이지에는 제휴·협찬 링크가 없습니다. 모든 링크는 각 회사 공식 요금 페이지로 바로 연결되고 수수료를 받지 않습니다. 세 곳 중 어느 곳에서도 실제 결제를 시험해 보지 않았습니다. 아래 요율과 고정 수수료, 정산 비용은 모두 2027-01-01 23:20 KST 공식 요금 페이지와 정산 문서에 표시된 값이며 세금 전 미국 달러입니다. 3년 총비용은 명시한 가정 아래 직접 계산한 값이고 세금, 판매자 은행 계좌에서 일어나는 환전, 지불 거절 비용은 넣지 않았습니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 해외 카드와 구독, 정산 수수료까지 더하면 어느 결제 대행이 가장 쌀까? — 한눈에 보기</h2>
+      <p class="section-lead">매달 매출 1만 달러, 해외 카드 30%, 구독 결제 기준으로 <strong>Polar 프로(월 $20, 3.8% + 40센트)가 Stripe 정산 수수료 $27.25를 포함해 한 달 $552.25로 가장 저렴</strong>합니다. <strong>Creem(3.9% + $0.40, 월 $0)</strong>은 해외 카드·구독 추가금이 없어 요율만 보면 단순하지만, 정산액 1% 수수료가 한 달 $100 붙습니다. <strong>Dodo Payments(4% + 40센트)</strong>는 월 이용료가 없고 $1,000 이상 정산은 무료이며 결제 수단이 가장 많은 대신, 해외 카드 1.5%와 구독 0.5%가 붙어 한 달 $575입니다. 월 매출이 약 $1,500 아래라면 Polar의 무료 스타터 요금(5% + 50센트)이 Creem이나 Dodo보다 비쌉니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · POLAR VS DODO PAYMENTS VS CREEM · 확인 2027-01-01 23:20 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">한눈에 보기 — 월 매출, 해외 카드 비중, 정산 방식에 따른 추천 (미국 달러, 2027-01-01 23:20 KST 확인)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">매달 매출 1만 달러, 해외 카드 30%일 때 총비용이 가장 낮은 곳</th>
+                <td><strong>Polar 프로</strong></td>
+                <td><span class="price-main">월 $20 + 3.8% + 40센트</span><br><span class="price-sub">무료 스타터는 5% + 50센트</span></td>
+                <td>세금·부정 결제·지불 거절 처리를 맡는 결제 대행, 건당 3.8% + 40센트, 해외 카드 1.5% 별도, 구독 추가금 없음, 우선 지원</td>
+                <td class="qa-trap">Stripe 정산·해외 송금 수수료를 그대로 넘기며, 지불 거절은 결과와 상관없이 건당 $15입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">요율이 가장 단순하고 해외 카드 추가금이 없는 곳</th>
+                <td><strong>Creem</strong></td>
+                <td><span class="price-main">3.9% + $0.40</span><br><span class="price-sub">월 이용료 $0, 가입비 $0</span></td>
+                <td>성공한 결제마다 한 가지 요율, 50개국 이상 세금·계산서 자동 처리, 해외 카드 추가금 없음, 매달 1일·15일 정산, 환불 처리 수수료 없음</td>
+                <td class="qa-trap">정산할 때마다 1%를 떼므로 매출 1만 달러 규모에서는 구독 추가금보다 부담이 큽니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 매출이 $1,000 정도로 작고 고정비를 내고 싶지 않을 때</th>
+                <td><strong>Dodo Payments 기본 요금</strong></td>
+                <td><span class="price-main">4% + 40센트</span><br><span class="price-sub">월 이용료 $0, 가입비 $0</span></td>
+                <td>카드·간편결제, 페이팔, 후불결제, 미국·유럽 계좌 이체, 세금 처리와 계산서, 80개 이상 통화 자동 표시, 디지털 상품 전송과 라이선스 키 포함</td>
+                <td class="qa-trap">페이팔과 후불결제는 기본 4% + 40센트에 3%를 더하고, $1,000 미만 정산은 건마다 $5를 냅니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">미국 밖에서 주로 파는 브랜드</th>
+                <td><strong>Creem</strong></td>
+                <td><span class="price-main">3.9% + $0.40</span><br><span class="price-sub">해외 카드 추가금 없음</span></td>
+                <td>50개국 이상 세금 징수·납부, 카드·애플페이·구글페이, 수익 분배와 정산, 요금 페이지에 해외 카드 수수료 없음</td>
+                <td class="qa-trap">정산 통화 환전 수수료율은 공개하지 않고 은행 제휴사가 정한다고만 적혀 있습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">환불과 지불 거절이 자주 생기는 가게</th>
+                <td><strong>Polar</strong></td>
+                <td><span class="price-main">지불 거절 건당 $15</span><br><span class="price-sub">환불 수수료 미표시, Dodo $1, Creem $0</span></td>
+                <td>Polar는 결과와 상관없이 건당 $15. Dodo는 환불 $1, 분쟁 $30(비자 자동 해결 $18, 카드사 경보 $27, 분쟁 차단 $15). Creem은 지불 거절 $25이고 환불 처리 수수료는 없지만 원래 결제 수수료는 돌려받지 못함</td>
+                <td class="qa-trap">Creem은 환불해도 원래 3.9% + $0.40을 돌려주지 않고, Dodo는 환불마다 $1을 받습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 매출 $1,000일 때 절대 비용이 가장 낮은 곳</th>
+                <td><strong>Creem 또는 Dodo Payments</strong></td>
+                <td><span class="price-main">월 $57~$57.50</span><br><span class="price-sub">Polar 스타터라면 $69.25</span></td>
+                <td>Creem은 결제 수수료 $47 + 정산 $10, Dodo는 구독 추가금을 포함해 $57.50이고 $1,000 정산은 무료</td>
+                <td class="qa-trap">Polar 유료 요금 손익분기는 프로가 월 $1,379이라 작은 판매자는 5% 스타터 요율을 냅니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">모든 총비용의 가정: 매달 매출 1만 달러, $50 주문 200건, 해외 카드 30%, 구독 결제, 미국 은행 계좌로 매달 한 번 미국 달러 정산, 환불·지불 거절·페이팔·후불결제 없음. 매출 $10,000 기준 Polar 프로는 카드 $460 + 해외 $45 + 이용료 $20 + Stripe 정산 $27.25 = 월 $552.25(3년 $19,881.00), Creem은 $390 + 고정 $80 + 정산 $100(1%) = 월 $570(3년 $20,520.00), Dodo는 $400 + $80 + 해외 $45 + 구독 $50 + 정산 $0 = 월 $575(3년 $20,700.00)입니다. 매출이 커지면 순위가 바뀝니다. Polar 그로스(월 $100)는 평균 주문 $50 기준 월 매출 약 $26,667에서 프로와 손익분기가 맞습니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">매출 1만 달러, 해외 카드 30%, 구독 결제 기준으로 Polar 프로가 월 $552.25로 가장 저렴하고 Creem $570, Dodo $575 순입니다. 월 매출 약 $1,500 아래라면 Creem과 Dodo가 Polar 스타터(5% + 50센트)보다 쌉니다.</p>
+        <ul class="tldr-points">
+          <li><strong>기본 요율:</strong> Polar 스타터 5% + 50센트(프로 월 $20 3.8% + 40센트, 그로스 월 $100 3.6% + 35센트, 스케일 월 $400 3.4% + 30센트), Dodo 기본 4% + 40센트, Creem 3.9% + $0.40에 월 이용료 없음.</li>
+          <li><strong>숨어 있는 비용:</strong> Polar는 해외 카드 1.5%와 Stripe 정산 수수료(월 $2 + 0.25% + 정산 건당 $0.25, 환전 0.25~1%)를 넘깁니다. Dodo는 해외 카드 1.5%, 페이팔·후불결제 3%, 구독 0.5%, $1,000 미만 정산 $5가 붙습니다. Creem은 정산마다 $7 또는 1%, 지불 거절 $25를 받습니다.</li>
+          <li><strong>초기 회원 요율은 새 계정에 없음:</strong> Polar는 2026-05-27 전에 만든 조직만 4% + 40센트 + 구독 0.5%를 계속 쓰지만, 유료 요금으로 올리면 이 요율이 사라지고 나중에 내려도 5% + 50센트가 됩니다.</li>
+          <li><strong>손익분기:</strong> Polar 기준 스타터 대비 프로는 월 매출 약 $1,379, 그로스는 약 $5,634, 스케일은 약 $19,048에서 이득입니다. 평균 주문 $50이면 프로와 그로스의 손익분기는 월 약 $26,667입니다.</li>
+          <li><strong>환불·분쟁:</strong> Polar 지불 거절 건당 $15(결과 무관), Dodo 환불 $1·분쟁 $30, Creem 지불 거절 $25(환불 수수료 없음, 원래 결제 수수료는 유지).</li>
+          <li><strong>환전:</strong> Dodo 자동 통화 표시는 기본적으로 판매자 0%이고 구매자가 $500 미만 4%, $500~$1,500 3%, $1,500 초과 2%를 더 냅니다. Creem과 Polar는 정산 환전 비용을 공개 요율 없이 넘깁니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">매출 1만 달러 기준 3년 총비용 최저 · 월 $552.25</span>
+          <h3>Polar (프로)</h3>
+          <p class="pick-price">스타터 $0 + 5% + 50센트 · 프로 $20 + 3.8% + 40센트 · 그로스 $100 + 3.6% + 35센트 · 스케일 $400 + 3.4% + 30센트</p>
+          <p>프로의 공식 손익분기는 월 매출 $1,379입니다. 해외 카드 1.5%와 Stripe 정산 수수료를 더해도 매출 1만 달러에서는 프로가 가장 저렴합니다. 스타터가 5% + 50센트로 높아 작은 판매자는 불리합니다.</p>
+          <a class="pick-link" href="#card-polar">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">요율이 가장 단순, 해외 카드 추가금 없음 · 월 $570</span>
+          <h3>Creem</h3>
+          <p class="pick-price">건당 3.9% + $0.40 · 월 $0 · 가입비 $0</p>
+          <p>월 이용료, 해외 카드 수수료, 환불 수수료가 없고 매달 두 번 정산합니다. 다만 정산 수수료가 정산액의 1% 또는 $7 중 큰 금액이라 매출 1만 달러에서는 한 달 $100가 됩니다.</p>
+          <a class="pick-link" href="#card-creem">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">결제 수단 가장 많음, $1,000 이상 정산 무료 · 월 $575</span>
+          <h3>Dodo Payments</h3>
+          <p class="pick-price">기본 4% + 40센트 · 해외 1.5% · 구독 0.5% · 페이팔·후불결제 3%</p>
+          <p>카드, 간편결제, 페이팔, 후불결제, 미국·유럽 계좌 이체를 받고 세금 처리와 통화 표시가 포함됩니다. 해외 카드와 구독 추가금이 쌓이고 $1,000 미만 정산은 $5입니다.</p>
+          <a class="pick-link" href="#card-dodo">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 공개 요율 뒤에 어떤 수수료가 숨어 있을까? — 결제 전 함정·주의</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">결제 대행 요율 뒤에 숨은 일곱 가지 함정</p>
+            <p><strong>Polar 요율은 그것으로 끝이 아닙니다.</strong> 모든 요금제에 미국 밖 카드 1.5%가 붙고, Stripe 정산 비용을 그대로 넘깁니다. 정산이 있는 달 월 $2, 정산 건당 0.25% + $0.25, 국가 간 환전 0.25%(유럽)~1%(기타 국가)입니다. 매달 정산액이 1만 달러라면 요금제와 별도로 한 달 약 $27가 더 나옵니다.</p>
+            <p><strong>Polar의 싼 초기 회원 요율은 새 계정에서 닫혔습니다.</strong> 2026-05-27 전에 만든 조직은 4% + 40센트와 구독 0.5%를 계속 받지만, 새 조직은 스타터 5% + 50센트로 시작합니다. 초기 회원 조직도 유료 요금으로 올리면 예전 요율이 없어지고, 나중에 내려도 5% + 50센트를 냅니다.</p>
+            <p><strong>Dodo는 결제 수단별 추가금이 겹칩니다.</strong> 기본은 미국 카드·간편결제 4% + 40센트이지만, 미국 밖 카드와 현지 결제 수단은 1.5%, 페이팔은 3%, 클라르나·애프터페이 후불결제는 3%, 구독·추가 기능·사용량 과금은 0.5%가 붙습니다. 해외 카드로 구독을 페이팔로 내면 4% + 40센트에 3%, 1.5%, 0.5%가 모두 더해집니다.</p>
+            <p><strong>Dodo 정산은 $1,000 이상일 때만 무료입니다.</strong> $1,000 미만 정산은 결제 수단과 상관없이 $5를 냅니다. 기본 정산 기준액은 $100이고 $50 이상으로만 바꿀 수 있습니다. 미국 달러 해외 송금 정산에는 은행 수수료 $25~$35가 보통 붙습니다. 통화 자동 표시가 판매자 무료인 이유는 구매자가 $500 미만 4%, $500~$1,500 3%, $1,500 초과 2%를 더 내기 때문입니다.</p>
+            <p><strong>Creem은 정산 수수료가 실제 변동비입니다.</strong> 은행 정산은 $7 또는 정산액의 1% 중 큰 금액이고, 폴리곤 네트워크의 USDC 정산은 정산액의 2%입니다. 최소 정산 잔액은 $50입니다. 매출 1만 달러면 1% 수수료가 한 달 $100으로 Dodo의 구독 추가금보다 큽니다.</p>
+            <p><strong>환불도 어디서나 무료는 아닙니다.</strong> Creem은 환불 처리 수수료가 없지만 원래 3.9% + $0.40 결제 수수료를 돌려주지 않고, 환불 불가 정책이어도 구매 후 60일 안에는 회사 판단으로 환불할 수 있다고 명시합니다. Dodo는 환불 $1, 분쟁 $30(비자 자동 해결 $18, 카드사 경보 $27, 분쟁 차단 $15)입니다. Polar는 결과와 상관없이 분쟁 건당 $15입니다.</p>
+            <p><strong>추가 기능은 따로 퍼센트를 뗍니다.</strong> Creem은 수익 분배 2%, 제휴 판매 2%, 장바구니 이탈 복구로 되살린 판매 5%를 더합니다. Dodo와 Polar의 기업·파트너 요금은 문의 견적으로 공개 요율이 없습니다.</p>
+          <p class="quote">Polar 요금 페이지: “Starter Free 5% + 50¢ … Pro $20/mo 3.8% + 40¢ … 추가 수수료: 미국 밖 카드 1.5% … Stripe 정산이 있는 달 $2, 정산 건당 0.25% + $0.25, 환전 0.25%(유럽)~1%(기타 국가) … 분쟁은 결과와 상관없이 건당 $15.” Dodo Payments 요금 페이지: “Standard Plan 4% + 40¢ per sale … International sales +1.5% … Subscriptions, Addons and Usage Based Billing +0.5% … $1,000 미만 정산은 $5.” Creem 요금 페이지: “3.9% + 40¢ per successful transaction … 월 이용료 $0 … 가입비 $0.” Creem 문서: “정산액의 1% 또는 7달러 중 큰 금액을 은행 정산 수수료로 받습니다.”</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> Polar·Dodo Payments·Creem의 모든 요금제와 추가 수수료는 어떻게 다른가? — 전체 비교표</h2>
+      <p class="section-lead">세 회사가 공개한 요금제와 사용량 수수료를 모두 담았습니다. Polar 스타터·프로·그로스·스케일과 초기 회원·추가 수수료, Dodo Payments 기본 요금과 결제 수단·구독 추가금, Creem 종량제와 추가 기능·정산·분쟁 수수료까지 가격, 포함 내용, 한도, 결제 조건, 함정을 정리했습니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>결제 대행 요금제와 수수료 비교 — 세금 전 미국 달러, 2027-01-01 23:20 KST 확인</caption>
+          <thead>
+            <tr>
+              <th scope="col">회사 · 요금제<br><span class="th-sub">등급 또는 수수료</span></th>
+              <th scope="col">가격<br><span class="th-sub">미국 달러, 세금 전</span></th>
+              <th scope="col">포함 내용<br><span class="th-sub">기능, 결제 수단</span></th>
+              <th scope="col">한도<br><span class="th-sub">기준, 상한</span></th>
+              <th scope="col">결제 조건<br><span class="th-sub">추가금, 정산</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 빠뜨린 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Polar</span>
+                <span class="prod-name">스타터</span>
+              </th>
+              <td><span class="price-main">5% + 50센트</span><span class="price-sub">건당 · 월 $0</span><span class="cta-cell"><a class="cta-sm" href="https://polar.sh/pricing" data-tool="polar" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Polar">요금 확인</a></span></td>
+              <td>결제 대행, 세금·부정 결제·지불 거절 처리, 판매 기능 전체, 기본 지원, 100개국 이상</td>
+              <td>월 이용료 없음, 최소 금액 없음, 해외 카드 1.5% 별도</td>
+              <td>결제할 때만 냄, 유료 요금은 월 이용료로 대체</td>
+              <td class="trap-cell">여기서 가장 높은 5% 요율이고 해외 카드는 50센트에 1.5%가 더 붙습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Polar</span>
+                <span class="prod-name">프로</span>
+              </th>
+              <td><span class="price-main">월 $20 + 3.8% + 40센트</span><span class="price-sub">건당</span><span class="cta-cell"><a class="cta-sm" href="https://polar.sh/pricing" data-tool="polar" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Polar">요금 확인</a></span></td>
+              <td>스타터 전체 기능에 새 기능 미리보기와 우선 지원</td>
+              <td>스타터 대비 손익분기 월 매출 약 $1,379, 해외 카드 1.5%</td>
+              <td>월 이용료와 건당 수수료, 요금제를 바꾸면 즉시 적용</td>
+              <td class="trap-cell">손익분기에 건당 40센트는 반영되지 않아 저가 주문이 많으면 더 많은 매출이 필요합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Polar</span>
+                <span class="prod-name">그로스</span>
+              </th>
+              <td><span class="price-main">월 $100 + 3.6% + 35센트</span><span class="price-sub">건당</span><span class="cta-cell"><a class="cta-sm" href="https://polar.sh/pricing" data-tool="polar" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Polar">요금 확인</a></span></td>
+              <td>새 기능 미리보기와 우선 지원</td>
+              <td>스타터 대비 손익분기 월 매출 약 $5,634</td>
+              <td>월 이용료와 건당 수수료</td>
+              <td class="trap-cell">평균 주문 $50이면 월 매출 약 $26,667 이상부터 프로보다 유리합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Polar</span>
+                <span class="prod-name">스케일</span>
+              </th>
+              <td><span class="price-main">월 $400 + 3.4% + 30센트</span><span class="price-sub">건당</span><span class="cta-cell"><a class="cta-sm" href="https://polar.sh/pricing" data-tool="polar" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Polar">요금 확인</a></span></td>
+              <td>새 기능 미리보기, 공유 슬랙 채널, 최우선 지원</td>
+              <td>스타터 대비 손익분기 월 매출 약 $19,048</td>
+              <td>월 이용료와 건당 수수료</td>
+              <td class="trap-cell">월 $400은 매출이 아주 클 때만 이득이고, 단일 로그인은 요금 카드에만 적혀 있습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Polar</span>
+                <span class="prod-name">초기 회원(새 계정 불가)</span>
+              </th>
+              <td><span class="price-main">4% + 40센트 + 0.5%</span><span class="price-sub">구독 수수료</span><span class="cta-cell"><a class="cta-sm" href="https://polar.sh/resources/pricing" data-tool="polar" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Polar">요금 확인</a></span></td>
+              <td>2026-05-27 전에 만든 조직이 계속 쓰는 요율</td>
+              <td>2026-05-27 전 조직 전용, 유료 요금으로 올리면 사라짐</td>
+              <td>초기 회원 유지 중 월 이용료 없음, 유료로 올렸다가 내리면 5% + 50센트</td>
+              <td class="trap-cell">예전에 가입한 고객이 새로 만든 조직도 이 요율을 받지 못합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Polar</span>
+                <span class="prod-name">해외 카드 추가금</span>
+              </th>
+              <td><span class="price-main">+1.5%</span><span class="price-sub">미국 밖 카드</span><span class="cta-cell"><a class="cta-sm" href="https://polar.sh/resources/pricing" data-tool="polar" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Polar">요금 확인</a></span></td>
+              <td>스타터와 유료 요금 모두 적용</td>
+              <td>세금을 포함한 결제 총액에 부과</td>
+              <td>예: $30 상품 + 부가세 25% = $37.50, 해외 카드 수수료 $0.56</td>
+              <td class="trap-cell">상품 가격이 아니라 부가세를 포함한 총액에 1.5%를 매깁니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Polar</span>
+                <span class="prod-name">정산(Stripe 비용 전가)</span>
+              </th>
+              <td><span class="price-main">월 $2 + 0.25% + $0.25</span><span class="price-sub">정산 건당, 환전 0.25~1%</span><span class="cta-cell"><a class="cta-sm" href="https://polar.sh/resources/pricing" data-tool="polar" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Polar">요금 확인</a></span></td>
+              <td>Stripe 정산 수수료를 마진 없이 그대로 전달, 개발자 수동 출금 가능</td>
+              <td>국가 간 환전 0.25%(유럽)~1%(기타 국가)</td>
+              <td>월 정산 $10,000: $2 + $25 + $0.25 = 월 $27.25</td>
+              <td class="trap-cell">Polar 마진은 없지만 Stripe의 월·건당·환전 수수료는 그대로 냅니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Polar</span>
+                <span class="prod-name">분쟁(지불 거절)</span>
+              </th>
+              <td><span class="price-main">$15</span><span class="price-sub">건당, 결과 무관</span><span class="cta-cell"><a class="cta-sm" href="https://polar.sh/resources/pricing" data-tool="polar" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Polar">요금 확인</a></span></td>
+              <td>잔액에서 바로 차감</td>
+              <td>지불 거절률 약 0.7%부터 카드사 감시</td>
+              <td>이겨도 건당 부과</td>
+              <td class="trap-cell">지불 거절률이 높으면 수수료보다 먼저 계정 정지 위험이 생깁니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Dodo Payments</span>
+                <span class="prod-name">기본 — 미국 카드·간편결제</span>
+              </th>
+              <td><span class="price-main">4% + 40센트</span><span class="price-sub">건당 · 월 $0 · 가입비 $0</span><span class="cta-cell"><a class="cta-sm" href="https://dodopayments.com/pricing" data-tool="dodo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Dodo Payments">요금 확인</a></span></td>
+              <td>카드, 애플페이, 구글페이, 디지털 지갑, 해당 국가 세금 처리, 결제·판매·배포 플랫폼</td>
+              <td>해외 카드 1.5%, 페이팔 3%, 후불결제 3%, 구독 0.5%</td>
+              <td>월 고정비 없음, 결제할 때만 냄</td>
+              <td class="trap-cell">미국 구독도 0.5%가 붙고 페이팔 구독은 3% + 0.5%가 붙습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Dodo Payments</span>
+                <span class="prod-name">해외 판매</span>
+              </th>
+              <td><span class="price-main">+1.5%</span><span class="price-sub">미국 밖 카드와 결제 수단</span><span class="cta-cell"><a class="cta-sm" href="https://dodopayments.com/pricing" data-tool="dodo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Dodo Payments">요금 확인</a></span></td>
+              <td>기본 4% + 40센트에 더해짐</td>
+              <td>인도 국내 카드·UPI는 4% + 15센트(해외 1.5% 별도)</td>
+              <td>미국 밖 카드 결제마다 부과</td>
+              <td class="trap-cell">광고하는 4%는 미국 요율이라 대부분의 해외 판매는 5.5% + 40센트입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Dodo Payments</span>
+                <span class="prod-name">페이팔·후불결제</span>
+              </th>
+              <td><span class="price-main">+3%</span><span class="price-sub">페이팔, 클라르나, 애프터페이 결제 시</span><span class="cta-cell"><a class="cta-sm" href="https://dodopayments.com/pricing" data-tool="dodo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Dodo Payments">요금 확인</a></span></td>
+              <td>클라르나, 애프터페이/클리어페이 후불결제와 페이팔 지원</td>
+              <td>기본 4% + 40센트와 해외 추가금 위에 더해짐</td>
+              <td>결제 건당</td>
+              <td class="trap-cell">페이팔 결제는 다른 추가금 전에 이미 7% + 40센트입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Dodo Payments</span>
+                <span class="prod-name">구독·추가 기능·사용량 과금</span>
+              </th>
+              <td><span class="price-main">+0.5%</span><span class="price-sub">건당</span><span class="cta-cell"><a class="cta-sm" href="https://dodopayments.com/pricing" data-tool="dodo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Dodo Payments">요금 확인</a></span></td>
+              <td>정기 결제, 추가 기능, 사용량 과금 포함</td>
+              <td>카드 요율 위에 더해짐</td>
+              <td>결제 건당</td>
+              <td class="trap-cell">Creem과 Polar 기본 요금은 구독 추가금이 없지만 Dodo는 있습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">Dodo Payments</span>
+                <span class="prod-name">미국·유럽 계좌 이체</span>
+              </th>
+              <td><span class="price-main">1.5%</span><span class="price-sub">건당 최대 $15(미국) 또는 €15(유럽)</span><span class="cta-cell"><a class="cta-sm" href="https://dodopayments.com/pricing" data-tool="dodo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Dodo Payments">요금 확인</a></span></td>
+              <td>미국 은행 계좌 결제(미국 달러 일회성)와 유로존 계좌 결제(유로 일회성)</td>
+              <td>카드 요율을 대체하고 해외·구독 추가금 없음, 구독에는 사용 불가</td>
+              <td>결제 건당</td>
+              <td class="trap-cell">계좌 이체는 구독 결제에 쓸 수 없고, 고객이 직접 송금하면 일반 카드 요율이 적용됩니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">Dodo Payments</span>
+                <span class="prod-name">환불·분쟁</span>
+              </th>
+              <td><span class="price-main">$1 / $30</span><span class="price-sub">환불 건당 / 분쟁 건당</span><span class="cta-cell"><a class="cta-sm" href="https://dodopayments.com/pricing" data-tool="dodo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Dodo Payments">요금 확인</a></span></td>
+              <td>비자 자동 해결 $18, 카드사 경보 $27, 분쟁 차단 $15</td>
+              <td>자동 해결은 분쟁 $30을 대체, 차단 수수료는 실제 차단 때만</td>
+              <td>잔액에서 차감</td>
+              <td class="trap-cell">작은 주문을 환불해도 $1은 나가므로 $5 환불에도 수수료가 붙습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">15</span>
+                <span class="prod-brand">Dodo Payments</span>
+                <span class="prod-name">정산</span>
+              </th>
+              <td><span class="price-main">무료</span><span class="price-sub">정산액 $1,000 미만이면 $5</span><span class="cta-cell"><a class="cta-sm" href="https://docs.dodopayments.com/miscellaneous/faq" data-tool="dodo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Dodo Payments">요금 확인</a></span></td>
+              <td>기본 월 2회(1~15일분은 18일, 16일~말일분은 다음 달 4일), 요청 시 주 1회</td>
+              <td>기본 기준액 $100, 최소 $50, 해외 송금 은행 수수료 $25~$35, 미국 달러가 아니면 환전</td>
+              <td>미국 달러로 받지 않으면 환전 수수료 가능</td>
+              <td class="trap-cell">매주 $1,000 미만씩 정산하면 정산마다 $5를 냅니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">16</span>
+                <span class="prod-brand">Dodo Payments</span>
+                <span class="prod-name">통화 자동 표시</span>
+              </th>
+              <td><span class="price-main">판매자 0%</span><span class="price-sub">구매자 가격에 2~4% 추가</span><span class="cta-cell"><a class="cta-sm" href="https://dodopayments.com/pricing" data-tool="dodo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Dodo Payments">요금 확인</a></span></td>
+              <td>80개 이상 구매 통화, $500 미만 4%, $500~$1,500 3%, $1,500 초과 2%</td>
+              <td>수수료 포함 설정을 켜면 판매자가 대신 부담</td>
+              <td>기본은 구매자 부담</td>
+              <td class="trap-cell">판매자 0%인 이유는 구매자가 더 비싼 현지 가격으로 내기 때문입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">17</span>
+                <span class="prod-brand">Creem</span>
+                <span class="prod-name">종량제</span>
+              </th>
+              <td><span class="price-main">3.9% + $0.40</span><span class="price-sub">성공 결제당 · 월 $0 · 가입비 $0</span><span class="cta-cell"><a class="cta-sm" href="https://www.creem.io/pricing" data-tool="creem" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Creem">요금 확인</a></span></td>
+              <td>결제 대행, 50개국 이상 부가세·판매세 자동 처리, 계산서, 카드·애플페이·구글페이, 부정 결제 감지와 지불 거절 보호</td>
+              <td>월 이용료 없음, 해외 카드 수수료 없음</td>
+              <td>모든 판매에 한 요율, 대량 판매는 파트너 요금 별도 견적</td>
+              <td class="trap-cell">고정 $0.40 때문에 소액 판매에 불리합니다. $5 판매면 총 11.9%입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">18</span>
+                <span class="prod-brand">Creem</span>
+                <span class="prod-name">정산</span>
+              </th>
+              <td><span class="price-main">$7 또는 1%</span><span class="price-sub">은행 정산 건당 큰 금액</span><span class="cta-cell"><a class="cta-sm" href="https://docs.creem.io/merchant-of-record/finance/payouts" data-tool="creem" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Creem">요금 확인</a></span></td>
+              <td>매달 1일·15일 정산, 은행 계좌 또는 폴리곤 USDC</td>
+              <td>최소 잔액 $50, 코인 정산 2%, 계좌 통화가 다르면 제휴사 환전 수수료</td>
+              <td>월 매출 $10,000이면 약 월 $100(1%)</td>
+              <td class="trap-cell">1%는 정산마다 붙어서 매달 두 번 정산하면 두 번 모두 $7 또는 1%를 냅니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">19</span>
+                <span class="prod-brand">Creem</span>
+                <span class="prod-name">환불·지불 거절</span>
+              </th>
+              <td><span class="price-main">환불 $0 / 지불 거절 $25</span><span class="price-sub">환불해도 원래 결제 수수료 유지</span><span class="cta-cell"><a class="cta-sm" href="https://docs.creem.io/merchant-of-record/finance/refunds-and-chargebacks" data-tool="creem" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Creem">요금 확인</a></span></td>
+              <td>Creem이 환불과 지불 거절을 처리, 환불 불가 정책이어도 60일 안에는 회사 판단으로 환불 가능</td>
+              <td>지불 거절 금액은 판매자가 전액 부담</td>
+              <td>다음 정산에서 차감</td>
+              <td class="trap-cell">$100 판매를 환불하면 $4.30 결제 수수료는 돌려받지 못합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">20</span>
+                <span class="prod-brand">Creem</span>
+                <span class="prod-name">추가 기능 수수료</span>
+              </th>
+              <td><span class="price-main">+2% / +2% / +5%</span><span class="price-sub">수익 분배 / 제휴 / 장바구니 이탈 복구</span><span class="cta-cell"><a class="cta-sm" href="https://docs.creem.io/merchant-of-record/finance/payouts" data-tool="creem" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Creem">요금 확인</a></span></td>
+              <td>수익 분배, 제휴 판매 플랫폼, 장바구니 이탈 복구</td>
+              <td>수수료 분배 전에 거래 금액에 적용</td>
+              <td>거래 건당 또는 되살린 판매 건당</td>
+              <td class="trap-cell">제휴·분배 수수료는 커미션을 나누기 전 전체 거래 금액에 붙습니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">가격은 2027-01-01 23:20 KST 확인한 세금 전 미국 달러 표시가입니다. “미공개”는 공식 페이지에 가격이 없다는 뜻입니다. Creem 요금 페이지와 문서는 고정 수수료를 $0.40 USD로 적습니다. Polar 요율은 Polar의 자체 예시처럼 부가세를 포함한 총액에 적용됩니다. Dodo Payments 요금 페이지에는 구독 관련 한 줄에 0.7%가 보이지만 공식 문서(llms-full.txt)가 구독 결제 +0.5%로 명시하므로 +0.5%를 씁니다. Stripe 수수료는 Polar가 받는 돈이 아니라 전달하는 제3자 비용입니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 결제 대행은 무엇을 포함하고 결론은 어떻게 되나? — 요금제 상세</h2>
+      <p class="section-lead">Creem, Dodo Payments, Polar를 알파벳 순으로 정리했습니다. 공개 요율, 청구서를 바꾸는 한도, 각 회사에 대한 결론을 담았습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-polar" aria-labelledby="card-card-polar-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">정산 포함 매출 1만 달러 기준 최저</span>
+          </div>
+          <h3 id="card-card-polar-title">Polar — 무료부터 월 $400까지 네 단계</h3>
+          <p class="card-price">스타터 $0 + 5% + 50센트 · 프로 $20 + 3.8% + 40센트 · 그로스 $100 + 3.6% + 35센트 · 스케일 $400 + 3.4% + 30센트</p>
+          <dl class="specs">
+            <dt>결제 수수료</dt><dd>스타터 5% + 50센트, 프로 3.8% + 40센트, 그로스 3.6% + 35센트, 스케일 3.4% + 30센트</dd>
+            <dt>해외 카드</dt><dd>모든 요금제에서 미국 밖 카드 1.5%, 부가세 포함 총액 기준</dd>
+            <dt>구독</dt><dd>스타터·프로·그로스·스케일은 구독 추가금 없음(초기 회원은 0.5%)</dd>
+            <dt>정산</dt><dd>Stripe 비용 그대로: 월 $2 + 0.25% + 정산 건당 $0.25, 환전 0.25%(유럽)~1%(기타)</dd>
+            <dt>분쟁</dt><dd>결과와 상관없이 건당 $15, 잔액에서 차감</dd>
+            <dt>스타터 대비 손익분기</dt><dd>프로 약 월 $1,379, 그로스 약 월 $5,634, 스케일 약 월 $19,048</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 월 매출 약 $1,500 이상인 구독 사업에서 요금제와 Stripe 정산 비용을 모두 더하면 가장 저렴합니다(매출 1만 달러에 월 $552.25). 새 계정은 예전 4% + 40센트 초기 회원 요율을 받지 못하고, 해외 카드 1.5%와 Stripe 정산 수수료 약 $27를 놓치기 쉽습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">polar.sh — 요금제</span>
+                <a class="cta" href="https://polar.sh/pricing" data-tool="polar" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Polar">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">polar.sh — 전체 수수료 안내</span>
+                <a class="cta" href="https://polar.sh/resources/pricing" data-tool="polar" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — polar.sh — 전체 수수료 안내">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-creem" aria-labelledby="card-card-creem-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">요율이 가장 단순 · 해외 카드 추가금 없음</span>
+          </div>
+          <h3 id="card-card-creem-title">Creem — 한 가지 요율, 한 가지 정산 수수료</h3>
+          <p class="card-price">성공 결제당 3.9% + $0.40 · 월 $0 · 가입비 $0</p>
+          <dl class="specs">
+            <dt>결제 수수료</dt><dd>성공 결제당 3.9% + $0.40, 고정 수수료 $0.40 USD</dd>
+            <dt>월 이용료·가입비</dt><dd>월 $0, 가입비 $0, 최소 판매량 없음</dd>
+            <dt>해외 결제</dt><dd>해외 카드 수수료 없음, 50개국 이상 세금·계산서 자동</dd>
+            <dt>정산</dt><dd>매달 1일·15일, $7 또는 정산액 1% 중 큰 금액, USDC 2%, 최소 잔액 $50</dd>
+            <dt>환불·지불 거절</dt><dd>환불 수수료 없음(결제 수수료 유지), 지불 거절 건당 $25</dd>
+            <dt>추가 기능</dt><dd>수익 분배 +2%, 제휴 +2%, 장바구니 이탈 복구 +5%</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 공개 요율이 가장 명확하고 세 곳 중 해외 카드·구독 추가금이 없는 유일한 곳입니다. 다만 정산 수수료(매출이 크면 1%)와 코인 정산 2% 때문에 매출 1만 달러에서는 월 $570으로 Polar 프로에 근소하게 뒤집니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">creem.io — 요금제</span>
+                <a class="cta" href="https://www.creem.io/pricing" data-tool="creem" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Creem">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">docs.creem.io — 정산과 수수료</span>
+                <a class="cta" href="https://docs.creem.io/merchant-of-record/finance/payouts" data-tool="creem" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — docs.creem.io — 정산과 수수료">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-dodo" aria-labelledby="card-card-dodo-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">결제 수단 가장 많음 · $1,000 이상 정산 무료</span>
+          </div>
+          <h3 id="card-card-dodo-title">Dodo Payments — 4% + 40센트에 결제 수단별 추가금</h3>
+          <p class="card-price">기본 4% + 40센트 · 월 $0 · 가입비 $0</p>
+          <dl class="specs">
+            <dt>결제 수수료</dt><dd>미국 카드·간편결제 4% + 40센트, 인도 국내 4% + 15센트, 기업 요금 별도</dd>
+            <dt>추가금</dt><dd>해외 1.5%, 페이팔 3%, 후불결제 3%, 구독·추가 기능·사용량 0.5%</dd>
+            <dt>계좌 이체</dt><dd>미국 1.5% 최대 $15, 유럽 1.5% 최대 €15, 카드 요율 대체, 일회성만</dd>
+            <dt>정산</dt><dd>$1,000 이상 무료, 미만 $5, 기준액 $100(최소 $50), 기본 월 2회, 해외 송금 $25~$35</dd>
+            <dt>환불·분쟁</dt><dd>환불 $1, 분쟁 $30, 비자 자동 해결 $18, 카드사 경보 $27, 차단 $15</dd>
+            <dt>통화 자동 표시</dt><dd>기본 판매자 0%, 구매자 $500 미만 4%, $1,500까지 3%, 초과 2%</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 월 이용료가 없고 카드·간편결제·페이팔·후불결제·계좌 이체까지 폭넓게 받습니다. 미국 일회성 결제만 있으면 매출 1만 달러에 월 $480이지만, 해외 카드와 구독이 섞이면 월 $575로 세 곳 중 세 번째입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">dodopayments.com — 요금제</span>
+                <a class="cta" href="https://dodopayments.com/pricing" data-tool="dodo" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Dodo Payments">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">docs.dodopayments.com — 자주 묻는 질문</span>
+                <a class="cta" href="https://docs.dodopayments.com/miscellaneous/faq" data-tool="dodo" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — docs.dodopayments.com — 자주 묻는 질문">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 세 회사가 공개하지 않은 수수료는 무엇인가? — 미공개 항목</h2>
+      <p class="section-lead">문서에 언급은 있지만 숫자가 없거나 은행·카드사가 정하는 비용이 있습니다. 추측하지 않고 그대로 적었습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>Polar — 1%를 넘는 환전 수수료</strong> — 유럽 0.25%부터 기타 국가 1%까지라고만 적고 국가별 표는 없습니다.</li>
+              <li><strong>Polar — 기업 요금</strong> — 문의 견적이며 공개 요율이 없습니다.</li>
+              <li><strong>Dodo Payments — 기업 요금</strong> — 문의 견적이며 공개 요율이 없습니다.</li>
+              <li><strong>Dodo Payments — 미국 달러 외 정산 환전</strong> — 요금 페이지에 “환전 수수료가 붙을 수 있다”고만 적고 요율은 없습니다.</li>
+              <li><strong>Creem — 정산 통화 환전</strong> — 계좌 통화가 다르면 제휴사 수수료가 붙는다고만 적고 요율은 없습니다.</li>
+              <li><strong>Creem — 파트너 요금</strong> — 문의 견적이며 공개 요율이 없습니다.</li>
+              <li><strong>Creem — 환불 재량 기준</strong> — 구매 후 60일 안에는 회사 판단으로 환불할 수 있다고만 적고 기준은 없습니다.</li>
+          </ul>
+          <p>공개되지 않은 비용은 추측하지 않고 “미공개”로 적었습니다. 선택에 중요하면 견적을 요청하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 3년 총비용은 어떻게 계산했나? — 확인 범위</h2>
+      <p class="section-lead">세 회사에 같은 가정을 적용하고 2027-01-01 23:20 KST 공개 요율만 사용했습니다. 실제 결제, 환불, 정산을 시험하지는 않았습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">세 회사에 같은 가정을 적용하고 2027-01-01 23:20 KST 공개 요율만 사용했습니다. 실제 결제, 환불, 정산을 시험하지는 않았습니다.</p>
+        <ul class="tldr-points">
+          <li><strong>가정:</strong> 매달 매출 $10,000, $50 주문 200건, 해외 카드 30%, 모든 매출이 구독 결제, 미국 은행 계좌로 매달 한 번 미국 달러 정산, 환불·지불 거절·페이팔·후불결제 없음.</li>
+          <li><strong>Polar:</strong> 프로 월 $20 + 3.8%($380) + 40센트 × 200($80) + 해외 $3,000의 1.5%($45) + Stripe 정산 $2 + $10,000의 0.25%($25) + $0.25 = 월 $552.25, 36개월 $19,881.00.</li>
+          <li><strong>Creem:</strong> 3.9%($390) + $0.40 × 200($80) + 정산 1%($100) = 월 $570, 36개월 $20,520.00. $7 또는 1% 중 큰 금액을 받으므로 $10,000에는 1%가 적용됩니다.</li>
+          <li><strong>Dodo Payments:</strong> 4%($400) + 40센트 × 200($80) + 해외 1.5%($45) + 구독 0.5%($50) + 정산 $0($1,000 이상) = 월 $575, 36개월 $20,700.00.</li>
+          <li><strong>총비용에서 뺀 것:</strong> 가격에 별도로 붙는 판매세, 지불 거절, 환불, 판매자 은행 계좌 환전, 페이팔·후불결제 주문, 한 달 한 번을 넘는 Stripe 정산 수수료.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 결제 대행을 고르기 전에 무엇을 확인해야 하나? — 체크리스트</h2>
+      <p class="section-lead">카드 비중부터 정산 방식까지 여덟 가지를 순서대로 확인하세요.</p>
+      <ol class="steps">
+          <li>실제 평균 주문 금액을 계산하세요. 고정 40센트는 $100 판매에서 0.4%지만 $5 판매에서는 8%입니다.</li>
+          <li>해외 카드 비중을 추정하세요. Polar와 Dodo는 1.5%를 더하고 Creem은 요금 페이지에 따로 적지 않습니다.</li>
+          <li>구독 결제 여부를 확인하세요. Dodo는 0.5%, Polar 유료 요금과 Creem은 0%입니다.</li>
+          <li>페이팔이나 후불결제를 받는지 확인하세요. Dodo는 각각 3%를 더합니다.</li>
+          <li>정산 횟수와 금액을 계산하세요. Creem은 정산마다 $7 또는 1%, Dodo는 $1,000 미만 $5, Polar는 Stripe의 월 $2 + 0.25% + 건당 $0.25를 넘깁니다.</li>
+          <li>월 이용료를 더하세요. Polar 프로 $20, 그로스 $100, 스케일 $400이며 공개 손익분기는 월 매출 $1,379 / $5,634 / $19,048입니다.</li>
+          <li>환불과 분쟁 예산을 잡으세요. Polar 분쟁 $15, Dodo 환불 $1·분쟁 $30, Creem 지불 거절 $25(환불 시 원래 결제 수수료 유지)입니다.</li>
+          <li>정산 통화와 국가를 확인하세요. Dodo와 Creem은 정산 환전 수수료율을 모두 공개하지 않으므로 바꾸기 전에 지원팀에 서면 견적을 요청하세요.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Polar·Dodo Payments·Creem 수수료에 대해 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>매달 1만 달러를 버는 소프트웨어 회사에 가장 싼 결제 대행은 어디인가?</span></h3>
+          <p>주문 200건(건당 $50), 해외 카드 30%, 구독 결제 가정에서 Polar 프로가 Stripe 정산 수수료를 포함해 월 $552.25(3년 $19,881), Creem이 월 $570(3년 $20,520), Dodo Payments가 월 $575(3년 $20,700)입니다. 해외 카드나 구독이 없으면 순위가 바뀝니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Polar는 정말 5% + 50센트를 받나?</span></h3>
+          <p>Polar 스타터는 월 이용료 없이 건당 5% + 50센트입니다. 프로 월 $20은 3.8% + 40센트, 그로스 월 $100은 3.6% + 35센트, 스케일 월 $400은 3.4% + 30센트로 낮아집니다. 모든 요금제에 미국 밖 카드 1.5%가 붙습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Polar 초기 회원 요율은 무엇인가?</span></h3>
+          <p>2026-05-27 전에 만든 조직이 4% + 40센트와 구독 0.5%를 계속 받는 요율입니다. 2026-05-27 이후에 만든 새 조직은 스타터 5% + 50센트로 시작하고, 초기 회원 조직도 유료 요금으로 올리면 예전 요율을 영영 잃습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Dodo Payments는 해외 카드에 추가금을 받나?</span></h3>
+          <p>네. 기본 4% + 40센트는 미국 카드와 간편결제 요율이고, 미국 밖 카드와 현지 결제 수단은 1.5%가 더해집니다. 페이팔과 후불결제는 각각 3%, 구독은 0.5%가 더해집니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Dodo Payments 정산 수수료는 얼마인가?</span></h3>
+          <p>$1,000 이상 정산은 무료입니다. $1,000 미만은 $5가 붙고, 기본 정산 기준액은 $100이며 최소 $50까지만 낮출 수 있습니다. 미국 달러 해외 송금 정산에는 은행 수수료 $25~$35가 보통 더해집니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Creem 정산 수수료는 얼마인가?</span></h3>
+          <p>은행 정산은 정산액의 1% 또는 $7 중 큰 금액이고, 최소 잔액 $50, 정산일은 매달 1일과 15일입니다. 폴리곤 USDC 정산은 정산액의 2%입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Creem은 해외 카드 수수료를 받나?</span></h3>
+          <p>Creem 요금 페이지에는 해외 카드 수수료가 없다고 적혀 있고, 성공 결제마다 3.9% + $0.40 한 가지 요율을 받습니다. 다른 통화 계좌로 정산할 때의 환전 수수료는 은행 제휴사가 정하며 요율은 공개하지 않습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>환불과 지불 거절 비용은 각각 얼마인가?</span></h3>
+          <p>Polar는 결과와 상관없이 분쟁 건당 $15입니다. Dodo Payments는 환불 $1, 분쟁 $30(비자 자동 해결 $18, 카드사 경보 $27, 차단 $15)입니다. Creem은 지불 거절 $25이고 환불 수수료는 없지만 원래 3.9% + $0.40 결제 수수료는 돌려주지 않습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>월 매출 $1,000일 때 가장 싼 곳은?</span></h3>
+          <p>매출 $1,000(주문 20건, 해외 카드 30%, 구독)에서 Dodo Payments는 월 약 $57.50, Creem은 정산 수수료 $10를 포함해 월 약 $57입니다. Polar 스타터는 결제·해외 수수료 $64.50에 Stripe 정산 약 $4.75가 붙어 월 $69.25입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Dodo 통화 자동 표시는 무료인가?</span></h3>
+          <p>기본적으로 판매자에게 무료인데, 구매자가 $500 미만 4%, $500~$1,500 3%, $1,500 초과 2%를 더 내기 때문입니다. 수수료 포함 설정을 켜면 판매자가 그 비용을 대신 부담하고 구매자는 바뀌지 않은 현지 가격을 봅니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-01 23:20 KST에 읽은 공식 요금 페이지와 정산 문서입니다. 제휴 링크는 없습니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Polar — 요금제</span></h3>
+          <p>https://polar.sh/pricing — 스타터 5% + 50센트, 프로 월 $20 3.8% + 40센트, 그로스 월 $100 3.6% + 35센트, 스케일 월 $400 3.4% + 30센트, 2027-01-01 23:20 KST 확인.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Polar — 수수료 안내(resources/pricing)</span></h3>
+          <p>https://polar.sh/resources/pricing — 초기 회원 4% + 40센트 + 0.5%, 손익분기, 해외 카드 1.5%, Stripe 정산 수수료, 분쟁 $15.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Dodo Payments — 요금제</span></h3>
+          <p>https://dodopayments.com/pricing — 기본 4% + 40센트, 결제 수단별 추가금, 환불 $1, 분쟁 $30, $1,000 미만 정산 $5, 통화 자동 표시.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Dodo Payments — 공식 문서 자주 묻는 질문</span></h3>
+          <p>https://docs.dodopayments.com/miscellaneous/faq — 정산 일정, 기본 기준액 $100, 최소 $50, 해외 송금 은행 수수료 $25~$35.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Dodo Payments — 요금 요약 문서</span></h3>
+          <p>https://dodopayments.com/llms-full.txt — 구독 +0.5%, 통화 자동 표시 2~4% 구간, 환불·분쟁 수수료.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Creem — 요금제</span></h3>
+          <p>https://www.creem.io/pricing — 3.9% + $0.40, 월 $0, 가입비 $0, 50개국 이상 세금, 해외 카드 수수료 없음.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>Creem — 정산 문서</span></h3>
+          <p>https://docs.creem.io/merchant-of-record/finance/payouts — 정산 수수료 $7 또는 1%, USDC 2%, 최소 잔액 $50, 매달 1일·15일, 수익 분배·제휴 2%, 장바구니 이탈 복구 5%.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">8.</span><span>Creem — 환불·지불 거절 문서</span></h3>
+          <p>https://docs.creem.io/merchant-of-record/finance/refunds-and-chargebacks — 환불 수수료 없음(결제 수수료 유지), 지불 거절 $25, 60일 재량 환불.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격과 조건은 2027-01-01 23:20 KST(14:20 UTC)에 세금 전 미국 달러로 확인했으며 바뀔 수 있습니다. 이 페이지는 독립 조사 자료이고 Polar, Dodo Payments, Creem과 제휴 관계가 없으며 제휴·협찬 링크가 없습니다. 3년 총비용은 명시한 가정 아래 직접 계산한 값입니다. 어느 회사에서도 실제 결제, 환불, 정산을 진행해 보지 않았습니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

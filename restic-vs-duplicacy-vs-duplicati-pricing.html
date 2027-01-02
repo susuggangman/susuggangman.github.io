@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>restic vs Duplicacy vs Duplicati 2027: 무료 오픈소스와 유료 라이선스, 클라우드 저장소까지 3년 총비용 비교</title>
+  <meta name="description" content="2027-01-02 01:05 KST 확인, 세금 전 미국 달러. restic은 무료 오픈소스(BSD-2-Clause, 버전 0.20.0)이고 유료 등급이 없어 저장소 값만 냅니다. 백블레이즈 B2에서 1TB를 TB당 월 6.95달러에 쓰면 3년 250.20달러입니다. Duplicacy 명령줄 도구는 개인용이 무료이고, 업무 백업용 명령줄 라이선스는 컴퓨터당 연 50달러, 개인용 그래픽 화면 라이선스는 첫 컴퓨터 첫해 20달러 이후 연 5달러, 업무용 그래픽 화면 라이선스는 컴퓨터당 연 50달러입니다. Duplicati는 무료 오픈소스(MIT 핵심, 버전 2.4.1.2)이고 선택형 관리 화면은 무료(컴퓨터 2대 감시, 최근 백업 200개), Pro는 연 결제 기준 컴퓨터당 월 2달러(월 결제 2.50달러)에 컴퓨터당 100GB 저장소 포함, Enterprise는 최소 10대 조건에 컴퓨터당 월 3달러부터입니다. 컴퓨터 1대·1TB·3년 기준으로 restic 250.20달러, Duplicacy 개인용 명령줄 250.20달러, Duplicati 무료 250.20달러, Duplicati Pro 내장 저장소 266.40달러, Duplicacy 개인용 그래픽 화면 280.20달러, Duplicati Pro와 B2 322.20달러, Duplicacy 업무용 400.20달러입니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/restic-vs-duplicacy-vs-duplicati-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/restic-vs-duplicacy-vs-duplicati-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/restic-vs-duplicacy-vs-duplicati-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/restic-vs-duplicacy-vs-duplicati-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/restic-vs-duplicacy-vs-duplicati-pricing.html">
+  <meta property="og:title" content="restic vs Duplicacy vs Duplicati 2027: 무료 오픈소스와 유료 라이선스, 클라우드 저장소까지 3년 총비용 비교">
+  <meta property="og:description" content="restic: 무료 BSD-2-Clause v0.20.0, 유료 없음, 저장소 별도 · Duplicacy: 명령줄 개인 무료 · 업무용 컴퓨터당 연 50달러 · 그래픽 개인 첫해 20달러 이후 연 5달러 · 그래픽 업무용 연 50달러 · Duplicati: 무료 MIT v2.4.1.2 · 관리 화면 Pro 연 월 2달러(월 2.50달러), 컴퓨터당 100GB 포함 · 추가 저장소 100GB당 월 0.60달러 · Enterprise 월 3달러부터(최소 10대) · 백블레이즈 B2 TB당 월 6.95달러 · 3년 1TB: restic 250.20 = Duplicacy 명령줄 개인 = Duplicati 무료 · Duplicati Pro+저장소 266.40 · Duplicacy 그래픽 개인 280.20 · Duplicacy 업무용 400.20달러">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/restic-vs-duplicacy-vs-duplicati-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="restic·Duplicacy·Duplicati 백업 가격과 라이선스, 3년 클라우드 저장소 비용 비교, 2027-01-02 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="restic vs Duplicacy vs Duplicati 2027: 무료 오픈소스와 유료 라이선스, 클라우드 저장소까지 3년 총비용 비교">
+  <meta name="twitter:description" content="restic: 무료 BSD-2-Clause v0.20.0, 유료 없음, 저장소 별도 · Duplicacy: 명령줄 개인 무료 · 업무용 컴퓨터당 연 50달러 · 그래픽 개인 첫해 20달러 이후 연 5달러 · 그래픽 업무용 연 50달러 · Duplicati: 무료 MIT v2.4.1.2 · 관리 화면 Pro 연 월 2달러(월 2.50달러), 컴퓨터당 100GB 포함 · 추가 저장소 100GB당 월 0.60달러 · Enterprise 월 3달러부터(최소 10대) · 백블레이즈 B2 TB당 월 6.95달러 · 3년 1TB: restic 250.20 = Duplicacy 명령줄 개인 = Duplicati 무료 · Duplicati Pro+저장소 266.40 · Duplicacy 그래픽 개인 280.20 · Duplicacy 업무용 400.20달러">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/restic-vs-duplicacy-vs-duplicati-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "restic vs Duplicacy vs Duplicati 2027: 무료 오픈소스와 유료 라이선스, 클라우드 저장소까지 3년 총비용 비교",
+  "url": "https://a2alabs.dev/restic-vs-duplicacy-vs-duplicati-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2027-01-02 01:05 KST 확인, 세금 전 미국 달러. restic은 무료 오픈소스(BSD-2-Clause, 버전 0.20.0)이고 유료 등급이 없어 저장소 값만 냅니다. 백블레이즈 B2에서 1TB를 TB당 월 6.95달러에 쓰면 3년 250.20달러입니다. Duplicacy 명령줄 도구는 개인용이 무료이고, 업무 백업용 명령줄 라이선스는 컴퓨터당 연 50달러, 개인용 그래픽 화면 라이선스는 첫 컴퓨터 첫해 20달러 이후 연 5달러, 업무용 그래픽 화면 라이선스는 컴퓨터당 연 50달러입니다. Duplicati는 무료 오픈소스(MIT 핵심, 버전 2.4.1.2)이고 선택형 관리 화면은 무료(컴퓨터 2대 감시, 최근 백업 200개), Pro는 연 결제 기준 컴퓨터당 월 2달러(월 결제 2.50달러)에 컴퓨터당 100GB 저장소 포함, Enterprise는 최소 10대 조건에 컴퓨터당 월 3달러부터입니다. 컴퓨터 1대·1TB·3년 기준으로 restic 250.20달러, Duplicacy 개인용 명령줄 250.20달러, Duplicati 무료 250.20달러, Duplicati Pro 내장 저장소 266.40달러, Duplicacy 개인용 그래픽 화면 280.20달러, Duplicati Pro와 B2 322.20달러, Duplicacy 업무용 400.20달러입니다.",
+  "numberOfItems": 15,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "restic restic 0.20.0(오픈소스) — $0 BSD-2-Clause, 영구 무료",
+      "description": "리눅스·BSD·맥·윈도우용 단일 실행 파일, 자체 서버와 온라인 서비스 포함 다양한 저장소, 중복 제거, 신중한 암호화, 백업 검증과 복원, 커뮤니티 포럼과 문서",
+      "url": "https://restic.net/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "restic restic + 백블레이즈 B2(1TB) — $6.95 TB당 월 · 3년 $250.20",
+      "description": "B2 클라우드 저장소 1TB, S3 호환, 평균 저장량의 3배까지 전송 무료, 트랜잭션 무료, 최소 파일 크기·보관 기간 없음",
+      "url": "https://www.backblaze.com/cloud-storage/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "restic restic + Wasabi(1TB) — $7.99 TB당 월 · 3년 $287.64",
+      "description": "Wasabi 상시 보관 저장소 1TB, 전송·API 요청 무료, 기본 지원",
+      "url": "https://wasabi.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Duplicacy 명령줄 개인용 — $0 개인 사용자 무료",
+      "description": "잠금 없는 중복 제거, 내 컴퓨터 암호화, 다양한 클라우드 저장소를 쓰는 명령줄 엔진. 복원·검사·복사·정리는 누구나 무료, 그래픽 라이선스가 있는 컴퓨터의 명령줄 백업도 무료",
+      "url": "https://duplicacy.com/buy.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Duplicacy 명령줄 업무용 라이선스 — $50 컴퓨터당 연 · 3년 $150",
+      "description": "컴퓨터 한 대에서 명령줄로 어떤 파일이든 백업, 구독 기간 중 최신 버전과 업그레이드 무료, 비공개 티켓 지원",
+      "url": "https://duplicacy.com/buy.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Duplicacy 그래픽 개인용 라이선스 — $20 첫 컴퓨터 첫해, 이후 연 $5 · 3년 $30",
+      "description": "웹 기반 그래픽 화면의 백업·복사·검사·정리 작업, 대시보드 차트, 잠금 없는 중복 제거, 공개 포럼 지원. 추가 컴퓨터 첫해 10달러, 이후 연 2달러",
+      "url": "https://duplicacy.com/buy.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Duplicacy 그래픽 업무용 라이선스 — $50 컴퓨터당 연 · 3년 $150",
+      "description": "용도 제한 없는 업무용 그래픽 라이선스: 어떤 컴퓨터의 어떤 파일이든, 비공개 티켓 지원, 구독 기간 중 최신 버전과 업그레이드",
+      "url": "https://duplicacy.com/buy.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Duplicacy 개인용 그래픽 + B2(1TB, 3년) — $280.20 3년: 라이선스 $20+$5+$5 + 저장소 $250.20",
+      "description": "집 컴퓨터 한 대, 개인 파일, 백블레이즈 B2 1TB를 3년",
+      "url": "https://www.backblaze.com/cloud-storage/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Duplicati Duplicati 무료(오픈소스) — $0 소프트웨어 무료, 관리 화면 무료 $0",
+      "description": "윈도우·맥·리눅스용 무료 오픈소스 백업, 내 컴퓨터 암호화, 다양한 저장소. 무료 관리 화면은 인사이트 대시보드, 컴퓨터 2대 감시, 최근 백업 200개 보기",
+      "url": "https://www.duplicati.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Duplicati Duplicati Pro — $2 컴퓨터당 월, 연 결제(월 결제 $2.50)",
+      "description": "무료 기능에 누락 백업 경고, 인공지능 백업 분석, 원격 관리, 3년 모니터링 보관, 컴퓨터당 100GB 저장소 포함, 우선 지원 추가",
+      "url": "https://www.duplicati.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Duplicati Duplicati Pro + 내장 저장소(1TB) — $88.80 연간(3년 $266.40)",
+      "description": "컴퓨터 1대 Pro 관리 화면(연 24달러) + 100GB 포함 + 900GB를 100GB당 월 0.60달러(9 × 0.60 = 월 5.40달러 = 연 64.80달러)로 추가",
+      "url": "https://www.duplicati.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Duplicati Duplicati Enterprise — $3 컴퓨터당 월부터, 최소 10대·연 계약",
+      "description": "Pro 기능에 여러 독립 조직, 구성 지원, 다중 인증 단일 로그인, 에이전트 기반 배포, PSA·RMM 연동, 관리 화면 자격 증명 관리 추가",
+      "url": "https://www.duplicati.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Duplicati Duplicati 마이크로소프트 365·구글 워크스페이스 — $0.50 사용자·사이트·그룹당 월, 연 결제",
+      "description": "마이크로소프트 365 또는 구글 워크스페이스(사서함, 원드라이브, 셰어포인트, 팀스 / 지메일, 드라이브, 연락처, 캘린더)를 자체 컴퓨터에서 백업, 백업 위치 직접 선택, 로컬 또는 테넌트로 복원",
+      "url": "https://www.duplicati.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Backblaze B2 Cloud Storage — $6.95 TB당 월",
+      "description": "S3 호환 상시 보관 객체 저장소, 평균 저장량의 3배까지 전송 무료, 트랜잭션 무료, 최소 파일 크기·보관 기간 없음, 용량·기간 약정 할인",
+      "url": "https://www.backblaze.com/cloud-storage/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "Wasabi Hot Cloud Storage — $7.99 TB당 월",
+      "description": "전송·API 요청 요금 없음, GB당 일 단위 결제, 기본 지원",
+      "url": "https://wasabi.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/restic-vs-duplicacy-vs-duplicati-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1TB를 3년 백업할 때 가장 싼 암호화 백업 도구는?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "restic, 개인용 Duplicacy 명령줄, 무료 Duplicati가 백블레이즈 B2 1TB 기준으로 3년 250.20달러로 같습니다. 세 도구 모두 개인용 라이선스가 0달러이고 250.20달러 전부가 저장소 값이기 때문입니다. 내장 저장소를 쓰는 Duplicati Pro가 266.40달러, Duplicacy 개인용 그래픽 화면이 280.20달러, B2 위의 Duplicati Pro가 322.20달러, Duplicacy 업무용 라이선스가 400.20달러입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "restic은 정말 무료인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. restic은 BSD-2-Clause 라이선스로 2026-11-19 기준 버전 0.20.0이고, 공식 사이트는 “완전히 무료로 쓸 수 있고 완전한 오픈소스”라고 적습니다. 유료 등급과 자체 클라우드가 없어 백블레이즈 B2(TB당 월 6.95달러) 같은 저장소 사업자에만 값을 냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Duplicacy 유료 라이선스는 언제 필요한가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "명령줄로 업무 파일을 백업하려면 컴퓨터당 연 50달러 명령줄 라이선스가, 그래픽 화면으로 업무 파일을 다루려면 컴퓨터당 연 50달러 업무용 그래픽 라이선스가 필요합니다. 명령줄로 기존 백업을 복원·검사·복사·정리하는 것은 누구나 어떤 컴퓨터에서든 무료이고, 그래픽 라이선스가 이미 설치된 컴퓨터의 명령줄 백업도 무료입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "20달러 Duplicacy 개인용 그래픽 라이선스로 업무에도 쓸 수 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 개인용 그래픽 라이선스는 “집 컴퓨터 한 대에만 설치할 수 있고 고용이나 영리 활동과 무관한 개인 파일·문서 백업에만” 쓸 수 있습니다. 학생과 학교·대학 교직원은 개인용 그래픽 라이선스로 어떤 파일이든 백업할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Duplicati Pro는 무료 버전에 무엇을 더하나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pro는 연 결제 기준 컴퓨터당 월 2달러(월 2.50달러)로 누락 백업 경고, 인공지능 백업 분석, 원격 관리, 3년 모니터링 보관, 컴퓨터당 100GB 저장소, 우선 지원을 최대 100대까지 더합니다. 무료 관리 화면은 컴퓨터 2대 감시와 최근 백업 200개이고 백업 소프트웨어 자체는 무료입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Duplicati 자체 저장소는 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Duplicati Pro에는 컴퓨터당 100GB가 포함되고 추가 저장소는 100GB당 월 0.60달러(연 결제)입니다. 1TB면 900GB를 월 5.40달러(연 64.80달러)에 더하고 Pro 연 24달러를 합쳐 연 88.80달러, 3년 266.40달러입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "백블레이즈 B2 1TB는 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TB당 월 6.95달러라 1TB는 연 83.40달러, 3년 250.20달러입니다. B2는 평균 저장량의 3배까지 전송 무료, 트랜잭션 무료, 최소 파일 크기·보관 기간 없음입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "백업용으로 Wasabi가 백블레이즈 B2보다 싼가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "제목 가격은 아닙니다. Wasabi는 TB당 월 7.99달러(3년 287.64달러)로 B2의 6.95달러(250.20달러)보다 비쌉니다. Wasabi는 전송·API 요금이 없지만 90일 최소 보관 기간과 1TB 활성 저장소 기준 최소 월 청구가 있어 일찍 지우거나 복원해도 90일 값을 냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Duplicati Enterprise는 무엇을 위한 것인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enterprise는 컴퓨터당 월 3달러부터, 최소 10대와 연 계약으로 여러 독립 조직, 구성 지원, 다중 인증 단일 로그인, 에이전트 기반 배포, PSA·RMM 연동, 관리 화면 자격 증명 관리를 더합니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "restic vs Duplicacy vs Duplicati 가격 비교",
+      "item": "https://a2alabs.dev/restic-vs-duplicacy-vs-duplicati-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "restic vs Duplicacy vs Duplicati 2027: 무료 오픈소스와 유료 라이선스, 클라우드 저장소까지 3년 총비용 비교",
+  "description": "2027-01-02 01:05 KST 확인, 세금 전 미국 달러. restic은 무료 오픈소스(BSD-2-Clause, 버전 0.20.0)이고 유료 등급이 없어 저장소 값만 냅니다. 백블레이즈 B2에서 1TB를 TB당 월 6.95달러에 쓰면 3년 250.20달러입니다. Duplicacy 명령줄 도구는 개인용이 무료이고, 업무 백업용 명령줄 라이선스는 컴퓨터당 연 50달러, 개인용 그래픽 화면 라이선스는 첫 컴퓨터 첫해 20달러 이후 연 5달러, 업무용 그래픽 화면 라이선스는 컴퓨터당 연 50달러입니다. Duplicati는 무료 오픈소스(MIT 핵심, 버전 2.4.1.2)이고 선택형 관리 화면은 무료(컴퓨터 2대 감시, 최근 백업 200개), Pro는 연 결제 기준 컴퓨터당 월 2달러(월 결제 2.50달러)에 컴퓨터당 100GB 저장소 포함, Enterprise는 최소 10대 조건에 컴퓨터당 월 3달러부터입니다. 컴퓨터 1대·1TB·3년 기준으로 restic 250.20달러, Duplicacy 개인용 명령줄 250.20달러, Duplicati 무료 250.20달러, Duplicati Pro 내장 저장소 266.40달러, Duplicacy 개인용 그래픽 화면 280.20달러, Duplicati Pro와 B2 322.20달러, Duplicacy 업무용 400.20달러입니다.",
+  "url": "https://a2alabs.dev/restic-vs-duplicacy-vs-duplicati-pricing.html",
+  "image": "https://a2alabs.dev/en/og/restic-vs-duplicacy-vs-duplicati-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">restic vs Duplicacy vs Duplicati 가격 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2027-01-02 01:05 KST 확인 · 미국 달러</li>
+      <li>암호화 백업 도구 · 라이선스, 관리 화면, 클라우드 저장소</li>
+      <li>restic · Duplicacy · Duplicati</li>
+    </ul>
+    <h1>
+      restic vs Duplicacy vs Duplicati 2027: 무료 오픈소스와 유료 라이선스, 클라우드 저장소까지 3년 총비용 비교
+      <span class="h1-sub">라이선스와 클라우드 저장소를 함께 세면 3년 동안 어느 암호화 백업 도구가 가장 쌀까?</span>
+    </h1>
+    <div class="lede">
+      <p>백업 소프트웨어는 싸고, 그 데이터를 담는 저장소가 청구서입니다. 여기 세 도구는 모두 내 컴퓨터에서 암호화한 뒤 직접 고른 저장소에 씁니다. 그래서 실제 비교는 라이선스 값에 3년치 클라우드 저장소 값을 더하는 일입니다. 2027-01-02 01:05 KST에 <strong>restic</strong>, <strong>Duplicacy</strong>, <strong>Duplicati</strong> 공식 페이지와 백블레이즈 B2·Wasabi 저장소 요금을 읽었습니다.</p>
+      <p><strong>restic</strong>은 BSD-2-Clause 오픈소스(버전 0.20.0, 2026-11-19 출시)로 완전히 무료이고 유료 등급이나 자체 클라우드가 없어 저장소를 직접 준비합니다. <strong>Duplicacy</strong>의 명령줄 도구는 개인용으로 무료이지만 업무용 명령줄 라이선스는 <strong>컴퓨터당 연 50달러</strong>입니다. 그래픽 화면은 개인용 라이선스가 <strong>첫 컴퓨터 첫해 20달러, 이후 연 5달러</strong>(추가 컴퓨터 첫해 10달러, 이후 연 2달러)이고 집 컴퓨터 한 대에서 개인 파일만 쓸 수 있으며, 업무용 라이선스는 <strong>컴퓨터당 연 50달러</strong>입니다. <strong>Duplicati</strong> 소프트웨어는 무료 오픈소스(MIT 핵심, 버전 2.4.1.2, 2026-11-30)이고 선택형 관리 화면은 무료(컴퓨터 2대 감시), <strong>Pro가 연 결제 기준 컴퓨터당 월 2달러(월 결제 2.50달러)</strong>에 컴퓨터당 100GB 저장소를 포함하며, Enterprise는 최소 10대 조건에 컴퓨터당 월 3달러부터입니다.</p>
+      <p>백블레이즈 B2에 1TB를 TB당 월 6.95달러(3년 250.20달러)로 두면 <strong>restic, 개인용 Duplicacy 명령줄, 무료 Duplicati가 모두 250.20달러</strong>입니다. Duplicacy 개인용 그래픽 화면 라이선스는 3년 30달러를 더해 280.20달러, Duplicati Pro는 B2 위에 쓰면 72달러를 더해 322.20달러이고 자체 저장소를 쓰면 총 266.40달러, Duplicacy 업무용 라이선스는 150달러를 더해 400.20달러입니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-02T01:05+09:00">2027-01-02 01:05 KST</time> (16:05 UTC)</li>
+      <li><strong>기준</strong>암호화 백업 도구 · 라이선스, 관리 화면, 클라우드 저장소 · 세금 전 미국 달러</li>
+      <li><strong>통화</strong>세금 전 미국 달러</li>
+      <li><strong>플랜</strong>restic 0.20.0(무료) · Duplicacy 명령줄·그래픽 개인용/업무용 · Duplicati 무료/Pro/Enterprise</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-02 01:05 KST · USD · 암호화 백업 도구 · 라이선스, 관리 화면, 클라우드 저장소 · official pages · Prices may change</p>
+        <p>이 페이지에는 제휴·협찬 링크가 없습니다. 모든 링크는 각 프로젝트나 사업자 공식 페이지로 바로 연결되고 수수료를 받지 않습니다. 백업 속도, 중복 제거 효율, 복원 안정성은 시험하지 않았습니다. 가격과 라이선스 조건, 저장소 요율은 2027-01-02 01:05 KST 공식 페이지에 표시된 세금 전 미국 달러 값입니다. Duplicacy 개인용 그래픽 화면 라이선스는 집 컴퓨터 한 대와 개인 파일로 제한되며 업무용은 컴퓨터당 연 50달러 라이선스가 필요합니다. Duplicati 무료 관리 화면 등급은 백업 소프트웨어 자체를 제한하지 않습니다. 3년 총액은 컴퓨터 1대, 백블레이즈 B2에 1TB 저장을 가정해 직접 계산한 세금 전 값입니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 라이선스와 저장소를 함께 세면 3년 동안 어느 백업 도구가 가장 쌀까? — 한눈에 보기</h2>
+      <p class="section-lead"><strong>restic, 개인용 Duplicacy 명령줄, 무료 Duplicati는 3년 250.20달러로 같습니다.</strong> 세 도구 모두 개인용 라이선스가 0달러이고 250.20달러는 전부 백블레이즈 B2 저장소 값이기 때문입니다. <strong>자체 저장소를 포함한 Duplicati Pro는 266.40달러</strong>로, 연 24달러에 컴퓨터당 포함된 100GB를 넘는 900GB 값 월 5.40달러를 더한 금액이라 B2보다 조금 싸고 누락 경고·원격 관리·우선 지원이 붙습니다. <strong>Duplicacy 개인용 그래픽 화면 라이선스는 3년 30달러를 더해 280.20달러</strong>이고, <strong>Duplicacy 업무용 라이선스는 명령줄이든 그래픽이든 150달러를 더해 400.20달러</strong>입니다. B2 위에 관리 화면까지 원하면 Duplicati Pro가 322.20달러입니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · RESTIC VS DUPLICACY VS DUPLICATI · 확인 2027-01-02 01:05 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">한눈에 보기 — 개인용·업무용, 그래픽·명령줄, 관리 화면 필요 여부에 따른 추천 (미국 달러, 2027-01-02 01:05 KST 확인)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">개인 파일 1TB, 명령줄이 익숙할 때</th>
+                <td><strong>restic 0.20.0</strong></td>
+                <td><span class="price-main">$250.20</span><br><span class="price-sub">3년: 라이선스 $0 + B2 1TB(월 $6.95)</span></td>
+                <td>무료 오픈소스 백업 프로그램(BSD-2-Clause), 리눅스·BSD·맥·윈도우용 단일 실행 파일, B2·S3 포함 다양한 저장소, 중복 제거, 내 컴퓨터에서 암호화, 복원 검증</td>
+                <td class="qa-trap">250.20달러는 저장소 값만입니다. 복원이 실패해도 문의할 사업자가 없고 커뮤니티 포럼과 문서뿐입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">개인 파일 1TB, 업무용 값을 내지 않고 그래픽 화면을 쓰고 싶을 때</th>
+                <td><strong>Duplicacy 개인용 그래픽 화면</strong></td>
+                <td><span class="price-main">$280.20</span><br><span class="price-sub">3년: 라이선스 $20+$5+$5 + B2 저장소 $250.20</span></td>
+                <td>웹 기반 그래픽 화면에서 백업·복사·검사·정리 작업, 대시보드 차트, 여러 컴퓨터 간 잠금 없는 중복 제거, 내 컴퓨터 암호화, 다양한 클라우드 저장소, 비공개 티켓 지원</td>
+                <td class="qa-trap">그래픽 화면으로 업무 파일을 다루려면 연 50달러 업무용 라이선스가 필요하고, 라이선스 하나는 컴퓨터 한 대(호스트 이름)만 덮습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">업무 파일이나 회사 컴퓨터 1TB를 백업할 때</th>
+                <td><strong>Duplicacy 업무용 라이선스(명령줄 또는 그래픽)</strong></td>
+                <td><span class="price-main">$400.20</span><br><span class="price-sub">3년: 연 $50 × 3 라이선스 + B2 저장소 $250.20</span></td>
+                <td>업무용 명령줄·그래픽 라이선스로 어떤 컴퓨터의 어떤 파일이든 백업, 비공개 티켓 지원, 구독 기간 중 최신 버전과 업그레이드, 라이선스 1개당 컴퓨터 1대</td>
+                <td class="qa-trap">복원·검사·복사·정리는 누구나 무료라 업무 파일 백업을 만들 때만 라이선스가 필요합니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">무료 도구에 누락 경고·원격 관리·사업자 지원을 붙이고 싶을 때</th>
+                <td><strong>Duplicati Pro + B2 저장소</strong></td>
+                <td><span class="price-main">$322.20</span><br><span class="price-sub">3년: 컴퓨터당 월 $2 연 결제 × 36($72) + B2 $250.20</span></td>
+                <td>무료 기능에 누락 백업 경고, 인공지능 백업 분석, 원격 관리, 3년 모니터링 보관, 컴퓨터당 100GB 저장소, 우선 지원 추가. 오픈소스 백업 엔진은 무료 그대로</td>
+                <td class="qa-trap">Duplicati 내장 저장소를 쓰지 않으면 컴퓨터당 포함된 100GB가 쓰이지 않은 채 B2 값을 따로 냅니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">Duplicati Pro를 쓰면서 내장 저장소에 1TB를 둘 때</th>
+                <td><strong>Duplicati Pro + 내장 저장소</strong></td>
+                <td><span class="price-main">$266.40</span><br><span class="price-sub">3년: Pro 연 $24 + 추가 저장소 연 $64.80</span></td>
+                <td>Duplicati Pro 관리 화면, 컴퓨터당 100GB 저장소 포함, 900GB를 100GB당 월 0.60달러(9 × 0.60 = 월 5.40달러)로 추가</td>
+                <td class="qa-trap">100GB는 계정이 아니라 컴퓨터마다 주어지고, 추가 저장소는 100GB 단위 연 결제입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">팀이나 관리형 서비스 사업자가 컴퓨터 10대 이상을 백업할 때</th>
+                <td><strong>Duplicati Enterprise</strong></td>
+                <td><span class="price-main">$1,274.40</span><br><span class="price-sub">3년: 10대 × 월 $3 + 900GB 추가 저장소 = 월 $35.40 × 36</span></td>
+                <td>Pro 기능에 여러 독립 조직, 구성 지원, 다중 인증 단일 로그인, 에이전트 기반 배포, PSA·RMM 연동, 관리 화면에서 자격 증명 관리 추가</td>
+                <td class="qa-trap">최소 10대라 저장소를 빼고도 월 30달러, 3년 1,080달러입니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">모든 3년 총액의 가정: 컴퓨터 1대, 1TB(1,000GB) 저장, 백업 작업 1개, 36개월, 세금 전. 클라우드 저장소 기준: 백블레이즈 B2 TB당 월 $6.95 = 연 $83.40 × 3 = $250.20(저장량의 3배까지 전송 무료, 트랜잭션 무료, 최소 파일 크기·보관 기간 없음). Wasabi는 TB당 월 $7.99로 3년 $287.64이지만 90일 최소 보관 기간과 1TB 최소 월 청구가 있습니다. 라이선스: restic $0, Duplicacy 명령줄 개인 $0, Duplicacy 명령줄 업무용 $50 × 3 = $150, Duplicacy 그래픽 개인 $20 + $5 + $5 = $30, Duplicacy 그래픽 업무용 $50 × 3 = $150, Duplicati 무료 $0, Duplicati Pro $2 × 12 × 3 = $72, Duplicati Pro 내장 저장소 $24 + $64.80 = 연 $88.80 × 3 = $266.40, Duplicati Enterprise 최소 10대 $30 + 저장소 $5.40 = 월 $35.40 × 36 = $1,274.40.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">restic, 개인용 Duplicacy 명령줄, 무료 Duplicati는 B2에 1TB를 두면 3년 250.20달러로 같습니다. 라이선스가 0달러이고 전부 저장소 값입니다. Duplicati Pro는 내장 저장소면 266.40달러, B2면 322.20달러이고, Duplicacy 개인용 그래픽 화면은 280.20달러, Duplicacy 업무용 라이선스는 400.20달러입니다.</p>
+        <ul class="tldr-points">
+          <li><strong>restic:</strong> 무료 오픈소스(BSD-2-Clause, v0.20.0, 2026-11-19 출시), 단일 실행 파일, 다양한 저장소, 유료 등급·자체 클라우드 없음. B2 1TB로 3년 250.20달러.</li>
+          <li><strong>Duplicacy:</strong> 명령줄은 개인용 무료이고 복원·검사·복사·정리는 누구나 무료. 업무용 명령줄 라이선스 컴퓨터당 연 50달러, 그래픽 개인 첫 컴퓨터 첫해 20달러 이후 연 5달러(추가 컴퓨터 10달러·2달러), 그래픽 업무용 컴퓨터당 연 50달러.</li>
+          <li><strong>Duplicati:</strong> 무료 오픈소스(MIT 핵심, v2.4.1.2, 2026-11-30). 관리 화면 무료는 컴퓨터 2대·최근 백업 200개, Pro는 연 결제 기준 컴퓨터당 월 2달러(월 2.50달러)에 컴퓨터당 100GB 저장소 포함, Enterprise는 최소 10대 조건에 월 3달러부터.</li>
+          <li><strong>1TB 3년 총액:</strong> restic 250.20 = Duplicacy 명령줄 개인 250.20 = Duplicati 무료 250.20 < Duplicati Pro 내장 저장소 266.40 < Duplicacy 개인용 그래픽 280.20 < Duplicati Pro와 B2 322.20 < Duplicacy 업무용 400.20달러.</li>
+          <li><strong>진짜 비용은 저장소:</strong> 백블레이즈 B2 1TB가 월 6.95달러(3년 250.20달러), Wasabi는 월 7.99달러(3년 287.64달러)에 90일 최소 보관 기간과 1TB 최소 월 청구가 있습니다.</li>
+          <li><strong>Duplicacy 개인용 그래픽 화면은 업무용이 아닙니다:</strong> 20달러 개인용 라이선스는 집 컴퓨터 한 대와 개인 파일로 제한되고, 업무 파일에는 연 50달러 라이선스가 필요하며 라이선스 하나가 컴퓨터 한 대만 덮습니다.</li>
+          <li><strong>Duplicati Pro 내장 저장소는 B2보다 쌉니다:</strong> 컴퓨터당 100GB 포함에 100GB당 월 0.60달러라 1TB는 GB당 월 0.006달러, 즉 TB당 월 6달러꼴로 3년 266.40달러(B2는 322.20달러)입니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">무료 라이선스 · B2로 3년 250.20달러</span>
+          <h3>restic 0.20.0</h3>
+          <p class="pick-price">라이선스 $0 · B2 1TB 월 $6.95 · 3년 $250.20</p>
+          <p>BSD-2-Clause 완전 무료 오픈소스로 유료 등급과 자체 저장소가 없습니다. 백블레이즈 B2, S3, SFTP, 로컬 디스크 등 원하는 저장소를 지정합니다. 리눅스·BSD·맥·윈도우용 단일 실행 파일에 중복 제거, 암호화, 복원 검증을 갖췄습니다. 비용은 저장소뿐이고 사업자 지원 계약은 없습니다.</p>
+          <a class="pick-link" href="#card-restic">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">명령줄 개인 무료 · 그래픽 20달러부터</span>
+          <h3>Duplicacy</h3>
+          <p class="pick-price">명령줄 개인 $0 · 그래픽 개인 첫해 $20 이후 연 $5 · 업무용 컴퓨터당 연 $50 · 3년 $250.20~$400.20</p>
+          <p>여러 컴퓨터 간 잠금 없는 중복 제거, 웹 기반 그래픽 화면, 명령줄 엔진을 제공합니다. 명령줄은 개인용으로 무료이고 복원·검사·복사·정리는 누구나 무료이며, 업무 파일 백업에는 컴퓨터당 연 50달러 라이선스가 필요합니다. 개인용 그래픽 라이선스는 집 컴퓨터 한 대와 개인 파일 전용입니다.</p>
+          <a class="pick-link" href="#card-duplicacy">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">무료 소프트웨어 · Pro 관리 화면 컴퓨터당 월 2달러</span>
+          <h3>Duplicati</h3>
+          <p class="pick-price">무료 $0 · Pro 연 월 $2(월 $2.50) · Enterprise 월 $3부터 · 3년 $250.20~$322.20</p>
+          <p>윈도우·맥·리눅스용 무료 오픈소스 백업에 선택형 관리 화면을 붙입니다. 무료는 컴퓨터 2대 감시와 최근 백업 200개, Pro는 경고·인공지능 분석·원격 관리·컴퓨터당 100GB 저장소를 더합니다. 내장 저장소로 1TB를 쓰면 3년 266.40달러로 B2보다 쌉니다.</p>
+          <a class="pick-link" href="#card-duplicati">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 무료 백업 소프트웨어와 클라우드 저장소에는 어떤 함정이 있을까?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">개인용 제한, 컴퓨터당 라이선스, 저장소 최소 조건과 갱신 가격 등 여덟 가지 함정</p>
+            <p><strong>백업 소프트웨어의 “무료”는 업무 파일까지 덮지 않는 경우가 많습니다.</strong> Duplicacy 명령줄은 개인 사용자와 개인 파일에 무료이고, 어떤 컴퓨터에서든 업무 파일을 백업하려면 컴퓨터당 연 50달러 명령줄 라이선스가 필요합니다. 개인용 그래픽 라이선스는 집 컴퓨터 한 대와 고용·영리 활동과 무관한 개인 파일로 제한됩니다(학생·교직원은 어떤 파일이든 사용 가능).</p>
+            <p><strong>Duplicacy 라이선스는 컴퓨터당이고 구독형입니다.</strong> 개인용 그래픽 라이선스는 첫 컴퓨터 첫해 20달러(추가 컴퓨터 10달러), 이후 연 5달러(추가 연 2달러)이고 업무용 그래픽·명령줄 라이선스는 컴퓨터당 연 50달러입니다. 라이선스 하나가 컴퓨터 한 대만 덮고 그래픽 라이선스는 호스트 이름에 묶이며, 자동 갱신이 없어 고른 기간만큼 1회 결제한 뒤 만료 후 직접 갱신해야 합니다.</p>
+            <p><strong>복원은 무료, 백업은 아닙니다.</strong> Duplicacy는 누구나 어떤 컴퓨터에서든 명령줄로 기존 백업을 복원·검사·복사·정리할 수 있고, 그래픽 라이선스가 이미 설치된 컴퓨터에서는 명령줄 백업도 무료입니다. 라이선스는 업무 파일 백업을 만들 때만 필요합니다.</p>
+            <p><strong>Duplicati 무료 관리 화면 등급은 소프트웨어 자체가 아닙니다.</strong> 백업 엔진은 무료 오픈소스(MIT 핵심)이고, 관리 화면 무료 등급은 컴퓨터 2대 감시와 최근 백업 200개만 줍니다. 경고, 인공지능 분석, 원격 관리, 3년 모니터링 보관, 우선 지원, 컴퓨터당 100GB 저장소는 연 결제 기준 컴퓨터당 월 2달러(월 2.50달러)짜리 Pro부터입니다.</p>
+            <p><strong>Duplicati Pro에 포함된 “컴퓨터당 100GB”는 1TB 앞에서 작습니다.</strong> 추가 저장소는 100GB당 월 0.60달러(연 결제)라 1TB는 100GB 포함에 9 × 0.60달러 = 월 5.40달러(연 64.80달러)를 연 24달러 Pro 값에 더해 연 88.80달러, 3년 266.40달러입니다.</p>
+            <p><strong>Duplicati Enterprise는 최소 10대를 요구합니다.</strong> 컴퓨터당 월 3달러부터지만 10대 이상·연 계약이라 저장소를 빼고도 월 30달러, 3년 1,080달러이고, 1TB 추가 저장소 월 5.40달러를 더하면 3년 1,274.40달러입니다.</p>
+            <p><strong>백블레이즈 B2는 싸지만 전송 무료는 저장량의 3배까지입니다.</strong> B2는 TB당 월 6.95달러에 평균 저장량의 3배까지 전송 무료, 트랜잭션 무료, 최소 파일 크기·보관 기간 없음입니다. Wasabi는 TB당 월 7.99달러에 전송·API 호출 무료이지만 90일 최소 보관 기간과 1TB 최소 월 청구가 있어, 복원 시험을 하거나 일찍 지워도 90일 값은 냅니다.</p>
+            <p><strong>restic은 문의할 사업자가 없습니다.</strong> BSD-2-Clause 오픈소스로 유료 등급, 지원 계약, 자체 클라우드가 없습니다. 가장 싼 이유이기도 하지만 복원이 실패했을 때 드는 비용은 돈이 아니라 내 시간입니다.</p>
+          <p class="quote">restic.net(2027-01-02): “무료로 — restic은 완전히 무료로 쓸 수 있고 완전한 오픈소스입니다”, GitHub restic/restic: “BSD 2-Clause Simplified License”, 최신 릴리스 v0.20.0(2026-11-19). Duplicacy 구매 페이지: “그래픽 화면의 개인용 라이선스는 집 컴퓨터 한 대에만 설치할 수 있고 고용이나 영리 활동과 무관한 개인 파일·문서 백업에만 쓸 수 있습니다”, “명령줄 라이선스는 컴퓨터 한 대에서 명령줄 버전으로 어떤 파일이든 백업하게 해 줍니다”, “명령줄 버전은 개인용으로 무료입니다. 또한 기존 백업을 복원·관리(검사, 복사, 정리)하는 작업이면 누구나 어떤 컴퓨터에서든 명령줄 라이선스 없이 실행할 수 있습니다”, “가격 — 첫해 첫 컴퓨터 $20, 추가 컴퓨터당 $10, 이후 연 첫 컴퓨터 $5, 추가 컴퓨터당 $2, 업무용 GUI 컴퓨터당 $50, 명령줄 컴퓨터당 $50”, “모든 라이선스는 구독형이며 자동 갱신하지 않습니다.” Duplicati 요금 페이지: “무료 — $0 — 항상 무료 — 인사이트 대시보드 — 컴퓨터 2대까지 감시 — 최근 백업 200개 보기”, “Pro — $2 / $2.50 — 컴퓨터당 월 — 최대 100대 — 누락 백업 경고 — 인공지능 백업 분석 — 원격 관리 — 3년 모니터링 보관 — 컴퓨터당 100GB 저장소 — 우선 지원”, “Enterprise — 컴퓨터당 월 $3부터 — 최소 10대·연 계약”, “추가 저장소 — 추가 100GB당 $0.60 — 100GB당 월 — 연 결제.” 백블레이즈 B2 요금: “TB당 월 $6.95부터 — 저장량의 3배까지 전송 무료 — 트랜잭션 무료 — 최소 파일 크기·보관 기간 없음.”</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> restic, Duplicacy, Duplicati 라이선스를 하나씩 비교하면 어떨까?</h2>
+      <p class="section-lead">공식 페이지에서 확인한 모든 라이선스, 관리 화면 등급, 저장소 요율을 담았습니다. restic 0.20.0, Duplicacy 명령줄·그래픽 개인용·업무용, Duplicati 무료·Pro·Enterprise, 백블레이즈 B2·Wasabi를 가격, 포함 내용, 한도, 결제 조건, 함정과 함께 정리했습니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>백업 도구 라이선스, 지원 등급, 클라우드 저장소 비교 — 세금 전 미국 달러, 2027-01-02 01:05 KST 확인</caption>
+          <thead>
+            <tr>
+              <th scope="col">요금제<br><span class="th-sub">프로젝트 · 라이선스 또는 등급</span></th>
+              <th scope="col">가격<br><span class="th-sub">미국 달러, 세금 전</span></th>
+              <th scope="col">포함 내용<br><span class="th-sub">기능, 라이선스 범위</span></th>
+              <th scope="col">한도<br><span class="th-sub">컴퓨터, 용도, 저장소</span></th>
+              <th scope="col">결제 조건<br><span class="th-sub">1회, 연 또는 월</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 빠뜨린 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">restic</span>
+                <span class="prod-name">restic 0.20.0(오픈소스)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">BSD-2-Clause, 영구 무료</span><span class="cta-cell"><a class="cta-sm" href="https://restic.net/" data-tool="restic" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — restic">요금 확인</a></span></td>
+              <td>리눅스·BSD·맥·윈도우용 단일 실행 파일, 자체 서버와 온라인 서비스 포함 다양한 저장소, 중복 제거, 신중한 암호화, 백업 검증과 복원, 커뮤니티 포럼과 문서</td>
+              <td>유료 등급·자체 클라우드·지원 계약·사업자 가동 보장 없음</td>
+              <td>0달러, 저장소 사업자에 직접 지급</td>
+              <td class="trap-cell">라이선스는 가장 싸지만 복원이 실패했을 때 문의할 곳이 없습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">restic</span>
+                <span class="prod-name">restic + 백블레이즈 B2(1TB)</span>
+              </th>
+              <td><span class="price-main">$6.95</span><span class="price-sub">TB당 월 · 3년 $250.20</span><span class="cta-cell"><a class="cta-sm" href="https://www.backblaze.com/cloud-storage/pricing" data-tool="restic" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — restic">요금 확인</a></span></td>
+              <td>B2 클라우드 저장소 1TB, S3 호환, 평균 저장량의 3배까지 전송 무료, 트랜잭션 무료, 최소 파일 크기·보관 기간 없음</td>
+              <td>저장량의 3배를 넘는 전송은 GB당 0.01달러, 이 요율은 보관 등급이 아닌 상시 보관</td>
+              <td>월 단위 사용량 결제 또는 용량 연 결제, TB당 월 $6.95</td>
+              <td class="trap-cell">데이터가 restic이든 Duplicacy든 Duplicati든 저장소 값은 같은 6.95달러입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">restic</span>
+                <span class="prod-name">restic + Wasabi(1TB)</span>
+              </th>
+              <td><span class="price-main">$7.99</span><span class="price-sub">TB당 월 · 3년 $287.64</span><span class="cta-cell"><a class="cta-sm" href="https://wasabi.com/pricing" data-tool="restic" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — restic">요금 확인</a></span></td>
+              <td>Wasabi 상시 보관 저장소 1TB, 전송·API 요청 무료, 기본 지원</td>
+              <td>90일 최소 보관 기간, 계정당 1TB 활성 저장소 기준 최소 월 청구</td>
+              <td>월 단위 사용량 결제, GB당 일 단위 계산</td>
+              <td class="trap-cell">90일 안에 지우거나 복원해도 90일 값을 내서 3년에 B2보다 37.44달러 비쌉니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Duplicacy</span>
+                <span class="prod-name">명령줄 개인용</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">개인 사용자 무료</span><span class="cta-cell"><a class="cta-sm" href="https://duplicacy.com/buy.html" data-tool="duplicacy" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Duplicacy">요금 확인</a></span></td>
+              <td>잠금 없는 중복 제거, 내 컴퓨터 암호화, 다양한 클라우드 저장소를 쓰는 명령줄 엔진. 복원·검사·복사·정리는 누구나 무료, 그래픽 라이선스가 있는 컴퓨터의 명령줄 백업도 무료</td>
+              <td>무료 명령줄 백업은 집 컴퓨터의 개인 파일용, 명령줄은 라이선스 확인 기능이 없음</td>
+              <td>0달러</td>
+              <td class="trap-cell">명령줄로 업무 파일을 백업하려면 컴퓨터당 연 50달러 라이선스가 필요합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Duplicacy</span>
+                <span class="prod-name">명령줄 업무용 라이선스</span>
+              </th>
+              <td><span class="price-main">$50</span><span class="price-sub">컴퓨터당 연 · 3년 $150</span><span class="cta-cell"><a class="cta-sm" href="https://duplicacy.com/buy.html" data-tool="duplicacy" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Duplicacy">요금 확인</a></span></td>
+              <td>컴퓨터 한 대에서 명령줄로 어떤 파일이든 백업, 구독 기간 중 최신 버전과 업그레이드 무료, 비공개 티켓 지원</td>
+              <td>라이선스 1개당 컴퓨터 1대, 자동 갱신 없음, 고른 기간만큼 1회 결제</td>
+              <td>컴퓨터당 연 50달러, 고른 기간 1회 결제</td>
+              <td class="trap-cell">라이선스 하나가 컴퓨터 한 대라 직원 컴퓨터 10대면 연 500달러입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Duplicacy</span>
+                <span class="prod-name">그래픽 개인용 라이선스</span>
+              </th>
+              <td><span class="price-main">$20</span><span class="price-sub">첫 컴퓨터 첫해, 이후 연 $5 · 3년 $30</span><span class="cta-cell"><a class="cta-sm" href="https://duplicacy.com/buy.html" data-tool="duplicacy" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Duplicacy">요금 확인</a></span></td>
+              <td>웹 기반 그래픽 화면의 백업·복사·검사·정리 작업, 대시보드 차트, 잠금 없는 중복 제거, 공개 포럼 지원. 추가 컴퓨터 첫해 10달러, 이후 연 2달러</td>
+              <td>집 컴퓨터 한 대에서 고용·영리 활동과 무관한 개인 파일만(학생·교직원은 어떤 파일이든 가능), 라이선스 1개당 컴퓨터 1대, 호스트 이름에 묶임</td>
+              <td>자동 갱신 없음, 첫해 이후 컴퓨터당 연 5달러(이후 연 요율로 갱신)</td>
+              <td class="trap-cell">업무 파일에 그래픽 화면을 쓰면 라이선스 범위를 벗어나 연 50달러 업무용 라이선스가 필요합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Duplicacy</span>
+                <span class="prod-name">그래픽 업무용 라이선스</span>
+              </th>
+              <td><span class="price-main">$50</span><span class="price-sub">컴퓨터당 연 · 3년 $150</span><span class="cta-cell"><a class="cta-sm" href="https://duplicacy.com/buy.html" data-tool="duplicacy" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Duplicacy">요금 확인</a></span></td>
+              <td>용도 제한 없는 업무용 그래픽 라이선스: 어떤 컴퓨터의 어떤 파일이든, 비공개 티켓 지원, 구독 기간 중 최신 버전과 업그레이드</td>
+              <td>그래픽 라이선스 1개당 컴퓨터 1대, 호스트 이름에 묶임(라이선스 페이지에서 호스트 이름을 바꿔 이전)</td>
+              <td>컴퓨터당 연 50달러, 자동 갱신 없음, 요청 시 남은 기간 비례 환불</td>
+              <td class="trap-cell">업무용 명령줄 라이선스와 같은 연 50달러라 컴퓨터마다 하나만 고르면 되고, 그래픽 라이선스를 사면 그 컴퓨터의 명령줄도 무료가 됩니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Duplicacy</span>
+                <span class="prod-name">개인용 그래픽 + B2(1TB, 3년)</span>
+              </th>
+              <td><span class="price-main">$280.20</span><span class="price-sub">3년: 라이선스 $20+$5+$5 + 저장소 $250.20</span><span class="cta-cell"><a class="cta-sm" href="https://www.backblaze.com/cloud-storage/pricing" data-tool="duplicacy" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Duplicacy">요금 확인</a></span></td>
+              <td>집 컴퓨터 한 대, 개인 파일, 백블레이즈 B2 1TB를 3년</td>
+              <td>집·개인 용도만, 컴퓨터 1대, 저장소는 백블레이즈가 청구</td>
+              <td>라이선스 첫해 20달러 이후 연 5달러, 저장소 월 6.95달러</td>
+              <td class="trap-cell">3년간 라이선스 30달러는 250.20달러 저장소 값에 비하면 작습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Duplicati</span>
+                <span class="prod-name">Duplicati 무료(오픈소스)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">소프트웨어 무료, 관리 화면 무료 $0</span><span class="cta-cell"><a class="cta-sm" href="https://www.duplicati.com/pricing" data-tool="duplicati" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Duplicati">요금 확인</a></span></td>
+              <td>윈도우·맥·리눅스용 무료 오픈소스 백업, 내 컴퓨터 암호화, 다양한 저장소. 무료 관리 화면은 인사이트 대시보드, 컴퓨터 2대 감시, 최근 백업 200개 보기</td>
+              <td>무료 관리 화면은 컴퓨터 2대와 백업 200개까지, 경고·원격 관리 없음</td>
+              <td>0달러</td>
+              <td class="trap-cell">백업 엔진은 컴퓨터 수 제한 없이 무료이고, 컴퓨터 2대·200개 제한은 관리 화면에만 있습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Duplicati</span>
+                <span class="prod-name">Duplicati Pro</span>
+              </th>
+              <td><span class="price-main">$2</span><span class="price-sub">컴퓨터당 월, 연 결제(월 결제 $2.50)</span><span class="cta-cell"><a class="cta-sm" href="https://www.duplicati.com/pricing" data-tool="duplicati" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Duplicati">요금 확인</a></span></td>
+              <td>무료 기능에 누락 백업 경고, 인공지능 백업 분석, 원격 관리, 3년 모니터링 보관, 컴퓨터당 100GB 저장소 포함, 우선 지원 추가</td>
+              <td>최대 100대, 추가 저장소 100GB당 월 0.60달러(연 결제)</td>
+              <td>연 결제 컴퓨터당 월 2달러(컴퓨터당 연 24달러) 또는 월 결제 2.50달러</td>
+              <td class="trap-cell">컴퓨터 1대에 100GB 저장소만 포함되어 1TB면 900GB를 월 5.40달러에 더 사야 합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Duplicati</span>
+                <span class="prod-name">Duplicati Pro + 내장 저장소(1TB)</span>
+              </th>
+              <td><span class="price-main">$88.80</span><span class="price-sub">연간(3년 $266.40)</span><span class="cta-cell"><a class="cta-sm" href="https://www.duplicati.com/pricing" data-tool="duplicati" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Duplicati">요금 확인</a></span></td>
+              <td>컴퓨터 1대 Pro 관리 화면(연 24달러) + 100GB 포함 + 900GB를 100GB당 월 0.60달러(9 × 0.60 = 월 5.40달러 = 연 64.80달러)로 추가</td>
+              <td>추가 저장소는 100GB 단위 연 결제, 100GB 포함은 Pro에만</td>
+              <td>연 결제: $24 + $64.80 = 연 $88.80</td>
+              <td class="trap-cell">포함 100GB를 빼면 사실상 TB당 월 6달러라 B2보다 싸지만, Duplicati 저장소에 맡겨도 되는 경우에만 이득입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Duplicati</span>
+                <span class="prod-name">Duplicati Enterprise</span>
+              </th>
+              <td><span class="price-main">$3</span><span class="price-sub">컴퓨터당 월부터, 최소 10대·연 계약</span><span class="cta-cell"><a class="cta-sm" href="https://www.duplicati.com/pricing" data-tool="duplicati" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Duplicati">요금 확인</a></span></td>
+              <td>Pro 기능에 여러 독립 조직, 구성 지원, 다중 인증 단일 로그인, 에이전트 기반 배포, PSA·RMM 연동, 관리 화면 자격 증명 관리 추가</td>
+              <td>최소 10대(월 30달러)·연 계약, 추가 저장소 100GB당 월 0.60달러</td>
+              <td>컴퓨터당 월 3달러부터, 연 결제</td>
+              <td class="trap-cell">최소 10대 조건 때문에 저장소를 빼고도 3년 1,080달러입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">Duplicati</span>
+                <span class="prod-name">Duplicati 마이크로소프트 365·구글 워크스페이스</span>
+              </th>
+              <td><span class="price-main">$0.50</span><span class="price-sub">사용자·사이트·그룹당 월, 연 결제</span><span class="cta-cell"><a class="cta-sm" href="https://www.duplicati.com/pricing" data-tool="duplicati" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Duplicati">요금 확인</a></span></td>
+              <td>마이크로소프트 365 또는 구글 워크스페이스(사서함, 원드라이브, 셰어포인트, 팀스 / 지메일, 드라이브, 연락처, 캘린더)를 자체 컴퓨터에서 백업, 백업 위치 직접 선택, 로컬 또는 테넌트로 복원</td>
+              <td>좌석 하나가 사용자·그룹·사이트 하나를 덮어 셋 중 가장 큰 수를 기준으로 계산(합계 아님)</td>
+              <td>자체 호스팅 $0.50, 관리형 $1.50(좌석당 100GB 포함), 모두 연 결제</td>
+              <td class="trap-cell">좌석은 사용자·그룹·사이트 중 가장 큰 수로 세고, 관리형 저장소는 좌석당 100GB입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">Backblaze</span>
+                <span class="prod-name">B2 Cloud Storage</span>
+              </th>
+              <td><span class="price-main">$6.95</span><span class="price-sub">TB당 월</span><span class="cta-cell"><a class="cta-sm" href="https://www.backblaze.com/cloud-storage/pricing" data-tool="restic" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Backblaze">요금 확인</a></span></td>
+              <td>S3 호환 상시 보관 객체 저장소, 평균 저장량의 3배까지 전송 무료, 트랜잭션 무료, 최소 파일 크기·보관 기간 없음, 용량·기간 약정 할인</td>
+              <td>저장량의 3배를 넘는 전송은 GB당 0.01달러, 모든 데이터가 상시 보관 등급</td>
+              <td>월 단위 사용량 결제 또는 용량 연 결제</td>
+              <td class="trap-cell">전송 무료는 저장량의 3배까지라 한 달에 1TB 복원을 여러 번 하면 넘을 수 있습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">15</span>
+                <span class="prod-brand">Wasabi</span>
+                <span class="prod-name">Hot Cloud Storage</span>
+              </th>
+              <td><span class="price-main">$7.99</span><span class="price-sub">TB당 월</span><span class="cta-cell"><a class="cta-sm" href="https://wasabi.com/pricing" data-tool="restic" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Wasabi">요금 확인</a></span></td>
+              <td>전송·API 요청 요금 없음, GB당 일 단위 결제, 기본 지원</td>
+              <td>90일 최소 보관 기간, 계정당 1TB 활성 저장소 기준 최소 월 청구</td>
+              <td>월 단위 또는 1·3·5년 예약 용량</td>
+              <td class="trap-cell">1TB 최소 월 청구와 90일 최소 보관 기간 때문에 작거나 짧은 백업은 제목 가격보다 비쌉니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">가격은 2027-01-02 01:05 KST 확인한 세금 전 미국 달러입니다. “미공개”는 읽은 페이지에 공식 금액이 없다는 뜻입니다. restic은 무료 오픈소스(BSD-2-Clause)이고 유료 등급이 없어, 이 글의 총액에서 restic 몫은 백블레이즈 B2 저장소 값입니다. Duplicacy 가격은 duplicacy.com/buy.html에서 확인했고 라이선스는 구독형이며 자동 갱신이 없고 요청 시 남은 기간 비례 환불됩니다. Duplicati 가격은 duplicati.com/pricing의 관리 화면 등급이고 백업 소프트웨어 자체는 proprietary 폴더를 뺀 MIT 오픈소스로 무료입니다. 백블레이즈 B2와 Wasabi 가격은 각 공식 요금 페이지에서 가져왔습니다. 1TB·3년 값은 명시한 라이선스만 더했고 B2는 TB당 월 6.95달러를 적용했습니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> restic, Duplicacy, Duplicati 중 어디를 골라야 할까?</h2>
+      <p class="section-lead">세 도구를 알파벳 순서(Duplicacy, Duplicati, restic)로 정리했습니다. 가격, 포함 내용, 한도와 각 도구에 대한 결론을 담았습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-restic" aria-labelledby="card-card-restic-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">무료 라이선스 · B2로 3년 250.20달러</span>
+          </div>
+          <h3 id="card-card-restic-title">restic — 무료 오픈소스, BSD-2-Clause, 버전 0.20.0</h3>
+          <p class="card-price">라이선스 $0 · B2 1TB 월 $6.95 · 3년 $250.20</p>
+          <dl class="specs">
+            <dt>가격</dt><dd>0달러 — restic은 완전히 무료로 쓸 수 있고 완전한 오픈소스</dd>
+            <dt>라이선스</dt><dd>BSD-2-Clause Simplified License, 최신 릴리스 v0.20.0(2026-11-19), GitHub 별 약 3만 8,500개</dd>
+            <dt>기능</dt><dd>리눅스·BSD·맥·윈도우용 단일 실행 파일, 자체 서버와 온라인 서비스 포함 다양한 저장소, 중복 제거, 신중한 암호화, 복원을 시험할 수 있는 백업 검증</dd>
+            <dt>포함되지 않은 것</dt><dd>유료 등급·자체 클라우드 저장소·지원 계약·사업자 가동 보장 없음. 커뮤니티 포럼과 문서뿐</dd>
+            <dt>저장소 비용</dt><dd>백블레이즈 B2 TB당 월 $6.95: 1TB는 3년 $250.20(저장량의 3배까지 전송 무료, 트랜잭션 무료, 최소 보관 기간 없음). Wasabi는 TB당 월 $7.99로 3년 $287.64이고 90일 최소 보관 기간</dd>
+            <dt>결론</dt><dd>라이선스 비용은 0달러로 가장 낮고, 이미 쓰는 저장소에 그대로 붙는 단일 실행 파일입니다. 문서를 읽고 직접 복원할 수 있고 문의할 사업자가 필요 없다면 가장 좋은 선택입니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 개인 백업, 홈랩, 복원을 직접 운영할 역량이 있는 팀에 가장 맞습니다. 지원 계약과 자체 클라우드는 없습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">restic.net — 프로젝트</span>
+                <a class="cta" href="https://restic.net/" data-tool="restic" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — restic">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">backblaze.com — B2 요금</span>
+                <a class="cta" href="https://www.backblaze.com/cloud-storage/pricing" data-tool="restic" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — backblaze.com — B2 요금">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-duplicacy" aria-labelledby="card-card-duplicacy-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">명령줄 개인 무료 · 그래픽 20달러부터</span>
+          </div>
+          <h3 id="card-card-duplicacy-title">Duplicacy — 명령줄 개인 무료, 업무용은 컴퓨터당 연 50달러</h3>
+          <p class="card-price">명령줄 개인 $0 · 그래픽 개인 첫해 $20 이후 연 $5 · 업무용 컴퓨터당 연 $50 · 3년 $250.20~$400.20</p>
+          <dl class="specs">
+            <dt>가격</dt><dd>명령줄: 개인용 무료, 업무용 컴퓨터당 연 50달러. 그래픽: 개인용 첫 컴퓨터 첫해 20달러(추가 컴퓨터 10달러), 이후 연 5달러(추가 연 2달러), 업무용 컴퓨터당 연 50달러</dd>
+            <dt>라이선스 범위</dt><dd>개인용 그래픽은 집 컴퓨터 한 대와 고용·영리 활동과 무관한 개인 파일만. 학생과 학교·대학 교직원은 개인용 그래픽 라이선스로 어떤 파일이든 가능. 업무용 그래픽·명령줄은 어떤 컴퓨터의 어떤 파일이든</dd>
+            <dt>포함 내용</dt><dd>잠금 없는 중복 제거, 내 컴퓨터 암호화, 백업·복사·검사·정리 작업이 있는 웹 기반 그래픽 화면, 대시보드 차트, 다양한 클라우드와 로컬 디스크·SFTP 지원, 유료 라이선스에 비공개 티켓 지원</dd>
+            <dt>무료 작업</dt><dd>명령줄 복원·검사·복사·정리는 누구나 어떤 컴퓨터에서든 무료, 그래픽 라이선스가 이미 있는 컴퓨터의 명령줄 백업도 무료</dd>
+            <dt>결제</dt><dd>구독형이지만 자동 갱신 없음 — 고른 라이선스 수와 기간만큼 1회 결제, 갱신은 이후 연 요율, 만료 약 7일 전 알림, 요청 시 남은 기간 비례 환불</dd>
+            <dt>결론</dt><dd>명령줄 개인용은 무료, 개인용 그래픽 라이선스는 3년 30달러, 업무용 라이선스는 3년 150달러에 같은 B2 저장소 250.20달러가 붙습니다. 개인용 그래픽의 가정 내 사용 제한이 확인할 부분입니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 여러 컴퓨터 간 중복 제거가 되는 그래픽 화면을 원하거나 개인 사용이 가정 안에 머무는 사람에게 맞습니다. 업무 파일과 회사 컴퓨터에는 컴퓨터당 연 50달러 라이선스가 필요합니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">duplicacy.com — 라이선스 종류와 구매</span>
+                <a class="cta" href="https://duplicacy.com/buy.html" data-tool="duplicacy" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Duplicacy">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">duplicacy.com — 프로젝트</span>
+                <a class="cta" href="https://duplicacy.com/" data-tool="duplicacy" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — duplicacy.com — 프로젝트">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-duplicati" aria-labelledby="card-card-duplicati-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">무료 소프트웨어 · Pro 관리 화면 컴퓨터당 월 2달러</span>
+          </div>
+          <h3 id="card-card-duplicati-title">Duplicati — 무료 오픈소스 백업에 선택형 Pro 관리 화면</h3>
+          <p class="card-price">무료 $0 · Pro 연 월 $2(월 $2.50) · Enterprise 월 $3부터 · 3년 $250.20~$322.20</p>
+          <dl class="specs">
+            <dt>가격</dt><dd>관리 화면 무료 $0, Pro 연 결제 기준 컴퓨터당 월 2달러(월 2.50달러)로 최대 100대, Enterprise 컴퓨터당 월 3달러부터(최소 10대·연 계약), 추가 저장소 100GB당 월 0.60달러(연 결제)</dd>
+            <dt>라이선스</dt><dd>백업 엔진은 무료 오픈소스(MIT 핵심, proprietary 폴더는 별도 라이선스), 최신 안정 버전 v2.4.1.2(2026-11-30), 윈도우·맥·리눅스에서 내 컴퓨터 암호화와 원하는 저장소 사용</dd>
+            <dt>무료 관리 화면</dt><dd>인사이트 대시보드, 컴퓨터 2대까지 감시, 최근 백업 200개 보기</dd>
+            <dt>Pro 추가</dt><dd>누락 백업 경고, 인공지능 백업 분석, 원격 관리, 3년 모니터링 보관, 컴퓨터당 100GB 저장소 포함, 우선 지원</dd>
+            <dt>저장소 계산</dt><dd>Pro는 컴퓨터당 100GB 포함. 1TB는 100GB 포함 + 900GB를 100GB당 월 0.60달러로 월 5.40달러(연 64.80달러) + 연 24달러 = 연 88.80달러, 3년 266.40달러로 B2보다 쌉니다</dd>
+            <dt>결론</dt><dd>세 도구 중 사업자가 운영하는 감시·원격 관리 화면이 있는 유일한 도구입니다. 백업 소프트웨어는 컴퓨터 수 제한 없이 무료이고, 경고와 원격 관리를 원하면 컴퓨터당 월 2달러 Pro가 싸며, 1TB에서는 내장 저장소가 B2보다 저렴합니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 백업 감시와 지원 창구를 원하는 가정, 작은 사업장, IT 담당자에게 가장 맞고, 내장 저장소를 쓰면 1TB 총액이 가장 쌉니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">duplicati.com — 요금</span>
+                <a class="cta" href="https://www.duplicati.com/pricing" data-tool="duplicati" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Duplicati">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">duplicati.com — 제품</span>
+                <a class="cta" href="https://www.duplicati.com/" data-tool="duplicati" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — duplicati.com — 제품">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 요금 페이지가 공개하지 않은 항목은 무엇일까?</h2>
+      <p class="section-lead">모든 금액이 공개된 것은 아닙니다. 추정하지 않고 빠진 항목을 그대로 적었습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>restic — 지원과 클라우드</strong> — restic에는 유료 지원 등급과 자체 클라우드 저장소가 없어 비교할 상업 지원 가격이 없습니다. 커뮤니티 지원은 포럼과 GitHub에서 이뤄집니다.</li>
+              <li><strong>Duplicacy — 대량 할인</strong> — Duplicacy는 관리형 백업 서비스 사업자와 재판매자에게 대량 할인을 언급하지만 금액은 공개하지 않습니다. 맞춤 그래픽 화면 브랜딩도 문의만 가능합니다.</li>
+              <li><strong>Duplicati — 내장 저장소 세부 정보</strong> — Duplicati 내장 저장소는 100GB당 월 단위로 팔리지만, 어느 사업자·지역에 보관하는지, Pro 구독이 끊기면 데이터가 어떻게 되는지 페이지에 없습니다.</li>
+              <li><strong>Duplicati — 관리형 Postgres 가격</strong> — 관리형 Postgres 백업은 GB당 월 0.50달러(GB당 연 6달러) 연 결제이지만 보관 지역과 보관 기간 조건은 페이지에 없습니다.</li>
+              <li><strong>백블레이즈 B2 — 무료 전송 초과 요금</strong> — B2는 저장량의 3배까지 전송이 무료라고 적고, 그 이상 요율은 다른 곳에 GB당 0.01달러로 적혀 있지만 이 글에서 읽은 요금 안내 블록에는 없습니다.</li>
+              <li><strong>Wasabi — 예약 용량 가격</strong> — 예약 용량 저장소는 1·3·5년 단위로 팔고 용량과 기간에 따라 할인이 달라지지만 읽은 페이지에는 공개 요율이 없었습니다.</li>
+              <li><strong>세 곳 — 세금</strong> — 가격에 세금이 포함되지 않습니다. 이 글의 금액은 모두 미국 달러로 환산이 필요 없습니다.</li>
+          </ul>
+          <p>공개되지 않은 가격은 추측하지 않고 “미공개”로 적었습니다. 개인용 라이선스로 업무 파일을 다루기 전에 조건을 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 무엇을 확인했고 무엇을 시험하지 않았을까?</h2>
+      <p class="section-lead">2027-01-02 01:05 KST 공개 가격과 라이선스 조건만 사용해 컴퓨터 1대·1TB 저장·36개월이라는 하나의 시나리오로 계산했습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">2027-01-02 01:05 KST 공개 가격과 라이선스 조건만 사용해 컴퓨터 1대·1TB 저장·36개월이라는 하나의 시나리오로 계산했습니다.</p>
+        <ul class="tldr-points">
+          <li><strong>가정:</strong> 컴퓨터 1대, 1TB(1,000GB) 저장, 백업 작업 1개, 36개월, 세금 전, 개인용·업무용 구분은 줄마다 표시.</li>
+          <li><strong>저장소 기준:</strong> 백블레이즈 B2 TB당 월 $6.95 × 36 = $250.20(저장량의 3배까지 전송 무료, 트랜잭션 무료, 최소 보관 기간 없음), Wasabi TB당 월 $7.99 × 36 = $287.64(90일 최소 보관, 1TB 최소 월 청구).</li>
+          <li><strong>Duplicacy:</strong> 명령줄 개인 $0 → $250.20, 명령줄 업무용 $50 × 3 = $150 → $400.20, 그래픽 개인 $20 + $5 + $5 = $30 → $280.20, 그래픽 업무용 $50 × 3 = $150 → $400.20.</li>
+          <li><strong>Duplicati:</strong> 무료 $0 → $250.20, Pro $2 × 12 × 3 = $72(B2 포함) → $322.20, Pro 내장 저장소 $24 + $64.80 = 연 $88.80 × 3 = $266.40, Enterprise 최소 10대 $30 + 저장소 $5.40 = 월 $35.40 × 36 = $1,274.40.</li>
+          <li><strong>시험하지 않은 것:</strong> 백업·복원 속도, 중복 제거 효율, 각 도구 복원의 안정성, 한 달에 1TB를 세 번 넘게 복원할 때 클라우드 사업자가 전송 값을 받는지 여부.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 백업 도구 라이선스를 고르기 전에 무엇을 확인해야 할까?</h2>
+      <p class="section-lead">개인용인지 업무용인지부터 갱신 가격과 저장소 최소 조건까지 여덟 가지를 순서대로 확인하세요.</p>
+      <ol class="steps">
+          <li>백업이 개인용인지 업무용인지 정하세요. Duplicacy 무료 명령줄과 20달러 개인용 그래픽 라이선스는 개인 파일만 덮고, 어떤 컴퓨터든 업무 파일은 컴퓨터당 연 50달러 라이선스가 필요합니다.</li>
+          <li>사용자 수가 아니라 컴퓨터 수를 세세요. Duplicacy 라이선스는 컴퓨터당이고 그래픽 라이선스는 호스트 이름에 묶여, 직원 컴퓨터 10대면 라이선스 10개입니다.</li>
+          <li>그래픽 화면이 꼭 필요한지 보세요. restic과 Duplicacy 명령줄은 개인용 무료이고 개인 라이선스 값은 그래픽 화면에만 붙습니다.</li>
+          <li>저장소를 따로 계산하세요. 백블레이즈 B2 1TB는 월 6.95달러(3년 250.20달러), Wasabi는 월 7.99달러에 90일 최소 보관과 1TB 최소 월 청구가 있습니다.</li>
+          <li>Duplicati Pro를 원하면 포함 저장소를 비교하세요. 컴퓨터당 100GB 포함, 추가 100GB당 월 0.60달러라 1TB가 3년 266.40달러(B2로 쓰면 322.20달러)입니다.</li>
+          <li>필요한 관리 화면 등급을 확인하세요. Duplicati 무료는 컴퓨터 2대와 최근 백업 200개, Pro는 연 결제 기준 컴퓨터당 월 2달러에 경고·인공지능 분석·원격 관리·우선 지원을 더합니다.</li>
+          <li>갱신 조건을 읽으세요. Duplicacy는 자동 갱신이 없고 2년 차부터 개인용 그래픽은 연 5달러, 업무용은 컴퓨터당 연 50달러입니다.</li>
+          <li>복원을 계획하세요. B2 전송 무료는 저장량의 3배까지라 한 달에 1TB 복원을 세 번 넘게 하면 무료 범위를 넘습니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> restic·Duplicacy·Duplicati 요금에 대해 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>1TB를 3년 백업할 때 가장 싼 암호화 백업 도구는?</span></h3>
+          <p>restic, 개인용 Duplicacy 명령줄, 무료 Duplicati가 백블레이즈 B2 1TB 기준으로 3년 250.20달러로 같습니다. 세 도구 모두 개인용 라이선스가 0달러이고 250.20달러 전부가 저장소 값이기 때문입니다. 내장 저장소를 쓰는 Duplicati Pro가 266.40달러, Duplicacy 개인용 그래픽 화면이 280.20달러, B2 위의 Duplicati Pro가 322.20달러, Duplicacy 업무용 라이선스가 400.20달러입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>restic은 정말 무료인가?</span></h3>
+          <p>네. restic은 BSD-2-Clause 라이선스로 2026-11-19 기준 버전 0.20.0이고, 공식 사이트는 “완전히 무료로 쓸 수 있고 완전한 오픈소스”라고 적습니다. 유료 등급과 자체 클라우드가 없어 백블레이즈 B2(TB당 월 6.95달러) 같은 저장소 사업자에만 값을 냅니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Duplicacy 유료 라이선스는 언제 필요한가?</span></h3>
+          <p>명령줄로 업무 파일을 백업하려면 컴퓨터당 연 50달러 명령줄 라이선스가, 그래픽 화면으로 업무 파일을 다루려면 컴퓨터당 연 50달러 업무용 그래픽 라이선스가 필요합니다. 명령줄로 기존 백업을 복원·검사·복사·정리하는 것은 누구나 어떤 컴퓨터에서든 무료이고, 그래픽 라이선스가 이미 설치된 컴퓨터의 명령줄 백업도 무료입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>20달러 Duplicacy 개인용 그래픽 라이선스로 업무에도 쓸 수 있나?</span></h3>
+          <p>아니요. 개인용 그래픽 라이선스는 “집 컴퓨터 한 대에만 설치할 수 있고 고용이나 영리 활동과 무관한 개인 파일·문서 백업에만” 쓸 수 있습니다. 학생과 학교·대학 교직원은 개인용 그래픽 라이선스로 어떤 파일이든 백업할 수 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Duplicati Pro는 무료 버전에 무엇을 더하나?</span></h3>
+          <p>Pro는 연 결제 기준 컴퓨터당 월 2달러(월 2.50달러)로 누락 백업 경고, 인공지능 백업 분석, 원격 관리, 3년 모니터링 보관, 컴퓨터당 100GB 저장소, 우선 지원을 최대 100대까지 더합니다. 무료 관리 화면은 컴퓨터 2대 감시와 최근 백업 200개이고 백업 소프트웨어 자체는 무료입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Duplicati 자체 저장소는 얼마인가?</span></h3>
+          <p>Duplicati Pro에는 컴퓨터당 100GB가 포함되고 추가 저장소는 100GB당 월 0.60달러(연 결제)입니다. 1TB면 900GB를 월 5.40달러(연 64.80달러)에 더하고 Pro 연 24달러를 합쳐 연 88.80달러, 3년 266.40달러입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>백블레이즈 B2 1TB는 얼마인가?</span></h3>
+          <p>TB당 월 6.95달러라 1TB는 연 83.40달러, 3년 250.20달러입니다. B2는 평균 저장량의 3배까지 전송 무료, 트랜잭션 무료, 최소 파일 크기·보관 기간 없음입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>백업용으로 Wasabi가 백블레이즈 B2보다 싼가?</span></h3>
+          <p>제목 가격은 아닙니다. Wasabi는 TB당 월 7.99달러(3년 287.64달러)로 B2의 6.95달러(250.20달러)보다 비쌉니다. Wasabi는 전송·API 요금이 없지만 90일 최소 보관 기간과 1TB 활성 저장소 기준 최소 월 청구가 있어 일찍 지우거나 복원해도 90일 값을 냅니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Duplicati Enterprise는 무엇을 위한 것인가?</span></h3>
+          <p>Enterprise는 컴퓨터당 월 3달러부터, 최소 10대와 연 계약으로 여러 독립 조직, 구성 지원, 다중 인증 단일 로그인, 에이전트 기반 배포, PSA·RMM 연동, 관리 화면 자격 증명 관리를 더합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-02 01:05 KST에 읽은 공식 프로젝트 페이지, 라이선스 페이지, 요금 페이지입니다. 제휴 링크는 없습니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>restic — 공식 사이트</span></h3>
+          <p>https://restic.net/ — “restic은 현대적인 백업 프로그램 … 무료로 — restic은 완전히 무료로 쓸 수 있고 완전한 오픈소스입니다”, 리눅스·BSD·맥·윈도우용 단일 실행 파일, 다양한 저장소, 중복 제거, 모든 단계의 암호화, 복원 검증.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>restic — GitHub 저장소와 릴리스</span></h3>
+          <p>https://api.github.com/repos/restic/restic — BSD-2-Clause Simplified License, 최신 릴리스 v0.20.0(2026-11-19 게시), 별 약 38,470개.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Duplicacy — 라이선스 종류와 구매</span></h3>
+          <p>https://duplicacy.com/buy.html — 개인용 그래픽: 집 컴퓨터 한 대, 개인 파일. 첫해 첫 컴퓨터 20달러·추가 컴퓨터 10달러, 이후 연 첫 컴퓨터 5달러·추가 컴퓨터 2달러. 업무용 그래픽 50달러, 명령줄 라이선스 50달러. 명령줄 개인용 무료, 복원·검사·복사·정리 누구나 무료, 그래픽 라이선스가 있는 컴퓨터의 명령줄 백업 무료. 구독형·자동 갱신 없음·비례 환불·그래픽 라이선스는 호스트 이름에 묶임.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Duplicacy — 프로젝트 사이트</span></h3>
+          <p>https://duplicacy.com/ — 잠금 없는 중복 제거, 2단계 화석 수집, 웹 기반 그래픽 화면, 명령줄 인터페이스, GitHub 소스 공개, 명령줄 버전 개인 사용자 무료·업무용 라이선스 컴퓨터당 연 50달러, 최신 명령줄 v3.3.1(2026-11-17).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Duplicati — 요금 페이지</span></h3>
+          <p>https://www.duplicati.com/pricing — 무료 $0(인사이트 대시보드, 컴퓨터 2대 감시, 최근 백업 200개), Pro 연 결제 기준 컴퓨터당 월 2달러(월 2.50달러) 최대 100대·누락 경고·인공지능 분석·원격 관리·3년 모니터링 보관·컴퓨터당 100GB·우선 지원, Enterprise 컴퓨터당 월 3달러부터 최소 10대·연 계약, 추가 저장소 100GB당 월 0.60달러(연 결제), 마이크로소프트 365·구글 워크스페이스 자체 호스팅 $0.50·관리형 $1.50, 관리형 Postgres GB당 월 $0.50(GB당 연 $6).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Duplicati — 라이선스 파일과 릴리스</span></h3>
+          <p>https://raw.githubusercontent.com/duplicati/duplicati/master/LICENSE — Duplicati Inc 소프트웨어는 MIT 라이선스, proprietary/ 폴더 내용은 별도 라이선스. 최신 안정 릴리스 v2.4.1.2_stable_2026-11-30(2026-11-30 게시).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>백블레이즈 — B2 클라우드 저장소 요금</span></h3>
+          <p>https://www.backblaze.com/cloud-storage/pricing — TB당 월 6.95달러부터, 저장량의 3배까지 전송 무료, 트랜잭션 무료, 최소 파일 크기·보관 기간 없음, 월 단위 결제 또는 용량 연 결제.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">8.</span><span>Wasabi — 상시 보관 요금</span></h3>
+          <p>https://wasabi.com/pricing — 사용량 결제 TB당 월 7.99달러부터, 전송·API 요청 무료, 기본 지원, 90일 최소 보관 기간, 계정당 1TB 활성 저장소 기준 최소 월 청구, 예약 용량 1·3·5년.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">9.</span><span>유럽중앙은행 — 기준 환율(2026-12-31)</span></h3>
+          <p>https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml — 확인 날짜 기준 맥락으로만 사용, 이 페이지의 모든 가격은 미국 달러로 게시.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격과 조건은 2027-01-02 01:05 KST(16:05 UTC)에 세금 전 미국 달러로 확인했으며 바뀔 수 있습니다. 이 페이지는 독립 조사 자료이고 restic, Duplicacy, Acrosync, Duplicati Inc, 백블레이즈, Wasabi와 제휴 관계가 없으며 제휴·협찬 링크가 없습니다. 3년 총액은 컴퓨터 1대, 1TB 저장, 백업 작업 1개를 가정하고 명시한 경우를 뺀 저장소는 백블레이즈 B2 TB당 월 6.95달러로 계산한 값입니다. 백업 속도, 중복 제거 효율, 복원 안정성은 시험하지 않았습니다. Duplicacy 개인용 라이선스는 집·개인 용도로 제한되고, Duplicati 무료 관리 화면은 컴퓨터 2대·최근 백업 200개로 제한되며, Duplicati 내장 저장소는 100GB 단위 월 저장·연 결제입니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

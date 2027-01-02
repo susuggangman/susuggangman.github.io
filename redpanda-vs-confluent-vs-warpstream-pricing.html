@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>레드판다 vs 컨플루언트 클라우드 vs 워프스트림 2027: 처리량·저장·전송 요금에 숨은 카프카 호환 스트리밍 청구서</title>
+  <meta name="description" content="2027-01-02 확인한 레드판다·컨플루언트 클라우드·워프스트림 요금: 레드판다는 시간당 $0.10에 쓰기 GB당 $0.045, 읽기 GB당 $0.04부터, 컨플루언트 베이직은 첫 단위 무료 뒤 시간당 $0.14, 워프스트림은 월 $500 클러스터에 압축 전 GB당 $0.01입니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/redpanda-vs-confluent-vs-warpstream-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/redpanda-vs-confluent-vs-warpstream-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/redpanda-vs-confluent-vs-warpstream-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/redpanda-vs-confluent-vs-warpstream-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/redpanda-vs-confluent-vs-warpstream-pricing.html">
+  <meta property="og:title" content="레드판다 vs 컨플루언트 클라우드 vs 워프스트림 2027: 처리량·저장·전송 요금에 숨은 카프카 호환 스트리밍 청구서">
+  <meta property="og:description" content="카프카 호환 스트리밍 요금 비교: GB당 단가, 파티션 시간, 최소 클러스터 요금, 복제 전 표기, 3년 총액.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/redpanda-vs-confluent-vs-warpstream-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="레드판다·컨플루언트 클라우드·워프스트림 스트리밍 요금 비교">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="레드판다 vs 컨플루언트 클라우드 vs 워프스트림 2027: 처리량·저장·전송 요금에 숨은 카프카 호환 스트리밍 청구서">
+  <meta name="twitter:description" content="카프카 호환 스트리밍 요금 비교: GB당 단가, 파티션 시간, 최소 클러스터 요금, 복제 전 표기, 3년 총액.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/redpanda-vs-confluent-vs-warpstream-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "레드판다 vs 컨플루언트 클라우드 vs 워프스트림 2027: 처리량·저장·전송 요금에 숨은 카프카 호환 스트리밍 청구서",
+  "url": "https://a2alabs.dev/redpanda-vs-confluent-vs-warpstream-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2027-01-02 확인한 레드판다·컨플루언트 클라우드·워프스트림 요금: 레드판다는 시간당 $0.10에 쓰기 GB당 $0.045, 읽기 GB당 $0.04부터, 컨플루언트 베이직은 첫 단위 무료 뒤 시간당 $0.14, 워프스트림은 월 $500 클러스터에 압축 전 GB당 $0.01입니다.",
+  "numberOfItems": 12,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "레드판다 서버리스(사용량 요금) — 시간당 $0.10 + 사용량 쓰기 GB당 $0.045 · 읽기 GB당 $0.04 · 파티션 시간당 $0.0015 · 저장 GB당 월 $0.09",
+      "description": "멀티테넌트 AWS·GCP의 카프카 호환 서버리스 클러스터. 레드판다 커넥트의 55개 이상 커넥터, 카프카 접근 제어 목록, 구글·깃허브 통합 로그인, AWS 사설 네트워크.",
+      "url": "https://www.redpanda.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "레드판다 서버리스(연간 약정) — 사용량 단가 + 협상 할인 연간 약정, 약정 시 기업 지원 제공",
+      "description": "사용량 요금과 같은 서버리스 한도에 연간 약정 기업 지원과 약정 할인이 더해집니다.",
+      "url": "https://www.redpanda.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "레드판다 BYOC·전용 클러스터 — 미공개(견적) 연간 약정, BYOC 14일 체험",
+      "description": "BYOC는 AWS·GCP·Azure의 고객 네트워크에서 쓰기 2 GB/s, 읽기 4 GB/s, 파티션 112,500개, 가동 시간 99.99% 보장, 지능형 계층형 저장을 제공합니다. 전용 등급은 유입 20 MBps부터입니다.",
+      "url": "https://www.redpanda.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "레드판다 커뮤니티 에디션·엔터프라이즈 에디션 — CPU 코어 50개까지 무료 엔터프라이즈 에디션: 30일 체험, 견적",
+      "description": "직접 설치하는 레드판다 플랫폼. HTTP 프록시, 스키마 레지스트리, 계층형 저장, 아이스버그 토픽, 섀도잉, 재해 복구를 제공하고, 엔터프라이즈는 세밀한 접근 제어 목록, 외부 인증, 감사 기록, 24시간 지원을 더합니다.",
+      "url": "https://www.redpanda.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "컨플루언트 클라우드 베이직 — 첫 단위 무료 후 시간당 $0.14 입출력 GB당 $0.05 · 저장 GB당 월 $0.08(복제 전)",
+      "description": "자동 확장 서버리스 클러스터. 관리형 커넥터 80개 이상, 스키마 레지스트리, ksqlDB와 플링크 사용 가능, 공개 연결, 가동 시간 99.5% 보장.",
+      "url": "https://www.confluent.io/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "컨플루언트 클라우드 스탠다드 — 단위당 시간 $0.75 전송 GB당 $0.035~$0.050 · 저장 GB당 월 $0.08, 월 약 $385부터",
+      "description": "단위 1개에서 가동 시간 99.9%, 2개 이상에서 99.99% 보장. 저장 무제한, 감사 기록, 사용량에 따라 커지는 30% 이상 처리량 절감.",
+      "url": "https://www.confluent.io/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "컨플루언트 클라우드 엔터프라이즈 — 단위당 시간 $1.75~$2.25 전송 GB당 $0.020~$0.050 · 저장 GB당 월 $0.08, 월 약 $895부터",
+      "description": "베이직·스탠다드의 모든 기능에 사설 네트워크만 허용, GBps급 자동 확장, 1,920/5,760 MBps, 파티션 96,000개, 고객 관리 키를 더합니다.",
+      "url": "https://www.confluent.io/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "컨플루언트 클라우드 프레이트 — 단위당 시간 $2.25(2개 이상) 전송 GB당 $0.014~$0.030 · 저장 GB당 월 $0.03, 월 약 $2,300부터",
+      "description": "지연 시간을 조금 허용하는 대규모 로그·관측 수집용 객체 저장소 직결 클러스터. 9,120/27,360 MBps, 파티션 50,000개, 가동 시간 99.99%.",
+      "url": "https://www.confluent.io/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "워프스트림 데브 — 월 $100 등급 15분당 $0.0345 + 쓴 양 GiB당 $0.01 + 저장 GiB당 월 $0.01",
+      "description": "입문용 BYOC 클러스터. 에이전트 그룹, 클러스터 복구, 토픽 복구, 스키마 검증을 제공합니다.",
+      "url": "https://www.warpstream.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "워프스트림 펀더멘털 — 월 $500 등급 15분당 $0.1725(730시간 $503.70) + 쓴 양 GiB당 $0.01 + 저장 GiB당 월 $0.01",
+      "description": "운영용 BYOC 클러스터. 가동 시간 99.9% 보장, 파티션 16,384개, 상호 인증, 파티션·네트워크 요금 없음.",
+      "url": "https://www.warpstream.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "워프스트림 프로 — 월 $1,500 등급 15분당 $0.52083(730시간 $1,520.82) + 쓰기·저장",
+      "description": "프로는 사설 연결, 감사 기록, 더 낮은 지연, 전용 제어 영역, 다중 지역 고가용성 복제를 더합니다.",
+      "url": "https://www.warpstream.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "워프스트림 엔터프라이즈 — 미공개(문의) 99.999% 보장은 다중 지역 클러스터에서만(없으면 99.99%)",
+      "description": "파티션 20만 개 이상, 다중 지역 클러스터, 전용 제어 영역, 자체 관리 제어 영역 옵션을 제공하는 최상위 등급.",
+      "url": "https://www.warpstream.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/redpanda-vs-confluent-vs-warpstream-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "레드판다 서버리스는 GB당 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "레드판다가 2025-03-25에 낸 공식 서버리스 발표에 따르면 클러스터 시간당 $0.10, 파티션 시간당 $0.0015, 쓰기 GB당 $0.045, 읽기 GB당 $0.04, 저장 GB당 월 $0.09입니다. 현재 요금 페이지(redpanda.com/pricing)는 시작 안내 페이지로 넘어가며 단가를 적지 않고, 가격 계산기는 상담 신청서입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "컨플루언트 클라우드 베이직은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "베이직은 첫 단위가 무료이고 그다음부터 시간당 $0.14입니다. 데이터 입출력은 GB당 $0.05, 저장은 GB당 월 $0.08이며 요금표에 복제 전 가격이라고 적혀 있습니다. 유입 250 MBps, 유출 750 MBps, 파티션 1,500개, 저장 5 TB, 가동 시간 99.5% 보장이고 월 시작 비용 추정은 $0입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "워프스트림은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "워프스트림은 클러스터 시간, 압축 전 쓰기, 압축 전 저장만 받고 파티션·네트워크 요금이 없습니다. 데브 월 $100(가동 보장 없음, 파티션 4,096개), 펀더멘털 월 $500(99.9%, 파티션 16,384개), 프로 월 $1,500(99.99%, 파티션 50,000개)이고 클러스터 시간은 15분당 $0.0345, $0.1725, $0.52083입니다. 쓰기는 GiB당 $0.01, 저장은 GiB당 월 $0.01부터입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월 쓰기 2,500 GiB 기준으로 어디가 가장 싼가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "고객 클라우드 요금을 빼고 업체에 내는 요금은 워프스트림 펀더멘털이 월 $534.53(3년 $19,243.08)으로 가장 낮고, 컨플루언트 베이직이 요금표의 복제 전 저장 단가로 월 $546.64(3년 $19,679.04), 레드판다 서버리스가 월 $570.82(3년 $20,549.52)입니다. 컨플루언트 저장에 사본 3개를 세면 베이직은 월 약 $639.92가 됩니다. 워프스트림 데브는 월 $131.57이지만 가동 보장이 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "레드판다 서버리스 한도를 넘으면 어떻게 되나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "레드판다 서버리스는 쓰기 100 MB/s, 읽기 300 MB/s, 파티션 5,000개가 최대입니다. 이를 넘으면 유입 20 MBps(1등급)부터 400/800 MBps(5등급)까지의 전용 또는 BYOC 클러스터로 옮겨가며, 연간 약정과 견적으로 판매합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "컨플루언트 요금표의 복제 전 표기는 무슨 뜻인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "컨플루언트는 요금표 아래에 “표시된 가격은 복제 전 가격입니다”라고 적습니다. 583 GiB를 월 GB당 $0.08로 저장하면 $46.64이지만, 같은 데이터를 사본 3개로 저장하면 약 $139.92입니다. 워프스트림은 복제 전 단가를 적는 업체가 실제로는 저장 단가의 약 세 배를 받는다고 설명합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "워프스트림은 파티션, 읽기, 유휴 시간에 요금을 받나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 요금 질문 답변은 파티션 요금, BYOC 네트워크 입출력 요금, 복제 추가 요금이 없고 유휴 클러스터도 무료라고 밝힙니다. 클러스터 시간은 트래픽이 있는 15분 구간에만 쌓이고, 유휴 연산은 고객이 에이전트 서버를 0대로 줄입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "워프스트림은 컨플루언트 소속인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 컨플루언트가 2024-09-09 워프스트림을 인수했습니다. 컨플루언트 요금 페이지에도 컨플루언트 클라우드, 컨플루언트 플랫폼, 프라이빗 클라우드와 함께 워프스트림 BYOC 탭이 있지만, 워프스트림은 자체 요금 페이지와 자체 계량 방식을 유지합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료로 써 볼 수 있는 방법이 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "레드판다 서버리스는 카드 없이 시작할 수 있고 BYOC는 14일 체험이며, 직접 설치하는 커뮤니티 에디션은 법인당 CPU 코어 50개까지 무료입니다. 컨플루언트 클라우드 베이직은 무료 단위 하나로 월 $0부터 시작합니다. 워프스트림은 카드 없이 만료되지 않는 $400 크레딧을 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "컨플루언트 스탠다드 시작 가격은 어떻게 계산한 것인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "컨플루언트는 스탠다드 월 시작 비용 추정을 약 $385로 적고 가동률 70% 가정을 씁니다. 클러스터가 약 70% 시간 동안 켜져 있고 놀 때는 0으로 줄어든다고 봅니다. 730시간을 꽉 채우면 시간당 $0.75 기준 단위 하나가 데이터 전송과 저장을 빼고 월 $547.50입니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "레드판다 vs 컨플루언트 클라우드 vs 워프스트림 요금 비교",
+      "item": "https://a2alabs.dev/redpanda-vs-confluent-vs-warpstream-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "레드판다 vs 컨플루언트 클라우드 vs 워프스트림 2027: 처리량·저장·전송 요금에 숨은 카프카 호환 스트리밍 청구서",
+  "description": "2027-01-02 확인한 레드판다·컨플루언트 클라우드·워프스트림 요금: 레드판다는 시간당 $0.10에 쓰기 GB당 $0.045, 읽기 GB당 $0.04부터, 컨플루언트 베이직은 첫 단위 무료 뒤 시간당 $0.14, 워프스트림은 월 $500 클러스터에 압축 전 GB당 $0.01입니다.",
+  "url": "https://a2alabs.dev/redpanda-vs-confluent-vs-warpstream-pricing.html",
+  "image": "https://a2alabs.dev/en/og/redpanda-vs-confluent-vs-warpstream-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">레드판다 vs 컨플루언트 클라우드 vs 워프스트림 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2027-01-02 02:15 KST 확인 · 미국 달러</li>
+      <li>카프카 호환 스트리밍 · 쓰기·읽기 GB, 파티션, 보관 기간</li>
+      <li>레드판다 · 컨플루언트 클라우드 · 워프스트림</li>
+    </ul>
+    <h1>
+      레드판다 vs 컨플루언트 클라우드 vs 워프스트림 2027: 처리량·저장·전송 요금에 숨은 카프카 호환 스트리밍 청구서
+      <span class="h1-sub">처리량, 파티션 시간, 저장 복제, 데이터 전송을 모두 청구서에 올리면 어느 카프카 호환 플랫폼이 가장 쌀까?</span>
+    </h1>
+    <div class="lede">
+      <p>세 업체 모두 아파치 카프카 규격으로 말하지만, 카프카 서버처럼 요금을 매기는 곳은 없습니다. 레드판다 서버리스는 클러스터가 켜져 있는 시간(시간당 $0.10), 파티션 시간(개당 시간당 $0.0015), 쓴 양(GB당 $0.045), 읽은 양(GB당 $0.04), 보관한 양(GB당 월 $0.09)을 모두 받습니다. 컨플루언트 클라우드는 탄력 컨플루언트 단위(eCKU)를 팝니다. 베이직은 첫 단위가 무료이고 그다음부터 시간당 $0.14이며, 스탠다드는 시간당 $0.75에 베이직 기준 데이터 입출력이 GB당 $0.05입니다. 2024년 컨플루언트가 인수한 워프스트림은 고객의 클라우드 계정 안에서 돌면서 클러스터 시간, 압축 전 쓴 양, 압축 전 보관 양만 받습니다.</p>
+      <p>광고 단가는 청구서의 시작일 뿐입니다. 컨플루언트는 요금표 전체에 “복제 전 가격”이라고 적어 두었고, 워프스트림은 다른 업체가 복제 전 단가를 적으면 사본 3개를 세었을 때 실제 요금이 세 배가 된다고 설명합니다. 레드판다 서버리스는 쓰기 100 MB/s, 읽기 300 MB/s가 상한이라 이를 넘는 클러스터는 전용 또는 자체 클라우드(BYOC) 견적으로 넘어가는데, 그 단가는 공개되지 않습니다. 워프스트림은 파티션 요금과 네트워크 요금이 없지만 데이터 영역이 고객 클라우드 계정에서 돌기 때문에 서버와 객체 저장소 요금은 고객의 클라우드 청구서에 따로 붙습니다. 이 글은 2027-01-02에 공식 요금 페이지와 청구 문서, 발표 자료를 읽고 두 가지 월 사용량을 3년 총액으로 계산했습니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-02T02:15+09:00">2027-01-02 02:15 KST</time> (17:15 UTC)</li>
+      <li><strong>기준</strong>공식 요금 페이지, 청구 문서, 가격 목록, 업체 발표</li>
+      <li><strong>통화</strong>미국 달러, 세금 전(클라우드 지역에 따라 단가가 다름)</li>
+      <li><strong>플랜</strong>레드판다 서버리스·BYOC·엔터프라이즈 에디션·커뮤니티 에디션 · 컨플루언트 클라우드 베이직·스탠다드·엔터프라이즈·프레이트 · 워프스트림 데브·펀더멘털·프로·엔터프라이즈</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-02 02:15 KST · USD · 카프카 호환 스트리밍 요금 · official pages · Prices may change</p>
+        <p>모든 수치는 2027-01-02 02:15 KST에 확인한 각사 공식 페이지에서 가져왔습니다. 레드판다는 요금 페이지(현재 시작 안내 페이지로 넘어가며 단가를 적지 않음), 청구 문서, 전용 등급 안내, 2025-03-25 서버리스 발표를, 컨플루언트는 confluent.io/pricing 요금 페이지를, 워프스트림은 warpstream.com/pricing 요금 페이지를 확인했습니다. 현재 요금 페이지에 단가가 없으면 그 사실을 밝히고 단가를 적은 공식 페이지를 함께 인용했습니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 월 쓰기 2,500 GiB 기준으로 레드판다·컨플루언트 클라우드·워프스트림은 각각 얼마일까?</h2>
+      <p class="section-lead">가격은 2027-01-02에 확인한 공식 정가입니다. 사용량 A는 매달 2,500 GiB를 쓰고 소비자 그룹 3개가 7,500 GiB를 읽으며, 7일 보관(583 GiB 상시 저장)에 파티션 30개, 한 달 730시간을 쓴다고 가정했습니다. 3년 총액은 월 비용에 36을 곱한 값이며 BYOC의 클라우드 요금은 뺐습니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · 레드판다 vs 컨플루언트 클라우드 vs 워프스트림 · 확인 2027-01-02 02:15 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">한눈에 보기: 레드판다·컨플루언트 클라우드·워프스트림(미국 달러, 세금 전)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">약정 없이 공개된 GB 단가를 쓰고 싶은 작은 팀</th>
+                <td><strong>레드판다 서버리스</strong></td>
+                <td><span class="price-main">월 $570.82</span><br><span class="price-sub">켜짐 $73 + 파티션 $32.85 + 쓰기 $112.50 + 읽기 $300 + 저장 $52.47 → 3년 $20,549.52</span></td>
+                <td>멀티테넌트 AWS·GCP 위의 카프카 호환 서버리스 클러스터. 쓰기 최대 100 MB/s, 읽기 300 MB/s, 파티션 5,000개, 가동 시간 99.9% 보장, 사용량 요금 또는 연간 약정.</td>
+                <td class="qa-trap">현재 요금 페이지에는 단가가 없고, GB 단가는 레드판다가 2025년 3월에 발표한 값입니다. 파티션이나 저장 데이터가 하나라도 있으면 켜짐 요금이 계속 붙고, 1시간이 안 되는 사용도 1시간으로 청구됩니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">무료 첫 단위 안에 들어가면서 가장 단순한 시작 가격을 원하는 팀</th>
+                <td><strong>컨플루언트 클라우드 베이직</strong></td>
+                <td><span class="price-main">월 $546.64</span><br><span class="price-sub">첫 단위 무료, 쓰기 $125 + 읽기 $375 + 저장 $46.64(복제 전) → 3년 $19,679.04</span></td>
+                <td>자동 확장 서버리스 베이직 클러스터. 유입 250 MBps, 유출 750 MBps, 파티션 1,500개, 저장 5 TB, 가동 시간 99.5% 보장, 첫 단위 무료.</td>
+                <td class="qa-trap">요금표가 복제 전 기준이라, 583 GiB를 사본 3개로 저장하면 월 $46.64가 아니라 약 $139.92가 됩니다. $0 시작 가격은 사용량이 단위 하나에 들어갈 때만이고, 추가 단위마다 시간당 $0.14(월 $102.20)가 붙습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">클라우드 서버를 이미 직접 운영하며 업체에 내는 요금이 가장 낮은 곳을 원하는 팀</th>
+                <td><strong>워프스트림 펀더멘털</strong></td>
+                <td><span class="price-main">월 $534.53</span><br><span class="price-sub">클러스터 시간 $503.70 + 쓰기 $25 + 저장 $5.83 → 3년 $19,243.08 + 고객 클라우드 요금</span></td>
+                <td>가동 시간 99.9% 보장, 파티션 16,384개까지, 파티션·네트워크 요금 없음, 유휴 클러스터 무료, 만료되지 않는 $400 시작 크레딧을 주는 BYOC 클러스터.</td>
+                <td class="qa-trap">데이터 영역(에이전트 서버, 객체 저장소, 요청 요금)은 고객 클라우드 계정에서 돌며 위 요금에 포함되지 않습니다. 쓰기와 저장은 압축 전 용량으로 계산됩니다. 더 싼 데브 등급(클러스터 시간 월 $100.74)은 가동 보장이 없고 파티션이 4,096개로 제한됩니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">중간 규모 운영 클러스터(월 쓰기 25,000 GiB, 소비자 그룹 1개)를 비교하는 팀</th>
+                <td><strong>워프스트림 펀더멘털</strong></td>
+                <td><span class="price-main">월 $812.03</span><br><span class="price-sub">클러스터 시간 $503.70 + 쓰기 $250 + 저장 $58.33 → 3년 $29,233.08 + 클라우드</span></td>
+                <td>같은 BYOC 등급에서 월 25,000 GiB 쓰기, 25,000 GiB 읽기, 7일 보관 5,833 GiB, 파티션 100개를 처리합니다.</td>
+                <td class="qa-trap">같은 사용량에서 컨플루언트 베이직은 월 $2,966.64, 레드판다 서버리스는 월 $2,832.47입니다. 컨플루언트 스탠다드는 낮은 전송 단가($0.035/GB) 기준 월 $2,764.14에 단위 하나를 넘는 추가 단위 요금이 붙습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">서버리스 상한에 가깝거나 기업용 사설 네트워크가 필요한 팀</th>
+                <td><strong>레드판다 BYOC·전용 또는 컨플루언트 엔터프라이즈</strong></td>
+                <td><span class="price-main">견적(미공개)</span><br><span class="price-sub">컨플루언트 엔터프라이즈는 월 약 $895부터, 단위당 시간 $1.75~$2.25</span></td>
+                <td>레드판다 BYOC는 AWS·GCP·Azure의 고객 네트워크 안에서 쓰기 2 GB/s, 읽기 4 GB/s, 파티션 112,500개를 제공합니다. 전용 등급은 유입 20 MBps부터 시작합니다. 컨플루언트 엔터프라이즈는 사설 네트워크와 1,920/5,760 MBps를 더합니다.</td>
+                <td class="qa-trap">레드판다 서버리스는 쓰기 100 MB/s(약 95 MiB/s)에서 멈추기 때문에 쓰기 100 MiB/s 스트림은 공개 요금표 밖입니다. 레드판다 전용·BYOC 단가는 연간 약정 견적만 있고, 컨플루언트 전용 클러스터도 견적입니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">2027-01-02 02:15 KST에 공식 요금 페이지와 청구 문서에서 확인했습니다. 사용량 A는 월 2,500 GiB 쓰기(약 1 MiB/s), 소비자 그룹 3개의 7,500 GiB 읽기, 7일 보관(583 GiB 저장), 파티션 30개, 730시간 기준입니다. 컨플루언트 저장은 요금표에 적힌 복제 전 가격과 사본 3개 기준을 안내에 함께 적었습니다. BYOC 클라우드 요금, 세금, 협상 할인은 뺐습니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">작은 사용량(쓰기 2,500 GiB, 읽기 7,500 GiB, 저장 583 GiB, 파티션 30개, 730시간)에서는 워프스트림 펀더멘털이 고객 클라우드 요금을 빼고 업체에 내는 요금 월 $534.53(3년 $19,243.08)으로 가장 낮고, 컨플루언트 베이직 $546.64(3년 $19,679.04), 레드판다 서버리스 $570.82(3년 $20,549.52)가 뒤를 잇습니다. 레드판다는 무료 커뮤니티 에디션을 직접 설치(CPU 코어 50개까지 무료)할 때만 업체 요금이 0원입니다. 쓰기 25,000 GiB, 파티션 100개에서는 워프스트림 펀더멘털이 월 $812.03, 컨플루언트 스탠다드가 $2,764.14, 레드판다 서버리스가 $2,832.47입니다. 레드판다 서버리스는 현재 요금 페이지에 단가가 없어 2025년 3월 발표 값을 인용했습니다.</p>
+        <ul class="tldr-points">
+          <li>레드판다 서버리스 단가(2025년 3월 공식 발표): 클러스터 시간당 $0.10, 파티션 시간당 $0.0015, 쓰기 GB당 $0.045, 읽기 GB당 $0.04, 저장 GB당 월 $0.09. 현재 요금 페이지에는 단가가 없고 가격 계산기는 상담 신청서입니다.</li>
+          <li>레드판다 서버리스 한도: 쓰기 최대 100 MB/s, 읽기 최대 300 MB/s, 파티션 5,000개, 가동 시간 99.9% 보장, AWS 사설 네트워크, 구글·깃허브 통합 로그인, 카프카 접근 제어 목록. 1시간 미만 사용도 1시간으로 청구됩니다.</li>
+          <li>레드판다 BYOC: 쓰기 2 GB/s, 읽기 4 GB/s, 파티션 112,500개, 가동 시간 99.99% 보장, 연간 약정, 14일 체험. 연산은 RPU(1 RPU=가상 코어 2개+메모리 8 GB)로 청구되며 사용량이 늘수록 단가가 내려가고 단가는 견적입니다.</li>
+          <li>레드판다 커뮤니티 에디션은 법인당 CPU 코어 50개까지 무료이고, 엔터프라이즈 에디션은 30일 체험이며 견적입니다.</li>
+          <li>컨플루언트 클라우드 베이직: 첫 단위 무료 후 시간당 $0.14, 데이터 입출력 GB당 $0.05, 저장 GB당 월 $0.08(복제 전), 250/750 MBps, 파티션 1,500개, 저장 5 TB, 가동 시간 99.5% 보장.</li>
+          <li>컨플루언트 클라우드 스탠다드: 시간당 $0.75, 전송 GB당 $0.035~$0.050, 저장 GB당 월 $0.08, 가동률 70% 가정 시 월 약 $385부터. 엔터프라이즈는 시간당 $1.75~$2.25로 월 약 $895부터, 프레이트는 시간당 $2.25(단위 2개 이상)로 월 약 $2,300부터입니다.</li>
+          <li>워프스트림 등급: 데브 월 $100(가동 보장 없음, 파티션 4,096개), 펀더멘털 월 $500(99.9%, 파티션 16,384개), 프로 월 $1,500(99.99%, 파티션 50,000개), 엔터프라이즈 견적(다중 지역 시 99.999%, 파티션 20만 개 이상).</li>
+          <li>워프스트림 요금: 쓰기 GiB당 $0.01(월 7,800 TiB 초과 시 $0.003까지 인하), 저장 GiB당 월 $0.01(최저 $0.004), 클러스터 시간 15분 단위(15분당 $0.0345·$0.1725·$0.52083), 파티션·네트워크 요금 없음, 유휴 클러스터 무료, 만료 없는 $400 크레딧.</li>
+          <li>컨플루언트는 2024-09-09 워프스트림을 인수했고, 컨플루언트 요금 페이지에도 워프스트림 BYOC 탭이 있습니다. 두 제품은 별도 배포 방식과 별도 계량 방식으로 팔립니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">작은 사용량 최저 업체 요금 · 월 $534.53</span>
+          <h3>워프스트림 펀더멘털</h3>
+          <p class="pick-price">월 $500 등급 + 쓴 양 GiB당 $0.01 + 저장 GiB당 월 $0.01</p>
+          <p>파티션 요금, 네트워크 요금, 유휴 요금이 없습니다. 쓰기와 저장을 압축 전 용량으로 재기 때문에 압축률이 높아도 청구서가 줄지 않고, 데이터 영역은 고객 클라우드 계정에서 돕니다.</p>
+          <a class="pick-link" href="#card-warpstream">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">GB 단가가 모두 공개된 유일한 서버리스 요금표 · 월 $570.82</span>
+          <h3>레드판다 서버리스</h3>
+          <p class="pick-price">시간당 $0.10 + 파티션 시간당 $0.0015 + 쓰기 GB당 $0.045 + 읽기 GB당 $0.04 + 저장 GB당 월 $0.09</p>
+          <p>항목이 다섯 개뿐인 단순한 구조에 가동 시간 99.9% 보장이지만, 공개 단가는 2025년 발표 값이고 쓰기 100 MB/s 상한을 넘으면 견적 영역으로 넘어갑니다.</p>
+          <a class="pick-link" href="#card-redpanda">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">첫 단위 무료와 가장 넓은 플랫폼</span>
+          <h3>컨플루언트 클라우드 베이직~엔터프라이즈</h3>
+          <p class="pick-price">베이직: 첫 단위 무료 후 시간당 $0.14 · 입출력 GB당 $0.05 · 저장 GB당 월 $0.08(복제 전)</p>
+          <p>사용량이 단위 하나에 들어가면 월 $0부터 시작하고, 같은 콘솔에서 스탠다드(시간당 $0.75), 엔터프라이즈, 프레이트로 올라갑니다. 요금표는 복제 전 기준이며 베이직은 추가 단위마다 시간당 $0.14가 붙습니다.</p>
+          <a class="pick-link" href="#card-confluent">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 카프카 호환 청구서를 가장 많이 바꾸는 숨은 조건은 무엇일까?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">광고 단가는 시작일 뿐: 무료 첫 단위, 복제 전 가격, 단가를 안 적은 등급</p>
+            <p>컨플루언트 요금표에는 계산을 바꾸는 한 줄이 붙어 있습니다. “표시된 가격은 복제 전 가격입니다.” 베이직·스탠다드·엔터프라이즈의 저장 단가 GB당 월 $0.08은 컨플루언트가 유지하는 사본 3개를 세기 전 값이고, 워프스트림은 자주 묻는 질문에서 다른 업체가 복제 전 단가를 적으면 “실제 요금은 세 배가 된다”고 못 박습니다. 적힌 숫자대로면 작은 사용량에서 컨플루언트 베이직은 월 $546.64이지만, 저장에 사본 3개를 반영하면 약 $639.92가 되어 레드판다 서버리스를 넘어섭니다.</p>
+            <p>레드판다 서버리스는 오늘 요금 페이지에 단가를 전혀 적지 않습니다. 요금 페이지는 지금 시작 안내 페이지로 넘어가 한도와 기능만 보여 주고, 가격 계산기는 연락처와 사용 규모를 묻는 신청서입니다. 위 단가는 레드판다가 2025-03-25에 낸 공식 서버리스 발표에서 가져왔고, 그 발표도 같은 단가로 컨플루언트 베이직·스탠다드와 비교했습니다. 서버리스는 파티션이나 저장 데이터가 있는 동안 매시간 켜짐 요금을 받으므로, 트래픽이 없는 클러스터도 파티션 30개면 월 $73.00에 $32.85가 더 듭니다. 청구 문서는 1시간이 안 되는 사용도 1시간으로 계산한다고 밝힙니다.</p>
+            <p>워프스트림 요금은 이 비교에서 가장 낮지만 가장 큰 항목을 뺀 값입니다. 에이전트, 객체 저장소, 요청 요금은 고객 클라우드 계정에서 나옵니다. 자주 묻는 질문은 BYOC 클러스터가 압축 전 쓰기, 클러스터 시간, 저장만 받고 네트워크 요금은 없다고 하며, 유휴 연산을 멈추려면 에이전트 서버를 고객이 직접 0대로 줄여야 한다고 안내합니다. 데브는 월 $100이지만 가동 보장이 없고 파티션 상한이 4,096개입니다. 쓰기 100 MB/s(약 95 MiB/s)를 넘으면 레드판다 서버리스는 대상에서 빠지고 전용·BYOC 견적만 남습니다.</p>
+          <p class="quote">“표시된 가격은 복제 전 가격입니다. 프레이트는 객체 저장소로 바로 보내므로, 공정한 비교를 위해 복제 전 기준의 실효 단가를 적었습니다.” — 컨플루언트 클라우드 요금 페이지. “워프스트림의 저장 요금은 모두 포함된 값이라 광고한 가격이 실제 내는 금액입니다. 다른 업체는 복제 전 단가를 적기 때문에 실제 요금이 세 배가 됩니다.” — 워프스트림 요금 질문 답변.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> 요금제·단가·한도는 나란히 어떻게 다른가?</h2>
+      <p class="section-lead">별도 표기가 없으면 미국 달러 기준입니다. 레드판다 서버리스 단가는 현재 요금 페이지에 없어 2025년 3월 공식 발표에서 가져왔고, 컨플루언트 저장은 요금표에 적힌 복제 전 가격과 사본 3개 기준을 함께 적었습니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>카프카 호환 스트리밍 요금제·단가·청구 규칙(2027-01-02 02:15 KST 확인)</caption>
+          <thead>
+            <tr>
+              <th scope="col">요금제<br><span class="th-sub">업체, 배포 방식</span></th>
+              <th scope="col">가격<br><span class="th-sub">미국 달러, 세금 전</span></th>
+              <th scope="col">포함 내용<br><span class="th-sub">기본 제공</span></th>
+              <th scope="col">한도<br><span class="th-sub">처리량, 파티션, 저장</span></th>
+              <th scope="col">결제 조건<br><span class="th-sub">약정, 청구 단위</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 빠뜨린 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">레드판다</span>
+                <span class="prod-name">서버리스(사용량 요금)</span>
+              </th>
+              <td><span class="price-main">시간당 $0.10 + 사용량</span><span class="price-sub">쓰기 GB당 $0.045 · 읽기 GB당 $0.04 · 파티션 시간당 $0.0015 · 저장 GB당 월 $0.09</span><span class="cta-cell"><a class="cta-sm" href="https://www.redpanda.com/pricing" data-tool="redpanda" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 레드판다">요금 확인</a></span></td>
+              <td>멀티테넌트 AWS·GCP의 카프카 호환 서버리스 클러스터. 레드판다 커넥트의 55개 이상 커넥터, 카프카 접근 제어 목록, 구글·깃허브 통합 로그인, AWS 사설 네트워크.</td>
+              <td>쓰기 최대 100 MB/s, 읽기 최대 300 MB/s, 파티션 5,000개, 가동 시간 99.9% 보장. 파티션 30개만으로도 월 $32.85입니다.</td>
+              <td>사용량 요금 또는 연간 약정. 1시간 미만도 1시간으로 청구되고, 파티션과 저장이 모두 없을 때만 켜짐 요금이 붙지 않습니다.</td>
+              <td class="trap-cell">현재 요금 페이지에는 단가가 없고, 위 단가는 2025-03-25 발표 값입니다. 토픽이 남아 있는 유휴 클러스터도 켜짐 요금 월 $73.00과 파티션 요금을 냅니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">레드판다</span>
+                <span class="prod-name">서버리스(연간 약정)</span>
+              </th>
+              <td><span class="price-main">사용량 단가 + 협상 할인</span><span class="price-sub">연간 약정, 약정 시 기업 지원 제공</span><span class="cta-cell"><a class="cta-sm" href="https://www.redpanda.com/pricing" data-tool="redpanda" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 레드판다">요금 확인</a></span></td>
+              <td>사용량 요금과 같은 서버리스 한도에 연간 약정 기업 지원과 약정 할인이 더해집니다.</td>
+              <td>쓰기 100 MB/s, 읽기 300 MB/s, 파티션 5,000개는 그대로이고 할인율은 공개되지 않습니다.</td>
+              <td>연간 약정. 대량 할인과 지원은 영업과 협상합니다.</td>
+              <td class="trap-cell">할인율이 공개되지 않아 견적 없이 확인할 수 있는 숫자는 사용량 요금뿐입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">레드판다</span>
+                <span class="prod-name">BYOC·전용 클러스터</span>
+              </th>
+              <td><span class="price-main">미공개(견적)</span><span class="price-sub">연간 약정, BYOC 14일 체험</span><span class="cta-cell"><a class="cta-sm" href="https://www.redpanda.com/pricing" data-tool="redpanda" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 레드판다">요금 확인</a></span></td>
+              <td>BYOC는 AWS·GCP·Azure의 고객 네트워크에서 쓰기 2 GB/s, 읽기 4 GB/s, 파티션 112,500개, 가동 시간 99.99% 보장, 지능형 계층형 저장을 제공합니다. 전용 등급은 유입 20 MBps부터입니다.</td>
+              <td>전용 1등급은 유입 20 MBps·유출 60 MBps·파티션 2,000개, 5등급은 400/800 MBps와 파티션 45,600개입니다.</td>
+              <td>BYOC는 연산을 RPU(1 RPU=가상 코어 2개+메모리 8 GB)로, 유입·유출·저장·아이스버그 쓰기를 따로 받습니다. 사용량이 늘수록 단가가 내려가고 지역과 가용 영역에 따라 다릅니다.</td>
+              <td class="trap-cell">전용·BYOC 단가는 공개되지 않았습니다. BYOC는 메시지 헤더까지 입출력에 넣고, 1시간 미만 사용도 1시간으로 계산합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">레드판다</span>
+                <span class="prod-name">커뮤니티 에디션·엔터프라이즈 에디션</span>
+              </th>
+              <td><span class="price-main">CPU 코어 50개까지 무료</span><span class="price-sub">엔터프라이즈 에디션: 30일 체험, 견적</span><span class="cta-cell"><a class="cta-sm" href="https://www.redpanda.com/pricing" data-tool="redpanda" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 레드판다">요금 확인</a></span></td>
+              <td>직접 설치하는 레드판다 플랫폼. HTTP 프록시, 스키마 레지스트리, 계층형 저장, 아이스버그 토픽, 섀도잉, 재해 복구를 제공하고, 엔터프라이즈는 세밀한 접근 제어 목록, 외부 인증, 감사 기록, 24시간 지원을 더합니다.</td>
+              <td>커뮤니티 에디션은 법인당 CPU 코어 50개까지 무료이고 그 이상은 엔터프라이즈입니다.</td>
+              <td>엔터프라이즈는 견적이며 정가는 공개되지 않습니다.</td>
+              <td class="trap-cell">무료 한도는 클러스터가 아니라 회사 전체 기준 50코어이고, 엔터프라이즈 가격은 견적입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">컨플루언트 클라우드</span>
+                <span class="prod-name">베이직</span>
+              </th>
+              <td><span class="price-main">첫 단위 무료 후 시간당 $0.14</span><span class="price-sub">입출력 GB당 $0.05 · 저장 GB당 월 $0.08(복제 전)</span><span class="cta-cell"><a class="cta-sm" href="https://www.confluent.io/pricing/" data-tool="confluent" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 컨플루언트 클라우드">요금 확인</a></span></td>
+              <td>자동 확장 서버리스 클러스터. 관리형 커넥터 80개 이상, 스키마 레지스트리, ksqlDB와 플링크 사용 가능, 공개 연결, 가동 시간 99.5% 보장.</td>
+              <td>유입 250 MBps, 유출 750 MBps, 파티션 1,500개, 저장 5 TB, 월 시작 비용 추정 $0.</td>
+              <td>탄력 단위를 시간당, 데이터 전송을 GB당, 저장을 GB당 월로 받습니다. 연간 약정과 대량 할인은 협상합니다.</td>
+              <td class="trap-cell">$0 시작은 무료 단위 하나에 들어갈 때만입니다. 저장은 복제 전 기준이라 583 GiB를 사본 3개로 두면 월 $46.64가 약 $139.92가 됩니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">컨플루언트 클라우드</span>
+                <span class="prod-name">스탠다드</span>
+              </th>
+              <td><span class="price-main">단위당 시간 $0.75</span><span class="price-sub">전송 GB당 $0.035~$0.050 · 저장 GB당 월 $0.08, 월 약 $385부터</span><span class="cta-cell"><a class="cta-sm" href="https://www.confluent.io/pricing/" data-tool="confluent" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 컨플루언트 클라우드">요금 확인</a></span></td>
+              <td>단위 1개에서 가동 시간 99.9%, 2개 이상에서 99.99% 보장. 저장 무제한, 감사 기록, 사용량에 따라 커지는 30% 이상 처리량 절감.</td>
+              <td>유입 250 MBps, 유출 750 MBps, 파티션 2,500개, 저장 무제한.</td>
+              <td>월 시작 비용 추정은 가동률 70%(클러스터가 약 70% 시간 동안 켜져 있고 놀 때는 0으로 줄어든다고 가정)를 씁니다.</td>
+              <td class="trap-cell">한 달 내내 730시간 돌면 단위 하나가 월 $547.50이지 $385가 아닙니다. $385는 70% 가정값이고 지역에 따라 단가가 다릅니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">컨플루언트 클라우드</span>
+                <span class="prod-name">엔터프라이즈</span>
+              </th>
+              <td><span class="price-main">단위당 시간 $1.75~$2.25</span><span class="price-sub">전송 GB당 $0.020~$0.050 · 저장 GB당 월 $0.08, 월 약 $895부터</span><span class="cta-cell"><a class="cta-sm" href="https://www.confluent.io/pricing/" data-tool="confluent" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 컨플루언트 클라우드">요금 확인</a></span></td>
+              <td>베이직·스탠다드의 모든 기능에 사설 네트워크만 허용, GBps급 자동 확장, 1,920/5,760 MBps, 파티션 96,000개, 고객 관리 키를 더합니다.</td>
+              <td>단위 1개에서 99.9%, 2개 이상에서 99.99% 보장. 확장된 파티션 한도.</td>
+              <td>단위 단가는 처리량 구간에 따라 다르고 연간 약정과 어드밴티지 패키지는 견적입니다.</td>
+              <td class="trap-cell">엔터프라이즈는 공개 인터넷 연결이 없고 사설 네트워크만 됩니다. $1.75~$2.25 범위에서 실제 단가는 계약으로 정해집니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">컨플루언트 클라우드</span>
+                <span class="prod-name">프레이트</span>
+              </th>
+              <td><span class="price-main">단위당 시간 $2.25(2개 이상)</span><span class="price-sub">전송 GB당 $0.014~$0.030 · 저장 GB당 월 $0.03, 월 약 $2,300부터</span><span class="cta-cell"><a class="cta-sm" href="https://www.confluent.io/pricing/" data-tool="confluent" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 컨플루언트 클라우드">요금 확인</a></span></td>
+              <td>지연 시간을 조금 허용하는 대규모 로그·관측 수집용 객체 저장소 직결 클러스터. 9,120/27,360 MBps, 파티션 50,000개, 가동 시간 99.99%.</td>
+              <td>지연 시간이 약 1~2초까지 늘 수 있고, 단위 2개가 최소여서 730시간 기준 월 $3,285 이상입니다.</td>
+              <td>단위 2개가 최소이고, 저장 단가가 네 등급 중 유일하게 월 $0.03입니다.</td>
+              <td class="trap-cell">최소 2단위 때문에 시작 요금이 두 배가 되고, 1~2초 지연은 100밀리초 미만 업무에는 맞지 않습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">워프스트림</span>
+                <span class="prod-name">데브</span>
+              </th>
+              <td><span class="price-main">월 $100 등급</span><span class="price-sub">15분당 $0.0345 + 쓴 양 GiB당 $0.01 + 저장 GiB당 월 $0.01</span><span class="cta-cell"><a class="cta-sm" href="https://www.warpstream.com/pricing" data-tool="warpstream" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 워프스트림">요금 확인</a></span></td>
+              <td>입문용 BYOC 클러스터. 에이전트 그룹, 클러스터 복구, 토픽 복구, 스키마 검증을 제공합니다.</td>
+              <td>가동 보장 없음, 파티션 최대 4,096개.</td>
+              <td>트래픽이 있는 15분 구간만 청구하고 유휴 클러스터는 무료입니다. 만료되지 않는 $400 크레딧.</td>
+              <td class="trap-cell">가동 보장이 전혀 없고 파티션이 4,096개로 제한됩니다. $100은 730시간 내내 트래픽이 있을 때 15분당 $0.0345를 곱한 값입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">워프스트림</span>
+                <span class="prod-name">펀더멘털</span>
+              </th>
+              <td><span class="price-main">월 $500 등급</span><span class="price-sub">15분당 $0.1725(730시간 $503.70) + 쓴 양 GiB당 $0.01 + 저장 GiB당 월 $0.01</span><span class="cta-cell"><a class="cta-sm" href="https://www.warpstream.com/pricing" data-tool="warpstream" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 워프스트림">요금 확인</a></span></td>
+              <td>운영용 BYOC 클러스터. 가동 시간 99.9% 보장, 파티션 16,384개, 상호 인증, 파티션·네트워크 요금 없음.</td>
+              <td>파티션 16,384개. 사설 연결과 다중 지역 복제는 프로·엔터프라이즈 전용입니다.</td>
+              <td>15분 단위 클러스터 시간, 압축 전 쓰기, 저장을 받습니다. 월 50 TiB를 넘는 쓰기는 GiB당 $0.0075로 내려갑니다.</td>
+              <td class="trap-cell">데이터 영역은 고객 클라우드 계정에서 돌며 요금에 포함되지 않습니다. 읽기는 무료지만 압축 전 용량으로 재기 때문에 압축해도 쓰기 요금은 줄지 않습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">워프스트림</span>
+                <span class="prod-name">프로</span>
+              </th>
+              <td><span class="price-main">월 $1,500 등급</span><span class="price-sub">15분당 $0.52083(730시간 $1,520.82) + 쓰기·저장</span><span class="cta-cell"><a class="cta-sm" href="https://www.warpstream.com/pricing" data-tool="warpstream" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 워프스트림">요금 확인</a></span></td>
+              <td>프로는 사설 연결, 감사 기록, 더 낮은 지연, 전용 제어 영역, 다중 지역 고가용성 복제를 더합니다.</td>
+              <td>가동 시간 99.99% 보장, 파티션 50,000개.</td>
+              <td>펀더멘털과 같은 계량 항목에 클러스터 시간 단가만 높습니다.</td>
+              <td class="trap-cell">730시간 기준 등급 요금은 $1,500이 아니라 $1,520.82이고, 데이터 요금은 따로 붙습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">워프스트림</span>
+                <span class="prod-name">엔터프라이즈</span>
+              </th>
+              <td><span class="price-main">미공개(문의)</span><span class="price-sub">99.999% 보장은 다중 지역 클러스터에서만(없으면 99.99%)</span><span class="cta-cell"><a class="cta-sm" href="https://www.warpstream.com/pricing" data-tool="warpstream" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 워프스트림">요금 확인</a></span></td>
+              <td>파티션 20만 개 이상, 다중 지역 클러스터, 전용 제어 영역, 자체 관리 제어 영역 옵션을 제공하는 최상위 등급.</td>
+              <td>파티션 20만 개 이상. 단일 고객 제어 영역, 사설 네트워크, 자체 관리 제어 영역은 별도 견적입니다.</td>
+              <td>영업 문의. 클러스터 시간 단가는 공개되지 않습니다.</td>
+              <td class="trap-cell">99.999%라는 문구는 다중 지역 클러스터를 추가로 살 때만 적용되고, 기본 엔터프라이즈는 99.99%입니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">2027-01-02 02:15 KST에 공식 요금 페이지와 청구 문서에서 확인했습니다. 레드판다 서버리스 단가는 현재 요금 페이지에 없어 2025-03-25 공식 발표에서 가져왔고, 전용·BYOC는 견적입니다. 컨플루언트 저장 단가는 복제 전 기준입니다. BYOC의 클라우드 요금(에이전트 서버, 객체 저장소, 요청 요금), 세금, 협상 할인은 뺐습니다. 컨플루언트는 1 GB를 2의 30제곱 바이트로 계산합니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 업체의 가격은 어떻게 만들어지고 어디에서 뛰는가?</h2>
+      <p class="section-lead">계량 방식이 세 가지로 다릅니다. 레드판다의 다섯 항목 서버리스 요금표, 복제 전 저장 단가가 붙은 컨플루언트의 탄력 단위, 고객 클라우드 안에서 클러스터 시간과 압축 전 GB로 받는 워프스트림입니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-redpanda" aria-labelledby="card-card-redpanda-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">다섯 항목 · 서버리스 100 MB/s 상한</span>
+          </div>
+          <h3 id="card-card-redpanda-title">레드판다 — 단단한 상한이 있는 서버리스 계량</h3>
+          <p class="card-price">켜짐 시간당 $0.10 · 파티션 시간당 $0.0015 · 쓰기 GB당 $0.045 · 읽기 GB당 $0.04 · 저장 GB당 월 $0.09</p>
+          <dl class="specs">
+            <dt>서버리스 단가</dt><dd>켜짐 시간당 $0.10, 파티션 개당 시간당 $0.0015, 쓰기 GB당 $0.045, 읽기 GB당 $0.04, 저장 GB당 월 $0.09입니다(2025년 3월 공식 발표 값이며 현재 요금 페이지에는 단가가 없습니다).</dd>
+            <dt>서버리스 한도</dt><dd>쓰기 최대 100 MB/s, 읽기 최대 300 MB/s, 파티션 5,000개, 가동 시간 99.9% 보장, 멀티테넌트 AWS·GCP, AWS 사설 네트워크, 구글·깃허브 통합 로그인, 카프카 접근 제어 목록.</dd>
+            <dt>계량 항목</dt><dd>서버리스는 켜짐 시간, 쓰고 읽은 GB(헤더 제외), 시간당 파티션, 시간당 객체 저장량을 받습니다. 파티션과 저장이 모두 없을 때만 켜짐 요금이 붙지 않습니다. 1시간 미만 사용도 1시간으로 청구됩니다.</dd>
+            <dt>BYOC와 전용</dt><dd>BYOC는 AWS·GCP·Azure의 고객 네트워크에서 쓰기 2 GB/s, 읽기 4 GB/s, 파티션 112,500개, 가동 시간 99.99% 보장, 연간 약정, 14일 체험을 제공하며 연산은 RPU(1 RPU=가상 코어 2개+메모리 8 GB)로 받습니다. 전용 등급은 유입 20 MBps부터 400/800 MBps까지입니다.</dd>
+            <dt>직접 설치 에디션</dt><dd>커뮤니티 에디션은 법인당 CPU 코어 50개까지 무료입니다. 엔터프라이즈 에디션은 30일 체험을 주고 세밀한 접근 제어 목록, 외부 인증(커버로스, OIDC), 감사 기록, 24시간 지원, 전담 담당자를 더합니다.</dd>
+            <dt>무료 체험과 크레딧</dt><dd>서버리스는 카드 없이 시작할 수 있고, BYOC는 14일 체험이며, 서버리스 발표 자료는 무료 체험과 AWS 마켓플레이스 $300 크레딧을 안내했습니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 레드판다 서버리스는 세 곳 중 파티션 항목까지 포함한 GB 단가표를 유일하게 갖고 있어 작은 클러스터를 계산하기 쉽습니다. 다만 그 표는 2025년 것이고 현재 페이지에는 단가가 없으며, 쓰기 100 MB/s 상한 때문에 커지는 사용량은 견적으로 밀려납니다. 유휴 비용을 확인하세요. 트래픽이 없어도 파티션과 켜짐 요금으로 월 $105.85가 나옵니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">redpanda.com/pricing</span>
+                <a class="cta" href="https://www.redpanda.com/pricing" data-tool="redpanda" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 레드판다">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">청구 문서</span>
+                <a class="cta" href="https://docs.redpanda.com/cloud-data-platform/billing/billing/" data-tool="redpanda" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 청구 문서">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-confluent" aria-labelledby="card-card-confluent-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">첫 단위 무료 · 복제 전 저장 단가</span>
+          </div>
+          <h3 id="card-card-confluent-title">컨플루언트 클라우드 — 무료 첫 단위가 있는 탄력 요금</h3>
+          <p class="card-price">베이직: 첫 단위 무료 후 시간당 $0.14 · 스탠다드 시간당 $0.75 · 엔터프라이즈 $1.75~$2.25 · 프레이트 $2.25(2개 이상)</p>
+          <dl class="specs">
+            <dt>베이직</dt><dd>첫 단위 무료 후 시간당 $0.14, 데이터 입출력 GB당 $0.05, 저장 GB당 월 $0.08(복제 전), 250/750 MBps, 파티션 1,500개, 저장 5 TB, 가동 시간 99.5% 보장, 월 시작 비용 추정 $0.</dd>
+            <dt>스탠다드</dt><dd>시간당 $0.75, 전송 GB당 $0.035~$0.050, 저장 GB당 월 $0.08, 250/750 MBps, 파티션 2,500개, 저장 무제한, 단위 1개 99.9%·2개 이상 99.99% 보장, 가동률 70% 가정 시 월 약 $385부터.</dd>
+            <dt>엔터프라이즈와 프레이트</dt><dd>엔터프라이즈는 시간당 $1.75~$2.25, 전송 GB당 $0.020~$0.050, 1,920/5,760 MBps, 파티션 96,000개, 사설 네트워크만, 월 약 $895부터입니다. 프레이트는 시간당 $2.25에 단위 2개 최소, 저장 GB당 월 $0.03, 9,120/27,360 MBps, 파티션 50,000개, 1~2초 지연, 월 약 $2,300부터입니다.</dd>
+            <dt>할인과 약정</dt><dd>대량 할인은 연간 약정과 함께 미리 협상합니다. 자동 구간 할인은 사용량이 늘면 깊어지고, 어드밴티지 패키지는 단위·플링크·커넥트 작업·테이블플로 토픽의 월 최소 수량을 약정합니다.</dd>
+            <dt>청구 단위</dt><dd>스트리밍 클러스터는 시간당 단위, 네트워크는 GB당, 저장은 GB당 시간으로 받습니다. 컨플루언트는 저장과 처리량을 2의 30제곱 바이트 기준 GB로 세고, 세계 표준시로 청구하며, 지역에 따라 가격이 다릅니다.</dd>
+            <dt>복제 전 표기</dt><dd>요금 페이지에 “표시된 가격은 복제 전 가격입니다”라고 적혀 있습니다. 사본 3개를 세면 583 GiB 저장 항목이 월 $46.64에서 약 $139.92로 올라 레드판다 서버리스와의 순위가 바뀝니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 사용량이 무료 단위 하나에 들어간다면 베이직이 실제 운영 클러스터를 돌리는 가장 싼 방법이고, 같은 청구서로 플링크와 커넥터, 거버넌스까지 키울 수 있습니다. 사본 3개 저장 비용과 스탠다드 $385 뒤에 숨은 70% 가정을 꼭 반영하고, 연간 약정 전에 대량 할인표를 받으세요.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">confluent.io/pricing</span>
+                <a class="cta" href="https://www.confluent.io/pricing/" data-tool="confluent" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 컨플루언트 클라우드">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">컨플루언트 청구 문서</span>
+                <a class="cta" href="https://docs.confluent.io/cloud/current/billing/overview.html" data-tool="confluent" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 컨플루언트 청구 문서">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-warpstream" aria-labelledby="card-card-warpstream-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">파티션·네트워크 요금 없음 · 고객 클라우드에서 실행</span>
+          </div>
+          <h3 id="card-card-warpstream-title">워프스트림 — 고객 계정에서 객체 저장소로 돌리는 카프카</h3>
+          <p class="card-price">데브 월 $100 · 펀더멘털 월 $500 · 프로 월 $1,500 · 쓰기 GiB당 $0.01부터 · 저장 GiB당 월 $0.01부터</p>
+          <dl class="specs">
+            <dt>클러스터 등급</dt><dd>데브 월 $100(가동 보장 없음, 파티션 4,096개), 펀더멘털 월 $500(99.9%, 파티션 16,384개), 프로 월 $1,500(99.99%, 파티션 50,000개), 엔터프라이즈 견적(다중 지역 99.999%, 파티션 20만 개 이상).</dd>
+            <dt>클러스터 시간</dt><dd>클러스터가 요청을 받은 15분 구간마다 부과합니다. 15분당 $0.0345(데브), $0.1725(펀더멘털), $0.52083(프로)이고, 730시간 내내 돌면 월 $100.74, $503.70, $1,520.82입니다.</dd>
+            <dt>쓰기와 저장</dt><dd>쓰기는 압축 전 GiB로 받습니다. 월 50 TiB까지 GiB당 $0.01이고 7,800 TiB를 넘으면 $0.0075, $0.0055, $0.004, $0.003으로 내려갑니다. 저장은 월 50 TiB까지 GiB당 월 $0.01이고 1,800 TiB를 넘으면 $0.004입니다.</dd>
+            <dt>받지 않는 요금</dt><dd>에이전트·코어·파티션 요금이 없고, BYOC 클러스터의 네트워크 입출력 요금도 없습니다. 복제 추가 요금이 없고, 트래픽이 멈추면 유휴 클러스터는 무료이며, 카드 없이 만료되지 않는 $400 크레딧을 줍니다.</dd>
+            <dt>지연 시간과 추가 기능</dt><dd>일반 쓰기는 중간값 250 ms·99백분위 500 ms, 종단 간 중간값 500 ms·99백분위 900 ms입니다. 객체 저장소에서 33 ms를 내는 라이트닝 토픽, 사설 네트워크, 단일 고객 제어 영역, 자체 관리 제어 영역은 별도 견적입니다.</dd>
+            <dt>그래도 내는 요금</dt><dd>데이터 영역은 고객 클라우드 계정에서 돌기 때문에 에이전트 서버, 객체 저장소, 요청 요금은 고객 클라우드 청구서에 붙습니다. 워프스트림은 에이전트 요금을 따로 받지 않으며 BYOC 클러스터는 압축 전 쓰기, 클러스터 시간, 저장만 받는다고 밝힙니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 워프스트림은 읽기, 파티션, 유휴 시간에 요금이 없어 두 사용량 모두에서 업체 요금이 가장 낮습니다. 함정은 그 요금이 비용의 일부라는 점입니다. 에이전트와 객체 저장소에 대한 고객 클라우드 요금은 빠져 있고, 쓰기는 압축 전 용량으로 재며, 싼 데브 등급에는 가동 보장이 없습니다. 대용량 로그와 관측 수집이라면 확실한 가격 우위가 있습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">warpstream.com/pricing</span>
+                <a class="cta" href="https://www.warpstream.com/pricing" data-tool="warpstream" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 워프스트림">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">워프스트림 요금 질문 답변</span>
+                <a class="cta" href="https://www.warpstream.com/pricing#faqs" data-tool="warpstream" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 워프스트림 요금 질문 답변">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 공식 페이지에 없어서 비교할 수 없는 항목은 무엇인가?</h2>
+      <p class="section-lead">몇몇 단가는 영업 견적으로만 안내되고, 한 업체의 GB 단가표는 현재 페이지에서 더 이상 볼 수 없습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>레드판다 전용·BYOC 단가</strong> — 요금 페이지에 전용·BYOC 클러스터의 한도와 기능은 있지만 단가는 없습니다. 연간 약정 견적이며 가격 계산기는 상담 신청서입니다.</li>
+              <li><strong>레드판다 서버리스 현재 단가</strong> — 오늘의 요금 페이지(시작 안내 페이지로 넘어감)에는 단가가 없습니다. 이 글의 GB·파티션 단가는 레드판다가 2025-03-25에 낸 발표에서 가져왔습니다.</li>
+              <li><strong>컨플루언트 전용 클러스터 가격</strong> — 컨플루언트는 미리 할당한 용량으로 전용 클러스터를 팔며, 요금 페이지에는 “자세한 내용은 문의”라고만 적혀 있고 단가가 없습니다.</li>
+              <li><strong>컨플루언트 업무별 단위 수</strong> — 페이지는 단위가 자동으로 늘어난다고만 설명하고, 주어진 처리량과 파티션 수에 단위가 몇 개 필요한지는 공개하지 않습니다. 그래서 큰 사용량에서 첫 단위 무료 가정을 확인할 수 없습니다.</li>
+              <li><strong>컨플루언트 대량 할인·어드밴티지 패키지 단가</strong> — 할인 제도는 설명되어 있지만 할인표는 팝업이나 영업 상담 뒤에 있습니다.</li>
+              <li><strong>워프스트림 엔터프라이즈 클러스터 시간 단가</strong> — 엔터프라이즈, 전용 제어 영역, 사설 네트워크, 자체 관리 제어 영역은 모두 “문의”입니다.</li>
+              <li><strong>워프스트림 추가 제품</strong> — 테이블플로(쓰기 GiB당 $0.04~$0.012)와 스키마 레지스트리(클러스터 시간)는 별도 요금표가 있고 이 글의 합계에는 넣지 않았습니다.</li>
+              <li><strong>BYOC 클라우드 요금</strong> — 에이전트 서버, 객체 저장소, 요청 요금, 가용 영역 간 전송, 네트워크 주소 변환 요금은 고객 계정과 업무 형태에 따라 달라 어느 업체도 공개하지 않습니다.</li>
+          </ul>
+          <p>업체가 단가를 공개하지 않으면 다른 업체 가격으로 추정하지 않고 미공개로 적었습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 이 비교에서 실제로 확인한 가격·사용량·가정은 무엇인가?</h2>
+      <p class="section-lead">아래 모든 단가는 2027-01-02 02:15 KST에 각사 공식 요금 페이지, 청구 문서, 발표 자료에서 직접 읽었습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">아래 모든 단가는 2027-01-02 02:15 KST에 각사 공식 요금 페이지, 청구 문서, 발표 자료에서 직접 읽었습니다.</p>
+        <ul class="tldr-points">
+          <li>가격은 세금 전 정가이며 이 글의 모든 수치에 “2027-01-02 02:15 KST 확인” 시각이 적용됩니다. 컨플루언트와 워프스트림 가격은 클라우드 지역에 따라 다릅니다.</li>
+          <li>사용량 A(작음): 월 쓰기 2,500 GiB(약 1 MiB/s), 소비자 그룹 3개의 7,500 GiB 읽기, 7일 보관(583 GiB 저장), 파티션 30개, 월 730시간. 사용량 B(중간): 쓰기 25,000 GiB, 읽기 25,000 GiB, 저장 5,833 GiB, 파티션 100개, 730시간.</li>
+          <li>레드판다 서버리스는 현재 요금 페이지에 단가가 없어 2025년 3월 공식 단가(시간당 $0.10, 파티션 시간당 $0.0015, 쓰기 GB당 $0.045, 읽기 GB당 $0.04, 저장 GB당 월 $0.09)를 썼고, 전용·BYOC는 견적이라 합계에서 뺐습니다.</li>
+          <li>컨플루언트 합계는 베이직에서 무료 단위 하나에 들어간다고 가정했습니다. 스탠다드는 단위 1개를 730시간 시간당 $0.75로 계산하고 전송 단가 $0.035~$0.050의 낮은 쪽을 썼습니다. 저장은 요금표의 복제 전 단가로 계산했고, 사본 3개 값은 같은 데이터를 세 번 저장한다고 가정했습니다.</li>
+          <li>워프스트림 합계는 업체 요금만 셌습니다(730시간 연속 트래픽의 15분 단가, 압축 전 쓰기, 저장). 에이전트 서버와 객체 저장소의 클라우드 요금은 뺐습니다. 데브·펀더멘털·프로는 등급 정가를 썼습니다.</li>
+          <li>3년 총액은 월 비용에 36을 곱한 값입니다. 세금, 협상 할인, 연간 약정 가격, 추가 기능, BYOC 클라우드 요금, 지원 요금, 사용량 증가는 뺐습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 가격만 보고 카프카 호환 플랫폼을 고르기 전에 무엇을 확인해야 할까?</h2>
+      <p class="section-lead">광고 단가를 비교하기 전에 내 스트림으로 아래 여섯 가지를 확인해 보세요.</p>
+      <ol class="steps">
+          <li>MB/s가 아니라 GiB로 세 가지를 적으세요. 월 쓰기 GiB, 소비자 그룹 수를 곱한 월 읽기 GiB, 보관 기간에 따른 저장 GiB입니다. 이 글의 업체들은 세 숫자를 서로 다르게 계량합니다.</li>
+          <li>저장 단가가 복제 전인지 후인지 확인하세요. 컨플루언트의 GB당 월 $0.08은 복제 전이라 사본 3개면 약 $0.24가 되고, 워프스트림의 GiB당 월 $0.01은 복제까지 포함한 값입니다.</li>
+          <li>파티션과 유휴 시간을 세세요. 레드판다 서버리스는 파티션 시간당 $0.0015와 파티션·저장이 있는 동안 시간당 $0.10을 받지만, 워프스트림은 파티션과 유휴 클러스터에 요금이 없습니다.</li>
+          <li>압축률을 재세요. 워프스트림은 압축 전 쓰기를 받기 때문에 압축률 4대 1이 쓰기 요금을 줄이지 않고, 컨플루언트와 레드판다는 쓴 데이터 기준으로 유입을 받습니다.</li>
+          <li>상한을 알아 두세요. 레드판다 서버리스는 쓰기 100 MB/s, 읽기 300 MB/s에서 멈추고, 컨플루언트 베이직은 파티션 1,500개와 저장 5 TB가 한도입니다. 넘으면 견적 영역으로 갑니다.</li>
+          <li>견적이 어떤 기준인지 물어보세요. 연간 약정 할인, 어드밴티지 패키지, 단위 수, BYOC 클라우드 요금은 모두 요금 페이지에 없어도 청구서를 바꿉니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>레드판다 서버리스는 GB당 얼마인가?</span></h3>
+          <p>레드판다가 2025-03-25에 낸 공식 서버리스 발표에 따르면 클러스터 시간당 $0.10, 파티션 시간당 $0.0015, 쓰기 GB당 $0.045, 읽기 GB당 $0.04, 저장 GB당 월 $0.09입니다. 현재 요금 페이지(redpanda.com/pricing)는 시작 안내 페이지로 넘어가며 단가를 적지 않고, 가격 계산기는 상담 신청서입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>컨플루언트 클라우드 베이직은 얼마인가?</span></h3>
+          <p>베이직은 첫 단위가 무료이고 그다음부터 시간당 $0.14입니다. 데이터 입출력은 GB당 $0.05, 저장은 GB당 월 $0.08이며 요금표에 복제 전 가격이라고 적혀 있습니다. 유입 250 MBps, 유출 750 MBps, 파티션 1,500개, 저장 5 TB, 가동 시간 99.5% 보장이고 월 시작 비용 추정은 $0입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>워프스트림은 얼마인가?</span></h3>
+          <p>워프스트림은 클러스터 시간, 압축 전 쓰기, 압축 전 저장만 받고 파티션·네트워크 요금이 없습니다. 데브 월 $100(가동 보장 없음, 파티션 4,096개), 펀더멘털 월 $500(99.9%, 파티션 16,384개), 프로 월 $1,500(99.99%, 파티션 50,000개)이고 클러스터 시간은 15분당 $0.0345, $0.1725, $0.52083입니다. 쓰기는 GiB당 $0.01, 저장은 GiB당 월 $0.01부터입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>월 쓰기 2,500 GiB 기준으로 어디가 가장 싼가?</span></h3>
+          <p>고객 클라우드 요금을 빼고 업체에 내는 요금은 워프스트림 펀더멘털이 월 $534.53(3년 $19,243.08)으로 가장 낮고, 컨플루언트 베이직이 요금표의 복제 전 저장 단가로 월 $546.64(3년 $19,679.04), 레드판다 서버리스가 월 $570.82(3년 $20,549.52)입니다. 컨플루언트 저장에 사본 3개를 세면 베이직은 월 약 $639.92가 됩니다. 워프스트림 데브는 월 $131.57이지만 가동 보장이 없습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>레드판다 서버리스 한도를 넘으면 어떻게 되나?</span></h3>
+          <p>레드판다 서버리스는 쓰기 100 MB/s, 읽기 300 MB/s, 파티션 5,000개가 최대입니다. 이를 넘으면 유입 20 MBps(1등급)부터 400/800 MBps(5등급)까지의 전용 또는 BYOC 클러스터로 옮겨가며, 연간 약정과 견적으로 판매합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>컨플루언트 요금표의 복제 전 표기는 무슨 뜻인가?</span></h3>
+          <p>컨플루언트는 요금표 아래에 “표시된 가격은 복제 전 가격입니다”라고 적습니다. 583 GiB를 월 GB당 $0.08로 저장하면 $46.64이지만, 같은 데이터를 사본 3개로 저장하면 약 $139.92입니다. 워프스트림은 복제 전 단가를 적는 업체가 실제로는 저장 단가의 약 세 배를 받는다고 설명합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>워프스트림은 파티션, 읽기, 유휴 시간에 요금을 받나?</span></h3>
+          <p>아니요. 요금 질문 답변은 파티션 요금, BYOC 네트워크 입출력 요금, 복제 추가 요금이 없고 유휴 클러스터도 무료라고 밝힙니다. 클러스터 시간은 트래픽이 있는 15분 구간에만 쌓이고, 유휴 연산은 고객이 에이전트 서버를 0대로 줄입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>워프스트림은 컨플루언트 소속인가?</span></h3>
+          <p>네. 컨플루언트가 2024-09-09 워프스트림을 인수했습니다. 컨플루언트 요금 페이지에도 컨플루언트 클라우드, 컨플루언트 플랫폼, 프라이빗 클라우드와 함께 워프스트림 BYOC 탭이 있지만, 워프스트림은 자체 요금 페이지와 자체 계량 방식을 유지합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>무료로 써 볼 수 있는 방법이 있나?</span></h3>
+          <p>레드판다 서버리스는 카드 없이 시작할 수 있고 BYOC는 14일 체험이며, 직접 설치하는 커뮤니티 에디션은 법인당 CPU 코어 50개까지 무료입니다. 컨플루언트 클라우드 베이직은 무료 단위 하나로 월 $0부터 시작합니다. 워프스트림은 카드 없이 만료되지 않는 $400 크레딧을 줍니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>컨플루언트 스탠다드 시작 가격은 어떻게 계산한 것인가?</span></h3>
+          <p>컨플루언트는 스탠다드 월 시작 비용 추정을 약 $385로 적고 가동률 70% 가정을 씁니다. 클러스터가 약 70% 시간 동안 켜져 있고 놀 때는 0으로 줄어든다고 봅니다. 730시간을 꽉 채우면 시간당 $0.75 기준 단위 하나가 데이터 전송과 저장을 빼고 월 $547.50입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-02 02:15 KST에 확인한 공식 업체 페이지와 문서입니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>레드판다 — 요금</span></h3>
+          <p>https://www.redpanda.com/pricing — 서버리스 한도(쓰기 100 MB/s, 읽기 300 MB/s, 파티션 5,000개, 99.9% 보장), BYOC 한도(2 GB/s, 4 GB/s, 파티션 112,500개, 99.99%), 엔터프라이즈 에디션 30일 체험, 커뮤니티 에디션 법인당 CPU 코어 50개 무료.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>레드판다 — 새 레드판다 서버리스(2025-03-25)</span></h3>
+          <p>https://www.redpanda.com/blog/new-redpanda-serverless — 공식 서버리스 단가: 시간당 $0.10, 쓰기 GB당 $0.045, 읽기 GB당 $0.04, 파티션 시간당 $0.0015, 저장 GB당 월 $0.09. 컨플루언트 베이직·스탠다드와의 비교표.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>레드판다 — 청구 및 지원</span></h3>
+          <p>https://docs.redpanda.com/cloud-data-platform/billing/billing/ — 서버리스·전용·BYOC 계량 규칙: 켜짐 시간, 유입, 유출, 파티션, 저장, RPU(1 RPU=가상 코어 2개+메모리 8 GB), 1시간 올림, 세계 표준시.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>레드판다 — 전용 등급과 지역</span></h3>
+          <p>https://docs.redpanda.com/cloud-data-platform/reference/tiers/dedicated-tiers/ — 1등급 20/60 MBps·파티션 2,000개부터 5등급 400/800 MBps·파티션 45,600개까지.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>컨플루언트 클라우드 — 요금</span></h3>
+          <p>https://www.confluent.io/pricing/ — 베이직·스탠다드·엔터프라이즈·프레이트 단가, 입출력, 저장, 한도, 시작 비용 추정, 복제 전 표기, 할인 구조, 2의 30제곱 바이트와 세계 표준시 기준.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>워프스트림 — 요금</span></h3>
+          <p>https://www.warpstream.com/pricing — 등급 $100·$500·$1,500, 15분 단위 클러스터 시간 단가, 쓰기·저장 구간, 파티션·네트워크 요금 없음, 유휴 클러스터 규칙, $400 크레딧, 지연 시간, 질문 답변.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>컨플루언트 — 워프스트림 인수(2024-09-09)</span></h3>
+          <p>https://www.confluent.io/press-release/confluent-acquires-warpstream-to-advance-next-gen-byoc-data-streaming/ — 컨플루언트의 워프스트림 인수 발표.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격은 2027-01-02 02:15 KST에 확인한 세금 전 정가이며 바뀔 수 있습니다. 제휴·협찬 링크가 없습니다: 이 페이지의 모든 링크는 업체 공식 사이트로 바로 연결되며 수수료를 받지 않습니다. 레드판다 서버리스 단가는 현재 요금 페이지에 없어 레드판다가 2025-03-25에 낸 발표에서 가져왔고, 전용·BYOC 단가는 견적입니다. 컨플루언트 저장 단가는 복제 전 기준입니다. 3년 총액은 공개된 월 정가에 36을 곱한 값이며 세금, 협상 할인, 연간 약정, 추가 기능, BYOC 클라우드 요금, 사용량 증가는 뺐습니다. 이 글은 가격 비교이며 법률 자문이 아닙니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

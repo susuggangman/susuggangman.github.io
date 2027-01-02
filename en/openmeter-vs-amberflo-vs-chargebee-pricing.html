@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenMeter (Kong Konnect) vs Amberflo vs Chargebee 2027: Event Limits, Billing-Volume Fees and the Overage Cliff</title>
+  <meta name="description" content="OpenMeter (now Kong Konnect Metering and Billing) vs Amberflo vs Chargebee pricing checked 2027-01-02: Konnect Plus starts at $25 a month plus $20 per million ingested events (up to 10 million) and 0.4% of billing volume up to $250,000, Amberflo lists Startups at $99 and Growth at $599 with $5 per extra 10,000 events and 0.54% of extra billing volume, and Chargebee Flow charges 0.80% of invoicing volume or $99 plus 0.65% with 100 million usage events included.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/openmeter-vs-amberflo-vs-chargebee-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/openmeter-vs-amberflo-vs-chargebee-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/openmeter-vs-amberflo-vs-chargebee-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/openmeter-vs-amberflo-vs-chargebee-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/openmeter-vs-amberflo-vs-chargebee-pricing.html">
+  <meta property="og:title" content="OpenMeter (Kong Konnect) vs Amberflo vs Chargebee 2027: Event Limits, Billing-Volume Fees and the Overage Cliff">
+  <meta property="og:description" content="Metering and usage-billing engines compared at 5 million events and $50,000 billings: per-event rates, billing-volume percentages, event caps and 3-year totals.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/openmeter-vs-amberflo-vs-chargebee-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenMeter (Kong Konnect) vs Amberflo vs Chargebee pricing comparison for 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenMeter (Kong Konnect) vs Amberflo vs Chargebee 2027: Event Limits, Billing-Volume Fees and the Overage Cliff">
+  <meta name="twitter:description" content="Metering and usage-billing engines compared at 5 million events and $50,000 billings: per-event rates, billing-volume percentages, event caps and 3-year totals.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/openmeter-vs-amberflo-vs-chargebee-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "OpenMeter (Kong Konnect) vs Amberflo vs Chargebee 2027: Event Limits, Billing-Volume Fees and the Overage Cliff",
+  "url": "https://a2alabs.dev/en/openmeter-vs-amberflo-vs-chargebee-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "OpenMeter (now Kong Konnect Metering and Billing) vs Amberflo vs Chargebee pricing checked 2027-01-02: Konnect Plus starts at $25 a month plus $20 per million ingested events (up to 10 million) and 0.4% of billing volume up to $250,000, Amberflo lists Startups at $99 and Growth at $599 with $5 per extra 10,000 events and 0.54% of extra billing volume, and Chargebee Flow charges 0.80% of invoicing volume or $99 plus 0.65% with 100 million usage events included.",
+  "numberOfItems": 11,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "OpenMeter Open source (Apache 2.0) — $0 licence self-hosted; Kafka, ClickHouse, Postgres and staff on you",
+      "description": "CloudEvents ingestion, meters and real-time aggregation, plans, subscriptions, credits, entitlements, customer portal, Stripe integration, REST API and SDKs.",
+      "url": "https://github.com/openmeterio/openmeter",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Kong Konnect Plus (Metering and Billing rates) — From $25/month + usage $20 per million events · 0.4% of billing volume",
+      "description": "Managed OpenMeter engine: ingest events in CloudEvents, meters, pricing, invoicing, token budgeting and observability, 30-day free trial, no credit card.",
+      "url": "https://www.konghq.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Kong Konnect Enterprise (Metering and Billing) — Custom, billed annually volume discounts on events and billing volume",
+      "description": "Plus features plus access controls, audit logging, higher limits, dedicated support and custom volumes.",
+      "url": "https://www.konghq.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Amberflo Startups — $99/month up to 10,000 meter events and $10,000 billing volume",
+      "description": "Cloud metering and billing platform, meters, pricing plans, invoicing, dashboards, 30-day free trial (no free plan listed).",
+      "url": "https://www.amberflo.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Amberflo Growth — $599/month 500,000 events and $100,000 billing volume; extra events $5 per 10,000; extra volume 0.54%",
+      "description": "Everything in Startups with larger pools, workflows and support.",
+      "url": "https://www.amberflo.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Amberflo Custom (and Essential) — Quote for $1M+ monthly billing volume and unlimited events",
+      "description": "Custom pricing with unlimited workflows, bulk discounts, single sign-on and role-based access; Essential is listed as request a demo.",
+      "url": "https://www.amberflo.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Chargebee Flow — pay as you go — 0.80% of monthly invoicing volume $400 a month at $50,000; $800 at $100,000",
+      "description": "Price book and invoicing, usage ingestion and billing, real-time usage limits and alerts, usage and revenue analytics, pricing tables, 40+ payment gateways.",
+      "url": "https://www.chargebee.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Chargebee Flow — monthly commit — $99/month + 0.65% $424 a month at $50,000; $749 at $100,000",
+      "description": "Same features as pay-as-you-go Flow with a lower rate for a $99 monthly fee.",
+      "url": "https://www.chargebee.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Chargebee Enterprise — Quote paid add-ons up to 500 million usage events",
+      "description": "Multi-entity management, account hierarchy, contract terms, on-demand discounting; paid add-ons up to 500 million usage events, enterprise access controls, data export to GCS, S3 and Snowflake.",
+      "url": "https://www.chargebee.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Kong Konnect Event deduplication and retention rules — Included rule dedupe 24 hours; retention 2 years",
+      "description": "Events are deduplicated by ID and source inside a 24-hour window and stored for two years by default.",
+      "url": "https://developer.konghq.com/metering-and-billing/events/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Chargebee Gateway and payment fees — Separate charged by your payment gateway",
+      "description": "Plug-and-play connection to 40+ payment gateways, checkout pages, customer portal and dunning.",
+      "url": "https://www.chargebee.com/pricing/",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/openmeter-vs-amberflo-vs-chargebee-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does OpenMeter cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenMeter is free under Apache 2.0 if you self-host it. Its managed form, Kong Konnect Metering and Billing, is sold on Konnect Plus from $25 a month plus $20 per million ingested events (up to 10 million) and 0.4% of billing volume (up to $250,000), with Enterprise for higher volumes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is OpenMeter Cloud still available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenMeter joined Kong in September 2025 and its cloud service is now Konnect Metering and Billing; existing OpenMeter Cloud customers continue to access their environments through openmeter.cloud."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Amberflo cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Amberflo lists Startups at $99 a month (up to 10,000 meter events and $10,000 billing volume) and Growth at $599 a month (up to 500,000 events and $100,000 billing volume), with extra events at $5 per 10,000 and extra billing volume at 0.54%. Custom is quoted for $1 million-plus billing volume and unlimited events. The live page failed its TLS handshake on 2027-01-02 and was last recorded on 2026-09-19."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Chargebee Flow cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Flow is $0 plus 0.80% of monthly invoicing volume, or $99 a month plus 0.65%; both include 100 million usage events a month and 40+ payment gateways. Chargebee’s slider marks $66,000 of monthly invoicing volume as the break-even between the two."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when usage events exceed the included pool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Konnect Plus prompts an upgrade to Enterprise above 10 million events or $250,000 billings. Amberflo Growth charges $5 per extra 10,000 events and 0.54% of extra billing volume. Chargebee publishes no overage price above 100 million events; Enterprise sells up to 500 million as an add-on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Kong count duplicate events?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Konnect deduplicates events with the same ID and source only within a 24-hour window; a retry or backfill older than that is ingested as a new event and counted again. Events sent before a subscription is created are not invoiced."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which option is cheapest at 5 million events and $50,000 billings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kong Konnect Plus is about $325 a month, Chargebee Flow is $400 on pay-as-you-go or $424 on monthly commit, and Amberflo Growth is $2,849 because 4.5 million events over its 500,000 pool add $2,250. Over three years that is $11,700, $14,400 and $102,564."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Chargebee a merchant of record for tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Chargebee is a billing and payments layer that connects to 40+ gateways and tax services; gateway and tax service fees are separate, and Chargebee’s own fee is a percentage of invoicing volume."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I self-host OpenMeter for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, under Apache 2.0, but the docs describe a Kafka-to-ClickHouse pipeline and the releases are beta and can include breaking changes. You pay for cloud infrastructure, monitoring and upgrades, and OpenMeter is not a payment processor or tax engine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Amberflo price AI token usage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Amberflo meters events such as API calls or LLM tokens with dimensions such as model and input or output type, then rates them with per-unit, tiered or prepaid plans. Its published plan caps, however, are 10,000 and 500,000 meter events a month, so heavy token metering is priced in Growth overage packs or a Custom quote."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "OpenMeter vs Amberflo vs Chargebee Pricing Compared",
+      "item": "https://a2alabs.dev/en/openmeter-vs-amberflo-vs-chargebee-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "OpenMeter (Kong Konnect) vs Amberflo vs Chargebee 2027: Event Limits, Billing-Volume Fees and the Overage Cliff",
+  "description": "OpenMeter (now Kong Konnect Metering and Billing) vs Amberflo vs Chargebee pricing checked 2027-01-02: Konnect Plus starts at $25 a month plus $20 per million ingested events (up to 10 million) and 0.4% of billing volume up to $250,000, Amberflo lists Startups at $99 and Growth at $599 with $5 per extra 10,000 events and 0.54% of extra billing volume, and Chargebee Flow charges 0.80% of invoicing volume or $99 plus 0.65% with 100 million usage events included.",
+  "url": "https://a2alabs.dev/en/openmeter-vs-amberflo-vs-chargebee-pricing.html",
+  "image": "https://a2alabs.dev/en/og/openmeter-vs-amberflo-vs-chargebee-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-02 03:15 KST · USD</li>
+      <li>Usage metering and billing engines · events, billing volume, overages</li>
+      <li>OpenMeter (Kong Konnect) · Amberflo · Chargebee</li>
+    </ul>
+    <h1>
+      OpenMeter (Kong Konnect) vs Amberflo vs Chargebee 2027: Event Limits, Billing-Volume Fees and the Overage Cliff
+      <span class="h1-sub">Which usage-billing engine stays cheap at millions of events, and which one charges a percentage of every dollar you bill?</span>
+    </h1>
+    <div class="lede">
+      <p>OpenMeter, Amberflo and Chargebee all promise to turn raw usage events into invoices for AI and software products, but they meter the bill in three different currencies. OpenMeter is an Apache 2.0 project that joined Kong in September 2025; its managed form, Kong Konnect Metering and Billing, is sold on the Konnect Plus plan from $25 a month plus $20 per million ingested events (up to 10 million) and 0.4% of billing volume (up to $250,000). Amberflo lists monthly plans at $99 and $599 that cap both meter events and billing volume and charge $5 per extra 10,000 events and 0.54% of extra billing volume. Chargebee’s Flow plan charges 0.80% of monthly invoicing volume, or $99 a month plus 0.65%, and includes 100 million usage events a month.</p>
+      <p>This guide prices the same two workloads (5 million events with $50,000 in monthly billing volume, and 10 million events with $100,000) on every published rate, then lists the caps, overages, retention rules and trial limits that decide what a spike month costs. Orb, which the brief named, was replaced with Chargebee because the live A2A Labs guide Orb vs Lago vs Metronome already covers Orb; every link goes to the vendor’s official page and no affiliate link is used.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-02T03:15+09:00">2027-01-02 03:15 KST</time> (18:15 UTC)</li>
+      <li><strong>Basis</strong>Official pricing pages, rate cards, product documentation and developer docs</li>
+      <li><strong>Currency</strong>USD, before tax</li>
+      <li><strong>Plans</strong>OpenMeter Apache 2.0 free · Kong Konnect Plus from $25/month plus usage · Amberflo Startups $99, Growth $599, Custom · Chargebee Flow $0 + 0.80% or $99 + 0.65%, Enterprise custom</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-02 03:15 KST · USD · Usage metering and billing engine pricing · official pages · Prices may change</p>
+        <p>Figures were read on 2027-01-02 03:15 KST from openmeter.io/pricing, openmeter.io/about, konghq.com/pricing (Metering and Billing rates and the Plus and Enterprise plan cards), developer.konghq.com metering and billing docs, chargebee.com/pricing, and docs.amberflo.io. Amberflo’s pricing page at amberflo.io/pricing failed its TLS handshake from our network on the check date, so the $99 and $599 plan figures are the vendor’s published pricing-page values as last recorded on 2026-09-19 and are flagged as not re-read live.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> What do OpenMeter, Amberflo and Chargebee cost at 5 million events and $50,000 in monthly billings?</h2>
+      <p class="section-lead">Prices are official list rates read on 2027-01-02 03:15 KST. Workload A is 5 million metered events and $50,000 in monthly billing volume; workload B is 10 million events and $100,000; workload C is 500,000 events and $10,000. Each is a platform fee plus whatever the vendor charges for events and billing volume.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · OpenMeter vs Amberflo vs Chargebee · CHECKED 2027-01-02 03:15 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer: OpenMeter (Kong Konnect), Amberflo and Chargebee on 5 million events and $50,000 billing volume (USD, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Small product with 500,000 events and $10,000 billings a month</th>
+                <td><strong>Kong Konnect Plus</strong></td>
+                <td><span class="price-main">$75/month</span><br><span class="price-sub">$25 base + $10 events + $40 billing volume</span></td>
+                <td>Metering and Billing on Konnect Plus: ingest CloudEvents, define meters, price plans, invoice, 30-day free trial.</td>
+                <td class="qa-trap">Plus resources have monthly limits (10 million events and $250,000 billing volume); exceeding them brings upgrade prompts and eventually an Enterprise contract. The $25 is the starting price, not a flat cap.</td>
+              </tr>
+              <tr>
+                <th scope="row">Startup with a few million events and a self-hosted engineering team</th>
+                <td><strong>OpenMeter open source</strong></td>
+                <td><span class="price-main">$0 licence</span><br><span class="price-sub">you pay Kafka, ClickHouse, Postgres, hosting and staff</span></td>
+                <td>Apache 2.0 metering and billing engine: real-time aggregation, plans, subscriptions, credits, entitlements, customer portal, Stripe integration.</td>
+                <td class="qa-trap">Releases are labelled beta and can include breaking changes; the project is not a payment processor, tax engine or accounting system, and the operator carries the infrastructure bill.</td>
+              </tr>
+              <tr>
+                <th scope="row">AI product with 5 million events and $50,000 billings a month</th>
+                <td><strong>Chargebee Flow (pay as you go)</strong></td>
+                <td><span class="price-main">$400/month</span><br><span class="price-sub">0.80% of $50,000 · $14,400 over 3 years</span></td>
+                <td>100 million usage events included, usage ingestion and billing, price book and invoicing, real-time usage limits, 40+ payment gateways.</td>
+                <td class="qa-trap">The fee is a percentage of what you invoice, so it grows with price rises and renewals with no ceiling until Enterprise. The monthly-commit variant would cost $424 at this volume; the break-even is $66,000.</td>
+              </tr>
+              <tr>
+                <th scope="row">Team that wants a classic per-tier plan with published event overage</th>
+                <td><strong>Amberflo Growth</strong></td>
+                <td><span class="price-main">$599/month + $5 per 10,000 events</span><br><span class="price-sub">$2,849 a month at 5 million events (450 extra packs) · $102,564 over 3 years</span></td>
+                <td>Up to 500,000 meter events and $100,000 billing volume a month; extra billing volume at 0.54%, extra events at $5 per 10,000.</td>
+                <td class="qa-trap">Growth’s included event pool is only 500,000, so 5 million events adds $2,250 a month in overage packs. Startups covers only 10,000 events; the $99 price is unusable for any real AI workload.</td>
+              </tr>
+              <tr>
+                <th scope="row">10 million events and $100,000 billings, or $1 million billings</th>
+                <td><strong>Kong Konnect Enterprise / Chargebee Enterprise / Amberflo Custom</strong></td>
+                <td><span class="price-main">Quote</span><br><span class="price-sub">all three move to sales once the caps are passed</span></td>
+                <td>Konnect Enterprise adds volume discounts, access controls and no Plus caps; Chargebee Enterprise adds up to 500 million events, hierarchy and multi-entity; Amberflo Custom covers $1 million+ billing volume and unlimited events.</td>
+                <td class="qa-trap">None publishes enterprise rates. At 10 million events and $100,000 billings, Konnect Plus is still $625, Chargebee $749 to $800, and Amberflo Growth $5,349 before any discount.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Checked 2027-01-02 03:15 KST from konghq.com/pricing, openmeter.io/pricing and about page, chargebee.com/pricing, and Amberflo pricing-page figures as last recorded 2026-09-19 (the live page failed TLS from our network). Workloads count one metered event as one ingested usage record, not one invoice line.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">At 5 million events and $50,000 in monthly billing volume, Kong Konnect Plus costs about $325 a month ($11,700 over three years), Chargebee Flow $400 on pay-as-you-go ($14,400) or $424 on monthly commit ($15,264), and Amberflo Growth $2,849 because only 500,000 events are included and 450 extra packs at $5 add $2,250 ($102,564 over three years). At 10 million events and $100,000 billings the gap widens: Konnect Plus $625, Chargebee $749 to $800, Amberflo $5,349. OpenMeter itself is free under Apache 2.0 if you run Kafka and ClickHouse yourself.</p>
+        <ul class="tldr-points">
+          <li>OpenMeter joined Kong in September 2025; the open-source project stays Apache 2.0 on GitHub, while the managed service is sold as Kong Konnect Metering and Billing.</li>
+          <li>Konnect Plus starts at $25 a month plus usage; Metering and Billing charges $20 per million ingested events up to 10 million events and 0.4% of billing volume up to $250,000, with volume discounts on Enterprise.</li>
+          <li>Konnect Enterprise is custom billed annually; the docs note SSO, audit logs and higher limits are Enterprise-only, and Kong’s own plugin page says the Metering and Billing plugin requires a separate purchase, which conflicts with the Plus rate card.</li>
+          <li>Konnect deduplicates events by event ID and source only within 24 hours; a replayed event older than 24 hours is counted again, and events sent before a subscription exists are not invoiced.</li>
+          <li>Metering events are retained for two years by default in Konnect and the retention cannot be configured without contacting support.</li>
+          <li>Amberflo’s listed Startups plan is $99 a month for up to 10,000 meter events and $10,000 billing volume; Growth is $599 for up to 500,000 events and $100,000 billing volume, then $5 per 10,000 extra events and 0.54% of extra billing volume.</li>
+          <li>Amberflo also shows Essential and Custom cards with no fixed price and says the Custom plan starts at $1 million monthly billing volume with unlimited events; the page does not explain how Essential relates to Startups and Growth.</li>
+          <li>Chargebee Flow is $0 plus 0.80% of monthly invoicing volume, or $99 a month plus 0.65%, and includes 100 million usage events a month; its slider marks $66,000 as the break-even.</li>
+          <li>Chargebee Enterprise adds up to 500 million usage events as a paid add-on, but Chargebee publishes no overage rate, rollover rule or trial length for events above the 100 million allowance.</li>
+          <li>Chargebee is a billing and payments layer, not just a meter: 40+ payment gateways plug in, gateway fees are separate, and usage overage beyond the included events is not priced on the page.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Lowest metered bill at 5M events · $325 a month</span>
+          <h3>Kong Konnect Metering and Billing</h3>
+          <p class="pick-price">$25/month plus $20 per million events and 0.4% of billing volume</p>
+          <p>At 5 million events and $50,000 billed, Konnect Plus is $325 a month, and at 10 million and $100,000 it is $625. It also powers the free OpenMeter engine underneath. Watch the Plus caps of 10 million events and $250,000 billing volume and the 24-hour deduplication window.</p>
+          <a class="pick-link" href="#card-openmeter">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Free licence, self-hosted · $0</span>
+          <h3>OpenMeter (Apache 2.0)</h3>
+          <p class="pick-price">Licence $0 plus your Kafka, ClickHouse and hosting</p>
+          <p>For engineering teams that want to own the stack: CloudEvents ingestion, real-time aggregation, pricing plans, credits, entitlements and Stripe integration under Apache 2.0. Releases are beta, so budget engineering time for upgrades and infrastructure.</p>
+          <a class="pick-link" href="#card-openmeter">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">100M events included · 0.80% or $99 + 0.65%</span>
+          <h3>Chargebee Flow</h3>
+          <p class="pick-price">0.80% of monthly invoicing volume or $99/month + 0.65%</p>
+          <p>Flow includes 100 million usage events a month and all the invoicing, price-book and payment-gateway plumbing, which is far more events than Konnect Plus or Amberflo Growth include. The price is a percentage of every dollar invoiced, so it rises with your prices, not just with usage.</p>
+          <a class="pick-link" href="#card-chargebee">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Which cap or percentage turns a metering bill into a surprise?</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Event pools, billing-volume percentages and a 24-hour deduplication window</p>
+            <p>Amberflo’s $599 Growth plan looks generous against $99 Startups, but it includes only 500,000 meter events. An AI product that records a token event per request easily reaches 5 million events a month, and Amberflo’s published overage of $5 per 10,000 events adds $2,250 to the $599 fee. Startups includes just 10,000 events, so a single busy day exhausts it. The page also lists Essential and Custom cards with no price, and does not explain whether Essential replaces Startups or sits beside it.</p>
+            <p>Chargebee Flow flips the risk to revenue. It includes 100 million events, so event spikes are rarely the problem, but its fee is 0.80% of monthly invoicing volume (or 0.65% plus $99). Raise prices, add annual prepay or bill larger enterprise contracts and the Chargebee bill grows even though usage did not. The page also does not say what happens after 100 million events: Enterprise sells an add-on up to 500 million, but no overage price, rollover or run-out rule is published.</p>
+            <p>Konnect’s risk is in its limits and definitions. Plus caps Metering and Billing at 10 million ingested events and $250,000 of billing volume a month; past that Kong prompts an upgrade to Enterprise, which is custom-priced. Events are deduplicated by ID and source only for 24 hours, so a historical backfill or a retry that arrives a day later is billed as new usage, and any event sent before a subscription exists is not invoiced at all. Kong also sells the gateway plugin separately according to its docs, so confirm what your Konnect Plus bill actually includes.</p>
+          <p class="quote">“Ingested Events … $20 per-million events Up to 10M events · Billing Volume … 0.4% of billing volume Up to $250,000.” — Kong Konnect pricing page, Metering and Billing, read 2027-01-02 03:15 KST</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do the plans, event allowances and billing fees compare side by side?</h2>
+      <p class="section-lead">List prices in USD unless noted. Amberflo figures are its published pricing-page values as last recorded on 2026-09-19 because the live page failed its TLS handshake on the check date; all other rows were read live on 2027-01-02 03:15 KST.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Usage metering and billing plans, event allowances and billing fees (checked 2027-01-02 03:15 KST)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Plan<br><span class="th-sub">vendor, model</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD, before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">included</span></th>
+              <th scope="col">Limit<br><span class="th-sub">events, billing volume</span></th>
+              <th scope="col">Billing<br><span class="th-sub">commitment, increments</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">OpenMeter</span>
+                <span class="prod-name">Open source (Apache 2.0)</span>
+              </th>
+              <td><span class="price-main">$0 licence</span><span class="price-sub">self-hosted; Kafka, ClickHouse, Postgres and staff on you</span><span class="cta-cell"><a class="cta-sm" href="https://github.com/openmeterio/openmeter" data-tool="openmeter" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — OpenMeter">Check pricing</a></span></td>
+              <td>CloudEvents ingestion, meters and real-time aggregation, plans, subscriptions, credits, entitlements, customer portal, Stripe integration, REST API and SDKs.</td>
+              <td>No vendor cap; infrastructure limits are yours.</td>
+              <td>Free licence; you pay cloud and engineering costs.</td>
+              <td class="trap-cell">Releases are labelled beta and may include breaking changes; OpenMeter is not a payment processor, tax engine or accounting system, and it publishes no hosting estimate.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Kong Konnect</span>
+                <span class="prod-name">Plus (Metering and Billing rates)</span>
+              </th>
+              <td><span class="price-main">From $25/month + usage</span><span class="price-sub">$20 per million events · 0.4% of billing volume</span><span class="cta-cell"><a class="cta-sm" href="https://www.konghq.com/pricing" data-tool="openmeter" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Kong Konnect">Check pricing</a></span></td>
+              <td>Managed OpenMeter engine: ingest events in CloudEvents, meters, pricing, invoicing, token budgeting and observability, 30-day free trial, no credit card.</td>
+              <td>Up to 10 million ingested events and $250,000 billing volume a month on Plus.</td>
+              <td>Billed monthly in arrears, card only in USD; usage metered and prorated.</td>
+              <td class="trap-cell">Plus is a ceiling, not unlimited: exceed it and Kong prompts an upgrade to custom-priced Enterprise. Its plugin docs say Metering and Billing requires a separate purchase, which conflicts with the Plus rate card.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Kong Konnect</span>
+                <span class="prod-name">Enterprise (Metering and Billing)</span>
+              </th>
+              <td><span class="price-main">Custom, billed annually</span><span class="price-sub">volume discounts on events and billing volume</span><span class="cta-cell"><a class="cta-sm" href="https://www.konghq.com/pricing" data-tool="openmeter" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Kong Konnect">Check pricing</a></span></td>
+              <td>Plus features plus access controls, audit logging, higher limits, dedicated support and custom volumes.</td>
+              <td>Customizable events above 10 million and billing volume above $250,000.</td>
+              <td>Annual order form; invoice or purchase order accepted.</td>
+              <td class="trap-cell">No public rate; volume discounts are quoted, and enterprise features such as single sign-on and audit logs are gated here.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Amberflo</span>
+                <span class="prod-name">Startups</span>
+              </th>
+              <td><span class="price-main">$99/month</span><span class="price-sub">up to 10,000 meter events and $10,000 billing volume</span><span class="cta-cell"><a class="cta-sm" href="https://www.amberflo.io/pricing" data-tool="amberflo" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Amberflo">Check pricing</a></span></td>
+              <td>Cloud metering and billing platform, meters, pricing plans, invoicing, dashboards, 30-day free trial (no free plan listed).</td>
+              <td>10,000 meter events and $10,000 billing volume a month.</td>
+              <td>Monthly; overage rates for Startups are not listed.</td>
+              <td class="trap-cell">10,000 events is a token-level AI workload for hours, not a month. The page also shows Essential and Custom cards with no price and does not explain how they relate to Startups.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Amberflo</span>
+                <span class="prod-name">Growth</span>
+              </th>
+              <td><span class="price-main">$599/month</span><span class="price-sub">500,000 events and $100,000 billing volume; extra events $5 per 10,000; extra volume 0.54%</span><span class="cta-cell"><a class="cta-sm" href="https://www.amberflo.io/pricing" data-tool="amberflo" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Amberflo">Check pricing</a></span></td>
+              <td>Everything in Startups with larger pools, workflows and support.</td>
+              <td>500,000 meter events and $100,000 billing volume a month.</td>
+              <td>Monthly; overage billed at $5 per 10,000 events and 0.54% of extra billing volume.</td>
+              <td class="trap-cell">At 5 million events, 4.5 million over the pool adds $2,250 a month in packs on top of $599. The overage is priced per 10,000 events, which makes token metering expensive.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Amberflo</span>
+                <span class="prod-name">Custom (and Essential)</span>
+              </th>
+              <td><span class="price-main">Quote</span><span class="price-sub">for $1M+ monthly billing volume and unlimited events</span><span class="cta-cell"><a class="cta-sm" href="https://www.amberflo.io/pricing" data-tool="amberflo" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Amberflo">Check pricing</a></span></td>
+              <td>Custom pricing with unlimited workflows, bulk discounts, single sign-on and role-based access; Essential is listed as request a demo.</td>
+              <td>1 million dollar-plus billing volume and unlimited meter events.</td>
+              <td>Custom contract.</td>
+              <td class="trap-cell">No public rate for either card, and the relationship between Essential and the Startups and Growth tiers is not stated on the page.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Chargebee</span>
+                <span class="prod-name">Flow — pay as you go</span>
+              </th>
+              <td><span class="price-main">0.80% of monthly invoicing volume</span><span class="price-sub">$400 a month at $50,000; $800 at $100,000</span><span class="cta-cell"><a class="cta-sm" href="https://www.chargebee.com/pricing/" data-tool="chargebee" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Chargebee">Check pricing</a></span></td>
+              <td>Price book and invoicing, usage ingestion and billing, real-time usage limits and alerts, usage and revenue analytics, pricing tables, 40+ payment gateways.</td>
+              <td>Includes 100 million usage events a month.</td>
+              <td>Monthly; no platform fee; percentage applies to invoicing volume.</td>
+              <td class="trap-cell">The fee follows what you invoice, not what you use: price rises and larger contracts raise the bill. Gateway fees are separate and usage overage above 100 million events is not priced.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Chargebee</span>
+                <span class="prod-name">Flow — monthly commit</span>
+              </th>
+              <td><span class="price-main">$99/month + 0.65%</span><span class="price-sub">$424 a month at $50,000; $749 at $100,000</span><span class="cta-cell"><a class="cta-sm" href="https://www.chargebee.com/pricing/" data-tool="chargebee" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Chargebee">Check pricing</a></span></td>
+              <td>Same features as pay-as-you-go Flow with a lower rate for a $99 monthly fee.</td>
+              <td>Includes 100 million usage events a month.</td>
+              <td>Monthly; breakeven with pay-as-you-go shown as $66,000 of invoicing volume.</td>
+              <td class="trap-cell">Below $66,000 a month the $99 fee costs more than the 0.15 points it saves; in a slow month the $99 is still charged.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Chargebee</span>
+                <span class="prod-name">Enterprise</span>
+              </th>
+              <td><span class="price-main">Quote</span><span class="price-sub">paid add-ons up to 500 million usage events</span><span class="cta-cell"><a class="cta-sm" href="https://www.chargebee.com/pricing/" data-tool="chargebee" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Chargebee">Check pricing</a></span></td>
+              <td>Multi-entity management, account hierarchy, contract terms, on-demand discounting; paid add-ons up to 500 million usage events, enterprise access controls, data export to GCS, S3 and Snowflake.</td>
+              <td>Up to 500 million usage events a month as an add-on.</td>
+              <td>Demo and quote; trial length not stated on the pricing page.</td>
+              <td class="trap-cell">No overage rate, rollover rule or run-out behaviour is published for events above the 100 million Flow allowance.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Kong Konnect</span>
+                <span class="prod-name">Event deduplication and retention rules</span>
+              </th>
+              <td><span class="price-main">Included rule</span><span class="price-sub">dedupe 24 hours; retention 2 years</span><span class="cta-cell"><a class="cta-sm" href="https://developer.konghq.com/metering-and-billing/events/" data-tool="openmeter" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Kong Konnect">Check pricing</a></span></td>
+              <td>Events are deduplicated by ID and source inside a 24-hour window and stored for two years by default.</td>
+              <td>Retention cannot be configured; events before a subscription exists are not invoiced.</td>
+              <td>Rules apply to every ingested event counted at $20 per million.</td>
+              <td class="trap-cell">A backfill or retry older than 24 hours is ingested as a new event and billed again; extended retention requires contacting Kong support.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Chargebee</span>
+                <span class="prod-name">Gateway and payment fees</span>
+              </th>
+              <td><span class="price-main">Separate</span><span class="price-sub">charged by your payment gateway</span><span class="cta-cell"><a class="cta-sm" href="https://www.chargebee.com/pricing/" data-tool="chargebee" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Chargebee">Check pricing</a></span></td>
+              <td>Plug-and-play connection to 40+ payment gateways, checkout pages, customer portal and dunning.</td>
+              <td>Chargebee is a billing layer, not the merchant of record.</td>
+              <td>Gateway fees are billed by the gateway; Chargebee’s fee is on invoicing volume.</td>
+              <td class="trap-cell">Two percentages can stack: Chargebee’s 0.80% or 0.65% on invoicing volume plus whatever the gateway charges per transaction and any tax service you connect.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Checked 2027-01-02 03:15 KST. Amberflo prices come from its pricing page as recorded on 2026-09-19: amberflo.io/pricing returned a TLS handshake failure on the check date and could not be re-read live. Kong Konnect prices are from konghq.com/pricing; its docs state the Metering and Billing gateway plugin requires a separate purchase, while the rate card lists $20 per million events and 0.4% of billing volume under Plus. Chargebee prices are from chargebee.com/pricing and are USD before tax; the trial length and overage above 100 million events are not published.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> How is each engine’s bill built, and where does it jump?</h2>
+      <p class="section-lead">Three meters: Konnect charges per million ingested events plus a slice of billing volume, Amberflo sells event and volume pools with per-pack overages, and Chargebee charges a percentage of what you invoice with a large event allowance.</p>
+
+      <div class="cards">
+        <article class="card" id="card-openmeter" aria-labelledby="card-card-openmeter-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Apache 2.0 free · $25 + $20/M events + 0.4% of billings</span>
+          </div>
+          <h3 id="card-card-openmeter-title">OpenMeter and Kong Konnect — free engine, metered managed service</h3>
+          <p class="card-price">Open source $0 licence · Konnect Plus from $25/month + $20 per million events + 0.4% of billing volume</p>
+          <dl class="specs">
+            <dt>Two ways to run it</dt><dd>OpenMeter is an Apache 2.0 project on GitHub; managed deployments run as Kong Konnect Metering and Billing. Existing OpenMeter Cloud customers continue on openmeter.cloud.</dd>
+            <dt>Konnect Plus price</dt><dd>From $25 a month plus usage, billed monthly in arrears, 30-day free trial with no credit card; card only in USD.</dd>
+            <dt>Metering and Billing rates</dt><dd>$20 per million ingested events up to 10 million events a month and 0.4% of billing volume up to $250,000 a month; volume discounts available on Enterprise.</dd>
+            <dt>Caps</dt><dd>Plus is limited to 10 million events and $250,000 billing volume a month; exceeding them prompts an upgrade to Enterprise, which is custom billed annually.</dd>
+            <dt>Event rules</dt><dd>CloudEvents ingestion, deduplication by ID and source within 24 hours, default retention two years and not configurable; events sent before a subscription is created are not invoiced.</dd>
+            <dt>Open source stack</dt><dd>The docs describe a Kafka-to-ClickHouse stream pipeline with Go consumers; self-hosters pay for Kafka, ClickHouse, Postgres and operations. Releases are beta and can break.</dd>
+            <dt>Included in Plus</dt><dd>Meters, pricing plans, subscriptions, prepaid credits, entitlements, usage limits, customer portal, notifications and integrations such as Stripe; token budgeting and observability are listed as Metering and Billing features.</dd>
+            <dt>Conflicts</dt><dd>Kong’s plugin documentation says Metering and Billing requires a separate purchase and contact with sales; the Konnect pricing page publishes rates under Plus, so confirm which applies to your deployment.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Konnect is by far the cheapest managed bill at 5 and 10 million events ($325 and $625 a month) and the free OpenMeter engine gives engineers a credible self-hosted path. Check the 10 million event ceiling, the 24-hour deduplication window and whether your gateway plugin is included before committing.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">konghq.com/pricing</span>
+                <a class="cta" href="https://www.konghq.com/pricing" data-tool="openmeter" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — OpenMeter (Kong Konnect)">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">openmeter.io/pricing</span>
+                <a class="cta" href="https://openmeter.io/pricing" data-tool="openmeter" data-placement="card" rel="noopener" target="_blank" aria-label="Check openmeter.io/pricing">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-amberflo" aria-labelledby="card-card-amberflo-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">$99 Startups · $599 Growth · $5 per 10,000 extra events</span>
+          </div>
+          <h3 id="card-card-amberflo-title">Amberflo — small event pools with per-pack overages</h3>
+          <p class="card-price">Startups $99 (10,000 events, $10,000 billing) · Growth $599 (500,000 events, $100,000 billing) · Custom quote</p>
+          <dl class="specs">
+            <dt>Startups</dt><dd>$99 a month for up to 10,000 meter events and $10,000 billing volume a month; 30-day free trial, no free plan listed.</dd>
+            <dt>Growth</dt><dd>$599 a month for up to 500,000 meter events and $100,000 billing volume; extra events $5 per additional 10,000 and extra billing volume 0.54%.</dd>
+            <dt>Custom and Essential</dt><dd>Custom covers $1 million-plus monthly billing volume and unlimited events with bulk discounts, single sign-on and role-based access; Essential is listed as request a demo.</dd>
+            <dt>Metering model</dt><dd>Meters are decoupled from pricing and billing: capture usage events, define per-unit, tiered, volume, dimensional or prepaid plans, and generate invoices on demand.</dd>
+            <dt>AI use case</dt><dd>The docs cover token metering per model and input or output type, AI cost tracking and margin analytics alongside customer billing.</dd>
+            <dt>Billing integration</dt><dd>Usage is rated and invoiced by Amberflo; payments can be collected through Stripe with calendar-month or anniversary billing.</dd>
+            <dt>Not live-read</dt><dd>amberflo.io/pricing failed its TLS handshake from our network on 2027-01-02; plan figures are the published pricing-page values last recorded on 2026-09-19.</dd>
+            <dt>Unclear terms</dt><dd>The pricing page lists Startups and Growth beside Essential and Custom without explaining the relationship, and no overage rate is shown for Startups.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Amberflo offers a detailed metering and AI cost platform, but its published plans cap events at 10,000 and 500,000, and the $5 per 10,000 event overage becomes the dominant cost at millions of events. Get a Growth or Custom quote that includes an event pool at your real monthly volume.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">amberflo.io/pricing</span>
+                <a class="cta" href="https://www.amberflo.io/pricing" data-tool="amberflo" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Amberflo">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">docs.amberflo.io</span>
+                <a class="cta" href="https://docs.amberflo.io/" data-tool="amberflo" data-placement="card" rel="noopener" target="_blank" aria-label="Check docs.amberflo.io">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-chargebee" aria-labelledby="card-card-chargebee-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">100M events included · 0.80% or $99 + 0.65%</span>
+          </div>
+          <h3 id="card-card-chargebee-title">Chargebee Flow — a percentage of what you invoice, with a big event allowance</h3>
+          <p class="card-price">Flow: $0 + 0.80% or $99/month + 0.65% · includes 100 million usage events a month</p>
+          <dl class="specs">
+            <dt>Flow pricing</dt><dd>Pay as you go: $0 platform fee plus 0.80% of monthly invoicing volume. Monthly commit: $99 a month plus 0.65%. Both include 100 million usage events a month.</dd>
+            <dt>Break-even</dt><dd>The pricing slider marks $66,000 of monthly invoicing volume as the break-even between the two variants; below that, the $0 + 0.80% option is cheaper.</dd>
+            <dt>Usage features</dt><dd>Metered or real-time usage event ingestion, near real-time aggregation, schemaless usage data, custom SQL meters, tiered and block pricing, included usage, overage thresholds and usage alerts.</dd>
+            <dt>Billing and payments</dt><dd>Price book, invoicing, subscriptions, customer portal, credit notes, dunning and connection to 40+ payment gateways including Stripe, Adyen, PayPal and GoCardless.</dd>
+            <dt>Enterprise</dt><dd>Multi-entity management, account hierarchy up to 30 levels, contract terms and on-demand discounting; paid add-ons allow up to 500 million usage events a month, enterprise access controls and data export.</dd>
+            <dt>Unpublished terms</dt><dd>Chargebee publishes no overage rate or run-out behaviour for usage events above 100 million, and the trial length is not stated on the pricing page.</dd>
+            <dt>Gateway fees</dt><dd>Payment gateway and tax service fees are separate from Chargebee’s percentage and are not included in the 0.80% or 0.65%.</dd>
+            <dt>Fit</dt><dd>Teams that want metering, subscription billing, invoicing and payment gateways from one vendor and expect to stay under 100 million events.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Flow includes far more events than either rival at this price level, and the invoicing and gateway plumbing is complete. The catch is that the fee scales with every dollar invoiced, so a price increase or a big annual contract raises the Chargebee bill even when usage is flat; above 100 million events the terms move to Enterprise.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">chargebee.com/pricing</span>
+                <a class="cta" href="https://www.chargebee.com/pricing/" data-tool="chargebee" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Chargebee">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">Chargebee payment method docs</span>
+                <a class="cta" href="https://www.chargebee.com/docs/payments/2.0/payment-method-overview" data-tool="chargebee" data-placement="card" rel="noopener" target="_blank" aria-label="Check Chargebee payment method docs">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What is not published on the official pages and cannot be compared?</h2>
+      <p class="section-lead">Several rates are quote-only, one page could not be re-read live, and event overage behaviour past the published pools is missing.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>Amberflo live pricing page</strong> — amberflo.io/pricing failed its TLS handshake from our network on 2027-01-02; the $99 and $599 figures are the last recorded vendor values from 2026-09-19.</li>
+              <li><strong>Amberflo Essential and Custom rates</strong> — Both cards say request a demo or on request; the page does not explain how Essential relates to Startups and Growth.</li>
+              <li><strong>Amberflo Startups overage</strong> — No event or billing-volume overage rate is published for the Startups plan.</li>
+              <li><strong>Kong Konnect Enterprise price</strong> — Custom, billed annually; volume discounts on events above 10 million and billing volume above $250,000 are negotiated.</li>
+              <li><strong>Kong plugin purchase terms</strong> — The gateway plugin documentation says Metering and Billing requires a separate purchase and contacting sales, while the Konnect rate card lists rates under Plus; the difference is not explained.</li>
+              <li><strong>Konnect retention changes</strong> — Event retention is two years by default and cannot be configured; extended retention requires contacting Kong.</li>
+              <li><strong>Chargebee overage above 100 million events</strong> — No price, rollover rule or run-out behaviour is published; Enterprise sells up to 500 million events as an add-on.</li>
+              <li><strong>Chargebee trial length and tax treatment</strong> — The pricing page has a free trial button but no length; whether the percentage applies before or after tax is not stated.</li>
+              <li><strong>OpenMeter self-hosting cost</strong> — OpenMeter publishes no infrastructure estimate; Kafka, ClickHouse and Postgres costs depend on the cloud and scale.</li>
+          </ul>
+          <p>Where a vendor publishes no rate, this guide marks it as not disclosed instead of estimating from another vendor’s price.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> Which prices, volumes and assumptions were actually verified for this comparison?</h2>
+      <p class="section-lead">Every figure below was read directly from a vendor pricing page, rate card or documentation page on 2027-01-02 03:15 KST, except Amberflo plan values recorded as noted.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">Every figure below was read directly from a vendor pricing page, rate card or documentation page on 2027-01-02 03:15 KST, except Amberflo plan values recorded as noted.</p>
+        <ul class="tldr-points">
+          <li>Checked timestamp is 2027-01-02 03:15 KST (18:15 UTC); prices are USD before tax and may change.</li>
+          <li>Kong Konnect rates come from konghq.com/pricing; event rules (24-hour deduplication, two-year retention, subscription timing) come from developer.konghq.com metering and billing docs.</li>
+          <li>OpenMeter’s licence and project facts come from openmeter.io/about, openmeter.io/pricing and the GitHub repository (Apache 2.0).</li>
+          <li>Amberflo plan prices are the vendor pricing-page values last recorded on 2026-09-19 because amberflo.io/pricing failed its TLS handshake on the check date; product behaviour comes from docs.amberflo.io.</li>
+          <li>Chargebee Flow and Enterprise features and prices come from chargebee.com/pricing; the $66,000 break-even is the label on Chargebee’s own slider.</li>
+          <li>Workload A assumes 5 million metered events and $50,000 monthly billing volume; workload B 10 million events and $100,000; workload C 500,000 events and $10,000; no annual discounts, taxes or gateway fees are included.</li>
+          <li>No plan was purchased or tested; the 30-day Konnect trial, Amberflo trial and Chargebee trial were not activated.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before choosing a usage-billing engine on price?</h2>
+      <p class="section-lead">Run these six checks against your real monthly event count and invoice volume before comparing platform fees.</p>
+      <ol class="steps">
+          <li>Count events, not customers: one token event per AI request can reach millions a month, which is far above Amberflo Startups (10,000) and Growth (500,000) pools but inside Konnect Plus (10 million) and Chargebee Flow (100 million).</li>
+          <li>Check what counts as an event: Konnect deduplicates only inside 24 hours and does not invoice events sent before a subscription exists, so backfills and retries can add cost.</li>
+          <li>Model the percentage: Chargebee charges 0.80% or 0.65% of invoicing volume, so a price rise or a large annual contract raises the bill even if usage does not change.</li>
+          <li>Ask for the enterprise quote at your ceiling: Konnect above 10 million events or $250,000 billings, Chargebee above 100 million events and Amberflo above $100,000 billings all move to custom pricing.</li>
+          <li>Confirm what is included in the plan you buy: Kong’s plugin docs mention a separate purchase for Metering and Billing, and Chargebee’s gateway fees and tax services are separate.</li>
+          <li>Price self-hosting honestly: OpenMeter’s licence is free, but Kafka, ClickHouse, Postgres, monitoring and beta-release upgrades need engineering time and cloud spend.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does OpenMeter cost?</span></h3>
+          <p>OpenMeter is free under Apache 2.0 if you self-host it. Its managed form, Kong Konnect Metering and Billing, is sold on Konnect Plus from $25 a month plus $20 per million ingested events (up to 10 million) and 0.4% of billing volume (up to $250,000), with Enterprise for higher volumes.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is OpenMeter Cloud still available?</span></h3>
+          <p>OpenMeter joined Kong in September 2025 and its cloud service is now Konnect Metering and Billing; existing OpenMeter Cloud customers continue to access their environments through openmeter.cloud.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Amberflo cost?</span></h3>
+          <p>Amberflo lists Startups at $99 a month (up to 10,000 meter events and $10,000 billing volume) and Growth at $599 a month (up to 500,000 events and $100,000 billing volume), with extra events at $5 per 10,000 and extra billing volume at 0.54%. Custom is quoted for $1 million-plus billing volume and unlimited events. The live page failed its TLS handshake on 2027-01-02 and was last recorded on 2026-09-19.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Chargebee Flow cost?</span></h3>
+          <p>Flow is $0 plus 0.80% of monthly invoicing volume, or $99 a month plus 0.65%; both include 100 million usage events a month and 40+ payment gateways. Chargebee’s slider marks $66,000 of monthly invoicing volume as the break-even between the two.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What happens when usage events exceed the included pool?</span></h3>
+          <p>Konnect Plus prompts an upgrade to Enterprise above 10 million events or $250,000 billings. Amberflo Growth charges $5 per extra 10,000 events and 0.54% of extra billing volume. Chargebee publishes no overage price above 100 million events; Enterprise sells up to 500 million as an add-on.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does Kong count duplicate events?</span></h3>
+          <p>Konnect deduplicates events with the same ID and source only within a 24-hour window; a retry or backfill older than that is ingested as a new event and counted again. Events sent before a subscription is created are not invoiced.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which option is cheapest at 5 million events and $50,000 billings?</span></h3>
+          <p>Kong Konnect Plus is about $325 a month, Chargebee Flow is $400 on pay-as-you-go or $424 on monthly commit, and Amberflo Growth is $2,849 because 4.5 million events over its 500,000 pool add $2,250. Over three years that is $11,700, $14,400 and $102,564.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is Chargebee a merchant of record for tax?</span></h3>
+          <p>No. Chargebee is a billing and payments layer that connects to 40+ gateways and tax services; gateway and tax service fees are separate, and Chargebee’s own fee is a percentage of invoicing volume.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Can I self-host OpenMeter for free?</span></h3>
+          <p>Yes, under Apache 2.0, but the docs describe a Kafka-to-ClickHouse pipeline and the releases are beta and can include breaking changes. You pay for cloud infrastructure, monitoring and upgrades, and OpenMeter is not a payment processor or tax engine.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How does Amberflo price AI token usage?</span></h3>
+          <p>Amberflo meters events such as API calls or LLM tokens with dimensions such as model and input or output type, then rates them with per-unit, tiered or prepaid plans. Its published plan caps, however, are 10,000 and 500,000 meter events a month, so heavy token metering is priced in Growth overage packs or a Custom quote.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official vendor pages and documentation read on 2027-01-02 03:15 KST.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>OpenMeter — Pricing and About</span></h3>
+          <p>https://openmeter.io/pricing and https://openmeter.io/about — OpenMeter Cloud is now Konnect Metering and Billing; joined Kong September 2025; Apache 2.0 project remains open, existing Cloud customers keep openmeter.cloud.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>OpenMeter — GitHub repository</span></h3>
+          <p>https://github.com/openmeterio/openmeter — Apache License 2.0, capabilities and limitations, releases are beta and can include breaking changes.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Kong — Pricing</span></h3>
+          <p>https://www.konghq.com/pricing — Konnect Plus from $25 a month plus usage, 30-day free trial, Enterprise custom; Metering and Billing $20 per million ingested events up to 10 million and 0.4% of billing volume up to $250,000.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Kong — Events and Metering and Billing plugin docs</span></h3>
+          <p>https://developer.konghq.com/metering-and-billing/events/ and https://developer.konghq.com/plugins/metering-and-billing/ — CloudEvents ingestion, 24-hour deduplication, two-year retention, subscription timing, separate purchase note.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Chargebee — Plans and Pricing</span></h3>
+          <p>https://www.chargebee.com/pricing/ — Flow $0 + 0.80% or $99 + 0.65%, 100 million usage events a month, $66,000 break-even slider, Enterprise features and add-ons.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Amberflo — Pricing page (last recorded 2026-09-19)</span></h3>
+          <p>https://www.amberflo.io/pricing — Startups $99 (10,000 events, $10,000 billing volume), Growth $599 (500,000 events, $100,000 billing volume, $5 per 10,000 extra events, 0.54% extra billing volume), Custom for $1 million-plus.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>Amberflo — Documentation</span></h3>
+          <p>https://docs.amberflo.io/ — metering decoupled from pricing and billing, AI token metering, pricing plans, prepaid credits, Stripe billing integration.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices are list prices before tax, checked 2027-01-02 03:15 KST, and may change. No affiliate or sponsored links on this page: every link goes to the vendor’s official site and we earn no commission. Amberflo’s pricing page failed its TLS handshake on the check date and its plan figures are the vendor’s values last recorded on 2026-09-19. Orb was replaced with Chargebee because the live A2A Labs guide Orb vs Lago vs Metronome already covers Orb. No plan was purchased or tested.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

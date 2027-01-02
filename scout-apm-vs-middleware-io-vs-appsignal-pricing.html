@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>스카우트 모니터링 vs 미들웨어.io vs 앱시그널 2027: 무료 요청 한도·로그 GB 과금 함정·3년 총액</title>
+  <meta name="description" content="2027-01-02 확인한 스카우트 모니터링(구 스카우트 APM)·미들웨어.io·앱시그널 요금: 스카우트는 60만 건 월 $19부터, 미들웨어는 100 GB 무료 뒤 GB당 $0.30, 앱시그널은 100만 요청 월 $39에 로그 10 GB당 월 $10입니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/scout-apm-vs-middleware-io-vs-appsignal-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/scout-apm-vs-middleware-io-vs-appsignal-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/scout-apm-vs-middleware-io-vs-appsignal-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/scout-apm-vs-middleware-io-vs-appsignal-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/scout-apm-vs-middleware-io-vs-appsignal-pricing.html">
+  <meta property="og:title" content="스카우트 모니터링 vs 미들웨어.io vs 앱시그널 2027: 무료 요청 한도·로그 GB 과금 함정·3년 총액">
+  <meta property="og:description" content="경량 애플리케이션 성능 모니터링·관측성 요금 비교: 무료 요청·로그 한도, GB당 로그 저장비, 오류 묶음 과금, 보관 기간과 3년 총액.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/scout-apm-vs-middleware-io-vs-appsignal-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="스카우트 모니터링·미들웨어.io·앱시그널 요금 비교">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="스카우트 모니터링 vs 미들웨어.io vs 앱시그널 2027: 무료 요청 한도·로그 GB 과금 함정·3년 총액">
+  <meta name="twitter:description" content="경량 애플리케이션 성능 모니터링·관측성 요금 비교: 무료 요청·로그 한도, GB당 로그 저장비, 오류 묶음 과금, 보관 기간과 3년 총액.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/scout-apm-vs-middleware-io-vs-appsignal-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "스카우트 모니터링 vs 미들웨어.io vs 앱시그널 2027: 무료 요청 한도·로그 GB 과금 함정·3년 총액",
+  "url": "https://a2alabs.dev/scout-apm-vs-middleware-io-vs-appsignal-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2027-01-02 확인한 스카우트 모니터링(구 스카우트 APM)·미들웨어.io·앱시그널 요금: 스카우트는 60만 건 월 $19부터, 미들웨어는 100 GB 무료 뒤 GB당 $0.30, 앱시그널은 100만 요청 월 $39에 로그 10 GB당 월 $10입니다.",
+  "numberOfItems": 12,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "스카우트 모니터링 무료 — $0 거래 30만 건 · 로그 1 GB · 오류 5,000건",
+      "description": "앱 추적, 로그, 오류 모니터링, 지점 1개 이상 감지, 사용자·앱 무제한, 전체 프로그래밍 인터페이스, 명령줄 도구와 에이전트 연결 도구, 사람의 지원.",
+      "url": "https://www.scoutapm.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "스카우트 모니터링 스타트업 / 스몰 — $19 / $39 연 $17 / $35 · 거래 60만 / 120만 건",
+      "description": "무료 기능에 이상 감지 지점 10개가 더해지고, 스몰부터 우선 지원과 전체 추적 분석·중복 조회 감지가 붙습니다.",
+      "url": "https://www.scoutapm.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "스카우트 모니터링 프로덕션 레디(묶음) — $64 연 $57 · 따로 사면 $108 · 거래 120만 건 + 오류 5만 건 + 로그 30 GB + 지점 20개",
+      "description": "거래 120만 건, 묶음 처리 오류 5만 건, 로그 저장 30 GB(14일 보관), 이상 감지 지점 20개, 전체 추적 분석, 우선 지원.",
+      "url": "https://www.scoutapm.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "스카우트 모니터링 미디엄 / 라지 — $99 / $299 연 $89 / $269 · 거래 300만 / 900만 건",
+      "description": "스몰과 같은 기능으로 월 거래 300만 건 또는 900만 건, 이상 감지 지점 10개, 우선 지원.",
+      "url": "https://www.scoutapm.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "스카우트 모니터링 추가 상품 — +$10~+$40 오류 5만 건당 $19($17) · 로그 30 GB당 $40($36) · 이상 감지 지점 10개당 $10($9)",
+      "description": "오류, 로그 저장, 이상 감지 지점을 어느 요금제에서든 원할 때 더할 수 있습니다.",
+      "url": "https://www.scoutapm.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "미들웨어.io 영구 무료 — $0 데이터 100 GB · 실사용 세션 1,000개 · 합성 점검 2만 회 · 옵스에이아이 200만 토큰",
+      "description": "모든 기능을 월 한도 안에서: 인프라, APM, 로그, 실사용 모니터링, 합성·브라우저 시험, 옵스에이아이 토큰 200만 개, 사용자 무제한, 커뮤니티 지원.",
+      "url": "https://middleware.io/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "미들웨어.io 사용량 요금 — GB당 $0.30 실사용 세션 1,000개당 $1 · 합성 점검 5,000회당 $1 · 브라우저 시험 1,000회당 $10 · 옵스에이아이 100만 토큰당 $3/$15/$6",
+      "description": "지표·로그·추적 GB당 $0.30, 수집 제어와 데이터 파이프라인, 기본 보관 30일, 통합 로그인과 보안 기능, 전용 슬랙·팀즈 채널, 자체 클라우드 사용.",
+      "url": "https://middleware.io/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "미들웨어.io 맞춤 — 견적 볼륨 할인, 다년 계약, 맞춤 보관, 연중무휴 지원",
+      "description": "전담 계정팀, 볼륨 할인, 다년 계약 할인, 맞춤 데이터 보관, 자체 클라우드 사용, 연중무휴 지원.",
+      "url": "https://middleware.io/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "앱시그널 무료 — $0 요청 3만 건 · 로그 1 GB · 보관 5일",
+      "description": "애플리케이션 모니터링, 오류 추적, 서버 모니터링, 이상 감지, 가동률 모니터링, 지표 대시보드, 사용자·팀·앱·대시보드 무제한.",
+      "url": "https://www.appsignal.com/plans",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "앱시그널 요청 등급(25만~100만) — $25 / $39 연 $279 / $399 · 요청 25만 / 100만 건 · 로그 1 GB 포함",
+      "description": "오류, 성능, 서버 모니터링, 이상 감지, 가동률 모니터링, 대시보드, 사용자·서버 무제한. 이 등급의 추적 보관은 30일입니다.",
+      "url": "https://www.appsignal.com/plans",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "앱시그널 요청 등급(300만~7억 5,000만) — $69~$1,299 300만 $69/$709 · 1,000만 $169/$1,669 · 5,000만 $359/$3,709 · 1억 $569/$5,749 · 7억 5,000만 $1,299/$12,999",
+      "description": "같은 올인원 애플리케이션 성능 모니터링 기능을 더 큰 요청량으로 제공. 추적 보관은 1,500만~2,500만 건에서 45일, 5,000만 건부터 60일이고 지표 기록은 사실상 무기한 남습니다.",
+      "url": "https://www.appsignal.com/plans",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "앱시그널 로그 추가 상품 — 10 GB $10 1 GB 무료 · 100 GB $99/$1,090 · 300 GB $299/$3,269 · 1,000 GB $999/$10,779",
+      "description": "30일 보관 로그 관리, 소스 관리, 서버 이름·속성별 필터, 맞춤 보기.",
+      "url": "https://www.appsignal.com/plans",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/scout-apm-vs-middleware-io-vs-appsignal-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "스카우트 모니터링은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "스카우트 모니터링(구 스카우트 APM)은 거래 30만 건, 로그 1 GB, 오류 5,000건, 이상 감지 지점 1개까지 무료입니다. 스타트업은 거래 60만 건에 월 $19(연 $17), 스몰은 120만 건에 $39($35)입니다. 프로덕션 레디 묶음은 월 $64($57)에 거래 120만 건, 오류 5만 건, 로그 30 GB, 지점 20개이고 미디엄은 $99, 라지는 $299입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "미들웨어.io는 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "미들웨어.io는 매달 데이터 100 GB, 실사용 세션 1,000개, 합성 점검 2만 회, 브라우저 시험 10회, 옵스에이아이 토큰 200만 개, 14일 보관까지 영구 무료입니다. 사용량 요금은 지표·로그·추적 GB당 $0.30에 보관 30일이고, 실사용 세션 1,000개당 $1, 합성 점검 5,000회당 $1, 브라우저 시험 1,000회당 $10입니다. 맞춤 계약은 견적입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "앱시그널은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "앱시그널 무료는 요청 3만 건, 로그 1 GB, 보관 5일입니다. 유료 요청 등급은 25만 건 월 $25(연 $279), 100만 건 $39($399), 300만 건 $69($709)부터 7억 5,000만 건 월 $1,299까지입니다. 로그는 별도로 10 GB에 월 $10, 100 GB에 월 $99입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "매달 요청 100만 건과 로그 10 GB면 세 곳 중 어디가 가장 싼가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "미들웨어.io가 $0입니다. 100 GB 영구 무료 등급 안에 들어가지만 보관은 14일입니다. 앱시그널은 요청 100만 건 $39에 로그 10 GB $10을 더해 월 $49, 3년 $1,764입니다. 스카우트 프로덕션 레디 묶음은 월 $64, 3년 $2,304입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "매달 요청 100만 건과 로그 300 GB면 어디가 가장 싼가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "미들웨어.io가 월 $60(3년 $2,160)으로 가장 쌉니다. 무료 100 GB를 넘는 200 GB를 GB당 $0.30으로 받습니다. 앱시그널은 요청 $39에 로그 300 GB $299를 더해 월 $338(3년 $12,168)이고, 스카우트는 묶음 $64에 로그 묶음 9개 $360을 더해 월 $424(3년 $15,264)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "요청 한도를 넘으면 어떻게 되나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "스카우트는 모니터링을 계속하되 대시보드에 새 거래 기록을 멈춥니다. 미들웨어는 포함량 위로 GB당 $0.30을 청구합니다. 앱시그널은 30일 사용 점검을 열고 최근 30일과 최근 14일 사용량이 모두 한도를 넘을 때만 요금제를 올리며 초과 요금은 받지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "각 요금제에 로그 저장은 얼마나 들어 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "스카우트는 대부분 1 GB, 프로덕션 레디 묶음은 30 GB이고 추가 로그는 30 GB당 월 $40입니다. 미들웨어는 영구 무료에 100 GB가 있고 그 뒤 GB당 $0.30입니다. 앱시그널은 1 GB 무료에 10 GB 월 $10부터 1,000 GB 월 $999까지 묶음으로 팝니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "요청이나 거래는 무엇을 세나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "앱시그널은 앱이 처리한 클라이언트 요청이나 실행한 백그라운드 작업을 요청으로 세고 모든 앱을 합산하며 서버 수 제한은 없습니다. 가동률 점검, 사용자 정의 지표, 서버 지표는 세지 않습니다. 스카우트는 추적한 웹 요청이나 백그라운드 작업 하나를 거래 하나로 셉니다. 미들웨어는 요청 건수가 아니라 데이터량으로 받습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료 체험이 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "스카우트는 새 계정에 14일 동안 성능 데이터를 무제한으로 줍니다. 앱시그널은 카드 없이 14일 체험과 영구 무료 요금제가 있습니다. 미들웨어는 영구 무료 등급이 있고, 질문 답변에는 데이터 무제한인 14일 무료 체험도 함께 적혀 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "미들웨어는 옵스에이아이 요금이 따로 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "오류 감지는 무료이고 원인 분석과 자동 수정만 토큰으로 받습니다. 입력 100만 토큰당 $3, 출력 100만 토큰당 $15, 캐시 100만 토큰당 $6이고 무료 등급에 옵스에이아이 토큰 200만 개가 포함됩니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "스카우트 모니터링 vs 미들웨어.io vs 앱시그널 요금 비교",
+      "item": "https://a2alabs.dev/scout-apm-vs-middleware-io-vs-appsignal-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "스카우트 모니터링 vs 미들웨어.io vs 앱시그널 2027: 무료 요청 한도·로그 GB 과금 함정·3년 총액",
+  "description": "2027-01-02 확인한 스카우트 모니터링(구 스카우트 APM)·미들웨어.io·앱시그널 요금: 스카우트는 60만 건 월 $19부터, 미들웨어는 100 GB 무료 뒤 GB당 $0.30, 앱시그널은 100만 요청 월 $39에 로그 10 GB당 월 $10입니다.",
+  "url": "https://a2alabs.dev/scout-apm-vs-middleware-io-vs-appsignal-pricing.html",
+  "image": "https://a2alabs.dev/en/og/scout-apm-vs-middleware-io-vs-appsignal-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">스카우트 모니터링 vs 미들웨어.io vs 앱시그널 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2027-01-02 02:25 KST 확인 · 미국 달러</li>
+      <li>애플리케이션 성능 모니터링·관측성 · 요청 건수, GB, 보관 기간</li>
+      <li>스카우트 모니터링 · 미들웨어.io · 앱시그널</li>
+    </ul>
+    <h1>
+      스카우트 모니터링 vs 미들웨어.io vs 앱시그널 2027: 무료 요청 한도·로그 GB 과금 함정·3년 총액
+      <span class="h1-sub">요청 한도, GB당 로그 저장비, 오류 묶음, 보관 기간까지 넣으면 어느 경량 애플리케이션 성능 모니터링 도구가 가장 쌀까?</span>
+    </h1>
+    <div class="lede">
+      <p>스카우트 APM은 이제 스카우트 모니터링이라는 이름으로 팔리지만 요금 구조는 같습니다. 월 거래 건수에 따라 한 가격을 받고 사용자나 서버 수당 요금은 없습니다. 무료는 거래 30만 건, 로그 1 GB, 오류 5,000건이고, 스타트업은 거래 60만 건에 월 $19입니다. 월 $64짜리 프로덕션 레디 묶음은 거래 120만 건, 오류 5만 건, 로그 저장 30 GB, 이상 감지 지점 20개를 담고 있는데, 같은 구성을 따로 사면 $108입니다. 미들웨어.io는 GB로 받습니다. 영구 무료 등급에 100 GB와 14일 보관, 옵스에이아이 토큰 200만 개가 있고, 그 뒤로는 지표·로그·추적이 GB당 $0.30입니다. 앱시그널은 요청 수로 받습니다. 무료는 요청 3만 건이고 100만 요청이 월 $39이며, 로그는 별도로 10 GB에 월 $10입니다.</p>
+      <p>로그 양이 늘면 세 곳의 차이가 커집니다. 매달 로그 300 GB를 저장하고 요청 100만 건을 받으면 미들웨어는 $60, 앱시그널은 $338, 스카우트는 $424입니다. 무료 등급의 방향도 다릅니다. 스카우트와 미들웨어는 무료 등급에도 로그를 주지만, 앱시그널 무료는 요청 3만 건에서 멈춥니다. 이 글은 2027-01-02에 공식 요금 페이지와 옵스에이아이 요금표, 앱시그널 사용 문서를 읽고, 현실적인 두 사용량으로 3년 청구액을 계산했습니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-02T02:25+09:00">2027-01-02 02:25 KST</time> (17:25 UTC)</li>
+      <li><strong>기준</strong>공식 요금 페이지, 요금 계산기 단가, 청구 문서</li>
+      <li><strong>통화</strong>미국 달러, 세금 전</li>
+      <li><strong>플랜</strong>스카우트 모니터링 무료·스타트업·스몰·미디엄·라지·프로덕션 레디·기업 · 미들웨어 영구 무료·사용량 요금·맞춤 · 앱시그널 무료·요청 등급·로그 추가 상품</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-02 02:25 KST · USD · 애플리케이션 성능 모니터링 요금 · official pages · Prices may change</p>
+        <p>모든 수치는 2027-01-02 02:25 KST에 확인한 각사 공식 페이지에서 가져왔습니다. 스카우트는 www.scoutapm.com/pricing, 미들웨어.io는 middleware.io/pricing/(요금 계산기 안의 옵스에이아이 토큰 표 포함), 앱시그널은 appsignal.com/plans와 docs.appsignal.com/support/billing/usage를 확인했습니다. 스카우트는 월·연 가격을 모두 요금 페이지에서 전환해 확인했고, 앱시그널은 달러 표와 2026-12-01부터 적용되는 사용 정책을 썼습니다. 업체가 단가를 공개하지 않으면 미공개로 적었습니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 매달 요청 100만 건과 로그 10 GB 또는 300 GB를 쓰면 스카우트·미들웨어·앱시그널은 각각 얼마일까?</h2>
+      <p class="section-lead">가격은 2027-01-02에 확인한 공식 정가입니다. 3년 총액은 매달 요청 100만 건과 로그 저장 10 GB(시나리오 A) 또는 300 GB(시나리오 B)를 쓰고, 월 정가로 결제하며 장기 로그 보관이나 의료 정보 보호 추가 상품은 쓰지 않는다고 가정했습니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · 스카우트 모니터링 vs 미들웨어.io vs 앱시그널 · 확인 2027-01-02 02:25 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">한눈에 보기: 스카우트 모니터링·미들웨어.io·앱시그널(미국 달러, 세금 전)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">월 요청 30만 건, 로그 1 GB 아래의 작은 서비스나 개인 프로젝트</th>
+                <td><strong>스카우트 모니터링 무료</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">거래 30만 건 · 로그 1 GB · 오류 5,000건 · 이상 감지 지점 1개</span></td>
+                <td>앱 추적, 로그 관리, 오류 모니터링, 지점 1개 이상 감지, 사용자·앱 무제한, 전체 프로그래밍 인터페이스 접근, 명령줄 도구와 에이전트 연결 도구, 사람의 지원.</td>
+                <td class="qa-trap">무료에서는 이상 감지 지점이 1개뿐입니다(유료는 10개). 거래 한도를 넘으면 모니터링은 계속되지만 대시보드에 새 거래가 기록되지 않아, 요금제를 올리기 전까지 새 기록을 볼 수 없습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 요청 100만 건, 로그 10 GB를 쓰는 작은 팀이 가장 낮은 유료 요금을 원할 때</th>
+                <td><strong>앱시그널 100만 요청 + 로그 10 GB</strong></td>
+                <td><span class="price-main">$39 + $10 = 월 $49</span><br><span class="price-sub">월 결제 3년 $1,764 · 연 결제 $399 + $109 = 3년 $1,524</span></td>
+                <td>요청 100만 건(모든 앱의 클라이언트 요청과 백그라운드 작업 합산), 사용자·앱·서버 무제한, 로그 1 GB 무료에 10 GB를 $10에 추가, 이 등급의 추적 보관 30일, 이상 감지와 가동률 모니터링.</td>
+                <td class="qa-trap">요청 한도를 넘으면 초과 요금 한 번이 아니라 30일 사용 점검이 시작됩니다. 30일 사용량과 14일 사용량이 모두 한도를 넘으면 앱시그널이 요금제를 자동으로 올립니다. 무료 계정은 요청 3만 건을 넘으면 잠깁니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">거래 120만 건 아래에서 오류·로그·추적을 한 가격에 묶어 쓰고 싶은 팀</th>
+                <td><strong>스카우트 모니터링 프로덕션 레디 묶음</strong></td>
+                <td><span class="price-main">월 $64</span><br><span class="price-sub">연 결제 월 $57 · 3년 $2,304(연 결제 $2,052) · 따로 사면 $108</span></td>
+                <td>거래 120만 건, 똑똑한 묶음 처리 오류 5만 건, 로그 저장 30 GB(14일 보관), 이상 감지 지점 20개, 전체 추적 분석과 중복 조회 감지, 우선 지원.</td>
+                <td class="qa-trap">$108 취소선 가격은 같은 부품을 따로 살 때의 합계($39 + $19 + $40 + $10)라 네 가지가 모두 필요할 때만 묶음이 이득입니다. 로그 저장 30 GB를 넘는 양은 30 GB마다 $40 묶음으로 팝니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">매달 로그·추적을 300 GB 저장하면서 요청은 100만 건인 서비스</th>
+                <td><strong>미들웨어.io 사용량 요금</strong></td>
+                <td><span class="price-main">GB당 $0.30</span><br><span class="price-sub">300 GB: 월 $60 → 3년 $2,160(첫 100 GB 무료)</span></td>
+                <td>데이터 파이프라인을 거쳐 저장된 지표·로그·추적을 GB당 $0.30에 청구, 기본 보관 30일, 사용자 무제한, 통합 로그인과 보안 기능, 전용 슬랙·팀즈 채널, 자체 클라우드 사용.</td>
+                <td class="qa-trap">보낸 양이 아니라 미들웨어에 남아 저장된 양만 청구됩니다. 영구 무료는 보관이 14일로 유료의 30일보다 짧고, 옵스에이아이 원인 분석 토큰은 입력 100만 개당 $3, 출력 $15로 따로 붙습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">오류 추적과 로그를 함께 쓰면서 공개 등급 폭이 넓고 연 결제 할인이 있는 곳을 원하는 로그 많은 팀</th>
+                <td><strong>앱시그널 로그 300 GB 등급</strong></td>
+                <td><span class="price-main">$39 + $299 = 월 $338</span><br><span class="price-sub">3년 $12,168 · 연 결제 $399 + $3,269 = 3년 $11,004</span></td>
+                <td>요청 100만 건과 로그 저장 300 GB, 사용자·앱 무제한, 추적 보관 30일, 가동률 모니터링, 이상 감지, 지표 대시보드.</td>
+                <td class="qa-trap">앱시그널 로그 묶음은 간격이 큽니다. 300 GB가 월 $299이고 1,000 GB를 넘으면 견적입니다. 무료 요금제는 요청 3만 건에서 멈추고 넘으면 잠기며, 장기 로그 보관과 의료 정보 보호는 각각 월 $99입니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">2027-01-02 02:25 KST에 공식 요금 페이지와 문서에서 확인했습니다. 가격은 세금 전 미국 달러입니다. 시나리오 A는 매달 요청 100만 건과 로그 10 GB, 시나리오 B는 요청 100만 건과 로그 300 GB입니다. 3년 총액은 월 정가에 36을 곱했고, 연 결제 총액은 스카우트와 앱시그널이 공개한 연 가격으로 계산했습니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">매달 요청 100만 건과 로그 10 GB라면 미들웨어.io는 영구 무료 등급(100 GB, 14일 보관) 안에 들어 $0입니다. 그다음이 앱시그널 월 $49(3년 $1,764, 연 결제 $1,524)이고 스카우트 모니터링 프로덕션 레디 묶음은 월 $64(3년 $2,304, 연 결제 $2,052)입니다. 같은 요청 100만 건에 로그가 300 GB라면 미들웨어가 월 $60(3년 $2,160)으로 가장 싸고, 앱시그널은 월 $338(3년 $12,168), 스카우트는 월 $424(3년 $15,264)입니다. 오류·로그·추적·이상 감지를 한 묶음 가격에 담아 주는 곳은 스카우트뿐입니다.</p>
+        <ul class="tldr-points">
+          <li>스카우트 모니터링 무료: 매달 거래 30만 건, 로그 1 GB, 오류 5,000건, 이상 감지 지점 1개, 사용자·앱 무제한, 전체 프로그래밍 인터페이스, 명령줄 도구와 에이전트 연결 도구.</li>
+          <li>스카우트 유료 등급(월/연): 스타트업 $19/$17(거래 60만 건), 스몰 $39/$35(120만 건), 미디엄 $99/$89(300만 건), 라지 $299/$269(900만 건), 프로덕션 레디 묶음 $64/$57(거래 120만 건에 오류 5만 건, 로그 30 GB, 지점 20개).</li>
+          <li>스카우트 추가 상품: 오류 5만 건당 월 $19(연 $17), 로그 30 GB당 월 $40(연 $36) 이후 GB당 $0.46, 이상 감지 지점 10개당 월 $10(연 $9). 연 결제는 약 10% 할인입니다.</li>
+          <li>스카우트 한도 초과: 모니터링은 계속되지만 대시보드에 새 거래 기록이 멈춥니다. 14일 체험은 성능 데이터 무제한이고, 월 단위 계약이라 위약금이 없으며 사용자·서버당 요금이 없습니다.</li>
+          <li>미들웨어.io 영구 무료: 매달 데이터 100 GB, 실사용 세션 1,000개, 합성 점검 2만 회, 브라우저 시험 10회, 옵스에이아이 토큰 200만 개, 사용자 무제한, 커뮤니티 지원, 14일 보관.</li>
+          <li>미들웨어.io 사용량 요금: 지표·로그·추적 GB당 $0.30, 실사용 세션 1,000개당 $1, 합성 점검 5,000회당 $1, 브라우저 시험 1,000회당 $10, 보관 30일. 옵스에이아이는 입력 100만 토큰당 $3, 출력 $15, 캐시 $6입니다.</li>
+          <li>앱시그널 무료: 요청 3만 건, 로그 1 GB, 추적 보관 5일. 유료는 요청 25만 건 월 $25부터 7억 5,000만 건 월 $1,299까지이고, 로그는 10 GB 월 $10부터 1,000 GB 월 $999까지이며 장기 로그 보관과 의료 정보 보호는 각각 월 $99입니다.</li>
+          <li>앱시그널은 앱이 처리한 클라이언트 요청이나 실행한 백그라운드 작업을 요청 하나로 세며, 모든 앱을 합산하고 서버 수 제한은 없습니다. 사용자 정의 지표, 가동률 점검, 서버 지표는 요청 한도에 들어가지 않습니다.</li>
+          <li>보관 기간이 다릅니다. 앱시그널 추적은 무료 5일, 요청 25만~1,000만 건 등급 30일, 1,500만~2,500만 건 45일, 5,000만 건 이상 60일입니다. 스카우트 묶음 로그는 14일, 미들웨어 무료는 14일이고 유료는 30일입니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">로그 10 GB에서 최저 · 무료 등급 $0</span>
+          <h3>미들웨어.io</h3>
+          <p class="pick-price">GB당 $0.30 · 100 GB 영구 무료 · 무료 보관 14일</p>
+          <p>100 GB 무료 등급이면 요청 100만 건과 로그 10 GB가 $0이고, 300 GB도 월 $60입니다. 다만 보관이 무료 14일·유료 30일이고 옵스에이아이 토큰이 100만 개당 $3~$15로 따로 붙습니다.</p>
+          <a class="pick-link" href="#card-middleware">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">로그 10 GB에서 가장 싼 유료 요금 · 월 $49</span>
+          <h3>앱시그널</h3>
+          <p class="pick-price">요청 100만 건 $39 + 로그 10 GB $10</p>
+          <p>요청 25만 건부터 7억 5,000만 건까지 등급이 있고 사용자·앱·서버는 무제한입니다. 로그는 10 GB 월 $10부터 붙고 연 결제는 두 달치가 무료입니다.</p>
+          <a class="pick-link" href="#card-appsignal">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">한 가격에 모두 담는 묶음 · 거래 120만 건 월 $64</span>
+          <h3>스카우트 모니터링</h3>
+          <p class="pick-price">무료 거래 30만 건 · 프로덕션 레디 월 $64(연 $57)</p>
+          <p>오류·로그·추적·이상 감지를 거래 건수 하나로 묶어 주고 사용자·서버당 요금이 없습니다. 로그가 많은 곳에는 빠르게 비싸져 30 GB마다 $40이 더 붙습니다.</p>
+          <a class="pick-link" href="#card-scout">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 경량 애플리케이션 성능 모니터링 청구서를 가장 많이 바꾸는 숨은 조건은 무엇일까?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">거래 건수, GB, 토큰 계량기: 청구서가 커지는 세 가지 경로</p>
+            <p>스카우트의 한 가격 뒤에는 거래, 오류, 로그, 이상 감지 지점이 각각 계량되어 있습니다. 프로덕션 레디 묶음은 부품을 따로 살 때의 $108과 견줘 가격이 매겨졌지만, 로그 저장 30 GB를 넘으면 30 GB마다 $40(연 결제 월 $36)이 붙어 300 GB면 묶음 9개, 월 $360이 더해집니다. 월 거래 한도를 넘으면 앱 모니터링은 계속되지만 대시보드에 새 거래 기록이 멈추고, 무료 등급의 이상 감지 지점은 10개가 아니라 1개입니다.</p>
+            <p>미들웨어의 GB당 구조는 로그 양이 곧 청구액입니다. 영구 무료는 매달 100 GB를 주지만 보관은 14일뿐이고, 유료는 기본 30일에 통합 로그인과 보안 기능이 붙습니다. 사용량은 파이프라인이 버린 데이터를 뺀 뒤 미들웨어에 저장된 양을 매일, 압축 전 기준으로 재며, 하루 10 GB면 한 달 300 GB로 청구됩니다. 인공지능 원인 분석은 두 번째 계량기입니다. 옵스에이아이는 입력 100만 토큰당 $3, 출력 100만 토큰당 $15, 캐시 100만 토큰당 $6을 받고 무료 제공량은 200만 토큰입니다. 요금 페이지와 그 안의 질문 답변도 서로 다릅니다. 페이지는 “영구 무료”라고 하고, 질문 답변은 데이터 무제한인 14일 무료 체험이라고 설명합니다.</p>
+            <p>앱시그널은 요청 등급으로 받고, 무료 요금제가 세 곳 중 훨씬 작습니다. 요청 3만 건이고 넘으면 잠깁니다. 유료는 끊기지 않고, 요청이나 로그 저장을 넘기면 2026-12-01부터 적용된 정책에 따라 30일 사용 점검이 열립니다. 30일 사용량과 14일 사용량이 모두 한도를 넘을 때만 요금제가 올라가고, 30일은 넘지만 14일이 한도 안이면 점검이 30일 더 이어집니다. 로그는 10 GB 월 $10, 100 GB 월 $99, 300 GB 월 $299처럼 묶음 단위로 따로 사며, 추적 보관은 요청 1,000만 건까지 30일, 1,500만 건부터 45일, 5,000만 건부터 60일, 무료는 5일입니다.</p>
+          <p class="quote">“요금제 한도를 넘어도 모니터링을 멈추지 않습니다. 초과 요금도 받지 않습니다. 알림과 통찰은 그대로 남습니다.” — 앱시그널 요금 페이지. “월 거래 한도를 넘으면 애플리케이션 모니터링은 계속하지만 대시보드에 새 거래 기록은 멈춥니다.” — 스카우트 모니터링 요금 질문 답변. “이 금액은 플랫폼으로 보낸 데이터가 아니라 미들웨어에 실제로 저장된 데이터를 기준으로 합니다.” — 미들웨어 요금 질문 답변.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> 스카우트 모니터링·미들웨어.io·앱시그널의 요금제와 계량 기준은 나란히 어떻게 다른가?</h2>
+      <p class="section-lead">가격은 모두 세금 전 미국 달러 기준 월 요금이고, 업체가 연 가격을 공개한 경우 괄호 안에 적었습니다. 스카우트는 거래 건수, 미들웨어는 저장 GB, 앱시그널은 요청 수와 로그 묶음으로 받습니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>스카우트 모니터링·미들웨어.io·앱시그널 요금제·가격·청구 규칙(2027-01-02 02:25 KST 확인)</caption>
+          <thead>
+            <tr>
+              <th scope="col">요금제<br><span class="th-sub">업체, 등급</span></th>
+              <th scope="col">가격<br><span class="th-sub">월 미국 달러, 세금 전</span></th>
+              <th scope="col">포함 내용<br><span class="th-sub">기본 제공</span></th>
+              <th scope="col">한도<br><span class="th-sub">요청, 데이터, 보관</span></th>
+              <th scope="col">결제 조건<br><span class="th-sub">연 결제, 초과, 좌석</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 빠뜨린 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">스카우트 모니터링</span>
+                <span class="prod-name">무료</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">거래 30만 건 · 로그 1 GB · 오류 5,000건</span><span class="cta-cell"><a class="cta-sm" href="https://www.scoutapm.com/pricing" data-tool="scout-monitoring" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 스카우트 모니터링">요금 확인</a></span></td>
+              <td>앱 추적, 로그, 오류 모니터링, 지점 1개 이상 감지, 사용자·앱 무제한, 전체 프로그래밍 인터페이스, 명령줄 도구와 에이전트 연결 도구, 사람의 지원.</td>
+              <td>거래 30만 건, 로그 1 GB, 오류 5,000건, 이상 감지 지점 1개.</td>
+              <td>무료, 카드 불필요, 월 단위. 거래 한도를 넘으면 새 거래 기록이 멈춥니다.</td>
+              <td class="trap-cell">이상 감지 지점이 1개뿐입니다. 14일 체험은 별도로 성능 데이터를 2주 동안 무제한으로 줍니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">스카우트 모니터링</span>
+                <span class="prod-name">스타트업 / 스몰</span>
+              </th>
+              <td><span class="price-main">$19 / $39</span><span class="price-sub">연 $17 / $35 · 거래 60만 / 120만 건</span><span class="cta-cell"><a class="cta-sm" href="https://www.scoutapm.com/pricing" data-tool="scout-monitoring" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 스카우트 모니터링">요금 확인</a></span></td>
+              <td>무료 기능에 이상 감지 지점 10개가 더해지고, 스몰부터 우선 지원과 전체 추적 분석·중복 조회 감지가 붙습니다.</td>
+              <td>두 등급 모두 오류 5,000건과 로그 1 GB뿐이고 이상 감지 지점은 10개입니다.</td>
+              <td>월 또는 연간(약 10% 할인), 추가 상품은 월 단위.</td>
+              <td class="trap-cell">거래 60만 건에서 120만 건으로 올리면 가격이 두 배가 되지만 오류와 로그는 늘지 않습니다. 둘은 따로 사야 합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">스카우트 모니터링</span>
+                <span class="prod-name">프로덕션 레디(묶음)</span>
+              </th>
+              <td><span class="price-main">$64</span><span class="price-sub">연 $57 · 따로 사면 $108 · 거래 120만 건 + 오류 5만 건 + 로그 30 GB + 지점 20개</span><span class="cta-cell"><a class="cta-sm" href="https://www.scoutapm.com/pricing" data-tool="scout-monitoring" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 스카우트 모니터링">요금 확인</a></span></td>
+              <td>거래 120만 건, 묶음 처리 오류 5만 건, 로그 저장 30 GB(14일 보관), 이상 감지 지점 20개, 전체 추적 분석, 우선 지원.</td>
+              <td>로그 저장 30 GB, 보관 14일, 오류 5만 건, 지점 20개.</td>
+              <td>월 $64 또는 연 $57. 따로 사는 $39 + $19 + $40 + $10보다 월 $44 쌉니다.</td>
+              <td class="trap-cell">네 가지가 모두 필요할 때만 묶음이 이득입니다. 추가 로그는 30 GB당 $40(연 $36)이고 그 뒤로 GB당 $0.46입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">스카우트 모니터링</span>
+                <span class="prod-name">미디엄 / 라지</span>
+              </th>
+              <td><span class="price-main">$99 / $299</span><span class="price-sub">연 $89 / $269 · 거래 300만 / 900만 건</span><span class="cta-cell"><a class="cta-sm" href="https://www.scoutapm.com/pricing" data-tool="scout-monitoring" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 스카우트 모니터링">요금 확인</a></span></td>
+              <td>스몰과 같은 기능으로 월 거래 300만 건 또는 900만 건, 이상 감지 지점 10개, 우선 지원.</td>
+              <td>두 등급 모두 오류 5,000건, 로그 1 GB, 지점 10개이고 거래 900만 건을 넘으면 기업 등급입니다.</td>
+              <td>월 또는 연간. 900만 건을 넘으면 기업(맞춤, 통합 로그인, 서비스 수준 보고, 프리미어 지원)으로 갑니다.</td>
+              <td class="trap-cell">거래 900만 건 요금제도 로그 1 GB와 오류 5,000건만 포함합니다. 로그가 많은 팀은 묶음을 따로 얹어야 합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">스카우트 모니터링</span>
+                <span class="prod-name">추가 상품</span>
+              </th>
+              <td><span class="price-main">+$10~+$40</span><span class="price-sub">오류 5만 건당 $19($17) · 로그 30 GB당 $40($36) · 이상 감지 지점 10개당 $10($9)</span><span class="cta-cell"><a class="cta-sm" href="https://www.scoutapm.com/pricing" data-tool="scout-monitoring" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 스카우트 모니터링">요금 확인</a></span></td>
+              <td>오류, 로그 저장, 이상 감지 지점을 어느 요금제에서든 원할 때 더할 수 있습니다.</td>
+              <td>로그 저장은 묶음 이후 GB당 $0.46입니다.</td>
+              <td>묶음 단위 월 또는 연간.</td>
+              <td class="trap-cell">추가 로그 10묶음(300 GB)은 월 $400이라 프로덕션 레디 묶음 가격의 여섯 배가 넘습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">미들웨어.io</span>
+                <span class="prod-name">영구 무료</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">데이터 100 GB · 실사용 세션 1,000개 · 합성 점검 2만 회 · 옵스에이아이 200만 토큰</span><span class="cta-cell"><a class="cta-sm" href="https://middleware.io/pricing/" data-tool="middleware" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 미들웨어.io">요금 확인</a></span></td>
+              <td>모든 기능을 월 한도 안에서: 인프라, APM, 로그, 실사용 모니터링, 합성·브라우저 시험, 옵스에이아이 토큰 200만 개, 사용자 무제한, 커뮤니티 지원.</td>
+              <td>압축 전 지표·로그·추적 합계 월 100 GB, 보관 14일, 브라우저 시험 월 10회.</td>
+              <td>무료. 사용량은 매일 측정하고 한도를 넘으면 사용량 요금이나 맞춤 계약으로 갑니다.</td>
+              <td class="trap-cell">요금 페이지는 영구 무료라고 부르는데 질문 답변은 데이터 무제한인 14일 무료 체험이라고 설명합니다. 무료 보관은 30일이 아니라 14일입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">미들웨어.io</span>
+                <span class="prod-name">사용량 요금</span>
+              </th>
+              <td><span class="price-main">GB당 $0.30</span><span class="price-sub">실사용 세션 1,000개당 $1 · 합성 점검 5,000회당 $1 · 브라우저 시험 1,000회당 $10 · 옵스에이아이 100만 토큰당 $3/$15/$6</span><span class="cta-cell"><a class="cta-sm" href="https://middleware.io/pricing/" data-tool="middleware" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 미들웨어.io">요금 확인</a></span></td>
+              <td>지표·로그·추적 GB당 $0.30, 수집 제어와 데이터 파이프라인, 기본 보관 30일, 통합 로그인과 보안 기능, 전용 슬랙·팀즈 채널, 자체 클라우드 사용.</td>
+              <td>데이터량은 파이프라인 이후 남아 저장된 압축 전 양이며, 하루 10 GB면 한 달 300 GB입니다.</td>
+              <td>저장된 만큼만 결제, 언제든 해지, 해지 뒤 30일 동안 데이터 보관·다운로드.</td>
+              <td class="trap-cell">옵스에이아이 원인 분석은 토큰으로 따로 청구됩니다(입력 100만 토큰당 $3, 출력 $15, 캐시 $6). 오류 감지만 무료입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">미들웨어.io</span>
+                <span class="prod-name">맞춤</span>
+              </th>
+              <td><span class="price-main">견적</span><span class="price-sub">볼륨 할인, 다년 계약, 맞춤 보관, 연중무휴 지원</span><span class="cta-cell"><a class="cta-sm" href="https://middleware.io/pricing/" data-tool="middleware" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 미들웨어.io">요금 확인</a></span></td>
+              <td>전담 계정팀, 볼륨 할인, 다년 계약 할인, 맞춤 데이터 보관, 자체 클라우드 사용, 연중무휴 지원.</td>
+              <td>계약별 맞춤.</td>
+              <td>맞춤 계약.</td>
+              <td class="trap-cell">맞춤 계약과 30일을 넘는 보관 기간의 정가는 공개되지 않았습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">앱시그널</span>
+                <span class="prod-name">무료</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">요청 3만 건 · 로그 1 GB · 보관 5일</span><span class="cta-cell"><a class="cta-sm" href="https://www.appsignal.com/plans" data-tool="appsignal" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 앱시그널">요금 확인</a></span></td>
+              <td>애플리케이션 모니터링, 오류 추적, 서버 모니터링, 이상 감지, 가동률 모니터링, 지표 대시보드, 사용자·팀·앱·대시보드 무제한.</td>
+              <td>월 요청 3만 건, 로그 1 GB, 보관 5일.</td>
+              <td>영구 무료. 요청이나 로그 한도를 넘으면 계정이 잠기고 추가 상품은 유료 요금제에서만 됩니다.</td>
+              <td class="trap-cell">요청 3만 건은 스카우트 30만 건의 10분의 1이고 미들웨어 100 GB보다 훨씬 작습니다. 요청 30만 건 서비스면 이미 월 $25 또는 $39 등급입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">앱시그널</span>
+                <span class="prod-name">요청 등급(25만~100만)</span>
+              </th>
+              <td><span class="price-main">$25 / $39</span><span class="price-sub">연 $279 / $399 · 요청 25만 / 100만 건 · 로그 1 GB 포함</span><span class="cta-cell"><a class="cta-sm" href="https://www.appsignal.com/plans" data-tool="appsignal" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 앱시그널">요금 확인</a></span></td>
+              <td>오류, 성능, 서버 모니터링, 이상 감지, 가동률 모니터링, 대시보드, 사용자·서버 무제한. 이 등급의 추적 보관은 30일입니다.</td>
+              <td>모든 앱을 합산한 월 요청 수, 서버 수 제한 없음, 로그 1 GB 포함.</td>
+              <td>월 또는 연간(연 결제는 두 달치 무료), 가격에 부가세 별도.</td>
+              <td class="trap-cell">클라이언트 요청과 백그라운드 작업이 모두 요청으로 세어지고 오류도 요청에 포함됩니다. 가동률 점검, 사용자 정의 지표, 서버 지표는 여기에 들지 않습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">앱시그널</span>
+                <span class="prod-name">요청 등급(300만~7억 5,000만)</span>
+              </th>
+              <td><span class="price-main">$69~$1,299</span><span class="price-sub">300만 $69/$709 · 1,000만 $169/$1,669 · 5,000만 $359/$3,709 · 1억 $569/$5,749 · 7억 5,000만 $1,299/$12,999</span><span class="cta-cell"><a class="cta-sm" href="https://www.appsignal.com/plans" data-tool="appsignal" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 앱시그널">요금 확인</a></span></td>
+              <td>같은 올인원 애플리케이션 성능 모니터링 기능을 더 큰 요청량으로 제공. 추적 보관은 1,500만~2,500만 건에서 45일, 5,000만 건부터 60일이고 지표 기록은 사실상 무기한 남습니다.</td>
+              <td>1,000M(10억) 건을 넘으면 견적이고 로그는 항상 별도 상품입니다.</td>
+              <td>월 또는 연간, 연 결제는 두 달치 무료.</td>
+              <td class="trap-cell">가격이 가파릅니다. 요청 300만 건에서 1,000만 건으로 오르면 청구액이 2.4배가 됩니다. 장기 로그 보관과 의료 정보 보호는 각각 월 $99입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">앱시그널</span>
+                <span class="prod-name">로그 추가 상품</span>
+              </th>
+              <td><span class="price-main">10 GB $10</span><span class="price-sub">1 GB 무료 · 100 GB $99/$1,090 · 300 GB $299/$3,269 · 1,000 GB $999/$10,779</span><span class="cta-cell"><a class="cta-sm" href="https://www.appsignal.com/plans" data-tool="appsignal" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 앱시그널">요금 확인</a></span></td>
+              <td>30일 보관 로그 관리, 소스 관리, 서버 이름·속성별 필터, 맞춤 보기.</td>
+              <td>10, 20, 30, 40, 50, 100, 200, 300, 400, 500, 1,000 GB 묶음으로 판매하고 1,000 GB를 넘으면 견적입니다.</td>
+              <td>월 또는 연간. 장기 로그 보관(자체 저장소로 내보내기)은 월 $99가 더 듭니다.</td>
+              <td class="trap-cell">묶음 간격이 큽니다. 100 GB는 $99인데 300 GB는 $299라, 로그 300 GB만으로 요청 등급 위에 월 $299가 더해집니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">2027-01-02 02:25 KST에 www.scoutapm.com/pricing, middleware.io/pricing/(요금 계산기의 옵스에이아이 토큰 표 포함), appsignal.com/plans와 docs.appsignal.com/support/billing/usage에서 확인했습니다. 가격은 세금 전 미국 달러입니다. 미들웨어의 데이터량은 파이프라인 뒤에 저장된 압축 전 데이터 기준이고, 앱시그널 사용 점검 정책은 2026년 12월 1일부터 적용됩니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 도구의 가격은 어떻게 만들어지고 어디에서 뛰는가?</h2>
+      <p class="section-lead">스카우트는 거래 등급에 추가 상품 묶음을 더하고, 미들웨어는 저장 GB로 받고, 앱시그널은 요청 등급에 로그 저장 묶음을 얹습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-scout" aria-labelledby="card-card-scout-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">거래 등급 한 가격 · 사용자·서버당 요금 없음</span>
+          </div>
+          <h3 id="card-card-scout-title">스카우트 모니터링(구 스카우트 APM) — 오류·로그·추적을 한 가격에</h3>
+          <p class="card-price">무료 $0 · 스타트업 $19 · 스몰 $39 · 프로덕션 레디 $64 · 미디엄 $99 · 라지 $299</p>
+          <dl class="specs">
+            <dt>무료 요금제</dt><dd>월 거래 30만 건, 로그 1 GB, 오류 5,000건, 이상 감지 지점 1개, 사용자·앱 무제한, 전체 프로그래밍 인터페이스, 명령줄 도구와 에이전트 연결 도구, 사람의 지원.</dd>
+            <dt>요청 등급</dt><dd>스타트업 $19(연 $17) 거래 60만 건, 스몰 $39(연 $35) 120만 건, 미디엄 $99(연 $89) 300만 건, 라지 $299(연 $269) 900만 건. 유료는 이상 감지 지점 10개가 붙고 스몰부터 우선 지원이 제공됩니다.</dd>
+            <dt>프로덕션 레디 묶음</dt><dd>월 $64(연 $57)에 거래 120만 건, 묶음 처리 오류 5만 건, 로그 저장 30 GB(14일 보관), 이상 감지 지점 20개, 전체 추적 분석과 중복 조회 감지. 취소선 $108은 부품을 따로 살 때의 합계입니다.</dd>
+            <dt>추가 상품</dt><dd>오류 5만 건당 월 $19(연 $17), 로그 30 GB당 월 $40(연 $36) 이후 GB당 $0.46, 이상 감지 지점 10개당 월 $10(연 $9).</dd>
+            <dt>한도와 초과</dt><dd>거래 한도를 넘으면 모니터링은 계속되지만 대시보드에 새 거래 기록이 멈춥니다. 월 단위 계약이라 위약금이 없고 언제든 해지할 수 있으며, 새 계정은 14일 동안 성능 데이터를 무제한으로 씁니다.</dd>
+            <dt>기업</dt><dd>맞춤 거래량, 맞춤 로그 저장·보관, 통합 로그인, 보안·규정 점검, 서비스 수준 보고, 프리미어 지원. 의료 정보 보호 환경은 기업 계약으로 제공합니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 월 거래 수백만 건 아래이고 오류·로그·추적·이상 감지를 한 업체에서 받고 싶다면 스카우트가 가장 단순한 청구서입니다. 로그가 많은 업무에는 맞지 않습니다. 추가 로그 30 GB마다 월 $40이 붙어 300 GB면 거래 등급 위에 월 $400이 더해집니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">scoutapm.com/pricing</span>
+                <a class="cta" href="https://www.scoutapm.com/pricing" data-tool="scout-monitoring" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 스카우트 모니터링">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">스카우트 모니터링 홈</span>
+                <a class="cta" href="https://www.scoutapm.com/" data-tool="scout-monitoring" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 스카우트 모니터링 홈">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-middleware" aria-labelledby="card-card-middleware-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">100 GB 영구 무료 · 그 뒤 GB당 $0.30</span>
+          </div>
+          <h3 id="card-card-middleware-title">미들웨어.io — 지표·로그·추적을 GB당 $0.30 하나로</h3>
+          <p class="card-price">영구 무료 $0(100 GB) · 사용량 요금 GB당 $0.30 · 맞춤</p>
+          <dl class="specs">
+            <dt>영구 무료</dt><dd>매달 데이터 100 GB, 실사용 세션 1,000개, 합성 점검 2만 회, 브라우저 시험 10회, 옵스에이아이 토큰 200만 개, 사용자 무제한, 커뮤니티 지원, 14일 보관.</dd>
+            <dt>사용량 요금</dt><dd>지표·로그·추적 GB당 $0.30, 실사용 세션 1,000개당 $1, 합성 점검 5,000회당 $1, 브라우저 시험 1,000회당 $10, 기본 보관 30일, 통합 로그인과 보안 기능, 전용 슬랙·팀즈 채널, 자체 클라우드 사용.</dd>
+            <dt>데이터 계산</dt><dd>데이터량은 데이터 파이프라인이 버린 데이터를 뺀 뒤 미들웨어에 실제로 저장된 압축 전 로그·지표·추적의 합계를 매일 잽니다. 하루 10 GB면 한 달 300 GB입니다.</dd>
+            <dt>옵스에이아이 토큰</dt><dd>오류 감지는 무료이고 원인 분석과 자동 수정은 토큰으로 받습니다. 입력 100만 토큰당 $3, 출력 100만 토큰당 $15, 캐시 100만 토큰당 $6. 무료 등급은 옵스에이아이 토큰 200만 개를 줍니다.</dd>
+            <dt>맞춤</dt><dd>전담 계정팀, 볼륨 할인, 다년 계약 할인, 맞춤 데이터 보관, 자체 클라우드 사용, 연중무휴 지원. 사용량 요금은 언제든 해지할 수 있고 해지 뒤 30일 동안 데이터를 보관합니다.</dd>
+            <dt>문구 충돌</dt><dd>요금 페이지에는 월 한도가 있는 “영구 무료” 요금제가 있고, 질문 답변에는 “데이터 무제한인 14일 무료 체험을 제공한다”며 등급을 무료 체험·사용량 요금·맞춤 세 가지로 적습니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 로그가 많은 시스템에는 미들웨어가 가장 쌉니다. 매달 100 GB가 무료이고 300 GB가 월 $60입니다. 약정 전에 보관 기간(무료 14일, 유료 30일)과 옵스에이아이 토큰 계량기, “영구 무료”와 “14일 체험”이 엇갈리는 문구를 확인하세요.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">middleware.io/pricing</span>
+                <a class="cta" href="https://middleware.io/pricing/" data-tool="middleware" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 미들웨어.io">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">미들웨어 옵스에이아이</span>
+                <a class="cta" href="https://middleware.io/product/ops-ai/" data-tool="middleware" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 미들웨어 옵스에이아이">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-appsignal" aria-labelledby="card-card-appsignal-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">요청 등급 · 로그 10 GB 월 $10부터</span>
+          </div>
+          <h3 id="card-card-appsignal-title">앱시그널 — 서버·사용자 무제한 요청 계량기 하나</h3>
+          <p class="card-price">무료 $0(요청 3만 건) · 25만 $25 · 100만 $39 · 300만 $69 · 1,000만 $169 · 7억 5,000만 $1,299</p>
+          <dl class="specs">
+            <dt>무료 요금제</dt><dd>월 요청 3만 건, 로그 1 GB, 보관 5일, 사용자·팀·앱·대시보드 무제한, 카드 없는 14일 체험. 요청이나 로그 한도를 넘으면 계정이 잠깁니다.</dd>
+            <dt>요청 등급</dt><dd>25만 건 월 $25(연 $279), 100만 건 $39($399), 300만 건 $69($709), 1,000만 건 $169($1,669), 2,500만 건 $279($2,869), 1억 건 $569($5,749), 7억 5,000만 건 $1,299($12,999), 10억 건 초과는 견적. 연 결제는 두 달치가 무료입니다.</dd>
+            <dt>요청의 정의</dt><dd>앱이 처리한 클라이언트 요청이나 실행한 백그라운드 작업을 요청 하나로 세고, 모든 앱을 합산하며 서버 수 제한은 없습니다. 사용자 정의 지표, 가동률 점검, 서버 지표는 세지 않습니다.</dd>
+            <dt>로그 추가 상품</dt><dd>1 GB 무료, 10 GB $10(연 $109), 100 GB $99($1,090), 300 GB $299($3,269), 1,000 GB $999($10,779), 1,000 GB 초과는 견적. 로그 보관은 30일입니다.</dd>
+            <dt>보관 기간</dt><dd>추적은 무료 5일, 요청 25만~1,000만 건 등급 30일, 1,500만~2,500만 건 45일, 5,000만 건부터 60일이고 지표 기록은 사실상 무기한 보관합니다.</dd>
+            <dt>한도 초과</dt><dd>요청이나 로그 저장을 넘기면 30일 사용 점검이 열립니다(2026-12-01 적용 정책). 점검 기간에는 현재 요금제를 쓰고, 최근 30일과 최근 14일 사용량이 모두 한도를 넘을 때만 올라갑니다. 초과 요금은 없고 장기 로그 보관·의료 정보 보호 추가 상품은 각각 월 $99입니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 요청 100만 건 안팎에 로그가 많지 않은 일반 웹 서비스에는 앱시그널이 가장 경제적입니다. 월 $49로 요청 100만 건과 로그 10 GB를 덮습니다. 로그가 많은 시스템에는 금세 비싸지고(300 GB면 월 $299 추가) 무료 등급은 요청 3만 건으로 작습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">appsignal.com/plans</span>
+                <a class="cta" href="https://www.appsignal.com/plans" data-tool="appsignal" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 앱시그널">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">앱시그널 사용 문서</span>
+                <a class="cta" href="https://docs.appsignal.com/support/billing/usage" data-tool="appsignal" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 앱시그널 사용 문서">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 공식 페이지에 없어서 비교할 수 없는 항목은 무엇인가?</h2>
+      <p class="section-lead">몇몇 가격은 영업 문의로만 안내되고, 한 업체는 같은 사이트에서 무료 등급을 서로 다르게 설명합니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>스카우트 모니터링 기업 가격</strong> — 기업은 맞춤 거래량, 로그 보관, 통합 로그인, 서비스 수준 보고, 프리미어 지원을 제공하지만 정가는 공개하지 않습니다.</li>
+              <li><strong>스카우트 모니터링 연간 할인율</strong> — 연 가격은 등급별($17, $35, $57, $89, $269)로 적혀 있지만 하나의 연간 할인율로 안내하지 않습니다.</li>
+              <li><strong>미들웨어.io 맞춤 계약</strong> — 볼륨 할인, 다년 할인, 맞춤 보관, 연중무휴 지원은 영업 견적입니다.</li>
+              <li><strong>미들웨어.io 30일 초과 보관</strong> — 사용량 요금의 기본 보관은 30일이고 그보다 긴 보관 가격은 공개되지 않았습니다.</li>
+              <li><strong>앱시그널 10억 건 요청·1,000 GB 로그 초과</strong> — 둘 다 견적으로만 안내하고 단가가 없습니다.</li>
+              <li><strong>앱시그널 맞춤 한도</strong> — 맞춤 요청 한도를 쓰는 계정과 기업 계약은 공개 가격이 없습니다.</li>
+              <li><strong>미들웨어.io 무료 등급 조건</strong> — 요금 페이지는 “영구 무료”라고 부르고 질문 답변은 데이터 무제한인 14일 무료 체험이라고 적어, 새 계정에 어느 쪽이 적용되는지 페이지 안에서 결론이 나지 않습니다.</li>
+          </ul>
+          <p>업체가 단가를 공개하지 않으면 다른 업체 가격으로 추정하지 않고 미공개로 적었습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 이 비교에서 실제로 확인한 가격·사용량·가정은 무엇인가?</h2>
+      <p class="section-lead">아래 모든 수치는 2027-01-02 02:25 KST에 각사 공식 요금 페이지나 요금 계산기, 청구 문서에서 직접 읽었습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">아래 모든 수치는 2027-01-02 02:25 KST에 각사 공식 요금 페이지나 요금 계산기, 청구 문서에서 직접 읽었습니다.</p>
+        <ul class="tldr-points">
+          <li>가격은 세금 전 정가이며 이 글의 모든 수치에 “2027-01-02 02:25 KST 확인” 시각이 적용됩니다.</li>
+          <li>시나리오 A는 매달 요청 100만 건과 저장 로그 10 GB, 시나리오 B는 요청 100만 건과 저장 로그 300 GB이며 실사용 세션, 합성 점검, 브라우저 시험, 옵스에이아이 토큰은 뺐습니다.</li>
+          <li>3년 총액은 월 정가에 36을 곱했고, 연 결제 총액은 스카우트와 앱시그널이 공개한 연 가격에 3을 곱했습니다.</li>
+          <li>미들웨어의 데이터량은 파이프라인 뒤에 저장된 압축 전 데이터이고 로그·지표·추적을 모두 GB당 $0.30으로 셉니다.</li>
+          <li>앱시그널은 모든 앱의 클라이언트 요청과 백그라운드 작업을 요청으로 세며 가동률 점검, 사용자 정의 지표, 서버 지표는 제외합니다.</li>
+          <li>세금, 부가세, 장기 로그 보관·의료 정보 보호 같은 추가 상품, 기업 계약, 협상 할인은 뺐고 업체는 정가를 언제든 바꿀 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 가격만 보고 애플리케이션 성능 모니터링 도구를 고르기 전에 무엇을 확인해야 할까?</h2>
+      <p class="section-lead">광고 가격을 비교하기 전에 우리 서비스의 실제 트래픽과 로그로 아래 여섯 가지를 확인하세요.</p>
+      <ol class="steps">
+          <li>월 요청 수나 거래 건수를 세세요. 앱시그널 무료는 요청 3만 건, 스카우트 무료는 거래 30만 건에서 멈춰서 작은 서비스도 한쪽은 무료, 다른 쪽은 유료가 될 수 있습니다.</li>
+          <li>보낸 양이 아니라 저장되는 로그 양을 재세요. 미들웨어는 파이프라인 뒤 저장된 양만 청구하고, 앱시그널의 300 GB 묶음은 그것만으로 월 $299입니다.</li>
+          <li>보관 기간을 보세요. 앱시그널 무료 5일, 스카우트 묶음·미들웨어 무료 14일, 미들웨어 유료와 앱시그널 요청 1,000만 건 이하 등급 30일, 앱시그널 고등급은 45~60일입니다.</li>
+          <li>한도 초과 규칙을 읽으세요. 스카우트는 새 거래 기록이 멈추고, 미들웨어는 100 GB 위로 GB당 $0.30이 붙고, 앱시그널은 30일 사용 점검 뒤 요금제를 자동으로 올릴 수 있습니다.</li>
+          <li>인공지능과 추가 계량기를 더하세요. 미들웨어 옵스에이아이 토큰(100만 개당 $3~$15), 앱시그널 장기 로그 보관·의료 정보 보호 각 월 $99, 스카우트 오류 5만 건당 $19입니다.</li>
+          <li>기업이나 매우 큰 사용량은 계약 전에 견적을 받으세요. 세 곳 모두 공개 등급 위 가격이 없고, 미들웨어는 무료 등급 설명이 페이지 안에서 서로 다릅니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>스카우트 모니터링은 얼마인가?</span></h3>
+          <p>스카우트 모니터링(구 스카우트 APM)은 거래 30만 건, 로그 1 GB, 오류 5,000건, 이상 감지 지점 1개까지 무료입니다. 스타트업은 거래 60만 건에 월 $19(연 $17), 스몰은 120만 건에 $39($35)입니다. 프로덕션 레디 묶음은 월 $64($57)에 거래 120만 건, 오류 5만 건, 로그 30 GB, 지점 20개이고 미디엄은 $99, 라지는 $299입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>미들웨어.io는 얼마인가?</span></h3>
+          <p>미들웨어.io는 매달 데이터 100 GB, 실사용 세션 1,000개, 합성 점검 2만 회, 브라우저 시험 10회, 옵스에이아이 토큰 200만 개, 14일 보관까지 영구 무료입니다. 사용량 요금은 지표·로그·추적 GB당 $0.30에 보관 30일이고, 실사용 세션 1,000개당 $1, 합성 점검 5,000회당 $1, 브라우저 시험 1,000회당 $10입니다. 맞춤 계약은 견적입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>앱시그널은 얼마인가?</span></h3>
+          <p>앱시그널 무료는 요청 3만 건, 로그 1 GB, 보관 5일입니다. 유료 요청 등급은 25만 건 월 $25(연 $279), 100만 건 $39($399), 300만 건 $69($709)부터 7억 5,000만 건 월 $1,299까지입니다. 로그는 별도로 10 GB에 월 $10, 100 GB에 월 $99입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>매달 요청 100만 건과 로그 10 GB면 세 곳 중 어디가 가장 싼가?</span></h3>
+          <p>미들웨어.io가 $0입니다. 100 GB 영구 무료 등급 안에 들어가지만 보관은 14일입니다. 앱시그널은 요청 100만 건 $39에 로그 10 GB $10을 더해 월 $49, 3년 $1,764입니다. 스카우트 프로덕션 레디 묶음은 월 $64, 3년 $2,304입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>매달 요청 100만 건과 로그 300 GB면 어디가 가장 싼가?</span></h3>
+          <p>미들웨어.io가 월 $60(3년 $2,160)으로 가장 쌉니다. 무료 100 GB를 넘는 200 GB를 GB당 $0.30으로 받습니다. 앱시그널은 요청 $39에 로그 300 GB $299를 더해 월 $338(3년 $12,168)이고, 스카우트는 묶음 $64에 로그 묶음 9개 $360을 더해 월 $424(3년 $15,264)입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>요청 한도를 넘으면 어떻게 되나?</span></h3>
+          <p>스카우트는 모니터링을 계속하되 대시보드에 새 거래 기록을 멈춥니다. 미들웨어는 포함량 위로 GB당 $0.30을 청구합니다. 앱시그널은 30일 사용 점검을 열고 최근 30일과 최근 14일 사용량이 모두 한도를 넘을 때만 요금제를 올리며 초과 요금은 받지 않습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>각 요금제에 로그 저장은 얼마나 들어 있나?</span></h3>
+          <p>스카우트는 대부분 1 GB, 프로덕션 레디 묶음은 30 GB이고 추가 로그는 30 GB당 월 $40입니다. 미들웨어는 영구 무료에 100 GB가 있고 그 뒤 GB당 $0.30입니다. 앱시그널은 1 GB 무료에 10 GB 월 $10부터 1,000 GB 월 $999까지 묶음으로 팝니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>요청이나 거래는 무엇을 세나?</span></h3>
+          <p>앱시그널은 앱이 처리한 클라이언트 요청이나 실행한 백그라운드 작업을 요청으로 세고 모든 앱을 합산하며 서버 수 제한은 없습니다. 가동률 점검, 사용자 정의 지표, 서버 지표는 세지 않습니다. 스카우트는 추적한 웹 요청이나 백그라운드 작업 하나를 거래 하나로 셉니다. 미들웨어는 요청 건수가 아니라 데이터량으로 받습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>무료 체험이 있나?</span></h3>
+          <p>스카우트는 새 계정에 14일 동안 성능 데이터를 무제한으로 줍니다. 앱시그널은 카드 없이 14일 체험과 영구 무료 요금제가 있습니다. 미들웨어는 영구 무료 등급이 있고, 질문 답변에는 데이터 무제한인 14일 무료 체험도 함께 적혀 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>미들웨어는 옵스에이아이 요금이 따로 있나?</span></h3>
+          <p>오류 감지는 무료이고 원인 분석과 자동 수정만 토큰으로 받습니다. 입력 100만 토큰당 $3, 출력 100만 토큰당 $15, 캐시 100만 토큰당 $6이고 무료 등급에 옵스에이아이 토큰 200만 개가 포함됩니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-02 02:25 KST에 확인한 공식 업체 페이지와 문서입니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>스카우트 모니터링 — 요금</span></h3>
+          <p>https://www.scoutapm.com/pricing — 무료, 스타트업, 스몰, 프로덕션 레디 묶음, 미디엄, 라지, 추가 상품, 연 가격, 거래 한도 초과 시 동작, 요금 질문 답변.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>미들웨어.io — 요금</span></h3>
+          <p>https://middleware.io/pricing/ — 영구 무료 등급, 사용량 요금, 계산기 안의 옵스에이아이 토큰 단가, 데이터량 정의, 보관 기간, 질문 답변.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>앱시그널 — 요금제와 가격</span></h3>
+          <p>https://www.appsignal.com/plans — 무료 요금제, 요청 등급, 로그 추가 상품 묶음, 추가 상품, 연 할인, 요금 약속.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>앱시그널 — 사용 문서</span></h3>
+          <p>https://docs.appsignal.com/support/billing/usage — 요청의 정의, 로그 저장 묶음, 30일 사용 점검, 무료 요금제 잠금.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격은 2027-01-02 02:25 KST에 확인한 세금 전 정가이며 바뀔 수 있습니다. 제휴·협찬 링크가 없습니다: 이 페이지의 모든 링크는 업체 공식 사이트로 바로 연결되며 수수료를 받지 않습니다. 3년 총액은 매달 요청 100만 건과 저장 로그 10 GB 또는 300 GB를 쓴다고 가정하고 월 정가에 36을 곱한 값이며, 연 결제 총액은 스카우트와 앱시그널이 공개한 연 가격을 썼습니다. 세금, 부가세, 실사용 세션, 합성 점검, 옵스에이아이 토큰, 장기 로그 보관, 의료 정보 보호, 기업 계약은 뺐습니다. 이 글은 가격 비교이며 법률 자문이 아닙니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

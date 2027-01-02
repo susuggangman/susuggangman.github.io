@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redpanda vs Confluent Cloud vs WarpStream 2027: Throughput, Storage and Network Rates Behind a Kafka-Compatible Bill</title>
+  <meta name="description" content="Redpanda vs Confluent Cloud vs WarpStream pricing checked 2027-01-02: Redpanda Serverless starts at $0.10/hour plus $0.045/GB in and $0.04/GB out, Confluent Basic has one free eCKU then $0.14/hour, and WarpStream bills $0.01/GiB written on a $500/month Fundamentals cluster.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/redpanda-vs-confluent-vs-warpstream-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/redpanda-vs-confluent-vs-warpstream-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/redpanda-vs-confluent-vs-warpstream-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/redpanda-vs-confluent-vs-warpstream-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/redpanda-vs-confluent-vs-warpstream-pricing.html">
+  <meta property="og:title" content="Redpanda vs Confluent Cloud vs WarpStream 2027: Throughput, Storage and Network Rates Behind a Kafka-Compatible Bill">
+  <meta property="og:description" content="Kafka-compatible streaming pricing compared: per-GB rates, per-partition hours, minimum cluster fees, pre-replication labels and 3-year totals for two workloads.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/redpanda-vs-confluent-vs-warpstream-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Redpanda vs Confluent Cloud vs WarpStream pricing comparison">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Redpanda vs Confluent Cloud vs WarpStream 2027: Throughput, Storage and Network Rates Behind a Kafka-Compatible Bill">
+  <meta name="twitter:description" content="Kafka-compatible streaming pricing compared: per-GB rates, per-partition hours, minimum cluster fees, pre-replication labels and 3-year totals for two workloads.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/redpanda-vs-confluent-vs-warpstream-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Redpanda vs Confluent Cloud vs WarpStream 2027: Throughput, Storage and Network Rates Behind a Kafka-Compatible Bill",
+  "url": "https://a2alabs.dev/en/redpanda-vs-confluent-vs-warpstream-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Redpanda vs Confluent Cloud vs WarpStream pricing checked 2027-01-02: Redpanda Serverless starts at $0.10/hour plus $0.045/GB in and $0.04/GB out, Confluent Basic has one free eCKU then $0.14/hour, and WarpStream bills $0.01/GiB written on a $500/month Fundamentals cluster.",
+  "numberOfItems": 12,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Redpanda Serverless (pay as you go) — $0.10/hour + usage $0.045/GB in · $0.04/GB out · $0.0015/partition-hour · $0.09/GB-month",
+      "description": "Kafka-compatible Serverless cluster on multi-tenant AWS or GCP, 55+ ready connectors via Redpanda Connect, Kafka ACLs, SSO with Google or GitHub, public or private networking on AWS.",
+      "url": "https://www.redpanda.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Redpanda Serverless (annual commit) — Usage rates + negotiated discount Annual commitment; enterprise support available with the commit",
+      "description": "Same Serverless limits as pay as you go, plus enterprise support with an annual commitment and commitment-based discounting.",
+      "url": "https://www.redpanda.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Redpanda BYOC and Dedicated clusters — Not disclosed (quote) Annual commitment; 14-day BYOC trial",
+      "description": "BYOC runs in your VPC on AWS, GCP or Azure with 2 GB/s write, 4 GB/s read, 112,500 partitions, 99.99% uptime commitment and intelligent tiered storage; Dedicated tiers start at 20 MBps ingress.",
+      "url": "https://www.redpanda.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Redpanda Community Edition / Enterprise Edition — Free up to 50 CPU cores Enterprise Edition: 30-day trial, quote",
+      "description": "Self-run Redpanda platform with built-in HTTP proxy, schema registry, tiered storage, Iceberg topics, shadowing and disaster recovery; Enterprise adds fine-grained ACLs, external authentication, audit logging and 24x7 support.",
+      "url": "https://www.redpanda.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Confluent Cloud Basic — First eCKU free, then $0.14/hour $0.05/GB in and out · $0.08/GB-month stored (pre-replication)",
+      "description": "Serverless autoscaling cluster with 80+ managed connectors, schema registry, ksqlDB and Flink available, public endpoints, 99.5% uptime commitment.",
+      "url": "https://www.confluent.io/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Confluent Cloud Standard — $0.75/eCKU-hour $0.035–$0.050/GB transfer · $0.08/GB-month stored; from about $385/month",
+      "description": "High availability with 99.9% uptime at one eCKU and 99.99% at two or more, infinite storage, audit logs, 30%+ throughput savings that scale with usage.",
+      "url": "https://www.confluent.io/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Confluent Cloud Enterprise — $1.75–$2.25/eCKU-hour $0.020–$0.050/GB transfer · $0.08/GB-month stored; from about $895/month",
+      "description": "Everything in Basic and Standard plus private networking only, GBps+ autoscaling, 1,920/5,760 MBps, 96,000 partitions and customer-managed keys.",
+      "url": "https://www.confluent.io/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Confluent Cloud Freight — $2.25/eCKU-hour (minimum 2 eCKUs) $0.014–$0.030/GB transfer · $0.03/GB-month stored; from about $2,300/month",
+      "description": "Direct-to-object-storage clusters for high-scale logging and observability with relaxed latency, 9,120/27,360 MBps, 50,000 partitions, 99.99% uptime.",
+      "url": "https://www.confluent.io/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "WarpStream Dev — $100/month tier $0.0345 per 15 minutes + $0.01/GiB written + $0.01/GiB-month stored",
+      "description": "BYOC cluster for getting started, with agent groups, cluster recovery, topic recovery and schema validation.",
+      "url": "https://www.warpstream.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "WarpStream Fundamentals — $500/month tier $0.1725 per 15 minutes ($503.70 at 730 hours) + $0.01/GiB written + $0.01/GiB-month stored",
+      "description": "Production BYOC cluster with a 99.9% uptime commitment, 16,384 partitions, mTLS and no per-partition or network charge.",
+      "url": "https://www.warpstream.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "WarpStream Pro — $1,500/month tier $0.52083 per 15 minutes ($1,520.82 at 730 hours) + writes and storage",
+      "description": "Pro adds PrivateLink, audit logs, lower latency, a dedicated control plane cell and multi-region high-availability replication.",
+      "url": "https://www.warpstream.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "WarpStream Enterprise — Not disclosed (contact) 99.999% uptime only with multi-region clusters (99.99% without)",
+      "description": "Highest tier with 200,000+ partitions, multi-region clusters, dedicated control plane and self-managed control plane options.",
+      "url": "https://www.warpstream.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/redpanda-vs-confluent-vs-warpstream-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Redpanda Serverless cost per GB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "According to Redpanda’s official Serverless announcement of 2025-03-25, Serverless charges $0.10 per cluster-hour, $0.0015 per partition-hour, $0.045 per GB written, $0.04 per GB read and $0.09 per GB-month stored. The current pricing page at redpanda.com/pricing redirects to a get-started page and prints no unit rates, and the price estimator is a contact form."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Confluent Cloud Basic cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Confluent Cloud Basic gives the first eCKU free and charges $0.14 per eCKU-hour after that. Data in and out is $0.05 per GB and storage is $0.08 per GB-month, labeled pre-replication. Basic allows 250 MBps ingress, 750 MBps egress, 1,500 partitions and 5 TB storage, with a 99.5% uptime commitment and an estimated starting cost of $0 a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does WarpStream cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WarpStream charges for cluster-minutes, uncompressed writes and uncompressed storage, with no per-partition or network charges. Dev is $100 a month (no uptime commitment, 4,096 partitions), Fundamentals $500 a month (99.9%, 16,384 partitions) and Pro $1,500 a month (99.99%, 50,000 partitions); cluster minutes are $0.0345, $0.1725 and $0.52083 per 15 minutes. Writes start at $0.01 per GiB and storage at $0.01 per GiB-month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheapest for 2,500 GiB written a month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WarpStream Fundamentals has the lowest vendor fee at $534.53 a month ($19,243.08 over three years) before your own cloud bill, followed by Confluent Basic at $546.64 ($19,679.04) using the listed pre-replication storage price and Redpanda Serverless at $570.82 ($20,549.52). Counting three replicas for Confluent storage raises Confluent Basic to about $639.92 a month. WarpStream Dev is $131.57 a month but has no uptime commitment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when a workload outgrows Redpanda Serverless?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Redpanda Serverless allows a maximum of 100 MB/s write and 300 MB/s read with 5,000 partitions. Above that, the workload moves to Redpanda Dedicated or BYOC clusters, which run from 20 MBps ingress (Tier 1) up to 400/800 MBps (Tier 5) and are sold on annual commitments with quoted rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the pre-replication label on Confluent pricing mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Confluent prints “Prices shown are pre-replication” under its pricing table. Storing 583 GiB a month at the listed $0.08 per GB-month costs $46.64; the same data stored with three replicas costs about $139.92. WarpStream’s FAQ argues that vendors who list pre-replication prices actually charge about three times the listed storage rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does WarpStream charge for partitions, reads or idle time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. WarpStream’s pricing FAQ says there are no per-partition fees, no network ingress or egress charges on BYOC clusters, no extra charge for replication and no charge for idle clusters. Cluster minutes accrue only in 15-minute intervals that receive traffic, and the customer scales agent nodes to zero for idle compute."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is WarpStream part of Confluent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Confluent acquired WarpStream on 2024-09-09. Confluent’s pricing page now carries a WarpStream BYOC tab alongside Confluent Cloud, Confluent Platform and Confluent Private Cloud, but WarpStream keeps its own pricing page and its own meters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free way to use each platform?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Redpanda Serverless can be started without a credit card, BYOC has a 14-day trial, and the self-run Community Edition is free for up to 50 CPU cores per corporate entity. Confluent Cloud Basic starts at $0 a month with one free eCKU. WarpStream offers $400 in non-expiring credits with no credit card required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Confluent’s Standard starting price calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Confluent lists an estimated monthly starting cost of about $385 for Standard and says the estimate assumes 70% utilization, with clusters active about 70% of the time and scaling to zero when unused. At 730 full hours, one eCKU at $0.75 an hour is $547.50 before data transfer and storage."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Redpanda vs Confluent Cloud vs WarpStream Pricing Compared",
+      "item": "https://a2alabs.dev/en/redpanda-vs-confluent-vs-warpstream-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Redpanda vs Confluent Cloud vs WarpStream 2027: Throughput, Storage and Network Rates Behind a Kafka-Compatible Bill",
+  "description": "Redpanda vs Confluent Cloud vs WarpStream pricing checked 2027-01-02: Redpanda Serverless starts at $0.10/hour plus $0.045/GB in and $0.04/GB out, Confluent Basic has one free eCKU then $0.14/hour, and WarpStream bills $0.01/GiB written on a $500/month Fundamentals cluster.",
+  "url": "https://a2alabs.dev/en/redpanda-vs-confluent-vs-warpstream-pricing.html",
+  "image": "https://a2alabs.dev/en/og/redpanda-vs-confluent-vs-warpstream-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-02 02:15 KST · USD</li>
+      <li>Kafka-compatible streaming · GB written and read, partitions, retention</li>
+      <li>Redpanda · Confluent Cloud · WarpStream</li>
+    </ul>
+    <h1>
+      Redpanda vs Confluent Cloud vs WarpStream 2027: Throughput, Storage and Network Rates Behind a Kafka-Compatible Bill
+      <span class="h1-sub">Which Kafka-compatible platform is cheapest once throughput, partition hours, storage replication and data transfer are all on the bill?</span>
+    </h1>
+    <div class="lede">
+      <p>All three vendors speak the Apache Kafka protocol, but none of them bill like a Kafka broker. Redpanda Serverless charges for the time the cluster is up ($0.10 an hour), every partition-hour ($0.0015), every GB written ($0.045), every GB read ($0.04) and every GB stored ($0.09 a month). Confluent Cloud sells elastic Confluent units (eCKUs): Basic gives the first eCKU free and charges $0.14 an hour after that, while Standard is $0.75 an eCKU-hour, with data in and out at $0.05 a GB on Basic. WarpStream, which Confluent acquired in 2024, runs in your own cloud account and charges only for cluster-minutes, uncompressed GB written and uncompressed GB stored.</p>
+      <p>The headline rate is rarely the bill. Confluent labels its whole price table pre-replication, and WarpStream states that pre-replication unit prices mean actual storage fees are three times higher once three replicas are counted. Redpanda Serverless has a hard ceiling of 100 MB/s write and 300 MB/s read, so a cluster that outgrows it jumps to Dedicated or BYOC, where no public unit prices are printed. WarpStream has no per-partition fee and no network charge, but it runs the data plane in your cloud account, so the EC2 instances and object-storage requests land on your own cloud invoice. This guide reads the official pricing pages, billing docs and announcements on 2027-01-02 and prices two monthly workloads over three years.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-02T02:15+09:00">2027-01-02 02:15 KST</time> (17:15 UTC)</li>
+      <li><strong>Basis</strong>Official pricing pages, billing documentation, price listings and vendor announcements</li>
+      <li><strong>Currency</strong>USD, before tax (prices vary by cloud region)</li>
+      <li><strong>Plans</strong>Redpanda Serverless, BYOC, Enterprise Edition, Community Edition · Confluent Cloud Basic, Standard, Enterprise, Freight · WarpStream Dev, Fundamentals, Pro, Enterprise</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-02 02:15 KST · USD · Kafka-compatible streaming pricing · official pages · Prices may change</p>
+        <p>Rates come from redpanda.com/pricing (which currently redirects to a get-started page and prints no unit rates), the Redpanda billing documentation and Dedicated tier reference, the Redpanda Serverless announcement of 2025-03-25, the Confluent Cloud pricing page at confluent.io/pricing, and the WarpStream pricing page at warpstream.com/pricing, all read on 2027-01-02 02:15 KST. Where a current pricing page prints no rate, the guide says so and cites the official page that did.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> What do Redpanda, Confluent Cloud and WarpStream cost for a 2,500 GiB monthly write workload?</h2>
+      <p class="section-lead">Prices are official list prices read on 2027-01-02. Workload A writes 2,500 GiB a month, is read by three consumer groups (7,500 GiB), keeps 7 days of data (583 GiB stored) on 30 partitions, and runs 730 hours. Three-year totals multiply the monthly figure by 36 and leave out cloud infrastructure for BYOC.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · Redpanda vs Confluent Cloud vs WarpStream · CHECKED 2027-01-02 02:15 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer: Redpanda, Confluent Cloud and WarpStream at a glance (USD, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Small team that wants a published per-GB Serverless rate with no long commitment</th>
+                <td><strong>Redpanda Serverless</strong></td>
+                <td><span class="price-main">$570.82/month</span><br><span class="price-sub">$73 uptime + $32.85 partitions + $112.50 in + $300 out + $52.47 storage → $20,549.52 over 3 years</span></td>
+                <td>Kafka-compatible Serverless cluster on multi-tenant AWS or GCP, up to 100 MB/s write, 300 MB/s read and 5,000 partitions, 99.9% uptime commitment, pay as you go or annual commit.</td>
+                <td class="qa-trap">The current pricing page prints no unit rates; the per-GB figures come from Redpanda’s March 2025 Serverless announcement. Uptime is charged as long as any partition or stored byte exists, and usage under an hour is billed for the full hour.</td>
+              </tr>
+              <tr>
+                <th scope="row">Team that wants the simplest entry price and can stay inside the free eCKU</th>
+                <td><strong>Confluent Cloud Basic</strong></td>
+                <td><span class="price-main">$546.64/month</span><br><span class="price-sub">First eCKU free; $125 in + $375 out + $46.64 storage (pre-replication) → $19,679.04 over 3 years</span></td>
+                <td>Serverless Basic cluster with autoscaling, up to 250 MBps ingress and 750 MBps egress, 1,500 partitions, 5 TB storage, 99.5% uptime commitment, and a free first eCKU.</td>
+                <td class="qa-trap">Confluent marks the table pre-replication: storing 583 GiB with three replicas is about $139.92 a month instead of $46.64. The $0 starting price assumes the workload fits in one eCKU; each eCKU beyond the first adds $0.14 an hour ($102.20 a month).</td>
+              </tr>
+              <tr>
+                <th scope="row">Team that wants the lowest vendor fee and already keeps compute in its own cloud</th>
+                <td><strong>WarpStream Fundamentals</strong></td>
+                <td><span class="price-main">$534.53/month</span><br><span class="price-sub">$503.70 cluster minutes + $25 writes + $5.83 storage → $19,243.08 over 3 years, plus your own cloud bill</span></td>
+                <td>BYOC cluster with 99.9% uptime commitment, up to 16,384 partitions, no per-partition or network charges, no charge for idle clusters, and $400 in non-expiring credits to start.</td>
+                <td class="qa-trap">The data plane (agent VMs, object storage, API requests) runs in your cloud account and is not in the quoted fee. Writes and storage are metered uncompressed. The cheaper Dev tier ($100.74 a month in cluster minutes) has no uptime commitment and caps at 4,096 partitions.</td>
+              </tr>
+              <tr>
+                <th scope="row">Team comparing a mid-size production cluster (25,000 GiB written, one consumer group)</th>
+                <td><strong>WarpStream Fundamentals</strong></td>
+                <td><span class="price-main">$812.03/month</span><br><span class="price-sub">$503.70 cluster minutes + $250 writes + $58.33 storage → $29,233.08 over 3 years, plus cloud</span></td>
+                <td>Same BYOC cluster tier; 25,000 GiB written, 25,000 GiB read, 5,833 GiB stored for 7 days on 100 partitions.</td>
+                <td class="qa-trap">Confluent Basic costs $2,966.64 a month and Redpanda Serverless $2,832.47 for the same volumes. Confluent Standard is $2,764.14 on the lower $0.035/GB transfer band, plus any eCKUs above one.</td>
+              </tr>
+              <tr>
+                <th scope="row">Team whose throughput is near the Serverless ceiling or needs enterprise private networking</th>
+                <td><strong>Redpanda BYOC or Dedicated, or Confluent Enterprise</strong></td>
+                <td><span class="price-main">Quoted (not disclosed)</span><br><span class="price-sub">Confluent Enterprise starts at about $895/month with eCKUs at $1.75–$2.25/hour</span></td>
+                <td>Redpanda BYOC runs in your VPC on AWS, GCP or Azure with 2 GB/s write, 4 GB/s read and 112,500 partitions; Dedicated tiers start at 20 MBps ingress. Confluent Enterprise adds private networking and 1,920/5,760 MBps.</td>
+                <td class="qa-trap">Redpanda Serverless stops at 100 MB/s write (about 95 MiB/s), so a 100 MiB/s stream is outside the published rate card. Redpanda Dedicated and BYOC rates are annual-commit quotes only; Confluent Dedicated clusters are quoted too.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Checked 2027-01-02 02:15 KST from official pricing pages and billing documentation. Workload A assumes 2,500 GiB written a month (about 1 MiB/s), three consumer groups reading 7,500 GiB, 7-day retention (583 GiB stored), 30 partitions and 730 hours. Confluent storage is shown at its listed pre-replication price and again with three replicas in the notes. BYOC cloud infrastructure, taxes and negotiated discounts are excluded.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">For a small workload (2,500 GiB written, 7,500 GiB read, 583 GiB stored, 30 partitions, 730 hours), WarpStream Fundamentals is the cheapest vendor fee at $534.53 a month ($19,243.08 over three years) before your own cloud bill, narrowly ahead of Confluent Basic at $546.64 ($19,679.04) and Redpanda Serverless at $570.82 ($20,549.52). Redpanda’s figure drops to $0 vendor fee only if you self-host the free Community Edition, which is capped at 50 CPU cores. At 25,000 GiB written and 100 partitions, WarpStream Fundamentals costs $812.03 a month against $2,764.14 for Confluent Standard and $2,832.47 for Redpanda Serverless. Redpanda Serverless has no published rate today; its unit prices come from its March 2025 announcement.</p>
+        <ul class="tldr-points">
+          <li>Redpanda Serverless unit rates (official March 2025 announcement): $0.10 per cluster-hour, $0.0015 per partition-hour, $0.045 per GB written, $0.04 per GB read, $0.09 per GB-month stored; the current pricing page prints no rates and its price estimator is a contact form.</li>
+          <li>Redpanda Serverless limits: 100 MB/s max write, 300 MB/s max read, 5,000 partitions, 99.9% uptime commitment, public or private networking on AWS, SSO with Google or GitHub and Kafka ACLs; billing rounds any partial hour up to a full hour.</li>
+          <li>Redpanda BYOC: 2 GB/s write, 4 GB/s read, 112,500 partitions, 99.99% uptime commitment, annual commitment, 14-day trial, compute billed in RPUs (1 RPU = 2 vCPU and 8 GB); rates are quoted and fall as usage grows.</li>
+          <li>Redpanda Community Edition is free for up to 50 CPU cores per corporate entity; Enterprise Edition has a 30-day trial and is quoted.</li>
+          <li>Confluent Cloud Basic: first eCKU free then $0.14/eCKU-hour, data in and out $0.05/GB, storage $0.08/GB-month (pre-replication), 250/750 MBps, 1,500 partitions, 5 TB storage, 99.5% uptime commitment.</li>
+          <li>Confluent Cloud Standard: $0.75/eCKU-hour, transfer $0.035–$0.050/GB, storage $0.08/GB-month, starting at about $385 a month at an assumed 70% utilization; Enterprise $1.75–$2.25/eCKU-hour from about $895 a month; Freight $2.25/eCKU-hour (minimum 2 eCKUs) from about $2,300 a month.</li>
+          <li>WarpStream tiers: Dev $100 a month (no uptime commitment, 4,096 partitions), Fundamentals $500 a month (99.9%, 16,384 partitions), Pro $1,500 a month (99.99%, 50,000 partitions), Enterprise by quote (99.999% with multi-region, 200,000+ partitions).</li>
+          <li>WarpStream metering: writes $0.01/GiB falling to $0.003 above 7,800 TiB a month, storage $0.01/GiB-month falling to $0.004, cluster minutes in 15-minute blocks ($0.0345, $0.1725 and $0.52083 per 15 minutes), no per-partition or network fee, idle clusters free, $400 non-expiring credits.</li>
+          <li>Confluent acquired WarpStream on 2024-09-09, and Confluent’s own pricing page now carries a WarpStream BYOC tab; the two are sold as separate deployments with separate meters.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Lowest vendor fee at small scale · $534.53/month</span>
+          <h3>WarpStream Fundamentals</h3>
+          <p class="pick-price">$500/month tier + $0.01/GiB written + $0.01/GiB-month stored</p>
+          <p>No per-partition fee, no network charge and no charge for idle clusters. Writes and storage are measured uncompressed, so a strong compression ratio does not lower the bill, and the data plane runs in your own cloud account.</p>
+          <a class="pick-link" href="#card-warpstream">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Only fully published per-GB Serverless card · $570.82/month</span>
+          <h3>Redpanda Serverless</h3>
+          <p class="pick-price">$0.10/hour + $0.0015/partition-hour + $0.045/GB in + $0.04/GB out + $0.09/GB-month</p>
+          <p>A simple five-meter model with a 99.9% uptime commitment and a low entry price, but the published rates come from the 2025 announcement rather than today’s pricing page, and the hard 100 MB/s write ceiling sends larger workloads to a quote.</p>
+          <a class="pick-link" href="#card-redpanda">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Free first eCKU and the most complete platform</span>
+          <h3>Confluent Cloud Basic to Enterprise</h3>
+          <p class="pick-price">Basic: first eCKU free, then $0.14/hour · $0.05/GB in and out · $0.08/GB-month pre-replication</p>
+          <p>Basic starts at $0 a month if the workload fits in one eCKU, and the same console scales to Standard ($0.75/eCKU-hour), Enterprise and Freight. The table is pre-replication, and each extra eCKU adds $0.14 an hour on Basic.</p>
+          <a class="pick-link" href="#card-confluent">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Which hidden terms change a Kafka-compatible bill the most?</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">The headline rate is only the start: free eCKUs, pre-replication prices and unpriced tiers</p>
+            <p>Confluent’s price table carries a one-line note that changes the arithmetic: “Prices shown are pre-replication.” Its Basic, Standard and Enterprise storage rate of $0.08/GB-month is quoted before the three copies Confluent keeps, and WarpStream’s FAQ says outright that when other vendors list unit prices pre-replication, “the actual fees that you pay are 3x higher”. Using the listed numbers, Confluent Basic costs $546.64 a month for our small workload; counting three replicas of storage raises it to about $639.92, above Redpanda Serverless.</p>
+            <p>Redpanda Serverless prints no rates at all on today’s pricing page. The page now redirects to a get-started page that lists limits and features, and the price estimator is a form that asks for your contact details and workload size. The per-unit rates above come from Redpanda’s official Serverless announcement of 2025-03-25, which also compared itself with Confluent Basic and Standard at those rates. Because Serverless bills uptime for every hour a cluster has a partition or stored byte, an idle cluster is not free: 30 partitions and no traffic still cost $73.00 plus $32.85 a month. Redpanda’s billing docs add that any partial hour is billed as a full hour.</p>
+            <p>WarpStream’s fee is the lowest in our comparison, but it excludes the biggest line: the agents, object storage and API calls run in your cloud account. Its FAQ confirms BYOC clusters are charged only for uncompressed writes, cluster-minutes and storage, with no network charges, and that you must scale agent nodes to zero yourself to stop idle compute. Dev is $100 a month but comes with no uptime commitment and a 4,096-partition ceiling. Above 100 MB/s write (about 95 MiB/s), Redpanda Serverless is out of scope entirely and its Dedicated and BYOC prices are annual-commit quotes.</p>
+          <p class="quote">“Prices shown are pre-replication. Freight delivers direct-to-object storage, so price shown is an effective pre-replication price for accurate comparison.” — Confluent Cloud pricing page. “Keep in mind that WarpStream’s storage fees are all-inclusive, meaning the advertised price is what you will actually pay. Some other vendors list unit prices pre-replication, which means that the actual fees that you pay are 3x higher.” — WarpStream pricing FAQ.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do the plans, rates and limits compare side by side?</h2>
+      <p class="section-lead">List rates in USD unless noted. Redpanda Serverless rates are from its March 2025 announcement because the current pricing page prints none; Confluent storage is shown as listed (pre-replication) with the three-replica figure beside it where known.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Kafka-compatible streaming plans, rates and billing rules (checked 2027-01-02 02:15 KST)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Plan<br><span class="th-sub">vendor, deployment</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD, before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">included</span></th>
+              <th scope="col">Limit<br><span class="th-sub">throughput, partitions, storage</span></th>
+              <th scope="col">Billing<br><span class="th-sub">commitment, increments</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Redpanda</span>
+                <span class="prod-name">Serverless (pay as you go)</span>
+              </th>
+              <td><span class="price-main">$0.10/hour + usage</span><span class="price-sub">$0.045/GB in · $0.04/GB out · $0.0015/partition-hour · $0.09/GB-month</span><span class="cta-cell"><a class="cta-sm" href="https://www.redpanda.com/pricing" data-tool="redpanda" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Redpanda">Check pricing</a></span></td>
+              <td>Kafka-compatible Serverless cluster on multi-tenant AWS or GCP, 55+ ready connectors via Redpanda Connect, Kafka ACLs, SSO with Google or GitHub, public or private networking on AWS.</td>
+              <td>100 MB/s max write, 300 MB/s max read, 5,000 partitions, 99.9% uptime commitment; 30 partitions alone cost $32.85 a month.</td>
+              <td>Pay as you go or annual commit; usage under an hour is billed as a full hour; uptime is not charged only when partitions and storage are both zero.</td>
+              <td class="trap-cell">Today’s pricing page prints no unit rates; these rates are from the 2025-03-25 announcement. An idle cluster with topics still pays $73.00 a month in uptime plus partition hours.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Redpanda</span>
+                <span class="prod-name">Serverless (annual commit)</span>
+              </th>
+              <td><span class="price-main">Usage rates + negotiated discount</span><span class="price-sub">Annual commitment; enterprise support available with the commit</span><span class="cta-cell"><a class="cta-sm" href="https://www.redpanda.com/pricing" data-tool="redpanda" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Redpanda">Check pricing</a></span></td>
+              <td>Same Serverless limits as pay as you go, plus enterprise support with an annual commitment and commitment-based discounting.</td>
+              <td>Still 100 MB/s write, 300 MB/s read and 5,000 partitions; discounts are not published.</td>
+              <td>Annual commitment; bulk discounting and support are negotiated with sales.</td>
+              <td class="trap-cell">The discount rate is not published, so the pay-as-you-go total is the only figure a reader can verify without a quote.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Redpanda</span>
+                <span class="prod-name">BYOC and Dedicated clusters</span>
+              </th>
+              <td><span class="price-main">Not disclosed (quote)</span><span class="price-sub">Annual commitment; 14-day BYOC trial</span><span class="cta-cell"><a class="cta-sm" href="https://www.redpanda.com/pricing" data-tool="redpanda" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Redpanda">Check pricing</a></span></td>
+              <td>BYOC runs in your VPC on AWS, GCP or Azure with 2 GB/s write, 4 GB/s read, 112,500 partitions, 99.99% uptime commitment and intelligent tiered storage; Dedicated tiers start at 20 MBps ingress.</td>
+              <td>Dedicated Tier 1 allows 20 MBps ingress, 60 MBps egress and 2,000 partitions; Tier 5 allows 400/800 MBps and 45,600 partitions.</td>
+              <td>BYOC meters compute in RPUs (1 RPU = 2 vCPU and 8 GB) plus ingress, egress, storage and Iceberg writes; rates fall as usage rises; rates vary by region and availability zones.</td>
+              <td class="trap-cell">No per-unit rate is printed for Dedicated or BYOC. BYOC counts message headers as ingress and egress and bills each partial hour in full.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Redpanda</span>
+                <span class="prod-name">Community Edition / Enterprise Edition</span>
+              </th>
+              <td><span class="price-main">Free up to 50 CPU cores</span><span class="price-sub">Enterprise Edition: 30-day trial, quote</span><span class="cta-cell"><a class="cta-sm" href="https://www.redpanda.com/pricing" data-tool="redpanda" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Redpanda">Check pricing</a></span></td>
+              <td>Self-run Redpanda platform with built-in HTTP proxy, schema registry, tiered storage, Iceberg topics, shadowing and disaster recovery; Enterprise adds fine-grained ACLs, external authentication, audit logging and 24x7 support.</td>
+              <td>Community Edition is free for up to 50 CPU cores per corporate entity; larger deployments need Enterprise.</td>
+              <td>Enterprise is quoted; no list price is published.</td>
+              <td class="trap-cell">The free ceiling is 50 cores per company, not per cluster, and the Enterprise price is a quote.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Confluent Cloud</span>
+                <span class="prod-name">Basic</span>
+              </th>
+              <td><span class="price-main">First eCKU free, then $0.14/hour</span><span class="price-sub">$0.05/GB in and out · $0.08/GB-month stored (pre-replication)</span><span class="cta-cell"><a class="cta-sm" href="https://www.confluent.io/pricing/" data-tool="confluent" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Confluent Cloud">Check pricing</a></span></td>
+              <td>Serverless autoscaling cluster with 80+ managed connectors, schema registry, ksqlDB and Flink available, public endpoints, 99.5% uptime commitment.</td>
+              <td>250 MBps ingress, 750 MBps egress, 1,500 partitions, 5 TB storage; estimated starting cost $0 a month.</td>
+              <td>Elastic Confluent Units per hour, data transfer per GB, storage per GB-month; annual commitments and volume discounts are negotiated.</td>
+              <td class="trap-cell">The $0 start lasts only while usage fits in one free eCKU. Storage is quoted pre-replication; three replicas take the 583 GiB case from $46.64 to about $139.92.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Confluent Cloud</span>
+                <span class="prod-name">Standard</span>
+              </th>
+              <td><span class="price-main">$0.75/eCKU-hour</span><span class="price-sub">$0.035–$0.050/GB transfer · $0.08/GB-month stored; from about $385/month</span><span class="cta-cell"><a class="cta-sm" href="https://www.confluent.io/pricing/" data-tool="confluent" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Confluent Cloud">Check pricing</a></span></td>
+              <td>High availability with 99.9% uptime at one eCKU and 99.99% at two or more, infinite storage, audit logs, 30%+ throughput savings that scale with usage.</td>
+              <td>250 MBps ingress, 750 MBps egress, 2,500 partitions, infinite storage.</td>
+              <td>Estimated starting cost assumes 70% utilization, i.e. clusters active about 70% of the time and scaling to zero when unused.</td>
+              <td class="trap-cell">At full 730-hour utilization one eCKU is $547.50 a month, not $385; the $385 start uses the 70% assumption. Prices vary by region.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Confluent Cloud</span>
+                <span class="prod-name">Enterprise</span>
+              </th>
+              <td><span class="price-main">$1.75–$2.25/eCKU-hour</span><span class="price-sub">$0.020–$0.050/GB transfer · $0.08/GB-month stored; from about $895/month</span><span class="cta-cell"><a class="cta-sm" href="https://www.confluent.io/pricing/" data-tool="confluent" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Confluent Cloud">Check pricing</a></span></td>
+              <td>Everything in Basic and Standard plus private networking only, GBps+ autoscaling, 1,920/5,760 MBps, 96,000 partitions and customer-managed keys.</td>
+              <td>99.9% uptime at one eCKU, 99.99% at two or more; enhanced partition limits.</td>
+              <td>eCKU rate depends on throughput band; annual commitment and Advantage packages are quoted.</td>
+              <td class="trap-cell">The public endpoint is not offered on Enterprise (private networking only). The exact eCKU rate within the $1.75–$2.25 range is set by contract.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Confluent Cloud</span>
+                <span class="prod-name">Freight</span>
+              </th>
+              <td><span class="price-main">$2.25/eCKU-hour (minimum 2 eCKUs)</span><span class="price-sub">$0.014–$0.030/GB transfer · $0.03/GB-month stored; from about $2,300/month</span><span class="cta-cell"><a class="cta-sm" href="https://www.confluent.io/pricing/" data-tool="confluent" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Confluent Cloud">Check pricing</a></span></td>
+              <td>Direct-to-object-storage clusters for high-scale logging and observability with relaxed latency, 9,120/27,360 MBps, 50,000 partitions, 99.99% uptime.</td>
+              <td>Latency can range up to about 1–2 seconds; minimum of two eCKUs, so at least $3,285 a month at full hours.</td>
+              <td>Minimum 2 eCKUs; storage rate is the only one of the four tiers that is $0.03 rather than $0.08.</td>
+              <td class="trap-cell">The “minimum 2 eCKUs” doubles the entry cost, and the relaxed 1–2 second latency rules out sub-100ms workloads.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">WarpStream</span>
+                <span class="prod-name">Dev</span>
+              </th>
+              <td><span class="price-main">$100/month tier</span><span class="price-sub">$0.0345 per 15 minutes + $0.01/GiB written + $0.01/GiB-month stored</span><span class="cta-cell"><a class="cta-sm" href="https://www.warpstream.com/pricing" data-tool="warpstream" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — WarpStream">Check pricing</a></span></td>
+              <td>BYOC cluster for getting started, with agent groups, cluster recovery, topic recovery and schema validation.</td>
+              <td>No uptime commitment, 4,096 partitions maximum.</td>
+              <td>Cluster minutes billed in 15-minute blocks only when traffic occurs; idle clusters free; $400 non-expiring credits.</td>
+              <td class="trap-cell">No uptime commitment at all, and partitions are capped at 4,096. The $100 figure is 730 hours of continuous traffic at $0.0345 per 15 minutes.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">WarpStream</span>
+                <span class="prod-name">Fundamentals</span>
+              </th>
+              <td><span class="price-main">$500/month tier</span><span class="price-sub">$0.1725 per 15 minutes ($503.70 at 730 hours) + $0.01/GiB written + $0.01/GiB-month stored</span><span class="cta-cell"><a class="cta-sm" href="https://www.warpstream.com/pricing" data-tool="warpstream" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — WarpStream">Check pricing</a></span></td>
+              <td>Production BYOC cluster with a 99.9% uptime commitment, 16,384 partitions, mTLS and no per-partition or network charge.</td>
+              <td>16,384 partitions; no PrivateLink or multi-region replication (Pro and Enterprise).</td>
+              <td>Cluster minutes in 15-minute blocks, uncompressed writes and storage; writes fall to $0.0075/GiB above 50 TiB a month.</td>
+              <td class="trap-cell">The data plane runs in your cloud account and is not in the fee. Reads are free, but uncompressed metering means compression does not reduce writes.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">WarpStream</span>
+                <span class="prod-name">Pro</span>
+              </th>
+              <td><span class="price-main">$1,500/month tier</span><span class="price-sub">$0.52083 per 15 minutes ($1,520.82 at 730 hours) + writes and storage</span><span class="cta-cell"><a class="cta-sm" href="https://www.warpstream.com/pricing" data-tool="warpstream" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — WarpStream">Check pricing</a></span></td>
+              <td>Pro adds PrivateLink, audit logs, lower latency, a dedicated control plane cell and multi-region high-availability replication.</td>
+              <td>99.99% uptime commitment, 50,000 partitions.</td>
+              <td>Same meters as Fundamentals at a higher cluster-minute rate.</td>
+              <td class="trap-cell">At 730 hours the tier is $1,520.82, not $1,500, before any data charges.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">WarpStream</span>
+                <span class="prod-name">Enterprise</span>
+              </th>
+              <td><span class="price-main">Not disclosed (contact)</span><span class="price-sub">99.999% uptime only with multi-region clusters (99.99% without)</span><span class="cta-cell"><a class="cta-sm" href="https://www.warpstream.com/pricing" data-tool="warpstream" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — WarpStream">Check pricing</a></span></td>
+              <td>Highest tier with 200,000+ partitions, multi-region clusters, dedicated control plane and self-managed control plane options.</td>
+              <td>200,000+ partitions; single-tenant control plane, private networking and self-managed control plane are add-ons by quote.</td>
+              <td>Contact sales; cluster-minute rate not published.</td>
+              <td class="trap-cell">The 99.999% headline depends on paying for multi-region clusters; the standard enterprise tier is 99.99%.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Checked 2027-01-02 02:15 KST from official pricing pages and billing documentation. Redpanda Serverless unit rates are taken from Redpanda’s 2025-03-25 Serverless announcement because the current pricing page prints no rates; Dedicated and BYOC are quotes. Confluent storage rates are listed pre-replication. Cloud infrastructure for BYOC (agent VMs, object storage, API requests), taxes and negotiated discounts are excluded. Confluent bills binary gigabytes (1 GB = 2^30 bytes).</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> How is each vendor’s bill actually built, and where does it jump?</h2>
+      <p class="section-lead">Three different meters: Redpanda’s five-meter Serverless card, Confluent’s elastic units with a pre-replication storage line, and WarpStream’s cluster-minute plus uncompressed-gigabyte model in your own cloud.</p>
+
+      <div class="cards">
+        <article class="card" id="card-redpanda" aria-labelledby="card-card-redpanda-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Five meters · 100 MB/s Serverless ceiling</span>
+          </div>
+          <h3 id="card-card-redpanda-title">Redpanda — Serverless meters with a hard ceiling</h3>
+          <p class="card-price">$0.10/hour uptime · $0.0015/partition-hour · $0.045/GB in · $0.04/GB out · $0.09/GB-month</p>
+          <dl class="specs">
+            <dt>Serverless rates</dt><dd>Uptime $0.10 an hour, partitions $0.0015 each an hour, ingress $0.045 a GB, egress $0.04 a GB, storage $0.09 a GB-month (official March 2025 announcement; today’s pricing page prints no rates).</dd>
+            <dt>Serverless limits</dt><dd>100 MB/s max write, 300 MB/s max read, 5,000 partitions, 99.9% uptime commitment, multi-tenant AWS and GCP, public or private networking on AWS, SSO with Google or GitHub, Kafka ACLs.</dd>
+            <dt>What is metered</dt><dd>Serverless: uptime, every GB written and read (headers excluded), partitions per hour, object storage per hour; uptime is not charged only when partitions and storage are both zero. Usage under an hour is billed as a full hour.</dd>
+            <dt>BYOC and Dedicated</dt><dd>BYOC runs in your VPC on AWS, GCP or Azure: 2 GB/s write, 4 GB/s read, 112,500 partitions, 99.99% uptime commitment, annual commitment, 14-day trial, compute billed in RPUs (1 RPU = 2 vCPU and 8 GB). Dedicated tiers run from 20 MBps ingress to 400/800 MBps.</dd>
+            <dt>Self-run editions</dt><dd>Community Edition is free for up to 50 CPU cores per corporate entity; Enterprise Edition includes a 30-day trial and adds fine-grained ACLs, external authentication (Kerberos, OIDC), audit logging, 24x7 support and a designated account manager.</dd>
+            <dt>Free trial and credits</dt><dd>Serverless can be started without a credit card; BYOC has a 14-day trial; Redpanda’s Serverless announcement pointed to a free trial and $300 in AWS Marketplace credits.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Redpanda Serverless is the only one of the three that publishes a complete per-GB card with a partition line, which makes it easy to model small clusters. But the card is from 2025, the current page prints no rates, and the 100 MB/s write ceiling means growing workloads are pushed into quotes. Check the idle-cluster cost: partitions plus uptime run $105.85 a month with zero traffic.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">redpanda.com/pricing</span>
+                <a class="cta" href="https://www.redpanda.com/pricing" data-tool="redpanda" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Redpanda">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">billing documentation</span>
+                <a class="cta" href="https://docs.redpanda.com/cloud-data-platform/billing/billing/" data-tool="redpanda" data-placement="card" rel="noopener" target="_blank" aria-label="Check billing documentation">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-confluent" aria-labelledby="card-card-confluent-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Free first eCKU · pre-replication storage</span>
+          </div>
+          <h3 id="card-card-confluent-title">Confluent Cloud — elastic units with a free first eCKU</h3>
+          <p class="card-price">Basic: first eCKU free then $0.14/hour · Standard $0.75/eCKU-hour · Enterprise $1.75–$2.25 · Freight $2.25 (min 2)</p>
+          <dl class="specs">
+            <dt>Basic</dt><dd>First eCKU free, then $0.14/eCKU-hour; data in and out $0.05/GB; storage $0.08/GB-month (pre-replication); 250/750 MBps; 1,500 partitions; 5 TB storage; 99.5% uptime commitment; estimated starting cost $0 a month.</dd>
+            <dt>Standard</dt><dd>$0.75/eCKU-hour; transfer $0.035–$0.050/GB; storage $0.08/GB-month; 250/750 MBps; 2,500 partitions; infinite storage; 99.9% at one eCKU and 99.99% at two or more; estimated starting cost about $385 a month at 70% utilization.</dd>
+            <dt>Enterprise and Freight</dt><dd>Enterprise $1.75–$2.25/eCKU-hour, transfer $0.020–$0.050/GB, 1,920/5,760 MBps, 96,000 partitions, private networking only, from about $895 a month. Freight $2.25/eCKU-hour with a two-eCKU minimum, storage $0.03/GB-month, 9,120/27,360 MBps, 50,000 partitions, 1–2 second latency, from about $2,300 a month.</dd>
+            <dt>Discounts and commitments</dt><dd>Volume-based discounts are negotiated upfront with an annual commitment; automatic tiered pricing deepens with usage; Advantage packages commit to a minimum monthly quantity of eCKUs, Flink units, Connect tasks or Tableflow topics.</dd>
+            <dt>Billing units</dt><dd>Stream clusters are billed on eCKUs per hour, networking per GB and storage per GB-hour. Confluent counts storage and throughput in binary gigabytes (1 GB = 2^30 bytes), computes billing in UTC, and prices vary by cloud region.</dd>
+            <dt>Pre-replication label</dt><dd>The pricing page states “Prices shown are pre-replication.” With three replicas, the 583 GiB storage line rises from $46.64 to about $139.92 a month, which changes the ranking against Redpanda Serverless.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Basic is the cheapest way to run a real production cluster if the workload fits in the one free eCKU, and the platform scales to Flink, connectors and governance on the same bill. Budget for three-replica storage and for the 70% utilization assumption behind the $385 Standard figure, and ask for the volume discount table before signing an annual commitment.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">confluent.io/pricing</span>
+                <a class="cta" href="https://www.confluent.io/pricing/" data-tool="confluent" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Confluent Cloud">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">Confluent Cloud billing docs</span>
+                <a class="cta" href="https://docs.confluent.io/cloud/current/billing/overview.html" data-tool="confluent" data-placement="card" rel="noopener" target="_blank" aria-label="Check Confluent Cloud billing docs">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-warpstream" aria-labelledby="card-card-warpstream-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">No partition or network fee · runs in your cloud</span>
+          </div>
+          <h3 id="card-card-warpstream-title">WarpStream — object-storage Kafka billed in your own account</h3>
+          <p class="card-price">Dev $100/mo · Fundamentals $500/mo · Pro $1,500/mo · writes from $0.01/GiB · storage from $0.01/GiB-month</p>
+          <dl class="specs">
+            <dt>Cluster tiers</dt><dd>Dev $100 a month (no uptime commitment, 4,096 partitions), Fundamentals $500 a month (99.9%, 16,384 partitions), Pro $1,500 a month (99.99%, 50,000 partitions), Enterprise by quote (99.999% with multi-region, 200,000+ partitions).</dd>
+            <dt>Cluster minutes</dt><dd>Billed in 15-minute increments for any interval in which the cluster receives requests: $0.0345 (Dev), $0.1725 (Fundamentals) and $0.52083 (Pro) per 15 minutes. At 730 continuous hours that is $100.74, $503.70 and $1,520.82 a month.</dd>
+            <dt>Writes and storage</dt><dd>Writes are metered on uncompressed GiB: $0.01 for the first 50 TiB a month, falling to $0.0075, $0.0055, $0.004 and $0.003 above 7,800 TiB. Storage: $0.01 a GiB-month for the first 50 TiB, falling to $0.004 above 1,800 TiB.</dd>
+            <dt>What is not charged</dt><dd>No per-agent, per-core or per-partition fee; no network ingress or egress charge on BYOC clusters; no extra charge for replication; idle clusters are free once traffic stops; $400 in non-expiring credits with no credit card.</dd>
+            <dt>Latency and add-ons</dt><dd>Regular produce median 250 ms and P99 500 ms, end-to-end median 500 ms and P99 900 ms; Lightning Topics (33 ms on S3), private networking, a dedicated single-tenant control plane cell and a self-managed control plane are add-ons by quote.</dd>
+            <dt>What you still pay</dt><dd>The data plane runs in your cloud account: agent VMs, object storage and API request charges are on your cloud bill. WarpStream charges no fee for agents and says BYOC clusters are charged only for uncompressed writes, cluster-minutes and storage.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> WarpStream wins on vendor fee in both workloads because it charges nothing for reads, partitions or idle time. The catch is that the fee is only part of the cost: your own cloud bill for agents and object storage is excluded, writes are measured uncompressed, and the cheap Dev tier carries no uptime commitment. For high-volume logging and observability it is the clear price leader.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">warpstream.com/pricing</span>
+                <a class="cta" href="https://www.warpstream.com/pricing" data-tool="warpstream" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — WarpStream">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">WarpStream pricing FAQ</span>
+                <a class="cta" href="https://www.warpstream.com/pricing#faqs" data-tool="warpstream" data-placement="card" rel="noopener" target="_blank" aria-label="Check WarpStream pricing FAQ">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What does not appear on the official pages and cannot be compared?</h2>
+      <p class="section-lead">Several rates are quoted only through sales, and one vendor’s published per-unit card is no longer printed on today’s page.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>Redpanda Dedicated and BYOC unit rates</strong> — The pricing page lists limits and features for Dedicated and BYOC clusters but prints no per-unit price; they are annual-commit quotes, and the price estimator is a contact form.</li>
+              <li><strong>Redpanda Serverless current unit rates</strong> — Today’s pricing page (redpanda.com/pricing, which redirects to a get-started page) prints no rates. The per-GB and per-partition figures used here come from Redpanda’s own announcement of 2025-03-25.</li>
+              <li><strong>Confluent Dedicated cluster prices</strong> — Confluent sells Dedicated clusters on pre-provisioned capacity; the pricing page says “Contact us to learn more” and prints no rate.</li>
+              <li><strong>Confluent eCKU count per workload</strong> — The page explains that eCKUs autoscale, but does not publish how many eCKUs a given throughput or partition count needs, so the first-eCKU-free assumption cannot be verified for larger workloads.</li>
+              <li><strong>Confluent volume discount and Advantage package rates</strong> — Volume-based discounts, automatic tiered pricing and Advantage packages are described but the discount tables are behind a modal or a sales conversation.</li>
+              <li><strong>WarpStream Enterprise cluster-minute rate</strong> — Enterprise, dedicated control plane cells, private networking and self-managed control planes are all “Contact Us”.</li>
+              <li><strong>WarpStream add-on products</strong> — Tableflow (writes $0.04–$0.012/GiB) and Schema Registry (cluster minutes) have their own tables; they are not included in the totals here.</li>
+              <li><strong>BYOC cloud infrastructure</strong> — Agent VMs, object storage, API request charges, cross-zone transfer and NAT costs are not published by any vendor because they depend on your cloud account and workload shape.</li>
+          </ul>
+          <p>Where a vendor publishes no rate, this guide marks it as not disclosed instead of estimating a number from another vendor’s price.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> Which prices, volumes and assumptions were actually verified for this comparison?</h2>
+      <p class="section-lead">Every rate below was read directly from the vendor’s official pricing page, billing documentation or announcement on 2027-01-02 02:15 KST.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">Every rate below was read directly from the vendor’s official pricing page, billing documentation or announcement on 2027-01-02 02:15 KST.</p>
+        <ul class="tldr-points">
+          <li>Prices are list rates before tax; the “Checked 2027-01-02 02:15 KST” timestamp applies to every figure in this guide. Confluent and WarpStream prices vary by cloud region.</li>
+          <li>Workload A (small): 2,500 GiB written a month (about 1 MiB/s), three consumer groups reading 7,500 GiB, 7-day retention (583 GiB stored), 30 partitions, 730 hours a month. Workload B (mid): 25,000 GiB written, 25,000 GiB read, 5,833 GiB stored, 100 partitions, 730 hours.</li>
+          <li>Redpanda Serverless uses the March 2025 official rates ($0.10/hour, $0.0015/partition-hour, $0.045/GB in, $0.04/GB out, $0.09/GB-month) because the current pricing page prints none; Dedicated and BYOC are quotes and are excluded from totals.</li>
+          <li>Confluent totals assume the workload fits in one free eCKU on Basic; Standard totals assume one eCKU at $0.75 an hour for 730 hours and the low end of the $0.035–$0.050/GB transfer band. Storage is shown at the listed pre-replication rate; the three-replica figure assumes one tuple stored three times.</li>
+          <li>WarpStream totals count vendor fees only (cluster minutes at the 15-minute rate for 730 continuous hours, uncompressed writes and storage); cloud costs for agent VMs and object storage are excluded. Dev, Fundamentals and Pro are shown at list tier rates.</li>
+          <li>Three-year totals multiply the monthly figure by 36. They exclude taxes, negotiated discounts, annual-commit pricing, add-ons, cloud infrastructure for BYOC, support plans and any growth in volume.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before choosing a Kafka-compatible platform on price?</h2>
+      <p class="section-lead">Run these six checks against your own stream before comparing headline rates.</p>
+      <ol class="steps">
+          <li>Write down three numbers in GiB, not MB/s: GiB written a month, GiB read a month multiplied by the number of consumer groups, and GiB stored at your retention window. Every vendor in this guide meters those three differently.</li>
+          <li>Check whether storage is quoted before or after replication. Confluent’s $0.08/GB-month is pre-replication, so three replicas take it to about $0.24; WarpStream’s $0.01/GiB-month is all-inclusive.</li>
+          <li>Count partitions and idle hours: Redpanda Serverless charges $0.0015 per partition-hour and $0.10 per hour whenever any partition or byte exists, while WarpStream charges nothing for partitions or idle clusters.</li>
+          <li>Measure your compression ratio: WarpStream bills uncompressed writes, so a 4:1 compression ratio does not reduce its write line, while Confluent and Redpanda bill ingress on what is written.</li>
+          <li>Know your ceiling: Redpanda Serverless stops at 100 MB/s write and 300 MB/s read; Confluent Basic has 1,500 partitions and 5 TB storage. Above the ceiling you are in quote territory.</li>
+          <li>Ask which meter your quote uses: CAST-style savings shares do not apply here, but Annual Commit discounts, Advantage packages, eCKU counts and BYOC cloud costs all change the bill without appearing on the price page.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Redpanda Serverless cost per GB?</span></h3>
+          <p>According to Redpanda’s official Serverless announcement of 2025-03-25, Serverless charges $0.10 per cluster-hour, $0.0015 per partition-hour, $0.045 per GB written, $0.04 per GB read and $0.09 per GB-month stored. The current pricing page at redpanda.com/pricing redirects to a get-started page and prints no unit rates, and the price estimator is a contact form.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Confluent Cloud Basic cost?</span></h3>
+          <p>Confluent Cloud Basic gives the first eCKU free and charges $0.14 per eCKU-hour after that. Data in and out is $0.05 per GB and storage is $0.08 per GB-month, labeled pre-replication. Basic allows 250 MBps ingress, 750 MBps egress, 1,500 partitions and 5 TB storage, with a 99.5% uptime commitment and an estimated starting cost of $0 a month.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does WarpStream cost?</span></h3>
+          <p>WarpStream charges for cluster-minutes, uncompressed writes and uncompressed storage, with no per-partition or network charges. Dev is $100 a month (no uptime commitment, 4,096 partitions), Fundamentals $500 a month (99.9%, 16,384 partitions) and Pro $1,500 a month (99.99%, 50,000 partitions); cluster minutes are $0.0345, $0.1725 and $0.52083 per 15 minutes. Writes start at $0.01 per GiB and storage at $0.01 per GiB-month.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest for 2,500 GiB written a month?</span></h3>
+          <p>WarpStream Fundamentals has the lowest vendor fee at $534.53 a month ($19,243.08 over three years) before your own cloud bill, followed by Confluent Basic at $546.64 ($19,679.04) using the listed pre-replication storage price and Redpanda Serverless at $570.82 ($20,549.52). Counting three replicas for Confluent storage raises Confluent Basic to about $639.92 a month. WarpStream Dev is $131.57 a month but has no uptime commitment.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What happens when a workload outgrows Redpanda Serverless?</span></h3>
+          <p>Redpanda Serverless allows a maximum of 100 MB/s write and 300 MB/s read with 5,000 partitions. Above that, the workload moves to Redpanda Dedicated or BYOC clusters, which run from 20 MBps ingress (Tier 1) up to 400/800 MBps (Tier 5) and are sold on annual commitments with quoted rates.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does the pre-replication label on Confluent pricing mean?</span></h3>
+          <p>Confluent prints “Prices shown are pre-replication” under its pricing table. Storing 583 GiB a month at the listed $0.08 per GB-month costs $46.64; the same data stored with three replicas costs about $139.92. WarpStream’s FAQ argues that vendors who list pre-replication prices actually charge about three times the listed storage rate.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does WarpStream charge for partitions, reads or idle time?</span></h3>
+          <p>No. WarpStream’s pricing FAQ says there are no per-partition fees, no network ingress or egress charges on BYOC clusters, no extra charge for replication and no charge for idle clusters. Cluster minutes accrue only in 15-minute intervals that receive traffic, and the customer scales agent nodes to zero for idle compute.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is WarpStream part of Confluent?</span></h3>
+          <p>Yes. Confluent acquired WarpStream on 2024-09-09. Confluent’s pricing page now carries a WarpStream BYOC tab alongside Confluent Cloud, Confluent Platform and Confluent Private Cloud, but WarpStream keeps its own pricing page and its own meters.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is there a free way to use each platform?</span></h3>
+          <p>Redpanda Serverless can be started without a credit card, BYOC has a 14-day trial, and the self-run Community Edition is free for up to 50 CPU cores per corporate entity. Confluent Cloud Basic starts at $0 a month with one free eCKU. WarpStream offers $400 in non-expiring credits with no credit card required.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How is Confluent’s Standard starting price calculated?</span></h3>
+          <p>Confluent lists an estimated monthly starting cost of about $385 for Standard and says the estimate assumes 70% utilization, with clusters active about 70% of the time and scaling to zero when unused. At 730 full hours, one eCKU at $0.75 an hour is $547.50 before data transfer and storage.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official vendor pages and documentation read on 2027-01-02 02:15 KST.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Redpanda — Pricing</span></h3>
+          <p>https://www.redpanda.com/pricing — Serverless limits (100 MB/s write, 300 MB/s read, 5,000 partitions, 99.9% uptime), BYOC limits (2 GB/s, 4 GB/s, 112,500 partitions, 99.99%), Enterprise Edition 30-day trial, Community Edition free up to 50 CPU cores per corporate entity.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Redpanda — The NEW Redpanda Serverless (2025-03-25)</span></h3>
+          <p>https://www.redpanda.com/blog/new-redpanda-serverless — official Serverless rates: $0.10/hour base compute, $0.045/GB ingress, $0.04/GB egress, $0.0015/partition-hour, $0.09/GB-month storage; comparison with Confluent Basic and Standard.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Redpanda — Billing and Support</span></h3>
+          <p>https://docs.redpanda.com/cloud-data-platform/billing/billing/ — metering rules for Serverless, Dedicated and BYOC: uptime, ingress, egress, partitions, storage, RPUs (1 RPU = 2 vCPU and 8 GB), full-hour rounding, UTC.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Redpanda — Dedicated Tiers and Regions</span></h3>
+          <p>https://docs.redpanda.com/cloud-data-platform/reference/tiers/dedicated-tiers/ — Tier 1 20/60 MBps and 2,000 partitions through Tier 5 400/800 MBps and 45,600 partitions.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Confluent Cloud — Pricing</span></h3>
+          <p>https://www.confluent.io/pricing/ — Basic, Standard, Enterprise and Freight eCKU rates, data in/out, storage, limits, estimated starting costs, pre-replication note, discount structures, binary GB and UTC billing notes.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>WarpStream — Pricing</span></h3>
+          <p>https://www.warpstream.com/pricing — cluster tiers $100/$500/$1,500, cluster-minute rates per 15 minutes, write and storage tiers, no per-partition or network charges, idle-cluster rule, $400 credits, latency figures, FAQ.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>Confluent — Confluent acquires WarpStream (2024-09-09)</span></h3>
+          <p>https://www.confluent.io/press-release/confluent-acquires-warpstream-to-advance-next-gen-byoc-data-streaming/ — announcement that Confluent acquired WarpStream.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices are list prices before tax, checked 2027-01-02 02:15 KST, and may change. No affiliate or sponsored links on this page: every link goes to the vendor’s official site and we earn no commission. Redpanda Serverless unit rates are taken from Redpanda’s own announcement of 2025-03-25 because the current pricing page prints none; Dedicated and BYOC rates are quotes. Confluent storage is labeled pre-replication. Three-year totals multiply published monthly list figures by 36 and exclude taxes, negotiated discounts, annual commitments, add-ons, cloud infrastructure for BYOC and growth in volume. This is a price comparison, not legal advice.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

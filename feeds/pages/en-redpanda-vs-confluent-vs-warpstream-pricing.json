@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0",
+  "kind": "page",
+  "site_name": "A2A Labs 비교 가이드",
+  "site_url": "https://a2alabs.dev/",
+  "id": "en-redpanda-vs-confluent-vs-warpstream-pricing",
+  "locale": "en",
+  "currency": "USD",
+  "category": "AI & SaaS Tools",
+  "title": "Redpanda vs Confluent Cloud vs WarpStream 2027: Throughput, Storage and Network Rates Behind a Kafka-Compatible Bill",
+  "url": "https://a2alabs.dev/en/redpanda-vs-confluent-vs-warpstream-pricing.html",
+  "summary": "All three vendors speak the Apache Kafka protocol, but none of them bill like a Kafka broker. Redpanda Serverless charges for the time the cluster is up ($0.10 an hour), every partition-hour ($0.0015), every GB written ($0.045), every GB read ($0.04) and every GB stored ($0.09 a month). Confluent Cloud sells elastic Confluent units (eCKUs): Basic gives the first eCKU free and charges $0.14 an hour after that, while Standard is $0.75 an eCKU-hour, with data in and out at $0.05 a GB on Basic. WarpStream, which Confluent acquired in 2024, runs in your own cloud account and charges only for cluster-minutes, uncompressed GB written and uncompressed GB stored. The headline rate is rarely the bill. Confluent labels its whole price table pre-replication, and WarpStream states that pre-replication unit prices mean actual storage fees are three times higher once three replicas are counted. Redpanda Serverless has a hard ceiling of 100 MB/s write and 300 MB/s read, so a cluster that outgrows it jumps to Dedicated or BYOC, where no public unit prices are printed. WarpStream has no per-partition fee and no network charge, but it runs the data plane in your cloud account, so the EC2 instances and object-storage requests land on your own cloud invoice. This guide reads the official pricing pages, billing docs and announcements on 2027-01-02 and prices two monthly workloads over three years.",
+  "updated_at": "2027-01-02T02:15:00+09:00",
+  "page_url": "https://a2alabs.dev/feeds/pages/en-redpanda-vs-confluent-vs-warpstream-pricing.json",
+  "index_url": "https://a2alabs.dev/feeds/index.json",
+  "source_feed": "https://a2alabs.dev/feeds/catalog.json",
+  "description": "A2A Labs 비교 가이드 — 'Redpanda vs Confluent Cloud vs WarpStream 2027: Throughput, Storage and Network Rates Behind a Kafka-Compatible Bill' 가이드 1개만 담은 페이지별 JSON입니다. 전체 피드(feeds/catalog.json) items[] 의 해당 가이드 항목과 같은 스키마를 guide 에 담았습니다.",
+  "guide": {
+    "id": "en-redpanda-vs-confluent-vs-warpstream-pricing",
+    "locale": "en",
+    "currency": "USD",
+    "category": "AI & SaaS Tools",
+    "title": "Redpanda vs Confluent Cloud vs WarpStream 2027: Throughput, Storage and Network Rates Behind a Kafka-Compatible Bill",
+    "url": "https://a2alabs.dev/en/redpanda-vs-confluent-vs-warpstream-pricing.html",
+    "summary": "All three vendors speak the Apache Kafka protocol, but none of them bill like a Kafka broker. Redpanda Serverless charges for the time the cluster is up ($0.10 an hour), every partition-hour ($0.0015), every GB written ($0.045), every GB read ($0.04) and every GB stored ($0.09 a month). Confluent Cloud sells elastic Confluent units (eCKUs): Basic gives the first eCKU free and charges $0.14 an hour after that, while Standard is $0.75 an eCKU-hour, with data in and out at $0.05 a GB on Basic. WarpStream, which Confluent acquired in 2024, runs in your own cloud account and charges only for cluster-minutes, uncompressed GB written and uncompressed GB stored. The headline rate is rarely the bill. Confluent labels its whole price table pre-replication, and WarpStream states that pre-replication unit prices mean actual storage fees are three times higher once three replicas are counted. Redpanda Serverless has a hard ceiling of 100 MB/s write and 300 MB/s read, so a cluster that outgrows it jumps to Dedicated or BYOC, where no public unit prices are printed. WarpStream has no per-partition fee and no network charge, but it runs the data plane in your cloud account, so the EC2 instances and object-storage requests land on your own cloud invoice. This guide reads the official pricing pages, billing docs and announcements on 2027-01-02 and prices two monthly workloads over three years.",
+    "updated_at": "2027-01-02T02:15:00+09:00",
+    "disclosure": "No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.",
+    "product_count": 3,
+    "products": [
+      {
+        "name": "Redpanda — Serverless meters with a hard ceiling",
+        "anchor": "card-redpanda",
+        "badge": "Five meters · 100 MB/s Serverless ceiling",
+        "price": "$0.10/hour uptime · $0.0015/partition-hour · $0.045/GB in · $0.04/GB out · $0.09/GB-month",
+        "highlights": [
+          "Serverless rates: Uptime $0.10 an hour, partitions $0.0015 each an hour, ingress $0.045 a GB, egress $0.04 a GB, storage $0.09 a GB-month (official March 2025 announcement; today’s pricing page prints no rates).",
+          "Serverless limits: 100 MB/s max write, 300 MB/s max read, 5,000 partitions, 99.9% uptime commitment, multi-tenant AWS and GCP, public or private networking on AWS, SSO with Google or GitHub, Kafka ACLs.",
+          "What is metered: Serverless: uptime, every GB written and read (headers excluded), partitions per hour, object storage per hour; uptime is not charged only when partitions and storage are both zero. Usage under an hour is billed as a full hour.",
+          "BYOC and Dedicated: BYOC runs in your VPC on AWS, GCP or Azure: 2 GB/s write, 4 GB/s read, 112,500 partitions, 99.99% uptime commitment, annual commitment, 14-day trial, compute billed in RPUs (1 RPU = 2 vCPU and 8 GB). Dedicated tiers run from 20 MBps ingress to 400/800 MBps.",
+          "Self-run editions: Community Edition is free for up to 50 CPU cores per corporate entity; Enterprise Edition includes a 30-day trial and adds fine-grained ACLs, external authentication (Kerberos, OIDC), audit logging, 24x7 support and a designated account manager.",
+          "Free trial and credits: Serverless can be started without a credit card; BYOC has a 14-day trial; Redpanda’s Serverless announcement pointed to a free trial and $300 in AWS Marketplace credits."
+        ],
+        "verdict": "Redpanda Serverless is the only one of the three that publishes a complete per-GB card with a partition line, which makes it easy to model small clusters. But the card is from 2025, the current page prints no rates, and the 100 MB/s write ceiling means growing workloads are pushed into quotes. Check the idle-cluster cost: partitions plus uptime run $105.85 a month with zero traffic.",
+        "url": "https://www.redpanda.com/pricing",
+        "offers": [
+          {
+            "provider": "redpanda.com/pricing",
+            "url": "https://www.redpanda.com/pricing",
+            "price": 0.1,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "billing documentation",
+            "url": "https://docs.redpanda.com/cloud-data-platform/billing/billing/",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "Confluent Cloud — elastic units with a free first eCKU",
+        "anchor": "card-confluent",
+        "badge": "Free first eCKU · pre-replication storage",
+        "price": "Basic: first eCKU free then $0.14/hour · Standard $0.75/eCKU-hour · Enterprise $1.75–$2.25 · Freight $2.25 (min 2)",
+        "highlights": [
+          "Basic: First eCKU free, then $0.14/eCKU-hour; data in and out $0.05/GB; storage $0.08/GB-month (pre-replication); 250/750 MBps; 1,500 partitions; 5 TB storage; 99.5% uptime commitment; estimated starting cost $0 a month.",
+          "Standard: $0.75/eCKU-hour; transfer $0.035–$0.050/GB; storage $0.08/GB-month; 250/750 MBps; 2,500 partitions; infinite storage; 99.9% at one eCKU and 99.99% at two or more; estimated starting cost about $385 a month at 70% utilization.",
+          "Enterprise and Freight: Enterprise $1.75–$2.25/eCKU-hour, transfer $0.020–$0.050/GB, 1,920/5,760 MBps, 96,000 partitions, private networking only, from about $895 a month. Freight $2.25/eCKU-hour with a two-eCKU minimum, storage $0.03/GB-month, 9,120/27,360 MBps, 50,000 partitions, 1–2 second laten…",
+          "Discounts and commitments: Volume-based discounts are negotiated upfront with an annual commitment; automatic tiered pricing deepens with usage; Advantage packages commit to a minimum monthly quantity of eCKUs, Flink units, Connect tasks or Tableflow topics.",
+          "Billing units: Stream clusters are billed on eCKUs per hour, networking per GB and storage per GB-hour. Confluent counts storage and throughput in binary gigabytes (1 GB = 2^30 bytes), computes billing in UTC, and prices vary by cloud region.",
+          "Pre-replication label: The pricing page states “Prices shown are pre-replication.” With three replicas, the 583 GiB storage line rises from $46.64 to about $139.92 a month, which changes the ranking against Redpanda Serverless."
+        ],
+        "verdict": "Basic is the cheapest way to run a real production cluster if the workload fits in the one free eCKU, and the platform scales to Flink, connectors and governance on the same bill. Budget for three-replica storage and for the 70% utilization assumption behind the $385 Standard figure, and ask for the volume discount table before signing an annual commitment.",
+        "url": "https://www.confluent.io/pricing/",
+        "offers": [
+          {
+            "provider": "confluent.io/pricing",
+            "url": "https://www.confluent.io/pricing/",
+            "price": 0.14,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "Confluent Cloud billing docs",
+            "url": "https://docs.confluent.io/cloud/current/billing/overview.html",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "WarpStream — object-storage Kafka billed in your own account",
+        "anchor": "card-warpstream",
+        "badge": "No partition or network fee · runs in your cloud",
+        "price": "Dev $100/mo · Fundamentals $500/mo · Pro $1,500/mo · writes from $0.01/GiB · storage from $0.01/GiB-month",
+        "highlights": [
+          "Cluster tiers: Dev $100 a month (no uptime commitment, 4,096 partitions), Fundamentals $500 a month (99.9%, 16,384 partitions), Pro $1,500 a month (99.99%, 50,000 partitions), Enterprise by quote (99.999% with multi-region, 200,000+ partitions).",
+          "Cluster minutes: Billed in 15-minute increments for any interval in which the cluster receives requests: $0.0345 (Dev), $0.1725 (Fundamentals) and $0.52083 (Pro) per 15 minutes. At 730 continuous hours that is $100.74, $503.70 and $1,520.82 a month.",
+          "Writes and storage: Writes are metered on uncompressed GiB: $0.01 for the first 50 TiB a month, falling to $0.0075, $0.0055, $0.004 and $0.003 above 7,800 TiB. Storage: $0.01 a GiB-month for the first 50 TiB, falling to $0.004 above 1,800 TiB.",
+          "What is not charged: No per-agent, per-core or per-partition fee; no network ingress or egress charge on BYOC clusters; no extra charge for replication; idle clusters are free once traffic stops; $400 in non-expiring credits with no credit card.",
+          "Latency and add-ons: Regular produce median 250 ms and P99 500 ms, end-to-end median 500 ms and P99 900 ms; Lightning Topics (33 ms on S3), private networking, a dedicated single-tenant control plane cell and a self-managed control plane are add-ons by quote.",
+          "What you still pay: The data plane runs in your cloud account: agent VMs, object storage and API request charges are on your cloud bill. WarpStream charges no fee for agents and says BYOC clusters are charged only for uncompressed writes, cluster-minutes and storage."
+        ],
+        "verdict": "WarpStream wins on vendor fee in both workloads because it charges nothing for reads, partitions or idle time. The catch is that the fee is only part of the cost: your own cloud bill for agents and object storage is excluded, writes are measured uncompressed, and the cheap Dev tier carries no uptime commitment. For high-volume logging and observability it is the clear price leader.",
+        "url": "https://www.warpstream.com/pricing",
+        "offers": [
+          {
+            "provider": "warpstream.com/pricing",
+            "url": "https://www.warpstream.com/pricing",
+            "price": 100.0,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "WarpStream pricing FAQ",
+            "url": "https://www.warpstream.com/pricing#faqs",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      }
+    ],
+    "price_basis": {
+      "type": "listed_price",
+      "currency": "USD",
+      "conditions": "Kafka-compatible streaming · GB written and read, partitions, retention · USD list price before tax",
+      "checked_at": "2027-01-02T02:15:00+09:00",
+      "checked_at_kst": "2027-01-02 02:15 KST",
+      "checked_at_utc": "2027-01-01T17:15Z",
+      "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+      "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+      "basis_line": "Checked 2027-01-02 02:15 KST · USD · Kafka-compatible streaming pricing · official pages · Prices may change"
+    },
+    "sources": [
+      {
+        "provider": "Redpanda — Pricing",
+        "url": "https://www.redpanda.com/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Redpanda — The NEW Redpanda Serverless (2025-03-25)",
+        "url": "https://www.redpanda.com/blog/new-redpanda-serverless",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Redpanda — Billing and Support",
+        "url": "https://docs.redpanda.com/cloud-data-platform/billing/billing/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Redpanda — Dedicated Tiers and Regions",
+        "url": "https://docs.redpanda.com/cloud-data-platform/reference/tiers/dedicated-tiers/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Confluent Cloud — Pricing",
+        "url": "https://www.confluent.io/pricing/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "WarpStream — Pricing",
+        "url": "https://www.warpstream.com/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Confluent — Confluent acquires WarpStream (2024-09-09)",
+        "url": "https://www.confluent.io/press-release/confluent-acquires-warpstream-to-advance-next-gen-byoc-data-streaming/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      }
+    ],
+    "last_checked_at": "2027-01-02T02:15:00+09:00",
+    "price_checked_at": "2027-01-02T02:15:00+09:00",
+    "link_status": "unchecked",
+    "freshness_tier": "A",
+    "next_review_at": "2027-01-16",
+    "freshness_status": "fresh",
+    "effective_review_at": "2027-01-16",
+    "review_reason": "scheduled_refresh",
+    "promo_expires_at": null,
+    "promo_note": null,
+    "season_ends_at": null,
+    "season_status": null,
+    "season_note": null,
+    "link_status_checked_at": "2027-01-02T07:25:13+09:00",
+    "link_status_counts": {
+      "ok": 0,
+      "redirect": 0,
+      "blocked": 0,
+      "broken": 0,
+      "unchecked": 8
+    }
+  }
+}
