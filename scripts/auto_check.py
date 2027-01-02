@@ -11,7 +11,7 @@
 2) `catalog.json` 데이터 정합성 스캔(외부 요청 0회)
    - is_lowest 표시와 실제 최저가 불일치
    - 가격 누락 · 0 이하 이상치
-   - 통화 혼재(KRW/USD)
+   - 통화 혼재(가격이 있는 offer 끼리 비교 · USD·KRW·EUR·GBP 공식 통화끼리의 차이는 허용)
    - 등급별 기한 초과(S 7일·A 14일·B 30일·C 60일) · 프로모션 만료 임박
 3) 접근 가능한 AI·SaaS 공식 요금 페이지의 달러($) 수치 스냅샷 추출 → 직전 상태와
    달라진 경우에만 `price_changes` 로 보고
@@ -69,6 +69,9 @@ USER_AGENT = (
 AI_CATEGORIES = {"AI·SaaS 툴", "AI & SaaS Tools"}
 # is_lowest=null 이 정상인 '비교 불가' compare_group (build_catalog.py 의 NON_LOWEST_COMPARE_GROUPS 와 동일)
 NON_LOWEST_COMPARE_GROUPS = {"unknown", "lowest_option", "other_pass_type", "entry_only", "substitute_product", "other_grade"}
+# 공식 오퍼 통화 허용 목록(2027-01-02): 가이드 기본 통화(USD·KRW)가 아니더라도 판매처 공식 요금 페이지가
+# EUR·GBP·KRW 로 표시한 가격(예: AI·SaaS EUR/GBP 요금, eSIM USD 요금)은 정상입니다 → currency_mismatch 오류로 잡지 않습니다.
+OFFICIAL_PRICE_CURRENCIES = {"USD", "KRW", "EUR", "GBP"}
 DEFAULT_TIER_INTERVALS = {"S": 7, "A": 14, "B": 30, "C": 60}
 DEFAULT_PROMO_NOTICE_DAYS = 14
 DEFAULT_OVERDUE_DAYS = 7
@@ -103,7 +106,7 @@ SKIP_HOST_RULES: list[tuple[str, str, str]] = [
 
 # 무료 티어를 뜻하는 대표 가격 표기 (0 달러 이상치 판별용)
 FREE_PRICE_HINT_RE = re.compile(
-    r"(무료|free|\$0(?!\d)|(?<![\d,.])0\s*원|\bN/A\b|별도\s*견적|custom|quote|견적|문의)",
+    r"(무료|free|\$0(?!\d)|€\s?0(?!\d)|£\s?0(?!\d)|KRW\s?0(?![\d,])|(?<![\d,.])0\s*(?:원|유로)|\bN/A\b|별도\s*견적|custom|quote|견적|문의)",
     re.I,
 )
 
@@ -747,8 +750,10 @@ def scan_catalog(catalog: dict, review_queue: dict, run_now: dt.datetime) -> lis
                 )
                 continue
 
-            # 통화 혼재
-            currencies = sorted({str(o.get("currency")) for o in offers if o.get("currency") is not None})
+            # 통화 혼재 — 가격이 있는 offer 끼리만 봅니다(가격 null 링크는 가이드 기본 통화로 남아 있음).
+            currencies = sorted(
+                {str(o.get("currency")) for o in offers if o.get("price") is not None and o.get("currency") is not None}
+            )
             if len(currencies) > 1:
                 _new_anomaly(
                     anomalies, "currency_mixed", "error",
@@ -758,6 +763,9 @@ def scan_catalog(catalog: dict, review_queue: dict, run_now: dt.datetime) -> lis
             for offer in offers:
                 cur = offer.get("currency")
                 if cur and item_currency and cur != item_currency:
+                    # 공식 통화(USD·KRW·EUR·GBP)끼리의 차이는 오류가 아닙니다(2027-01-02 허용 규칙).
+                    if cur in OFFICIAL_PRICE_CURRENCIES and item_currency in OFFICIAL_PRICE_CURRENCIES:
+                        continue
                     _new_anomaly(
                         anomalies, "currency_mismatch", "error",
                         f"offer 통화 {cur} ≠ 가이드 통화 {item_currency}",
