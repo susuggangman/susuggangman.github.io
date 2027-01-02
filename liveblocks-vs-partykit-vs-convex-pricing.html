@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liveblocks vs PartyKit vs Convex 2027: 무료 연결 한도·실시간 사용 시간 초과 과금·파티킷 서비스 종료 비교</title>
+  <meta name="description" content="2027-01-01 23:20 KST 확인, 세금 전 미국 달러. Liveblocks 무료는 활성 방 500개, 방당 동시 연결 10개, 협업 시간 3,000분(초과 분당 $0.002), 저장 갱신 300만 회(초과 100만 회당 $1), 저장 1GB(초과 GB당 $0.15)이고 프로는 연간 결제 월 $25, 팀은 연간 결제 월 $500입니다. 파티킷 자체 호스팅 서비스는 2026-10-23 종료되어 오픈소스 파티서버를 Cloudflare 더러블 오브젝트에서 돌리는 경로가 현역입니다. Cloudflare 유료 요금은 월 $5에 요청 100만 회(초과 100만 회당 $0.15), 실행 시간 40만 GB초(초과 100만 GB초당 $12.50), 행 읽기 250억 회·쓰기 5,000만 회, 저장 5GB·월(초과 GB·월당 $0.20)이 포함됩니다. Convex 무료·스타터는 함수 호출 100만 회, 동작 컴퓨트 20GB시간, 저장 0.5GB, 내보내기 1GB가 포함되고 프로는 개발자당 월 $25, 비즈니스는 월 최소 $2,500입니다. 월 2만 분, 요청 300만 회 기준 3년 총비용은 Cloudflare $190.80, Convex 스타터 $403.13, Liveblocks 프로 $2,649.60입니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/liveblocks-vs-partykit-vs-convex-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/liveblocks-vs-partykit-vs-convex-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/liveblocks-vs-partykit-vs-convex-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/liveblocks-vs-partykit-vs-convex-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/liveblocks-vs-partykit-vs-convex-pricing.html">
+  <meta property="og:title" content="Liveblocks vs PartyKit vs Convex 2027: 무료 연결 한도·실시간 사용 시간 초과 과금·파티킷 서비스 종료 비교">
+  <meta property="og:description" content="Liveblocks 무료 방 500개 · 프로 월 $25, 3,000분 뒤 분당 $0.002 · 파티킷 호스팅 2026년 10월 종료 → Cloudflare 월 $5 + 요청 100만 회당 $0.15 + 100만 GB초당 $12.50 · Convex 무료 100만 호출, 프로 개발자당 $25, 비즈니스 최소 $2,500">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/liveblocks-vs-partykit-vs-convex-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Liveblocks·PartyKit·Cloudflare 더러블 오브젝트·Convex 실시간 요금 비교, 2027-01-01 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Liveblocks vs PartyKit vs Convex 2027: 무료 연결 한도·실시간 사용 시간 초과 과금·파티킷 서비스 종료 비교">
+  <meta name="twitter:description" content="Liveblocks 무료 방 500개 · 프로 월 $25, 3,000분 뒤 분당 $0.002 · 파티킷 호스팅 2026년 10월 종료 → Cloudflare 월 $5 + 요청 100만 회당 $0.15 + 100만 GB초당 $12.50 · Convex 무료 100만 호출, 프로 개발자당 $25, 비즈니스 최소 $2,500">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/liveblocks-vs-partykit-vs-convex-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Liveblocks vs PartyKit vs Convex 2027: 무료 연결 한도·실시간 사용 시간 초과 과금·파티킷 서비스 종료 비교",
+  "url": "https://a2alabs.dev/liveblocks-vs-partykit-vs-convex-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2027-01-01 23:20 KST 확인, 세금 전 미국 달러. Liveblocks 무료는 활성 방 500개, 방당 동시 연결 10개, 협업 시간 3,000분(초과 분당 $0.002), 저장 갱신 300만 회(초과 100만 회당 $1), 저장 1GB(초과 GB당 $0.15)이고 프로는 연간 결제 월 $25, 팀은 연간 결제 월 $500입니다. 파티킷 자체 호스팅 서비스는 2026-10-23 종료되어 오픈소스 파티서버를 Cloudflare 더러블 오브젝트에서 돌리는 경로가 현역입니다. Cloudflare 유료 요금은 월 $5에 요청 100만 회(초과 100만 회당 $0.15), 실행 시간 40만 GB초(초과 100만 GB초당 $12.50), 행 읽기 250억 회·쓰기 5,000만 회, 저장 5GB·월(초과 GB·월당 $0.20)이 포함됩니다. Convex 무료·스타터는 함수 호출 100만 회, 동작 컴퓨트 20GB시간, 저장 0.5GB, 내보내기 1GB가 포함되고 프로는 개발자당 월 $25, 비즈니스는 월 최소 $2,500입니다. 월 2만 분, 요청 300만 회 기준 3년 총비용은 Cloudflare $190.80, Convex 스타터 $403.13, Liveblocks 프로 $2,649.60입니다.",
+  "numberOfItems": 14,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Liveblocks 무료 — $0 카드 필요 없음",
+      "description": "동기화, 접속 표시, 커서, 댓글, 알림, AI 코파일럿, 미리 만든 컴포넌트. 협업 3,000분, 갱신 300만 회, 저장 1GB, 웹훅 5만 건, 댓글 200개, 알림 200개",
+      "url": "https://liveblocks.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Liveblocks 프로 — 월 $25 연간 결제(17% 절약)",
+      "description": "월 $30 크레딧, Liveblocks 표시 제거, AI 코파일럿 색인 주기, 이메일 지원. 활성 방 1,000개, 협업 3,000분, 갱신 300만 회, 저장 1GB, 웹훅 100만 건, 버전 기록 30일",
+      "url": "https://liveblocks.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Liveblocks 팀 — 월 $500 연간 결제(17% 절약)",
+      "description": "월 $600 크레딧, 활성 방 10만 개, 방당 연결 50개, 웹훅 200만 건과 30초 주기, 버전 기록 90일, 방당 저장 50MB, 감사 보고서(연간 결제), 통합 로그인",
+      "url": "https://liveblocks.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Liveblocks 초과 계량기 — 분당 $0.002 · 갱신 100만 회당 $1 · GB당 $0.15 댓글 개당 $0.01 · 알림 개당 $0.005",
+      "description": "실시간 협업 시간, 저장 갱신, 저장 데이터, 파일(512MB 뒤 GB당 $0.15), 만든 댓글, 사용자 지정 알림",
+      "url": "https://liveblocks.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Cloudflare 워커스 무료 — 더러블 오브젝트 — $0 SQLite 저장 백엔드만",
+      "description": "워커스 무료에서 더러블 오브젝트 사용. 하루 요청 10만 회, 하루 13,000 GB초, 하루 행 읽기 500만 회, 하루 행 쓰기 10만 회, 저장 5GB",
+      "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Cloudflare 워커스 유료 요금 — 월 $5 시작가",
+      "description": "매달 워커 요청 1,000만 회(초과 100만 회당 $0.30), CPU 3,000만 밀리초(초과 100만 밀리초당 $0.02), 키값 저장소, D1, R2, 더러블 오브젝트 접근",
+      "url": "https://www.cloudflare.com/plans/developer-platform/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Cloudflare 더러블 오브젝트 — 요청 — 100만 회당 $0.15 유료는 매달 100만 회 포함",
+      "description": "HTTP 요청, 원격 호출 세션, 웹소켓 메시지, 경보 실행",
+      "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Cloudflare 더러블 오브젝트 — 실행 시간 — 100만 GB초당 $12.50 유료는 매달 40만 GB초 포함",
+      "description": "개체가 동작 중이거나 메모리에 있으면서 휴면하지 못한 실제 시간",
+      "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Cloudflare 더러블 오브젝트 — SQLite 읽기·쓰기 — 읽기 100만 회당 $0.001 · 쓰기 100만 회당 $1 유료는 행 읽기 250억 회·쓰기 5,000만 회 포함",
+      "description": "SQLite 저장 백엔드의 행 읽기, 행 쓰기, 경보, 삭제",
+      "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Cloudflare 더러블 오브젝트 — SQLite 저장량 — GB·월당 $0.20 유료 5GB·월 포함, 무료 총 5GB",
+      "description": "더러블 오브젝트에 저장된 데이터",
+      "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Convex 무료·스타터 — 월 $0 스타터는 무료 한도 뒤 쓰는 만큼",
+      "description": "반응형 데이터베이스, 파일 저장, 텍스트·벡터 검색, 웹훅, 예약 작업, 로그인, 노드 동작, 미리보기 배포. 함수 호출 100만 회, 동작 20GB시간, 저장 0.5GB, 파일 1GB, 검색 0.5GB, 입출력 1GB, 쿼리 3,000GB, 내보내기 1GB",
+      "url": "https://www.convex.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Convex 프로 — 개발자당 월 $25 개발자 1~20명",
+      "description": "함수 호출 2,500만 회, 동작 250GB시간, 저장 50GB, 파일 100GB, 검색 1GB, 입출력 50GB, 쿼리 5만 GB, 내보내기 50GB. 로그 스트리밍, 오류 보고, 의료·감사 보고서, 매일 백업, 사용자 도메인, 이메일 지원",
+      "url": "https://www.convex.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Convex 비즈니스·엔터프라이즈 — 월 최소 $2,500 개발자 50명 이상",
+      "description": "프로 전체 기능에 통합 로그인, 가동 보장 약속, 대규모 전용 배포, 맞춤 계약, 물량 할인, 감사 로그, 자체 클라우드 배포 예정",
+      "url": "https://www.convex.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Convex 지역 배수 — 1.3배 서유럽·캐나다, 미국 동부 1.0배",
+      "description": "포함량은 같고 요율만 높음. 서유럽 함수 호출 100만 회당 $2.86, 동작 GB시간당 $0.429, 저장 GB당 $0.286, 내보내기 GB당 $0.1716",
+      "url": "https://www.convex.dev/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/liveblocks-vs-partykit-vs-convex-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2027년에도 파티킷 호스팅을 쓸 수 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 파티킷 첫 화면과 문서가 호스팅 플랫폼 종료를 알립니다. 2026-10-16에 배포가 멈추고 2026-10-23에 플랫폼이 닫힙니다. 파티킷은 오픈소스로 남고 문서는 내 Cloudflare 계정에 배포하는 파티서버로 이전하라고 안내합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지금 파티킷 비용은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "파티킷 호스팅 가격은 더 이상 없습니다. 오픈소스 파티킷 경로를 Cloudflare에서 돌리면 워커스 유료 월 $5에 더러블 오브젝트 사용료가 붙습니다. 매달 요청 100만 회 포함 뒤 100만 회당 $0.15, 실행 시간 40만 GB초 포함 뒤 100만 GB초당 $12.50, 행 읽기 250억 회와 행 쓰기 5,000만 회 포함, 저장 5GB·월 포함 뒤 GB·월당 $0.20입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Liveblocks 무료 요금 한도는?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "무료는 월간 활성 방 500개, 방당 동시 연결 10개, 실시간 협업 3,000분, 저장 갱신 300만 회, 저장 1GB, 웹훅 5만 건, 댓글 200개, 사용자 지정 알림 200개, 대시보드 좌석 3개, 버전 기록 24시간을 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Liveblocks 무료 한도를 넘으면 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "유료 요금에서 협업 시간은 포함 3,000분 뒤 분당 $0.002, 저장 갱신은 300만 회 뒤 100만 회당 $1, 저장 데이터는 1GB 뒤 GB당 $0.15, 댓글은 200개 뒤 개당 $0.01, 사용자 지정 알림은 200개 뒤 개당 $0.005입니다. 프로는 연간 결제 월 $25, 팀은 연간 결제 월 $500입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Liveblocks 프로는 왜 방당 연결이 10개인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Liveblocks는 방당 동시 연결을 무료·프로 10개, 팀 50개, 기업 100개로 정합니다. 한 방에 10명 넘게 동시에 있는 앱은 팀(연간 결제 월 $500)이 필요합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cloudflare 더러블 오브젝트 요금은 어떻게 되나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "워커스 유료(월 $5)에서 매달 요청 100만 회, 실행 시간 40만 GB초, 행 읽기 250억 회, 행 쓰기 5,000만 회, 저장 5GB·월이 포함됩니다. 초과 시 요청 100만 회당 $0.15, 실행 시간 100만 GB초당 $12.50, 행 읽기 100만 회당 $0.001, 행 쓰기 100만 회당 $1.00, 저장 GB·월당 $0.20입니다. 실행 시간은 개체가 동작 중이거나 휴면하지 못하는 동안 할당된 128MB 기준으로 붙습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cloudflare 무료 더러블 오브젝트 한도를 넘으면?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "워커스 무료에서 더러블 오브젝트는 SQLite 백엔드만 되고 하루 요청 10만 회, 하루 13,000 GB초, 하루 행 읽기 500만 회, 하루 행 쓰기 10만 회, 저장 5GB까지입니다. 행 읽기나 쓰기 한도를 넘으면 세계 표준시 0시에 초기화될 때까지 SQLite 개체가 시작하지 못할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "작은 앱에서 Convex 비용은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Convex 무료와 스타터는 함수 호출 100만 회, 동작 컴퓨트 20GB시간, 저장 0.5GB, 입출력 1GB, 파일 1GB, 검색 0.5GB, 내보내기 1GB를 월 $0에 줍니다. 초과 시 스타터는 호출 100만 회당 $2.20, 동작 GB시간당 $0.33, 저장 GB당 $0.22, 내보내기 GB당 $0.132입니다. 프로는 개발자당 월 $25이고 비즈니스는 월 최소 $2,500입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "협업 2만 분, 요청 300만 회일 때 가장 싼 곳은?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cloudflare 더러블 오브젝트가 월 $5.30(3년 $190.80), Convex 스타터가 월 약 $11.20(3년 $403.13), Liveblocks 프로가 월 $73.60(3년 $2,649.60) 순입니다. Liveblocks는 바로 쓸 수 있는 협업 기능이 훨씬 많습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Convex 가격은 지역마다 다른가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 미국 동부는 1.0배이고 서유럽과 캐나다는 1.3배입니다(함수 호출 100만 회당 $2.20 대신 $2.86, 저장 GB당 $0.22 대신 $0.286, 내보내기 GB당 $0.132 대신 $0.1716)."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Liveblocks vs PartyKit vs Convex 가격 비교",
+      "item": "https://a2alabs.dev/liveblocks-vs-partykit-vs-convex-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Liveblocks vs PartyKit vs Convex 2027: 무료 연결 한도·실시간 사용 시간 초과 과금·파티킷 서비스 종료 비교",
+  "description": "2027-01-01 23:20 KST 확인, 세금 전 미국 달러. Liveblocks 무료는 활성 방 500개, 방당 동시 연결 10개, 협업 시간 3,000분(초과 분당 $0.002), 저장 갱신 300만 회(초과 100만 회당 $1), 저장 1GB(초과 GB당 $0.15)이고 프로는 연간 결제 월 $25, 팀은 연간 결제 월 $500입니다. 파티킷 자체 호스팅 서비스는 2026-10-23 종료되어 오픈소스 파티서버를 Cloudflare 더러블 오브젝트에서 돌리는 경로가 현역입니다. Cloudflare 유료 요금은 월 $5에 요청 100만 회(초과 100만 회당 $0.15), 실행 시간 40만 GB초(초과 100만 GB초당 $12.50), 행 읽기 250억 회·쓰기 5,000만 회, 저장 5GB·월(초과 GB·월당 $0.20)이 포함됩니다. Convex 무료·스타터는 함수 호출 100만 회, 동작 컴퓨트 20GB시간, 저장 0.5GB, 내보내기 1GB가 포함되고 프로는 개발자당 월 $25, 비즈니스는 월 최소 $2,500입니다. 월 2만 분, 요청 300만 회 기준 3년 총비용은 Cloudflare $190.80, Convex 스타터 $403.13, Liveblocks 프로 $2,649.60입니다.",
+  "url": "https://a2alabs.dev/liveblocks-vs-partykit-vs-convex-pricing.html",
+  "image": "https://a2alabs.dev/en/og/liveblocks-vs-partykit-vs-convex-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Liveblocks vs PartyKit vs Convex 가격 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2027-01-01 23:20 KST 확인 · 미국 달러</li>
+      <li>실시간·상태 백엔드 · 연결, 메시지, 컴퓨트, 저장량</li>
+      <li>Liveblocks · PartyKit·Cloudflare 더러블 오브젝트 · Convex</li>
+    </ul>
+    <h1>
+      Liveblocks vs PartyKit vs Convex 2027: 무료 연결 한도·실시간 사용 시간 초과 과금·파티킷 서비스 종료 비교
+      <span class="h1-sub">동시 연결과 메시지, 저장 데이터가 무료 한도를 넘으면 어느 실시간 백엔드가 가장 쌀까?</span>
+    </h1>
+    <div class="lede">
+      <p>실시간 백엔드는 협업 시간, 저장 갱신 횟수, 요청 수, 실행 시간, 함수 호출, 행 수처럼 서로 다른 단위로 요금을 매깁니다. 그래서 무료 한도가 가장 커 보이는 곳이 방에 사람이 차는 순간 가장 비싸지기 쉽습니다. 2027-01-01 23:20 KST에 <strong>Liveblocks</strong>, <strong>PartyKit·Cloudflare 더러블 오브젝트</strong>, <strong>Convex</strong>의 공식 요금 페이지와 청구 문서를 직접 읽었습니다.</p>
+      <p>가운데 칸을 정하는 변화가 하나 있습니다. <strong>파티킷 호스팅 서비스가 종료됩니다.</strong> 2026-10-16에 배포가 멈췄고 2026-10-23에 서비스가 닫힙니다. 파티킷은 오픈소스로 남고 자체 문서가 <strong>내 Cloudflare 계정에서 파티서버를 돌리는 방법</strong>으로 안내하므로, 그 현역 경로를 Cloudflare 유료 요금과 더러블 오브젝트 요율로 계산했습니다. 협업 시간 2만 분, 요청 300만 회, 저장 5GB 가정에서 <strong>Cloudflare는 월 $5.30</strong>(3년 $190.80), <strong>Convex 스타터는 월 약 $11.20</strong>(3년 $403.13), <strong>Liveblocks 프로는 월 $73.60</strong>(3년 $2,649.60)입니다. Liveblocks는 협업 시간, 갱신, 저장, 댓글, 알림을 각각 따로 받기 때문입니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-01T23:20+09:00">2027-01-01 23:20 KST</time> (14:20 UTC)</li>
+      <li><strong>기준</strong>실시간 앱 1개 · 협업 2만 분, 요청 300만 회, 저장 5GB · 세금 전 미국 달러</li>
+      <li><strong>통화</strong>세금 전 미국 달러</li>
+      <li><strong>플랜</strong>Liveblocks 무료·프로·팀 · Cloudflare 워커스 무료·유료 + 더러블 오브젝트 · Convex 무료·스타터·프로·비즈니스</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-01 23:20 KST · USD · 실시간·상태 백엔드 · 연결, 메시지, 컴퓨트, 저장량 · official pages · Prices may change</p>
+        <p>이 페이지에는 제휴·협찬 링크가 없습니다. 모든 링크는 각 회사 공식 요금 페이지나 문서로 바로 연결되고 수수료를 받지 않습니다. 세 곳에서 실시간 서버를 배포하거나 부하 시험을 하지 않았습니다. 아래 한도와 요율은 2027-01-01 23:20 KST 공식 페이지에 표시된 값이며 세금 전 미국 달러입니다. 3년 총비용은 명시한 시나리오 하나를 가정해 직접 계산한 값입니다. 파티킷 호스팅 서비스가 종료되어, 낡은 파티킷 요금제 대신 파티킷 문서가 권하는 이전 경로(Cloudflare의 파티서버)를 계산했습니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 연결·메시지·컴퓨트·저장량을 모두 세면 어느 실시간 백엔드가 가장 쌀까? — 한눈에 보기</h2>
+      <p class="section-lead">협업 시간 2만 분, 요청 300만 회, 저장 5GB 가정에서 <strong>Cloudflare 유료 요금($5)과 더러블 오브젝트가 월 $5.30</strong>(3년 $190.80)으로 가장 쌉니다. 포함된 요청 100만 회를 넘는 200만 회에 $0.30을 더한 금액이고 실행 시간·행 수·저장 5GB는 포함 범위 안입니다. <strong>Convex 스타터는 월 약 $11.20</strong>(3년 $403.13)으로 함수 호출 100만 회 무료 뒤 쓰는 만큼 냅니다. <strong>Liveblocks 프로는 월 $73.60</strong>(3년 $2,649.60)으로, 협업 시간 1만 7,000분 초과에 $34, 댓글·알림·저장 갱신·저장량이 각각 더해집니다. 바로 쓸 수 있는 기능(접속 표시, 커서, 댓글, 스레드)은 Liveblocks가 가장 많고, 방 수(500개)로만 막는 무료 요금은 여기뿐입니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · LIVEBLOCKS VS PARTYKIT VS CONVEX · 확인 2027-01-01 23:20 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">한눈에 보기 — 방 크기, 기능, 메시지 양에 따른 추천 (미국 달러, 2027-01-01 23:20 KST 확인)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">작은 협업 앱(협업 2만 분, 요청 300만 회)에서 청구서가 가장 작은 곳</th>
+                <td><strong>Cloudflare 더러블 오브젝트(파티킷 경로)</strong></td>
+                <td><span class="price-main">월 $5.30</span><br><span class="price-sub">워커스 유료 월 $5 + 요청 $0.30</span></td>
+                <td>워커스 유료의 SQLite 기반 더러블 오브젝트: 요청 100만 회, 실행 시간 40만 GB초, 행 읽기 250억 회, 행 쓰기 5,000만 회, 저장 5GB·월 포함. 워커 요청 1,000만 회와 CPU 3,000만 밀리초도 포함</td>
+                <td class="qa-trap">파티킷 호스팅은 끝났습니다. 내 Cloudflare 계정에서 서버를 운영해야 하고, 휴면하지 못하는 개체는 실행 시간 요금이 계속 붙습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">커서·접속 표시·댓글을 코드 적게 쓰고 바로 붙이기</th>
+                <td><strong>Liveblocks</strong></td>
+                <td><span class="price-main">무료 $0 · 프로 연간 월 $25</span><br><span class="price-sub">팀 연간 월 $500 · 기업 별도 견적</span></td>
+                <td>실시간 동기화(Liveblocks 저장소 또는 Yjs), 접속 표시, 커서, 댓글, 스레드, 알림, AI 코파일럿, 미리 만든 리액트 컴포넌트. 무료는 활성 방 500개, 방당 연결 10개, 협업 3,000분, 갱신 300만 회, 저장 1GB</td>
+                <td class="qa-trap">협업 시간, 저장 갱신, 저장량, 댓글, 알림이 다섯 가지 별도 계량기이고 초과 요율도 각각 다릅니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">함수·예약 작업·로그인까지 갖춘 앱 백엔드</th>
+                <td><strong>Convex 스타터</strong></td>
+                <td><span class="price-main">월 $0 + 초과 과금</span><br><span class="price-sub">프로 개발자당 월 $25</span></td>
+                <td>반응형 데이터베이스, 파일 저장, 텍스트·벡터 검색, 웹훅, 예약 작업, 로그인, 노드 실행, 미리보기 배포. 스타터는 함수 호출 100만 회, 동작 컴퓨트 20GB시간, 저장 0.5GB, 입출력 1GB, 내보내기 1GB 포함</td>
+                <td class="qa-trap">무료 요금은 한도에 닿으면 멈춥니다. 초과 과금은 종량제 스타터로 바꿔야 하고, 서유럽과 캐나다는 요율이 1.3배입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">한 방에 10명 넘게 동시에 접속</th>
+                <td><strong>Liveblocks 팀 또는 Cloudflare</strong></td>
+                <td><span class="price-main">연간 월 $500 또는 월 $5</span><br><span class="price-sub">Liveblocks 무료·프로는 방당 연결 10개</span></td>
+                <td>Liveblocks 팀은 방당 동시 연결 50개(기업 100개), 활성 방 10만 개, 월 $600 크레딧 포함. Cloudflare 더러블 오브젝트는 방당 연결 상한이 없고 요청·실행 시간만 셉니다</td>
+                <td class="qa-trap">Liveblocks 무료·프로의 방당 10명 제한은 사용자가 같은 방에 모이기 시작할 때야 드러납니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">계속 $0로만 굴려야 하는 시제품</th>
+                <td><strong>Liveblocks 무료 또는 Cloudflare 워커스 무료</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">카드 필요 없음</span></td>
+                <td>Liveblocks 무료: 활성 방 500개, 방당 연결 10개, 협업 3,000분, 갱신 300만 회, 저장 1GB, 24시간 버전 기록, 좌석 3개. Cloudflare 무료: SQLite 더러블 오브젝트, 하루 요청 10만 회, 하루 13,000 GB초, 하루 행 읽기 500만 회, 하루 행 쓰기 10만 회, 저장 5GB</td>
+                <td class="qa-trap">Cloudflare 무료는 하루 단위로 초기화되며 넘으면 바로 실패하고, Liveblocks 무료는 한도에서 멈출 뿐 추가 청구는 없습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">한 방에 행과 메시지를 많이 저장하는 앱</th>
+                <td><strong>Cloudflare 더러블 오브젝트</strong></td>
+                <td><span class="price-main">요청 100만 회당 $0.15 · 행 쓰기 100만 회당 $1</span><br><span class="price-sub">저장 5GB 뒤 GB·월당 $0.20</span></td>
+                <td>SQLite 기반 더러블 오브젝트: 매달 요청 100만 회, 행 읽기 250억 회, 행 쓰기 5,000만 회, 저장 5GB·월 포함. 들어오는 웹소켓 메시지는 20대 1로 계산</td>
+                <td class="qa-trap">삭제도 행 쓰기로 세고 경보 하나도 행 쓰기이며, 지운 데이터도 실제로 지워질 때까지 저장 요금이 붙습니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">모든 총비용의 가정: 월간 활성 사용자 1,000명, 방당 동시 연결 최대 10개, 협업 시간 2만 분, 요청 또는 메시지 300만 회, 데이터 갱신 300만 회, 저장 5GB, 댓글 1,000개, 알림 1,000개, 개발자 1명, 미국 지역, 세금 전. Liveblocks 프로: $25(연간 결제) + 협업 시간 $34 + 갱신 $2 + 저장 $0.60 + 댓글 $8 + 알림 $4 = 월 $73.60, 3년 $2,649.60(프로 카드의 월 $30 크레딧은 이 포함 단위에 어떻게 적용되는지 페이지에 설명이 없어 빼지 않았습니다). Cloudflare: 워커스 유료 $5 + 요청 $0.30 = 월 $5.30, 3년 $190.80. Convex 스타터: 호출 $4.40 + 동작 $3.30 + 저장 $0.99 + 입출력 $1.98 + 내보내기 $0.528 = 월 $11.198, 3년 $403.13. Convex 무료는 한도에서 멈추고, 프로(개발자당 월 $25)라면 이 사용량은 포함 범위 안이라 3년 $900입니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">Cloudflare 더러블 오브젝트(워커스 유료 월 $5)가 월 $5.30(3년 $190.80)으로 가장 싸고, Convex 스타터 월 $11.20(3년 $403.13), Liveblocks 프로 월 $73.60(3년 $2,649.60) 순입니다. Liveblocks가 비싼 이유는 협업 시간, 갱신, 저장, 댓글, 알림을 따로 받기 때문입니다.</p>
+        <ul class="tldr-points">
+          <li><strong>파티킷 호스팅 종료:</strong> 2026-10-16에 배포가 멈추고 2026-10-23에 서비스가 닫힙니다. 파티킷은 오픈소스로 남고 문서는 파티서버로 옮겨 내 Cloudflare 계정에 배포하라고 안내합니다.</li>
+          <li><strong>Cloudflare 더러블 오브젝트 요율:</strong> 워커스 유료 월 $5(워커 요청 1,000만 회, CPU 3,000만 밀리초). 더러블 오브젝트는 요청 100만 회, 실행 시간 40만 GB초, 행 읽기 250억 회, 행 쓰기 5,000만 회, 저장 5GB·월 포함이고 초과 시 요청 100만 회당 $0.15, 100만 GB초당 $12.50, 행 읽기 100만 회당 $0.001, 행 쓰기 100만 회당 $1, 저장 GB·월당 $0.20입니다.</li>
+          <li><strong>Cloudflare 무료 한도:</strong> 워커스 무료의 더러블 오브젝트는 SQLite 백엔드만 되고 하루 요청 10만 회, 하루 13,000 GB초, 하루 행 읽기 500만 회, 하루 행 쓰기 10만 회, 저장 5GB까지입니다. 하루 한도를 넘으면 0시 초기화 전까지 개체 시작이 막힙니다.</li>
+          <li><strong>Liveblocks 요율:</strong> 무료 $0(활성 방 500개, 방당 연결 10개, 협업 3,000분). 프로 연간 결제 월 $25(방 1,000개, 월 $30 크레딧). 팀 연간 결제 월 $500(방 10만 개, 연결 50개, 월 $600 크레딧, 좌석 10개). 초과 시 협업 분당 $0.002, 갱신 100만 회당 $1, 저장 GB당 $0.15, 댓글 개당 $0.01, 알림 개당 $0.005입니다.</li>
+          <li><strong>Convex 요율:</strong> 무료·스타터는 함수 호출 100만 회, 동작 컴퓨트 20GB시간, 저장 0.5GB, 입출력 1GB, 내보내기 1GB 포함. 초과 시 호출 100만 회당 $2.20, 동작 GB시간당 $0.33, 저장 GB당 $0.22, 내보내기 GB당 $0.132, 입출력 GB당 $0.22입니다. 프로는 개발자당 월 $25에 호출 2,500만 회와 저장 50GB 포함이고, 비즈니스는 월 최소 $2,500입니다.</li>
+          <li><strong>지역 배수:</strong> Convex는 미국 동부 1.0배, 서유럽·캐나다 1.3배입니다(유럽 함수 호출 100만 회당 $2.86, 저장 GB당 $0.286). 같은 앱이 미국 밖에서는 30% 더 비쌉니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">청구서 최저 · 월 $5.30</span>
+          <h3>Cloudflare 더러블 오브젝트(파티킷 경로)</h3>
+          <p class="pick-price">워커스 유료 월 $5 · 더러블 오브젝트 요청 100만 회 뒤 100만 회당 $0.15 · 실행 시간 40만 GB초 뒤 100만 GB초당 $12.50 · 저장 5GB·월 뒤 GB·월당 $0.20</p>
+          <p>오픈소스 파티킷 서버(파티서버)를 내 Cloudflare 계정에서 돌립니다. 방당 요금도 연결 상한도 없고 요청, 실행 시간, 행, 저장량만 냅니다. 월 $5 요금에 워커 요청 1,000만 회와 CPU 3,000만 밀리초도 포함됩니다.</p>
+          <a class="pick-link" href="#card-cloudflare">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">기능이 가장 많이 준비됨 · 월 $73.60</span>
+          <h3>Liveblocks</h3>
+          <p class="pick-price">무료 $0 · 프로 연간 월 $25 · 팀 연간 월 $500 · 초과 시 분당 $0.002, 갱신 100만 회당 $1, 저장 GB당 $0.15</p>
+          <p>접속 표시, 커서, 스레드와 멘션이 있는 댓글, 알림, AI 코파일럿, 미리 만든 리액트 컴포넌트를 제공합니다. 값은 협업 시간, 갱신, 저장량, 댓글, 알림 다섯 계량기의 합이고, 팀으로 올리기 전에는 방당 연결이 10개입니다.</p>
+          <a class="pick-link" href="#card-liveblocks">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">앱 백엔드 전체 · 스타터 월 $11.20</span>
+          <h3>Convex</h3>
+          <p class="pick-price">무료·스타터 $0 + 초과 과금 · 프로 개발자당 월 $25 · 비즈니스 월 최소 $2,500</p>
+          <p>쿼리·변경·동작이 있는 반응형 데이터베이스에 로그인, 예약 작업, 텍스트·벡터 검색, 파일 저장, 미리보기 배포까지 갖췄습니다. 종량제 스타터의 포함량이 넉넉하고 무료 요금은 한도에서 멈춥니다.</p>
+          <a class="pick-link" href="#card-convex">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 실시간 무료 요금과 분당 과금에는 어떤 함정이 있을까? — 결제 전 함정·주의</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">실시간 백엔드 가격 뒤에 숨은 일곱 가지 함정</p>
+            <p><strong>파티킷 호스팅 서비스는 끝났습니다.</strong> partykit.io 첫 화면과 문서 모두 호스팅 플랫폼이 종료된다고 적습니다. 2026-10-16에 배포가 멈추고 2026-10-23에 서비스가 닫힙니다. 파티킷은 오픈소스로 남고 문서는 “파티서버로 이전”과 “내 Cloudflare 계정에 배포”를 안내합니다. 파티킷 예전 요금제를 아직 인용하는 글은 더 이상 배포할 수 없는 서비스 가격입니다.</p>
+            <p><strong>Cloudflare는 개체가 휴면하지 않으면 실제 시간으로 과금합니다.</strong> 더러블 오브젝트는 동작 중이거나 메모리에 있으면서 휴면하지 못한 모든 순간에 대해 실제 사용량과 상관없이 할당된 128MB 전체를 과금합니다. 웹소켓에 연결을 받으면(accept) 그 연결이 이어지는 내내 실행 시간이 붙으므로 Cloudflare는 웹소켓 휴면 API를 권합니다. 포함된 40만 GB초는 개체 하나가 한 달 내내 켜져 있을 때(263만 초 × 0.128GB = 336,608 GB초) 거의 다 쓰는 양이고, 항상 켜진 개체가 하나 더 늘면 100만 GB초당 $12.50 기준으로 한 달 약 $7.90이 더 나옵니다.</p>
+            <p><strong>Cloudflare 요청 계량기는 데이터 메시지보다 많이 셉니다.</strong> HTTP 요청, 원격 호출 세션, 웹소켓 메시지, 경보 실행이 모두 요청 하나입니다. 들어오는 웹소켓 메시지는 20대 1로 계산해 100개가 요청 5개이고, 나가는 메시지와 연결 유지 신호는 무료이며, 경보 하나는 행 쓰기 하나로도 계산됩니다. 행 삭제도 행 쓰기이고 저장 데이터는 지울 때까지 계속 과금됩니다.</p>
+            <p><strong>Cloudflare 무료는 하루 한도에서 바로 실패합니다.</strong> 워커스 무료에서 더러블 오브젝트는 SQLite 백엔드만 되고 하루 요청 10만 회, 하루 13,000 GB초, 하루 행 읽기 500만 회, 하루 행 쓰기 10만 회, 저장 5GB까지입니다. 하루 행 읽기나 쓰기 한도를 넘으면 그 계정의 SQLite 개체가 세계 표준시 0시에 초기화될 때까지 시작하지 못합니다. 저장소를 건드리지 않는 요청도 개체를 시작해야 하면 실패합니다.</p>
+            <p><strong>Liveblocks는 다섯 가지를 따로 받고 방당 연결 상한이 낮습니다.</strong> 무료와 프로는 방당 동시 연결이 10개, 월간 활성 방이 500개 또는 1,000개까지이고, 팀(연간 결제 월 $500)이 연결 50개와 방 10만 개로 올려 줍니다. 포함량을 넘으면 협업 1분당 $0.002, 저장 갱신 100만 회당 $1, 저장 GB당 $0.15, 댓글 개당 $0.01, 사용자 지정 알림 개당 $0.005입니다. 협업 시간이 1만 분 초과면 $20, 10만 분 초과면 $200입니다.</p>
+            <p><strong>Liveblocks는 버전 기록과 좌석이 요금제마다 다릅니다.</strong> 버전 기록은 무료 24시간, 프로 30일, 팀 90일입니다. 대시보드 좌석은 무료·프로 3석, 팀 10석이 포함되고 추가 좌석은 월 $10입니다. SOC 2 보고서는 팀 연간 결제에만 포함되고, 의료 정보 보호 계약은 팀에서 월 $350 추가입니다.</p>
+            <p><strong>Convex 무료는 한도에서 멈추고 지역 요율이 곱해집니다.</strong> “무료·스타터”는 두 요금제입니다. 무료는 자원 한도에서 멈추고 스타터는 포함량을 넘으면 쓰는 만큼 냅니다. 무료·스타터는 동시 세션 1,000, 동시 쿼리 16, 동시 동작 64, 배포 40개까지이고, 프로(개발자당 월 $25)는 세션 1만, 쿼리 256, 동작 512, 배포 300개, 개발자 20명으로 올립니다. 서유럽과 캐나다는 1.3배(함수 호출 100만 회당 $2.86, 저장 GB당 $0.286)이고 비즈니스는 월 최소 $2,500입니다.</p>
+          <p class="quote">Liveblocks 요금 페이지: “무료 … 월간 활성 방 500, 방당 동시 연결 10, 실시간 협업 3,000분 포함 분당 $0.002, 실시간 데이터 저장 갱신 300만 회 포함 100만 회당 $1, 실시간 저장 1GB 포함 GB당 $0.15 … 프로 연간 결제 월 $25 … 팀 연간 결제 월 $500.” partykit.io: “호스팅 파티킷 플랫폼이 종료됩니다. 2026년 10월 16일에 배포가 멈추고 2026년 10월 23일에 플랫폼이 닫힙니다.” Cloudflare 더러블 오브젝트 문서: “요청 하루 10만 회(무료), 매달 100만 회 포함 + 100만 회당 $0.15(유료) … 실행 시간 하루 13,000 GB초(무료), 매달 40만 GB초 포함 + 100만 GB초당 $12.50(유료) … 행 쓰기 하루 10만 회(무료), 매달 첫 5,000만 회 포함 + 100만 회당 $1.00(유료).” Convex 요금 페이지: “프로 개발자당 월 $25 … 비즈니스·엔터프라이즈 월 최소 $2,500 … 함수 호출 100만 회 포함(초과 100만 회당 $2.20).”</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> Liveblocks·Cloudflare 더러블 오브젝트·Convex의 요금제와 계량 단위는 어떻게 다른가? — 전체 비교표</h2>
+      <p class="section-lead">세 회사가 공개한 요금제, 포함량, 초과 요율을 모두 담았습니다. Liveblocks 무료·프로·팀과 추가 항목, Cloudflare 워커스 무료·유료와 더러블 오브젝트 컴퓨트·SQLite 저장 계량기, Convex 무료·스타터·프로·비즈니스와 지역 배수를 포함 내용, 한도, 결제 조건, 함정과 함께 정리했습니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>실시간 백엔드 요금제와 사용 요율 비교 — 세금 전 미국 달러, 2027-01-01 23:20 KST 확인</caption>
+          <thead>
+            <tr>
+              <th scope="col">서비스 · 요금제<br><span class="th-sub">등급 또는 계량 항목</span></th>
+              <th scope="col">가격<br><span class="th-sub">미국 달러, 세금 전</span></th>
+              <th scope="col">포함 내용<br><span class="th-sub">포함량, 기능</span></th>
+              <th scope="col">한도<br><span class="th-sub">상한, 무료 한도</span></th>
+              <th scope="col">결제 조건<br><span class="th-sub">초과 과금, 청구 시점</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 빠뜨린 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Liveblocks</span>
+                <span class="prod-name">무료</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">카드 필요 없음</span><span class="cta-cell"><a class="cta-sm" href="https://liveblocks.io/pricing" data-tool="liveblocks" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Liveblocks">요금 확인</a></span></td>
+              <td>동기화, 접속 표시, 커서, 댓글, 알림, AI 코파일럿, 미리 만든 컴포넌트. 협업 3,000분, 갱신 300만 회, 저장 1GB, 웹훅 5만 건, 댓글 200개, 알림 200개</td>
+              <td>월간 활성 방 500개, 방당 동시 연결 10개, 방당 저장 10MB, 좌석 3개, 버전 기록 24시간, 최대 업로드 50MB</td>
+              <td>무료, 한도에 닿으면 멈추고 추가 청구 없음</td>
+              <td class="trap-cell">한 방에 11명은 무료·프로에서 못 쓰고, 댓글 200개 초과 요금은 유료 요금에만 적용됩니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Liveblocks</span>
+                <span class="prod-name">프로</span>
+              </th>
+              <td><span class="price-main">월 $25</span><span class="price-sub">연간 결제(17% 절약)</span><span class="cta-cell"><a class="cta-sm" href="https://liveblocks.io/pricing" data-tool="liveblocks" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Liveblocks">요금 확인</a></span></td>
+              <td>월 $30 크레딧, Liveblocks 표시 제거, AI 코파일럿 색인 주기, 이메일 지원. 활성 방 1,000개, 협업 3,000분, 갱신 300만 회, 저장 1GB, 웹훅 100만 건, 버전 기록 30일</td>
+              <td>방당 동시 연결 10개, 대시보드 좌석 3개, 기록 보관 7일, 최대 업로드 1GB</td>
+              <td>협업 분당 $0.002, 갱신 100만 회당 $1, 저장 GB당 $0.15, 댓글 개당 $0.01, 알림 개당 $0.005</td>
+              <td class="trap-cell">여전히 방당 연결이 10개이고, $25는 연간 결제가이며 월 결제 가격은 카드에 없습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Liveblocks</span>
+                <span class="prod-name">팀</span>
+              </th>
+              <td><span class="price-main">월 $500</span><span class="price-sub">연간 결제(17% 절약)</span><span class="cta-cell"><a class="cta-sm" href="https://liveblocks.io/pricing" data-tool="liveblocks" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Liveblocks">요금 확인</a></span></td>
+              <td>월 $600 크레딧, 활성 방 10만 개, 방당 연결 50개, 웹훅 200만 건과 30초 주기, 버전 기록 90일, 방당 저장 50MB, 감사 보고서(연간 결제), 통합 로그인</td>
+              <td>대시보드 좌석 10개 포함 뒤 좌석당 $10, 의료 정보 보호 계약 월 $350</td>
+              <td>초과 요율은 프로와 같고 월 $600 크레딧 포함</td>
+              <td class="trap-cell">감사 보고서는 연간 결제에만 포함되고 의료 정보 보호는 월 $350 추가입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Liveblocks</span>
+                <span class="prod-name">초과 계량기</span>
+              </th>
+              <td><span class="price-main">분당 $0.002 · 갱신 100만 회당 $1 · GB당 $0.15</span><span class="price-sub">댓글 개당 $0.01 · 알림 개당 $0.005</span><span class="cta-cell"><a class="cta-sm" href="https://liveblocks.io/pricing" data-tool="liveblocks" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Liveblocks">요금 확인</a></span></td>
+              <td>실시간 협업 시간, 저장 갱신, 저장 데이터, 파일(512MB 뒤 GB당 $0.15), 만든 댓글, 사용자 지정 알림</td>
+              <td>무료 포함: 협업 3,000분, 갱신 300만 회, 저장 1GB, 파일 512MB, 댓글 200개, 알림 200개</td>
+              <td>유료 요금마다 항목별 초과 과금</td>
+              <td class="trap-cell">다섯 계량기가 합쳐집니다. 협업 1만 분 초과만 월 $20, 10만 분이면 월 $200입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Cloudflare</span>
+                <span class="prod-name">워커스 무료 — 더러블 오브젝트</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">SQLite 저장 백엔드만</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/durable-objects/platform/pricing/" data-tool="cloudflare" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Cloudflare">요금 확인</a></span></td>
+              <td>워커스 무료에서 더러블 오브젝트 사용. 하루 요청 10만 회, 하루 13,000 GB초, 하루 행 읽기 500만 회, 하루 행 쓰기 10만 회, 저장 5GB</td>
+              <td>세계 표준시 0시 초기화, 행 읽기·쓰기 한도를 넘으면 SQLite 개체 시작 불가</td>
+              <td>무료, 초과 과금 없음</td>
+              <td class="trap-cell">하루 한도를 넘으면 저장소를 건드리지 않는 요청도 개체 시작 단계에서 실패합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Cloudflare</span>
+                <span class="prod-name">워커스 유료 요금</span>
+              </th>
+              <td><span class="price-main">월 $5</span><span class="price-sub">시작가</span><span class="cta-cell"><a class="cta-sm" href="https://www.cloudflare.com/plans/developer-platform/" data-tool="cloudflare" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Cloudflare">요금 확인</a></span></td>
+              <td>매달 워커 요청 1,000만 회(초과 100만 회당 $0.30), CPU 3,000만 밀리초(초과 100만 밀리초당 $0.02), 키값 저장소, D1, R2, 더러블 오브젝트 접근</td>
+              <td>워커 스크립트 최대 500개, 로그 2,000만 건 포함</td>
+              <td>월 이용료와 사용량 합산</td>
+              <td class="trap-cell">$5는 입장료이고 더러블 오브젝트 요청·실행 시간·행·저장량은 따로 붙습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Cloudflare</span>
+                <span class="prod-name">더러블 오브젝트 — 요청</span>
+              </th>
+              <td><span class="price-main">100만 회당 $0.15</span><span class="price-sub">유료는 매달 100만 회 포함</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/durable-objects/platform/pricing/" data-tool="cloudflare" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Cloudflare">요금 확인</a></span></td>
+              <td>HTTP 요청, 원격 호출 세션, 웹소켓 메시지, 경보 실행</td>
+              <td>들어오는 웹소켓 메시지는 20대 1(100개 = 요청 5개), 나가는 메시지와 신호는 무료</td>
+              <td>포함량 초과분, 다음 과금 단위로 올림</td>
+              <td class="trap-cell">연결 객체의 원격 호출 메서드 하나하나가 별도 요청이고 경보 실행은 행 쓰기 하나이기도 합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Cloudflare</span>
+                <span class="prod-name">더러블 오브젝트 — 실행 시간</span>
+              </th>
+              <td><span class="price-main">100만 GB초당 $12.50</span><span class="price-sub">유료는 매달 40만 GB초 포함</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/durable-objects/platform/pricing/" data-tool="cloudflare" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Cloudflare">요금 확인</a></span></td>
+              <td>개체가 동작 중이거나 메모리에 있으면서 휴면하지 못한 실제 시간</td>
+              <td>실제 사용량과 상관없이 개체마다 128MB 할당으로 계산, 휴면한 유휴 개체는 과금 없음</td>
+              <td>30일 내내 켜진 개체 하나는 336,608 GB초로 40만 GB초 안</td>
+              <td class="trap-cell">웹소켓에 accept()하면 연결이 이어지는 내내 실행 시간이 붙고, 휴면 API를 써야 피할 수 있습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Cloudflare</span>
+                <span class="prod-name">더러블 오브젝트 — SQLite 읽기·쓰기</span>
+              </th>
+              <td><span class="price-main">읽기 100만 회당 $0.001 · 쓰기 100만 회당 $1</span><span class="price-sub">유료는 행 읽기 250억 회·쓰기 5,000만 회 포함</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/durable-objects/platform/pricing/" data-tool="cloudflare" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Cloudflare">요금 확인</a></span></td>
+              <td>SQLite 저장 백엔드의 행 읽기, 행 쓰기, 경보, 삭제</td>
+              <td>무료: 하루 행 읽기 500만 회, 하루 행 쓰기 10만 회</td>
+              <td>포함량 초과분을 위 요율로 과금</td>
+              <td class="trap-cell">삭제도 행 쓰기이고 키값 메서드(get, put)도 행 읽기·쓰기로 계산됩니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Cloudflare</span>
+                <span class="prod-name">더러블 오브젝트 — SQLite 저장량</span>
+              </th>
+              <td><span class="price-main">GB·월당 $0.20</span><span class="price-sub">유료 5GB·월 포함, 무료 총 5GB</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/durable-objects/platform/pricing/" data-tool="cloudflare" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Cloudflare">요금 확인</a></span></td>
+              <td>더러블 오브젝트에 저장된 데이터</td>
+              <td>데이터를 지울 때까지 과금</td>
+              <td>포함 5GB·월 초과분을 GB·월로 과금</td>
+              <td class="trap-cell">지운 기록도 저장소에서 실제로 지워질 때까지 저장 요금이 붙습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Convex</span>
+                <span class="prod-name">무료·스타터</span>
+              </th>
+              <td><span class="price-main">월 $0</span><span class="price-sub">스타터는 무료 한도 뒤 쓰는 만큼</span><span class="cta-cell"><a class="cta-sm" href="https://www.convex.dev/pricing" data-tool="convex" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Convex">요금 확인</a></span></td>
+              <td>반응형 데이터베이스, 파일 저장, 텍스트·벡터 검색, 웹훅, 예약 작업, 로그인, 노드 동작, 미리보기 배포. 함수 호출 100만 회, 동작 20GB시간, 저장 0.5GB, 파일 1GB, 검색 0.5GB, 입출력 1GB, 쿼리 3,000GB, 내보내기 1GB</td>
+              <td>동시 세션 1,000, 동시 쿼리 16, 동시 동작 64, 배포 40개, 무료 요금은 한도에서 멈춤</td>
+              <td>초과: 호출 100만 회당 $2.20, 동작 GB시간당 $0.33, 저장 GB당 $0.22, 파일 GB당 $0.033, 검색 GB당 $0.55, 입출력 GB당 $0.22, 쿼리 1,000GB당 $0.11, 내보내기 GB당 $0.132</td>
+              <td class="trap-cell">무료 요금은 초과 과금이 안 되고 포함량을 넘으려면 스타터로 바꿔야 합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Convex</span>
+                <span class="prod-name">프로</span>
+              </th>
+              <td><span class="price-main">개발자당 월 $25</span><span class="price-sub">개발자 1~20명</span><span class="cta-cell"><a class="cta-sm" href="https://www.convex.dev/pricing" data-tool="convex" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Convex">요금 확인</a></span></td>
+              <td>함수 호출 2,500만 회, 동작 250GB시간, 저장 50GB, 파일 100GB, 검색 1GB, 입출력 50GB, 쿼리 5만 GB, 내보내기 50GB. 로그 스트리밍, 오류 보고, 의료·감사 보고서, 매일 백업, 사용자 도메인, 이메일 지원</td>
+              <td>동시 세션 1만, 동시 쿼리 256, 동시 동작 512, 배포 300개</td>
+              <td>초과: 호출 100만 회당 $2, 동작 GB시간당 $0.30, 저장 GB당 $0.20, 내보내기 GB당 $0.12(미국 동부)</td>
+              <td class="trap-cell">개발자 좌석마다 받으므로 5명 팀은 초과 과금 전에 월 $125입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">Convex</span>
+                <span class="prod-name">비즈니스·엔터프라이즈</span>
+              </th>
+              <td><span class="price-main">월 최소 $2,500</span><span class="price-sub">개발자 50명 이상</span><span class="cta-cell"><a class="cta-sm" href="https://www.convex.dev/pricing" data-tool="convex" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Convex">요금 확인</a></span></td>
+              <td>프로 전체 기능에 통합 로그인, 가동 보장 약속, 대규모 전용 배포, 맞춤 계약, 물량 할인, 감사 로그, 자체 클라우드 배포 예정</td>
+              <td>연간 약정 할인, 맞춤 역할, 보안 정보 시스템 연동 감사 로그</td>
+              <td>월 최소 요금에 사용량 합산, 문의 견적</td>
+              <td class="trap-cell">사용량이 적어도 월 최소 $2,500이 적용됩니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">Convex</span>
+                <span class="prod-name">지역 배수</span>
+              </th>
+              <td><span class="price-main">1.3배</span><span class="price-sub">서유럽·캐나다, 미국 동부 1.0배</span><span class="cta-cell"><a class="cta-sm" href="https://www.convex.dev/pricing" data-tool="convex" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Convex">요금 확인</a></span></td>
+              <td>포함량은 같고 요율만 높음. 서유럽 함수 호출 100만 회당 $2.86, 동작 GB시간당 $0.429, 저장 GB당 $0.286, 내보내기 GB당 $0.1716</td>
+              <td>포함량은 팀의 프로젝트와 지역 전체에서 합산</td>
+              <td>선택한 데이터 지역에 따라 자동 적용</td>
+              <td class="trap-cell">유럽 데이터 지역을 고르면 포함량은 그대로인데 모든 초과 요율이 30% 오릅니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">가격은 2027-01-01 23:20 KST 확인한 세금 전 미국 달러 표시가입니다. “미공개”는 공식 페이지에 가격이 없다는 뜻입니다. Liveblocks 프로와 팀은 요금 카드에 표시된 연간 결제가이고 월 결제 가격은 표시되어 있지 않습니다. 파티킷은 2026-10-23 호스팅 서비스가 종료되어 요금제로 넣지 않았고, 파티킷 문서가 권하는 현역 경로인 Cloudflare 더러블 오브젝트로 계산했습니다. Convex 지역 요율은 미국 동부 1.0배 기준이며 서유럽과 캐나다는 1.3배입니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 실시간 백엔드는 무엇을 포함하고 결론은 어떻게 되나? — 요금제 상세</h2>
+      <p class="section-lead">Cloudflare 더러블 오브젝트(파티킷 경로), Convex, Liveblocks를 알파벳 순으로 정리했습니다. 포함량, 초과 요율, 각 회사에 대한 결론을 담았습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-cloudflare" aria-labelledby="card-card-cloudflare-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">청구서 최저 · 월 $5.30</span>
+          </div>
+          <h3 id="card-card-cloudflare-title">Cloudflare 더러블 오브젝트 — 워커스 유료 월 $5에 계량기별 과금</h3>
+          <p class="card-price">워커스 유료 월 $5 · 더러블 오브젝트: 요청 100만 회 뒤 100만 회당 $0.15, 실행 시간 40만 GB초 뒤 100만 GB초당 $12.50, 저장 5GB·월 뒤 GB·월당 $0.20</p>
+          <dl class="specs">
+            <dt>지금 파티킷을 돌리는 방법</dt><dd>호스팅 파티킷은 2026-10-16 배포 중단, 2026-10-23 서비스 종료. 오픈소스 파티서버를 내 Cloudflare 계정에 배포</dd>
+            <dt>워커스 유료 기본</dt><dd>월 $5: 요청 1,000만 회, CPU 3,000만 밀리초 포함, 초과 시 요청 100만 회당 $0.30, CPU 100만 밀리초당 $0.02</dd>
+            <dt>더러블 오브젝트 포함량</dt><dd>매달 요청 100만 회, 실행 시간 40만 GB초, 행 읽기 250억 회, 행 쓰기 5,000만 회, 저장 5GB·월</dd>
+            <dt>초과 요율</dt><dd>요청 100만 회당 $0.15, 실행 시간 100만 GB초당 $12.50, 행 읽기 100만 회당 $0.001, 행 쓰기 100만 회당 $1, 저장 GB·월당 $0.20</dd>
+            <dt>무료 요금</dt><dd>SQLite 백엔드만: 하루 요청 10만 회, 하루 13,000 GB초, 하루 행 읽기 500만 회, 하루 행 쓰기 10만 회, 저장 5GB</dd>
+            <dt>웹소켓 과금</dt><dd>들어오는 메시지는 20대 1로 요청 계산, 휴면 API를 안 쓰면 연결이 이어지는 내내 실행 시간 과금</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 작은 실시간 앱에서는 차이 나게 가장 쌉니다(시나리오 월 $5.30). 대신 서버를 직접 만들고 운영해야 합니다. 접속 표시나 댓글 컴포넌트가 없고 방당 연결 상한도 없지만, 휴면하지 못하는 개체는 실행 시간 요금이 붙습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">developers.cloudflare.com — 더러블 오브젝트 요금</span>
+                <a class="cta" href="https://developers.cloudflare.com/durable-objects/platform/pricing/" data-tool="cloudflare" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Cloudflare(파티킷 경로)">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">cloudflare.com — 워커스 유료 요금</span>
+                <a class="cta" href="https://www.cloudflare.com/plans/developer-platform/" data-tool="cloudflare" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — cloudflare.com — 워커스 유료 요금">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-convex" aria-labelledby="card-card-convex-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">앱 백엔드 전체 · 스타터 월 $11.20</span>
+          </div>
+          <h3 id="card-card-convex-title">Convex — 종량제 스타터, 개발자당 월 $25 프로</h3>
+          <p class="card-price">무료·스타터 $0 + 초과 과금 · 프로 개발자당 월 $25 · 비즈니스 월 최소 $2,500</p>
+          <dl class="specs">
+            <dt>스타터 포함량</dt><dd>함수 호출 100만 회, 동작 컴퓨트 20GB시간, 저장 0.5GB, 입출력 1GB, 파일 1GB, 검색 0.5GB, 쿼리 3,000GB, 내보내기 1GB</dd>
+            <dt>초과 요율(미국 동부)</dt><dd>함수 호출 100만 회당 $2.20, 동작 GB시간당 $0.33, 저장 GB당 $0.22, 파일 GB당 $0.033, 검색 GB당 $0.55, 입출력 GB당 $0.22, 내보내기 GB당 $0.132</dd>
+            <dt>동시 처리 한도</dt><dd>무료·스타터: 동시 세션 1,000, 쿼리 16, 동작 64, 배포 40개. 프로: 세션 1만, 쿼리 256, 동작 512, 배포 300개</dd>
+            <dt>프로 개발자당 월 $25</dt><dd>함수 호출 2,500만 회, 동작 250GB시간, 저장 50GB, 파일 100GB, 입출력 50GB, 내보내기 50GB, 매일 백업, 로그 스트리밍, 이메일 지원</dd>
+            <dt>비즈니스 월 최소 $2,500</dt><dd>개발자 50명 이상, 통합 로그인, 가동 보장, 전용 배포, 감사 로그, 맞춤 역할</dd>
+            <dt>지역 요율</dt><dd>미국 동부 1.0배, 서유럽·캐나다 1.3배(함수 호출 100만 회당 $2.86, 저장 GB당 $0.286)</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 반응형 데이터베이스에 로그인, 예약 작업, 검색, 파일 저장까지 갖춘 가장 완전한 앱 백엔드입니다. 시나리오에서 스타터는 월 약 $11.20입니다. 무료는 한도에서 멈추고, 서유럽·캐나다 배수 1.3배 때문에 모든 초과 요율이 30% 올라갑니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">convex.dev — 요금제</span>
+                <a class="cta" href="https://www.convex.dev/pricing" data-tool="convex" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Convex">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">convex.dev — 기계 판독용 요금</span>
+                <a class="cta" href="https://www.convex.dev/pricing" data-tool="convex" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — convex.dev — 기계 판독용 요금">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-liveblocks" aria-labelledby="card-card-liveblocks-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">기능이 가장 많이 준비됨 · 월 $73.60</span>
+          </div>
+          <h3 id="card-card-liveblocks-title">Liveblocks — 무료 방 요금, 다섯 가지 별도 계량기</h3>
+          <p class="card-price">무료 $0 · 프로 연간 월 $25 · 팀 연간 월 $500 · 초과 시 분당 $0.002, 갱신 100만 회당 $1, 저장 GB당 $0.15</p>
+          <dl class="specs">
+            <dt>무료</dt><dd>$0: 월간 활성 방 500개, 방당 동시 연결 10개, 협업 3,000분, 저장 갱신 300만 회, 저장 1GB, 웹훅 5만 건, 댓글 200개, 알림 200개, 좌석 3개, 버전 기록 24시간</dd>
+            <dt>프로 연간 월 $25</dt><dd>활성 방 1,000개, 방당 연결 10개, 월 $30 크레딧, 표시 제거, 웹훅 100만 건, 버전 기록 30일, 좌석 3개, 이메일 지원</dd>
+            <dt>팀 연간 월 $500</dt><dd>활성 방 10만 개, 방당 연결 50개, 월 $600 크레딧, 웹훅 200만 건, 버전 기록 90일, 방당 저장 50MB, 좌석 10개 뒤 좌석당 $10, 감사 보고서(연간 결제), 통합 로그인, 의료 정보 보호 계약 월 $350</dd>
+            <dt>협업 초과 요율</dt><dd>실시간 협업 분당 $0.002(무료·프로 3,000분 포함), 저장 갱신 100만 회당 $1(300만 회 포함), 저장 GB당 $0.15(1GB 포함)</dd>
+            <dt>댓글·알림</dt><dd>댓글 200개 포함 뒤 개당 $0.01, 사용자 지정 알림 200개 포함 뒤 개당 $0.005, 파일은 512MB 뒤 GB당 $0.15</dd>
+            <dt>AI와 플랫폼</dt><dd>AI 코파일럿에 Anthropic·OpenAI·Gemini 모델 설정, 프로젝트 10개, 개발·운영 환경, 다중 지역 호스팅은 기업만</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 커서, 접속 표시, 댓글, 알림을 미리 만든 컴포넌트로 가장 빠르게 붙일 수 있습니다. 동시에 시나리오에서 가장 비쌉니다(월 $73.60). 초과 요금이 다섯 계량기로 따로 붙고 무료·프로 모두 방당 동시 연결이 10개이기 때문입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">liveblocks.io — 요금제</span>
+                <a class="cta" href="https://liveblocks.io/pricing" data-tool="liveblocks" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Liveblocks">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">liveblocks.io — 문서</span>
+                <a class="cta" href="https://liveblocks.io/docs" data-tool="liveblocks" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — liveblocks.io — 문서">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 공개되지 않은 실시간 요금과 한도는 무엇인가? — 미공개 항목</h2>
+      <p class="section-lead">영업 견적으로만 정해지거나 파티킷 예전 요금제처럼 더 이상 존재하지 않는 값이 있습니다. 추측하지 않고 그대로 적었습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>파티킷 — 호스팅 요금제</strong> — 호스팅 서비스가 2026-10-23 종료되어 현재 요금제나 가격이 없어, 문서가 권하는 Cloudflare 경로로 계산했습니다.</li>
+              <li><strong>Liveblocks — 프로·팀 월 결제 가격</strong> — 요금 카드가 “연간 결제(17% 절약)”만 표시하고 월 결제 가격은 없습니다.</li>
+              <li><strong>Liveblocks — 기업 요금</strong> — 물량 할인, 다중 지역 호스팅, 자체 호스팅, 관리 인터페이스, 디렉터리 연동, 고급 권한은 별도 견적입니다.</li>
+              <li><strong>Cloudflare — 더러블 오브젝트 월 청구 예시</strong> — Cloudflare는 예시 청구서를 공개하지 않아 총액은 사용자의 요청·실행 시간·행 수에 따라 달라집니다.</li>
+              <li><strong>Liveblocks 프로의 월 $30 크레딧 적용 방식</strong> — 요금 페이지가 크레딧이 포함 단위에 적용되는지 초과분에 적용되는지 설명하지 않아 총비용에서 빼지 않았습니다.</li>
+              <li><strong>Cloudflare — 새 계정의 키값 더러블 오브젝트</strong> — 키값 백엔드는 이미 키값 네임스페이스가 있는 계정만 쓸 수 있고 새 계정 가격은 없습니다.</li>
+          </ul>
+          <p>공개되지 않은 가격은 추측하지 않고 “미공개”로 적었습니다. 선택에 중요하면 견적을 요청하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 3년 실시간 총비용은 어떻게 계산했나? — 확인 범위</h2>
+      <p class="section-lead">세 경로에 같은 실시간 작업 하나를 적용하고 2027-01-01 23:20 KST 공개 요율만 사용했습니다. 서버 배포나 지연 시간 측정은 하지 않았습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">세 경로에 같은 실시간 작업 하나를 적용하고 2027-01-01 23:20 KST 공개 요율만 사용했습니다. 서버 배포나 지연 시간 측정은 하지 않았습니다.</p>
+        <ul class="tldr-points">
+          <li><strong>작업:</strong> 월간 활성 사용자 1,000명, 방당 동시 연결 최대 10개, 협업 시간 2만 분, 요청·메시지 300만 회, 데이터 갱신 300만 회, 저장 5GB, 댓글 1,000개, 알림 1,000개, 개발자 1명, 미국 지역, 세금 전.</li>
+          <li><strong>Liveblocks 프로:</strong> 연간 결제 $25 + 초과 협업 1만 7,000분 × $0.002($34) + 추가 갱신 200만 회 × 100만 회당 $1($2) + 저장 4GB × $0.15($0.60) + 댓글 800개 × $0.01($8) + 알림 800개 × $0.005($4) = 월 $73.60, 36개월 $2,649.60.</li>
+          <li><strong>Cloudflare(파티킷 경로):</strong> 워커스 유료 $5 + 더러블 오브젝트 요청 300만 − 100만 포함 = 200만 × 100만 회당 $0.15($0.30). 항상 켜진 개체 하나 336,608 GB초는 40만 GB초 안, 행 읽기 1억 회와 행 쓰기 500만 회는 포함 안, 저장 5GB는 5GB·월 안 = 월 $5.30, 36개월 $190.80.</li>
+          <li><strong>Convex 스타터:</strong> 추가 호출 200만 회 × $2.20($4.40) + 초과 동작 10GB시간 × $0.33($3.30) + 초과 저장 4.5GB × $0.22($0.99) + 초과 입출력 9GB × $0.22($1.98) + 초과 내보내기 4GB × $0.132($0.528) = 월 $11.198, 36개월 $403.13.</li>
+          <li><strong>총비용에서 뺀 것:</strong> 판매세, Liveblocks 프로 크레딧, 포함 좌석 3개를 넘는 좌석비, 워커스 CPU 3,000만 밀리초 초과분, Convex 파일·검색 저장량, 지연 시간·처리량 비교.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 실시간 백엔드를 고르기 전에 무엇을 확인해야 하나? — 체크리스트</h2>
+      <p class="section-lead">방당 연결 수부터 실제 시간 과금까지 여덟 가지를 순서대로 확인하세요.</p>
+      <ol class="steps">
+          <li>방당 동시 연결 상한을 확인하세요. Liveblocks 무료·프로는 방당 10개이고 팀 50개, 기업 100개입니다. Cloudflare와 Convex는 방당 상한이 없습니다.</li>
+          <li>협업 시간을 세세요. Liveblocks는 3,000분 포함 뒤 분당 $0.002이고, 10만 분 초과면 한 달 $200입니다.</li>
+          <li>요청·메시지·경보 횟수를 세세요. Cloudflare는 HTTP 요청, 원격 호출 세션, 웹소켓 메시지(들어오는 메시지 20대 1), 경보 실행을 포함 요청 100만 회와 비교하고 초과 100만 회당 $0.15입니다.</li>
+          <li>Cloudflare 실제 시간 과금을 조심하세요. 웹소켓 휴면 API를 쓰고, 휴면하지 못하는 매초마다 128MB 할당 기준으로 실행 시간이 붙습니다.</li>
+          <li>한 달 내내 켜져 있는 개체 수를 세세요. 포함 40만 GB초는 개체 하나가 30일 내내 켜져 있을 때(336,608 GB초) 거의 다 쓰고, 하나 더 늘면 한 달 약 $7.90이 더 나옵니다.</li>
+          <li>저장량과 행 쓰기를 세세요. Cloudflare는 저장 5GB·월과 행 쓰기 5,000만 회가 포함이고 초과 시 GB·월당 $0.20, 100만 회당 $1이며 삭제도 쓰기로 셉니다.</li>
+          <li>Convex 함수 호출·동작·입출력을 세세요. 스타터는 호출 100만 회, 동작 20GB시간, 저장 0.5GB, 입출력 1GB, 내보내기 1GB가 포함이고 서유럽·캐나다는 1.3배입니다.</li>
+          <li>파티킷 이전을 확인하세요. 호스팅 파티킷이 2026-10-23 종료되었으므로 내 Cloudflare 계정의 파티서버나 다른 호스팅 비용을 먼저 예산에 넣으세요.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Liveblocks·파티킷·Convex 가격에 대해 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>2027년에도 파티킷 호스팅을 쓸 수 있나?</span></h3>
+          <p>아니요. 파티킷 첫 화면과 문서가 호스팅 플랫폼 종료를 알립니다. 2026-10-16에 배포가 멈추고 2026-10-23에 플랫폼이 닫힙니다. 파티킷은 오픈소스로 남고 문서는 내 Cloudflare 계정에 배포하는 파티서버로 이전하라고 안내합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>지금 파티킷 비용은 얼마인가?</span></h3>
+          <p>파티킷 호스팅 가격은 더 이상 없습니다. 오픈소스 파티킷 경로를 Cloudflare에서 돌리면 워커스 유료 월 $5에 더러블 오브젝트 사용료가 붙습니다. 매달 요청 100만 회 포함 뒤 100만 회당 $0.15, 실행 시간 40만 GB초 포함 뒤 100만 GB초당 $12.50, 행 읽기 250억 회와 행 쓰기 5,000만 회 포함, 저장 5GB·월 포함 뒤 GB·월당 $0.20입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Liveblocks 무료 요금 한도는?</span></h3>
+          <p>무료는 월간 활성 방 500개, 방당 동시 연결 10개, 실시간 협업 3,000분, 저장 갱신 300만 회, 저장 1GB, 웹훅 5만 건, 댓글 200개, 사용자 지정 알림 200개, 대시보드 좌석 3개, 버전 기록 24시간을 줍니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Liveblocks 무료 한도를 넘으면 얼마인가?</span></h3>
+          <p>유료 요금에서 협업 시간은 포함 3,000분 뒤 분당 $0.002, 저장 갱신은 300만 회 뒤 100만 회당 $1, 저장 데이터는 1GB 뒤 GB당 $0.15, 댓글은 200개 뒤 개당 $0.01, 사용자 지정 알림은 200개 뒤 개당 $0.005입니다. 프로는 연간 결제 월 $25, 팀은 연간 결제 월 $500입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Liveblocks 프로는 왜 방당 연결이 10개인가?</span></h3>
+          <p>Liveblocks는 방당 동시 연결을 무료·프로 10개, 팀 50개, 기업 100개로 정합니다. 한 방에 10명 넘게 동시에 있는 앱은 팀(연간 결제 월 $500)이 필요합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Cloudflare 더러블 오브젝트 요금은 어떻게 되나?</span></h3>
+          <p>워커스 유료(월 $5)에서 매달 요청 100만 회, 실행 시간 40만 GB초, 행 읽기 250억 회, 행 쓰기 5,000만 회, 저장 5GB·월이 포함됩니다. 초과 시 요청 100만 회당 $0.15, 실행 시간 100만 GB초당 $12.50, 행 읽기 100만 회당 $0.001, 행 쓰기 100만 회당 $1.00, 저장 GB·월당 $0.20입니다. 실행 시간은 개체가 동작 중이거나 휴면하지 못하는 동안 할당된 128MB 기준으로 붙습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Cloudflare 무료 더러블 오브젝트 한도를 넘으면?</span></h3>
+          <p>워커스 무료에서 더러블 오브젝트는 SQLite 백엔드만 되고 하루 요청 10만 회, 하루 13,000 GB초, 하루 행 읽기 500만 회, 하루 행 쓰기 10만 회, 저장 5GB까지입니다. 행 읽기나 쓰기 한도를 넘으면 세계 표준시 0시에 초기화될 때까지 SQLite 개체가 시작하지 못할 수 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>작은 앱에서 Convex 비용은 얼마인가?</span></h3>
+          <p>Convex 무료와 스타터는 함수 호출 100만 회, 동작 컴퓨트 20GB시간, 저장 0.5GB, 입출력 1GB, 파일 1GB, 검색 0.5GB, 내보내기 1GB를 월 $0에 줍니다. 초과 시 스타터는 호출 100만 회당 $2.20, 동작 GB시간당 $0.33, 저장 GB당 $0.22, 내보내기 GB당 $0.132입니다. 프로는 개발자당 월 $25이고 비즈니스는 월 최소 $2,500입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>협업 2만 분, 요청 300만 회일 때 가장 싼 곳은?</span></h3>
+          <p>Cloudflare 더러블 오브젝트가 월 $5.30(3년 $190.80), Convex 스타터가 월 약 $11.20(3년 $403.13), Liveblocks 프로가 월 $73.60(3년 $2,649.60) 순입니다. Liveblocks는 바로 쓸 수 있는 협업 기능이 훨씬 많습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Convex 가격은 지역마다 다른가?</span></h3>
+          <p>네. 미국 동부는 1.0배이고 서유럽과 캐나다는 1.3배입니다(함수 호출 100만 회당 $2.20 대신 $2.86, 저장 GB당 $0.22 대신 $0.286, 내보내기 GB당 $0.132 대신 $0.1716).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-01 23:20 KST에 읽은 공식 요금 페이지와 청구 문서입니다. 제휴 링크는 없습니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Liveblocks — 요금제</span></h3>
+          <p>https://liveblocks.io/pricing — 무료·프로 월 $25·팀 월 $500 요금 카드, 요금제 비교표, 초과 요율(분당 $0.002, 갱신 100만 회당 $1, 저장 GB당 $0.15, 댓글 개당 $0.01, 알림 개당 $0.005), 좌석과 의료 정보 보호 계약.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Liveblocks — 문서</span></h3>
+          <p>https://liveblocks.io/docs — 요금 페이지에 언급된 동기화, 접속 표시, 댓글, 알림, AI 코파일럿 기능.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>PartyKit — 첫 화면</span></h3>
+          <p>https://www.partykit.io/ — “호스팅 파티킷 플랫폼이 종료됩니다. 2026년 10월 16일 배포 중단, 2026년 10월 23일 플랫폼 종료.” 오픈소스 플랫폼과 배포 단계.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>PartyKit — 문서</span></h3>
+          <p>https://docs.partykit.io/ — “파티서버로 이전”, “내 Cloudflare 계정에 배포” 이전 안내.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Cloudflare — 더러블 오브젝트 요금</span></h3>
+          <p>https://developers.cloudflare.com/durable-objects/platform/pricing/ — 무료·유료 요청, 실행 시간, SQLite 행 읽기·쓰기, 저장량, 웹소켓 20대 1 환산, 128MB 실행 시간 과금, 휴면.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Cloudflare — 워커스·페이지 요금</span></h3>
+          <p>https://www.cloudflare.com/plans/developer-platform/ — 워커스 무료 $0, 유료 월 $5부터 요청 1,000만 회와 CPU 3,000만 밀리초 포함.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>Convex — 요금제</span></h3>
+          <p>https://www.convex.dev/pricing — 무료·스타터, 프로 개발자당 월 $25, 비즈니스 월 최소 $2,500, 지역별 자원 요율(미국 동부 1.0배, 서유럽 1.3배), 동시 처리와 배포 한도.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">8.</span><span>Convex — 요금제 기능·자원 표</span></h3>
+          <p>https://www.convex.dev/pricing — 포함량, 초과 요율(호출 100만 회당 $2.20, 동작 GB시간당 $0.33, 저장 GB당 $0.22, 내보내기 GB당 $0.132), 배포 한도 40/300/무제한.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격과 조건은 2027-01-01 23:20 KST(14:20 UTC)에 세금 전 미국 달러로 확인했으며 바뀔 수 있습니다. 이 페이지는 독립 조사 자료이고 Liveblocks, Cloudflare, PartyKit, Convex와 제휴 관계가 없으며 제휴·협찬 링크가 없습니다. 3년 총비용은 명시한 시나리오를 가정해 직접 계산한 값입니다. 실시간 서버를 배포하거나 부하 시험을 하지 않았습니다. 파티킷은 Cloudflare 경로로 계산한 이유를 설명하려고만 언급했습니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

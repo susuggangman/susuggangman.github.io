@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PowerSync vs ElectricSQL vs Zero (Replicache) 2027: Local-First Sync Bills, Free Limits and Per-Write Charges</title>
+  <meta name="description" content="PowerSync vs ElectricSQL vs Zero (Replicache) pricing checked 2027-01-02: PowerSync Cloud Pro starts at $49/month with 30 GB synced, Electric Cloud charges $1 per million writes plus $0.10/GB-month, and Zero Cloud Hobby is $30/month; Replicache is free but in maintenance mode.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/instantdb-vs-powersync-vs-replicache-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/instantdb-vs-powersync-vs-replicache-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/instantdb-vs-powersync-vs-replicache-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/instantdb-vs-powersync-vs-replicache-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/instantdb-vs-powersync-vs-replicache-pricing.html">
+  <meta property="og:title" content="PowerSync vs ElectricSQL vs Zero (Replicache) 2027: Local-First Sync Bills, Free Limits and Per-Write Charges">
+  <meta property="og:description" content="Local-first sync pricing compared: free tiers, overage rates per GB synced or per million writes, peak-client limits, self-hosting and 3-year totals. InstantDB Cloud is closing.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/instantdb-vs-powersync-vs-replicache-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PowerSync vs ElectricSQL vs Zero and Replicache local-first sync pricing comparison">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PowerSync vs ElectricSQL vs Zero (Replicache) 2027: Local-First Sync Bills, Free Limits and Per-Write Charges">
+  <meta name="twitter:description" content="Local-first sync pricing compared: free tiers, overage rates per GB synced or per million writes, peak-client limits, self-hosting and 3-year totals. InstantDB Cloud is closing.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/instantdb-vs-powersync-vs-replicache-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "PowerSync vs ElectricSQL vs Zero (Replicache) 2027: Local-First Sync Bills, Free Limits and Per-Write Charges",
+  "url": "https://a2alabs.dev/en/instantdb-vs-powersync-vs-replicache-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "PowerSync vs ElectricSQL vs Zero (Replicache) pricing checked 2027-01-02: PowerSync Cloud Pro starts at $49/month with 30 GB synced, Electric Cloud charges $1 per million writes plus $0.10/GB-month, and Zero Cloud Hobby is $30/month; Replicache is free but in maintenance mode.",
+  "numberOfItems": 14,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Electric Cloud PAYG — $0/month + usage $1 per 1M writes · $0.10/GB-month retention · Postgres Sync +$2 per 1M writes",
+      "description": "Streamed Postgres sync with reads, egress, fan-out, concurrent users and connections free; 10 databases; CDN-cached delivery over HTTP.",
+      "url": "https://electric.ax/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Electric Cloud Pro — $249/month Prepaid usage credit · $0.90 per 1M writes · $0.09/GB-month · Postgres Sync +$1.80 per 1M",
+      "description": "Pro adds priority email support, Postgres subqueries, 50 databases and 10% lower usage rates.",
+      "url": "https://electric.ax/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Electric Cloud Scale and Enterprise — $1,999/month (Scale) 6-month commitment · $0.80 per 1M writes · $0.08/GB-month · Postgres Sync +$1.60 per 1M",
+      "description": "Scale adds direct access to founders and 200 databases; Enterprise adds unlimited databases, custom SLAs and dedicated support by quote.",
+      "url": "https://electric.ax/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Electric Open-source engine (self-hosted) — $0 software Apache 2.0 · your own servers and Postgres",
+      "description": "The sync engine is released under the Apache 2.0 license and can be self-hosted; you run the infrastructure.",
+      "url": "https://electric.ax/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "PowerSync Cloud Free — $0/month 2 GB synced · 500 MB hosted · 50 peak concurrent clients",
+      "description": "Isolated PowerSync Cloud service with 2 instances, 1 source database connection per instance, community support and basic alerting; Postgres, MongoDB, MySQL, SQL Server and Azure DocumentDB support.",
+      "url": "https://powersync.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "PowerSync Cloud Pro — From $49/month 30 GB synced then $1/GB · 10 GB hosted then $1/GB · 1,000 clients then $30 per 1,000 · 2 instances then $25 each",
+      "description": "No project deactivation, email support, webhook alerts, organization-based billing across all projects with live usage monitoring.",
+      "url": "https://powersync.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "PowerSync Cloud Team — From $599/month Same overage rates · 1,000 clients included, 10,000 maximum by default · hosted up to 500 GB by default",
+      "description": "Team adds service version locking, priority email support with an SLA, uptime guarantee, custom roles and permissions, custom alerting, custom checkpoints, MongoDB pre-filtering, customer-provided bucket storage, AWS private endpoints, SOC 2 report and HIPAA availability.",
+      "url": "https://powersync.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "PowerSync Open Edition and Enterprise self-hosted — $0 (Open Edition) Apache 2.0 service and SDKs · Enterprise self-hosted quoted",
+      "description": "PowerSync Open Edition includes all core features and is free to self-host; the Enterprise self-hosted edition adds closed-source premium features and support by quote.",
+      "url": "https://powersync.com/legal/licensing-terms",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Zero Cloud Hobby — $30/month 10 GB storage · 3 shared vCPU · additional storage $0.20/GB",
+      "description": "Managed zero-cache running in Rocicorp’s AWS, public Discord support and best-effort monitoring; the Zero client syncs query-driven data from a read-only Postgres replica.",
+      "url": "https://zero.rocicorp.dev/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Zero Cloud Professional — $300/month 100 GB storage · 7 reserved vCPU · additional storage $0.20/GB · additional vCPU $50",
+      "description": "Professional adds a shared Slack channel, 24/7 monitoring with an SLA and 7 reserved vCPU.",
+      "url": "https://zero.rocicorp.dev/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Zero Cloud BYOC — $1,000/month + AWS Runs in your AWS account · 10 vCPU included · additional vCPU $20",
+      "description": "Zero runs in your own AWS account with limited Rocicorp privileges, a shared Slack channel and 24/7 monitoring with an SLA.",
+      "url": "https://zero.rocicorp.dev/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Zero Self-hosted (open source) — $0 software Apache 2.0 client and server · your own Postgres replica and compute",
+      "description": "The Zero client and server are Apache-2.0 licensed and can be used, modified, hosted and distributed freely; ZQL queries sync only the rows a user’s query needs.",
+      "url": "https://zero.rocicorp.dev/docs/open-source",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Replicache Replicache (open source) — $0 Open-sourced, no longer charged, maintenance mode",
+      "description": "Client-side sync framework for realtime collaborative web apps that works with most backend stacks; code is open source.",
+      "url": "https://replicache.dev/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "InstantDB Instant Cloud (discontinued) — Not available New signups closed · cloud apps shut down 2027-08-31 · backups until 2028-08-31",
+      "description": "Existing users can keep using Instant Cloud until shutdown and are told to self-host Instant, which is open source, or migrate.",
+      "url": "https://www.instantdb.com/essays/instant_team_joins_openai",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/instantdb-vs-powersync-vs-replicache-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What happened to InstantDB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Instant announced that its team is joining OpenAI. New signups are closed, existing users should migrate off Instant Cloud within 12 months, subscriptions started after 2026-07-31 are fully refunded, all cloud apps shut down on 2027-08-31, and backups stay available until 2028-08-31. Instant is open source and has a self-hosting guide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Replicache still charged for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Replicache is now in maintenance mode: the code has been open-sourced, Rocicorp no longer charges for its use, and no new features will be added. Rocicorp says it has shifted focus to Zero and encourages existing users to migrate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Electric Cloud cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Electric Cloud PAYG has a $0 monthly fee, $1 per million writes and $0.10 per GB-month of retention, with reads, egress and fan-out free and bills under $5 a month waived. Postgres Sync adds $2 per million writes on PAYG, so live Postgres changes cost $3 per million writes. Pro is $249 a month as prepaid credit and Scale is $1,999 a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does PowerSync Cloud cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PowerSync Cloud Free includes 2 GB synced, 500 MB hosted and 50 peak concurrent clients. Pro starts at $49 a month with 30 GB synced, 10 GB hosted and 1,000 peak clients included, then $1 per GB synced, $1 per GB hosted, $30 per 1,000 clients and $25 per instance. Team starts at $599 a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Zero cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zero is open source under Apache 2.0 and free to self-host. Managed Cloud Zero costs $30 a month for Hobby (10 GB storage, 3 shared vCPU), $300 a month for Professional (100 GB storage, 7 reserved vCPU, 24/7 monitoring with an SLA) and $1,000 a month plus AWS for BYOC (10 vCPU included), with extra storage at $0.20/GB and extra vCPU at $50 on Professional or $20 on BYOC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheapest for 5 million writes and 100 GB synced a month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Electric Cloud PAYG at $17 a month ($612 over three years: $5 writes, $10 Postgres Sync, $2 retention), followed by Zero Cloud Hobby at $32 a month ($1,152) and PowerSync Cloud Pro at $129 a month ($4,644). Self-hosted Zero or PowerSync Open Edition costs $0 in licence fees plus your own infrastructure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Electric charge for reads or users?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Electric says egress, fan-out, concurrent users, connections and the number of services are unlimited at no additional cost, and reads are free; its costs scale with data written using CDN caching and request collapsing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as a write on Electric?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A write is a message written to a durable stream up to 10 KB in size. Messages larger than 10 KB are automatically chunked into multiple write units, so a 1 MB message counts as 100 write units."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is PowerSync’s free tier really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, PowerSync Cloud Free is a working isolated cloud service with 2 GB synced a month, 500 MB hosted, 50 peak concurrent clients, two instances and community support. However, free projects are deactivated after 1 week of inactivity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I self-host PowerSync and Zero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Zero’s client and server are Apache 2.0 and fully self-hostable. PowerSync’s Open Edition is free and the PowerSync Service has been Apache 2.0 since 2026-11-03 (earlier releases used the FSL); the Enterprise self-hosted edition with premium features and support is quoted."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PowerSync vs ElectricSQL vs Zero Pricing Compared",
+      "item": "https://a2alabs.dev/en/instantdb-vs-powersync-vs-replicache-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "PowerSync vs ElectricSQL vs Zero (Replicache) 2027: Local-First Sync Bills, Free Limits and Per-Write Charges",
+  "description": "PowerSync vs ElectricSQL vs Zero (Replicache) pricing checked 2027-01-02: PowerSync Cloud Pro starts at $49/month with 30 GB synced, Electric Cloud charges $1 per million writes plus $0.10/GB-month, and Zero Cloud Hobby is $30/month; Replicache is free but in maintenance mode.",
+  "url": "https://a2alabs.dev/en/instantdb-vs-powersync-vs-replicache-pricing.html",
+  "image": "https://a2alabs.dev/en/og/instantdb-vs-powersync-vs-replicache-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-02 02:15 KST · USD</li>
+      <li>Local-first sync · data synced, writes, retention, concurrent clients</li>
+      <li>PowerSync · ElectricSQL · Zero / Replicache</li>
+    </ul>
+    <h1>
+      PowerSync vs ElectricSQL vs Zero (Replicache) 2027: Local-First Sync Bills, Free Limits and Per-Write Charges
+      <span class="h1-sub">What does a local-first sync database really cost once sync volume, retained data, peak clients and support tiers are counted?</span>
+    </h1>
+    <div class="lede">
+      <p>The local-first sync category has thinned out. InstantDB, the service this URL was written for, announced that its team is joining OpenAI: new signups are closed, existing users must migrate off Instant Cloud within 12 months, subscriptions started after 2026-07-31 are being refunded, and all cloud apps shut down on 2027-08-31. Replicache, which once charged for its sync framework, has been open-sourced and is in maintenance mode with no new features; Rocicorp points users to Zero. This guide therefore compares the current paid option from each approach — ElectricSQL, PowerSync and Zero — and records what happened to InstantDB and Replicache.</p>
+      <p>The three live services meter completely different things. Electric Cloud bills only writes ($1 per million) and retention ($0.10 per GB-month), with reads, egress and fan-out free. PowerSync Cloud bills data synced to devices ($1 per GB over 30 GB), data hosted ($1 per GB over 10 GB) and peak concurrent clients ($30 per 1,000 over 1,000), on a $49 monthly floor. Rocicorp’s Zero is Apache-2.0 open source and self-hostable for free; the managed Cloud Zero tiers are flat monthly prices with storage and CPU allowances ($30 Hobby, $300 Professional, $1,000 BYOC plus AWS), and Cloud Zero is still onboarding-gated. All figures were read from official pricing pages on 2027-01-02.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-02T02:15+09:00">2027-01-02 02:15 KST</time> (17:15 UTC)</li>
+      <li><strong>Basis</strong>Official pricing pages, licensing pages and vendor announcements</li>
+      <li><strong>Currency</strong>USD, before tax</li>
+      <li><strong>Plans</strong>Electric Cloud PAYG, Pro, Scale, Enterprise, open-source self-host · PowerSync Cloud Free, Pro, Team, Enterprise, Open Edition self-host · Zero Cloud Hobby, Professional, BYOC, self-host · Replicache (open source) · InstantDB Cloud (closing)</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-02 02:15 KST · USD · Local-first sync database pricing · official pages · Prices may change</p>
+        <p>Rates come from electric.ax/pricing (and its pricing.md), powersync.com/pricing, zero.rocicorp.dev (pricing section), zero.rocicorp.dev/docs/open-source, replicache.dev, instantdb.com and the Instant announcement page, plus the PowerSync licensing page, all read on 2027-01-02 02:15 KST. InstantDB is included as a closed service, not as a buyable option.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> What do PowerSync, ElectricSQL and Zero cost for an app with 5 million writes and 100 GB synced a month?</h2>
+      <p class="section-lead">Prices are official list prices read on 2027-01-02. The main scenario is a production app that makes 5 million writes a month (2 KB messages) to a live Postgres database, retains 20 GB, delivers 100 GB a month to 1,000 peak concurrent clients with two service instances and one source database. Three-year totals multiply the monthly figure by 36.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · PowerSync vs ElectricSQL vs Zero (Replicache) · CHECKED 2027-01-02 02:15 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer: PowerSync, ElectricSQL, Zero and Replicache at a glance (USD, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Team that runs a live Postgres database and wants to pay only for writes and retention</th>
+                <td><strong>Electric Cloud PAYG</strong></td>
+                <td><span class="price-main">$17/month</span><br><span class="price-sub">$5 writes + $10 Postgres Sync + $2 retention → $612 over 3 years</span></td>
+                <td>Streamed Postgres sync with reads, egress, fan-out and concurrent users at no charge, 10 databases, and monthly usage under $5 waived with no credit card.</td>
+                <td class="qa-trap">Postgres Sync adds $2 per million writes on top of the $1 base, so live database changes cost $3 per million writes, not $1. A write unit is a message up to 10 KB; a 1 MB message counts as 100 write units. Above $10 of monthly usage a payment method is required.</td>
+              </tr>
+              <tr>
+                <th scope="row">Team that wants a hosted free tier and simple per-GB pricing</th>
+                <td><strong>PowerSync Cloud Pro</strong></td>
+                <td><span class="price-main">$129/month</span><br><span class="price-sub">$49 base + $70 for 70 GB synced over 30 GB + $10 for 10 GB hosted over 10 GB → $4,644 over 3 years</span></td>
+                <td>Sync service with Postgres, MongoDB, MySQL, SQL Server and Azure DocumentDB support, 1,000 peak concurrent clients and two instances included, no project deactivation, email support.</td>
+                <td class="qa-trap">Data synced is metered on what devices download, so adding devices or re-syncing multiplies the bill. Peak concurrent clients are billed at $30 per extra 1,000 (3,000 maximum by default) and each extra instance is $25 a month.</td>
+              </tr>
+              <tr>
+                <th scope="row">Team that wants the lowest managed price and can run zero-cache next to its own Postgres</th>
+                <td><strong>Zero Cloud Hobby</strong></td>
+                <td><span class="price-main">$32/month</span><br><span class="price-sub">$30 base + $2 for 10 GB over 10 GB storage → $1,152 over 3 years</span></td>
+                <td>Managed zero-cache on Rocicorp’s AWS: 10 GB storage included, 3 shared vCPU, public Discord support and best-effort monitoring; the Apache-2.0 core is free to self-host.</td>
+                <td class="qa-trap">Hobby has only 3 shared vCPU and best-effort monitoring, and Cloud Zero is onboarding-gated (“Now Onboarding”). Server-side compute for a self-hosted zero-cache is your own cost and is not priced by Rocicorp.</td>
+              </tr>
+              <tr>
+                <th scope="row">Team whose monthly usage is tiny, or that is willing to self-host open-source software</th>
+                <td><strong>PowerSync Cloud Free or a self-hosted edition</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">PowerSync Free: 2 GB synced, 500 MB hosted, 50 peak clients · self-hosted Zero or PowerSync Open Edition: $0 software</span></td>
+                <td>PowerSync Free includes an isolated cloud service, two instances and community support; PowerSync Open Edition and Zero are Apache-2.0 and free to self-host on your own infrastructure.</td>
+                <td class="qa-trap">PowerSync Free projects are deactivated after 1 week of inactivity. Self-hosted editions are free software but you pay for servers, Postgres, backups and operations. Electric waives monthly bills under $5 on PAYG.</td>
+              </tr>
+              <tr>
+                <th scope="row">Team comparing what happened to InstantDB and Replicache</th>
+                <td><strong>Neither can be bought as a hosted service</strong></td>
+                <td><span class="price-main">Discontinued</span><br><span class="price-sub">InstantDB Cloud shuts down 2027-08-31 · Replicache is free but receives no new features</span></td>
+                <td>InstantDB Cloud: new signups closed, existing users must migrate within 12 months, cloud apps shut down 2027-08-31 and backups remain until 2028-08-31. Replicache: open-sourced, no longer charged, maintenance mode.</td>
+                <td class="qa-trap">Subscriptions started after 2026-07-31 are being refunded, so a new InstantDB Cloud contract is not an option. Replicache users are directed to Zero, which uses a different sync architecture (zero-cache plus Postgres).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Checked 2027-01-02 02:15 KST from official pricing pages. Main scenario: 5 million writes a month of 2 KB messages, 20 GB retained, 100 GB delivered to 1,000 peak concurrent clients, two service instances and one source database. InstantDB Cloud is listed as discontinued and is excluded from totals. Taxes, bandwidth from your own cloud and self-hosted infrastructure are excluded.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">For an app with 5 million writes, 20 GB retained and 100 GB synced to 1,000 peak clients, Electric Cloud PAYG is the cheapest live option at $17 a month ($612 over three years), because reads and fan-out are free and only writes ($5), Postgres Sync ($10) and retention ($2) are charged. Zero Cloud Hobby is $32 a month ($1,152) and PowerSync Cloud Pro is $129 a month ($4,644). Electric’s Pro tier costs $249 a month as a prepaid credit, Zero Professional is $300 and Zero BYOC is $1,000 plus AWS; PowerSync Team starts at $599. Self-hosting Zero or PowerSync Open Edition costs $0 in software fees plus your own infrastructure. InstantDB Cloud is closing on 2027-08-31 and Replicache is free but frozen in maintenance mode.</p>
+        <ul class="tldr-points">
+          <li>Electric Cloud PAYG: $0 monthly fee, $1 per million writes, $0.10 per GB-month of retention, bills under $5 a month waived, no credit card needed; a payment method is requested when usage passes $10 (or $5 after a blocked month).</li>
+          <li>Electric Cloud Pro: $249 a month that acts as prepaid usage credit, 10% discount ($0.90 per million writes, $0.09 per GB-month), priority email support, 50 databases. Scale: $1,999 a month, 6-month commitment, 20% discount ($0.80 and $0.08), 200 databases.</li>
+          <li>Electric Postgres Sync adds $2 per million writes on PAYG ($1.80 on Pro, $1.60 on Scale) for changes emitted to the shape log; initial sync and snapshots are billed at the base write rate only. A write is a message up to 10 KB, so 1 MB counts as 100 writes.</li>
+          <li>Electric charges nothing for reads, egress, fan-out, concurrent users, connections or the number of services; retention is measured in byte-seconds and converted to GB-months with TTL deletions accounted for.</li>
+          <li>PowerSync Cloud Free: 2 GB data synced a month, 500 MB hosted, 50 peak concurrent clients, 2 service instances, 1 source database connection per instance, community support; projects are deactivated after 1 week of inactivity.</li>
+          <li>PowerSync Cloud Pro from $49 a month: 30 GB synced then $1/GB, 10 GB hosted then $1/GB (100 GB maximum by default), 1,000 peak concurrent clients then $30 per 1,000 (3,000 maximum by default), 2 instances then $25 a month each. Team from $599 with SLAs, version locking, custom roles and up to 10,000 clients by default.</li>
+          <li>PowerSync Open Edition (self-hosted) is free and the PowerSync Service moved to Apache 2.0 on 2026-11-03; client SDKs are Apache 2.0; the Enterprise self-hosted edition is quoted.</li>
+          <li>Zero is Apache-2.0 open source and free to self-host. Managed Cloud Zero: Hobby $30 a month (10 GB storage, 3 shared vCPU, extra storage $0.20/GB), Professional $300 a month (100 GB, 7 reserved vCPU, extra vCPU $50), BYOC $1,000 a month plus AWS (10 vCPU included, extra vCPU $20); Cloud Zero is onboarding-gated.</li>
+          <li>Replicache is open-sourced, no longer charged for and in maintenance mode with no new features; Rocicorp directs users to Zero. InstantDB Cloud closed new signups, refunds subscriptions started after 2026-07-31, shuts down all cloud apps on 2027-08-31 and keeps backups until 2028-08-31.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Cheapest live option at this volume · $17/month</span>
+          <h3>Electric Cloud PAYG</h3>
+          <p class="pick-price">$1 per million writes + $0.10/GB-month retention · reads and fan-out free</p>
+          <p>Built for Postgres sync over HTTP with CDN caching: you pay for data written and retained, not for users reading it. Postgres Sync doubles the per-write rate to $3 per million for live changes, but 5 million writes still come to $17 a month.</p>
+          <a class="pick-link" href="#card-electric">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Real hosted free tier · Pro $129/month</span>
+          <h3>PowerSync Cloud</h3>
+          <p class="pick-price">Free: 2 GB synced / 500 MB hosted / 50 clients · Pro from $49/month</p>
+          <p>Supports Postgres, MongoDB, MySQL, SQL Server and Azure DocumentDB, and bills data synced, data hosted and peak concurrent clients. The free tier is a working cloud service, but it deactivates after a week of inactivity.</p>
+          <a class="pick-link" href="#card-powersync">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Open-source core · Hobby $30/month managed</span>
+          <h3>Zero (Rocicorp) and Replicache</h3>
+          <p class="pick-price">Self-host $0 Apache-2.0 · Hobby $30/month · Professional $300/month · BYOC $1,000/month plus AWS</p>
+          <p>Zero runs zero-cache as a read-only Postgres replica and syncs only the rows a query needs. Self-hosting is free; managed Cloud Zero charges flat monthly tiers with storage and vCPU limits and is still onboarding new customers by application.</p>
+          <a class="pick-link" href="#card-zero">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Which hidden terms change a local-first sync bill the most?</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Free tiers that pause, writes counted in 10 KB units and a discontinued vendor</p>
+            <p>Electric’s headline “$1 per million writes” is not the price of a live Postgres app. Postgres Sync adds $2 per million writes for changes emitted to the shape log, so real database changes cost $3 per million writes. Writes are counted as messages up to 10 KB: anything larger is split automatically, so a 1 MB record counts as 100 write units. The $0 PAYG plan also waives only bills under $5; once usage passes $10 (or $5 if the workspace was blocked the previous month), Electric asks for a payment method. The Pro and Scale tiers look like upgrades but are prepaid credits: if your usage stays under the monthly fee, you pay only the fee, so a $17 workload still costs $249 on Pro.</p>
+            <p>PowerSync’s free tier is a real cloud service with a hard behaviour change: free projects are deactivated after one week of inactivity. Paid overages are measured on three separate meters. Data synced is what devices download, so a re-sync or an extra device adds to it; data hosted is capped at 100 GB on Pro and 500 GB on Team by default; and peak concurrent clients are billed at $30 per 1,000 above the included 1,000, with Pro capped at 3,000 by default. Extra service instances cost $25 a month each. The Open Edition is now Apache 2.0 and free to self-host, but the Enterprise self-hosted edition with custom checkpoints and support is quote-only.</p>
+            <p>The biggest trap in this category is buying something that will not exist. InstantDB Cloud has closed new signups and will shut down all cloud apps on 2027-08-31; only subscriptions started after 2026-07-31 are being refunded, and backups disappear on 2028-08-31. Replicache is free but in maintenance mode with no new features, and Rocicorp points users to Zero, which requires a different setup (zero-cache plus a Postgres replica). Zero’s own managed Cloud Zero is marked “Now Onboarding”, so even a ready buyer must apply before paying, and Hobby includes only 3 shared vCPU.</p>
+          <p class="quote">“The Instant team joins OpenAI … New signups are closed. Existing users should migrate off of Instant Cloud within the next 12 months. Any subscriptions that were started after July 31st, 2026 will be fully refunded. On August 31st, 2027, all cloud apps will shut down.” — Instant announcement. “A write is a message written to a durable stream, up to 10 KB in size. Messages larger than 10 KB are automatically chunked into multiple write units — for example, a 1 MB message counts as 100 write units.” — Electric Cloud pricing FAQ.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do the plans, free limits and overage rates compare side by side?</h2>
+      <p class="section-lead">List rates in USD unless noted. Electric, PowerSync and Zero are live services; Replicache and InstantDB Cloud are shown for status only because they cannot be bought as hosted services today.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Local-first sync plans, free limits and overage rates (checked 2027-01-02 02:15 KST)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Plan<br><span class="th-sub">vendor, type</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD, before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">included</span></th>
+              <th scope="col">Limit<br><span class="th-sub">free tier, caps</span></th>
+              <th scope="col">Billing<br><span class="th-sub">meter, commitment</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Electric</span>
+                <span class="prod-name">Cloud PAYG</span>
+              </th>
+              <td><span class="price-main">$0/month + usage</span><span class="price-sub">$1 per 1M writes · $0.10/GB-month retention · Postgres Sync +$2 per 1M writes</span><span class="cta-cell"><a class="cta-sm" href="https://electric.ax/pricing" data-tool="electric" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Electric">Check pricing</a></span></td>
+              <td>Streamed Postgres sync with reads, egress, fan-out, concurrent users and connections free; 10 databases; CDN-cached delivery over HTTP.</td>
+              <td>10 databases, 50 users per workspace; bills under $5 a month waived; payment method requested when usage passes $10.</td>
+              <td>Metered writes and byte-second retention converted to GB-months; no commitment; TTL deletions reduce retention.</td>
+              <td class="trap-cell">Live Postgres changes cost $3 per million writes with Postgres Sync. Messages over 10 KB split into multiple write units (1 MB = 100 units). Postgres subqueries are not included.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Electric</span>
+                <span class="prod-name">Cloud Pro</span>
+              </th>
+              <td><span class="price-main">$249/month</span><span class="price-sub">Prepaid usage credit · $0.90 per 1M writes · $0.09/GB-month · Postgres Sync +$1.80 per 1M</span><span class="cta-cell"><a class="cta-sm" href="https://electric.ax/pricing" data-tool="electric" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Electric">Check pricing</a></span></td>
+              <td>Pro adds priority email support, Postgres subqueries, 50 databases and 10% lower usage rates.</td>
+              <td>50 databases; 50 users per workspace; no scale commitment.</td>
+              <td>The $249 monthly fee is a prepaid usage credit; usage above the fee is billed as overage.</td>
+              <td class="trap-cell">If usage stays under the fee you still pay $249, so a $17 workload costs nearly 15 times more on Pro than on PAYG.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Electric</span>
+                <span class="prod-name">Cloud Scale and Enterprise</span>
+              </th>
+              <td><span class="price-main">$1,999/month (Scale)</span><span class="price-sub">6-month commitment · $0.80 per 1M writes · $0.08/GB-month · Postgres Sync +$1.60 per 1M</span><span class="cta-cell"><a class="cta-sm" href="https://electric.ax/pricing" data-tool="electric" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Electric">Check pricing</a></span></td>
+              <td>Scale adds direct access to founders and 200 databases; Enterprise adds unlimited databases, custom SLAs and dedicated support by quote.</td>
+              <td>Scale: 200 databases, 50 users per workspace; Enterprise: unlimited.</td>
+              <td>Scale fee is prepaid usage credit with a 6-month commitment; Enterprise is a bespoke contract.</td>
+              <td class="trap-cell">Scale requires a 6-month commitment, and even Scale caps workspace users at 50 unless you move to Enterprise.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Electric</span>
+                <span class="prod-name">Open-source engine (self-hosted)</span>
+              </th>
+              <td><span class="price-main">$0 software</span><span class="price-sub">Apache 2.0 · your own servers and Postgres</span><span class="cta-cell"><a class="cta-sm" href="https://electric.ax/" data-tool="electric" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Electric">Check pricing</a></span></td>
+              <td>The sync engine is released under the Apache 2.0 license and can be self-hosted; you run the infrastructure.</td>
+              <td>No vendor limits; you manage scaling, backups and upgrades.</td>
+              <td>No vendor fee; infrastructure is billed by your cloud provider.</td>
+              <td class="trap-cell">The hosted Cloud limits (databases, workspace users) do not apply, but neither does the vendor’s support; operations are yours.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">PowerSync</span>
+                <span class="prod-name">Cloud Free</span>
+              </th>
+              <td><span class="price-main">$0/month</span><span class="price-sub">2 GB synced · 500 MB hosted · 50 peak concurrent clients</span><span class="cta-cell"><a class="cta-sm" href="https://powersync.com/pricing" data-tool="powersync" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — PowerSync">Check pricing</a></span></td>
+              <td>Isolated PowerSync Cloud service with 2 instances, 1 source database connection per instance, community support and basic alerting; Postgres, MongoDB, MySQL, SQL Server and Azure DocumentDB support.</td>
+              <td>2 GB data synced a month, 500 MB hosted, 50 peak concurrent clients, 2 instances.</td>
+              <td>No card required; no monthly fee.</td>
+              <td class="trap-cell">Free projects are deactivated after 1 week of inactivity, so a quiet prototype stops syncing until it is reactivated.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">PowerSync</span>
+                <span class="prod-name">Cloud Pro</span>
+              </th>
+              <td><span class="price-main">From $49/month</span><span class="price-sub">30 GB synced then $1/GB · 10 GB hosted then $1/GB · 1,000 clients then $30 per 1,000 · 2 instances then $25 each</span><span class="cta-cell"><a class="cta-sm" href="https://powersync.com/pricing" data-tool="powersync" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — PowerSync">Check pricing</a></span></td>
+              <td>No project deactivation, email support, webhook alerts, organization-based billing across all projects with live usage monitoring.</td>
+              <td>Data hosted capped at 100 GB by default; peak concurrent clients capped at 3,000 by default.</td>
+              <td>Usage-based overage on three meters (synced, hosted, peak clients) plus per-instance fees; no deactivation.</td>
+              <td class="trap-cell">Data synced is counted per download, so re-syncing devices or adding devices raises the bill. Above 1,000 peak clients, 1,000 more costs $30 a month.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">PowerSync</span>
+                <span class="prod-name">Cloud Team</span>
+              </th>
+              <td><span class="price-main">From $599/month</span><span class="price-sub">Same overage rates · 1,000 clients included, 10,000 maximum by default · hosted up to 500 GB by default</span><span class="cta-cell"><a class="cta-sm" href="https://powersync.com/pricing" data-tool="powersync" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — PowerSync">Check pricing</a></span></td>
+              <td>Team adds service version locking, priority email support with an SLA, uptime guarantee, custom roles and permissions, custom alerting, custom checkpoints, MongoDB pre-filtering, customer-provided bucket storage, AWS private endpoints, SOC 2 report and HIPAA availability.</td>
+              <td>Peak clients configurable to 50,000+ on request; data hosted maximum 500 GB by default.</td>
+              <td>Same per-GB and per-client overage rates as Pro on a $599 monthly floor.</td>
+              <td class="trap-cell">The $599 floor buys support and controls, not more usage: the included 1,000 clients and overage rates are the same as Pro.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">PowerSync</span>
+                <span class="prod-name">Open Edition and Enterprise self-hosted</span>
+              </th>
+              <td><span class="price-main">$0 (Open Edition)</span><span class="price-sub">Apache 2.0 service and SDKs · Enterprise self-hosted quoted</span><span class="cta-cell"><a class="cta-sm" href="https://powersync.com/legal/licensing-terms" data-tool="powersync" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — PowerSync">Check pricing</a></span></td>
+              <td>PowerSync Open Edition includes all core features and is free to self-host; the Enterprise self-hosted edition adds closed-source premium features and support by quote.</td>
+              <td>Open Edition does not include the Enterprise premium features; enterprise pricing and limits are quoted.</td>
+              <td>No vendor fee for Open Edition; infrastructure billed by your cloud provider; Enterprise is commercial.</td>
+              <td class="trap-cell">The service moved from the FSL to Apache 2.0 on 2026-11-03; older releases still carry the earlier FSL terms, and premium features stay closed-source.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Zero</span>
+                <span class="prod-name">Cloud Hobby</span>
+              </th>
+              <td><span class="price-main">$30/month</span><span class="price-sub">10 GB storage · 3 shared vCPU · additional storage $0.20/GB</span><span class="cta-cell"><a class="cta-sm" href="https://zero.rocicorp.dev/" data-tool="zero" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Zero">Check pricing</a></span></td>
+              <td>Managed zero-cache running in Rocicorp’s AWS, public Discord support and best-effort monitoring; the Zero client syncs query-driven data from a read-only Postgres replica.</td>
+              <td>10 GB storage included; 3 shared vCPU; no reserved CPU.</td>
+              <td>Flat monthly fee plus $0.20 per GB of extra storage; Cloud Zero is onboarding-gated.</td>
+              <td class="trap-cell">No uptime SLA, best-effort monitoring and only shared CPU. There is no free managed tier; the free option is self-hosting the Apache-2.0 software.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Zero</span>
+                <span class="prod-name">Cloud Professional</span>
+              </th>
+              <td><span class="price-main">$300/month</span><span class="price-sub">100 GB storage · 7 reserved vCPU · additional storage $0.20/GB · additional vCPU $50</span><span class="cta-cell"><a class="cta-sm" href="https://zero.rocicorp.dev/" data-tool="zero" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Zero">Check pricing</a></span></td>
+              <td>Professional adds a shared Slack channel, 24/7 monitoring with an SLA and 7 reserved vCPU.</td>
+              <td>100 GB storage included; 7 reserved vCPU.</td>
+              <td>Flat monthly fee plus storage and vCPU overages.</td>
+              <td class="trap-cell">Extra vCPU costs $50 each a month, so scaling beyond 7 vCPU can exceed the base fee quickly.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Zero</span>
+                <span class="prod-name">Cloud BYOC</span>
+              </th>
+              <td><span class="price-main">$1,000/month + AWS</span><span class="price-sub">Runs in your AWS account · 10 vCPU included · additional vCPU $20</span><span class="cta-cell"><a class="cta-sm" href="https://zero.rocicorp.dev/" data-tool="zero" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Zero">Check pricing</a></span></td>
+              <td>Zero runs in your own AWS account with limited Rocicorp privileges, a shared Slack channel and 24/7 monitoring with an SLA.</td>
+              <td>10 vCPU included; AWS infrastructure billed to your account.</td>
+              <td>$1,000 monthly fee plus your AWS bill plus $20 per extra vCPU.</td>
+              <td class="trap-cell">The AWS cost is on top of the $1,000 fee, and Rocicorp still needs limited privileges in your account.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Zero</span>
+                <span class="prod-name">Self-hosted (open source)</span>
+              </th>
+              <td><span class="price-main">$0 software</span><span class="price-sub">Apache 2.0 client and server · your own Postgres replica and compute</span><span class="cta-cell"><a class="cta-sm" href="https://zero.rocicorp.dev/docs/open-source" data-tool="zero" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Zero">Check pricing</a></span></td>
+              <td>The Zero client and server are Apache-2.0 licensed and can be used, modified, hosted and distributed freely; ZQL queries sync only the rows a user’s query needs.</td>
+              <td>No vendor limits; you run zero-cache and a Postgres replica.</td>
+              <td>No vendor fee; you pay your cloud provider and staff time.</td>
+              <td class="trap-cell">You must operate zero-cache, its Postgres replica and upgrades yourself; there is no managed backup or monitoring from Rocicorp without a paid plan.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">Replicache</span>
+                <span class="prod-name">Replicache (open source)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">Open-sourced, no longer charged, maintenance mode</span><span class="cta-cell"><a class="cta-sm" href="https://replicache.dev/" data-tool="replicache" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Replicache">Check pricing</a></span></td>
+              <td>Client-side sync framework for realtime collaborative web apps that works with most backend stacks; code is open source.</td>
+              <td>No new features will be added; existing users are encouraged to migrate to Zero.</td>
+              <td>No fee.</td>
+              <td class="trap-cell">Maintenance mode means no new features and no active development; Rocicorp’s focus is Zero.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">InstantDB</span>
+                <span class="prod-name">Instant Cloud (discontinued)</span>
+              </th>
+              <td><span class="price-main">Not available</span><span class="price-sub">New signups closed · cloud apps shut down 2027-08-31 · backups until 2028-08-31</span><span class="cta-cell"><a class="cta-sm" href="https://www.instantdb.com/essays/instant_team_joins_openai" data-tool="instantdb" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — InstantDB">Check pricing</a></span></td>
+              <td>Existing users can keep using Instant Cloud until shutdown and are told to self-host Instant, which is open source, or migrate.</td>
+              <td>New signups closed; existing accounts must migrate within 12 months.</td>
+              <td>Subscriptions started after 2026-07-31 are fully refunded; no new subscriptions are sold.</td>
+              <td class="trap-cell">Do not build on Instant Cloud: service ends on 2027-08-31 and backups end on 2028-08-31. Only the open-source self-hosted path remains.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Checked 2027-01-02 02:15 KST from official pricing pages, licensing terms and vendor announcements. Electric’s Postgres Sync add-on is shown separately where it applies. Taxes, cloud egress from your own infrastructure, staff time and self-hosted server costs are excluded. Replicache and InstantDB Cloud cannot be bought as hosted services at the checked date and are excluded from all totals.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> How is each service’s bill actually built, and where does it jump?</h2>
+      <p class="section-lead">Three metering philosophies: Electric charges writes and retention only, PowerSync charges data synced and peak clients, and Zero charges a flat monthly tier with storage and vCPU allowances.</p>
+
+      <div class="cards">
+        <article class="card" id="card-electric" aria-labelledby="card-card-electric-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Writes and retention only · reads free</span>
+          </div>
+          <h3 id="card-card-electric-title">Electric — pay for writes and retention, never for readers</h3>
+          <p class="card-price">$1/1M writes · $0.10/GB-month · Postgres Sync +$2/1M writes · Pro $249/month · Scale $1,999/month</p>
+          <dl class="specs">
+            <dt>PAYG</dt><dd>$0 monthly fee, $1 per million writes, $0.10 per GB-month retention; bills under $5 a month are waived; no credit card to start. When usage passes $10 (or $5 after a blocked month) Electric asks for a payment method.</dd>
+            <dt>Pro and Scale</dt><dd>Pro $249 a month acts as prepaid usage credit with $0.90 per million writes and $0.09 per GB-month (10% off), priority email support and 50 databases. Scale $1,999 a month with a 6-month commitment gives $0.80 and $0.08 (20% off), direct access to founders and 200 databases.</dd>
+            <dt>Postgres Sync</dt><dd>Adds $2 per million writes on PAYG ($1.80 on Pro, $1.60 on Scale), metered on the filtered shape log output, for an effective $3 per million writes on live Postgres changes. Initial sync and snapshots are billed at the base write rate only.</dd>
+            <dt>What counts as a write</dt><dd>A write is a message written to a durable stream up to 10 KB in size. Larger messages are chunked automatically: a 1 MB message counts as 100 write units.</dd>
+            <dt>What is free</dt><dd>Reads, egress, fan-out, concurrent users, connections and the number of services are unlimited at no extra cost; delivery uses CDN caching and request collapsing. Retention is measured in byte-seconds and TTL deletions reduce it.</dd>
+            <dt>Databases and licenses</dt><dd>Max databases: 10 on PAYG, 50 on Pro, 200 on Scale, unlimited on Enterprise. Max users per workspace is 50 on PAYG, Pro and Scale, unlimited on Enterprise. The engine is released under Apache 2.0.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Electric is the cheapest live option whenever reads vastly outnumber writes, which is the normal shape of a local-first app: 5 million writes with Postgres Sync and 20 GB retained cost $17 a month, while any number of readers is free. Check the Postgres Sync add-on ($3 per million live writes), the 10 KB write unit and the $5 waiver threshold, and do not buy Pro for a small workload because the credit is not refunded.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">electric.ax/pricing</span>
+                <a class="cta" href="https://electric.ax/pricing" data-tool="electric" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — ElectricSQL">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">pricing.md</span>
+                <a class="cta" href="https://electric.ax/pricing.md" data-tool="electric" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing.md">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-powersync" aria-labelledby="card-card-powersync-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Real hosted free tier · per-GB synced</span>
+          </div>
+          <h3 id="card-card-powersync-title">PowerSync — per-GB synced, hosted data and peak clients</h3>
+          <p class="card-price">Free: 2 GB synced / 500 MB hosted / 50 clients · Pro from $49 · Team from $599</p>
+          <dl class="specs">
+            <dt>Free</dt><dd>Isolated cloud service, 2 GB data synced a month, 500 MB hosted, 50 peak concurrent clients, 2 service instances, 1 source database connection per instance, community support and basic alerting. Free projects are deactivated after 1 week of inactivity.</dd>
+            <dt>Pro</dt><dd>From $49 a month: 30 GB synced included then $1/GB; 10 GB hosted included then $1/GB (100 GB maximum by default); 1,000 peak concurrent clients included then $30 per 1,000 (3,000 maximum by default); 2 instances included then $25 a month each.</dd>
+            <dt>Team</dt><dd>From $599 a month with the same overage rates: service version locking, priority email support with an SLA, uptime guarantee, custom roles and permissions, custom alerting, custom checkpoints, MongoDB pre-filtering, customer-provided bucket storage, AWS private endpoints, SOC 2 and HIPAA availability.</dd>
+            <dt>Billing shape</dt><dd>Organization-based billing: usage is summed across all projects in a single monthly invoice, with live usage monitoring on every plan and plans enabled for all projects in the organization.</dd>
+            <dt>Backends and clients</dt><dd>Postgres, MongoDB, MySQL, SQL Server and Azure DocumentDB (alpha); partial sync with Sync Streams; all client SDKs Apache 2.0.</dd>
+            <dt>Self-hosting</dt><dd>PowerSync Open Edition is free and the PowerSync Service is Apache 2.0 since 2026-11-03 (earlier releases were FSL); the Enterprise self-hosted edition with support is quoted.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> PowerSync is the most complete managed package: a genuine free cloud tier, clear per-GB and per-client overage rates, and a $49 entry point. The traps are that free projects pause after a week of inactivity, data synced is counted per download so re-syncs and extra devices add cost, and client or instance overages are billed at $30 per 1,000 clients and $25 per instance.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">powersync.com/pricing</span>
+                <a class="cta" href="https://powersync.com/pricing" data-tool="powersync" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — PowerSync">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">licensing and terms</span>
+                <a class="cta" href="https://powersync.com/legal/licensing-terms" data-tool="powersync" data-placement="card" rel="noopener" target="_blank" aria-label="Check licensing and terms">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-zero" aria-labelledby="card-card-zero-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Apache-2.0 core · managed Hobby $30</span>
+          </div>
+          <h3 id="card-card-zero-title">Zero — open-source sync with flat managed tiers</h3>
+          <p class="card-price">Self-host $0 · Hobby $30/month · Professional $300/month · BYOC $1,000/month + AWS</p>
+          <dl class="specs">
+            <dt>Architecture</dt><dd>zero-cache runs in the cloud and keeps a read-only replica of your Postgres database; zero-client keeps a client-side store of recently used rows; ZQL is a streaming query engine that syncs only the rows a user’s query needs. Server authority stays in your code.</dd>
+            <dt>Hobby</dt><dd>$30 a month in Rocicorp’s AWS: 10 GB storage, 3 shared vCPU, support via public Discord, best-effort monitoring, additional storage $0.20/GB.</dd>
+            <dt>Professional</dt><dd>$300 a month: 100 GB storage, 7 reserved vCPU, shared Slack channel, 24/7 monitoring with an SLA, additional storage $0.20/GB, additional vCPU $50.</dd>
+            <dt>BYOC</dt><dd>$1,000 a month plus your AWS bill: runs in your AWS account with limited Rocicorp privileges, includes 10 vCPU, additional vCPU $20, shared Slack channel and 24/7 monitoring with an SLA.</dd>
+            <dt>Onboarding</dt><dd>The pricing section says “Now Onboarding”: Cloud Zero requires answering a few questions about your project before you are running; there is no instant self-serve signup.</dd>
+            <dt>Open source and Replicache</dt><dd>The Zero client and server are Apache-2.0 and fully self-hostable. Replicache, Rocicorp’s earlier framework, is open source, no longer charged for and in maintenance mode; existing users are directed to migrate to Zero.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Zero is the cheapest path only if you self-host: the software is free Apache 2.0 and you pay for your own Postgres replica and compute. Managed Cloud Zero is simple to budget ($30 or $300 a month with clear storage and vCPU allowances) but is onboarding-gated, Hobby has no uptime SLA, and the BYOC tier starts at $1,000 plus AWS. Budget the operational work of running zero-cache if you self-host.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">zero.rocicorp.dev</span>
+                <a class="cta" href="https://zero.rocicorp.dev/" data-tool="zero" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Zero (Rocicorp)">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">Zero open-source licence</span>
+                <a class="cta" href="https://zero.rocicorp.dev/docs/open-source" data-tool="zero" data-placement="card" rel="noopener" target="_blank" aria-label="Check Zero open-source licence">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What does not appear on the official pages and cannot be compared?</h2>
+      <p class="section-lead">Some costs depend on your own infrastructure, one major service is closing, and several premium features are quote-only.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>InstantDB Cloud pricing</strong> — InstantDB does not sell a new cloud subscription: new signups are closed, existing users must migrate within 12 months, and cloud apps shut down 2027-08-31. Its open-source self-hosted option has no vendor price list.</li>
+              <li><strong>Replicache pricing</strong> — Replicache is open-sourced and no longer charged for, so there is no price to compare; it also receives no new features.</li>
+              <li><strong>Self-hosted infrastructure costs</strong> — Servers, Postgres replicas, object storage, backups and staff time for Zero self-hosted or PowerSync Open Edition are not published by any vendor and depend on your cloud.</li>
+              <li><strong>PowerSync Enterprise self-hosted edition</strong> — Enterprise self-hosted is quoted; the pricing page lists premium features but no price.</li>
+              <li><strong>Electric Enterprise</strong> — Enterprise is a bespoke contract with unlimited databases and custom SLAs; no list price is published.</li>
+              <li><strong>Zero onboarding status and eligibility</strong> — Cloud Zero says “Now Onboarding” and asks project questions; there is no published queue time, eligibility rule or self-serve signup.</li>
+              <li><strong>Zero Professional and BYOC vCPU sizing</strong> — The page does not publish how many vCPU a given workload or data volume needs, so the extra vCPU charges cannot be modelled from the page alone.</li>
+              <li><strong>Electric workspace user limit meaning</strong> — Electric lists “Max users / workspace: 50” on PAYG, Pro and Scale without explaining which workspace users are counted, so team seats cannot be priced reliably.</li>
+          </ul>
+          <p>Where a vendor publishes no rate or limit, this guide marks it as not disclosed instead of estimating a number from another vendor’s price.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> Which prices, volumes and assumptions were actually verified for this comparison?</h2>
+      <p class="section-lead">Every rate below was read directly from the vendor’s official pricing page, licensing page or announcement on 2027-01-02 02:15 KST.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">Every rate below was read directly from the vendor’s official pricing page, licensing page or announcement on 2027-01-02 02:15 KST.</p>
+        <ul class="tldr-points">
+          <li>Prices are list rates before tax; the “Checked 2027-01-02 02:15 KST” timestamp applies to every figure in this guide.</li>
+          <li>Main scenario: 5 million writes a month of 2 KB messages to a live Postgres database, 20 GB retained, 100 GB delivered to 1,000 peak concurrent clients, two service instances and one source database.</li>
+          <li>Electric totals use PAYG rates plus the $2 per million Postgres Sync add-on (effective $3 per million live writes) and $0.10 per GB-month of retention. The Pro and Scale totals are the monthly fees as prepaid credit, since usage stays below the credit.</li>
+          <li>PowerSync totals use Pro rates: $49 base, 30 GB synced included, 10 GB hosted included, 1,000 peak clients and two instances included; overages are $1 per GB synced, $1 per GB hosted, $30 per 1,000 clients and $25 per instance.</li>
+          <li>Zero totals use Hobby and Professional list prices; Hobby includes 10 GB storage and Professional 100 GB, with extra storage at $0.20 per GB. Self-hosted Zero and PowerSync Open Edition are $0 software fees and excluded from dollar totals.</li>
+          <li>Three-year totals multiply the monthly figure by 36 and exclude taxes, cloud infrastructure, support contracts, negotiated discounts, growth in users or data, and Replicache or InstantDB because neither can be bought as a hosted service.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before choosing a local-first sync service on price?</h2>
+      <p class="section-lead">Run these six checks against your own app before comparing headline rates.</p>
+      <ol class="steps">
+          <li>Count writes, not reads. Electric charges $1 per million writes and $3 with Postgres Sync while reads are free; PowerSync charges nothing for writes but $1 per GB downloaded to devices. The two bills can differ by an order of magnitude for the same app.</li>
+          <li>Measure message size: Electric counts a write as a message up to 10 KB, so records larger than 10 KB are split into multiple write units (1 MB = 100 writes).</li>
+          <li>Check peak concurrent clients: PowerSync includes 1,000 on Pro and charges $30 per additional 1,000 (3,000 maximum by default); Electric and Zero do not charge per reader.</li>
+          <li>Decide whether you can self-host: Zero and PowerSync Open Edition are Apache 2.0 and free in licence fees, but you operate zero-cache or the PowerSync Service, Postgres and backups yourself.</li>
+          <li>Read the free-tier behaviour: PowerSync Free deactivates projects after 1 week of inactivity; Electric waives bills under $5 but asks for a card past $10; Zero has no free managed tier.</li>
+          <li>Check vendor status before committing: InstantDB Cloud shuts down on 2027-08-31 and Replicache is in maintenance mode; Cloud Zero is onboarding-gated and Hobby has no uptime SLA.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What happened to InstantDB?</span></h3>
+          <p>Instant announced that its team is joining OpenAI. New signups are closed, existing users should migrate off Instant Cloud within 12 months, subscriptions started after 2026-07-31 are fully refunded, all cloud apps shut down on 2027-08-31, and backups stay available until 2028-08-31. Instant is open source and has a self-hosting guide.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is Replicache still charged for?</span></h3>
+          <p>No. Replicache is now in maintenance mode: the code has been open-sourced, Rocicorp no longer charges for its use, and no new features will be added. Rocicorp says it has shifted focus to Zero and encourages existing users to migrate.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Electric Cloud cost?</span></h3>
+          <p>Electric Cloud PAYG has a $0 monthly fee, $1 per million writes and $0.10 per GB-month of retention, with reads, egress and fan-out free and bills under $5 a month waived. Postgres Sync adds $2 per million writes on PAYG, so live Postgres changes cost $3 per million writes. Pro is $249 a month as prepaid credit and Scale is $1,999 a month.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does PowerSync Cloud cost?</span></h3>
+          <p>PowerSync Cloud Free includes 2 GB synced, 500 MB hosted and 50 peak concurrent clients. Pro starts at $49 a month with 30 GB synced, 10 GB hosted and 1,000 peak clients included, then $1 per GB synced, $1 per GB hosted, $30 per 1,000 clients and $25 per instance. Team starts at $599 a month.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Zero cost?</span></h3>
+          <p>Zero is open source under Apache 2.0 and free to self-host. Managed Cloud Zero costs $30 a month for Hobby (10 GB storage, 3 shared vCPU), $300 a month for Professional (100 GB storage, 7 reserved vCPU, 24/7 monitoring with an SLA) and $1,000 a month plus AWS for BYOC (10 vCPU included), with extra storage at $0.20/GB and extra vCPU at $50 on Professional or $20 on BYOC.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest for 5 million writes and 100 GB synced a month?</span></h3>
+          <p>Electric Cloud PAYG at $17 a month ($612 over three years: $5 writes, $10 Postgres Sync, $2 retention), followed by Zero Cloud Hobby at $32 a month ($1,152) and PowerSync Cloud Pro at $129 a month ($4,644). Self-hosted Zero or PowerSync Open Edition costs $0 in licence fees plus your own infrastructure.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does Electric charge for reads or users?</span></h3>
+          <p>No. Electric says egress, fan-out, concurrent users, connections and the number of services are unlimited at no additional cost, and reads are free; its costs scale with data written using CDN caching and request collapsing.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What counts as a write on Electric?</span></h3>
+          <p>A write is a message written to a durable stream up to 10 KB in size. Messages larger than 10 KB are automatically chunked into multiple write units, so a 1 MB message counts as 100 write units.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is PowerSync’s free tier really free?</span></h3>
+          <p>Yes, PowerSync Cloud Free is a working isolated cloud service with 2 GB synced a month, 500 MB hosted, 50 peak concurrent clients, two instances and community support. However, free projects are deactivated after 1 week of inactivity.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Can I self-host PowerSync and Zero?</span></h3>
+          <p>Yes. Zero’s client and server are Apache 2.0 and fully self-hostable. PowerSync’s Open Edition is free and the PowerSync Service has been Apache 2.0 since 2026-11-03 (earlier releases used the FSL); the Enterprise self-hosted edition with premium features and support is quoted.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official vendor pages, licensing terms and announcements read on 2027-01-02 02:15 KST.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Electric — Cloud Pricing</span></h3>
+          <p>https://electric.ax/pricing — PAYG $1 per 1M writes and $0.10/GB-month, under $5 waived; Pro $249 prepaid credit at $0.90 and $0.09; Scale $1,999 with 6-month commitment at $0.80 and $0.08; database and workspace user limits; Postgres Sync add-on; write unit definition; FAQ.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Electric — pricing.md</span></h3>
+          <p>https://electric.ax/pricing.md — markdown version of the pricing page with the same plan and FAQ figures and the Apache 2.0 licence note.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>PowerSync — Pricing</span></h3>
+          <p>https://powersync.com/pricing — Free, Pro from $49, Team from $599, Enterprise; included and overage rates for data synced, data hosted, peak concurrent clients, instances; deactivation rule; org-based billing.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>PowerSync — Licensing and Terms</span></h3>
+          <p>https://powersync.com/legal/licensing-terms — PowerSync Open Edition free under Apache 2.0; Enterprise Self-Hosted Edition commercial licence and quote; historic FSL releases.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Zero — Pricing</span></h3>
+          <p>https://zero.rocicorp.dev/ — open source and fully self-hostable; Hobby $30, Professional $300, BYOC $1,000 plus AWS; storage and vCPU allowances; “Now Onboarding”.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Zero — Open Source Software</span></h3>
+          <p>https://zero.rocicorp.dev/docs/open-source — Zero client and server are Apache-2.0 licensed and freely usable, modifiable, hostable and distributable.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>Replicache</span></h3>
+          <p>https://replicache.dev/ — maintenance mode, code open-sourced, no longer charged for, no new features, users directed to Zero.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">8.</span><span>Instant — The Instant team joins OpenAI</span></h3>
+          <p>https://www.instantdb.com/essays/instant_team_joins_openai — new signups closed, migration within 12 months, refunds for subscriptions started after 2026-07-31, cloud shutdown 2027-08-31, backups until 2028-08-31.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices are list prices before tax, checked 2027-01-02 02:15 KST, and may change. No affiliate or sponsored links on this page: every link goes to the vendor’s official site and we earn no commission. InstantDB Cloud and Replicache are shown for status only and are excluded from totals. Three-year totals multiply published monthly figures by 36 and exclude taxes, cloud infrastructure, support contracts and growth in usage. This is a price comparison, not legal advice.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

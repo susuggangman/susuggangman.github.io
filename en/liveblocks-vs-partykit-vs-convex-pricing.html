@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liveblocks vs PartyKit vs Convex 2027: Free Connection Limits, Realtime Minute Overage and the PartyKit Shutdown</title>
+  <meta name="description" content="Checked 2027-01-01 23:20 KST in USD before tax. Liveblocks Free gives 500 active rooms, 10 connections per room, 3,000 collaboration minutes (then $0.002/min), 3M storage updates (then $1 per million) and 1 GB stored (then $0.15/GB); Pro is $25/mo billed annually, Team $500/mo. PartyKit’s hosted platform shut down on 23 October 2026, so the live route is open-source PartyServer on Cloudflare Durable Objects: Workers Paid $5/mo, 1M requests included then $0.15/million, 400,000 GB-s duration included then $12.50/million, 25B rows read and 50M rows written included, 5 GB-month storage then $0.20/GB-month. Convex Free and Starter include 1M function calls, 20 GB-hours action compute, 0.5 GB database storage and 1 GB egress; Professional is $25 per developer/month and Business has a $2,500 monthly minimum. For a 20,000-minute, 3M-request workload our 3-year totals are Cloudflare $190.80, Convex Starter $403.13 and Liveblocks Pro $2,649.60.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/liveblocks-vs-partykit-vs-convex-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/liveblocks-vs-partykit-vs-convex-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/liveblocks-vs-partykit-vs-convex-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/liveblocks-vs-partykit-vs-convex-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/liveblocks-vs-partykit-vs-convex-pricing.html">
+  <meta property="og:title" content="Liveblocks vs PartyKit vs Convex 2027: Free Connection Limits, Realtime Minute Overage and the PartyKit Shutdown">
+  <meta property="og:description" content="Liveblocks Free 500 rooms · Pro $25/mo, 3,000 min then $0.002/min · PartyKit hosted shut down Oct 2026 → Cloudflare DO $5/mo + $0.15/M requests + $12.50/M GB-s · Convex Free 1M calls, Pro $25/dev, Business $2,500 min">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/liveblocks-vs-partykit-vs-convex-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Liveblocks vs PartyKit and Cloudflare Durable Objects vs Convex realtime pricing, checked 2027-01-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Liveblocks vs PartyKit vs Convex 2027: Free Connection Limits, Realtime Minute Overage and the PartyKit Shutdown">
+  <meta name="twitter:description" content="Liveblocks Free 500 rooms · Pro $25/mo, 3,000 min then $0.002/min · PartyKit hosted shut down Oct 2026 → Cloudflare DO $5/mo + $0.15/M requests + $12.50/M GB-s · Convex Free 1M calls, Pro $25/dev, Business $2,500 min">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/liveblocks-vs-partykit-vs-convex-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Liveblocks vs PartyKit vs Convex 2027: Free Connection Limits, Realtime Minute Overage and the PartyKit Shutdown",
+  "url": "https://a2alabs.dev/en/liveblocks-vs-partykit-vs-convex-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2027-01-01 23:20 KST in USD before tax. Liveblocks Free gives 500 active rooms, 10 connections per room, 3,000 collaboration minutes (then $0.002/min), 3M storage updates (then $1 per million) and 1 GB stored (then $0.15/GB); Pro is $25/mo billed annually, Team $500/mo. PartyKit’s hosted platform shut down on 23 October 2026, so the live route is open-source PartyServer on Cloudflare Durable Objects: Workers Paid $5/mo, 1M requests included then $0.15/million, 400,000 GB-s duration included then $12.50/million, 25B rows read and 50M rows written included, 5 GB-month storage then $0.20/GB-month. Convex Free and Starter include 1M function calls, 20 GB-hours action compute, 0.5 GB database storage and 1 GB egress; Professional is $25 per developer/month and Business has a $2,500 monthly minimum. For a 20,000-minute, 3M-request workload our 3-year totals are Cloudflare $190.80, Convex Starter $403.13 and Liveblocks Pro $2,649.60.",
+  "numberOfItems": 14,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Liveblocks Free — $0 no credit card",
+      "description": "Sync, presence, cursors, comments, notifications, AI Copilots, pre-built components; 3,000 collaboration minutes, 3M updates, 1 GB stored, 50,000 webhook events, 200 comments, 200 notifications",
+      "url": "https://liveblocks.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Liveblocks Pro — $25/mo billed annually (Save 17%)",
+      "description": "$30 monthly credits, remove Liveblocks branding, AI Copilots re-index interval, email support; 1,000 active rooms, 3,000 minutes, 3M updates, 1 GB stored, 1M webhook events, 30-day history",
+      "url": "https://liveblocks.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Liveblocks Team — $500/mo billed annually (Save 17%)",
+      "description": "$600 monthly credits, 100,000 active rooms, 50 connections per room, 2M webhook events, 30-second webhook frequency, 90-day version history, 50 MB per room, SOC 2 report (annual billing), SAML SSO",
+      "url": "https://liveblocks.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Liveblocks Overage meters — $0.002/min · $1/M updates · $0.15/GB comments $0.01 · notifications $0.005",
+      "description": "Realtime minutes, storage updates, stored data, files ($0.15/GB after 512 MB), comments created and custom notifications",
+      "url": "https://liveblocks.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Cloudflare Workers Free — Durable Objects — $0 SQLite storage backend only",
+      "description": "Durable Objects on Workers Free; 100,000 requests per day, 13,000 GB-s duration per day, 5M rows read per day, 100,000 rows written per day, 5 GB stored",
+      "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Cloudflare Workers Paid plan — $5/mo starting at",
+      "description": "10M Worker requests a month included (+$0.30/million), 30M CPU-ms included (+$0.02/million), KV, D1, R2 and Durable Objects access",
+      "url": "https://www.cloudflare.com/plans/developer-platform/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Cloudflare Durable Objects — requests — $0.15/million 1M included per month (Paid)",
+      "description": "HTTP requests, RPC sessions, WebSocket messages and alarm invocations",
+      "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Cloudflare Durable Objects — duration — $12.50/million GB-s 400,000 GB-s included per month (Paid)",
+      "description": "Wall-clock time while an object is active or idle in memory and unable to hibernate",
+      "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Cloudflare Durable Objects — SQLite reads and writes — $0.001/M reads · $1/M writes 25B rows read and 50M rows written included (Paid)",
+      "description": "SQLite storage backend: rows read, rows written, alarms and deletes",
+      "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Cloudflare Durable Objects — SQLite stored data — $0.20/GB-month 5 GB-month included (Paid); Free 5 GB total",
+      "description": "Data stored in Durable Objects",
+      "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Convex Free & Starter — $0/mo Starter is pay as you go beyond Free",
+      "description": "Reactive database, file storage, text and vector search, webhooks, crons, auth, Node.js actions, preview deployments; 1M function calls, 20 GB-hours actions, 0.5 GB DB, 1 GB files, 0.5 GB search, 1 GB DB I/O, 3,000 query-GBs, 1 GB egress",
+      "url": "https://www.convex.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Convex Professional — $25 per developer/mo 1–20 developers",
+      "description": "25M function calls, 250 GB-hours actions, 50 GB DB, 100 GB files, 1 GB search, 50 GB DB I/O, 50,000 query-GBs, 50 GB egress; log streaming, exception reporting, HIPAA/SOC 2 reports, daily backups, custom domains, email support",
+      "url": "https://www.convex.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Convex Business & Enterprise — $2,500/mo minimum 50+ developers",
+      "description": "All Professional features plus SAML SSO, service availability commitments, high-scale dedicated deployments, custom MSA, volume pricing, audit log, BYOC soon",
+      "url": "https://www.convex.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Convex Regional multiplier — 1.3× EU West, Canada; US East 1.0×",
+      "description": "Same included amounts, higher rates: EU West function calls $2.86/M, action compute $0.429/GB-hour, DB storage $0.286/GB, egress $0.1716/GB",
+      "url": "https://www.convex.dev/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/liveblocks-vs-partykit-vs-convex-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I still use PartyKit hosting in 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. PartyKit’s home page and docs state that the hosted PartyKit platform is shutting down: deploys stopped on 16 October 2026 and the platform shuts down on 23 October 2026. PartyKit is open source, and the docs point to PartyServer deployed to your own Cloudflare account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does PartyKit cost now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no PartyKit hosted price anymore. Running the PartyKit open-source route on Cloudflare means Workers Paid at $5 a month plus Durable Objects usage: 1M requests included then $0.15/million, 400,000 GB-s duration then $12.50/million, 25B rows read and 50M rows written included, and 5 GB-month storage then $0.20/GB-month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the Liveblocks free plan limits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Free includes 500 monthly active rooms, 10 simultaneous connections per room, 3,000 realtime collaboration minutes, 3M storage updates, 1 GB stored, 50,000 webhook events, 200 comments, 200 custom notifications, 3 dashboard seats and 24-hour version history."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Liveblocks cost after the free allowance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On paid plans, realtime collaboration minutes are $0.002 each after the included 3,000, storage updates $1 per million after 3M, stored data $0.15 per GB after 1 GB, comments $0.01 each after 200 and custom notifications $0.005 each after 200. Pro is $25 a month billed annually and Team is $500 a month billed annually."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Liveblocks Pro limited to 10 connections per room?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Liveblocks sets simultaneous connections per room at 10 on Free and Pro, 50 on Team and 100 on Enterprise. An app where more than 10 users share a room at once needs Team ($500/mo billed annually)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Cloudflare Durable Objects billing work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Workers Paid ($5/mo), Durable Objects include 1M requests, 400,000 GB-s duration, 25B rows read, 50M rows written and 5 GB-month storage. Beyond that: $0.15/million requests, $12.50/million GB-s, $0.001/million rows read, $1.00/million rows written and $0.20/GB-month. Duration is billed for 128 MB allocated per object while it is active or cannot hibernate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when Cloudflare’s free Durable Objects limits are exceeded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Workers Free, Durable Objects use the SQLite backend only and are limited to 100,000 requests/day, 13,000 GB-s/day, 5M rows read/day, 100,000 rows written/day and 5 GB stored. Exceeding rows read or written can stop SQLite-backed objects from starting until the daily limits reset at 00:00 UTC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Convex cost for a small app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Convex Free and Starter include 1M function calls, 20 GB-hours action compute, 0.5 GB database storage, 1 GB database I/O, 1 GB file storage, 0.5 GB search storage and 1 GB egress at $0 a month. Beyond that Starter charges $2.20/million calls, $0.33/GB-hour actions, $0.22/GB database storage and $0.132/GB egress. Professional is $25 per developer a month and Business has a $2,500 monthly minimum."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheapest for 20,000 collaboration minutes and 3M requests a month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cloudflare Durable Objects at $5.30 a month ($190.80 over 3 years), then Convex Starter at about $11.20 a month ($403.13), then Liveblocks Pro at $73.60 a month ($2,649.60). Liveblocks includes far more ready-made collaboration features."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Convex prices change by region?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. US East is 1.0× pricing; EU West and Canada are 1.3× (function calls $2.86/million instead of $2.20, database storage $0.286/GB instead of $0.22, egress $0.1716/GB instead of $0.132)."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Liveblocks vs PartyKit vs Convex Pricing Compared",
+      "item": "https://a2alabs.dev/en/liveblocks-vs-partykit-vs-convex-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Liveblocks vs PartyKit vs Convex 2027: Free Connection Limits, Realtime Minute Overage and the PartyKit Shutdown",
+  "description": "Checked 2027-01-01 23:20 KST in USD before tax. Liveblocks Free gives 500 active rooms, 10 connections per room, 3,000 collaboration minutes (then $0.002/min), 3M storage updates (then $1 per million) and 1 GB stored (then $0.15/GB); Pro is $25/mo billed annually, Team $500/mo. PartyKit’s hosted platform shut down on 23 October 2026, so the live route is open-source PartyServer on Cloudflare Durable Objects: Workers Paid $5/mo, 1M requests included then $0.15/million, 400,000 GB-s duration included then $12.50/million, 25B rows read and 50M rows written included, 5 GB-month storage then $0.20/GB-month. Convex Free and Starter include 1M function calls, 20 GB-hours action compute, 0.5 GB database storage and 1 GB egress; Professional is $25 per developer/month and Business has a $2,500 monthly minimum. For a 20,000-minute, 3M-request workload our 3-year totals are Cloudflare $190.80, Convex Starter $403.13 and Liveblocks Pro $2,649.60.",
+  "url": "https://a2alabs.dev/en/liveblocks-vs-partykit-vs-convex-pricing.html",
+  "image": "https://a2alabs.dev/en/og/liveblocks-vs-partykit-vs-convex-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-01 23:20 KST · USD</li>
+      <li>Realtime and state backends · connections, messages, compute, storage</li>
+      <li>Liveblocks · PartyKit / Cloudflare Durable Objects · Convex</li>
+    </ul>
+    <h1>
+      Liveblocks vs PartyKit vs Convex 2027: Free Connection Limits, Realtime Minute Overage and the PartyKit Shutdown
+      <span class="h1-sub">Which realtime backend stays affordable when concurrent connections, messages and stored data grow past the free allowance?</span>
+    </h1>
+    <div class="lede">
+      <p>Realtime backends bill on very different units — collaboration minutes, storage updates, requests, wall-clock duration, function calls and rows — so the free plan that looks biggest is rarely the cheapest once a room fills up. We read the official pricing pages and billing documentation of <strong>Liveblocks</strong>, <strong>PartyKit / Cloudflare Durable Objects</strong> and <strong>Convex</strong> on 2027-01-01 23:20 KST.</p>
+      <p>One change decides the middle column: <strong>PartyKit’s hosted platform is shutting down</strong> — deploys stopped on 16 October 2026 and the platform shuts down on 23 October 2026. PartyKit remains open source and its own docs point to <strong>PartyServer on your own Cloudflare account</strong>, so we price that live route with Cloudflare’s Workers Paid plan and Durable Objects rates. On our scenario — 20,000 collaboration minutes, 3M requests and 5 GB stored — <strong>Cloudflare is $5.30 a month</strong> ($190.80 over 3 years), <strong>Convex Starter is about $11.20 a month</strong> ($403.13) and <strong>Liveblocks Pro is $73.60 a month</strong> ($2,649.60) because minutes, updates, storage and comments are each metered separately.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-01T23:20+09:00">2027-01-01 23:20 KST</time> (14:20 UTC)</li>
+      <li><strong>Basis</strong>1 realtime app · 20,000 collaboration minutes, 3M requests, 5 GB stored · USD before tax</li>
+      <li><strong>Currency</strong>USD before tax</li>
+      <li><strong>Plans</strong>Liveblocks Free/Pro/Team · Cloudflare Workers Free/Paid + Durable Objects · Convex Free & Starter/Professional/Business</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-01 23:20 KST · USD · Realtime and state backends · connections, messages, compute, storage · official pages · Prices may change</p>
+        <p>No affiliate or sponsored links on this page. Every link goes directly to the provider’s official pricing page or documentation and we earn no commission. We did not deploy a realtime server or run a load test on any of the three; every limit and rate is what the official pages showed at 2027-01-01 23:20 KST in USD before tax. The 3-year totals are our own arithmetic for one stated scenario. Because PartyKit’s hosted platform shut down, its column prices the migration path its own documentation recommends (PartyServer on Cloudflare) rather than stale PartyKit plan prices.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which realtime backend is cheapest after connections, messages, compute and storage are counted? — Quick Answer</h2>
+      <p class="section-lead">At 20,000 collaboration minutes, 3M requests and 5 GB stored a month, <strong>Cloudflare Workers Paid plus Durable Objects is $5.30 a month</strong> ($190.80 over 3 years) — the $5 Workers Paid plan plus $0.30 for requests above the 1M included; duration, rows and 5 GB storage fit inside the included amounts. <strong>Convex Starter is about $11.20 a month</strong> ($403.13) with 1M free function calls and pay-as-you-go overage. <strong>Liveblocks Pro is $73.60 a month</strong> ($2,649.60) because 17,000 extra collaboration minutes are $34, plus comments, notifications, updates and storage. Liveblocks has the most generous ready-made features (presence, cursors, comments, threads) and the only free tier capped by rooms (500), not time.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · LIVEBLOCKS VS PARTYKIT VS CONVEX · CHECKED 2027-01-01 23:20 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by room size, feature set and message volume (USD, checked 2027-01-01 23:20 KST)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Lowest bill for a small collaborative app (20,000 minutes, 3M requests)</th>
+                <td><strong>Cloudflare Durable Objects (PartyKit route)</strong></td>
+                <td><span class="price-main">$5.30/mo</span><br><span class="price-sub">Workers Paid $5/mo + $0.30 requests</span></td>
+                <td>Durable Objects with SQLite storage on Workers Paid: 1M requests, 400,000 GB-s duration, 25B rows read, 50M rows written and 5 GB-month storage included; 10M Worker requests and 30M CPU-ms included</td>
+                <td class="qa-trap">PartyKit hosting is gone; you operate the server on your own Cloudflare account, and an object that cannot hibernate runs up duration charges.</td>
+              </tr>
+              <tr>
+                <th scope="row">Built-in cursors, presence and comments with little code</th>
+                <td><strong>Liveblocks</strong></td>
+                <td><span class="price-main">Free $0 · Pro $25/mo annual</span><br><span class="price-sub">Team $500/mo annual · Enterprise custom</span></td>
+                <td>Realtime sync (Liveblocks Storage or Yjs), presence, cursors, comments, threads, notifications, AI Copilots, pre-built React components; Free includes 500 active rooms, 10 connections per room, 3,000 minutes, 3M updates, 1 GB stored</td>
+                <td class="qa-trap">Minutes, storage updates, stored data, comments and notifications are five separate meters, each with its own overage rate.</td>
+              </tr>
+              <tr>
+                <th scope="row">Reactive database with functions, scheduled jobs and auth for an app backend</th>
+                <td><strong>Convex Starter</strong></td>
+                <td><span class="price-main">$0/mo + overage</span><br><span class="price-sub">Professional $25 per developer/month</span></td>
+                <td>Reactive database, file storage, text and vector search, webhooks, cron jobs, auth, Node.js actions, preview deployments; Starter includes 1M function calls, 20 GB-hours action compute, 0.5 GB DB storage, 1 GB DB I/O, 1 GB egress</td>
+                <td class="qa-trap">The Free plan has hard caps; overages only work after you move to the pay-as-you-go Starter plan. EU West and Canada multiply rates by 1.3.</td>
+              </tr>
+              <tr>
+                <th scope="row">More than 10 people in one room at once</th>
+                <td><strong>Liveblocks Team or Cloudflare</strong></td>
+                <td><span class="price-main">$500/mo annual or $5/mo</span><br><span class="price-sub">Liveblocks limits 10 connections per room on Free and Pro</span></td>
+                <td>Liveblocks Team raises simultaneous connections per room to 50 (Enterprise 100), active rooms to 100,000 and includes $600 monthly credits; Cloudflare Durable Objects have no per-room connection cap, only request and duration meters</td>
+                <td class="qa-trap">Liveblocks’ 10-connection cap on Free and Pro is easy to miss until users start sharing a room.</td>
+              </tr>
+              <tr>
+                <th scope="row">Only a prototype that must stay $0 forever</th>
+                <td><strong>Liveblocks Free or Cloudflare Workers Free</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">no card required</span></td>
+                <td>Liveblocks Free: 500 active rooms, 10 connections per room, 3,000 minutes, 3M updates, 1 GB stored, 24h version history, 3 seats. Cloudflare Free: Durable Objects with SQLite backend, 100,000 requests/day, 13,000 GB-s/day, 5M rows read/day, 100,000 rows written/day, 5 GB stored</td>
+                <td class="qa-trap">Cloudflare’s free limits reset daily and fail hard when exceeded; Liveblocks Free has no overtime billing, it simply stops at the cap.</td>
+              </tr>
+              <tr>
+                <th scope="row">App that stores lots of rows and messages in a room</th>
+                <td><strong>Cloudflare Durable Objects</strong></td>
+                <td><span class="price-main">$0.15/million requests · $1/million rows written</span><br><span class="price-sub">$0.20/GB-month storage after 5 GB</span></td>
+                <td>SQLite-backed Durable Objects: 1M requests/month included, 25B rows read and 50M rows written included, 5 GB-month storage included; WebSocket incoming messages billed at 20:1</td>
+                <td class="qa-trap">Deletes count as rows written, and each alarm is a row written; data keeps billing storage until deleted.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Scenario for every total: 1,000 monthly active users, up to 10 concurrent connections per room, 20,000 realtime collaboration minutes a month, 3M requests or messages a month, 3M data updates (or equivalent), 5 GB stored, 1,000 comments and 1,000 notifications a month, one developer, US region, before tax. Liveblocks Pro: $25 (annual billing) + $34 minutes + $2 updates + $0.60 storage + $8 comments + $4 notifications = $73.60/mo; 3 years $2,649.60 (the $30 monthly credits shown on the Pro card are not deducted because the page does not explain how they apply to these included units). Cloudflare: $5 Workers Paid + $0.30 requests = $5.30/mo; 3 years $190.80. Convex Starter: $4.40 function calls + $3.30 action compute + $0.99 DB storage + $1.98 DB I/O + $0.528 egress = $11.198/mo; 3 years $403.13. Convex Free has hard caps; Professional at $25 per developer would cost $900 over 3 years with this usage inside its included amounts.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">Cloudflare Durable Objects on the $5 Workers Paid plan is cheapest at $5.30/mo ($190.80 over 3 years), Convex Starter is $11.20/mo ($403.13) and Liveblocks Pro is $73.60/mo ($2,649.60). Liveblocks costs more because minutes, updates, storage, comments and notifications are metered separately.</p>
+        <ul class="tldr-points">
+          <li><strong>PartyKit hosted is shut down:</strong> deploys stopped on 16 October 2026 and the platform shuts down on 23 October 2026; PartyKit is open source and its docs say to migrate to PartyServer and deploy to your own Cloudflare account.</li>
+          <li><strong>Cloudflare Durable Objects rates:</strong> Workers Paid $5/mo (10M Worker requests, 30M CPU-ms); Durable Objects include 1M requests, 400,000 GB-s duration, 25B rows read, 50M rows written and 5 GB-month storage, then $0.15/million requests, $12.50/million GB-s, $0.001/million rows read, $1/million rows written and $0.20/GB-month.</li>
+          <li><strong>Cloudflare Free plan caps:</strong> Durable Objects on Workers Free only work with the SQLite backend and are limited to 100,000 requests/day, 13,000 GB-s/day, 5M rows read/day, 100,000 rows written/day and 5 GB stored; exceeding a daily limit can stop objects from starting until 00:00 UTC.</li>
+          <li><strong>Liveblocks rates:</strong> Free $0 (500 active rooms, 10 connections per room, 3,000 minutes); Pro $25/mo billed annually (1,000 rooms, $30 monthly credits); Team $500/mo billed annually (100,000 rooms, 50 connections, $600 credits, 10 seats); overage $0.002/minute, $1 per million updates, $0.15/GB stored, $0.01 per comment, $0.005 per notification.</li>
+          <li><strong>Convex rates:</strong> Free & Starter include 1M function calls, 20 GB-hours action compute, 0.5 GB DB storage, 1 GB DB I/O and 1 GB egress; overage $2.20/million calls, $0.33/GB-hour actions, $0.22/GB DB storage, $0.132/GB egress, $0.22/GB DB I/O; Professional $25 per developer/month with 25M calls and 50 GB storage included; Business $2,500 monthly minimum.</li>
+          <li><strong>Regional multiplier:</strong> Convex prices US East at 1.0×, EU West and Canada at 1.3× (Europe function calls $2.86/million, DB storage $0.286/GB), so the same app costs 30% more outside the US.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Lowest bill · $5.30/mo</span>
+          <h3>Cloudflare Durable Objects (PartyKit route)</h3>
+          <p class="pick-price">Workers Paid $5/mo · 1M DO requests then $0.15/million · 400,000 GB-s then $12.50/million · 5 GB-month storage then $0.20/GB-month</p>
+          <p>The open-source PartyKit server (PartyServer) runs on your own Cloudflare account. No per-room fee and no per-connection cap; you pay requests, wall-clock duration, rows and storage. The $5 plan also includes 10M Worker requests and 30M CPU-ms.</p>
+          <a class="pick-link" href="#card-cloudflare">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Most features out of the box · $73.60/mo</span>
+          <h3>Liveblocks</h3>
+          <p class="pick-price">Free $0 · Pro $25/mo billed annually · Team $500/mo billed annually · overages $0.002/min, $1/M updates, $0.15/GB</p>
+          <p>Presence, cursors, comments with threads and mentions, notifications, AI Copilots and pre-built React components. The price is five meters in one: minutes, updates, stored data, comments and notifications, and the connection cap is 10 per room until Team.</p>
+          <a class="pick-link" href="#card-liveblocks">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Full app backend · $11.20/mo on Starter</span>
+          <h3>Convex</h3>
+          <p class="pick-price">Free & Starter $0 + overage · Professional $25 per developer/month · Business $2,500 monthly minimum</p>
+          <p>Reactive database with queries, mutations and actions, plus auth, cron jobs, text and vector search, file storage and preview deployments. The pay-as-you-go Starter plan has a generous included amount; Free itself has hard caps.</p>
+          <a class="pick-link" href="#card-convex">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> What catches hide in realtime free plans and per-minute billing? — Watch Out</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Seven catches behind the realtime backend price</p>
+            <p><strong>PartyKit’s hosted platform is gone.</strong> The partykit.io home page and docs both say the hosted PartyKit platform is shutting down: deploys stop on 16 October 2026 and the platform shuts down on 23 October 2026. PartyKit is open source, and its documentation now points to “Migrate to PartyServer” and “Deploy to your own Cloudflare account”. Anyone still quoting PartyKit’s old plan prices is pricing a service you can no longer deploy to.</p>
+            <p><strong>Cloudflare bills wall-clock duration unless the object hibernates.</strong> Durable Objects are billed for every second an object is active or idle in memory but unable to hibernate, for the full 128 MB allocated regardless of actual use. Calling accept() on a WebSocket incurs duration for the whole connection; Cloudflare recommends the WebSocket Hibernation API. The included 400,000 GB-s covers about one object running all month (2.63M seconds × 0.128 GB = 336,608 GB-s) — a second always-on object adds about $7.90 a month at $12.50 per million GB-s.</p>
+            <p><strong>Cloudflare’s request meter counts more than data messages.</strong> Each HTTP request, RPC session, WebSocket message and alarm invocation counts as a request. Incoming WebSocket messages are billed at a 20:1 ratio (100 messages = 5 requests), outgoing messages and protocol pings are free, and every alarm is also one row written. Deleting rows also counts as rows written, and stored data keeps billing until removed.</p>
+            <p><strong>Cloudflare Free fails hard at daily limits.</strong> Workers Free gives Durable Objects only with the SQLite backend: 100,000 requests a day, 13,000 GB-s a day, 5M rows read a day, 100,000 rows written a day and 5 GB stored. Exceed the daily rows read or written and SQLite-backed objects in that account cannot start until the limits reset at 00:00 UTC — requests that need to start an object fail even if they do not touch storage.</p>
+            <p><strong>Liveblocks meters five things separately, and room caps are low.</strong> Free and Pro allow only 10 simultaneous connections per room and 500 or 1,000 monthly active rooms; Team ($500/mo billed annually) raises connections to 50 and rooms to 100,000. Over the included amounts, every collaboration minute is $0.002, every million storage updates $1, every GB stored $0.15, every comment $0.01 and every custom notification $0.005. A 10,000-minute overage costs $20; 100,000 costs $200.</p>
+            <p><strong>Liveblocks version history and seats change by tier.</strong> Version history is 24 hours on Free, 30 days on Pro and 90 days on Team. Three seats are included on Free and Pro but 10 on Team, then $10 per additional seat. The SOC 2 report is only included with annual Team billing, and a HIPAA BAA is a $350/month add-on on Team.</p>
+            <p><strong>Convex’s free plan has hard caps and regional prices multiply.</strong> “Free & Starter” is two plans: Free stops at its resource caps, while Starter is pay-as-you-go beyond the included amounts. Free and Starter are limited to 1,000 concurrent sessions, 16 concurrent queries, 64 concurrent actions and 40 deployments; Professional ($25 per developer/month) raises that to 10,000 sessions, 256 queries, 512 actions and 300 deployments, 20 developers. EU West and Canada cost 1.3× (function calls $2.86/million, database storage $0.286/GB), and Business has a $2,500 monthly minimum.</p>
+          <p class="quote">Liveblocks pricing page: “Free … Monthly active rooms 500, Simultaneous connections per room 10, Realtime collaboration minutes 3,000 included $0.002 per minute, Realtime data storage updates 3M included $1 per 1M updates, Realtime data stored 1 GB included $0.15 per GB … Pro $25 per month billed annually … Team $500 per month billed annually.” partykit.io: “The hosted PartyKit platform is shutting down. Deploys stop on 16 October 2026 and the platform shuts down on 23 October 2026.” Cloudflare Durable Objects pricing docs: “Requests 100,000 / day (Free) 1 million / month, + $0.15/million (Paid) … Duration 13,000 GB-s / day (Free) 400,000 GB-s / month, + $12.50/million GB-s (Paid) … Rows written 100,000 / day (Free) First 50 million / month included + $1.00 / million rows (Paid).” Convex pricing page: “Professional $25 per developer/month … Business & Enterprise $2,500 monthly minimum … Function calls 1M included ($2.20 per additional 1M).”</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do Liveblocks, Cloudflare Durable Objects and Convex plans and meters compare? — Full Table</h2>
+      <p class="section-lead">Every published plan, included amount and overage rate from the three price lists — Liveblocks Free, Pro, Team and add-ons; Cloudflare Workers Free and Paid plus Durable Objects compute and SQLite storage meters; Convex Free and Starter, Professional and Business with regional multipliers — with price, included usage, limits, billing and the catch.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Realtime backend plans and usage rates compared — USD before tax, checked 2027-01-01 23:20 KST</caption>
+          <thead>
+            <tr>
+              <th scope="col">Service · Plan<br><span class="th-sub">tier or meter</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD, before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">included, features</span></th>
+              <th scope="col">Limit<br><span class="th-sub">caps, free allowance</span></th>
+              <th scope="col">Billing<br><span class="th-sub">overage, timing</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Liveblocks</span>
+                <span class="prod-name">Free</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">no credit card</span><span class="cta-cell"><a class="cta-sm" href="https://liveblocks.io/pricing" data-tool="liveblocks" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Liveblocks">Check pricing</a></span></td>
+              <td>Sync, presence, cursors, comments, notifications, AI Copilots, pre-built components; 3,000 collaboration minutes, 3M updates, 1 GB stored, 50,000 webhook events, 200 comments, 200 notifications</td>
+              <td>500 monthly active rooms, 10 simultaneous connections per room, 10 MB stored per room, 3 seats, 24-hour version history, 50 MB max upload</td>
+              <td>Free; usage stops at the cap rather than billing overtime</td>
+              <td class="trap-cell">A room with 11 people cannot run on Free or Pro; comments above 200 cost $0.01 each only on paid plans.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Liveblocks</span>
+                <span class="prod-name">Pro</span>
+              </th>
+              <td><span class="price-main">$25/mo</span><span class="price-sub">billed annually (Save 17%)</span><span class="cta-cell"><a class="cta-sm" href="https://liveblocks.io/pricing" data-tool="liveblocks" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Liveblocks">Check pricing</a></span></td>
+              <td>$30 monthly credits, remove Liveblocks branding, AI Copilots re-index interval, email support; 1,000 active rooms, 3,000 minutes, 3M updates, 1 GB stored, 1M webhook events, 30-day history</td>
+              <td>10 simultaneous connections per room; 3 dashboard seats; 7-day event log; 1 GB max upload</td>
+              <td>Minutes $0.002 each, updates $1 per million, stored $0.15/GB, comments $0.01, notifications $0.005</td>
+              <td class="trap-cell">Still capped at 10 connections per room; $25 is the annual-billing rate and the monthly-billing price is not shown on the card.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Liveblocks</span>
+                <span class="prod-name">Team</span>
+              </th>
+              <td><span class="price-main">$500/mo</span><span class="price-sub">billed annually (Save 17%)</span><span class="cta-cell"><a class="cta-sm" href="https://liveblocks.io/pricing" data-tool="liveblocks" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Liveblocks">Check pricing</a></span></td>
+              <td>$600 monthly credits, 100,000 active rooms, 50 connections per room, 2M webhook events, 30-second webhook frequency, 90-day version history, 50 MB per room, SOC 2 report (annual billing), SAML SSO</td>
+              <td>10 dashboard seats included then $10 per seat; HIPAA BAA $350/month</td>
+              <td>Same overage rates as Pro; $600 credits included</td>
+              <td class="trap-cell">SOC 2 report requires annual billing; HIPAA is a $350/month add-on.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Liveblocks</span>
+                <span class="prod-name">Overage meters</span>
+              </th>
+              <td><span class="price-main">$0.002/min · $1/M updates · $0.15/GB</span><span class="price-sub">comments $0.01 · notifications $0.005</span><span class="cta-cell"><a class="cta-sm" href="https://liveblocks.io/pricing" data-tool="liveblocks" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Liveblocks">Check pricing</a></span></td>
+              <td>Realtime minutes, storage updates, stored data, files ($0.15/GB after 512 MB), comments created and custom notifications</td>
+              <td>Free includes 3,000 minutes, 3M updates, 1 GB stored, 512 MB files, 200 comments, 200 notifications</td>
+              <td>Line-item overage on every paid plan</td>
+              <td class="trap-cell">Five meters add up: 10,000 extra minutes is $20 and 100,000 is $200 a month on its own.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Cloudflare</span>
+                <span class="prod-name">Workers Free — Durable Objects</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">SQLite storage backend only</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/durable-objects/platform/pricing/" data-tool="cloudflare" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Cloudflare">Check pricing</a></span></td>
+              <td>Durable Objects on Workers Free; 100,000 requests per day, 13,000 GB-s duration per day, 5M rows read per day, 100,000 rows written per day, 5 GB stored</td>
+              <td>Limits reset at 00:00 UTC; exceeding rows read or written stops SQLite objects from starting</td>
+              <td>Free; no overtime billing</td>
+              <td class="trap-cell">A failed daily limit blocks object startup even for requests that never touch storage.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Cloudflare</span>
+                <span class="prod-name">Workers Paid plan</span>
+              </th>
+              <td><span class="price-main">$5/mo</span><span class="price-sub">starting at</span><span class="cta-cell"><a class="cta-sm" href="https://www.cloudflare.com/plans/developer-platform/" data-tool="cloudflare" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Cloudflare">Check pricing</a></span></td>
+              <td>10M Worker requests a month included (+$0.30/million), 30M CPU-ms included (+$0.02/million), KV, D1, R2 and Durable Objects access</td>
+              <td>Up to 500 Worker scripts; 20M log events included</td>
+              <td>Monthly plan fee plus usage</td>
+              <td class="trap-cell">The $5 is the entry fee; Durable Objects requests, duration, rows and storage are billed on top.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Cloudflare</span>
+                <span class="prod-name">Durable Objects — requests</span>
+              </th>
+              <td><span class="price-main">$0.15/million</span><span class="price-sub">1M included per month (Paid)</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/durable-objects/platform/pricing/" data-tool="cloudflare" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Cloudflare">Check pricing</a></span></td>
+              <td>HTTP requests, RPC sessions, WebSocket messages and alarm invocations</td>
+              <td>Incoming WebSocket messages count at 20:1 (100 messages = 5 requests); outgoing messages and pings free</td>
+              <td>Above included usage; rounded up to the next billable unit</td>
+              <td class="trap-cell">Every RPC method call on a stub is a separate billed request; every alarm invocation is also a row written.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Cloudflare</span>
+                <span class="prod-name">Durable Objects — duration</span>
+              </th>
+              <td><span class="price-main">$12.50/million GB-s</span><span class="price-sub">400,000 GB-s included per month (Paid)</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/durable-objects/platform/pricing/" data-tool="cloudflare" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Cloudflare">Check pricing</a></span></td>
+              <td>Wall-clock time while an object is active or idle in memory and unable to hibernate</td>
+              <td>Billed for 128 MB allocated per object regardless of actual memory; hibernating idle objects are not billed</td>
+              <td>336,608 GB-s for one object running 30 days fits inside the 400,000 included</td>
+              <td class="trap-cell">accept() on a WebSocket runs duration for the whole connection unless you use the Hibernation API.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Cloudflare</span>
+                <span class="prod-name">Durable Objects — SQLite reads and writes</span>
+              </th>
+              <td><span class="price-main">$0.001/M reads · $1/M writes</span><span class="price-sub">25B rows read and 50M rows written included (Paid)</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/durable-objects/platform/pricing/" data-tool="cloudflare" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Cloudflare">Check pricing</a></span></td>
+              <td>SQLite storage backend: rows read, rows written, alarms and deletes</td>
+              <td>Free: 5M rows read/day and 100,000 rows written/day</td>
+              <td>Rows over allowance billed at the rates above</td>
+              <td class="trap-cell">Deletes count as rows written, and key-value methods like get/put count as rows read/written.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Cloudflare</span>
+                <span class="prod-name">Durable Objects — SQLite stored data</span>
+              </th>
+              <td><span class="price-main">$0.20/GB-month</span><span class="price-sub">5 GB-month included (Paid); Free 5 GB total</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/durable-objects/platform/pricing/" data-tool="cloudflare" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Cloudflare">Check pricing</a></span></td>
+              <td>Data stored in Durable Objects</td>
+              <td>Billed until the data is removed</td>
+              <td>Monthly GB-month over the included 5</td>
+              <td class="trap-cell">Deleted records keep charging until they are actually removed from storage.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Convex</span>
+                <span class="prod-name">Free & Starter</span>
+              </th>
+              <td><span class="price-main">$0/mo</span><span class="price-sub">Starter is pay as you go beyond Free</span><span class="cta-cell"><a class="cta-sm" href="https://www.convex.dev/pricing" data-tool="convex" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Convex">Check pricing</a></span></td>
+              <td>Reactive database, file storage, text and vector search, webhooks, crons, auth, Node.js actions, preview deployments; 1M function calls, 20 GB-hours actions, 0.5 GB DB, 1 GB files, 0.5 GB search, 1 GB DB I/O, 3,000 query-GBs, 1 GB egress</td>
+              <td>1,000 concurrent sessions, 16 concurrent queries, 64 concurrent actions, 40 deployments; Free has hard caps</td>
+              <td>Overage: $2.20/M calls, $0.33/GB-hour actions, $0.22/GB DB, $0.033/GB files, $0.55/GB search, $0.22/GB I/O, $0.11/1,000 query-GBs, $0.132/GB egress</td>
+              <td class="trap-cell">The Free plan cannot pay overage; you need to select Starter to go beyond the included amounts.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Convex</span>
+                <span class="prod-name">Professional</span>
+              </th>
+              <td><span class="price-main">$25 per developer/mo</span><span class="price-sub">1–20 developers</span><span class="cta-cell"><a class="cta-sm" href="https://www.convex.dev/pricing" data-tool="convex" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Convex">Check pricing</a></span></td>
+              <td>25M function calls, 250 GB-hours actions, 50 GB DB, 100 GB files, 1 GB search, 50 GB DB I/O, 50,000 query-GBs, 50 GB egress; log streaming, exception reporting, HIPAA/SOC 2 reports, daily backups, custom domains, email support</td>
+              <td>10,000 concurrent sessions, 256 concurrent queries, 512 concurrent actions, 300 deployments</td>
+              <td>Overage: $2/M calls, $0.30/GB-hour actions, $0.20/GB DB, $0.12/GB egress (US East)</td>
+              <td class="trap-cell">Billed per developer seat, so a team of 5 pays $125/mo before overage.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">Convex</span>
+                <span class="prod-name">Business & Enterprise</span>
+              </th>
+              <td><span class="price-main">$2,500/mo minimum</span><span class="price-sub">50+ developers</span><span class="cta-cell"><a class="cta-sm" href="https://www.convex.dev/pricing" data-tool="convex" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Convex">Check pricing</a></span></td>
+              <td>All Professional features plus SAML SSO, service availability commitments, high-scale dedicated deployments, custom MSA, volume pricing, audit log, BYOC soon</td>
+              <td>Annual commit discounts; custom roles; custom SIEM-integrated audit log</td>
+              <td>Monthly minimum plus usage; contact sales</td>
+              <td class="trap-cell">The $2,500 monthly minimum applies even at low usage.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">Convex</span>
+                <span class="prod-name">Regional multiplier</span>
+              </th>
+              <td><span class="price-main">1.3×</span><span class="price-sub">EU West, Canada; US East 1.0×</span><span class="cta-cell"><a class="cta-sm" href="https://www.convex.dev/pricing" data-tool="convex" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Convex">Check pricing</a></span></td>
+              <td>Same included amounts, higher rates: EU West function calls $2.86/M, action compute $0.429/GB-hour, DB storage $0.286/GB, egress $0.1716/GB</td>
+              <td>Included usage is shared across projects and regions on a team</td>
+              <td>Applied automatically by selected data region</td>
+              <td class="trap-cell">A European data region adds 30% to every overage rate with no change in included allowance.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Prices are USD list prices checked 2027-01-01 23:20 KST and exclude tax. “Not disclosed” means the official page publishes no price. Liveblocks Pro and Team are shown at the annual-billing rate because that is the price on the plan card; the monthly-billing price is not shown. PartyKit does not appear as a priced plan because its hosted platform shut down on 23 October 2026; Cloudflare Durable Objects is the live route PartyKit’s own docs recommend. Convex regional rates above are US East (1.0×); EU West and Canada are 1.3×.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What does each realtime backend include, and what is the verdict? — Plan Details</h2>
+      <p class="section-lead">Three options in alphabetical order — Cloudflare Durable Objects (PartyKit route), Convex and Liveblocks — with included usage, overage rates and a verdict for each.</p>
+
+      <div class="cards">
+        <article class="card" id="card-cloudflare" aria-labelledby="card-card-cloudflare-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Lowest bill · $5.30/mo</span>
+          </div>
+          <h3 id="card-card-cloudflare-title">Cloudflare Durable Objects — Workers Paid $5/mo plus meters</h3>
+          <p class="card-price">Workers Paid $5/mo · Durable Objects: 1M requests then $0.15/million, 400,000 GB-s then $12.50/million, 5 GB-month storage then $0.20/GB-month</p>
+          <dl class="specs">
+            <dt>How PartyKit runs now</dt><dd>Hosted PartyKit deploys stopped 16 October 2026 and the platform shuts down 23 October 2026; open-source PartyServer deploys to your own Cloudflare account</dd>
+            <dt>Workers Paid base</dt><dd>$5/mo: 10M requests, 30M CPU-ms included; +$0.30/million requests, +$0.02/million CPU-ms</dd>
+            <dt>Durable Objects included</dt><dd>1M requests, 400,000 GB-s duration, 25B rows read, 50M rows written, 5 GB-month storage per month</dd>
+            <dt>Overage rates</dt><dd>$0.15/million requests, $12.50/million GB-s, $0.001/million rows read, $1/million rows written, $0.20/GB-month</dd>
+            <dt>Free plan</dt><dd>SQLite backend only: 100,000 requests/day, 13,000 GB-s/day, 5M rows read/day, 100,000 rows written/day, 5 GB stored</dd>
+            <dt>WebSocket billing</dt><dd>Incoming WebSocket messages count 20:1 as requests; duration runs for the whole connection unless you use the Hibernation API</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Cheapest for a small realtime app by a wide margin ($5.30/mo at our scenario). The trade-off is that you build and run the server: no presence or comments components, no per-room connection cap, and duration billing punishes objects that cannot hibernate.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">developers.cloudflare.com — Durable Objects pricing</span>
+                <a class="cta" href="https://developers.cloudflare.com/durable-objects/platform/pricing/" data-tool="cloudflare" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Cloudflare (PartyKit route)">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">cloudflare.com — Workers Paid plan</span>
+                <a class="cta" href="https://www.cloudflare.com/plans/developer-platform/" data-tool="cloudflare" data-placement="card" rel="noopener" target="_blank" aria-label="Check cloudflare.com — Workers Paid plan">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-convex" aria-labelledby="card-card-convex-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Full app backend · $11.20/mo on Starter</span>
+          </div>
+          <h3 id="card-card-convex-title">Convex — pay-as-you-go Starter, $25 per developer Professional</h3>
+          <p class="card-price">Free & Starter $0 + overage · Professional $25 per developer/mo · Business $2,500/mo minimum</p>
+          <dl class="specs">
+            <dt>Included on Starter</dt><dd>1M function calls, 20 GB-hours action compute, 0.5 GB DB storage, 1 GB DB I/O, 1 GB file storage, 0.5 GB search storage, 3,000 query-GBs, 1 GB egress</dd>
+            <dt>Overage rates (US East)</dt><dd>$2.20/million function calls, $0.33/GB-hour actions, $0.22/GB DB storage, $0.033/GB files, $0.55/GB search, $0.22/GB DB I/O, $0.132/GB egress</dd>
+            <dt>Concurrency limits</dt><dd>Free & Starter: 1,000 concurrent sessions, 16 queries, 64 actions, 40 deployments; Professional: 10,000 sessions, 256 queries, 512 actions, 300 deployments</dd>
+            <dt>Professional $25 per developer</dt><dd>25M function calls, 250 GB-hours actions, 50 GB DB, 100 GB files, 50 GB DB I/O, 50 GB egress, daily backups, log streaming, email support</dd>
+            <dt>Business $2,500 minimum</dt><dd>50+ developers, SAML SSO, availability commitments, dedicated deployments, audit log, custom roles</dd>
+            <dt>Regional pricing</dt><dd>US East 1.0×; EU West and Canada 1.3× (function calls $2.86/million, DB storage $0.286/GB)</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The closest thing to a complete app backend: reactive database plus auth, crons, search and file storage. Starter costs about $11.20/mo at our scenario. Free has hard caps, and the 1.3× regional multiplier makes EU or Canada deployments 30% dearer on every overage.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">convex.dev — pricing</span>
+                <a class="cta" href="https://www.convex.dev/pricing" data-tool="convex" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Convex">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">convex.dev — machine-readable pricing</span>
+                <a class="cta" href="https://www.convex.dev/pricing" data-tool="convex" data-placement="card" rel="noopener" target="_blank" aria-label="Check convex.dev — machine-readable pricing">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-liveblocks" aria-labelledby="card-card-liveblocks-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Most features out of the box · $73.60/mo</span>
+          </div>
+          <h3 id="card-card-liveblocks-title">Liveblocks — free room tier, five separate meters</h3>
+          <p class="card-price">Free $0 · Pro $25/mo billed annually · Team $500/mo billed annually · overage $0.002/min, $1/M updates, $0.15/GB</p>
+          <dl class="specs">
+            <dt>Free</dt><dd>$0: 500 monthly active rooms, 10 simultaneous connections per room, 3,000 collaboration minutes, 3M storage updates, 1 GB stored, 50,000 webhook events, 200 comments, 200 notifications, 3 seats, 24-hour version history</dd>
+            <dt>Pro $25/mo annual</dt><dd>1,000 active rooms, 10 connections per room, $30 monthly credits, remove branding, 1M webhook events, 30-day version history, 3 seats, email support</dd>
+            <dt>Team $500/mo annual</dt><dd>100,000 active rooms, 50 connections per room, $600 monthly credits, 2M webhook events, 90-day version history, 50 MB per room, 10 seats then $10/seat, SOC 2 report on annual billing, SAML SSO, HIPAA BAA $350/mo</dd>
+            <dt>Collaboration overage</dt><dd>$0.002 per realtime collaboration minute (3,000 included on Free/Pro); $1 per 1M storage updates (3M included); $0.15/GB stored (1 GB included)</dd>
+            <dt>Comments and notifications</dt><dd>200 comments included then $0.01 per comment; 200 custom notifications included then $0.005 per event; files $0.15/GB after 512 MB</dd>
+            <dt>AI and platform</dt><dd>AI Copilots with Anthropic, OpenAI and Gemini model configuration; 10 projects; development and production environments; multi-region hosting only on Enterprise</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Fastest route to cursors, presence, comments and notifications with pre-built components. It is also the most expensive at our scenario ($73.60/mo) because overage is charged on five separate meters, and both Free and Pro cap a room at 10 simultaneous connections.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">liveblocks.io — pricing</span>
+                <a class="cta" href="https://liveblocks.io/pricing" data-tool="liveblocks" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Liveblocks">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">liveblocks.io — documentation</span>
+                <a class="cta" href="https://liveblocks.io/docs" data-tool="liveblocks" data-placement="card" rel="noopener" target="_blank" aria-label="Check liveblocks.io — documentation">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> Which realtime prices and limits are not published? — Not Disclosed</h2>
+      <p class="section-lead">Some prices are sales-only, and PartyKit’s old hosted plans no longer exist to quote. We list them rather than guessing.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>PartyKit — hosted plan prices</strong> — The hosted platform shut down on 23 October 2026; no current hosted plan or price is published, so we price the Cloudflare route its docs recommend.</li>
+              <li><strong>Liveblocks — monthly-billing price for Pro and Team</strong> — The plan cards show only “billed annually (Save 17%)”; the month-to-month price is not displayed.</li>
+              <li><strong>Liveblocks — Enterprise</strong> — Custom pricing: volume discounts, multi-region hosting, self-hosting, management API, SCIM and advanced permissions.</li>
+              <li><strong>Cloudflare — Workers Paid monthly Durable Objects invoice example</strong> — Cloudflare does not publish a sample bill; totals depend on your own requests, duration and rows.</li>
+              <li><strong>Convex — how “$30 monthly credits” on Liveblocks Pro apply</strong> — Liveblocks does not explain on the pricing page whether Pro credits offset included units or overage; we did not deduct them.</li>
+              <li><strong>Cloudflare — key-value Durable Objects for new accounts</strong> — The key-value backend is only available to accounts that already have a key-value-backed namespace; no price is listed for new namespaces.</li>
+          </ul>
+          <p>When a price is not disclosed we say so rather than guessing; request a quote if the plan matters to your comparison.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> How did we calculate the 3-year realtime totals? — Verified Scope</h2>
+      <p class="section-lead">One fixed realtime workload across all three routes, using only published rates at 2027-01-01 23:20 KST. We did not deploy a server or measure latency.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">One fixed realtime workload across all three routes, using only published rates at 2027-01-01 23:20 KST. We did not deploy a server or measure latency.</p>
+        <ul class="tldr-points">
+          <li><strong>Workload:</strong> 1,000 monthly active users, up to 10 concurrent connections per room, 20,000 realtime collaboration minutes a month, 3M requests or messages a month, 3M data updates, 5 GB stored, 1,000 comments and 1,000 notifications, one developer, US region, before tax.</li>
+          <li><strong>Liveblocks Pro:</strong> $25 annual-billing plan + 17,000 extra minutes × $0.002 ($34) + 2M extra updates × $1/M ($2) + 4 GB stored × $0.15 ($0.60) + 800 comments × $0.01 ($8) + 800 notifications × $0.005 ($4) = $73.60/mo; 36 months = $2,649.60.</li>
+          <li><strong>Cloudflare (PartyKit route):</strong> Workers Paid $5 + Durable Objects requests 3M − 1M included = 2M × $0.15/M ($0.30); one always-on object 336,608 GB-s (inside 400,000); 100M rows read and 5M rows written (inside included); 5 GB stored (inside 5 GB-month) = $5.30/mo; 36 months = $190.80.</li>
+          <li><strong>Convex Starter:</strong> $2.20 × 2 extra million calls ($4.40) + 10 extra GB-hours actions × $0.33 ($3.30) + 4.5 extra GB DB × $0.22 ($0.99) + 9 extra GB I/O × $0.22 ($1.98) + 4 extra GB egress × $0.132 ($0.528) = $11.198/mo; 36 months = $403.13.</li>
+          <li><strong>Excluded from totals:</strong> sales tax, Liveblocks Pro credits, seat fees above the included three, Cloudflare CPU time above 30M ms, Convex file and search storage, and any latency or throughput comparison.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before choosing a realtime backend? — Checklist</h2>
+      <p class="section-lead">From connections per room to wall-clock billing, eight checks in order.</p>
+      <ol class="steps">
+          <li>Check the connection cap per room: Liveblocks Free and Pro allow 10 simultaneous connections per room; Team raises it to 50 and Enterprise to 100. Cloudflare and Convex have no per-room cap.</li>
+          <li>Count collaboration minutes: Liveblocks bills $0.002 per minute after 3,000 included; 100,000 extra minutes is $200 a month.</li>
+          <li>Count requests, messages and alarms: Cloudflare counts every HTTP request, RPC session, WebSocket message (20:1 for incoming) and alarm invocation against 1M included requests, then $0.15/million.</li>
+          <li>Watch wall-clock duration on Cloudflare: use the WebSocket Hibernation API; duration is billed for 128 MB allocated for every second an object cannot hibernate.</li>
+          <li>Check how many objects run all month: the included 400,000 GB-s covers about one object for 30 days (336,608 GB-s); each extra always-on object adds about $7.90 a month.</li>
+          <li>Count stored data and writes: Cloudflare includes 5 GB-month storage and 50M rows written, then $0.20/GB-month and $1/million; deletes also count as writes.</li>
+          <li>Count function calls, actions and database I/O on Convex: 1M calls, 20 GB-hours actions, 0.5 GB DB storage, 1 GB DB I/O and 1 GB egress are included on Starter; EU West and Canada cost 1.3×.</li>
+          <li>Confirm PartyKit migration: hosted PartyKit shut down on 23 October 2026, so budget for PartyServer on your own Cloudflare account or another host before you commit.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions about Liveblocks, PartyKit and Convex pricing</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Can I still use PartyKit hosting in 2027?</span></h3>
+          <p>No. PartyKit’s home page and docs state that the hosted PartyKit platform is shutting down: deploys stopped on 16 October 2026 and the platform shuts down on 23 October 2026. PartyKit is open source, and the docs point to PartyServer deployed to your own Cloudflare account.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does PartyKit cost now?</span></h3>
+          <p>There is no PartyKit hosted price anymore. Running the PartyKit open-source route on Cloudflare means Workers Paid at $5 a month plus Durable Objects usage: 1M requests included then $0.15/million, 400,000 GB-s duration then $12.50/million, 25B rows read and 50M rows written included, and 5 GB-month storage then $0.20/GB-month.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What are the Liveblocks free plan limits?</span></h3>
+          <p>Free includes 500 monthly active rooms, 10 simultaneous connections per room, 3,000 realtime collaboration minutes, 3M storage updates, 1 GB stored, 50,000 webhook events, 200 comments, 200 custom notifications, 3 dashboard seats and 24-hour version history.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Liveblocks cost after the free allowance?</span></h3>
+          <p>On paid plans, realtime collaboration minutes are $0.002 each after the included 3,000, storage updates $1 per million after 3M, stored data $0.15 per GB after 1 GB, comments $0.01 each after 200 and custom notifications $0.005 each after 200. Pro is $25 a month billed annually and Team is $500 a month billed annually.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Why is Liveblocks Pro limited to 10 connections per room?</span></h3>
+          <p>Liveblocks sets simultaneous connections per room at 10 on Free and Pro, 50 on Team and 100 on Enterprise. An app where more than 10 users share a room at once needs Team ($500/mo billed annually).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How does Cloudflare Durable Objects billing work?</span></h3>
+          <p>On Workers Paid ($5/mo), Durable Objects include 1M requests, 400,000 GB-s duration, 25B rows read, 50M rows written and 5 GB-month storage. Beyond that: $0.15/million requests, $12.50/million GB-s, $0.001/million rows read, $1.00/million rows written and $0.20/GB-month. Duration is billed for 128 MB allocated per object while it is active or cannot hibernate.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What happens when Cloudflare’s free Durable Objects limits are exceeded?</span></h3>
+          <p>On Workers Free, Durable Objects use the SQLite backend only and are limited to 100,000 requests/day, 13,000 GB-s/day, 5M rows read/day, 100,000 rows written/day and 5 GB stored. Exceeding rows read or written can stop SQLite-backed objects from starting until the daily limits reset at 00:00 UTC.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does Convex cost for a small app?</span></h3>
+          <p>Convex Free and Starter include 1M function calls, 20 GB-hours action compute, 0.5 GB database storage, 1 GB database I/O, 1 GB file storage, 0.5 GB search storage and 1 GB egress at $0 a month. Beyond that Starter charges $2.20/million calls, $0.33/GB-hour actions, $0.22/GB database storage and $0.132/GB egress. Professional is $25 per developer a month and Business has a $2,500 monthly minimum.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest for 20,000 collaboration minutes and 3M requests a month?</span></h3>
+          <p>Cloudflare Durable Objects at $5.30 a month ($190.80 over 3 years), then Convex Starter at about $11.20 a month ($403.13), then Liveblocks Pro at $73.60 a month ($2,649.60). Liveblocks includes far more ready-made collaboration features.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Do Convex prices change by region?</span></h3>
+          <p>Yes. US East is 1.0× pricing; EU West and Canada are 1.3× (function calls $2.86/million instead of $2.20, database storage $0.286/GB instead of $0.22, egress $0.1716/GB instead of $0.132).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official pricing pages and billing documentation read at 2027-01-01 23:20 KST. No affiliate links.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Liveblocks — Pricing</span></h3>
+          <p>https://liveblocks.io/pricing — Free/Pro $25/Team $500 plan cards, plan comparison table, overage rates ($0.002/min, $1/M updates, $0.15/GB, $0.01/comment, $0.005/notification), seats and HIPAA BAA.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Liveblocks — Documentation</span></h3>
+          <p>https://liveblocks.io/docs — Sync, presence, comments, notifications and AI Copilots features referenced on the pricing page.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>PartyKit — Home</span></h3>
+          <p>https://www.partykit.io/ — “The hosted PartyKit platform is shutting down. Deploys stop on 16 October 2026 and the platform shuts down on 23 October 2026.” Open-source platform and deployment steps.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>PartyKit — Documentation</span></h3>
+          <p>https://docs.partykit.io/ — “Migrate to PartyServer” and “Deploy to your own Cloudflare account” migration guides.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Cloudflare — Durable Objects pricing</span></h3>
+          <p>https://developers.cloudflare.com/durable-objects/platform/pricing/ — Free vs Paid requests, duration, SQLite rows read/written and storage, 20:1 WebSocket request ratio, 128 MB duration billing, hibernation.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Cloudflare — Workers and Pages pricing</span></h3>
+          <p>https://www.cloudflare.com/plans/developer-platform/ — Workers Free $0 and Workers Paid starting at $5/mo with 10M requests and 30M CPU-ms.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>Convex — Pricing</span></h3>
+          <p>https://www.convex.dev/pricing — Free & Starter, Professional $25 per developer/month, Business $2,500 monthly minimum, resource rates by region (US East 1.0×, EU West 1.3×), concurrency and deployment limits.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">8.</span><span>Convex — Pricing page feature and resource tables</span></h3>
+          <p>https://www.convex.dev/pricing — included usage, overage rates ($2.20/M calls, $0.33/GB-hour actions, $0.22/GB DB, $0.132/GB egress), deployment limits 40/300/unlimited.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices and terms were checked on 2027-01-01 23:20 KST (14:20 UTC) in USD before tax and may change. This page is independent research, is not affiliated with Liveblocks, Cloudflare, PartyKit or Convex, and has no affiliate or sponsored links. The three-year totals are our own arithmetic for the stated scenario. We did not deploy a realtime server or run a load test. PartyKit is mentioned to explain why its column prices the Cloudflare route.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

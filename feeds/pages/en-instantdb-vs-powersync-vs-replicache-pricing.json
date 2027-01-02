@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0",
+  "kind": "page",
+  "site_name": "A2A Labs 비교 가이드",
+  "site_url": "https://a2alabs.dev/",
+  "id": "en-instantdb-vs-powersync-vs-replicache-pricing",
+  "locale": "en",
+  "currency": "USD",
+  "category": "AI & SaaS Tools",
+  "title": "PowerSync vs ElectricSQL vs Zero (Replicache) 2027: Local-First Sync Bills, Free Limits and Per-Write Charges",
+  "url": "https://a2alabs.dev/en/instantdb-vs-powersync-vs-replicache-pricing.html",
+  "summary": "The local-first sync category has thinned out. InstantDB, the service this URL was written for, announced that its team is joining OpenAI: new signups are closed, existing users must migrate off Instant Cloud within 12 months, subscriptions started after 2026-07-31 are being refunded, and all cloud apps shut down on 2027-08-31. Replicache, which once charged for its sync framework, has been open-sourced and is in maintenance mode with no new features; Rocicorp points users to Zero. This guide therefore compares the current paid option from each approach — ElectricSQL, PowerSync and Zero — and records what happened to InstantDB and Replicache. The three live services meter completely different things. Electric Cloud bills only writes ($1 per million) and retention ($0.10 per GB-month), with reads, egress and fan-out free. PowerSync Cloud bills data synced to devices ($1 per GB over 30 GB), data hosted ($1 per GB over 10 GB) and peak concurrent clients ($30 per 1,000 over 1,000), on a $49 monthly floor. Rocicorp’s Zero is Apache-2.0 open source and self-hostable for free; the managed Cloud Zero tiers are flat monthly prices with storage and CPU allowances ($30 Hobby, $300 Professional, $1,000 BYOC plus AWS), and Cloud Zero is still onboarding-gated. All figures were read from official pricing pages on 2027-01-02.",
+  "updated_at": "2027-01-02T02:15:00+09:00",
+  "page_url": "https://a2alabs.dev/feeds/pages/en-instantdb-vs-powersync-vs-replicache-pricing.json",
+  "index_url": "https://a2alabs.dev/feeds/index.json",
+  "source_feed": "https://a2alabs.dev/feeds/catalog.json",
+  "description": "A2A Labs 비교 가이드 — 'PowerSync vs ElectricSQL vs Zero (Replicache) 2027: Local-First Sync Bills, Free Limits and Per-Write Charges' 가이드 1개만 담은 페이지별 JSON입니다. 전체 피드(feeds/catalog.json) items[] 의 해당 가이드 항목과 같은 스키마를 guide 에 담았습니다.",
+  "guide": {
+    "id": "en-instantdb-vs-powersync-vs-replicache-pricing",
+    "locale": "en",
+    "currency": "USD",
+    "category": "AI & SaaS Tools",
+    "title": "PowerSync vs ElectricSQL vs Zero (Replicache) 2027: Local-First Sync Bills, Free Limits and Per-Write Charges",
+    "url": "https://a2alabs.dev/en/instantdb-vs-powersync-vs-replicache-pricing.html",
+    "summary": "The local-first sync category has thinned out. InstantDB, the service this URL was written for, announced that its team is joining OpenAI: new signups are closed, existing users must migrate off Instant Cloud within 12 months, subscriptions started after 2026-07-31 are being refunded, and all cloud apps shut down on 2027-08-31. Replicache, which once charged for its sync framework, has been open-sourced and is in maintenance mode with no new features; Rocicorp points users to Zero. This guide therefore compares the current paid option from each approach — ElectricSQL, PowerSync and Zero — and records what happened to InstantDB and Replicache. The three live services meter completely different things. Electric Cloud bills only writes ($1 per million) and retention ($0.10 per GB-month), with reads, egress and fan-out free. PowerSync Cloud bills data synced to devices ($1 per GB over 30 GB), data hosted ($1 per GB over 10 GB) and peak concurrent clients ($30 per 1,000 over 1,000), on a $49 monthly floor. Rocicorp’s Zero is Apache-2.0 open source and self-hostable for free; the managed Cloud Zero tiers are flat monthly prices with storage and CPU allowances ($30 Hobby, $300 Professional, $1,000 BYOC plus AWS), and Cloud Zero is still onboarding-gated. All figures were read from official pricing pages on 2027-01-02.",
+    "updated_at": "2027-01-02T02:15:00+09:00",
+    "disclosure": "No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.",
+    "product_count": 3,
+    "products": [
+      {
+        "name": "Electric — pay for writes and retention, never for readers",
+        "anchor": "card-electric",
+        "badge": "Writes and retention only · reads free",
+        "price": "$1/1M writes · $0.10/GB-month · Postgres Sync +$2/1M writes · Pro $249/month · Scale $1,999/month",
+        "highlights": [
+          "PAYG: $0 monthly fee, $1 per million writes, $0.10 per GB-month retention; bills under $5 a month are waived; no credit card to start. When usage passes $10 (or $5 after a blocked month) Electric asks for a payment method.",
+          "Pro and Scale: Pro $249 a month acts as prepaid usage credit with $0.90 per million writes and $0.09 per GB-month (10% off), priority email support and 50 databases. Scale $1,999 a month with a 6-month commitment gives $0.80 and $0.08 (20% off), direct access to founders and 200 databases.",
+          "Postgres Sync: Adds $2 per million writes on PAYG ($1.80 on Pro, $1.60 on Scale), metered on the filtered shape log output, for an effective $3 per million writes on live Postgres changes. Initial sync and snapshots are billed at the base write rate only.",
+          "What counts as a write: A write is a message written to a durable stream up to 10 KB in size. Larger messages are chunked automatically: a 1 MB message counts as 100 write units.",
+          "What is free: Reads, egress, fan-out, concurrent users, connections and the number of services are unlimited at no extra cost; delivery uses CDN caching and request collapsing. Retention is measured in byte-seconds and TTL deletions reduce it.",
+          "Databases and licenses: Max databases: 10 on PAYG, 50 on Pro, 200 on Scale, unlimited on Enterprise. Max users per workspace is 50 on PAYG, Pro and Scale, unlimited on Enterprise. The engine is released under Apache 2.0."
+        ],
+        "verdict": "Electric is the cheapest live option whenever reads vastly outnumber writes, which is the normal shape of a local-first app: 5 million writes with Postgres Sync and 20 GB retained cost $17 a month, while any number of readers is free. Check the Postgres Sync add-on ($3 per million live writes), the 10 KB write unit and the $5 waiver threshold, and do not buy Pro for a small workload because the credit is not refunded.",
+        "url": "https://electric.ax/pricing",
+        "offers": [
+          {
+            "provider": "electric.ax/pricing",
+            "url": "https://electric.ax/pricing",
+            "price": 1.0,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "pricing.md",
+            "url": "https://electric.ax/pricing.md",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "PowerSync — per-GB synced, hosted data and peak clients",
+        "anchor": "card-powersync",
+        "badge": "Real hosted free tier · per-GB synced",
+        "price": "Free: 2 GB synced / 500 MB hosted / 50 clients · Pro from $49 · Team from $599",
+        "highlights": [
+          "Free: Isolated cloud service, 2 GB data synced a month, 500 MB hosted, 50 peak concurrent clients, 2 service instances, 1 source database connection per instance, community support and basic alerting. Free projects are deactivated after 1 week of inactivity.",
+          "Pro: From $49 a month: 30 GB synced included then $1/GB; 10 GB hosted included then $1/GB (100 GB maximum by default); 1,000 peak concurrent clients included then $30 per 1,000 (3,000 maximum by default); 2 instances included then $25 a month each.",
+          "Team: From $599 a month with the same overage rates: service version locking, priority email support with an SLA, uptime guarantee, custom roles and permissions, custom alerting, custom checkpoints, MongoDB pre-filtering, customer-provided bucket storage, AWS private endpoints, SOC 2 and HIPAA avai…",
+          "Billing shape: Organization-based billing: usage is summed across all projects in a single monthly invoice, with live usage monitoring on every plan and plans enabled for all projects in the organization.",
+          "Backends and clients: Postgres, MongoDB, MySQL, SQL Server and Azure DocumentDB (alpha); partial sync with Sync Streams; all client SDKs Apache 2.0.",
+          "Self-hosting: PowerSync Open Edition is free and the PowerSync Service is Apache 2.0 since 2026-11-03 (earlier releases were FSL); the Enterprise self-hosted edition with support is quoted."
+        ],
+        "verdict": "PowerSync is the most complete managed package: a genuine free cloud tier, clear per-GB and per-client overage rates, and a $49 entry point. The traps are that free projects pause after a week of inactivity, data synced is counted per download so re-syncs and extra devices add cost, and client or instance overages are billed at $30 per 1,000 clients and $25 per instance.",
+        "url": "https://powersync.com/pricing",
+        "offers": [
+          {
+            "provider": "powersync.com/pricing",
+            "url": "https://powersync.com/pricing",
+            "price": 49.0,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "licensing and terms",
+            "url": "https://powersync.com/legal/licensing-terms",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "Zero — open-source sync with flat managed tiers",
+        "anchor": "card-zero",
+        "badge": "Apache-2.0 core · managed Hobby $30",
+        "price": "Self-host $0 · Hobby $30/month · Professional $300/month · BYOC $1,000/month + AWS",
+        "highlights": [
+          "Architecture: zero-cache runs in the cloud and keeps a read-only replica of your Postgres database; zero-client keeps a client-side store of recently used rows; ZQL is a streaming query engine that syncs only the rows a user’s query needs. Server authority stays in your code.",
+          "Hobby: $30 a month in Rocicorp’s AWS: 10 GB storage, 3 shared vCPU, support via public Discord, best-effort monitoring, additional storage $0.20/GB.",
+          "Professional: $300 a month: 100 GB storage, 7 reserved vCPU, shared Slack channel, 24/7 monitoring with an SLA, additional storage $0.20/GB, additional vCPU $50.",
+          "BYOC: $1,000 a month plus your AWS bill: runs in your AWS account with limited Rocicorp privileges, includes 10 vCPU, additional vCPU $20, shared Slack channel and 24/7 monitoring with an SLA.",
+          "Onboarding: The pricing section says “Now Onboarding”: Cloud Zero requires answering a few questions about your project before you are running; there is no instant self-serve signup.",
+          "Open source and Replicache: The Zero client and server are Apache-2.0 and fully self-hostable. Replicache, Rocicorp’s earlier framework, is open source, no longer charged for and in maintenance mode; existing users are directed to migrate to Zero."
+        ],
+        "verdict": "Zero is the cheapest path only if you self-host: the software is free Apache 2.0 and you pay for your own Postgres replica and compute. Managed Cloud Zero is simple to budget ($30 or $300 a month with clear storage and vCPU allowances) but is onboarding-gated, Hobby has no uptime SLA, and the BYOC tier starts at $1,000 plus AWS. Budget the operational work of running zero-cache if you self-host.",
+        "url": "https://zero.rocicorp.dev/",
+        "offers": [
+          {
+            "provider": "zero.rocicorp.dev",
+            "url": "https://zero.rocicorp.dev/",
+            "price": 0.0,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "Zero open-source licence",
+            "url": "https://zero.rocicorp.dev/docs/open-source",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      }
+    ],
+    "price_basis": {
+      "type": "listed_price",
+      "currency": "USD",
+      "conditions": "Local-first sync · data synced, writes, retention, concurrent clients · USD list price before tax",
+      "checked_at": "2027-01-02T02:15:00+09:00",
+      "checked_at_kst": "2027-01-02 02:15 KST",
+      "checked_at_utc": "2027-01-01T17:15Z",
+      "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+      "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+      "basis_line": "Checked 2027-01-02 02:15 KST · USD · Local-first sync database pricing · official pages · Prices may change"
+    },
+    "sources": [
+      {
+        "provider": "Electric — Cloud Pricing",
+        "url": "https://electric.ax/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Electric — pricing.md",
+        "url": "https://electric.ax/pricing.md",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "PowerSync — Pricing",
+        "url": "https://powersync.com/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "PowerSync — Licensing and Terms",
+        "url": "https://powersync.com/legal/licensing-terms",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Zero — Pricing",
+        "url": "https://zero.rocicorp.dev/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Zero — Open Source Software",
+        "url": "https://zero.rocicorp.dev/docs/open-source",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Replicache",
+        "url": "https://replicache.dev/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Instant — The Instant team joins OpenAI",
+        "url": "https://www.instantdb.com/essays/instant_team_joins_openai",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:15:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      }
+    ],
+    "last_checked_at": "2027-01-02T02:15:00+09:00",
+    "price_checked_at": "2027-01-02T02:15:00+09:00",
+    "link_status": "unchecked",
+    "freshness_tier": "A",
+    "next_review_at": "2027-01-16",
+    "freshness_status": "fresh",
+    "effective_review_at": "2027-01-16",
+    "review_reason": "scheduled_refresh",
+    "promo_expires_at": null,
+    "promo_note": null,
+    "season_ends_at": null,
+    "season_status": null,
+    "season_note": null,
+    "link_status_checked_at": "2027-01-02T07:25:13+09:00",
+    "link_status_counts": {
+      "ok": 0,
+      "redirect": 0,
+      "blocked": 0,
+      "broken": 0,
+      "unchecked": 8
+    }
+  }
+}

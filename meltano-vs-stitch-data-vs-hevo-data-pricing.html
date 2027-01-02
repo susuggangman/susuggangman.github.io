@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meltano vs Stitch vs Hevo 2027: 행·이벤트 한도와 초과 과금, 3년 총비용 비교</title>
+  <meta name="description" content="2027-01-02 01:05 KST 확인. Meltano는 행이 아니라 컴퓨트 시간으로 과금합니다. 자체 설치 오픈소스 Meltano Open은 무료, Meltano Cloud Starter는 연 12,000파운드(약 15,248.50달러)에 월 200 컴퓨트 시간과 초과 시간당 2.00파운드, Growth는 연 30,000파운드(약 38,120.40달러)에 2,000시간입니다. Stitch(클릭 제품)는 Standard를 월 적재 행 수로 팝니다. 500만 행 100달러, 1,000만 행 180달러, 2,500만 행 350달러, 5,000만 행 500달러, 1억 행 750달러, 3억 행 1,250달러이고 연 결제는 두 달 무료입니다. Advanced는 연 결제 기준 월 1,500달러에 1억 행, Premium은 월 3,000달러에 10억 행입니다. Hevo는 이벤트로 팝니다. Starter는 500만 이벤트 월 299달러(연 265달러), 2,000만 499달러(440달러), 5,000만 949달러(835달러)이고, Professional은 2,000만 849달러(750달러)부터 1억 2,199달러(1,935달러)까지입니다. 한도를 넘는 이벤트는 On-Demand로 추가 청구되며 단가는 공개되지 않았습니다. 월 1,000만 행을 3년 옮기면 Meltano Open 864달러(서버 포함), Stitch 연 5,400달러, Hevo 연 15,840달러, Meltano Cloud Starter 45,745.50달러입니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/meltano-vs-stitch-data-vs-hevo-data-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/meltano-vs-stitch-data-vs-hevo-data-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/meltano-vs-stitch-data-vs-hevo-data-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/meltano-vs-stitch-data-vs-hevo-data-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/meltano-vs-stitch-data-vs-hevo-data-pricing.html">
+  <meta property="og:title" content="Meltano vs Stitch vs Hevo 2027: 행·이벤트 한도와 초과 과금, 3년 총비용 비교">
+  <meta property="og:description" content="Meltano: Open 자체 설치 무료 · Cloud Starter 연 12,000파운드(약 15,248.50달러) 월 200시간 + 시간당 2파운드 · Growth 연 30,000파운드(약 38,120.40달러) 2,000시간 · Stitch Standard 500만 행 100달러, 1,000만 180달러, 2,500만 350달러, 5,000만 500달러, 1억 750달러, 3억 1,250달러/월(연 결제 두 달 무료) · Advanced 연 월 1,500달러 1억 행 · Premium 연 월 3,000달러 10억 행 · Hevo Starter 500만 299달러(연 265달러), 2,000만 499달러(440달러), 5,000만 949달러(835달러) · Professional 2,000만 849달러(750달러)~1억 2,199달러(1,935달러) · 초과 단가 미공개 · 3년(1,000만 행): Meltano Open 864 &lt; Stitch 5,400 &lt; Hevo 15,840 &lt; Meltano Cloud 45,745.50달러">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/meltano-vs-stitch-data-vs-hevo-data-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Meltano·Stitch·Hevo Data 요금과 행·이벤트 한도, 초과 과금 비교, 2027-01-02 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meltano vs Stitch vs Hevo 2027: 행·이벤트 한도와 초과 과금, 3년 총비용 비교">
+  <meta name="twitter:description" content="Meltano: Open 자체 설치 무료 · Cloud Starter 연 12,000파운드(약 15,248.50달러) 월 200시간 + 시간당 2파운드 · Growth 연 30,000파운드(약 38,120.40달러) 2,000시간 · Stitch Standard 500만 행 100달러, 1,000만 180달러, 2,500만 350달러, 5,000만 500달러, 1억 750달러, 3억 1,250달러/월(연 결제 두 달 무료) · Advanced 연 월 1,500달러 1억 행 · Premium 연 월 3,000달러 10억 행 · Hevo Starter 500만 299달러(연 265달러), 2,000만 499달러(440달러), 5,000만 949달러(835달러) · Professional 2,000만 849달러(750달러)~1억 2,199달러(1,935달러) · 초과 단가 미공개 · 3년(1,000만 행): Meltano Open 864 &lt; Stitch 5,400 &lt; Hevo 15,840 &lt; Meltano Cloud 45,745.50달러">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/meltano-vs-stitch-data-vs-hevo-data-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Meltano vs Stitch vs Hevo 2027: 행·이벤트 한도와 초과 과금, 3년 총비용 비교",
+  "url": "https://a2alabs.dev/meltano-vs-stitch-data-vs-hevo-data-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2027-01-02 01:05 KST 확인. Meltano는 행이 아니라 컴퓨트 시간으로 과금합니다. 자체 설치 오픈소스 Meltano Open은 무료, Meltano Cloud Starter는 연 12,000파운드(약 15,248.50달러)에 월 200 컴퓨트 시간과 초과 시간당 2.00파운드, Growth는 연 30,000파운드(약 38,120.40달러)에 2,000시간입니다. Stitch(클릭 제품)는 Standard를 월 적재 행 수로 팝니다. 500만 행 100달러, 1,000만 행 180달러, 2,500만 행 350달러, 5,000만 행 500달러, 1억 행 750달러, 3억 행 1,250달러이고 연 결제는 두 달 무료입니다. Advanced는 연 결제 기준 월 1,500달러에 1억 행, Premium은 월 3,000달러에 10억 행입니다. Hevo는 이벤트로 팝니다. Starter는 500만 이벤트 월 299달러(연 265달러), 2,000만 499달러(440달러), 5,000만 949달러(835달러)이고, Professional은 2,000만 849달러(750달러)부터 1억 2,199달러(1,935달러)까지입니다. 한도를 넘는 이벤트는 On-Demand로 추가 청구되며 단가는 공개되지 않았습니다. 월 1,000만 행을 3년 옮기면 Meltano Open 864달러(서버 포함), Stitch 연 5,400달러, Hevo 연 15,840달러, Meltano Cloud Starter 45,745.50달러입니다.",
+  "numberOfItems": 19,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Meltano Open(자체 설치) — $0 오픈소스 라이선스 + 내 서버",
+      "description": "자체 설치 Meltano Open, 커넥터 600개 이상, Git 기반 파이프라인, 모든 요금제에서 전체 커넥터 사용",
+      "url": "https://www.meltano.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Meltano Try Meltano — $0 30일 동안 컴퓨트 시간 100시간",
+      "description": "30일 전체 플랫폼: 커넥터 600개 이상, 관리 인프라, Meltano AI. 요금제를 고르면 만든 워크스페이스·파이프라인·설정이 그대로 이어짐",
+      "url": "https://www.meltano.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Meltano Starter — $1,270.71 월(£1,000/월, 연 £12,000 ≈ $15,248.50)",
+      "description": "월 200 컴퓨트 시간, 관리 인프라, 워크스페이스 5개, 사용자 무제한, 커넥터 600개 이상, Usage connector, Reverse ETL, Meltano AI, 엔터프라이즈 보안, 공유 슬랙 지원",
+      "url": "https://www.meltano.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Meltano Growth — $3,176.70 월(£2,500/월, 연 £30,000 ≈ $38,120.40)",
+      "description": "월 2,000 컴퓨트 시간, 워크스페이스 50개, 분기 시간 이월, 대화형 분석(베타), 화이트글러브 온보딩, Fivetran·Stitch·다른 도구·Meltano Open에서 이주, 지정 담당자, 당일 지원",
+      "url": "https://www.meltano.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Meltano Enterprise — 맞춤 팀에 맞춘 조건",
+      "description": "컴퓨트 시간 무제한·초과 없음, 워크스페이스 무제한, 자사 클라우드 사용, 엔지니어링 시간 포함, 전담 계정 매니저, 분기 아키텍처 검토, 맞춤 가동 보장, 보안·규정 검토",
+      "url": "https://www.meltano.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Stitch Standard 500만 행 — $100 월(연 $1,000)",
+      "description": "월 500만 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화, 7일 추출 로그 보관, SOC 2 Type II·ISO 27001, 알림 확장",
+      "url": "https://www.stitchdata.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Stitch Standard 1,000만 행 — $180 월(연 $1,800)",
+      "description": "월 1,000만 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화와 로그 보관, SOC 2·ISO 27001",
+      "url": "https://www.stitchdata.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Stitch Standard 2,500만 행 — $350 월(연 $3,500)",
+      "description": "월 2,500만 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화와 로그 보관, SOC 2·ISO 27001",
+      "url": "https://www.stitchdata.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Stitch Standard 5,000만 행 — $500 월(연 $5,000)",
+      "description": "월 5,000만 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화와 로그 보관, SOC 2·ISO 27001",
+      "url": "https://www.stitchdata.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Stitch Standard 1억 행 — $750 월(연 $7,500)",
+      "description": "월 1억 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화와 로그 보관, SOC 2·ISO 27001",
+      "url": "https://www.stitchdata.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Stitch Standard 3억 행 — $1,250 월(연 $12,500)",
+      "description": "월 3억 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화와 로그 보관, SOC 2·ISO 27001",
+      "url": "https://www.stitchdata.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Stitch Advanced — $1,500 연 결제 기준 월(연 $18,000)",
+      "description": "월 1억 행, 목적지 3곳, Enterprise 소스 무제한, 사용자 무제한, 추출 로그 60일 보관, 적재 후 웹훅, 고급 스케줄, 연결 API, 추가 행·목적지 구매 가능",
+      "url": "https://www.stitchdata.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Stitch Premium — $3,000 연 결제 기준 월(연 $36,000)",
+      "description": "월 10억 행, 목적지 5곳, Enterprise 소스 무제한, 사용자 무제한, 추출 로그 60일 보관, 고급 기능, 추가 행·목적지 구매 가능",
+      "url": "https://www.stitchdata.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Hevo Starter 5M 이벤트 — $265 연 결제 기준 월(월 $299)",
+      "description": "월 500만 이벤트, 커넥터 400개 이상, 소스·파이프라인 무제한, dbt 연동, 1시간 스케줄, 사용자 10명, SSH·SSL, 24시간 이메일·채팅 지원",
+      "url": "https://hevodata.com/pricing/pipeline/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "Hevo Starter 20M 이벤트 — $440 연 결제 기준 월(월 $499)",
+      "description": "월 2,000만 이벤트, 커넥터 400개 이상, 소스·파이프라인 무제한, dbt 연동, 1시간 스케줄, 사용자 10명, SSH·SSL, 24시간 지원",
+      "url": "https://hevodata.com/pricing/pipeline/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "name": "Hevo Starter 50M 이벤트 — $835 연 결제 기준 월(월 $949)",
+      "description": "월 5,000만 이벤트, 커넥터 400개 이상, 소스·파이프라인 무제한, dbt 연동, 1시간 스케줄, 사용자 10명, SSH·SSL, 24시간 지원",
+      "url": "https://hevodata.com/pricing/pipeline/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "name": "Hevo Professional 20M 이벤트 — $750 연 결제 기준 월(월 $849)",
+      "description": "월 2,000만 이벤트, 사용자 무제한, 파이프라인 자동화용 Hevo API, Reverse SSH, 추가 상품 가능, 1시간 스케줄, dbt 연동, 커넥터 400개 이상",
+      "url": "https://hevodata.com/pricing/pipeline/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "name": "Hevo Professional 100M 이벤트 — $1,935 연 결제 기준 월(월 $2,199)",
+      "description": "월 1억 이벤트, 사용자 무제한, Hevo API, Reverse SSH, 추가 상품 가능, 1시간 스케줄, dbt 연동, 커넥터 400개 이상",
+      "url": "https://hevodata.com/pricing/pipeline/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "name": "Hevo Enterprise — 맞춤 파이프라인당 데이터 무제한 고정 가격",
+      "description": "Professional 기능에 파이프라인당 데이터 무제한, 스트리밍 파이프라인, 역할 기반 접근 제어, 단일 로그인, 다중 워크스페이스, VPC 피어링, 고급 보안 인증서, 계약 바이아웃",
+      "url": "https://hevodata.com/pricing/pipeline/",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/meltano-vs-stitch-data-vs-hevo-data-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "월 1,000만 행을 옮기면 어느 적재 도구가 가장 싼가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자체 설치 Meltano Open이 월 24달러 서버를 포함해 3년 864달러로 가장 싸고, Stitch Standard 1,000만 행이 연 결제 5,400달러(월 결제 6,480달러)로 뒤를 잇습니다. Hevo Starter는 1,000만 이벤트가 2,000만 구간으로 올라가 연 15,840달러이고, Meltano Cloud Starter는 연 12,000파운드로 45,745.50달러입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Meltano 클라우드는 어떻게 과금하나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Meltano Cloud는 컴퓨트 시간, 즉 관리 인프라가 파이프라인을 실제로 실행한 시간으로 받습니다. Starter는 연 12,000파운드(약 15,248.50달러)에 월 200시간이 포함되고 이후 시간당 2.00파운드, Growth는 연 30,000파운드(약 38,120.40달러)에 2,000시간이 포함되고 분기 20% 여유를 넘을 때만 시간당 1.75파운드, Enterprise는 무제한이라 초과가 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Meltano Open은 정말 무료인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. Meltano Open은 자체 설치 오픈소스 버전으로 커넥터 600개 이상과 Git 기반 파이프라인을 라이선스 비용 없이 씁니다. 서버 값은 내고 인프라·모니터링·가동 시간은 직접 관리해야 합니다. Meltano 자주 묻는 질문도 Open은 시험용으로는 좋지만 전담 데브옵스 팀이 없는 운영 팀에는 Cloud가 맞는다고 적습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Stitch는 요금제를 넘는 행에 얼마를 받나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stitch Standard에는 공개된 초과 요금이 없고, 대신 행 선택 칸(월 500만·1,000만·2,500만·5,000만·1억·2억·3억 행)을 올려서 고릅니다. 추가 행은 Advanced와 Premium에만 있고 가격은 공개되지 않았습니다. 새 통합마다 7일 유예 기간에는 사용량이 행 한도에 포함되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hevo 이벤트 한도를 넘으면 어떻게 되나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "플랜 할당량을 넘는 이벤트는 On-Demand로 간주되어 플랜 위에 추가 청구됩니다. On-Demand 크레딧 한도를 플랜 이벤트의 최대 60%(2,000만 플랜이면 1,200만 건)까지 100만 건 번들로 설정할 수 있고 소진하면 Hevo가 알려 줍니다. 크레딧 이벤트 단가는 플랜과 할당량에 따라 다르며 공개되지 않았습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hevo는 수정과 삭제도 이벤트로 세나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. Hevo는 목적지에 삽입·수정·삭제된 레코드 하나하나를 이벤트로 정의하고, 유료 요금제에서는 이 이벤트를 소스·파이프라인 무제한에서 합산해 씁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Stitch Advanced와 Premium은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Advanced는 연 결제 기준 월 1,500달러(연 18,000달러)로 1억 행, 목적지 3곳, Enterprise 소스·사용자 무제한, 추출 로그 60일 보관, API 접근을 줍니다. Premium은 연 결제 기준 월 3,000달러(연 36,000달러)로 10억 행과 목적지 5곳입니다. 둘 다 추가 행·목적지를 살 수 있지만 가격은 공개되지 않았습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세 도구 모두 무료 체험이 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Meltano는 Try Meltano로 30일 동안 컴퓨트 시간 100시간을 무료로 주고 데모 통화 시 60일로 연장합니다. Stitch는 14일 무료 체험으로 행 무제한과 모든 플랜 통합을 쓰고 카드가 필요 없습니다. Hevo 요금 페이지에는 무료 요금제나 체험 버튼이 없고, 별도 안내로 14일 무료 체험을 제공한다고 적혀 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월 2,500만 행이면 어디가 싼가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stitch Standard 2,500만 행이 월 350달러로 3년 10,500달러(연 결제, 월 결제 12,600달러)이고, Hevo Starter는 2,500만 구간이 없어 5,000만 구간으로 올라가 연 월 835달러로 3년 30,060달러입니다. Meltano Cloud Starter는 월 200 컴퓨트 시간으로 충분하면 45,745.50달러입니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Meltano vs Stitch vs Hevo 가격 비교",
+      "item": "https://a2alabs.dev/meltano-vs-stitch-data-vs-hevo-data-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Meltano vs Stitch vs Hevo 2027: 행·이벤트 한도와 초과 과금, 3년 총비용 비교",
+  "description": "2027-01-02 01:05 KST 확인. Meltano는 행이 아니라 컴퓨트 시간으로 과금합니다. 자체 설치 오픈소스 Meltano Open은 무료, Meltano Cloud Starter는 연 12,000파운드(약 15,248.50달러)에 월 200 컴퓨트 시간과 초과 시간당 2.00파운드, Growth는 연 30,000파운드(약 38,120.40달러)에 2,000시간입니다. Stitch(클릭 제품)는 Standard를 월 적재 행 수로 팝니다. 500만 행 100달러, 1,000만 행 180달러, 2,500만 행 350달러, 5,000만 행 500달러, 1억 행 750달러, 3억 행 1,250달러이고 연 결제는 두 달 무료입니다. Advanced는 연 결제 기준 월 1,500달러에 1억 행, Premium은 월 3,000달러에 10억 행입니다. Hevo는 이벤트로 팝니다. Starter는 500만 이벤트 월 299달러(연 265달러), 2,000만 499달러(440달러), 5,000만 949달러(835달러)이고, Professional은 2,000만 849달러(750달러)부터 1억 2,199달러(1,935달러)까지입니다. 한도를 넘는 이벤트는 On-Demand로 추가 청구되며 단가는 공개되지 않았습니다. 월 1,000만 행을 3년 옮기면 Meltano Open 864달러(서버 포함), Stitch 연 5,400달러, Hevo 연 15,840달러, Meltano Cloud Starter 45,745.50달러입니다.",
+  "url": "https://a2alabs.dev/meltano-vs-stitch-data-vs-hevo-data-pricing.html",
+  "image": "https://a2alabs.dev/en/og/meltano-vs-stitch-data-vs-hevo-data-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Meltano vs Stitch vs Hevo 가격 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2027-01-02 01:05 KST 확인 · 미국 달러(파운드 환산)</li>
+      <li>데이터 적재(ELT) · 행, 이벤트, 컴퓨트 시간, 초과 요금</li>
+      <li>Meltano · Stitch · Hevo</li>
+    </ul>
+    <h1>
+      Meltano vs Stitch vs Hevo 2027: 행·이벤트 한도와 초과 과금, 3년 총비용 비교
+      <span class="h1-sub">무료 행 한도와 이벤트 구간, 컴퓨트 시간까지 따지면 3년 동안 어느 데이터 적재 도구가 쌀까?</span>
+    </h1>
+    <div class="lede">
+      <p>데이터 적재 도구는 모두 무료 시작을 내세우지만, 과금 계량기가 서로 다릅니다. Meltano는 <strong>컴퓨트 시간</strong>, Stitch는 <strong>적재한 행 수</strong>, Hevo는 <strong>이벤트</strong>(목적지에 삽입·수정·삭제된 레코드)로 돈을 받습니다. 2027-01-02 01:05 KST에 <strong>Meltano</strong>, <strong>Stitch</strong>(클릭 제품), <strong>Hevo Data</strong>의 공식 요금 페이지를 직접 읽었고, Meltano의 파운드 가격은 ECB 기준 환율 1파운드=1.27071달러로 환산했습니다.</p>
+      <p><strong>Meltano</strong>는 오픈소스 핵심인 <strong>Meltano Open</strong>을 자체 설치용으로 무료로 둡니다(커넥터 600개 이상, 서버는 직접 부담). 관리형 클라우드는 컴퓨트 시간으로 팝니다. <strong>Starter는 연 12,000파운드(월 약 1,270.71달러, 연 약 15,248.50달러)에 월 200 컴퓨트 시간</strong>이 포함되고 이후 시간당 2.00파운드이며, <strong>Growth는 연 30,000파운드(월 약 3,176.70달러)에 2,000시간</strong>이고 분기 풀의 20%를 넘는 부분부터 시간당 1.75파운드입니다. <strong>Stitch Standard</strong>는 <strong>500만 행에 월 100달러</strong>에서 시작해 1,000만 행 180달러, 2,500만 행 350달러, 5,000만 행 500달러, 1억 행 750달러, 2억 행 1,000달러, 3억 행 1,250달러로 올라가며 연 결제는 두 달을 무료로 줍니다. <strong>Hevo Starter</strong>는 <strong>500만 이벤트에 월 299달러(연 265달러)</strong>이고 2,000만 이벤트 499달러(440달러), 5,000만 이벤트 949달러(835달러)로 뜁니다.</p>
+      <p>월 1,000만 건의 행 변경을 목적지 한 곳으로 3년 옮긴다고 하면, <strong>Meltano Open은 월 24달러 서버를 포함해 864달러</strong>, <strong>Stitch Standard 1,000만 행은 연 결제 5,400달러</strong>(월 결제 6,480달러), <strong>Hevo Starter는 연 15,840달러</strong>(월 결제 17,964달러)인데 1,000만 이벤트가 500만 구간에 들어가지 않아 2,000만 구간으로 올라가기 때문입니다. <strong>Meltano Cloud Starter는 45,745.50달러</strong>입니다. 2,500만 행이면 Stitch 연 10,500달러, Hevo 연 30,060달러이고, 1억 행이면 Stitch Standard 연 22,500달러, Stitch Advanced 54,000달러, Hevo Professional 69,660달러입니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-02T01:05+09:00">2027-01-02 01:05 KST</time> (16:05 UTC)</li>
+      <li><strong>기준</strong>데이터 적재(ELT) 도구 · 행, 이벤트, 컴퓨트 시간, 초과 요금 · 세금 전 미국 달러(파운드 환산)</li>
+      <li><strong>통화</strong>세금 전 미국 달러(ECB 2026-12-31 환율로 파운드 환산)</li>
+      <li><strong>플랜</strong>Meltano Open/Try/Starter/Growth/Enterprise · Stitch Standard/Advanced/Premium · Hevo Starter/Professional/Enterprise</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-02 01:05 KST · USD · 데이터 적재 도구 · 행, 이벤트, 컴퓨트 시간, 초과 요금 · official pages · Prices may change</p>
+        <p>이 페이지에는 제휴·협찬 링크가 없습니다. 모든 링크는 각 사업자 공식 요금 페이지로 바로 연결되고 수수료를 받지 않습니다. 파이프라인을 직접 돌려 처리 속도를 재지는 않았습니다. 가격과 포함 한도는 2027-01-02 01:05 KST 공식 페이지에 표시된 값입니다. Meltano는 클라우드 가격을 파운드로만 공개해 ECB 2026-12-31 기준 환율(1유로=1.0585달러, 1파운드=0.83300유로이므로 1파운드=1.27071달러)로 환산하고 파운드 금액도 함께 적었습니다. Stitch의 Standard 구간 가격은 요금 페이지 자체 데이터(500만·1,000만·2,500만·5,000만·1억·2억·3억 행)에서 가져왔고, 추가 행·추가 목적지 가격은 공개되지 않았습니다. Hevo의 한도 초과 On-Demand 요율도 미공개입니다. 3년 총액은 명시한 가정으로 직접 계산한 세금 전 값입니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 무료 행 한도와 이벤트 구간, 컴퓨트 시간까지 따지면 어느 적재 도구가 가장 쌀까? — 한눈에 보기</h2>
+      <p class="section-lead"><strong>월 1,000만 건의 행 변경을 옮기는 작은 팀이면 자체 설치 Meltano Open이 3년 864달러로 가장 쌉니다</strong> — 소프트웨어는 0달러이고 월 24달러 서버만 냅니다. <strong>관리형 중에서는 Stitch Standard 1,000만 행이 연 결제 5,400달러로 가장 쌉니다</strong>(월 결제 6,480달러). <strong>Hevo Starter는 연 15,840달러</strong>(월 결제 17,964달러)인데 1,000만 이벤트가 500만 구간에 들어가지 않아 월 440달러짜리 2,000만 구간으로 올라가기 때문입니다. <strong>Meltano Cloud Starter는 연 12,000파운드(약 15,248.50달러)로 3년 45,745.50달러</strong>이고 월 200 컴퓨트 시간만 포함됩니다. Stitch의 약점은 추가 행과 추가 목적지 가격이 공개되지 않고 갱신된 행도 매번 다시 세는 점이고, Hevo의 약점은 2,000만에서 5,000만 이벤트로 올라갈 때 Starter가 월 440달러에서 835달러로 뛰는 구간 절벽입니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · MELTANO VS STITCH VS HEVO · 확인 2027-01-02 01:05 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">한눈에 보기 — 사용량, 행·이벤트 계산 방식, 직접 운영 의향에 따른 추천 (미국 달러, 2027-01-02 01:05 KST 확인)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">월 1,000만 건 행 변경, 목적지 1곳, 서버를 직접 운영할 수 있을 때</th>
+                <td><strong>Meltano Open(자체 설치)</strong></td>
+                <td><span class="price-main">$864</span><br><span class="price-sub">3년: 라이선스 $0 + 월 $24 서버</span></td>
+                <td>커넥터 600개 이상, Git 기반 파이프라인, 모든 요금제에서 전체 커넥터 사용. 서버는 직접 준비하고 모니터링(이 시나리오는 디지털오션 Basic 4GiB·2 vCPU·80GiB 월 24달러)</td>
+                <td class="qa-trap">864달러는 서버 값만입니다. 업그레이드, 모니터링, 실패한 실행을 손보는 엔지니어 시간은 포함되지 않습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 1,000만 건 행 변경, 서버 없이 관리형 도구를 원할 때</th>
+                <td><strong>Stitch Standard 1,000만 행</strong></td>
+                <td><span class="price-main">$180</span><br><span class="price-sub">월 180달러(연 1,800달러 · 3년 5,400달러)</span></td>
+                <td>월 1,000만 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화, 7일 추출 로그 보관, SOC 2 Type II·ISO 27001 준수, 알림 확장</td>
+                <td class="qa-trap">갱신된 행도 매번 다시 세므로 매일 전체를 다시 적재하는 표는 1,000만 행이 30배로 불어날 수 있습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">관리형 도구로 월 2,500만 행을 옮길 때</th>
+                <td><strong>Stitch Standard 2,500만 행</strong></td>
+                <td><span class="price-main">$350</span><br><span class="price-sub">월 350달러(연 3,500달러 · 3년 10,500달러)</span></td>
+                <td>월 2,500만 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화와 로그 보관, SOC 2·ISO 27001</td>
+                <td class="qa-trap">Hevo에는 2,500만 구간이 없어 2,000만(440달러)에서 5,000만(835달러)으로 뛰고, 3년 30,060달러가 됩니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 1억 행, 창고 하나와 Standard 소스면 충분할 때</th>
+                <td><strong>Stitch Standard 1억 행</strong></td>
+                <td><span class="price-main">$750</span><br><span class="price-sub">월 750달러(연 7,500달러 · 3년 22,500달러)</span></td>
+                <td>월 1억 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화와 로그 보관, SOC 2·ISO 27001</td>
+                <td class="qa-trap">이 사용량이면 Stitch Advanced(연 월 1,500달러)가 목적지 3곳, 사용자 무제한, API 접근을 두 배 값에 줍니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 1억 건 행 변경, 사용자 무제한과 API 접근, 목적지 3곳이 필요할 때</th>
+                <td><strong>Stitch Advanced</strong></td>
+                <td><span class="price-main">$1,500</span><br><span class="price-sub">연 결제 기준 월(연 18,000달러 · 3년 54,000달러)</span></td>
+                <td>월 1억 행, 목적지 3곳, Enterprise 소스 무제한, 사용자 무제한, 추출 로그 60일 보관, 적재 후 웹훅, 고급 스케줄, 연결 API, 추가 행·목적지 구매 가능</td>
+                <td class="qa-trap">Standard 1억 행의 두 배입니다. Hevo Professional 1억 이벤트는 연 월 1,935달러로 3년 69,660달러라 15,660달러 더 비쌉니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">관리형 지출을 묶어 두고 월 500만 이벤트 이하로 쓸 때</th>
+                <td><strong>Hevo Starter 5M</strong></td>
+                <td><span class="price-main">$265</span><br><span class="price-sub">연 결제 기준 월(월 299달러 · 3년 9,540달러)</span></td>
+                <td>월 500만 이벤트, 커넥터 400개 이상, 소스·파이프라인 무제한, dbt 연동, 1시간 스케줄, 사용자 10명, SSH·SSL, 24시간 이메일·채팅 지원</td>
+                <td class="qa-trap">다음 구간은 2,000만 이벤트 월 440달러로 66% 오르고, 500만 구간은 100만 이벤트당 53달러로 5,000만 구간(16.70달러)보다 비쌉니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 1,000만~2,000만 이벤트, 사용자 무제한과 API 자동화가 필요할 때</th>
+                <td><strong>Hevo Professional 20M</strong></td>
+                <td><span class="price-main">$750</span><br><span class="price-sub">연 결제 기준 월(월 849달러 · 3년 27,000달러)</span></td>
+                <td>월 2,000만 이벤트, 사용자 무제한, 파이프라인 자동화용 Hevo API, Reverse SSH, 추가 상품 가능, 1시간 스케줄, dbt 연동, 커넥터 400개 이상</td>
+                <td class="qa-trap">Starter 2,000만이 월 440달러로 같은 이벤트를 주고, Professional은 사용자 무제한과 API 때문에 월 310달러를 더 냅니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">행·이벤트 계량 없이 파이프라인당 고정 가격을 원할 때</th>
+                <td><strong>Hevo Enterprise</strong></td>
+                <td><span class="price-main">맞춤</span><br><span class="price-sub">파이프라인당 데이터 무제한 고정 가격</span></td>
+                <td>Professional 기능에 파이프라인당 데이터 무제한, 스트리밍 파이프라인, 역할 기반 접근 제어, 단일 로그인, 다중 워크스페이스, VPC 피어링, 고급 보안 인증서, 계약 바이아웃 추가</td>
+                <td class="qa-trap">이벤트 세기를 멈추는 길은 가격이 공개되지 않은 맞춤 연 계약뿐입니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">모든 3년 총액의 가정: 월 1,000만 건 행 변경(Hevo는 1,000만 이벤트), 목적지 1곳, 파이프라인 1개, 사용자 2명, 월 약 100 컴퓨트 시간, 36개월, 세금 전, 가능한 곳은 연 결제. Meltano Open: 라이선스 $0 + 디지털오션 Basic 4GiB·2 vCPU·80GiB 월 $24 × 36 = $864. Meltano Cloud Starter: 연 £12,000 = 연 $15,248.50 × 3 = $45,745.50(월 200 컴퓨트 시간 포함, 100 사용). Stitch Standard 1,000만 행: $180 × 36 = $6,480(월 결제), $1,800 × 3 = $5,400(연 결제). Hevo Starter: 1,000만 이벤트는 500만 구간에 들어가지 않아 2,000만 구간 적용 — $440 × 36 = $15,840(연 결제), $499 × 36 = $17,964(월 결제). 2,500만 행: Stitch Standard $350 × 36 = $12,600($10,500 연 결제), Hevo Starter 5,000만 $835 × 36 = $30,060($34,164 월 결제). 1억 행: Stitch Standard $750 × 36 = $27,000($22,500 연 결제), Stitch Advanced $1,500 × 36 = $54,000, Hevo Professional 1억 $1,935 × 36 = $69,660($79,164 월 결제). Meltano Growth: £30,000 × 3 = $114,361.20.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">자체 설치 Meltano Open이 월 24달러 서버를 포함해 3년 864달러로 가장 싸고, 관리형 중에서는 Stitch Standard 1,000만 행이 연 결제 5,400달러(월 결제 6,480달러)로 가장 쌉니다. Hevo Starter는 1,000만 이벤트가 2,000만 구간으로 올라가 연 15,840달러이고, Meltano Cloud Starter는 연 12,000파운드로 45,745.50달러입니다.</p>
+        <ul class="tldr-points">
+          <li><strong>Meltano:</strong> Open 자체 설치 무료(커넥터 600개 이상, 서버 직접 운영), Try Meltano는 30일 무료에 컴퓨트 시간 100시간, Cloud Starter 연 12,000파운드(약 15,248.50달러)에 월 200시간 포함 이후 시간당 2.00파운드, Growth 연 30,000파운드(약 38,120.40달러)에 2,000시간 포함 이후 분기 20% 초과분부터 시간당 1.75파운드, Enterprise 맞춤.</li>
+          <li><strong>Stitch:</strong> Standard 월 100달러(500만 행), 180달러(1,000만), 350달러(2,500만), 500달러(5,000만), 750달러(1억), 1,000달러(2억), 1,250달러(3억). 연 결제는 두 달 무료. Advanced 연 월 1,500달러(1억 행, 목적지 3곳), Premium 연 월 3,000달러(10억 행, 목적지 5곳), 14일 무료 체험.</li>
+          <li><strong>Hevo:</strong> Starter 500만 이벤트 월 299달러/연 265달러, 2,000만 499/440달러, 5,000만 949/835달러. Professional 2,000만 849/750달러, 5,000만 1,499/1,320달러, 1억 2,199/1,935달러. Enterprise 맞춤, 연 결제 12% 할인.</li>
+          <li><strong>1,000만 행 3년 총액:</strong> Meltano Open 864달러(서버만) < Stitch 연 5,400달러 < Hevo 연 15,840달러 < Meltano Cloud Starter 45,745.50달러.</li>
+          <li><strong>구간 절벽:</strong> Hevo Starter는 2,000만(월 440달러)에서 5,000만(월 835달러) 사이 구간이 없고, Stitch는 1,000만→2,500만→5,000만처럼 고정 칸이며, Meltano는 월 200시간을 넘는 실제 사용 시간만 시간당 과금합니다.</li>
+          <li><strong>무엇을 세나:</strong> Stitch는 갱신과 전체 재적재를 포함해 적재한 모든 행을, Hevo는 목적지에 삽입·수정·삭제된 모든 레코드를, Meltano는 파이프라인이 실제로 돈 시간만 셉니다.</li>
+          <li><strong>가격 미공개 항목:</strong> Stitch 추가 행·추가 목적지, Hevo On-Demand 크레딧 단가(플랜 이벤트의 최대 60%), Meltano Enterprise, Stitch 국제 가격(미국 가격만 표시).</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">1,000만 행 최저 · 3년 864달러</span>
+          <h3>Meltano Open(자체 설치)</h3>
+          <p class="pick-price">라이선스 $0 + 내 서버(이 시나리오 월 $24) · 커넥터 600개 이상 · Git 기반</p>
+          <p>자체 서버에 올리는 무료 오픈소스 Meltano Open이 월 24달러 디지털오션 서버를 포함해 3년 864달러로 가장 쌉니다. 커넥터 600개 이상과 Git 기반 파이프라인을 다 쓰지만 모니터링·업그레이드·가동 시간은 직접 책임집니다. 반면 Meltano Cloud Starter는 연 12,000파운드(약 15,248.50달러)에 월 200 컴퓨트 시간입니다.</p>
+          <a class="pick-link" href="#card-meltano">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">관리형 최저 · 1,000만 행 연 5,400달러</span>
+          <h3>Stitch Standard 10M</h3>
+          <p class="pick-price">월 $180(연 $1,800) · 1,000만 행 · 목적지 1곳 · Standard 소스 10개 · 사용자 5명</p>
+          <p>Stitch Standard는 적재 행으로 과금하며 500만 행 100달러부터 3억 행 1,250달러까지 월 단위로 오르고, 연 결제는 두 달을 무료로 줍니다. Standard는 목적지 1곳, Standard 소스 10개, 사용자 5명으로 제한되고 추가 행·API 접근이 없어, 그게 필요하면 연 월 1,500달러짜리 Advanced로 올라가야 합니다.</p>
+          <a class="pick-link" href="#card-stitch">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">고정 이벤트 구간 · On-Demand 상한 설정</span>
+          <h3>Hevo Starter 20M</h3>
+          <p class="pick-price">연 월 $440(월 $499) · 2,000만 이벤트 · 사용자 10명 · On-Demand 크레딧 최대 60%</p>
+          <p>Hevo는 Starter를 500만(연 265달러), 2,000만(440달러), 5,000만(835달러) 세 칸으로 팝니다. 한도를 넘는 이벤트는 On-Demand로 추가 청구되고, 그 크레딧을 플랜 이벤트의 최대 60%까지 상한으로 둘 수 있지만 이벤트당 단가는 공개되지 않습니다. 2,000만과 5,000만 사이 구간이 없어 2,500만 이벤트도 월 835달러를 냅니다.</p>
+          <a class="pick-link" href="#card-hevo">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 행·이벤트·시간으로 받는 데이터 적재 요금에는 어떤 함정이 있을까?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">행·이벤트·컴퓨트 시간·미공개 초과 요금에 숨은 여덟 가지 함정</p>
+            <p><strong>Stitch와 Hevo는 표 크기가 아니라 변경을 셉니다.</strong> Stitch는 갱신되어 다시 적재된 행도 매번 세므로 100만 행 표를 매일 전체 재적재하면 한 달 약 3,000만 행이 됩니다. Hevo는 목적지에 삽입·수정·삭제된 레코드 하나하나를 이벤트로 셉니다. Meltano는 대신 파이프라인이 돈 시간을 셉니다.</p>
+            <p><strong>Hevo 이벤트 칸은 세 개뿐입니다.</strong> Starter는 500만·2,000만·5,000만, Professional은 2,000만·5,000만·1억 이벤트를 팝니다. 2,500만 이벤트가 필요한 팀은 2,000만 요금에 초과분을 더하는 게 아니라 5,000만 구간으로 올라가 연 결제 기준 월 835달러(2,000만은 440달러)를 냅니다. 2,500만 이벤트를 월 단위로 쓰면 3년 30,060달러입니다.</p>
+            <p><strong>Stitch Standard에는 초과 요금이 아니라 더 큰 칸이 있습니다.</strong> Standard는 월 500만~3억 행을 7개 고정 칸으로 팔고, 고른 행 수가 늘수록 가격이 오른다고 적습니다. 추가 행은 Advanced와 Premium에만 있고 가격은 공개되지 않습니다. Standard는 목적지 1곳, Standard 소스 10개, 사용자 5명으로도 묶여 있습니다.</p>
+            <p><strong>Meltano Cloud는 컴퓨트 시간으로 받고, 월 200시간은 쉽게 넘습니다.</strong> Starter는 연 12,000파운드에 월 200 컴퓨트 시간이 포함되고 이후 시간당 2.00파운드입니다. Meltano의 예시대로 30분 걸리는 동기화를 하루 두 번 돌리면 월 30시간이므로, 그런 파이프라인 6~7개면 Starter 한도가 찹니다. Growth는 2,000시간에 분기 20% 여유를 주고 이후 시간당 1.75파운드입니다.</p>
+            <p><strong>Meltano 클라우드 가격은 파운드·연 결제만 있습니다.</strong> 연 £12,000과 £30,000은 ECB 2026-12-31 환율로 약 15,248.50달러와 38,120.40달러이고, 달러 청구서는 환율에 따라 달라집니다. 월 결제 요금제는 없습니다.</p>
+            <p><strong>Hevo On-Demand 단가는 공개되지 않았습니다.</strong> 플랜 한도를 넘는 이벤트는 On-Demand로 청구됩니다. Hevo는 On-Demand 크레딧 한도를 플랜 이벤트의 최대 60%(2,000만 플랜이면 1,200만)까지 100만 건 번들로 설정할 수 있고 소진하면 알리지만, 크레딧 이벤트 단가는 “플랜과 쿼터에 따라 다르다”고만 적고 금액이 없습니다. Hevo는 릴리스 2.17부터 단건 On-Demand 이벤트 판매도 중단했습니다.</p>
+            <p><strong>Stitch Advanced와 Premium은 연 계약입니다.</strong> Advanced는 연 결제 기준 월 1,500달러(연 18,000달러), Premium은 월 3,000달러(연 36,000달러)이고 각각 추가 행·목적지를 따로 견적합니다. Stitch는 미국 가격만 보여 주고 해외 구매자는 영업팀에 문의하라고 합니다.</p>
+            <p><strong>세 곳 모두 숨은 추가 항목이 있습니다.</strong> Stitch: Standard의 과거 동기화는 7일, 추출 로그 보관은 Standard 7일·Advanced와 Premium 60일, 의료 정보 보호와 전용 연결은 추가 상품. Hevo: Starter에는 추가 상품 없음, 스트리밍 파이프라인과 단일 로그인은 Enterprise 전용. Meltano: 엔지니어링 시간과 맞춤 커넥터는 추가 상품이고 Meltano AI는 자사 Claude 계정으로 씁니다.</p>
+          <p class="quote">Meltano 요금 페이지(2027-01-02): “행이 아니라 컴퓨트에 돈을 내세요”, “Try Meltano — 30일 동안 컴퓨트 시간 100시간”, “Starter — 연 £12,000 — 월 컴퓨트 시간 200시간 — 이후 시간당 £2.00”, “Growth — 연 £30,000 — 월 컴퓨트 시간 2,000시간 — 분기 20% 여유를 넘으면 시간당 £1.75”, “Starter는 워크스페이스 5개, Growth는 50개”, “30분 걸리는 동기화를 하루 두 번 돌리는 커넥터는 월 약 30시간을 씁니다.” Stitch 요금 페이지: “Standard — $100부터 — 월 행 수(백만): 5, 10, 25, 50, 100, 200, 300”, “Advanced — 월 $1,500 — 연 결제 — 월 1억 행 — 목적지 3곳”, “Premium — 월 $3,000 — 월 10억 행 — 목적지 5곳”, “미국 가격만 해당”, “14일 무료 체험, 카드 불필요.” Hevo 요금 페이지: “Starter — $299 — $265 — 이벤트 5M, 20M, 50M”, “Professional — $849 — $750 — 20M, 50M, 100M”, “연 결제(12% 할인)”, “플랜에 포함된 이벤트 수를 넘으면 어떻게 되나요? 구독 플랜 할당량을 넘는 이벤트 사용은 On-Demand로 간주되어 플랜 위에 추가 청구됩니다.” Hevo 문서: “크레딧 한도는 구독 플랜 이벤트의 최대 60%까지 설정할 수 있습니다 … On-Demand 크레딧 이벤트 가격은 플랜과 할당량에 따라 다릅니다.”</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> Meltano, Stitch, Hevo 요금제를 하나씩 비교하면 어떨까?</h2>
+      <p class="section-lead">공식 페이지에서 확인한 모든 요금제와 한도를 담았습니다. Meltano Open·Try·Starter·Growth·Enterprise, Stitch Standard·Advanced·Premium, Hevo Starter·Professional·Enterprise를 가격, 포함 내용, 한도, 결제 조건, 함정과 함께 정리했습니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>데이터 적재 요금제, 한도, 초과 과금 비교 — 세금 전 미국 달러(파운드 환산), 2027-01-02 01:05 KST 확인</caption>
+          <thead>
+            <tr>
+              <th scope="col">요금제<br><span class="th-sub">사업자 · 등급</span></th>
+              <th scope="col">가격<br><span class="th-sub">미국 달러, 세금 전</span></th>
+              <th scope="col">포함 내용<br><span class="th-sub">행, 이벤트, 컴퓨트</span></th>
+              <th scope="col">한도<br><span class="th-sub">포함 범위</span></th>
+              <th scope="col">결제 조건<br><span class="th-sub">연 결제 또는 월 결제</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 빠뜨린 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Meltano</span>
+                <span class="prod-name">Open(자체 설치)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">오픈소스 라이선스 + 내 서버</span><span class="cta-cell"><a class="cta-sm" href="https://www.meltano.com/pricing" data-tool="meltano" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Meltano">요금 확인</a></span></td>
+              <td>자체 설치 Meltano Open, 커넥터 600개 이상, Git 기반 파이프라인, 모든 요금제에서 전체 커넥터 사용</td>
+              <td>인프라·모니터링·가동 시간 직접 관리, 지원 없음. 문서는 전담 데브옵스 팀이 없으면 운영보다 시험용이라고 안내</td>
+              <td>라이선스 0달러, 서버는 클라우드 사업자가 청구(이 시나리오는 디지털오션 Basic 4GiB·2 vCPU·80GiB 월 24달러)</td>
+              <td class="trap-cell">라이선스는 무료지만 서버와 엔지니어 시간은 무료가 아닙니다. 3년 864달러는 서버 값만입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Meltano</span>
+                <span class="prod-name">Try Meltano</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">30일 동안 컴퓨트 시간 100시간</span><span class="cta-cell"><a class="cta-sm" href="https://www.meltano.com/pricing" data-tool="meltano" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Meltano">요금 확인</a></span></td>
+              <td>30일 전체 플랫폼: 커넥터 600개 이상, 관리 인프라, Meltano AI. 요금제를 고르면 만든 워크스페이스·파이프라인·설정이 그대로 이어짐</td>
+              <td>30일 100 컴퓨트 시간, 회사 이메일 가입, 데모 통화 시 60일로 연장</td>
+              <td>무료, 카드 불필요</td>
+              <td class="trap-cell">100시간은 30분짜리 하루 두 번 파이프라인 3개 남짓한 양이라 시험용으로는 충분하지만 부서 운영에는 부족합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Meltano</span>
+                <span class="prod-name">Starter</span>
+              </th>
+              <td><span class="price-main">$1,270.71</span><span class="price-sub">월(£1,000/월, 연 £12,000 ≈ $15,248.50)</span><span class="cta-cell"><a class="cta-sm" href="https://www.meltano.com/pricing" data-tool="meltano" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Meltano">요금 확인</a></span></td>
+              <td>월 200 컴퓨트 시간, 관리 인프라, 워크스페이스 5개, 사용자 무제한, 커넥터 600개 이상, Usage connector, Reverse ETL, Meltano AI, 엔터프라이즈 보안, 공유 슬랙 지원</td>
+              <td>200시간 초과분 시간당 £2.00(약 $2.54), 엔지니어링 시간·맞춤 커넥터는 추가 상품, 이주 지원 없음</td>
+              <td>연 £12,000(연 결제만, 파운드 표시)</td>
+              <td class="trap-cell">30분 동기화를 하루 두 번 돌리는 커넥터가 월 30시간이라, 그런 파이프라인 7개면 200시간 한도가 찹니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Meltano</span>
+                <span class="prod-name">Growth</span>
+              </th>
+              <td><span class="price-main">$3,176.70</span><span class="price-sub">월(£2,500/월, 연 £30,000 ≈ $38,120.40)</span><span class="cta-cell"><a class="cta-sm" href="https://www.meltano.com/pricing" data-tool="meltano" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Meltano">요금 확인</a></span></td>
+              <td>월 2,000 컴퓨트 시간, 워크스페이스 50개, 분기 시간 이월, 대화형 분석(베타), 화이트글러브 온보딩, Fivetran·Stitch·다른 도구·Meltano Open에서 이주, 지정 담당자, 당일 지원</td>
+              <td>분기 20% 여유를 넘을 때만 시간당 £1.75(약 $2.22), 엔지니어링 시간·맞춤 커넥터는 추가 상품</td>
+              <td>연 £30,000(연 결제만, 파운드 표시)</td>
+              <td class="trap-cell">3년 114,361.20달러로 같은 1,000만 행을 옮기는 Stitch Standard의 21배입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Meltano</span>
+                <span class="prod-name">Enterprise</span>
+              </th>
+              <td><span class="price-main">맞춤</span><span class="price-sub">팀에 맞춘 조건</span><span class="cta-cell"><a class="cta-sm" href="https://www.meltano.com/pricing" data-tool="meltano" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Meltano">요금 확인</a></span></td>
+              <td>컴퓨트 시간 무제한·초과 없음, 워크스페이스 무제한, 자사 클라우드 사용, 엔지니어링 시간 포함, 전담 계정 매니저, 분기 아키텍처 검토, 맞춤 가동 보장, 보안·규정 검토</td>
+              <td>견적만, 맞춤 커넥터는 추가 상품</td>
+              <td>맞춤 계약</td>
+              <td class="trap-cell">초과 과금이 없는 유일한 등급이지만 가격은 공개되지 않았습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Stitch</span>
+                <span class="prod-name">Standard 500만 행</span>
+              </th>
+              <td><span class="price-main">$100</span><span class="price-sub">월(연 $1,000)</span><span class="cta-cell"><a class="cta-sm" href="https://www.stitchdata.com/pricing/" data-tool="stitch" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Stitch">요금 확인</a></span></td>
+              <td>월 500만 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화, 7일 추출 로그 보관, SOC 2 Type II·ISO 27001, 알림 확장</td>
+              <td>Standard에는 고급 기능·웹훅·API 접근·추가 행·의료 정보 보호 없음</td>
+              <td>월 $100 또는 연 $1,000(두 달 무료)</td>
+              <td class="trap-cell">가장 싼 Stitch 요금제도 월 결제면 연 1,200달러로, 서버를 포함한 Meltano Open 864달러보다 비쌉니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Stitch</span>
+                <span class="prod-name">Standard 1,000만 행</span>
+              </th>
+              <td><span class="price-main">$180</span><span class="price-sub">월(연 $1,800)</span><span class="cta-cell"><a class="cta-sm" href="https://www.stitchdata.com/pricing/" data-tool="stitch" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Stitch">요금 확인</a></span></td>
+              <td>월 1,000만 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화와 로그 보관, SOC 2·ISO 27001</td>
+              <td>목적지 1곳·사용자 5명, Standard에는 추가 행 없음</td>
+              <td>월 $180 또는 연 $1,800</td>
+              <td class="trap-cell">새 통합마다 과거 적재 유예가 7일뿐이라 더 긴 과거 적재는 1,000만 행에 포함됩니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Stitch</span>
+                <span class="prod-name">Standard 2,500만 행</span>
+              </th>
+              <td><span class="price-main">$350</span><span class="price-sub">월(연 $3,500)</span><span class="cta-cell"><a class="cta-sm" href="https://www.stitchdata.com/pricing/" data-tool="stitch" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Stitch">요금 확인</a></span></td>
+              <td>월 2,500만 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화와 로그 보관, SOC 2·ISO 27001</td>
+              <td>목적지 1곳·사용자 5명, 고급 스케줄·웹훅 없음</td>
+              <td>월 $350 또는 연 $3,500</td>
+              <td class="trap-cell">2,500만 행에서 Hevo의 다음 구간은 5,000만 행 월 835달러라 Stitch가 월 485달러 쌉니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Stitch</span>
+                <span class="prod-name">Standard 5,000만 행</span>
+              </th>
+              <td><span class="price-main">$500</span><span class="price-sub">월(연 $5,000)</span><span class="cta-cell"><a class="cta-sm" href="https://www.stitchdata.com/pricing/" data-tool="stitch" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Stitch">요금 확인</a></span></td>
+              <td>월 5,000만 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화와 로그 보관, SOC 2·ISO 27001</td>
+              <td>목적지 1곳·사용자 5명, API 접근 없음</td>
+              <td>월 $500 또는 연 $5,000</td>
+              <td class="trap-cell">Hevo Starter 5,000만 이벤트는 연 월 835달러라 같은 사용량에서 Stitch가 월 335달러 쌉니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Stitch</span>
+                <span class="prod-name">Standard 1억 행</span>
+              </th>
+              <td><span class="price-main">$750</span><span class="price-sub">월(연 $7,500)</span><span class="cta-cell"><a class="cta-sm" href="https://www.stitchdata.com/pricing/" data-tool="stitch" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Stitch">요금 확인</a></span></td>
+              <td>월 1억 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화와 로그 보관, SOC 2·ISO 27001</td>
+              <td>여전히 목적지 1곳·사용자 5명, Standard에는 추가 행 없음</td>
+              <td>월 $750 또는 연 $7,500</td>
+              <td class="trap-cell">연 월 1,500달러짜리 Stitch Advanced가 같은 1억 행에 목적지 3곳, 사용자 무제한, API 접근을 더해 줍니다. 값은 두 배입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Stitch</span>
+                <span class="prod-name">Standard 3억 행</span>
+              </th>
+              <td><span class="price-main">$1,250</span><span class="price-sub">월(연 $12,500)</span><span class="cta-cell"><a class="cta-sm" href="https://www.stitchdata.com/pricing/" data-tool="stitch" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Stitch">요금 확인</a></span></td>
+              <td>월 3억 행, 목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화와 로그 보관, SOC 2·ISO 27001</td>
+              <td>Standard 최대 칸, 목적지 1곳·사용자 5명뿐</td>
+              <td>월 $1,250 또는 연 $12,500</td>
+              <td class="trap-cell">연 월 3,000달러짜리 Premium은 10억 행과 목적지 5곳을 줍니다. 행당으로는 싸지만 그 사용량이 필요할 때만 이득입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Stitch</span>
+                <span class="prod-name">Advanced</span>
+              </th>
+              <td><span class="price-main">$1,500</span><span class="price-sub">연 결제 기준 월(연 $18,000)</span><span class="cta-cell"><a class="cta-sm" href="https://www.stitchdata.com/pricing/" data-tool="stitch" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Stitch">요금 확인</a></span></td>
+              <td>월 1억 행, 목적지 3곳, Enterprise 소스 무제한, 사용자 무제한, 추출 로그 60일 보관, 적재 후 웹훅, 고급 스케줄, 연결 API, 추가 행·목적지 구매 가능</td>
+              <td>연 계약만, 추가 행·목적지 가격은 견적, 의료 정보 보호·전용 연결은 추가 상품</td>
+              <td>연 결제, 월 1,500달러로 표시</td>
+              <td class="trap-cell">Standard 1억 행은 월 750달러라 목적지·사용자·API 때문에 두 배를 냅니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">Stitch</span>
+                <span class="prod-name">Premium</span>
+              </th>
+              <td><span class="price-main">$3,000</span><span class="price-sub">연 결제 기준 월(연 $36,000)</span><span class="cta-cell"><a class="cta-sm" href="https://www.stitchdata.com/pricing/" data-tool="stitch" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Stitch">요금 확인</a></span></td>
+              <td>월 10억 행, 목적지 5곳, Enterprise 소스 무제한, 사용자 무제한, 추출 로그 60일 보관, 고급 기능, 추가 행·목적지 구매 가능</td>
+              <td>연 계약만, 의료 정보 보호 계약·고급 연결은 추가 상품</td>
+              <td>연 결제, 월 3,000달러로 표시</td>
+              <td class="trap-cell">10억 행을 쓰든 안 쓰든 내는 값으로 3년이면 108,000달러입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">Hevo</span>
+                <span class="prod-name">Starter 5M 이벤트</span>
+              </th>
+              <td><span class="price-main">$265</span><span class="price-sub">연 결제 기준 월(월 $299)</span><span class="cta-cell"><a class="cta-sm" href="https://hevodata.com/pricing/pipeline/" data-tool="hevo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Hevo">요금 확인</a></span></td>
+              <td>월 500만 이벤트, 커넥터 400개 이상, 소스·파이프라인 무제한, dbt 연동, 1시간 스케줄, 사용자 10명, SSH·SSL, 24시간 이메일·채팅 지원</td>
+              <td>한도 초과 이벤트는 단가 미공개 On-Demand 청구, Starter에는 추가 상품 없음</td>
+              <td>연 월 $265(12% 할인) 또는 월 $299</td>
+              <td class="trap-cell">500만 이벤트와 사용자 10명뿐이고, 다음 구간은 2,000만 이벤트 월 440달러입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">15</span>
+                <span class="prod-brand">Hevo</span>
+                <span class="prod-name">Starter 20M 이벤트</span>
+              </th>
+              <td><span class="price-main">$440</span><span class="price-sub">연 결제 기준 월(월 $499)</span><span class="cta-cell"><a class="cta-sm" href="https://hevodata.com/pricing/pipeline/" data-tool="hevo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Hevo">요금 확인</a></span></td>
+              <td>월 2,000만 이벤트, 커넥터 400개 이상, 소스·파이프라인 무제한, dbt 연동, 1시간 스케줄, 사용자 10명, SSH·SSL, 24시간 지원</td>
+              <td>On-Demand 크레딧을 플랜 이벤트의 최대 60%(1,200만 건)까지 100만 건 번들로 설정, 크레딧 단가 미공개</td>
+              <td>연 월 $440 또는 월 $499</td>
+              <td class="trap-cell">1,000만 이벤트 팀이 이 440달러 구간을 사야 해서, 이 시나리오에서는 할당량의 36%가 쓰이지 않습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">16</span>
+                <span class="prod-brand">Hevo</span>
+                <span class="prod-name">Starter 50M 이벤트</span>
+              </th>
+              <td><span class="price-main">$835</span><span class="price-sub">연 결제 기준 월(월 $949)</span><span class="cta-cell"><a class="cta-sm" href="https://hevodata.com/pricing/pipeline/" data-tool="hevo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Hevo">요금 확인</a></span></td>
+              <td>월 5,000만 이벤트, 커넥터 400개 이상, 소스·파이프라인 무제한, dbt 연동, 1시간 스케줄, 사용자 10명, SSH·SSL, 24시간 지원</td>
+              <td>Starter 최대 칸, On-Demand 크레딧 최대 3,000만 건(단가 미공개)</td>
+              <td>연 월 $835 또는 월 $949</td>
+              <td class="trap-cell">2,500만 이벤트로도 5,000만 값을 내 3년 30,060달러인데, Stitch Standard 2,500만 행 연 결제는 10,500달러입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">17</span>
+                <span class="prod-brand">Hevo</span>
+                <span class="prod-name">Professional 20M 이벤트</span>
+              </th>
+              <td><span class="price-main">$750</span><span class="price-sub">연 결제 기준 월(월 $849)</span><span class="cta-cell"><a class="cta-sm" href="https://hevodata.com/pricing/pipeline/" data-tool="hevo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Hevo">요금 확인</a></span></td>
+              <td>월 2,000만 이벤트, 사용자 무제한, 파이프라인 자동화용 Hevo API, Reverse SSH, 추가 상품 가능, 1시간 스케줄, dbt 연동, 커넥터 400개 이상</td>
+              <td>On-Demand 크레딧 단가 미공개</td>
+              <td>연 월 $750 또는 월 $849</td>
+              <td class="trap-cell">Starter 2,000만이 월 440달러로 같은 이벤트를 주고, Professional은 사용자 무제한과 API 때문에 월 310달러를 더 냅니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">18</span>
+                <span class="prod-brand">Hevo</span>
+                <span class="prod-name">Professional 100M 이벤트</span>
+              </th>
+              <td><span class="price-main">$1,935</span><span class="price-sub">연 결제 기준 월(월 $2,199)</span><span class="cta-cell"><a class="cta-sm" href="https://hevodata.com/pricing/pipeline/" data-tool="hevo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Hevo">요금 확인</a></span></td>
+              <td>월 1억 이벤트, 사용자 무제한, Hevo API, Reverse SSH, 추가 상품 가능, 1시간 스케줄, dbt 연동, 커넥터 400개 이상</td>
+              <td>Professional 최대 칸, 스트리밍 파이프라인은 Enterprise 전용</td>
+              <td>연 월 $1,935 또는 월 $2,199</td>
+              <td class="trap-cell">Stitch Standard 1억 행은 월 750달러, Advanced는 1,500달러라 1억 이벤트에서 세 곳 중 Hevo가 가장 비쌉니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">19</span>
+                <span class="prod-brand">Hevo</span>
+                <span class="prod-name">Enterprise</span>
+              </th>
+              <td><span class="price-main">맞춤</span><span class="price-sub">파이프라인당 데이터 무제한 고정 가격</span><span class="cta-cell"><a class="cta-sm" href="https://hevodata.com/pricing/pipeline/" data-tool="hevo" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Hevo">요금 확인</a></span></td>
+              <td>Professional 기능에 파이프라인당 데이터 무제한, 스트리밍 파이프라인, 역할 기반 접근 제어, 단일 로그인, 다중 워크스페이스, VPC 피어링, 고급 보안 인증서, 계약 바이아웃</td>
+              <td>견적만, 고정 가격은 연 결제에 적용</td>
+              <td>연 계약, 견적 문의</td>
+              <td class="trap-cell">이벤트 세기를 멈추는 길은 가격이 공개되지 않은 맞춤 계약뿐입니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">가격은 2027-01-02 01:05 KST 확인한 세금 전 값입니다. “미공개”는 읽은 페이지에 공식 금액이 없다는 뜻입니다. Meltano는 클라우드 요금을 파운드로만 공개해 달러 값은 ECB 2026-12-31 기준 환율(1유로=1.0585달러, 1파운드=0.83300유로이므로 1파운드=1.27071달러)로 환산했고 “약”으로 표시했습니다. Stitch Standard 가격은 stitchdata.com/pricing의 행 선택 데이터(500만·1,000만·2,500만·5,000만·1억·2억·3억 행, 연 가격은 10개월분)에서 가져왔고, Advanced와 Premium은 연 결제만이며 월 금액으로 표시합니다. Hevo 구간 가격은 hevodata.com/pricing의 요금 데이터(연 결제 12% 할인)에서 가져왔습니다. Hevo 요금 페이지에는 무료 요금제가 보이지 않고, 한도 초과 이벤트는 플랜 이벤트의 최대 60%까지 설정하는 On-Demand 크레딧 상한 안에서 단가 미공개 On-Demand로 청구됩니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> Meltano, Stitch, Hevo 중 어디를 골라야 할까?</h2>
+      <p class="section-lead">세 사업자를 알파벳 순서(Hevo, Meltano, Stitch)로 정리했습니다. 가격, 포함 내용, 한도와 각 도구에 대한 결론을 담았습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-meltano" aria-labelledby="card-card-meltano-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">1,000만 행 최저 · 자체 설치 864달러</span>
+          </div>
+          <h3 id="card-card-meltano-title">Meltano — Open은 무료, Cloud Starter는 연 12,000파운드</h3>
+          <p class="card-price">Open $0 + 서버 · Cloud Starter 연 £12,000(약 $15,248.50) 월 200시간 · Growth 연 £30,000(약 $38,120.40) 2,000시간</p>
+          <dl class="specs">
+            <dt>가격</dt><dd>Meltano Open 자체 설치 무료, Try Meltano 30일 무료(컴퓨트 100시간), Cloud Starter 연 £12,000(월 약 $1,270.71), Growth 연 £30,000(월 약 $3,176.70), Enterprise 맞춤</dd>
+            <dt>과금 기준</dt><dd>컴퓨트 시간 — Meltano 관리 인프라가 파이프라인(추출·적재·변환)을 실제로 실행한 시간. Meltano AI는 자사 Claude 계정으로 써서 컴퓨트 시간을 쓰지 않음</dd>
+            <dt>초과 요금</dt><dd>Starter: 월 200시간 초과분 시간당 £2.00(약 $2.54). Growth: 월 2,000시간을 분기로 합산하고 분기 풀의 20%를 넘을 때만 시간당 £1.75(약 $2.22). Enterprise: 무제한, 초과 없음</dd>
+            <dt>포함 내용</dt><dd>Open 포함 모든 요금제에서 커넥터 600개 이상. Starter: 워크스페이스 5개, 사용자 무제한, Usage connector, Reverse ETL, Meltano AI, 엔터프라이즈 보안, 공유 슬랙 지원. Growth: 워크스페이스 50개, 분기 이월, 대화형 분석(베타), 이주·온보딩, 지정 담당자, 당일 지원</dd>
+            <dt>무료 선택</dt><dd>Meltano Open은 자체 설치 오픈소스로 인프라·모니터링·가동 시간을 직접 관리. 문서는 시험용으로는 좋지만 전담 데브옵스 팀이 없으면 운영용으로는 적합하지 않다고 안내</dd>
+            <dt>결론</dt><dd>세 곳 중 행·이벤트로 과금하지 않는 유일한 도구입니다. 자체 설치 Open은 월 24달러 서버를 포함해 3년 864달러이고, Cloud Starter는 3년 45,745.50달러로 1,000만 행 기준 관리형 중 가장 비쌉니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 데브옵스 역량이 있는 팀(Open)이나 사용량은 많지만 실행 시간이 예측 가능한 파이프라인(Cloud)에 맞습니다. 값싼 관리형 요금제를 원하는 작은 팀에는 가장 맞지 않습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">meltano.com — 요금</span>
+                <a class="cta" href="https://www.meltano.com/pricing" data-tool="meltano" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Meltano">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">meltano.com — 제품</span>
+                <a class="cta" href="https://www.meltano.com/" data-tool="meltano" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — meltano.com — 제품">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-stitch" aria-labelledby="card-card-stitch-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">관리형 최저 · 1,000만 행 연 5,400달러</span>
+          </div>
+          <h3 id="card-card-stitch-title">Stitch — Standard 10M 월 180달러</h3>
+          <p class="card-price">월 $180(연 $1,800) · 1,000만 행 · 목적지 1곳 · Standard 소스 10개 · 사용자 5명</p>
+          <dl class="specs">
+            <dt>가격</dt><dd>Standard 월 $100(500만 행)·$180(1,000만)·$350(2,500만)·$500(5,000만)·$750(1억)·$1,000(2억)·$1,250(3억). 연 결제는 두 달 무료. Advanced 연 월 $1,500(1억 행, 목적지 3곳), Premium 연 월 $3,000(10억 행, 목적지 5곳)</dd>
+            <dt>과금 기준</dt><dd>월 적재 행 수 — 한 번 적재한 행이 1회, 갱신되어 다시 적재된 행도 다시 계산되고, 전체 재적재는 배수로 늘어남</dd>
+            <dt>Standard 포함</dt><dd>목적지 1곳, Standard 소스 10개, 사용자 5명, 7일 과거 동기화, 7일 추출 로그 보관, SOC 2 Type II·ISO 27001, 알림 확장, 크론 고급 스케줄</dd>
+            <dt>Standard 미포함</dt><dd>적재 후 웹훅, 고급 스케줄 기능, 연결 API, 추가 행, 추가 목적지, 의료 정보 보호 계약, 사이트 간 VPN, AWS 프라이빗 링크, 역방향 SSH 터널, VPC 피어링</dd>
+            <dt>체험과 유예</dt><dd>14일 무료 체험(카드 불필요, 행 무제한, 모든 플랜 통합), 새 통합마다 7일 유예 기간에 사용량이 행 한도에 포함되지 않음</dd>
+            <dt>결론</dt><dd>1,000만·2,500만·5,000만·1억 행에서 관리형 중 가장 쌉니다. 1,000만 행 연 결제 5,400달러로 Hevo Starter 연 15,840달러보다 훨씬 낮습니다. 대신 Standard는 목적지 1곳, 사용자 5명, API·웹훅 없음이고 Advanced·Premium의 추가 행은 견적입니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 창고 하나를 쓰는 5명 이하 팀에 가장 맞습니다. 목적지·사용자·API 접근이 필요할 때만 Advanced로 올라가면 됩니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">stitchdata.com — 요금</span>
+                <a class="cta" href="https://www.stitchdata.com/pricing/" data-tool="stitch" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Stitch">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">stitchdata.com — 제품</span>
+                <a class="cta" href="https://www.stitchdata.com/" data-tool="stitch" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — stitchdata.com — 제품">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-hevo" aria-labelledby="card-card-hevo-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">고정 이벤트 구간 · Starter 20M 연 440달러</span>
+          </div>
+          <h3 id="card-card-hevo-title">Hevo — Starter 20M 연 결제 월 440달러</h3>
+          <p class="card-price">연 월 $440(월 $499) · 2,000만 이벤트 · 사용자 10명 · On-Demand 크레딧 최대 60%</p>
+          <dl class="specs">
+            <dt>가격</dt><dd>Starter 500만 $299/연 $265, 2,000만 $499/연 $440, 5,000만 $949/연 $835. Professional 2,000만 $849/연 $750, 5,000만 $1,499/연 $1,320, 1억 $2,199/연 $1,935. Enterprise 맞춤(파이프라인당 고정, 연 결제)</dd>
+            <dt>과금 기준</dt><dd>이벤트 — 목적지에 삽입·수정·삭제된 레코드 1건이 이벤트 1건, 유료 요금제는 소스·파이프라인 무제한에서 이벤트를 합산</dd>
+            <dt>포함 내용</dt><dd>커넥터 400개 이상, 소스·파이프라인 무제한, dbt 연동, 1시간 스케줄, SSH·SSL, 24시간 이메일·채팅 지원. Starter 사용자 10명, Professional은 사용자 무제한·Hevo API·Reverse SSH, Enterprise는 파이프라인당 데이터 무제한·스트리밍·역할 기반 접근 제어·단일 로그인·VPC 피어링</dd>
+            <dt>초과 요금</dt><dd>한도 초과 이벤트는 On-Demand로 추가 청구. On-Demand 크레딧을 플랜 이벤트의 최대 60%까지 100만 건 번들로 설정, 크레딧 이벤트 단가는 플랜·쿼터별로 다르며 미공개</dd>
+            <dt>결제</dt><dd>월 결제 또는 연 결제(12% 할인), Starter에는 추가 상품 없음, Enterprise 고정 가격은 연 결제에 적용, 계약 바이아웃 제공</dd>
+            <dt>결론</dt><dd>세 곳 중 데이터 무제한 고정가(Enterprise)와 On-Demand 지출 상한이 있는 유일한 도구입니다. 다만 세 칸 슬라이더가 중간 사용량에 불리해 1,000만 이벤트도 2,000만 구간(3년 15,840달러), 2,500만 이벤트면 5,000만 구간(3년 30,060달러)을 사야 합니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 이벤트 사용량이 구간(500만·2,000만·5,000만·1억)에 딱 맞고 소스·파이프라인 무제한을 원하는 팀에 맞습니다. 사용량이 구간 사이에 있으면 값이 나쁩니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">hevodata.com — 요금</span>
+                <a class="cta" href="https://hevodata.com/pricing/pipeline/" data-tool="hevo" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Hevo">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">hevodata.com — 제품</span>
+                <a class="cta" href="https://hevodata.com/" data-tool="hevo" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — hevodata.com — 제품">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 요금 페이지가 공개하지 않은 항목은 무엇일까?</h2>
+      <p class="section-lead">모든 금액이 공개된 것은 아닙니다. 추정하지 않고 빠진 항목을 그대로 적었습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>Meltano — Enterprise 가격</strong> — Enterprise는 “이야기해 봅시다”로만 안내하고 공개 금액이 없습니다. 엔지니어링 시간과 맞춤 커넥터는 가격 없는 추가 상품이고, 클라우드 요금은 파운드·연 결제만 공개됩니다.</li>
+              <li><strong>Meltano — 필요한 컴퓨트 시간</strong> — 30분 동기화 하루 두 번이 월 약 30시간이라는 예시 하나만 있고, 행·소스·목적지를 컴퓨트 시간으로 바꾸는 계산기는 없습니다.</li>
+              <li><strong>Stitch — 추가 행·추가 목적지</strong> — Advanced와 Premium에서 “추가 행”과 “추가 목적지”가 가격 없이 나열되며, Standard 한도 초과 사용을 어떻게 처리하는지도 구간을 올리라는 안내 외에는 없습니다.</li>
+              <li><strong>Stitch — 국제 가격</strong> — “미국 가격만 해당, 국제 가격은 문의”라고 적고, 에이전시용 Stitch Platform 요금제는 영업 문의뿐입니다.</li>
+              <li><strong>Hevo — On-Demand 크레딧 단가</strong> — “On-Demand 크레딧의 이벤트 가격은 플랜과 할당량에 따라 다르다”고만 적고 달러 요율이 없습니다. Hevo는 릴리스 2.17부터 단건 On-Demand 이벤트 판매도 지원하지 않습니다.</li>
+              <li><strong>Hevo — Enterprise와 추가 상품 가격</strong> — Business Critical/Enterprise, 추가 상품, 전문 서비스, 계약 바이아웃 조건은 견적만이고 라이브 요금 페이지에는 무료 요금제가 보이지 않습니다.</li>
+              <li><strong>세 곳 — 세금과 환율</strong> — 가격에 세금이 포함되지 않습니다. Meltano의 달러 비용은 파운드·달러 환율에 따라 달라지고 Stitch와 Hevo는 달러로 표시합니다.</li>
+          </ul>
+          <p>공개되지 않은 가격은 추측하지 않고 “미공개”로 적었습니다. 계약 전에 영업팀에서 서면 견적을 받으세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 무엇을 확인했고 무엇을 시험하지 않았을까?</h2>
+      <p class="section-lead">2027-01-02 01:05 KST 공개 가격과 한도만 사용해 하나의 월간 시나리오로 계산했습니다. 파이프라인을 직접 돌려 처리 속도를 재지는 않았습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">2027-01-02 01:05 KST 공개 가격과 한도만 사용해 하나의 월간 시나리오로 계산했습니다. 파이프라인을 직접 돌려 처리 속도를 재지는 않았습니다.</p>
+        <ul class="tldr-points">
+          <li><strong>가정:</strong> 월 1,000만 건 행 변경(Hevo는 1,000만 이벤트), 목적지 1곳, 파이프라인 1개, 사용자 2명, 월 약 100 컴퓨트 시간을 36개월, 가능한 곳은 연 결제, 세금 전.</li>
+          <li><strong>Meltano:</strong> Open 라이선스 $0 + 디지털오션 Basic 4GiB·2 vCPU·80GiB 월 $24 × 36 = $864, Cloud Starter 연 £12,000 ≈ $15,248.50 × 3 = $45,745.50, Growth 연 £30,000 ≈ $38,120.40 × 3 = $114,361.20. Starter에서 월 300 컴퓨트 시간을 쓰면 100 × £2.00 = 월 £200을 더해 연 £14,400 ≈ 3년 $54,894.66.</li>
+          <li><strong>Stitch:</strong> Standard 1,000만 행 $180 × 36 = $6,480(월 결제) 또는 $1,800 × 3 = $5,400(연 결제), 2,500만 행 $350 × 36 = $12,600($10,500 연), 1억 행 $750 × 36 = $27,000($22,500 연), Advanced $1,500 × 36 = $54,000, Premium $3,000 × 36 = $108,000.</li>
+          <li><strong>Hevo:</strong> Starter 2,000만 구간 $440 × 36 = $15,840(연 결제), $499 × 36 = $17,964(월 결제), Starter 5,000만 $835 × 36 = $30,060($34,164 월), Professional 1억 $1,935 × 36 = $69,660($79,164 월).</li>
+          <li><strong>시험하지 않은 것:</strong> 동기화 속도, 커넥터 안정성, dbt·변환 기능, Meltano Open을 직접 운영하는 데 드는 시간, 여러 해 계약에서 목록가 아래로 할인해 줄지 여부.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 데이터 적재 요금제를 고르기 전에 무엇을 확인해야 할까?</h2>
+      <p class="section-lead">사용량이 어떻게 계산되는지부터 구간 절벽과 미공개 초과 단가까지 여덟 가지를 순서대로 확인하세요.</p>
+      <ol class="steps">
+          <li>어떤 계량기에 해당하는지 먼저 따지세요. 적재한 행(Stitch), 목적지에 삽입·수정·삭제된 이벤트(Hevo), 파이프라인이 실제로 돈 시간(Meltano)입니다.</li>
+          <li>수정과 전체 재적재를 세세요. 100만 행 표를 매일 전체 재적재하면 Stitch에서 월 약 3,000만 행이 되고, 증분 복제로 바꾸면 이 숫자가 크게 달라집니다.</li>
+          <li>가까운 구간이 아니라 실제 월 사용량이 들어가는 구간을 찾으세요. Hevo Starter는 500만·2,000만·5,000만 이벤트뿐이고 Stitch Standard는 500만·1,000만·2,500만·5,000만·1억·2억·3억 행입니다.</li>
+          <li>내 사용량 바로 위 구간의 가격 점프를 확인하세요. Hevo 2,000만 월 440달러 → 5,000만 월 835달러, Stitch 1,000만 월 180달러 → 2,500만 월 350달러, Meltano는 구간 대신 시간당 £2.00입니다.</li>
+          <li>꼭 필요한 기능을 더하세요. Stitch Standard는 목적지 1곳·사용자 5명·웹훅·API 없음, Hevo Starter는 사용자 10명·추가 상품 없음, Meltano Cloud Starter는 워크스페이스 5개입니다.</li>
+          <li>공개되지 않은 초과 단가를 요청하세요. Hevo On-Demand 크레딧 단가와 Stitch 추가 행·목적지 가격은 페이지에 없습니다.</li>
+          <li>연 결제와 월 결제를 비교하세요. Stitch 연 결제는 두 달 무료(1,000만 행에서 연 1,800달러 대 월 2,160달러), Hevo 연 결제는 12% 할인, Meltano Cloud는 연 가격만 표시합니다.</li>
+          <li>자체 설치면 서버 값을 넣으세요. Meltano Open은 0달러지만 4GiB 클라우드 서버가 월 약 24달러(3년 864달러)이고, 내 시간은 따로입니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Meltano·Stitch·Hevo 요금에 대해 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>월 1,000만 행을 옮기면 어느 적재 도구가 가장 싼가?</span></h3>
+          <p>자체 설치 Meltano Open이 월 24달러 서버를 포함해 3년 864달러로 가장 싸고, Stitch Standard 1,000만 행이 연 결제 5,400달러(월 결제 6,480달러)로 뒤를 잇습니다. Hevo Starter는 1,000만 이벤트가 2,000만 구간으로 올라가 연 15,840달러이고, Meltano Cloud Starter는 연 12,000파운드로 45,745.50달러입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Meltano 클라우드는 어떻게 과금하나?</span></h3>
+          <p>Meltano Cloud는 컴퓨트 시간, 즉 관리 인프라가 파이프라인을 실제로 실행한 시간으로 받습니다. Starter는 연 12,000파운드(약 15,248.50달러)에 월 200시간이 포함되고 이후 시간당 2.00파운드, Growth는 연 30,000파운드(약 38,120.40달러)에 2,000시간이 포함되고 분기 20% 여유를 넘을 때만 시간당 1.75파운드, Enterprise는 무제한이라 초과가 없습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Meltano Open은 정말 무료인가?</span></h3>
+          <p>네. Meltano Open은 자체 설치 오픈소스 버전으로 커넥터 600개 이상과 Git 기반 파이프라인을 라이선스 비용 없이 씁니다. 서버 값은 내고 인프라·모니터링·가동 시간은 직접 관리해야 합니다. Meltano 자주 묻는 질문도 Open은 시험용으로는 좋지만 전담 데브옵스 팀이 없는 운영 팀에는 Cloud가 맞는다고 적습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Stitch는 요금제를 넘는 행에 얼마를 받나?</span></h3>
+          <p>Stitch Standard에는 공개된 초과 요금이 없고, 대신 행 선택 칸(월 500만·1,000만·2,500만·5,000만·1억·2억·3억 행)을 올려서 고릅니다. 추가 행은 Advanced와 Premium에만 있고 가격은 공개되지 않았습니다. 새 통합마다 7일 유예 기간에는 사용량이 행 한도에 포함되지 않습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Hevo 이벤트 한도를 넘으면 어떻게 되나?</span></h3>
+          <p>플랜 할당량을 넘는 이벤트는 On-Demand로 간주되어 플랜 위에 추가 청구됩니다. On-Demand 크레딧 한도를 플랜 이벤트의 최대 60%(2,000만 플랜이면 1,200만 건)까지 100만 건 번들로 설정할 수 있고 소진하면 Hevo가 알려 줍니다. 크레딧 이벤트 단가는 플랜과 할당량에 따라 다르며 공개되지 않았습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Hevo는 수정과 삭제도 이벤트로 세나?</span></h3>
+          <p>네. Hevo는 목적지에 삽입·수정·삭제된 레코드 하나하나를 이벤트로 정의하고, 유료 요금제에서는 이 이벤트를 소스·파이프라인 무제한에서 합산해 씁니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Stitch Advanced와 Premium은 얼마인가?</span></h3>
+          <p>Advanced는 연 결제 기준 월 1,500달러(연 18,000달러)로 1억 행, 목적지 3곳, Enterprise 소스·사용자 무제한, 추출 로그 60일 보관, API 접근을 줍니다. Premium은 연 결제 기준 월 3,000달러(연 36,000달러)로 10억 행과 목적지 5곳입니다. 둘 다 추가 행·목적지를 살 수 있지만 가격은 공개되지 않았습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>세 도구 모두 무료 체험이 있나?</span></h3>
+          <p>Meltano는 Try Meltano로 30일 동안 컴퓨트 시간 100시간을 무료로 주고 데모 통화 시 60일로 연장합니다. Stitch는 14일 무료 체험으로 행 무제한과 모든 플랜 통합을 쓰고 카드가 필요 없습니다. Hevo 요금 페이지에는 무료 요금제나 체험 버튼이 없고, 별도 안내로 14일 무료 체험을 제공한다고 적혀 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>월 2,500만 행이면 어디가 싼가?</span></h3>
+          <p>Stitch Standard 2,500만 행이 월 350달러로 3년 10,500달러(연 결제, 월 결제 12,600달러)이고, Hevo Starter는 2,500만 구간이 없어 5,000만 구간으로 올라가 연 월 835달러로 3년 30,060달러입니다. Meltano Cloud Starter는 월 200 컴퓨트 시간으로 충분하면 45,745.50달러입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-02 01:05 KST에 읽은 공식 요금 페이지와 문서, 그리고 파운드 환산에 쓴 ECB 기준 환율입니다. 제휴 링크는 없습니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Meltano — 요금 페이지</span></h3>
+          <p>https://www.meltano.com/pricing — Try Meltano(30일 컴퓨트 시간 100시간), Starter 연 £12,000(월 200시간, 이후 £2.00/시간, 워크스페이스 5개, 사용자 무제한, 커넥터 600개 이상, Usage connector, Reverse ETL, Meltano AI, 엔터프라이즈 보안, 공유 슬랙 지원), Growth 연 £30,000(월 2,000시간, 분기 20% 여유 뒤 £1.75/시간, 워크스페이스 50개, 분기 이월, 대화형 분석 베타, 화이트글러브 온보딩·이주), Enterprise(컴퓨트 무제한·초과 없음, 워크스페이스 무제한, 자사 클라우드, 맞춤 가동 보장).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Meltano — 요금 자주 묻는 질문</span></h3>
+          <p>https://www.meltano.com/pricing — “30분 걸리는 동기화를 하루 두 번 돌리는 커넥터는 월 약 30시간을 씁니다”, Meltano AI는 조직 자체 Claude 계정으로 써서 컴퓨트 시간을 쓰지 않음, Growth 이상은 Fivetran·Stitch·Meltano Open에서 이주 지원 포함, Open은 자체 설치이고 인프라·모니터링·가동 시간을 직접 관리.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Stitch — 요금 페이지</span></h3>
+          <p>https://www.stitchdata.com/pricing/ — Standard 슬라이더(500만·1,000만·2,500만·5,000만·1억·2억·3억 행: 월 $100/$180/$350/$500/$750/$1,000/$1,250, 연 결제 10개월분), Advanced 연 월 $1,500(1억 행, 목적지 3곳, 사용자 무제한, 로그 60일, API 접근), Premium 연 월 $3,000(10억 행, 목적지 5곳), 14일 무료 체험, 새 통합 7일 유예, 미국 가격만.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Stitch — 요금 페이지 데이터</span></h3>
+          <p>https://www.stitchdata.com/pricing/ (page-data JSON) — 슬라이더 값: 5M $1,000/년·$100/월, 10M $1,800·$180, 25M $3,500·$350, 50M $5,000·$500, 100M $7,500·$750, 200M $10,000·$1,000, 300M $12,500·$1,250.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Hevo — 요금 페이지</span></h3>
+          <p>https://hevodata.com/pricing/pipeline/ — Starter 500만 이벤트 월 $299·연 $265, 2,000만 $499·$440, 5,000만 $949·$835. Professional 2,000만 $849·$750, 5,000만 $1,499·$1,320, 1억 $2,199·$1,935. Enterprise 파이프라인당 데이터 무제한 고정 가격(연 결제), 연 결제 12% 할인, 1시간 스케줄, Starter 사용자 10명, Professional 사용자 무제한·Hevo API·Reverse SSH, Enterprise 스트리밍·역할 기반 접근 제어·단일 로그인·다중 워크스페이스·VPC 피어링.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Hevo — 요금 자주 묻는 질문과 요금 데이터</span></h3>
+          <p>https://hevodata.com/pricing/pipeline/ (plansData JSON) — “목적지에 삽입·수정·삭제되는 각 레코드가 이벤트 1건”, “구독 플랜 할당량을 넘는 이벤트 사용은 On-Demand로 간주되어 플랜 위에 추가 청구”, 추가 상품은 Professional과 Enterprise에만 제공.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>Hevo — On-Demand 크레딧 문서(2026-12-28 갱신)</span></h3>
+          <p>https://docs.hevodata.com/account-management/billing/on-demand-purchases/on-demand-credit/ — On-Demand 크레딧 한도를 100만 이벤트 번들로 플랜 이벤트의 최대 60%까지 설정, “On-Demand 크레딧의 이벤트 가격은 플랜과 할당량에 따라 다릅니다.”</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">8.</span><span>Hevo — On-Demand 구매 문서(2026-12-28 갱신)</span></h3>
+          <p>https://docs.hevodata.com/account-management/billing/on-demand-purchases/ — “릴리스 2.17부터 Hevo는 On-Demand 이벤트 단건 구매 지원을 중단했습니다. 이미 구매한 이벤트는 소진될 때까지 계속 쓸 수 있습니다.”</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">9.</span><span>디지털오션 — 드롭릿 요금</span></h3>
+          <p>https://www.digitalocean.com/pricing/droplets — Basic 드롭릿: 2GiB·1 vCPU·50GiB $12/월, 2GiB·2 vCPU·60GiB $18/월, 4GiB·2 vCPU·80GiB $24/월(이 글에서 Meltano Open 서버 비용으로 사용).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">10.</span><span>유럽중앙은행 — 기준 환율(2026-12-31)</span></h3>
+          <p>https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml — 1유로=1.0585달러, 1유로=0.83300파운드이므로 1파운드=1.27071달러(Meltano 파운드 가격 환산에 사용).</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격과 조건은 2027-01-02 01:05 KST(16:05 UTC)에 확인했으며 바뀔 수 있습니다. 이 페이지는 독립 조사 자료이고 Meltano, Stitch, 클릭, 탈렌드, Hevo Data, 디지털오션과 제휴 관계가 없으며 제휴·협찬 링크가 없습니다. Meltano의 달러 값은 ECB 2026-12-31 기준 환율(1파운드=1.27071달러)로 환산한 “약” 값입니다. 3년 총액은 명시한 시나리오(월 1,000만 건 행 변경, 목적지 1곳, 파이프라인 1개, 사용자 2명, 월 약 100 컴퓨트 시간, 가능한 곳은 연 결제)를 가정해 직접 계산한 값입니다. 파이프라인을 직접 돌려 처리 속도를 재지는 않았습니다. Stitch 추가 행·목적지 가격, Hevo On-Demand 크레딧 단가와 Enterprise 가격, Meltano Enterprise 가격은 공개되지 않았습니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

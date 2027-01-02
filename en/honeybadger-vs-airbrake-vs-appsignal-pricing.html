@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Honeybadger vs Airbrake vs AppSignal 2027: Free Error Limits, Retention Days and What an Error Spike Really Costs</title>
+  <meta name="description" content="Honeybadger vs Airbrake vs AppSignal pricing checked 2027-01-02: Honeybadger is free to 5,000 errors a month with 15-day retention, Airbrake free covers 7,500 errors with 7 days, and AppSignal free covers 30,000 requests plus 1GB of logs with 5-day retention. Overages differ sharply: Honeybadger stops at 125% of quota unless you enable billing at $0.0003 per notification, Airbrake bills on-demand from $5 per 10,000 errors, and AppSignal never bills overages on paid plans and opens a 30-day usage review instead.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/honeybadger-vs-airbrake-vs-appsignal-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/honeybadger-vs-airbrake-vs-appsignal-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/honeybadger-vs-airbrake-vs-appsignal-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/honeybadger-vs-airbrake-vs-appsignal-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/honeybadger-vs-airbrake-vs-appsignal-pricing.html">
+  <meta property="og:title" content="Honeybadger vs Airbrake vs AppSignal 2027: Free Error Limits, Retention Days and What an Error Spike Really Costs">
+  <meta property="og:description" content="Three error monitors, three ways to hit the wall: Honeybadger stops at 125% of quota, Airbrake bills each on-demand error, and AppSignal upgrades you after a 30-day review.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/honeybadger-vs-airbrake-vs-appsignal-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Honeybadger vs Airbrake vs AppSignal pricing comparison for 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Honeybadger vs Airbrake vs AppSignal 2027: Free Error Limits, Retention Days and What an Error Spike Really Costs">
+  <meta name="twitter:description" content="Three error monitors, three ways to hit the wall: Honeybadger stops at 125% of quota, Airbrake bills each on-demand error, and AppSignal upgrades you after a 30-day review.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/honeybadger-vs-airbrake-vs-appsignal-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Honeybadger vs Airbrake vs AppSignal 2027: Free Error Limits, Retention Days and What an Error Spike Really Costs",
+  "url": "https://a2alabs.dev/en/honeybadger-vs-airbrake-vs-appsignal-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Honeybadger vs Airbrake vs AppSignal pricing checked 2027-01-02: Honeybadger is free to 5,000 errors a month with 15-day retention, Airbrake free covers 7,500 errors with 7 days, and AppSignal free covers 30,000 requests plus 1GB of logs with 5-day retention. Overages differ sharply: Honeybadger stops at 125% of quota unless you enable billing at $0.0003 per notification, Airbrake bills on-demand from $5 per 10,000 errors, and AppSignal never bills overages on paid plans and opens a 30-day usage review instead.",
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Honeybadger Developer — $0 free forever",
+      "description": "Error tracking, Honeybadger Insights (logs and performance), one uptime monitor at 5-minute checks, one status page, one dashboard, unlimited projects.",
+      "url": "https://www.honeybadger.io/plans/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Honeybadger Team — $26/mo $286/yr ($23.83/mo) · 3 years $936 monthly ($858 yearly)",
+      "description": "50,000 errors, 100 MB/day Insights, 5 uptime monitors at 2-minute checks, 1 status page, unlimited users, 1 team, 90-day error retention, 2 alarms and 10 dashboards by default.",
+      "url": "https://www.honeybadger.io/plans/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Honeybadger Business — $80/mo $880/yr ($73.33/mo) · 3 years $2,880 monthly ($2,640 yearly)",
+      "description": "50,000 errors, 100 MB/day Insights, 5 uptime monitors at 1-minute checks, unlimited users and teams, 180-day error retention, 14-day default Insights retention, priority support, SOC 2 and HIPAA options.",
+      "url": "https://www.honeybadger.io/plans/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Airbrake Free Developer — $0 free plan; 30-day full trial first",
+      "description": "Error monitoring (7,500 errors a month) and performance monitoring (50,000 events a month), unlimited projects, unlimited integrations, one user and one team.",
+      "url": "https://airbrake.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Airbrake Tier 1 (Dev + errors) — $19/mo $17/mo billed yearly · 3 years $684 monthly ($612 yearly)",
+      "description": "25,000 errors a month, one user, one team, unlimited projects and integrations, 30-day data retention; Tier 1 on-demand errors at $6.50 per 10,000.",
+      "url": "https://airbrake.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Airbrake Tier 2 (Essential) — $59/mo $53.10/mo billed yearly · 3 years $2,124 monthly ($1,912 yearly)",
+      "description": "100,000 errors a month, unlimited users, 3 teams, unlimited projects, 30-day retention, on-demand errors at $5.00 per 10,000.",
+      "url": "https://airbrake.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Airbrake Tier 3 (Startup) — $129/mo $116.10/mo billed yearly · 3 years $4,644 monthly ($4,180 yearly)",
+      "description": "300,000 errors a month, 90-day retention, on-demand errors at $3.65 per 10,000, yearly invoicing option from Tier 3.",
+      "url": "https://airbrake.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "AppSignal Free — $0 free plan, no card",
+      "description": "Error tracking, performance monitoring, host metrics, anomaly detection, uptime monitoring and status page, 1GB of logging, unlimited users, teams, apps and dashboards.",
+      "url": "https://www.appsignal.com/plans",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "AppSignal 250K requests — $25/mo $279/yr ($23.25/mo) · 3 years $900 monthly ($837 yearly); plus $10/mo for 10GB logs",
+      "description": "250,000 requests a month, 1GB logging included, 30-day log retention, unlimited users and apps, all monitoring features; 10GB logging bucket is $10/mo ($109/yr).",
+      "url": "https://www.appsignal.com/plans",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "AppSignal 1M requests — $39/mo $399/yr ($33.25/mo) · 3 years $1,404 monthly ($1,197 yearly)",
+      "description": "1,000,000 requests a month, 1GB logging included, 30-day log retention, unlimited users and all features; logging above 1GB and the two add-ons are extra.",
+      "url": "https://www.appsignal.com/plans",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/honeybadger-vs-airbrake-vs-appsignal-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does Honeybadger’s free plan include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Honeybadger Developer is $0 forever and includes 5,000 errors a month, 50 MB a day of Honeybadger Insights, one uptime monitor at 5-minute checks, one status page, one dashboard, one user, 15-day error retention and 7-day Insights retention."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when Honeybadger reaches its error limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 100% of quota projects are limited to one error notification per minute; processing continues up to 125% of quota (62,500 on Team) and then stops until the first of the month. If overage billing was enabled in advance, extra notifications cost $0.0003 on Team or $0.0006 on Business."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Honeybadger Business include more errors than Team?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Both Team ($26/mo, $286/yr) and Business ($80/mo, $880/yr) include 50,000 errors and 100 MB/day of Insights. Business adds 180-day error retention, 14-day default Insights retention, 1-minute uptime checks, unlimited teams and priority support."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Airbrake’s Free Developer plan include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Airbrake Free Developer includes 7,500 errors and 50,000 performance events a month with 7-day retention, unlimited projects and integrations, one user and one team. New accounts first get a 30-day trial with unlimited errors, unlimited events and 30-day retention."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much are Airbrake’s paid error tiers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The pricing page lists $19 a month for 25,000 errors, $59 for 100,000, $129 for 300,000, $299 for 1 million and $799 for 5 million. The package documentation also lists tiers up to $11,999 for 200 million errors with 365-day retention."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does an on-demand Airbrake error cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On-demand errors cost $6.50 per 10,000 on Tier 1 ($0.00065 each), $5.00 on Tier 2, $3.65 on Tier 3, $2.50 on Tier 4 and $1.33 on Tier 5. A usage cap set equal to your quota blocks errors instead of billing them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Airbrake Spike Forgiveness?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spike Forgiveness is a Pro package feature that credits usage above the quota during spikes, defined as the top 10% of usage hours at least 25% above the mean. It is not automatic: the customer must reply to the monthly Spike Analysis Report email to request the credit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does AppSignal’s free plan include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AppSignal Free includes 30,000 requests a month, 1GB of logging, 5-day retention, error and performance monitoring, host metrics, uptime monitoring and status pages, with unlimited users, teams, apps and dashboards. The app is locked if the request or logging limit is exceeded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if an AppSignal paid plan goes over its limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing stops and no overage is billed. A 30-day usage review opens, with emails on day 0 and day 14; on day 30 AppSignal compares your last 30 days and last 14 days with the limit, and if both are over it upgrades you to the plan that matches your usage and invoices the difference right away."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does AppSignal charge for logs beyond 1GB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every plan includes 1GB of logging. The next bucket is 10GB for $10 a month ($109 a year), then 20GB for $20, 50GB for $50, 100GB for $99 and 1,000GB for $999. Logging is sold in whole buckets, so 8GB of logs needs the 10GB plan."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Honeybadger vs Airbrake vs AppSignal Pricing Compared",
+      "item": "https://a2alabs.dev/en/honeybadger-vs-airbrake-vs-appsignal-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Honeybadger vs Airbrake vs AppSignal 2027: Free Error Limits, Retention Days and What an Error Spike Really Costs",
+  "description": "Honeybadger vs Airbrake vs AppSignal pricing checked 2027-01-02: Honeybadger is free to 5,000 errors a month with 15-day retention, Airbrake free covers 7,500 errors with 7 days, and AppSignal free covers 30,000 requests plus 1GB of logs with 5-day retention. Overages differ sharply: Honeybadger stops at 125% of quota unless you enable billing at $0.0003 per notification, Airbrake bills on-demand from $5 per 10,000 errors, and AppSignal never bills overages on paid plans and opens a 30-day usage review instead.",
+  "url": "https://a2alabs.dev/en/honeybadger-vs-airbrake-vs-appsignal-pricing.html",
+  "image": "https://a2alabs.dev/en/og/honeybadger-vs-airbrake-vs-appsignal-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-02 02:30 KST · USD</li>
+      <li>Error monitoring and performance tools · free limits, retention, overage rules</li>
+      <li>Honeybadger · Airbrake · AppSignal</li>
+    </ul>
+    <h1>
+      Honeybadger vs Airbrake vs AppSignal 2027: Free Error Limits, Retention Days and What an Error Spike Really Costs
+      <span class="h1-sub">One stops processing at 125% of your monthly quota, one charges $5 per 10,000 errors past the limit, and one never sends an overage bill but can move you to a bigger plan after a 30-day review. The same 100,000-error month lands at very different prices.</span>
+    </h1>
+    <div class="lede">
+      <p>Honeybadger, Airbrake and AppSignal all watch production errors, but their price lists are built around different meters. Honeybadger meters error notifications per month and caps every plan at 50,000 errors unless you enable per-notification overage billing. Airbrake sells a feature package plus a separate error quota tier and bills anything above the quota at an on-demand rate. AppSignal meters requests and log storage instead, and on paid plans it never charges overages at all: it opens a 30-day usage review that can end in an automatic upgrade.</p>
+      <p>This guide reads the official pricing pages, quota documentation and billing policies of the three vendors on 2027-01-02, prices the same 100,000-error workload on each, and lists the numbers the pages do not print.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-02T02:30+09:00">2027-01-02 02:30 KST</time> (17:30 UTC)</li>
+      <li><strong>Basis</strong>Official pricing pages, quota docs, billing and upgrade policies</li>
+      <li><strong>Currency</strong>USD, before tax</li>
+      <li><strong>Plans</strong>Honeybadger Developer–Team–Business · Airbrake Free Developer + 10 quota tiers + Dev/Basic/Pro packages · AppSignal Free–14 request tiers + logging add-on</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-02 02:30 KST · USD · Error monitoring pricing · official pages · Prices may change</p>
+        <p>Every figure comes from the vendors’ own pricing pages, documentation and policy pages read on 2027-01-02 02:30 KST. Airbrake’s current pricing page and its older package documentation disagree on both the tier count and the package prices; both versions are recorded. AppSignal’s price widget shows $89 a month for its two add-ons while the breakdown table shows $99; the table is used for totals and the difference is noted. Where a number is not printed it is marked as not disclosed and no estimate is substituted. Prices are USD before tax.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> What do Honeybadger, Airbrake and AppSignal cost once a project outgrows the free tier?</h2>
+      <p class="section-lead">All three start at $0, but the free ceilings are different sizes. Airbrake Free Developer covers 7,500 errors a month with 7-day retention, Honeybadger Developer covers 5,000 errors with 15-day retention, and AppSignal Free covers 30,000 requests plus 1GB of logs with 5-day retention and locks the app when either limit is passed.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · Honeybadger vs Airbrake vs AppSignal · CHECKED 2027-01-02 02:30 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer: Honeybadger, Airbrake and AppSignal at a glance (USD, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">A side project with under 5,000 errors a month and no budget</th>
+                <td><strong>Honeybadger Developer or Airbrake Free Developer</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">Honeybadger: 5,000 errors · Airbrake: 7,500 errors · AppSignal: 30,000 requests</span></td>
+                <td>Honeybadger Developer includes 5,000 errors a month, 50 MB a day of Honeybadger Insights, one uptime monitor, one status page, one user and 15-day error retention. Airbrake Free Developer includes 7,500 errors and 50,000 performance events a month with 7-day retention. AppSignal Free includes 30,000 requests, 1GB of logging and 5-day retention.</td>
+                <td class="qa-trap">AppSignal locks the app screens and API when a free account passes its request or log limit, until the 30-day cycle resets. Honeybadger stops normal processing at 125% of quota unless overage billing is turned on, and Airbrake keeps 30-day retention only on paid tiers: free data is purged after 7 days.</td>
+              </tr>
+              <tr>
+                <th scope="row">A small business with 100,000 errors and 10GB of logs a month, 5 users</th>
+                <td><strong>AppSignal 250K requests plus 10GB logging</strong></td>
+                <td><span class="price-main">$35/mo</span><br><span class="price-sub">AppSignal $25 + $10 · Honeybadger Team $26 (50K errors) · Airbrake Tier 2 $59 · 3 years: $1,260 vs $936–$1,476 vs $2,124</span></td>
+                <td>AppSignal 250K requests at $25/mo ($279/yr) plus the 10GB logging bucket at $10/mo ($109/yr): error tracking, performance, host metrics, uptime checks, unlimited users and 30-day log retention. Honeybadger Team at $26/mo ($286/yr) covers 50K errors, 100 MB/day of Insights, unlimited users and 90-day error retention. Airbrake Tier 2 at $59/mo covers 100K errors with 30-day retention.</td>
+                <td class="qa-trap">Honeybadger Team includes only 50,000 errors, so a 100,000-error month needs 50,000 overage notifications at $0.0003 each ($15 extra) or the account stops at 62,500. Business costs $80 a month and still includes 50,000 errors. Airbrake’s $59 is for error monitoring only; performance monitoring is metered separately.</td>
+              </tr>
+              <tr>
+                <th scope="row">A launch week where errors jump tenfold for a few days</th>
+                <td><strong>AppSignal paid plan</strong></td>
+                <td><span class="price-main">No overage bill</span><br><span class="price-sub">30-day usage review, then an upgrade that matches usage</span></td>
+                <td>AppSignal never throttles, drops data or stops monitoring a paid account for being over its limit, and never bills overages. A usage review opens on day 0 with an email, a check-in on day 14 and a decision on day 30 (day 60 if extended); the plan moves to the size that matches measured usage.</td>
+                <td class="qa-trap">The automatic upgrade invoices the price difference right away. Honeybadger processes up to 125% of quota (62,500 on Team) and then stops until the month rolls over unless overage billing was enabled in advance at $0.0003 (Team) or $0.0006 (Business) per notification. Airbrake bills every error above the quota on-demand unless a usage cap equal to the quota blocks them.</td>
+              </tr>
+              <tr>
+                <th scope="row">A team that needs 180-day error history and audit logs</th>
+                <td><strong>Honeybadger Business or Airbrake Pro package</strong></td>
+                <td><span class="price-main">$80/mo or $76/mo</span><br><span class="price-sub">Honeybadger Business $80 ($880/yr) · Airbrake Pro + errors from $76 ($68 annual)</span></td>
+                <td>Honeybadger Business at $80/mo ($880/yr) raises error retention to 180 days, Insights to 14 days by default (up to 60), uptime checks to 1 minute, unlimited teams and priority support. Airbrake’s Pro package adds unlimited teams, audit logs kept for the life of the account and Spike Forgiveness, priced from $76 a month ($68 annual) on the pricing page.</td>
+                <td class="qa-trap">Honeybadger Business still includes the same 50,000 errors as Team. Airbrake’s documentation prices the Pro package as an add-on ($38 monthly, $34 annual, on top of the higher error or APM tier) and says audit logs, unlimited teams and spike forgiveness are Pro-only, while the current pricing page lists Pro + errors from $76 all-in: the two pages conflict.</td>
+              </tr>
+              <tr>
+                <th scope="row">An open-source project that wants every feature free for 30 days first</th>
+                <td><strong>Any of the three trials</strong></td>
+                <td><span class="price-main">$0 for 30 days</span><br><span class="price-sub">Airbrake: unlimited errors and events · Honeybadger: unlimited users · AppSignal: 14 days</span></td>
+                <td>Airbrake gives 30 days with unlimited errors, unlimited performance events and 30-day retention, then converts to the Free Developer plan unless you pick a paid tier. Honeybadger gives 30 days with collaboration features and unlimited users, no card required. AppSignal gives a 14-day trial with no credit card.</td>
+                <td class="qa-trap">Honeybadger pauses monitoring if no plan is chosen when the trial ends. Airbrake keeps charging for on-demand usage accrued during the final billing cycle even if you downgrade to free. AppSignal’s trial is 14 days, not 30.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Monthly bills are our own multiplication of each vendor’s printed rates for the stated scenario and are not quotes; three-year totals multiply the monthly bill by 36 and exclude tax. AppSignal’s 3-year total uses monthly billing ($35 x 36 = $1,260); annual billing would be $1,164. Honeybadger Team with 50,000 overage notifications is $26 + $15 = $41 a month ($1,476 over 3 years); the annual Team price is $286 a year ($858 over 3 years) before overage. Airbrake’s 100,000-error tier is $59 a month ($2,124 over 3 years) plus its feature package if one is chosen. Every enterprise or custom tier is quote-only.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">For a small project all three are genuinely free, but the ceilings differ: Honeybadger Developer gives 5,000 errors and 15-day retention, Airbrake Free Developer gives 7,500 errors and 7-day retention, and AppSignal Free gives 30,000 requests and 1GB of logs with only 5-day retention. At 100,000 errors a month the bills separate: Honeybadger Team is $26 but includes only 50,000 errors and stops at 125% unless you pay $0.0003 per extra notification; Airbrake Tier 2 is $59 for 100,000 errors with on-demand billing beyond; AppSignal is $25 for 250,000 requests plus $10 for 10GB of logs and never charges overages on paid plans, though it can upgrade you after a 30-day review.</p>
+        <ul class="tldr-points">
+          <li>Honeybadger Developer: $0 forever, 5,000 errors a month, 50 MB a day of Insights, one uptime monitor at 5-minute checks, one status page, one user, 15-day error retention and 7-day Insights retention.</li>
+          <li>Honeybadger Team $26/mo ($286/yr) and Business $80/mo ($880/yr) both include 50,000 errors and 100 MB/day of Insights; Business adds 180-day error retention, 14-day default Insights retention and 1-minute uptime checks.</li>
+          <li>Honeybadger processes up to 125% of quota then stops until the month ends; overage billing is optional at $0.0003 per notification (Team) or $0.0006 (Business), and at 100% projects drop to one error notification a minute.</li>
+          <li>Airbrake Free Developer covers 7,500 errors and 50,000 performance events a month with 7-day retention; paid error tiers run $19/25K, $59/100K, $129/300K, $299/1M and $799/5M, with retention of 30, 30, 90, 180 and 180 days.</li>
+          <li>Airbrake on-demand errors cost $6.50 per 10,000 on Tier 1 down to $1.33 per 10,000 on Tier 5; a usage cap equal to the quota stops errors instead of billing them, and Spike Forgiveness only comes with the Pro package and must be claimed by email.</li>
+          <li>AppSignal Free: 30,000 requests, 1GB logging, 5-day retention, locked when over limit. Paid requests start at $25/mo ($279/yr) for 250K; logging beyond the free 1GB starts at $10/mo for 10GB; paid plans never bill overages and instead open a 30-day usage review.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Free to 5,000 errors · hard stop at 125%</span>
+          <h3>Honeybadger</h3>
+          <p class="pick-price">Developer $0 · Team $26/mo ($286/yr) · Business $80/mo ($880/yr)</p>
+          <p>Honeybadger bundles errors, logs, uptime and status pages into one bill and gives solo developers 5,000 errors and 15-day retention forever. The catch is the ceiling: every plan includes 50,000 errors, and without overage billing processing stops at 125% of quota. Overage billing at $0.0003 or $0.0006 per notification can get expensive fast.</p>
+          <a class="pick-link" href="#card-honeybadger">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Free to 7,500 errors · on-demand billing · Spike Forgiveness on Pro</span>
+          <h3>Airbrake</h3>
+          <p class="pick-price">Free Developer $0 · Tier 1 $19/mo · Tier 2 $59/mo · Tier 3 $129/mo · Pro package from $76/mo</p>
+          <p>Airbrake sells a feature package plus an error quota tier. Errors above the quota are billed on-demand per error unless a usage cap cuts them off. Pro adds audit logs and Spike Forgiveness, but forgiveness is a credit you must request by replying to a monthly email, and the pricing page and older docs disagree on packages and tier counts.</p>
+          <a class="pick-link" href="#card-airbrake">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Free to 30,000 requests · no overage billing on paid plans</span>
+          <h3>AppSignal</h3>
+          <p class="pick-price">Free $0 · 250K requests $25/mo ($279/yr) · 1M $39/mo ($399/yr) · logging from $10/mo for 10GB</p>
+          <p>AppSignal meters requests, not errors, so a request with an error still counts once, and it throws in 1GB of logging, uptime monitoring and unlimited users on every plan. Paid plans never charge overages: they open a 30-day usage review that can upgrade you to the plan that matches your usage. The free plan is locked when it passes its limit.</p>
+          <a class="pick-link" href="#card-appsignal">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Where does the bill jump: error quota, retention days, on-demand rates or a forced upgrade?</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">What the price tags skip</p>
+            <p>Honeybadger’s trap is that the error allowance does not scale with the plan price. Developer includes 5,000 errors, Team includes 50,000 and Business, at more than three times the Team price, still includes 50,000. When a project passes 100% of its quota, Honeybadger limits it to one error notification per minute per project; it keeps processing up to 125% of the quota (62,500 on Team) and then stops until the first of the month unless overage billing was enabled. With overage billing on, each notification above quota costs $0.0003 on Team or $0.0006 on Business, so a 1,000,000-error month would add $285 on Team or $570 on Business. Insights, the logging and performance product, works on a daily quota instead: data is not stopped immediately, but consistent overuse leads to an upgrade prompt and then a hard limit, and retention beyond the default 7 or 14 days only grows with a paid Logging and Performance add-on. A 30-day trial includes collaboration features and unlimited users, but if no plan is chosen at the end, monitoring is paused.</p>
+            <p>Airbrake’s trap is the split between the feature package and the metered products. Error monitoring and performance monitoring are metered and billed separately, and if you do not choose a paid tier for one of them, that product falls back to the limits of the Free Developer plan (7,500 errors and 50,000 performance events a month, 7-day retention). Above the quota, every error is billed on-demand: $6.50 per 10,000 on Tier 1, $5.00 on Tier 2, $3.65 on Tier 3, $2.50 on Tier 4 and $1.33 on Tier 5, which the FAQ describes as roughly 20% cheaper than the base-plan rate. A usage cap can stop errors instead, but only if you set it to the plan quota; set it higher and the extra errors are billed. Retention grows only with the tier: 30 days on Tiers 1 and 2, 90 days on Tier 3, 180 days on Tiers 4 and 5, and the older docs table lists ten tiers up to $11,999 for 200 million errors with 365-day retention. Spike Forgiveness, which is Pro-only, is defined as the top 10% of usage hours at least 25% above the mean and is granted only after a formal request by replying to the monthly Spike Analysis Report email. The pricing page lists five tiers and package prices of $19, $38 and $76 a month, while the package docs list ten tiers, a $0 Dev package and Pro as an add-on: check the order form.</p>
+            <p>AppSignal’s trap is that you are not billed for what you actually use in a spike. Requests are every client request the app handles plus every background job it runs, summed across all applications, so a retry loop or a noisy cron job burns the same quota as real traffic; custom metrics, uptime monitors and host metrics do not count. When a paid account goes over, nothing stops and no overage is charged, but a usage review opens: day 0 email, day 14 check-in, day 30 decision comparing the last 30 days and the last 14 days with the plan limit, and day 60 if extended. If both windows are over the limit, AppSignal upgrades the plan to the size that matches usage and invoices the difference right away. The free plan is treated differently: passing the request or logging limit locks the app and stops notifications until the 30-day cycle resets. Logging is sold in whole buckets after the free 1GB (8GB of logs means the 10GB plan), and the two paid add-ons, long-term log storage and HIPAA compliance, are $99 a month each in the breakdown table but $89 a month in the price widget on the same page.</p>
+          <p class="quote">“When you exceed your monthly error limit, we continue to process up to 125% of your limit before we stop processing data until the end of the month … When enabled, you pay $0.0003 (Team plans) or $0.0006 (Business plans) for every notification we process over and above your quota.” — Honeybadger pricing page. “Tier 1: $19/month for 25,000 errors … Tier 5: $799/month for 5 million errors … If you exceed your account’s error quota, additional errors will be charged an ‘on-demand’ rate based on your selected plan.” — Airbrake pricing page. “We never throttle, drop data, or stop monitoring a paid account for being over its limit. We never bill you for overages … Free plan accounts are an exception and are locked when they exceed their request or logging limit.” — AppSignal upgrade policy and usage docs.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do Honeybadger, Airbrake and AppSignal price the same error workload?</h2>
+      <p class="section-lead">Rows run from each free tier to a mid-size paid tier. Monthly bills are the printed rates; three-year totals are our multiplication and exclude tax.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Honeybadger vs Airbrake vs AppSignal — plans, limits and overage rules (USD, before tax)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Product · Plan<br><span class="th-sub">pricing model</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD, before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">included</span></th>
+              <th scope="col">Free allowance · limit<br><span class="th-sub">when billing starts</span></th>
+              <th scope="col">Billing<br><span class="th-sub">meter, what counts</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Honeybadger</span>
+                <span class="prod-name">Developer</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">free forever</span><span class="cta-cell"><a class="cta-sm" href="https://www.honeybadger.io/plans/" data-tool="honeybadger" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Honeybadger">Check pricing</a></span></td>
+              <td>Error tracking, Honeybadger Insights (logs and performance), one uptime monitor at 5-minute checks, one status page, one dashboard, unlimited projects.</td>
+              <td>5,000 errors a month, 50 MB/day Insights, 1 user, 15-day error retention, 7-day Insights retention.</td>
+              <td>No charge; quotas reset on the first of each calendar month (UTC).</td>
+              <td class="trap-cell">Normal processing stops at 125% of quota; at 100% projects fall to one error per minute. Only one user and no teams.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Honeybadger</span>
+                <span class="prod-name">Team</span>
+              </th>
+              <td><span class="price-main">$26/mo</span><span class="price-sub">$286/yr ($23.83/mo) · 3 years $936 monthly ($858 yearly)</span><span class="cta-cell"><a class="cta-sm" href="https://www.honeybadger.io/plans/" data-tool="honeybadger" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Honeybadger">Check pricing</a></span></td>
+              <td>50,000 errors, 100 MB/day Insights, 5 uptime monitors at 2-minute checks, 1 status page, unlimited users, 1 team, 90-day error retention, 2 alarms and 10 dashboards by default.</td>
+              <td>50,000 errors a month (125% hard stop at 62,500), 100 MB/day Insights, up to 30 days Insights retention with add-ons.</td>
+              <td>Monthly or annual; optional overage billing at $0.0003 per notification above quota.</td>
+              <td class="trap-cell">Same 50,000-error allowance as Business; Insights retention starts at 7 days and longer retention needs a paid add-on. Overage billing must be enabled before the spike.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Honeybadger</span>
+                <span class="prod-name">Business</span>
+              </th>
+              <td><span class="price-main">$80/mo</span><span class="price-sub">$880/yr ($73.33/mo) · 3 years $2,880 monthly ($2,640 yearly)</span><span class="cta-cell"><a class="cta-sm" href="https://www.honeybadger.io/plans/" data-tool="honeybadger" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Honeybadger">Check pricing</a></span></td>
+              <td>50,000 errors, 100 MB/day Insights, 5 uptime monitors at 1-minute checks, unlimited users and teams, 180-day error retention, 14-day default Insights retention, priority support, SOC 2 and HIPAA options.</td>
+              <td>50,000 errors a month, 100 MB/day Insights, up to 60 days Insights retention with add-ons.</td>
+              <td>Monthly or annual; optional overage billing at $0.0006 per notification above quota.</td>
+              <td class="trap-cell">Three times the Team price still buys only 50,000 errors; the extra money buys retention, faster checks and compliance, not volume.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Airbrake</span>
+                <span class="prod-name">Free Developer</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">free plan; 30-day full trial first</span><span class="cta-cell"><a class="cta-sm" href="https://airbrake.io/pricing" data-tool="airbrake" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Airbrake">Check pricing</a></span></td>
+              <td>Error monitoring (7,500 errors a month) and performance monitoring (50,000 events a month), unlimited projects, unlimited integrations, one user and one team.</td>
+              <td>7,500 errors and 50,000 performance events a month; 7-day retention.</td>
+              <td>No charge; after the 30-day unlimited trial the account falls back to these limits.</td>
+              <td class="trap-cell">Only 7 days of retention, and the current pricing page shows only paid tiers while the docs and FAQ refer to a Free Developer plan for any product without a paid tier.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Airbrake</span>
+                <span class="prod-name">Tier 1 (Dev + errors)</span>
+              </th>
+              <td><span class="price-main">$19/mo</span><span class="price-sub">$17/mo billed yearly · 3 years $684 monthly ($612 yearly)</span><span class="cta-cell"><a class="cta-sm" href="https://airbrake.io/pricing" data-tool="airbrake" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Airbrake">Check pricing</a></span></td>
+              <td>25,000 errors a month, one user, one team, unlimited projects and integrations, 30-day data retention; Tier 1 on-demand errors at $6.50 per 10,000.</td>
+              <td>25,000 errors a month; on-demand beyond quota unless a usage cap blocks it.</td>
+              <td>Monthly credit card or annual prepay (~10% off); errors and performance are metered separately.</td>
+              <td class="trap-cell">On-demand errors at $0.00065 each are the most expensive rate of any tier: 100,000 extra errors would add $65. Performance events are a separate purchase.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Airbrake</span>
+                <span class="prod-name">Tier 2 (Essential)</span>
+              </th>
+              <td><span class="price-main">$59/mo</span><span class="price-sub">$53.10/mo billed yearly · 3 years $2,124 monthly ($1,912 yearly)</span><span class="cta-cell"><a class="cta-sm" href="https://airbrake.io/pricing" data-tool="airbrake" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Airbrake">Check pricing</a></span></td>
+              <td>100,000 errors a month, unlimited users, 3 teams, unlimited projects, 30-day retention, on-demand errors at $5.00 per 10,000.</td>
+              <td>100,000 errors a month; on-demand beyond quota, or a usage cap stops errors.</td>
+              <td>Monthly or annual (~10% off); feature package Basic ($19, or as listed on the pricing page) may be added.</td>
+              <td class="trap-cell">Retention is still 30 days at $59; 90 days starts at $129 and 180 days at $299. On-demand rate is $0.0005 per error.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Airbrake</span>
+                <span class="prod-name">Tier 3 (Startup)</span>
+              </th>
+              <td><span class="price-main">$129/mo</span><span class="price-sub">$116.10/mo billed yearly · 3 years $4,644 monthly ($4,180 yearly)</span><span class="cta-cell"><a class="cta-sm" href="https://airbrake.io/pricing" data-tool="airbrake" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Airbrake">Check pricing</a></span></td>
+              <td>300,000 errors a month, 90-day retention, on-demand errors at $3.65 per 10,000, yearly invoicing option from Tier 3.</td>
+              <td>300,000 errors a month; on-demand beyond quota.</td>
+              <td>Monthly or annual (~10% off); Pro package adds audit logs and Spike Forgiveness.</td>
+              <td class="trap-cell">90 days of retention is the main gain; Spike Forgiveness is not included without the Pro package and must be claimed by email.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">AppSignal</span>
+                <span class="prod-name">Free</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">free plan, no card</span><span class="cta-cell"><a class="cta-sm" href="https://www.appsignal.com/plans" data-tool="appsignal" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — AppSignal">Check pricing</a></span></td>
+              <td>Error tracking, performance monitoring, host metrics, anomaly detection, uptime monitoring and status page, 1GB of logging, unlimited users, teams, apps and dashboards.</td>
+              <td>30,000 requests a month, 1GB logging, 5-day retention.</td>
+              <td>No charge; usage resets every 30 days.</td>
+              <td class="trap-cell">The app screens and API are locked when a free account passes its request or logging limit; 5-day retention is the shortest of the three.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">AppSignal</span>
+                <span class="prod-name">250K requests</span>
+              </th>
+              <td><span class="price-main">$25/mo</span><span class="price-sub">$279/yr ($23.25/mo) · 3 years $900 monthly ($837 yearly); plus $10/mo for 10GB logs</span><span class="cta-cell"><a class="cta-sm" href="https://www.appsignal.com/plans" data-tool="appsignal" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — AppSignal">Check pricing</a></span></td>
+              <td>250,000 requests a month, 1GB logging included, 30-day log retention, unlimited users and apps, all monitoring features; 10GB logging bucket is $10/mo ($109/yr).</td>
+              <td>250,000 requests a month; no hard limit and no overage charge on paid plans.</td>
+              <td>Monthly or annual (~2 months free); logging billed in buckets starting at 10GB.</td>
+              <td class="trap-cell">Exceeding the plan opens a 30-day usage review that can automatically upgrade you and invoice the difference. Requests are counted per web request and per background job.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">AppSignal</span>
+                <span class="prod-name">1M requests</span>
+              </th>
+              <td><span class="price-main">$39/mo</span><span class="price-sub">$399/yr ($33.25/mo) · 3 years $1,404 monthly ($1,197 yearly)</span><span class="cta-cell"><a class="cta-sm" href="https://www.appsignal.com/plans" data-tool="appsignal" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — AppSignal">Check pricing</a></span></td>
+              <td>1,000,000 requests a month, 1GB logging included, 30-day log retention, unlimited users and all features; logging above 1GB and the two add-ons are extra.</td>
+              <td>1,000,000 requests a month; no overage charge on paid plans, 30-day review instead.</td>
+              <td>Monthly or annual; add-ons: long-term log storage $99/mo, HIPAA compliance $99/mo (widget shows $89).</td>
+              <td class="trap-cell">The price jump from 250K to 1M is only $14, but retention does not grow with the request tier; the add-on prices on the page conflict by $10 a month.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">List prices in USD before tax read 2027-01-02 02:30 KST. Honeybadger and AppSignal yearly figures are the vendors’ printed annual prices (Honeybadger Team $286, Business $880; AppSignal 250K $279, 1M $399). Airbrake yearly figures apply the roughly 10% annual discount stated on its page. Three-year totals are 36 times the monthly figures and exclude tax, overage and add-ons unless stated. Airbrake’s package structure and its ten-tier documentation conflict with the five tiers on the pricing page; the pricing-page tiers are shown.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What does each plan include, and where exactly does the free tier end?</h2>
+      <p class="section-lead">Each card lists the printed allowances, the feature that triggers the next tier and the overage rules that change the total.</p>
+
+      <div class="cards">
+        <article class="card" id="card-honeybadger" aria-labelledby="card-card-honeybadger-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Free to 5,000 errors · hard stop at 125% of quota</span>
+          </div>
+          <h3 id="card-card-honeybadger-title">Honeybadger — errors, logs, uptime and status pages in one bill, capped at 50,000 errors</h3>
+          <p class="card-price">Developer $0 · Team $26/mo ($286/yr) · Business $80/mo ($880/yr)</p>
+          <dl class="specs">
+            <dt>Developer tier</dt><dd>5,000 errors a month, 50 MB a day of Insights, one uptime monitor at 5-minute checks, one status page, one user, one dashboard, 15-day error retention and 7-day Insights retention, $0 forever.</dd>
+            <dt>Team tier</dt><dd>$26 a month or $286 a year: 50,000 errors, 100 MB/day Insights, five monitors at 2-minute checks, unlimited users, one team, 90-day error retention and 7-day Insights retention by default.</dd>
+            <dt>Business tier</dt><dd>$80 a month or $880 a year: same 50,000 errors and 100 MB/day, 180-day error retention, 14-day default Insights retention, 1-minute uptime checks, unlimited teams, priority support.</dd>
+            <dt>What counts</dt><dd>Every error notification sent to the API consumes one unit of quota: ten occurrences of the same bug are ten errors. Quotas reset on the first of the calendar month (UTC).</dd>
+            <dt>When you go over</dt><dd>At 100% quota projects are limited to one error per minute; processing continues to 125% and then stops until the month ends. Optional overage billing costs $0.0003 (Team) or $0.0006 (Business) per notification.</dd>
+            <dt>Not printed</dt><dd>There is no pricing for a larger error tier above 50,000 (the page says larger plans are flexible by email), and the Logging and Performance add-on prices for higher Insights volumes are not on the pricing page.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Honeybadger is the simplest bundle for a solo developer and the cheapest paid plan at $26, but the 50,000-error ceiling on every plan is the number to watch. Turn on overage billing before a launch or you will simply lose errors after 62,500 in a month.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">honeybadger.io/plans</span>
+                <a class="cta" href="https://www.honeybadger.io/plans/" data-tool="honeybadger" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Honeybadger">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">docs.honeybadger.io/resources/quotas</span>
+                <a class="cta" href="https://docs.honeybadger.io/resources/quotas/" data-tool="honeybadger" data-placement="card" rel="noopener" target="_blank" aria-label="Check docs.honeybadger.io/resources/quotas">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-airbrake" aria-labelledby="card-card-airbrake-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Free to 7,500 errors · on-demand billing · Pro has Spike Forgiveness</span>
+          </div>
+          <h3 id="card-card-airbrake-title">Airbrake — a quota tier plus a feature package, with on-demand errors billed per error</h3>
+          <p class="card-price">Free Developer $0 · Tier 1 $19/mo · Tier 2 $59/mo · Tier 3 $129/mo · Pro package from $76/mo</p>
+          <dl class="specs">
+            <dt>Free Developer</dt><dd>7,500 errors and 50,000 performance events a month with 7-day retention; the 30-day trial first gives unlimited errors and events with 30-day retention.</dd>
+            <dt>Error tiers</dt><dd>$19 for 25,000 errors (30-day retention), $59 for 100,000 (30 days), $129 for 300,000 (90 days), $299 for 1 million (180 days), $799 for 5 million (180 days). Docs also list tiers up to $11,999 for 200 million with 365-day retention.</dd>
+            <dt>On-demand errors</dt><dd>$6.50 per 10,000 on Tier 1, $5.00 on Tier 2, $3.65 on Tier 3, $2.50 on Tier 4, $1.33 on Tier 5; the FAQ says on-demand rates average about 20% below the base-plan rate.</dd>
+            <dt>Usage cap</dt><dd>Set a cap equal to the quota and errors above it are refused until the next cycle; set it higher and the excess is billed on-demand. Alerts fire as the quota fills.</dd>
+            <dt>Pro package</dt><dd>Unlimited teams, audit logs kept for the life of the account and Spike Forgiveness (top 10% of usage hours at least 25% above the mean, credited only after a formal email request). Priced from $76 a month all-in on the pricing page.</dd>
+            <dt>Not printed</dt><dd>The current pricing page lists five tiers while the package docs list ten and price Pro as an add-on ($38 monthly, $34 annual); no enterprise price is printed.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Airbrake is the most flexible meter and the only one of the three with a free allowance above Honeybadger’s, but the add-ons add up: a package fee, a separate performance quota and per-error on-demand billing. Set a usage cap before you need it.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">airbrake.io/pricing</span>
+                <a class="cta" href="https://airbrake.io/pricing" data-tool="airbrake" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Airbrake">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">docs.airbrake.io/docs/overview/packages_and_plans</span>
+                <a class="cta" href="https://docs.airbrake.io/docs/overview/packages_and_plans/" data-tool="airbrake" data-placement="card" rel="noopener" target="_blank" aria-label="Check docs.airbrake.io/docs/overview/packages_and_plans">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-appsignal" aria-labelledby="card-card-appsignal-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Free to 30,000 requests · no overage bills on paid plans</span>
+          </div>
+          <h3 id="card-card-appsignal-title">AppSignal — requests and log storage, with a 30-day usage review instead of overage fees</h3>
+          <p class="card-price">Free $0 · 250K requests $25/mo ($279/yr) · 1M $39/mo ($399/yr) · logging from $10/mo for 10GB</p>
+          <dl class="specs">
+            <dt>Free tier</dt><dd>30,000 requests a month, 1GB logging and 5-day retention at $0; the app is locked when the request or logging limit is passed until the cycle resets.</dd>
+            <dt>Request tiers</dt><dd>$25/mo ($279/yr) for 250K, $39 ($399) for 1M, $69 ($709) for 3M, $169 ($1,669) for 10M, $359 ($3,709) for 50M, $569 ($5,749) for 100M, up to $1,299 ($12,999) for 750M; above 1,000M is a quote.</dd>
+            <dt>What counts as a request</dt><dd>A web request the app handles or a background job it runs, summed across all applications; custom metrics, uptime monitors and host metrics do not count.</dd>
+            <dt>Logging add-on</dt><dd>All plans include 1GB; 10GB is $10/mo ($109/yr), 50GB $50 ($545), 100GB $99 ($1,090), 500GB $499 ($5,389), 1,000GB $999 ($10,779). Sold in buckets, so 8GB needs the 10GB plan.</dd>
+            <dt>Over the limit</dt><dd>Paid accounts are never throttled or billed for overages; a 30-day usage review opens (day 0, 14, 30, 60) and can end in an automatic upgrade that matches measured usage. Free accounts are locked.</dd>
+            <dt>Not printed</dt><dd>Long-term log storage and HIPAA compliance are $99/mo in the breakdown table but $89/mo in the price widget; custom plans above 1,000M requests are quote-only.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> AppSignal is the cheapest way to cover 100,000 errors and 10GB of logs ($35 a month), and it is the only one that will not drop data or send an overage bill during a spike. The price is that a sustained traffic rise becomes a plan upgrade after 30 days, and the free tier locks rather than degrades.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">appsignal.com/plans</span>
+                <a class="cta" href="https://www.appsignal.com/plans" data-tool="appsignal" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — AppSignal">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">docs.appsignal.com/support/billing/usage</span>
+                <a class="cta" href="https://docs.appsignal.com/support/billing/usage.html" data-tool="appsignal" data-placement="card" rel="noopener" target="_blank" aria-label="Check docs.appsignal.com/support/billing/usage">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What is not printed on the pricing pages?</h2>
+      <p class="section-lead">These items are named on the pages or implied by the plans but carry no public number, so they are marked as not disclosed instead of being guessed.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>Honeybadger — error tiers above 50,000</strong> — Every printed plan includes 50,000 errors a month; the page says larger plans can be arranged by email but prints no price.</li>
+              <li><strong>Honeybadger — Logging and Performance add-on prices</strong> — Higher Insights ingestion, retention beyond 7 or 14 days, and more alarms and dashboards grow with a paid add-on whose prices are not on the plan page.</li>
+              <li><strong>Honeybadger — overage cost of very large spikes</strong> — The printed overage rates ($0.0003 and $0.0006 per notification) apply only if overage billing is enabled in advance; without it there is no price because processing stops.</li>
+              <li><strong>Airbrake — enterprise and custom volume prices</strong> — The docs table ends at $11,999 for 200 million errors a month; larger volumes and custom terms are not printed.</li>
+              <li><strong>Airbrake — package vs tier conflict</strong> — The pricing page lists five error tiers and Dev/Basic/Pro from $19/$38/$76 a month; the package docs list ten tiers, a $0 Dev package and Pro as an add-on ($38 monthly, $34 annual). No page resolves the difference.</li>
+              <li><strong>AppSignal — plans above 1,000M requests</strong> — The table ends at 750M requests for $1,299 a month and says get a quote above 1,000M; no rate is printed.</li>
+              <li><strong>AppSignal — add-on price conflict</strong> — Long-term log storage and HIPAA compliance appear as $99/mo ($1,069/yr) in the breakdown table and as $89/mo in the price widget; the price page also does not state trace retention by tier.</li>
+          </ul>
+          <p>If your budget depends on one of these items, ask the vendor for it in writing before you commit; none of them is a public list price.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What did this guide actually verify, and what did it assume?</h2>
+      <p class="section-lead">Everything here was read on the vendors’ own pages and documentation on 2027-01-02 02:30 KST. The 100,000-error and 10GB-log scenarios are our own arithmetic on the printed rates.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">Everything here was read on the vendors’ own pages and documentation on 2027-01-02 02:30 KST. The 100,000-error and 10GB-log scenarios are our own arithmetic on the printed rates.</p>
+        <ul class="tldr-points">
+          <li>Read directly: Honeybadger’s plans page and quota documentation; Airbrake’s pricing page, its packages and plans documentation and monthly quota FAQ; AppSignal’s plans page, usage documentation and upgrade policy.</li>
+          <li>Assumed: 100,000 errors a month, 10GB of logs a month and five users. For AppSignal, which meters requests rather than errors, we assume 250,000 requests produce those 100,000 errors. For Airbrake, the 100,000-error tier is priced without a feature package unless stated.</li>
+          <li>Our arithmetic: Honeybadger Team with 50,000 overage notifications is $26 + $15 = $41 a month; AppSignal 250K requests plus 10GB logs is $25 + $10 = $35 a month; three-year totals are 36 times the monthly bill. Airbrake yearly figures apply the roughly 10% annual discount.</li>
+          <li>Not included: sales tax, negotiated discounts, Airbrake feature packages unless stated, AppSignal add-ons, and any custom enterprise pricing.</li>
+          <li>Not tested: we did not create accounts or send test errors to any of the three; limits, overage behaviour and trial rules are as the vendors describe them on their own pages.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> How do you pick the right one before you commit?</h2>
+      <p class="section-lead">Six steps in the order that changes the bill most.</p>
+      <ol class="steps">
+          <li>Count what you actually meter: errors per month for Honeybadger and Airbrake, requests and log volume for AppSignal. A 100,000-error month is not the same as 100,000 requests.</li>
+          <li>Check the free allowance against that count: Honeybadger 5,000 errors, Airbrake 7,500 errors and 50,000 performance events, AppSignal 30,000 requests and 1GB of logs with a lock when exceeded.</li>
+          <li>Decide how much history you need: Honeybadger 15/90/180 days, Airbrake 7/30/90/180/365 days, AppSignal 5-day free and 30-day log retention on paid plans.</li>
+          <li>For Honeybadger, decide in advance whether to enable overage billing ($0.0003 Team, $0.0006 Business per notification) or accept a hard stop at 125% of quota (62,500 errors on Team).</li>
+          <li>For Airbrake, set a usage cap equal to your quota before launch so errors are refused instead of billed on-demand, and check whether you need the Pro package for Spike Forgiveness and audit logs.</li>
+          <li>For AppSignal, add up requests plus log buckets and remember that a sustained overage ends in an automatic upgrade and an immediate invoice for the difference; annual billing saves about two months.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does Honeybadger’s free plan include?</span></h3>
+          <p>Honeybadger Developer is $0 forever and includes 5,000 errors a month, 50 MB a day of Honeybadger Insights, one uptime monitor at 5-minute checks, one status page, one dashboard, one user, 15-day error retention and 7-day Insights retention.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What happens when Honeybadger reaches its error limit?</span></h3>
+          <p>At 100% of quota projects are limited to one error notification per minute; processing continues up to 125% of quota (62,500 on Team) and then stops until the first of the month. If overage billing was enabled in advance, extra notifications cost $0.0003 on Team or $0.0006 on Business.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does Honeybadger Business include more errors than Team?</span></h3>
+          <p>No. Both Team ($26/mo, $286/yr) and Business ($80/mo, $880/yr) include 50,000 errors and 100 MB/day of Insights. Business adds 180-day error retention, 14-day default Insights retention, 1-minute uptime checks, unlimited teams and priority support.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does Airbrake’s Free Developer plan include?</span></h3>
+          <p>Airbrake Free Developer includes 7,500 errors and 50,000 performance events a month with 7-day retention, unlimited projects and integrations, one user and one team. New accounts first get a 30-day trial with unlimited errors, unlimited events and 30-day retention.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much are Airbrake’s paid error tiers?</span></h3>
+          <p>The pricing page lists $19 a month for 25,000 errors, $59 for 100,000, $129 for 300,000, $299 for 1 million and $799 for 5 million. The package documentation also lists tiers up to $11,999 for 200 million errors with 365-day retention.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does an on-demand Airbrake error cost?</span></h3>
+          <p>On-demand errors cost $6.50 per 10,000 on Tier 1 ($0.00065 each), $5.00 on Tier 2, $3.65 on Tier 3, $2.50 on Tier 4 and $1.33 on Tier 5. A usage cap set equal to your quota blocks errors instead of billing them.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is Airbrake Spike Forgiveness?</span></h3>
+          <p>Spike Forgiveness is a Pro package feature that credits usage above the quota during spikes, defined as the top 10% of usage hours at least 25% above the mean. It is not automatic: the customer must reply to the monthly Spike Analysis Report email to request the credit.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does AppSignal’s free plan include?</span></h3>
+          <p>AppSignal Free includes 30,000 requests a month, 1GB of logging, 5-day retention, error and performance monitoring, host metrics, uptime monitoring and status pages, with unlimited users, teams, apps and dashboards. The app is locked if the request or logging limit is exceeded.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What happens if an AppSignal paid plan goes over its limit?</span></h3>
+          <p>Nothing stops and no overage is billed. A 30-day usage review opens, with emails on day 0 and day 14; on day 30 AppSignal compares your last 30 days and last 14 days with the limit, and if both are over it upgrades you to the plan that matches your usage and invoices the difference right away.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does AppSignal charge for logs beyond 1GB?</span></h3>
+          <p>Every plan includes 1GB of logging. The next bucket is 10GB for $10 a month ($109 a year), then 20GB for $20, 50GB for $50, 100GB for $99 and 1,000GB for $999. Logging is sold in whole buckets, so 8GB of logs needs the 10GB plan.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official pages and documentation read 2027-01-02 02:30 KST (17:30 UTC).</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Honeybadger — Plans and pricing</span></h3>
+          <p>https://www.honeybadger.io/plans/ — Developer $0: 5,000 errors, 50 MB/day, 1 monitor, 1 status page, 15-day error retention. Team $26/mo or $286/yr: 50,000 errors, 100 MB/day, 90-day retention. Business $80/mo or $880/yr: 50,000 errors, 180-day retention. Overage $0.0003 (Team) or $0.0006 (Business) per notification; processing stops at 125% of quota.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Honeybadger — Quotas documentation</span></h3>
+          <p>https://docs.honeybadger.io/resources/quotas/ — quotas reset on the 1st (UTC); 100% quota limits projects to one error per minute; hard stop at 125%; optional overage billing; Insights has a daily quota that is not stopped immediately.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Airbrake — Pricing</span></h3>
+          <p>https://airbrake.io/pricing — Dev + errors from $19/mo ($17 annual), Basic + errors $38 ($34), Pro + errors $76 ($68); tiers $19/25K, $59/100K, $129/300K, $299/1M, $799/5M; on-demand errors $6.50 to $1.33 per 10,000; usage cap; 30-day free trial with unlimited errors and events.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Airbrake — Packages and plans documentation</span></h3>
+          <p>https://docs.airbrake.io/docs/overview/packages_and_plans/ — package prices Dev $0, Basic $19, Pro $76 (add-on basis); ten error tiers from $19/25K to $11,999/200M; retention 30/90/180/365 days; APM Tier 0 $0 for 50,000 events and 7-day retention; Spike Forgiveness and audit logs are Pro features.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>AppSignal — Pricing</span></h3>
+          <p>https://www.appsignal.com/plans — Free: 30,000 requests, 1GB logging, 5-day retention. Paid requests from $25/mo ($279/yr) for 250K to $1,299 ($12,999) for 750M; logging add-on from $10/mo ($109/yr) for 10GB; add-ons listed at $99/mo in the table and $89/mo in the widget; prices exclude VAT.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>AppSignal — Usage and upgrade policy</span></h3>
+          <p>https://docs.appsignal.com/support/billing/usage.html and https://www.appsignal.com/upgrade-policy — requests count web requests and background jobs; paid accounts are never throttled or billed overages; 30-day usage review with day 0/14/30/60 steps and automatic upgrade; free accounts are locked when over limit.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices are list prices in US dollars before tax, checked 2027-01-02 02:30 KST, and may change. No affiliate or sponsored links on this page: every link goes to the vendor’s official site or documentation and we earn no commission. Monthly bills on sample workloads are our own multiplication of the published rates; three-year totals are 36 times those bills and exclude taxes, packages and add-ons unless stated. Where vendors’ own pages disagree (Airbrake’s tier count and package prices, AppSignal’s add-on price) both figures are recorded. Honeybadger’s larger error tiers and Logging add-on, Airbrake’s custom volumes and AppSignal’s plans above 1,000M requests are not printed and are marked as not disclosed. This is a price comparison, not legal or tax advice.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>
