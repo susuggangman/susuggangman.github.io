@@ -4,7 +4,7 @@
     "title": "비교 가이드 읽기 전용 API (비교 가이드 Read-only API)",
     "version": "1.0.0",
     "summary": "비교 가이드가 공개한 비교 페이지 카탈로그를 조회하는 무료·읽기 전용 정적 API",
-    "description": "비교 가이드(https://a2alabs.dev/)가 GitHub Pages로 정적으로 배포하는 무료 읽기 전용 JSON API입니다. 로그인·API 키·결제가 필요 없고, GET 요청 한 번으로 전체 데이터를 받아갈 수 있습니다.\n\n- `GET /feeds/catalog.json` — 생활·가전, 여행 티켓·투어·호텔, AI·SaaS 툴 비교 페이지 1841건(제품·옵션 6653건)의 제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL.\n\nThis is a free, read-only, static JSON API hosted on GitHub Pages. No authentication or API key is required. All numbers are as of each item's `updated_at` (KST, ISO 8601) and may change; when citing, include the `updated_at` date. Affiliate links are disclosed in each item's `disclosure` field.\n\nChatGPT Actions 등 AI 에이전트 도구 정의에 이 파일을 그대로 가져다 쓸 수 있습니다.\n\n호텔 가이드의 숙박일 판정 규칙: `price_basis.stay_dates`(weekday/weekend)가 값이 있으면 `price_basis.stay_date`·`check_out`(null)보다 **`stay_dates`를 우선**해 읽습니다. 평일·주말 2개 날짜 가이드는 단일 숙박일이 없으므로 `stay_date`·`check_out`이 null이고 `stay_dates`에만 날짜가 있습니다. `stay_dates`가 없을 때만 `stay_date`·`check_out`을 사용하세요. 호텔 상품의 `room_type`·`room_type_weekend`는 페이지 카드 본문에 적힌 최저가 객실 유형 표기입니다(확인되지 않으면 \"unknown\").\n\n- 분할 피드(경량): `GET /feeds/index.json`(메타·분할 파일 목록), `GET /feeds/catalog-ko.json`(한국어), `GET /feeds/catalog-en.json`(영문), `GET /feeds/cat-<slug>.json`(카테고리별 — home-appliances·travel-tickets·hotels·ai-tools·ai-tools-en·travel-tickets-en). 분할 파일은 `/feeds/catalog.json` 과 같은 스키마(`Catalog`)를 그대로 씁니다. 기존 전체 피드는 변경 없이 유지됩니다.\n\n- MCP 서버(Streamable HTTP, 무료·인증 불필요, v1.1.3): https://mcp.a2alabs.dev/mcp — 같은 카탈로그를 도구 3개(`list_guides`, `search_products`, `get_guide`)로 조회할 수 있습니다. `list_guides` 는 `locale`·`category`·`full` 외에 선택 `limit`(1~200, 기본 30)·`offset` 페이지네이션을 받고 응답에 `total`·`count`·`offset`·`limit`·`has_more`·`next_offset` 을 포함합니다(limit 생략 시 기본 30개, 최대 200 — 전체는 limit:200). `search_products` 는 모든 검색어 AND 일치가 0건일 때만 부분 일치(`match_mode: \"partial_fallback\"`, `matched_terms`·`missing_terms`)를 반환합니다. An MCP server (Streamable HTTP, free, no auth) is available at https://mcp.a2alabs.dev/mcp (tools: list_guides, search_products, get_guide).",
+    "description": "비교 가이드(https://a2alabs.dev/)가 GitHub Pages로 정적으로 배포하는 무료 읽기 전용 JSON API입니다. 로그인·API 키·결제가 필요 없고, GET 요청 한 번으로 전체 데이터를 받아갈 수 있습니다.\n\n- `GET /feeds/catalog.json` — 생활·가전, 여행 티켓·투어·호텔, AI·SaaS 툴 비교 페이지 1891건(제품·옵션 6903건)의 제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL.\n\nThis is a free, read-only, static JSON API hosted on GitHub Pages. No authentication or API key is required. All numbers are as of each item's `updated_at` (KST, ISO 8601) and may change; when citing, include the `updated_at` date. Affiliate links are disclosed in each item's `disclosure` field.\n\nChatGPT Actions 등 AI 에이전트 도구 정의에 이 파일을 그대로 가져다 쓸 수 있습니다.\n\n호텔 가이드의 숙박일 판정 규칙: `price_basis.stay_dates`(weekday/weekend)가 값이 있으면 `price_basis.stay_date`·`check_out`(null)보다 **`stay_dates`를 우선**해 읽습니다. 평일·주말 2개 날짜 가이드는 단일 숙박일이 없으므로 `stay_date`·`check_out`이 null이고 `stay_dates`에만 날짜가 있습니다. `stay_dates`가 없을 때만 `stay_date`·`check_out`을 사용하세요. 호텔 상품의 `room_type`·`room_type_weekend`는 페이지 카드 본문에 적힌 최저가 객실 유형 표기입니다(확인되지 않으면 \"unknown\").\n\n- 분할 피드(경량): `GET /feeds/index.json`(메타·분할 파일 목록), `GET /feeds/catalog-ko.json`(한국어), `GET /feeds/catalog-en.json`(영문), `GET /feeds/cat-<slug>.json`(카테고리별 — home-appliances·travel-tickets·hotels·ai-tools·ai-tools-en·travel-tickets-en). 분할 파일은 `/feeds/catalog.json` 과 같은 스키마(`Catalog`)를 그대로 씁니다. 기존 전체 피드는 변경 없이 유지됩니다.\n\n- MCP 서버(Streamable HTTP, 무료·인증 불필요, v1.1.3): https://mcp.a2alabs.dev/mcp — 같은 카탈로그를 도구 3개(`list_guides`, `search_products`, `get_guide`)로 조회할 수 있습니다. `list_guides` 는 `locale`·`category`·`full` 외에 선택 `limit`(1~200, 기본 30)·`offset` 페이지네이션을 받고 응답에 `total`·`count`·`offset`·`limit`·`has_more`·`next_offset` 을 포함합니다(limit 생략 시 기본 30개, 최대 200 — 전체는 limit:200). `search_products` 는 모든 검색어 AND 일치가 0건일 때만 부분 일치(`match_mode: \"partial_fallback\"`, `matched_terms`·`missing_terms`)를 반환합니다. An MCP server (Streamable HTTP, free, no auth) is available at https://mcp.a2alabs.dev/mcp (tools: list_guides, search_products, get_guide).",
     "x-language": "ko",
     "x-mcp-server": {
       "name": "bigyo-guide-mcp",
@@ -34,7 +34,7 @@
         "guides"
       ],
       "search_products": "all-terms AND with ko/en synonym expansion; when 0 exact matches, match_mode=partial_fallback with results[].matched_terms / missing_terms",
-      "list_guides_default": "list_guides({}) returns 30 guides with total, count=30, has_more=true, next_offset=30 (guides total 1841)"
+      "list_guides_default": "list_guides({}) returns 30 guides with total, count=30, has_more=true, next_offset=30 (guides total 1891)"
     }
   },
   "servers": [
@@ -70,15 +70,15 @@
                   "schema_version": "1.0",
                   "site_name": "A2A Labs 비교 가이드",
                   "site_url": "https://a2alabs.dev/",
-                  "updated_at": "2027-01-02T14:10:49+09:00",
-                  "description": "A2A Labs 비교 가이드가 공개한 활성 비교 페이지 1841건을 카테고리·제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 정리한 정적 카탈로그입니다. 시즌 종료 안내 배너(data-season-status=\"expired\")가 붙어 활성 카탈로그에서 제외한 페이지 1건은 feeds/index.json 의 excluded_expired[] 에 기록하며 HTML·배너는 그대로 열람할 수 있습니다. 모든 수치는 각 페이지에 적힌 조사 기준일(updated_at)의 값이며 판매처 사정에 따라 변동될 수 있습니다.",
-                  "count": 1841,
+                  "updated_at": "2027-01-02T14:52:11+09:00",
+                  "description": "A2A Labs 비교 가이드가 공개한 활성 비교 페이지 1891건을 카테고리·제목·요약·조사 기준일·제품(옵션)명·가격·핵심 특징·제휴 URL과 함께 정리한 정적 카탈로그입니다. 시즌 종료 안내 배너(data-season-status=\"expired\")가 붙어 활성 카탈로그에서 제외한 페이지 1건은 feeds/index.json 의 excluded_expired[] 에 기록하며 HTML·배너는 그대로 열람할 수 있습니다. 모든 수치는 각 페이지에 적힌 조사 기준일(updated_at)의 값이며 판매처 사정에 따라 변동될 수 있습니다.",
+                  "count": 1891,
                   "categories": [
                     {
                       "id": "생활·가전",
                       "name": "생활·가전",
                       "locale": "ko",
-                      "count": 138,
+                      "count": 188,
                       "description": "쿠팡 판매 인기 생활·주방·계절 가전을 배송비 포함 실구매가·평점·리뷰 수로 비교"
                     },
                     {
@@ -119,178 +119,160 @@
                   ],
                   "items": [
                     {
-                      "id": "adjustable-dumbbell",
+                      "id": "acoustic-foam-panel-studio",
                       "locale": "ko",
                       "currency": "KRW",
                       "category": "생활·가전",
-                      "title": "무게 조절 덤벨 추천",
-                      "url": "https://a2alabs.dev/adjustable-dumbbell.html",
-                      "summary": "새해 홈트 준비용 무게 조절 덤벨 가운데 2026년 12월 29일 기준 쿠팡에서 판매 중인 4종을 kg당 가격·조절 방식·거치대 포함 여부로 비교했습니다. A2A Labs 비교 가이드가 확인한 실구매가는 이고웰 프리미엄 무게조절 덤벨 바벨 세트 20kg 1세트 20,900원(kg당 1,045원) , 멜킨스포츠 15단계 무게조절 덤벨 24kg 1개 88,000원(kg당 3,667원) , 멜킨스포츠 롤튼 무게조절덤벨 24kg 1세트 + 거치대 150,000원(kg당 6,250원) , 더스크랙 무게조절 덤벨 크롬 24kg 1개 178,770원(kg당 7,449원) 입니다.",
-                      "updated_at": "2026-12-29T22:30:00+09:00",
+                      "title": "방음·흡음 패널 폼 보드 5종 추천 — 두께·장당 크기·장당 단가·부착 방식·난연 표기·재택/방송/원룸 적합도 비교",
+                      "url": "https://a2alabs.dev/acoustic-foam-panel-studio.html",
+                      "summary": "방음재는 소리를 막는 차음재와 소리를 먹는 흡음재로 나뉘고, 흔히 파는 계란판 스펀지와 아트보드는 대부분 흡음재입니다. 같은 “방음 패널”이라도 두께가 2.5cm인 얇은 판과 50mm 폼은 흡수하는 소리 영역이 다르고, 30×30cm 12매처럼 잘게 파는 제품은 장당 가격이 싸 보여도 필요한 면적을 채우려면 매수가 훨씬 많이 듭니다. 부착 방식도 제품마다 달라서 자체 접착면이 있는 제품(올폼)은 이형지만 떼면 붙지만, 비접착 제품 4종은 양면테이프·실리콘·접착제를 따로 사야 합니다. 난연·방염 표기도 확인이 필요합니다. 비난연 스펀지는 불이 붙으면 타기 때문에 방송·녹음 공간이나 공용 복도처럼 방염 인증을 요구하는 곳에는 방염 제품을 써야 합니다. 비교한 5종은 가성비 2종( 방음재 흡음판 30×30×2.5cm 12매 21,800원·장당 1,817원 · 소리가 비방염 아트보드 600×600 9mm 3,580원 )과 브랜드 제품 3종( 올폼 접착식 난연 프로파일 계란판 50×50×5cm 8개입 33,180원 · 소리가 방염 아트보드 9t 600×600 9,000원 · 폼라이프 계란판 50T 1000×2000 1개 19,290원 )입니다. A2A Labs 비교 가이드가 확인한 2027년 1월 1일 쿠팡 실구매가는 3,580~33,180원 , 장당 1,817~19,290원 (10.6배)입니다.",
+                      "updated_at": "2027-01-01T15:20:00+09:00",
                       "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-                      "product_count": 4,
+                      "product_count": 5,
                       "products": [
                         {
-                          "name": "이고웰 프리미엄 무게조절 덤벨 바벨 세트, 20kg, 1세트",
-                          "anchor": "db-egowell-20kg",
-                          "badge": "최저 kg당 1픽",
-                          "price": "20,900원",
-                          "price_note": "로켓배송 무료배송",
-                          "price_detail": "kg당 1,045원 · 최대적립 1,045원 · 역대 최저가",
+                          "name": "방음재 흡음판 30cmx30cmx2.5cm 그레이 비접착 12개 (300×300×25mm·12매)",
+                          "anchor": "acoustic-tile-12",
+                          "badge": "21,800원 · 장당 1,817원 · 2.5cm 12매 · 비접착 · ★ 미확인·리뷰 미확인",
+                          "price": "21,800원",
+                          "price_note": "쿠팡 21,800원 · 장당 1,817원 · 12매",
+                          "price_detail": "21,800원 · 장당 1,817원 · ★ 미확인·리뷰 미확인",
                           "highlights": [
-                            "평점·리뷰: ★ 4.6 · 리뷰 6,047건 (쿠팡 관측 12/29 · 다나와 4.6·3건)",
-                            "총 중량·구성: 20kg · 1세트(키트 전체) · 원판 2kg×4·1.5kg×4·1.25kg×4 · 덤벨봉 2개 · 바벨봉 · 고정너트 4개",
-                            "kg당 가격: 1,045원 (20,900원 ÷ 20kg)",
-                            "조절 방식·거치대: 조립식 원판(플레이트) · 바벨 호환(덤벨 2개+바벨 1개) · PE 코팅 원판 · 거치대 표기 없음",
-                            "추천 대상: 2만원대 입문, 덤벨 2개와 바벨을 함께 쓰려는 집, kg당 최저가 우선",
-                            "주의: 무게 바꿀 때마다 너트 풀고 조임 · 원판 보관 공간 · 20kg는 세트 전체 무게(덤벨 한 개 최대 무게는 원판 조합에 따라 달라짐) · 거치대 없음 · 매트 권장 · 쿠팡 평점 미확인"
+                            "장당 단가: 1,817원 (12매 · 장당 300×300mm · ㎡당 20,189원)",
+                            "두께·크기: 2.5cm(25mm) · 30×30cm · 0.09㎡",
+                            "매수: 12매 (합계 1.08㎡)",
+                            "부착 방식: 비접착 (양면테이프·접착제 별도)",
+                            "난연 표기: 표기 없음",
+                            "평점·리뷰: ★ 미확인 · 리뷰 미확인 (쿠팡 페이지 요약 리뷰 13건)"
                           ],
-                          "verdict": "20,900원으로 관측 역대 최저가, kg당 1,045원으로 4종 중 가장 쌉니다. 원판 12장과 덤벨봉 2개, 바벨봉 1개가 들어 있어 덤벨 2개·바벨 1개로 쓸 수 있고, 리뷰 6,047건으로 검증이 가장 두텁습니다. 다만 세트마다 너트를 풀고 조여야 하고 원판 보관 공간이 필요하며 거치대가 없습니다. 2만원대로 입문하거나 바벨까지 함께 쓰려는 집에 맞습니다.",
-                          "url": "https://link.coupang.com/a/jTqleHtqHk",
+                          "verdict": "장당 1,817원으로 5종 중 가장 싸고, 2.5cm 두께로 얇은 아트보드보다 두툼합니다. 다만 한 장이 30×30cm라 12매를 다 붙여도 1.08㎡뿐이고, 비접착이라 테이프·접착제 값이 따로 들며, 난연 표기가 없어 방송·녹음 공간에는 맞지 않습니다. 원룸 책상 앞 벽이나 문 뒤처럼 좁은 면적의 울림을 줄이는 용도에 맞습니다.",
+                          "url": "https://link.coupang.com/a/jYioKDrDvU",
                           "offers": [
                             {
                               "provider": "쿠팡",
-                              "url": "https://link.coupang.com/a/jTqleHtqHk",
-                              "price": 20900,
+                              "url": "https://link.coupang.com/a/jYioKDrDvU",
+                              "price": 21800,
                               "currency": "KRW",
-                              "is_lowest": true,
-                              "compare_group": "single",
-                              "unit_price": 20900
-                            },
-                            {
-                              "provider": "네이버 쇼핑커넥트",
-                              "seller": "네이버 쇼핑커넥트",
-                              "url": "https://naver.me/GKICLSHE",
-                              "price": 32800,
-                              "currency": "KRW",
-                              "is_lowest": false,
-                              "compare_group": "single",
-                              "unit_price": 32800,
-                              "bundle_label": "단품",
-                              "condition": "단품 구성 · 20kg 1세트 (덤벨 2개·바벨봉·원판 구성)",
-                              "checked_at": "2026-12-30"
+                              "is_lowest": true
                             }
                           ]
                         },
                         {
-                          "name": "멜킨스포츠 15단계 무게조절 덤벨, 24kg, 1개",
-                          "anchor": "db-melkin-15step-24kg",
-                          "badge": "다이얼 24kg 가성비 1픽",
-                          "price": "88,000원",
-                          "price_note": "쿠팡 · 12/29 05:03 기준",
-                          "price_detail": "kg당 3,667원 · 45일 최저 81,300원 · 평균 87,289원",
+                          "name": "소리가 폴리에스터 흡음 단열 벽 패널 비방염 아트보드 600x600 9mm 비점착 (연베이지, 1개)",
+                          "anchor": "acoustic-soriga-nonflame",
+                          "badge": "3,580원 · 9mm 60×60cm 1매 · 비점착 · 비방염 · ★ 미확인·리뷰 미확인",
+                          "price": "3,580원",
+                          "price_note": "쿠팡 3,580원 · 9mm 600×600 · 5종 최저 총액",
+                          "price_detail": "3,580원 · 9mm 1매 · ★ 미확인·리뷰 미확인",
                           "highlights": [
-                            "평점·리뷰: ★ 4.8 · 리뷰 521건 (쿠팡 관측 12/9 · 다나와 4.8·13건)",
-                            "총 중량·구성: 24kg · 1개(낱개) · 덤벨 1개 + 전용 거치대(트레이) · 43×23×21cm",
-                            "kg당 가격: 3,667원 (88,000원 ÷ 24kg) · 양손 2개는 176,000원",
-                            "조절 방식·거치대: 다이얼 15단계(2.5~24kg) · 양끝 다이얼 각각 조절 · 전용 거치대(트레이) 포함 · 전기·배터리 불필요",
-                            "추천 대상: 8만원대에 다이얼 24kg, 세트 사이 빠른 무게 변경, 공간 절약",
-                            "주의: 1개(낱개) 가격으로 양손이면 2개(176,000원) · 15단계가 같은 간격 아님 · 다이얼 양끝을 각각 맞춰야 함 · 43×23×21cm로 부피 큼 · 12/14 81,300원 → 12/25 88,000원"
+                            "장당 단가: 3,580원 (1매 · 600×600mm · ㎡당 9,944원)",
+                            "두께·크기: 9mm(9T) · 60×60cm · 0.36㎡",
+                            "매수: 1매 (같은 상품 30개 묶음도 판매)",
+                            "부착 방식: 비점착 (실리콘·접착제 별도)",
+                            "난연 표기: 비방염 (방염 인증 없음)",
+                            "평점·리뷰: ★ 미확인 · 리뷰 미확인 (쿠팡 페이지 요약 21건 · 자사몰 ★4.8·125건)"
                           ],
-                          "verdict": "88,000원(kg당 3,667원)으로 다이얼 24kg 중 가장 쌉니다. 2.5~24kg을 15단계로 바꾸고 전용 거치대(트레이)가 포함되며, ★4.8·리뷰 521건입니다. 다만 1개(낱개) 가격이라 양손이면 2개 176,000원으로 총액이 뛰고, 15단계 간격이 균등하지 않으며 크기가 43×23×21cm로 큽니다. 8만원대에 다이얼 24kg을 먼저 경험하려는 집에 맞습니다.",
-                          "url": "https://link.coupang.com/a/jS7NsGpxYa",
+                          "verdict": "5종 가운데 총액이 3,580원으로 가장 싸고, 1㎡당 값도 9,944원으로 폼라이프 50T 다음으로 저렴합니다. 재질이 폴리에스터라 스펀지처럼 부스러지거나 가루가 날리지 않고, 커터칼로 잘라 콘센트 주변을 맞추기 쉽습니다. 다만 비방염·비점착이라 방염이 필요한 곳에는 못 쓰고, 붙이려면 접착제나 양면테이프를 따로 준비해야 합니다.",
+                          "url": "https://link.coupang.com/a/jYio8AQxbw",
                           "offers": [
                             {
                               "provider": "쿠팡",
-                              "url": "https://link.coupang.com/a/jS7NsGpxYa",
-                              "price": 88000,
+                              "url": "https://link.coupang.com/a/jYio8AQxbw",
+                              "price": 3580,
                               "currency": "KRW",
-                              "is_lowest": true,
-                              "compare_group": "single",
-                              "unit_price": 88000
-                            },
-                            {
-                              "provider": "네이버 쇼핑커넥트",
-                              "seller": "네이버 쇼핑커넥트",
-                              "url": "https://naver.me/GfrlxL6e",
-                              "price": 89000,
-                              "currency": "KRW",
-                              "is_lowest": false,
-                              "compare_group": "single",
-                              "unit_price": 89000,
-                              "bundle_label": "단품",
-                              "condition": "단품 구성 · 24kg 1개 (낱개)",
-                              "checked_at": "2026-12-30"
+                              "is_lowest": true
                             }
                           ]
                         },
                         {
-                          "name": "멜킨스포츠 롤튼 무게조절덤벨 네이비 2kg 조절 + 거치대, 24kg, 1세트",
-                          "anchor": "db-melkin-rolltone-24kg",
-                          "badge": "거치대 포함 회전식 1픽",
-                          "price": "150,000원",
-                          "price_note": "로켓배송 무료배송",
-                          "price_detail": "kg당 6,250원 · 최대적립 7,500원 · 3주 평균 150,000원",
+                          "name": "올폼 접착식 난연 프로파일 계란판 방음재 50x50x5cm 블랙 8개입 (500×500×50mm·8매)",
+                          "anchor": "acoustic-allfoam-50t",
+                          "badge": "33,180원 · 장당 4,148원 · 50T 8매 · 접착식 · 난연 · 로켓배송 · ★ 미확인·리뷰 미확인",
+                          "price": "33,180원",
+                          "price_note": "쿠팡 33,180원 · 장당 4,148원 · 접착식 난연",
+                          "price_detail": "33,180원 · 장당 4,148원 · ★ 미확인·리뷰 미확인",
                           "highlights": [
-                            "평점·리뷰: ★ 4.1 · 리뷰 30건 (쿠팡 관측 12/29 · 다나와 4.1·6건)",
-                            "총 중량·구성: 24kg · 1세트 · 거치대 포함(봉·바·원판) · 43×18.8×17.8cm · ABS 표면",
-                            "kg당 가격: 6,250원 (150,000원 ÷ 24kg)",
-                            "조절 방식·거치대: 손잡이 회전 롤튼식 2kg 단위 · 거치대 포함 · 색상 네이비",
-                            "추천 대상: 거치대까지 한 번에, 2kg 단위로 큰 무게를 자주 바꾸는 집",
-                            "주의: 2kg 단위라 1kg 조절 불가 · 원판 유격·덜컥거리는 소리 후기 · 상품평 30건(★4.1)으로 적음 · 거치대가 자리 차지 · 4kg 옵션(119,000원)과 혼동 주의"
+                            "장당 단가: 4,148원 (8매 · 장당 500×500mm · ㎡당 16,592원)",
+                            "두께·크기: 50mm(50T) · 50×50cm · 0.25㎡",
+                            "매수: 8매 (합계 2㎡)",
+                            "부착 방식: 접착식 (이형지 떼고 붙임)",
+                            "난연 표기: 난연 (상품명 표기 · 등급 미확인)",
+                            "평점·리뷰: ★ 미확인 · 리뷰 미확인 (쿠팡 페이지 요약 리뷰 1,624건)"
                           ],
-                          "verdict": "150,000원(kg당 6,250원)으로 3주 평균과 같은 수준입니다. 손잡이를 돌려 2kg 단위로 바꾸는 롤튼식 24kg에 거치대가 포함된 1세트 구성입니다. 다만 1kg처럼 촘촘한 조절은 안 되고, 원판 유격·소리 후기가 있으며 상품평이 30건(★4.1)으로 적습니다. 거치대까지 한 번에 갖추고 2kg 단위로 큰 무게를 바꾸려는 집에 맞습니다.",
-                          "url": "https://link.coupang.com/a/jS7PwZtMya",
+                          "verdict": "5종 가운데 자체 접착면과 난연 표기를 모두 갖춘 유일한 제품이고, 로켓배송으로 받을 수 있습니다. 장당 4,148원으로 50T 계란판 중에서는 저렴한 편입니다. 다만 8매를 다 붙여도 2㎡라 넓은 벽에는 2세트가 필요하고, 난연 등급이나 방염 필증 번호는 판매 페이지에서 확인하지 못했습니다. 원룸 벽면·책상 뒤처럼 좁은 면적에 붙이기 좋습니다.",
+                          "url": "https://link.coupang.com/a/jYipwCdOF2",
                           "offers": [
                             {
                               "provider": "쿠팡",
-                              "url": "https://link.coupang.com/a/jS7PwZtMya",
-                              "price": 150000,
+                              "url": "https://link.coupang.com/a/jYipwCdOF2",
+                              "price": 33180,
                               "currency": "KRW",
-                              "is_lowest": true,
-                              "compare_group": "single",
-                              "unit_price": 150000
-                            },
-                            {
-                              "provider": "네이버 쇼핑커넥트",
-                              "seller": "네이버 쇼핑커넥트",
-                              "url": "https://naver.me/F6Qr82cJ",
-                              "price": 159000,
-                              "currency": "KRW",
-                              "is_lowest": false,
-                              "compare_group": "single",
-                              "unit_price": 159000,
-                              "bundle_label": "단품",
-                              "condition": "단품 구성 · 24kg 1세트 · 거치대 포함",
-                              "checked_at": "2026-12-30"
+                              "is_lowest": true
                             }
                           ]
                         },
                         {
-                          "name": "더스크랙 무게조절 덤벨 크롬, 24kg, 1개",
-                          "anchor": "db-duskrack-chrome-24kg",
-                          "badge": "1kg 단위 정밀 1픽",
-                          "price": "178,770원",
-                          "price_note": "로켓배송 내일(수) 도착",
-                          "price_detail": "kg당 7,449원 · 최대적립 8,939원 · 30일 최저 167,170원",
+                          "name": "소리가 방음벽 흡음재 차음재 방음재 방염 아트보드 9t 600x600 (600×600×9mm·1매)",
+                          "anchor": "acoustic-soriga-flame",
+                          "badge": "9,000원 · 9mm 60×60cm 1매 · 비점착 · 방염 · ★ 미확인·리뷰 미확인",
+                          "price": "9,000원",
+                          "price_note": "쿠팡 9,000원 · 방염 9t 600×600 · ㎡당 25,000원",
+                          "price_detail": "9,000원 · 방염 9t 1매 · ★ 미확인·리뷰 미확인",
                           "highlights": [
-                            "평점·리뷰: ★ 4.9 · 리뷰 223건 (쿠팡 브랜드샵 12/29 · 타이밍 5.0·182건, 다나와 4.9·78건)",
-                            "총 중량·구성: 24kg · 1개(낱개) · 3~24kg 조절 범위",
-                            "kg당 가격: 7,449원 (178,770원 ÷ 24kg) · 양손 2개는 357,540원",
-                            "조절 방식·거치대: 1kg 단위(3~24kg) · 크롬 원판 · 손잡이 회전으로 1kg씩 조절 · 거치대 포함 여부 표기 없음",
-                            "추천 대상: 1kg 단위로 세밀하게 올리는 상체 운동, 크롬 원판·마감을 우선하는 집",
-                            "주의: 1개 178,770원으로 양손이면 357,540원 · 30일 최저 167,170원보다 11,600원 비쌈 · 거치대 포함 여부 표기 없음 · 평점 서비스별 차이"
+                            "장당 단가: 9,000원 (1매 · 600×600mm · ㎡당 25,000원)",
+                            "두께·크기: 9mm(9t) · 60×60cm · 0.36㎡",
+                            "매수: 1매",
+                            "부착 방식: 비점착 (실리콘·접착제 별도)",
+                            "난연 표기: 방염 (제조사 방염 필증 표기 · 등급 미확인)",
+                            "평점·리뷰: ★ 미확인 · 리뷰 미확인 (오늘의집 리뷰 125건)"
                           ],
-                          "verdict": "178,770원(kg당 7,449원)으로 3~24kg을 1kg 단위로 바꾸는 크롬 원판형입니다. ★4.9·리뷰 223건으로 평점이 가장 높습니다. 다만 1개 가격이라 양손이면 357,540원으로 4종 중 양손 비용이 가장 크고, 30일 최저(167,170원)보다 11,600원 비쌉니다. 1kg 단위의 촘촘한 조절과 크롬 마감을 우선하는 집에 맞습니다.",
-                          "url": "https://link.coupang.com/a/jS7Q6lgFYO",
+                          "verdict": "같은 소리가 아트보드 가운데 방염 모델입니다. 두께 9mm, 600×600mm 한 장 9,000원으로 방염이 필요한 방송·녹음 공간이나 공용 복도에 맞습니다. 다만 같은 회사 비방염(3,580원)보다 2.5배 비싸고 ㎡당으로는 25,000원으로 5종 중 가장 비쌉니다. 방염 표기만 필요하고 값이 중요하면 비방염을, 방염이 꼭 필요하면 이 제품을 고르면 됩니다.",
+                          "url": "https://link.coupang.com/a/jYipXKVyYC",
                           "offers": [
                             {
                               "provider": "쿠팡",
-                              "url": "https://link.coupang.com/a/jS7Q6lgFYO",
-                              "price": 178770,
+                              "url": "https://link.coupang.com/a/jYipXKVyYC",
+                              "price": 9000,
+                              "currency": "KRW",
+                              "is_lowest": true
+                            }
+                          ]
+                        },
+                        {
+                          "name": "폼라이프 방음재 방음스펀지 비난연 비접착 50Tx1000x2000 1개 (1000×2000×50mm·1매)",
+                          "anchor": "acoustic-foamlife-50t",
+                          "badge": "19,290원 · 50T 100×200cm 1매 · 비접착 · 비난연 · ★ 미확인·리뷰 미확인",
+                          "price": "19,290원",
+                          "price_note": "쿠팡 19,290원 · 50T 100×200cm · ㎡당 9,645원 최저",
+                          "price_detail": "19,290원 · 2m² 1매 · ★ 미확인·리뷰 미확인",
+                          "highlights": [
+                            "장당 단가: 19,290원 (1매 · 100×200cm · ㎡당 9,645원)",
+                            "두께·크기: 50mm(50T) · 100×200cm · 2㎡",
+                            "매수: 1매 (2m² 한 판)",
+                            "부착 방식: 비접착 (양면테이프·접착제 별도)",
+                            "난연 표기: 비난연 (난연 옵션 26,040원 별도)",
+                            "평점·리뷰: ★ 미확인 · 리뷰 미확인"
+                          ],
+                          "verdict": "1장이 100×200cm로 5종 중 가장 큰 판이라 ㎡당 값(9,645원)이 가장 쌉니다. 두께도 50T로 두툼해 넓은 벽면을 한 번에 채우기 좋습니다. 다만 비난연·비접착이라 방염이 필요하거나 벽에 바로 붙이려는 용도에는 맞지 않고, 난연 옵션은 26,040원으로 더 비쌉니다.",
+                          "url": "https://link.coupang.com/a/jYiqoJD5gG",
+                          "offers": [
+                            {
+                              "provider": "쿠팡",
+                              "url": "https://link.coupang.com/a/jYiqoJD5gG",
+                              "price": 19290,
                               "currency": "KRW",
                               "is_lowest": true
                             }
                           ]
                         }
                       ],
-                      "last_checked_at": "2026-12-29T22:30:00+09:00",
-                      "price_checked_at": "2026-12-29T22:30:00+09:00",
+                      "last_checked_at": "2027-01-01T15:20:00+09:00",
+                      "price_checked_at": "2027-01-01T15:20:00+09:00",
                       "link_status": "unchecked",
                       "freshness_tier": "B",
-                      "next_review_at": "2027-01-28",
+                      "next_review_at": "2027-01-31",
                       "freshness_status": "fresh",
-                      "effective_review_at": "2027-01-28",
+                      "effective_review_at": "2027-01-31",
                       "review_reason": "scheduled_refresh",
                       "promo_expires_at": null,
                       "promo_note": null,
@@ -303,7 +285,7 @@
                         "redirect": 0,
                         "blocked": 0,
                         "broken": 0,
-                        "unchecked": 7
+                        "unchecked": 5
                       }
                     }
                   ],
