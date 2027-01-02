@@ -3064,7 +3064,7 @@
       "guide_chunk_size": 128,
       "guide_chunks": 16,
       "guide_pattern": "g-{chunk:04d}.json",
-      "total_bytes": 53196645,
+      "total_bytes": 53579569,
       "pid_encoding": "pid = guide_index*16 + product_index (guide_index = feeds/catalog.json items[] 순서)",
       "field_bits": {
         "name": 1,
@@ -3085,10 +3085,17 @@
         "verdict": 3.0,
         "price": 2.0,
         "title": 5.0,
-        "meta": 1.0
+        "summary": 4.0,
+        "category": 1.0
       },
+      "compound_fields": [
+        1,
+        8,
+        64,
+        128
+      ],
       "postings": {
-        "T": "base64(varint pid delta + varint mask ...) — 바운드(단어 경계) 일치 토큰·복합어. 필드 비트마스크(1 name·2 badge·4 slug·8 highlights·16 verdict·32 price·64 title·128 summary·256 category)",
+        "T": "base64(varint pid delta + varint mask ...) — 바운드(단어 경계) 일치 토큰·복합어. 필드 비트마스크(1 name·2 badge·4 slug·8 highlights·16 verdict·32 price·64 title·128 summary·256 category). 1.4.0: summary·highlights·name·title 의 복합 명사(2자+2자 이상, 양쪽 다 어휘에 존재)는 부분 토큰도 같은 비트로 기록",
         "H": "base64(varint pid delta + varint mask ...) — 한글 부분문자열(3자 이상, 가중치 0.6)",
         "R": "base64(varint nBlob + blob pid 델타... + guide_idx 델타...) — 원문 부분문자열 존재(blob=pid, summary=guide_idx). wholeQuery +5 보정 판정용"
       },
@@ -3116,6 +3123,7 @@
         "nha trang",
         "opus clip",
         "phu quoc",
+        "plane ticket",
         "south korea",
         "united kingdom",
         "united states",

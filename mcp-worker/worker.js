@@ -1,11 +1,13 @@
 // bigyo-guide-mcp — 비교 가이드 무료 MCP 서버 (Cloudflare Worker, stateless Streamable HTTP / JSON-RPC 2.0)
+// 1.4.0 (2027-01-02): search_products 품질 개선 — 자연어 질문의 조사·어미·질문 단어 제거, 핵심어(희소어) 가중 OR 폴백,
+//   소개문(summary)·핵심 특징(highlights) 색인 반영, 복합 명사 분리 색인·질의(간편세척·초음파식·코튼필터 등), 비행기표↔항공권 동의어, get_guide offers_empty_reason 전달.
 // 1.3.0 (2027-01-02): 경량 메타 인덱스·검색 역색인 사용 — Cloudflare Workers Free(CPU 10ms/요청)에서도 요청당 파싱을 수십 KB로 제한합니다.
 //   · 메타: feeds/index.json 만 읽습니다(짧은 TTL 캐시). feeds/catalog.json 은 어떤 경로로도 fetch/파싱하지 않습니다(폴백 없음).
 //   · get_guide: feeds/pages/{id}.json 딱 1개만 fetch (O(1) — 가이드가 100만 개여도 파일 크기는 최대 40KB 고정).
 //   · list_guides: feeds/lite/list/<카테고리>-NNNNN.json (또는 full:true → feeds/lite/full/…) 소형 샤드만 읽습니다.
 //     index.json 의 샤드 guides_count 로 offset 위치 샤드에 바로 점프하고 limit 만큼 채우면 즉시 중단합니다.
 //     lite 메타가 없으면 기존 feeds/parts/*.json 조각으로 자동 폴백합니다(하위 호환).
-//   · search_products: feeds/lite/search/b-NNNN.json 역색인 버킷(FNV-1a, 1024버킷)만 읽어 점수를 계산합니다.
+//   · search_products: feeds/lite/search/b-NNNN.json 역색인 버킷(FNV-1a, 8192버킷)만 읽어 점수를 계산합니다.
 //       T: 바운드 일치 토큰·복합어(필드 비트마스크) · H: 한글 부분문자열(≥3자, 0.6배) · R: 원문 부분문자열(wholeQuery +5 보정)
 //     상위 결과의 가이드 페이지만 받아 기존과 같은 스키마로 돌려줍니다. lite 메타가 없으면 기존 조각 스트리밍으로 폴백합니다.
 //   · 캐시 상한: index 1개(60초) · 페이지 LRU 32개(300초) · 역색인 버킷 LRU 24개(300초) · 가이드 매핑 LRU 8개(300초).
@@ -22,7 +24,7 @@ const LITE_DETAIL_URL = FEED_BASE + "lite/detail/";
 // 하위 호환용 표기(응답의 catalog_url 필드·안내 문구에만 사용하며 실제로 fetch하지 않음)
 const CATALOG_URL = FEED_BASE + "catalog.json";
 const SERVER_NAME = "bigyo-guide-mcp";
-const SERVER_VERSION = "1.3.0";
+const SERVER_VERSION = "1.4.0";
 const DEFAULT_LIST_LIMIT = 30;
 const MAX_LIST_LIMIT = 200;
 const DEFAULT_PROTOCOL = "2025-03-26";
@@ -93,11 +95,11 @@ const TOOLS = [
   {
     name: "search_products",
     title: "Search Products & Offers",
-    description: "비교 가이드 전체에서 제목·제품명·핵심 특징·결론(verdict)을 키워드로 검색해 가격, 제휴처별 offers(provider·url·price·currency·is_lowest), 대가성 고지(disclosure)를 반환합니다. 모든 검색어가 포함된 상품을 먼저 찾는 AND 검색이며 한영 동의어(유심↔eSIM, 호텔↔hotel, 일본↔japan 등)를 자동 확장합니다. AND 일치가 0건일 때만 일부 검색어가 맞는 관련 상품을 부분 일치(fallback, matched_terms·missing_terms)로 반환합니다. / Keyword search across guide titles, product names, highlights and verdicts. All query terms must match (AND); Korean/English synonyms (유심↔eSIM, 호텔↔hotel, 일본↔japan) are expanded automatically; when no product matches all terms, a partial-match fallback (matched_terms/missing_terms) is returned; returns offer-level prices and sponsor disclosure.",
+    description: "비교 가이드 전체에서 제목·제품명·핵심 특징·결론(verdict)·소개문(summary)을 키워드로 검색해 가격, 제휴처별 offers(provider·url·price·currency·is_lowest), 대가성 고지(disclosure)를 반환합니다. 자연어 질문 문장도 조사·어미·질문 단어(어떤·가장·저렴해·포함하면 등)를 걷어내고 핵심 명사로 검색하며, 한영 동의어(유심↔eSIM, 호텔↔hotel, 일본↔japan, 비행기표↔항공권 등)와 복합 명사(간편세척·초음파식·코튼필터 등)를 인식합니다. 모든 검색어가 일치하는 상품(AND)을 먼저 반환하고, AND 일치가 0건이면 가장 희소한 핵심 검색어(core_terms)가 일치하는 상품을 가중 순위로 반환합니다(fallback_used: true, matched_terms·missing_terms). / Keyword search across guide titles, product names, highlights, verdicts and summaries; natural-language questions are reduced to core nouns (Korean particles/endings and question words stripped); Korean/English synonyms (유심↔eSIM, 호텔↔hotel, 비행기표↔항공권) and compound nouns are recognized. All query terms must match (AND) first; when none match all terms, products matching the rarest core term are ranked with weighted scoring (fallback_used: true, matched_terms/missing_terms). Returns offer-level prices and sponsor disclosure.",
     inputSchema: {
       type: "object",
       properties: {
-        query: { type: "string", description: "검색 키워드 (필수). 예: 전자레인지, 오사카 호텔, 일본 유심, 에어프라이어. '추천·가격·요금·후기·비교' 같은 일반어는 무시하고 검색하며, 모든 단어가 포함된 상품을 먼저 반환(AND)합니다. 그런 상품이 없으면 일부 단어만 맞는 관련 상품을 match_mode: 'partial_fallback' 과 matched_terms·missing_terms 로 알려 줍니다." },
+        query: { type: "string", description: "검색어 (필수) — 키워드 또는 자연어 질문 문장. 예: 전자레인지, 오사카 호텔, 일본 유심, '겨울철 원룸에서 쓸 가습기 필터 교체 비용까지 포함하면 어떤 게 가장 저렴해?'. '추천·가격·요금·후기·비교·어떤·가장·저렴해' 같은 일반어와 조사·어미는 무시하고 핵심 명사로 검색하며, 모든 단어가 포함된 상품을 먼저 반환(AND)합니다. 그런 상품이 없으면 핵심 검색어(core_terms)가 일치하는 관련 상품을 가중 순위로 반환하고 match_mode: 'partial_fallback' 과 matched_terms·missing_terms·core_terms 로 알려 줍니다." },
         limit: { type: "number", description: "최대 반환 개수 (기본 5, 최대 20).", default: 5 },
         locale: {
           type: "string",
@@ -119,7 +121,7 @@ const TOOLS = [
   {
     name: "get_guide",
     title: "Get Comparison Guide Detail",
-    description: "특정 비교 페이지 하나의 전체 정보(제품명·가격·핵심 특징·결론·제휴처별 offers(provider·url·price·currency·is_lowest)·대가성 고지)를 id 또는 페이지 URL로 조회합니다. 영문 페이지 URL(/en/…)을 주면 영문 가이드(en-<슬러그>)로 정확히 매칭합니다. / Get the full product list, prices, highlights, verdicts and per-provider offers for one guide by id or by its page URL; an /en/... URL is matched to the English guide (en-<slug>).",
+    description: "특정 비교 페이지 하나의 전체 정보(제품명·가격·핵심 특징·결론·제휴처별 offers(provider·url·price·currency·is_lowest)·대가성 고지)를 id 또는 페이지 URL로 조회합니다. 영문 페이지 URL(/en/…)을 주면 영문 가이드(en-<슬러그>)로 정확히 매칭합니다. 제휴처 오퍼가 비어 있는 상품은 offers_empty_reason(official_only·informational·platform_blocked·link_unconfirmed 등)을 함께 돌려줍니다. / Get the full product list, prices, highlights, verdicts and per-provider offers for one guide by id or by its page URL; an /en/... URL is matched to the English guide (en-<slug>). Products without offers include offers_empty_reason.",
     inputSchema: {
       type: "object",
       properties: {
@@ -142,7 +144,7 @@ const TOOLS = [
 const SYNONYM_GROUPS = [
   ["유심", "esim", "e-sim", "이심", "sim"],
   ["호텔", "숙소", "숙박", "hotel", "hotels", "stay"],
-  ["항공권", "항공", "비행기", "flight", "flights", "airfare"],
+  ["항공권", "항공", "비행기", "비행기표", "항공표", "flight", "flights", "airfare", "plane ticket"],
   ["입장권", "티켓", "ticket", "tickets", "패스", "pass"],
   ["투어", "tour", "tours", "day trip"],
   ["여행", "travel", "trip"],
@@ -231,12 +233,22 @@ const SYNONYM_GROUPS = [
 // 검색 의도만 나타내고 상품 자체를 특정하지 않는 일반어(노이즈). 검색어에서 빼고 매칭합니다.
 // 예: '온풍기 추천' → '온풍기', 'Make 요금' → 'make'
 const KO_STOPWORDS = ["추천", "가격", "요금제", "요금", "비교", "후기", "리뷰", "정리", "가이드", "최저가", "할인", "종류", "순위", "구매", "구입", "비용", "알려줘", "찾아줘", "추천해줘", "보여줘", "골라줘"];
-const EN_STOPWORDS = ["best", "top", "review", "reviews", "price", "prices", "pricing", "cost", "costs", "compare", "comparison", "guide", "guides", "cheap", "cheapest", "recommended", "recommendation", "buy"];
-const STOPWORDS = new Set(KO_STOPWORDS.concat(EN_STOPWORDS));
-// 한글 검색어 끝에 붙은 조사를 '보조 대안'으로 분리할 때 씁니다(긴 것부터).
-// 1.1.3 부터는 원문 토큰을 먼저 보존하고, 조사를 뗀 형태는 원문이 안 맞을 때만 시도합니다
-// (예: 삿포로→[삿포로·sapporo + 보조 삿포], 온풍기를→[온풍기를 + 보조 온풍기]).
+const EN_STOPWORDS = ["best", "top", "review", "reviews", "price", "prices", "pricing", "cost", "costs", "compare", "comparison", "guide", "guides", "cheap", "cheapest", "recommended", "recommendation", "buy", "what", "which", "is", "are", "the", "a", "an", "for", "with", "and", "or", "of", "to", "in", "on", "that", "this", "does", "do", "can", "i", "my", "me", "how", "where", "when", "who", "why", "including", "include", "allows", "allow", "truly", "really", "very", "actually", "just", "also", "only", "even", "most", "more", "much", "many", "any", "all", "some", "such", "than", "then", "so", "too", "like", "need", "want", "use", "using", "good", "great", "better"];
+// 1.4.0: 자연어 질문 문장에서 상품을 특정하지 않는 질문·서술어·대명사(1.4.0 추가).
+// 한 글자 단어(게·수·한·해 등)는 토큰 전체가 정확히 같을 때만 제거하므로 일반 명사는 건드리지 않습니다.
+const KO_QUESTION_STOPWORDS = ["어떤", "어느", "무엇", "뭐", "뭐가", "뭘", "뭐야", "어디", "어디가", "어디서", "어떻게", "왜", "누구", "언제", "몇", "가장", "제일", "좀", "정말", "진짜", "그냥", "정도", "때", "경우", "기준", "대한", "위해", "통해", "관한", "관련", "게", "건", "거", "것", "수", "등", "및", "또는", "그리고", "하면", "해서", "하여", "하는", "한", "할", "해", "된", "되는", "입니다", "이에요", "예요", "이다", "있나요", "있어요", "있어", "없나요", "없어요", "없어", "인가요", "일까", "할까", "하나요", "되나요", "쓰는", "쓸", "사는", "살", "사용", "포함", "포함한", "저렴", "저렴한", "저렴해", "저렴하게", "싸게", "싼", "싸다", "비싼", "비싸", "법", "방법", "중에", "나아", "좋은", "좋아", "괜찮은", "괜찮아", "편한", "편해", "추천해", "해줘", "해주세요", "주세요", "알려주세요", "찾아주세요", "싶어", "싶은", "할게", "할래", "사야", "사야할", "필요한", "필요", "원하는", "원해"];
+const STOPWORDS = new Set(KO_STOPWORDS.concat(EN_STOPWORDS).concat(KO_QUESTION_STOPWORDS));
+// 한글 검색어 끝에 붙은 조사를 떼어냅니다(긴 것부터).
+// 1.1.3: 원문 토큰을 먼저 보존하고 조사를 뗀 형태는 보조 대안으로 둡니다(삿포로·하노이·영종도 같은 명사의 끝글자 보호).
+// 1.4.0: 2글자 이상 조사(에서·으로·까지…)와 어미(하면·하는·해요…)는 떼어낸 형태를 핵심어로 승격하고,
+//        한 글자 조사(을·를·은·는…)는 원문을 보존한 채 보조 대안으로만 둡니다(원문이 맞으면 원문이 이깁니다).
 const KO_PARTICLES = ["에서", "으로", "까지", "부터", "처럼", "보다", "에게", "한테", "을", "를", "은", "는", "이", "가", "의", "에", "로", "도", "만", "와", "과"];
+const KO_PARTICLES_MULTI = ["에서", "으로", "까지", "부터", "처럼", "보다", "에게", "한테"];
+const KO_PARTICLES_SINGLE = ["을", "를", "은", "는", "이", "가", "의", "에", "로", "도", "만", "와", "과"];
+const KO_ENDINGS = ["하는지", "할까요", "하나요", "되나요", "인가요", "있나요", "없나요", "입니다", "습니다", "이에요", "하는", "하면", "해서", "하여", "한지", "할지", "인지", "일까", "예요", "이다", "해요", "어요", "아요", "네요", "군요", "는지", "은지", "을지", "인데", "는데"].sort(function (a, b) { return b.length - a.length; });
+// 한 글자 어미(해·한·할 등)는 떼어낸 형태가 일반어(STOPWORDS)일 때만 그 토큰을 버리는 판정에 씁니다(전자레인지→전자레인 같은 오절단 방지).
+const KO_ENDINGS_SINGLE = ["해", "한", "할", "된", "요", "지", "데", "게", "까", "다"];
+const MAX_QUERY_TERMS = 8;
 
 function jsonResponse(data, status, extraHeaders) {
   const headers = Object.assign(
@@ -1096,7 +1108,7 @@ function mapOffersForMcp(it, p) {
 const TRACKING_NOTE = "MCP 응답의 제휴 링크는 AI 유입 측정을 위해 mcp- 접두어가 붙습니다(Travelpayouts sub_id=mcp-<guide>, Trip.com trip_sub1=mcp-<guide>). Klook(aid)·마이리얼트립·쿠팡 단축링크는 제휴처 URL 규칙상 원문 그대로입니다.";
 
 function flattenProductProduct(it, p) {
-  return {
+  const out = {
     guide_id: it.id,
     guide_title: it.title,
     guide_url: it.url,
@@ -1115,6 +1127,9 @@ function flattenProductProduct(it, p) {
     url: addMcpTracking(p.url || "", it.id),
     offers: mapOffersForMcp(it, p)
   };
+  // 1.4.0: 오퍼가 비어 있는 이유(official_only·informational·platform_blocked·link_unconfirmed 등)를 함께 전달합니다.
+  if (p.offers_empty_reason !== undefined) out.offers_empty_reason = p.offers_empty_reason;
+  return out;
 }
 
 function expandTerm(term) {
@@ -1164,10 +1179,23 @@ function termHitScore(text, needle, weight) {
 //        → 삿포로·하노이·영종도·손난로 같은 고유명사·명사의 끝글자를 자르지 않습니다.
 //        → 반대로 '온풍기를'처럼 원문('온풍기를')이 안 맞는 검색어는 보조 대안('온풍기')이 매칭됩니다.
 function tokenizeQuery(query) {
-  const cleaned = String(query || "").toLowerCase().replace(/[?!.,;:'"()\[\]{}]/g, " ");
+  const cleaned = String(query || "").toLowerCase().replace(/[?!.,;:'"()\[\]{}·…]/g, " ");
   const raw = cleaned.split(/\s+/).filter(Boolean);
   const terms = [];
   const removed = [];
+
+  const buildAlternatives = function (canonical, stems, original) {
+    const alternatives = [];
+    const addAlts = function (w) {
+      if (!w) return;
+      for (const a of expandTerm(w)) if (alternatives.indexOf(a) === -1) alternatives.push(a);
+    };
+    addAlts(canonical);
+    for (const st of stems) if (!STOPWORDS.has(st)) addAlts(st);
+    if (original && original !== canonical) addAlts(original);
+    return alternatives;
+  };
+
   for (const t of raw) {
     let core = t;
     let dropped = false;
@@ -1193,27 +1221,79 @@ function tokenizeQuery(query) {
       removed.push(t);
       continue;
     }
-    let stem = null;
+
+    let canonical = core;
+    const stems = [];
     if (isHangulOnly(core)) {
-      // 끝에 붙은 조사 '하나'만 보조 대안으로 분리합니다(원문 core 는 그대로 둡니다).
-      for (const pt of KO_PARTICLES) {
-        if (core.length - pt.length >= 2 && core.endsWith(pt)) {
-          stem = core.slice(0, core.length - pt.length);
-          break;
+      let cur = core;
+      // 1.4.0: 어미·2글자 이상 조사는 떼어낸 형태를 핵심어로 승격합니다(예: 원룸에서→원룸, 저렴해/포함하면→일반어라 제외).
+      for (let pass = 0; pass < 2; pass++) {
+        let did = false;
+        for (const en of KO_ENDINGS) {
+          if (cur.length - en.length >= 2 && cur.endsWith(en)) {
+            cur = cur.slice(0, cur.length - en.length);
+            stems.push(cur);
+            did = true;
+            break;
+          }
+        }
+        if (did) continue;
+        for (const pt of KO_PARTICLES_MULTI) {
+          if (cur.length - pt.length >= 2 && cur.endsWith(pt)) {
+            cur = cur.slice(0, cur.length - pt.length);
+            stems.push(cur);
+            did = true;
+            break;
+          }
+        }
+        if (!did) break;
+      }
+      if (cur !== core) {
+        if (STOPWORDS.has(cur)) {
+          removed.push(t);
+          continue;
+        }
+        canonical = cur;
+      } else {
+        // 한 글자 어미: 떼어낸 형태가 일반어일 때만 그 토큰을 버립니다(예: 저렴해→저렴).
+        let droppedByEnding = false;
+        for (const en of KO_ENDINGS_SINGLE) {
+          if (cur.length - en.length >= 2 && cur.endsWith(en)) {
+            const st = cur.slice(0, cur.length - en.length);
+            if (STOPWORDS.has(st)) {
+              removed.push(t);
+              droppedByEnding = true;
+            }
+            break;
+          }
+        }
+        if (droppedByEnding) continue;
+        // 한 글자 조사는 원문을 보존한 채 보조 대안으로만 둡니다(삿포로·하노이 보호).
+        let cur2 = cur;
+        for (let pass = 0; pass < 2; pass++) {
+          let did = false;
+          for (const pt of KO_PARTICLES_SINGLE) {
+            if (cur2.length - pt.length >= 2 && cur2.endsWith(pt)) {
+              const st = cur2.slice(0, cur2.length - pt.length);
+              stems.push(st);
+              cur2 = st;
+              did = true;
+              break;
+            }
+          }
+          if (!did) break;
         }
       }
-      if (stem && STOPWORDS.has(stem)) {
-        // 예: '가격은' → 조사를 떼면 일반어 '가격'. 상품을 특정하지 않는 일반어이므로 제외합니다.
-        removed.push(t);
-        continue;
-      }
     }
-    const alternatives = [];
-    for (const a of expandTerm(core)) if (alternatives.indexOf(a) === -1) alternatives.push(a);
-    if (stem) for (const a of expandTerm(stem)) if (alternatives.indexOf(a) === -1) alternatives.push(a);
-    if (!terms.some(function (x) { return x.term === core; })) {
-      terms.push({ term: core, alternatives: alternatives, stem: stem || null });
+    if (STOPWORDS.has(canonical)) {
+      removed.push(t);
+      continue;
     }
+    const alternatives = buildAlternatives(canonical, stems, core);
+    if (!terms.some(function (x) { return x.term === canonical; })) {
+      terms.push({ term: canonical, alternatives: alternatives, stem: stems.length ? stems[0] : null });
+    }
+    if (terms.length >= MAX_QUERY_TERMS) break;
   }
   if (terms.length === 0) {
     const fallback = [];
@@ -1416,21 +1496,29 @@ async function runSearchProductsParts(args, index) {
 
 
 // ---- 경량 역색인 검색(feeds/lite/search) ------------------------------------------------
-const LITE_TERM_MIN = 5;
+const LITE_TERM_MIN = 4;
 
+// 1.4.0 필드 가중치: name 10 · badge 5 · slug 8 · highlights 4 · verdict 3 · price 2 · title 5 · summary 4(단독 일치 시) · category 1.
+//   - highlights(4)·summary 단독 일치(4)도 검색어 일치(LITE_TERM_MIN=4)로 인정합니다(간편세척·초음파식·코튼필터·겨울철 등).
+//   - summary 는 다른 필드(name·title·highlights…)가 이미 맞은 경우 1(기존과 동일한 보조 점수)로만 더해 순위를 크게 흔들지 않습니다.
 function liteAltScore(bmask, pmask) {
   let s = 0;
-  if (bmask & 1) s += 10; else if (pmask & 1) s += 10 * 0.6;
-  if (bmask & 2) s += 5; else if (pmask & 2) s += 5 * 0.6;
-  if (bmask & 4) s += 8; else if (pmask & 4) s += 8 * 0.6;
-  if (bmask & 8) s += 4; else if (pmask & 8) s += 4 * 0.6;
-  if (bmask & 16) s += 3; else if (pmask & 16) s += 3 * 0.6;
-  if (bmask & 32) s += 2; else if (pmask & 32) s += 2 * 0.6;
-  if (bmask & 64) s += 5; else if (pmask & 64) s += 5 * 0.6;
-  if (!((bmask | pmask) & (4 | 64))) {
-    const metaB = bmask & (64 | 128 | 256);
-    const metaP = pmask & (64 | 128 | 256);
-    if (metaB) s += 1; else if (metaP) s += 1 * 0.6;
+  if (bmask & 1) s += 10; else if (pmask & 1) s += 6;
+  if (bmask & 2) s += 5; else if (pmask & 2) s += 3;
+  if (bmask & 4) s += 8; else if (pmask & 4) s += 4.8;
+  if (bmask & 8) s += 4; else if (pmask & 8) s += 2.4;
+  if (bmask & 16) s += 3; else if (pmask & 16) s += 1.8;
+  if (bmask & 32) s += 2; else if (pmask & 32) s += 1.2;
+  if (bmask & 64) s += 5; else if (pmask & 64) s += 3;
+  const base = s;
+  const strong = (bmask | pmask) & (4 | 64);
+  if (bmask & 128) {
+    if (!strong) s += base === 0 ? 4 : 1;
+  } else if (pmask & 128) {
+    if (!strong) s += base === 0 ? 2.4 : 0.6;
+  }
+  if (!strong) {
+    if (bmask & 256) s += 1; else if (pmask & 256) s += 0.6;
   }
   return s;
 }
@@ -1452,6 +1540,37 @@ function liteParseMaskPosting(str) {
     out.push([pid, m]);
   }
   return out;
+}
+
+// 1.4.0: 복합 명사 분리 질의 — 사전에 없는 붙여쓴 합성어(예: 가습기필터)를 두 부분으로 나눠
+// 두 부분이 같은 상품에 모두 일치할 때만 그 검색어의 일치로 봅니다(점수는 두 부분 중 작은 값).
+// 직접 일치가 0건일 때만 시도하며, T 포스팅 2개만 추가로 읽습니다(작고 결정적).
+async function liteCompoundTermMap(index, lite, word) {
+  const best = new Map();
+  for (let k = 2; k <= word.length - 2; k++) {
+    const a = word.slice(0, k);
+    const b = word.slice(k);
+    const tStrA = await liteLookup(index, lite, "T:", a);
+    if (!tStrA) continue;
+    const tStrB = await liteLookup(index, lite, "T:", b);
+    if (!tStrB) continue;
+    const arrA = liteParseMaskPosting(tStrA);
+    const arrB = liteParseMaskPosting(tStrB);
+    const mapB = new Map();
+    for (let i = 0; i < arrB.length; i++) mapB.set(arrB[i][0], arrB[i][1]);
+    let hit = false;
+    for (let i = 0; i < arrA.length; i++) {
+      const pid = arrA[i][0];
+      const mb = mapB.get(pid);
+      if (mb === undefined) continue;
+      const sc = Math.min(liteAltScore(arrA[i][1], 0), liteAltScore(mb, 0));
+      const prev = best.get(pid);
+      if (prev === undefined || sc > prev) best.set(pid, sc);
+      hit = true;
+    }
+    if (hit) break;
+  }
+  return best;
 }
 
 // 검색어 하나(동의어 대안 전체)의 상품별 최고 점수 Map(pid → score).
@@ -1481,6 +1600,13 @@ async function liteTermScoreMap(index, lite, term) {
       const sc = liteAltScore(ent[1][0], ent[1][1]);
       const prev = best.get(pid);
       if (prev === undefined || sc > prev) best.set(pid, sc);
+    }
+  }
+  if (best.size === 0 && term.term && /^[가-힣]{4,}$/.test(term.term)) {
+    const cand = await liteCompoundTermMap(index, lite, term.term);
+    for (const ent of cand) {
+      const prev = best.get(ent[0]);
+      if (prev === undefined || ent[1] > prev) best.set(ent[0], ent[1]);
     }
   }
   return best;
@@ -1631,9 +1757,7 @@ async function runSearchProductsLite(args, index, lite) {
     }
   }
 
-  const minMatched = Math.max(Math.ceil(nTerms / 2), nTerms - 2);
   const cmpScored = function (a, b) { return b.score - a.score; };
-  const cmpPartial = function (a, b) { return (b.matchedCount - a.matchedCount) || (b.score - a.score); };
   const base = {
     query: query,
     limit: limit,
@@ -1697,39 +1821,75 @@ async function runSearchProductsLite(args, index, lite) {
     });
   }
 
-  // AND 일치가 0건일 때만 부분 일치(partial_fallback)
-  const rec = new Map();
+  // AND 일치가 0건 → 1.4.0 핵심어 가중 OR 폴백.
+  //   1) 검색어별 일치 상품 수(df)로 희소도 가중치를 정하고, 가장 희소한 검색어를 핵심어(core term)로 고릅니다.
+  //      (예: '가습기 필터 교체' → 핵심어 '가습기'. 싱크대·비데 필터는 핵심어가 일치하지 않아 제외)
+  //   2) 핵심어가 일치하는 상품만 후보로 두고, 일치한 검색어의 가중 점수 합 × (일치 검색어 수 가점)으로 순위를 매깁니다.
+  //      핵심어가 일치하는 상품이 하나도 없으면 다음으로 희소한 검색어를 핵심어로 다시 시도합니다.
+  const dfs = matchedPerTerm.map(function (a) { return a.length; });
+  let maxDf = 1;
+  for (let i = 0; i < nTerms; i++) if (dfs[i] > maxDf) maxDf = dfs[i];
+  const weights = new Array(nTerms).fill(0);
   for (let i = 0; i < nTerms; i++) {
-    for (const pid of matchedPerTerm[i]) {
-      let e = rec.get(pid);
-      if (!e) { e = { pid: pid, matchedCount: 0, matched_terms: [], missing_terms: [] }; rec.set(pid, e); }
-      e.matchedCount++;
-      e.matched_terms.push(expanded[i].term);
+    if (dfs[i] > 0) weights[i] = 1 + Math.log(1 + maxDf / (1 + dfs[i]));
+  }
+  // 핵심어 후보: 일치 상품이 있는 검색어를 희소한 순(df 오름차순, 같으면 앞 검색어)으로.
+  const coreOrder = [];
+  for (let i = 0; i < nTerms; i++) if (dfs[i] > 0) coreOrder.push(i);
+  coreOrder.sort(function (a, b) { return (dfs[a] - dfs[b]) || (a - b); });
+  let coreIdx = -1;
+  let candPids = [];
+  for (const ci of coreOrder) {
+    if (matchedPerTerm[ci].length > 0) {
+      coreIdx = ci;
+      candPids = matchedPerTerm[ci].slice().sort(function (a, b) { return a - b; });
+      break;
     }
   }
-  const cand = [];
-  for (const e of rec.values()) {
-    if (e.matchedCount < minMatched) continue;
-    let total = 0;
+  if (coreIdx === -1) {
+    // 어떤 검색어도 일치하는 상품이 없을 때만 0건을 돌려줍니다(기존 동작과 동일).
+    return Object.assign(base, {
+      match_mode: "partial_fallback",
+      fallback_used: true,
+      fallback_strategy: "core_term_weighted_or",
+      exact_matches: 0,
+      core_terms: [],
+      total_matches: 0,
+      results: [],
+      note: "모든 검색어가 일치하는 상품이 없고, 각 검색어에 해당하는 상품도 찾지 못했습니다. 더 일반적인 단어로 다시 시도해 주세요. 가격·구성은 조사 기준일(guide_updated_at)의 값이며 변동될 수 있습니다."
+    });
+  }
+  const scored = [];
+  for (const pid of candPids) {
+    let baseScore = 0;
+    let matchedCount = 0;
+    const mt = [];
+    const miss = [];
     for (let j = 0; j < nTerms; j++) {
-      const s = termMaps[j].get(e.pid) || 0;
-      total += s;
-      if (s < LITE_TERM_MIN) e.missing_terms.push(expanded[j].term);
+      const sc = termMaps[j].get(pid) || 0;
+      if (sc >= LITE_TERM_MIN) {
+        baseScore += weights[j] * sc;
+        matchedCount++;
+        mt.push(expanded[j].term);
+      } else {
+        miss.push(expanded[j].term);
+      }
     }
-    e.score = total;
-    cand.push(e);
+    const score = baseScore * (1 + 0.25 * (matchedCount - 1));
+    scored.push({ pid: pid, score: score, matchedCount: matchedCount, matched_terms: mt, missing_terms: miss });
   }
-  cand.sort(function (a, b) { return a.pid - b.pid; });
-  const topP = [];
-  for (const e of cand) insertTopK(topP, e, cmpPartial, limit);
+  scored.sort(function (a, b) { return (b.score - a.score) || (a.pid - b.pid); });
+  const topP = scored.slice(0, limit);
   const results = await liteBuildResults(index, lite, topP, true);
   return Object.assign(base, {
     match_mode: "partial_fallback",
     fallback_used: true,
+    fallback_strategy: "core_term_weighted_or",
     exact_matches: 0,
-    total_matches: cand.length,
+    core_terms: [expanded[coreIdx].term],
+    total_matches: scored.length,
     results: results,
-    note: "모든 검색어가 동시에 일치(AND)하는 상품이 없어, 일부 검색어만 일치하는 관련 상품을 부분 일치(partial fallback)로 반환합니다. results[].matched_terms(일치한 검색어)와 missing_terms(일치하지 않은 검색어)를 확인하세요. 가격·구성은 조사 기준일(guide_updated_at)의 값이며 변동될 수 있습니다."
+    note: "모든 검색어가 동시에 일치(AND)하는 상품이 없어, 핵심 검색어(core_terms, 가장 희소한 검색어)가 일치하는 관련 상품을 가중 순위(희소어 가중·다수 검색어 일치 가점)로 반환합니다. results[].matched_terms(일치한 검색어)와 missing_terms(일치하지 않은 검색어)를 확인하세요. 가격·구성은 조사 기준일(guide_updated_at)의 값이며 변동될 수 있습니다."
   });
 }
 
@@ -1817,7 +1977,7 @@ async function runGetGuide(args) {
     disclosure: item.disclosure || "",
     product_count: item.product_count !== undefined ? item.product_count : (item.products || []).length,
     products: (item.products || []).map(function (p) {
-      return {
+      const prod = {
         name: p.name,
         anchor: p.anchor || "",
         badge: p.badge || "",
@@ -1829,6 +1989,8 @@ async function runGetGuide(args) {
         url: addMcpTracking(p.url || "", item.id),
         offers: mapOffersForMcp(item, p)
       };
+      if (p.offers_empty_reason !== undefined) prod.offers_empty_reason = p.offers_empty_reason;
+      return prod;
     }),
     tracking_note: TRACKING_NOTE
   };
@@ -1867,7 +2029,7 @@ async function handleRpc(msg) {
       protocolVersion: protocolVersion,
       capabilities: { tools: {} },
       serverInfo: { name: SERVER_NAME, version: SERVER_VERSION },
-      instructions: "비교 가이드(무료 비교·추천 가이드)의 비교 페이지를 조회하는 무료 MCP 서버(v" + SERVER_VERSION + ")입니다. list_guides로 목록을 보고(locale: ko/en, full:true로 전체 요약, limit·offset으로 쪽 단위 조회 — limit 생략 시 기본 30개·최대 200, total·has_more·next_offset 반환, 응답 상단 category_counts에 카테고리별 가이드 수), search_products로 키워드 검색(모든 검색어 AND·한영 동의어 자동, AND 일치가 없으면 부분 일치 fallback과 matched_terms), get_guide로 전체 제품·가격·제휴 링크를 확인하세요(id 또는 페이지 URL — /en/… URL은 영문 가이드 en-<슬러그>로 매칭). offers에는 제휴처별 price·currency·is_lowest가 들어 있습니다. 가격은 조사 기준일 기준이며 결과에는 제휴 링크와 대가성 고지가 포함됩니다."
+      instructions: "비교 가이드(무료 비교·추천 가이드)의 비교 페이지를 조회하는 무료 MCP 서버(v" + SERVER_VERSION + ")입니다. list_guides로 목록을 보고(locale: ko/en, full:true로 전체 요약, limit·offset으로 쪽 단위 조회 — limit 생략 시 기본 30개·최대 200, total·has_more·next_offset 반환, 응답 상단 category_counts에 카테고리별 가이드 수), search_products로 키워드·자연어 질문 검색(조사·어미·질문 단어 제거, 모든 검색어 AND·한영 동의어 자동, AND 일치가 없으면 핵심 검색어(core_terms) 가중 fallback과 matched_terms), get_guide로 전체 제품·가격·제휴 링크(오퍼 없는 상품은 offers_empty_reason)를 확인하세요(id 또는 페이지 URL — /en/… URL은 영문 가이드 en-<슬러그>로 매칭). offers에는 제휴처별 price·currency·is_lowest가 들어 있습니다. 가격은 조사 기준일 기준이며 결과에는 제휴 링크와 대가성 고지가 포함됩니다."
     });
   }
 

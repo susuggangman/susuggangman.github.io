@@ -8273,14 +8273,17 @@ LITE_FIELD_BITS = {
 }
 LITE_WEIGHTS = {
     "name": 10.0, "badge": 5.0, "slug": 8.0, "highlights": 4.0, "verdict": 3.0,
-    "price": 2.0, "title": 5.0, "meta": 1.0,
+    "price": 2.0, "title": 5.0, "summary": 4.0, "category": 1.0,
 }
+# 1.4.0: 소개문(summary)·핵심 특징(highlights)·제품명·제목의 복합 명사를 두 부분(각 2자 이상, 둘 다 어휘에 존재)으로
+# 나눠 T 토큰에도 기록합니다(예: 무선가습기 → 무선·가습기, 간편세척 → 간편·세척). 어휘에 없는 조각은 버려 노이즈를 막습니다.
+LITE_COMPOUND_FIELDS = (1, 8, 64, 128)
 # mcp-worker/worker.js SYNONYM_GROUPS 중 공백·기호가 들어간 대안(고정 목록). 바뀌면 함께 갱신합니다.
 LITE_COMPLEX_ALTS = [
     "2short.ai", "air fryer", "best value", "chiang mai", "da nang", "day trip", "e-sim",
     "electric blanket", "fan heater", "food waste", "food waste disposer", "frying pan",
     "hong kong", "kuala lumpur", "lowest price", "make.com", "new york", "nha trang",
-    "opus clip", "phu quoc", "south korea", "united kingdom", "united states",
+    "opus clip", "phu quoc", "plane ticket", "south korea", "united kingdom", "united states",
     "vacuum cleaner", "video editor", "viet nam",
 ]
 _LITE_WORD_RE = re.compile(r"[0-9a-z가-힣]+")
@@ -8540,6 +8543,25 @@ def build_lite_feeds(catalog):
                     full_bytes += size
         locale_lists[loc] = desc
 
+    # 1.9) 복합 명사 분리 색인용 어휘 — 카탈로그 전체 토큰 집합으로 분리 경계를 검증합니다.
+    vocab = set()
+    for it in items:
+        vocab.update(_LITE_WORD_RE.findall(str(it.get("title") or "").lower()))
+        vocab.update(_LITE_WORD_RE.findall(str(it.get("summary") or "").lower()))
+        for p in it.get("products") or []:
+            for _bit, txt in _lite_product_fields(it, p):
+                vocab.update(_LITE_WORD_RE.findall(txt.lower()))
+    compound_splits = {}
+    for w in sorted(vocab):
+        if len(w) >= 4 and _LITE_HANGUL_RE.match(w):
+            pairs = []
+            for k in range(2, len(w) - 1):
+                ca, cb = w[:k], w[k:]
+                if len(ca) >= 2 and len(cb) >= 2 and ca in vocab and cb in vocab:
+                    pairs.append((ca, cb))
+            if pairs:
+                compound_splits[w] = pairs
+
     # 2) 검색 역색인
     token_acc = {}   # key -> {pid: mask}
     hangul_acc = {}  # key -> {pid: mask}
@@ -8591,6 +8613,12 @@ def build_lite_feeds(catalog):
                     continue
                 for w in _LITE_WORD_RE.findall(low):
                     t_add(w, pid, bit)
+                    if bit in LITE_COMPOUND_FIELDS:
+                        pairs = compound_splits.get(w)
+                        if pairs:
+                            for ca, cb in pairs:
+                                t_add(ca, pid, bit)
+                                t_add(cb, pid, bit)
                     if len(w) >= 3 and _LITE_HANGUL_RE.match(w):
                         L = len(w)
                         for a in range(L):
@@ -8724,8 +8752,9 @@ def build_lite_feeds(catalog):
             "pid_encoding": "pid = guide_index*16 + product_index (guide_index = feeds/catalog.json items[] 순서)",
             "field_bits": LITE_FIELD_BITS,
             "weights": LITE_WEIGHTS,
+            "compound_fields": list(LITE_COMPOUND_FIELDS),
             "postings": {
-                "T": "base64(varint pid delta + varint mask ...) — 바운드(단어 경계) 일치 토큰·복합어. 필드 비트마스크(1 name·2 badge·4 slug·8 highlights·16 verdict·32 price·64 title·128 summary·256 category)",
+                "T": "base64(varint pid delta + varint mask ...) — 바운드(단어 경계) 일치 토큰·복합어. 필드 비트마스크(1 name·2 badge·4 slug·8 highlights·16 verdict·32 price·64 title·128 summary·256 category). 1.4.0: summary·highlights·name·title 의 복합 명사(2자+2자 이상, 양쪽 다 어휘에 존재)는 부분 토큰도 같은 비트로 기록",
                 "H": "base64(varint pid delta + varint mask ...) — 한글 부분문자열(3자 이상, 가중치 0.6)",
                 "R": "base64(varint nBlob + blob pid 델타... + guide_idx 델타...) — 원문 부분문자열 존재(blob=pid, summary=guide_idx). wholeQuery +5 보정 판정용",
             },
@@ -8769,7 +8798,7 @@ def build_lite_feeds(catalog):
             "guide_chunk_size": LITE_SEARCH_GUIDE_CHUNK,
         },
         "detail_dir": f"{LITE_DIR_NAME}/detail/",
-        "note": "bigyo-guide-mcp v1.3.0 런타임용 초경량 메타(축약 키). 사람용 안내·전체 목록은 feeds/index.json.",
+        "note": "bigyo-guide-mcp v1.4.0 런타임용 초경량 메타(축약 키). 사람용 안내·전체 목록은 feeds/index.json.",
     }
     runtime_meta_bytes = _lite_write_json(base_dir / "meta.json", runtime_meta)
 
