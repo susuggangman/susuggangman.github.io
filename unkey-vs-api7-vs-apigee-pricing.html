@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>언키 vs API7 vs 구글 아피지 2027: 무료 요청 한도·호출 백만 건당 요금과 기업 요금 전환 비교</title>
+  <meta name="description" content="언키·API7 클라우드·구글 아피지(API 게이트웨이·키 관리) 요금을 2027-01-02 기준으로 비교했습니다. 언키 무료는 월 유효 요청 15만 건·프로 월 $25부터, API7은 백만 호출당 $2에 게이트웨이 그룹 월 $250, 아피지는 환경 월 $365에 호출 백만 건당 $20~$100입니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/unkey-vs-api7-vs-apigee-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/unkey-vs-api7-vs-apigee-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/unkey-vs-api7-vs-apigee-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/unkey-vs-api7-vs-apigee-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/unkey-vs-api7-vs-apigee-pricing.html">
+  <meta property="og:title" content="언키 vs API7 vs 구글 아피지 2027: 무료 요청 한도·호출 백만 건당 요금과 기업 요금 전환 비교">
+  <meta property="og:description" content="언키 요청 등급(월 $25~$1,000), API7의 호출 백만 건당 $2와 게이트웨이 월 $250, 아피지 환경 월 $365와 호출 백만 건당 $20~$100 비교와 3년 총비용.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/unkey-vs-api7-vs-apigee-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="언키 vs API7 vs 구글 아피지 2027년 요금 비교">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="언키 vs API7 vs 구글 아피지 2027: 무료 요청 한도·호출 백만 건당 요금과 기업 요금 전환 비교">
+  <meta name="twitter:description" content="언키 요청 등급(월 $25~$1,000), API7의 호출 백만 건당 $2와 게이트웨이 월 $250, 아피지 환경 월 $365와 호출 백만 건당 $20~$100 비교와 3년 총비용.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/unkey-vs-api7-vs-apigee-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "언키 vs API7 vs 구글 아피지 2027: 무료 요청 한도·호출 백만 건당 요금과 기업 요금 전환 비교",
+  "url": "https://a2alabs.dev/unkey-vs-api7-vs-apigee-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "언키·API7 클라우드·구글 아피지(API 게이트웨이·키 관리) 요금을 2027-01-02 기준으로 비교했습니다. 언키 무료는 월 유효 요청 15만 건·프로 월 $25부터, API7은 백만 호출당 $2에 게이트웨이 그룹 월 $250, 아피지는 환경 월 $365에 호출 백만 건당 $20~$100입니다.",
+  "numberOfItems": 13,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "언키 API 관리 · 무료 — 월 $0 월 유효 요청 15만 건",
+      "description": "API 키 1,000개, 월 유효 요청 15만 건, 요청 기록 7일, 감사 기록 30일, API 무제한.",
+      "url": "https://www.unkey.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "언키 API 관리 · 프로 100만 건 — 월 $75 등급 가격. 25만 건 $25, 50만 건 $50",
+      "description": "월 유효 요청 100만 건, API 키 100만 개, 요청 기록 90일, 감사 기록 90일, API 무제한, 팀원과 쓰는 작업 공간.",
+      "url": "https://www.unkey.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "언키 API 관리 · 프로 1,000만 건 — 월 $250 등급 가격. 3년 $9,000",
+      "description": "월 유효 요청 1,000만 건, API 키 100만 개, 기록·감사 기록 90일, API 무제한, 팀 작업 공간.",
+      "url": "https://www.unkey.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "언키 API 관리 · 프로 1억 건 — 월 $1,000 등급 가격. 3년 $36,000",
+      "description": "월 유효 요청 1억 건, API 키 100만 개, 기록·감사 기록 90일, API 무제한, 팀 작업 공간.",
+      "url": "https://www.unkey.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "언키 SAML 통합 로그인 추가 — +월 $199 모든 요금제에 적용",
+      "description": "무료·프로·비즈니스 중 쓰고 있는 요금제에 SAML 통합 로그인을 더합니다.",
+      "url": "https://www.unkey.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "언키 API 관리 · 엔터프라이즈 — 맞춤 견적 문의",
+      "description": "맞춤 할당량, IP 허용 목록, 전용 슬랙. 컴퓨터 엔터프라이즈는 전용 인프라와 맞춤 한도를 더합니다.",
+      "url": "https://www.unkey.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "API7 클라우드 스탠더드(사용량 요금) — 백만 호출당 $2 + 게이트웨이 그룹 월 $250 + 서비스 월 $10",
+      "description": "아파치 APISIX의 모든 기능에 기업용 트래픽 관리, 요청 제한, 변환, 관측, API 보안과 분석. 컨트롤 플레인 가용 목표 99.95%.",
+      "url": "https://api7.ai/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "API7 클라우드 프리미엄 — 맞춤 견적 문의",
+      "description": "스탠더드의 모든 기능에 일대일 설계, 구현 지원, 구조 검토, 고객이 운영하는 데이터 플레인의 고가용성 참조 구조, 24시간 프리미엄 지원, 오프라인 결제.",
+      "url": "https://api7.ai/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "API7 엔터프라이즈 판(직접 설치) — 맞춤 견적 게이트웨이 CPU 코어당 연 라이선스",
+      "description": "CPU 코어당 라이선스로 직접 설치하는 API7 게이트웨이. 라이선스 하나가 모든 코어와 운영 클러스터를 덮습니다. 99.95% 목표는 API7 클라우드에만 해당하며 이 직접 설치 판에는 적용되지 않습니다.",
+      "url": "https://api7.ai/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "구글 아피지 사용량 요금 · 베이스 환경 — 월 $365 지역당 + 표준 프록시 백만 호출당 $20",
+      "description": "프로젝트당 환경 5개, 환경·지역마다 API 프록시 20개, 표준 API 프록시만, API 모니터링과 개발 도구, 초당 요청 최대 50건, 가동 보장 최대 99%.",
+      "url": "https://cloud.google.com/apigee/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "구글 아피지 사용량 요금 · 인터미디엇 환경 — 월 $1,460 지역당 + 표준 백만 호출당 $20 또는 확장형 $100",
+      "description": "프로젝트당 환경 5개, 환경·지역마다 프록시·공유 흐름 50개, 표준·확장형 프록시, 공유 흐름, API 제품, 포털, 추가 기능, 초당 요청 최대 100건, 가동 보장 최대 99%.",
+      "url": "https://cloud.google.com/apigee/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "구글 아피지 사용량 요금 · 컴프리헨시브 환경 — 월 $3,431 지역당 + 호출 요금. 3년 기본 $123,516",
+      "description": "프로젝트당 환경 85개, 환경·지역마다 프록시·공유 흐름 100개, 추가 프록시 배포, 여러 지역, 자동 확장, 한 지역 99.9%·두 지역 99.99% 가동 보장.",
+      "url": "https://cloud.google.com/apigee/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "구글 아피지 구독 · 스탠더드 / 엔터프라이즈 / 엔터프라이즈 플러스 — 맞춤 견적 영업 문의",
+      "description": "스탠더드: 표준 12억 5,000만 또는 확장형 2억 5,000만 호출, 환경 3개, 배포 250개, 99%. 엔터프라이즈: 75억 / 15억 호출, 환경 6개, 배포 500개, 99.9%. 엔터프라이즈 플러스: 750억 / 150억 호출, 환경 12개, 배포 1,500개, 99.99%. 하이브리드 권한은 구독에만.",
+      "url": "https://cloud.google.com/apigee/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/unkey-vs-api7-vs-apigee-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "월 100만 API 요청에는 어디가 가장 싼가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "언키 프로 100만 건 등급이 월 $75(3년 $2,700)입니다. API7 클라우드는 월 100만 호출에 $262(호출 $2 + 게이트웨이 그룹 $250 + 서비스 $10), 구글 아피지 베이스는 월 $385(환경 $365 + 표준 호출 백만 건당 $20)입니다. 세 곳이 재는 단위가 다르니 내 업무량에 맞는 단위로 비교해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "언키 무료에는 무엇이 들어 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "언키 무료는 $0이고 API 키 1,000개, 월 유효 요청 15만 건, 요청 기록 7일, 감사 기록 30일, API 무제한이 들어 있습니다. 팀 작업 공간, API 키 100만 개, 90일 기록은 프로부터이고 SAML 통합 로그인은 모든 요금제에 월 $199를 더해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "요청량이 늘면 언키 프로는 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "프로 요청 등급은 25만 건 $25, 50만 건 $50, 100만 건 $75, 200만 건 $100, 1,000만 건 $250, 5,000만 건 $500, 1억 건 $1,000이며 모두 API 키 100만 개, 90일 기록·감사 기록, 팀 작업 공간이 붙습니다. 언키 컴퓨터는 사용량으로 따로 청구되는 별도 요금제입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "API7 클라우드는 어떻게 과금되나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "백만 API 호출당 $2(0.01달러 단위 내림), 게이트웨이 그룹당 월 $250, 서비스당 월 $10입니다. 싱가포르·프랑크푸르트·버지니아는 포함이고 다른 지역은 월 $200이 더해집니다. 싱가포르에서 1,000만 호출에 게이트웨이 그룹 1개·서비스 1개면 월 $280입니다. 프리미엄과 엔터프라이즈 판은 견적 전용입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "구글 아피지는 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "사용량 요금은 지역마다 베이스 환경 월 $365(초당 요청 50건, 표준 프록시만), 인터미디엇 월 $1,460(초당 100건), 컴프리헨시브 월 $3,431이고, 여기에 표준 프록시 호출이 5,000만 건까지 백만 건당 $20, 5,000만~5억 건 $16, 5억 건 초과 $13(확장형은 $100, $80, $64)이 붙습니다. API 분석은 백만 호출당 $20, 고급 API 보안은 백만 호출당 $350입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아피지에도 무료 등급이 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자체 샌드박스에서 60일 무료 평가가 있고 가동 보장은 없습니다. 그 뒤에는 사용량 요금을 내거나 구독을 맺어야 합니다. 스탠더드·엔터프라이즈·엔터프라이즈 플러스 구독은 영업 문의 전용이며, 구독에만 하이브리드 권한이 붙고 사용량 요금에는 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "API7 게이트웨이를 무료로 직접 설치할 수 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. API7 게이트웨이는 아파치 APISIX를 바탕으로 하며 APISIX는 아파치 2.0 라이선스라 직접 설치가 무료입니다(깃허브 별 17,501개). API7은 API7 클라우드와 직접 설치하는 API7 엔터프라이즈 판을 팔며, 엔터프라이즈 판은 게이트웨이 CPU 코어당 연 라이선스로 견적이 필요합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 요금 페이지에 공개되지 않은 것은?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "언키는 요청 초과 단가와 엔터프라이즈 가격을 밝히지 않습니다. API7은 체험 기간, 프리미엄 가격, 엔터프라이즈 판 코어당 가격, 전체 지역 목록이 없습니다. 아피지는 구독 등급 가격, 초과 조건, 네트워크 요율을 적지 않습니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "언키 vs API7 vs 구글 아피지 요금 비교",
+      "item": "https://a2alabs.dev/unkey-vs-api7-vs-apigee-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "언키 vs API7 vs 구글 아피지 2027: 무료 요청 한도·호출 백만 건당 요금과 기업 요금 전환 비교",
+  "description": "언키·API7 클라우드·구글 아피지(API 게이트웨이·키 관리) 요금을 2027-01-02 기준으로 비교했습니다. 언키 무료는 월 유효 요청 15만 건·프로 월 $25부터, API7은 백만 호출당 $2에 게이트웨이 그룹 월 $250, 아피지는 환경 월 $365에 호출 백만 건당 $20~$100입니다.",
+  "url": "https://a2alabs.dev/unkey-vs-api7-vs-apigee-pricing.html",
+  "image": "https://a2alabs.dev/en/og/unkey-vs-api7-vs-apigee-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">언키 vs API7 vs 구글 아피지 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2027-01-02 00:20 KST 확인 · 미국 달러</li>
+      <li>API 게이트웨이·키 관리 · 무료 요청 한도, 백만 건당 요금, 기업 견적</li>
+      <li>언키 · API7(아파치 APISIX) · 구글 아피지</li>
+    </ul>
+    <h1>
+      언키 vs API7 vs 구글 아피지 2027: 무료 요청 한도·호출 백만 건당 요금과 기업 요금 전환 비교
+      <span class="h1-sub">무료 한도를 넘기면 어느 API 게이트웨이가 가장 싸고, 기업 견적은 어디서 시작될까?</span>
+    </h1>
+    <div class="lede">
+      <p>세 제품 모두 API 트래픽을 지키고 세지만 돈을 받는 모양이 다릅니다. 언키는 월 유효 요청 등급에 더해 자체 실행 환경용 컴퓨터 요금제를 따로 팔고, API7 클라우드는 백만 API 호출당 $2에 게이트웨이 그룹 월 $250과 서비스당 월 $10을 더하며, 구글 아피지는 지역마다 환경 요금(월 $365, $1,460, $3,431)을 먼저 받고 나서 백만 호출당 프록시 요금을 붙입니다.</p>
+      <p>이 글은 2027-01-02에 읽은 언키·API7·구글 아피지 공식 요금 페이지를 기준으로, 세 곳에서 월 100만·1,000만·1억 호출의 3년 총비용을 계산하고, 언키의 월 $199 통합 로그인 추가 요금과 아피지의 견적 전용 구독 요금제처럼 페이지에 없는 항목도 정리했습니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-02T00:20+09:00">2027-01-02 00:20 KST</time> (15:20 UTC)</li>
+      <li><strong>기준</strong>공식 요금 페이지와 오픈소스 저장소</li>
+      <li><strong>통화</strong>미국 달러, 세금 전</li>
+      <li><strong>플랜</strong>언키 무료~엔터프라이즈 · API7 클라우드 스탠더드~엔터프라이즈 판 · 아피지 사용량 요금~구독</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-02 00:20 KST · USD · API 게이트웨이·키 관리 요금 비교 · official pages · Prices may change</p>
+        <p>모든 수치는 2027-01-02 00:20 KST에 읽은 공식 요금 페이지에서 가져왔습니다. 언키는 API 관리 탭을 열어 무료·프로 요금제를 읽고, 프로 요청 등급 선택 상자에서 100만·1,000만 등 등급 가격을 확인했습니다. 통합 로그인 추가 요금은 모든 요금제에 붙습니다. API7 가격은 API7 클라우드 요금 계산기 값입니다. 아피지 가격은 구글 클라우드 아피지 요금 페이지에 적힌 사용량 요금이며, 스탠더드·엔터프라이즈·엔터프라이즈 플러스 구독은 견적 전용이라 미공개로 표시했습니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 무료 한도를 넘기면 API 게이트웨이마다 얼마가 드나?</h2>
+      <p class="section-lead">언키는 월 유효 요청 등급에 자체 실행 환경 컴퓨터 요금을 더하고, API7은 백만 호출당 요금에 게이트웨이 그룹·서비스 요금을 더하며, 아피지는 월 환경 요금에 백만 호출당 프록시 요금을 더합니다. 표는 이 단위를 섞지 않고 적었습니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · 언키 vs API7 vs 구글 아피지 · 확인 2027-01-02 00:20 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">한눈에 보기: 언키·API7·구글 아피지 (미국 달러, 세금 전)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">월 유효 요청 15만 건까지 API 키를 검증하는 개인 개발자</th>
+                <td><strong>언키 무료</strong></td>
+                <td><span class="price-main">월 $0</span><br><span class="price-sub">API 키 1,000개 · 월 유효 요청 15만 건 · 기록 7일</span></td>
+                <td>API 무제한, API 키 1,000개, 월 유효 요청 15만 건, 요청 기록 7일 보관, 감사 기록 30일 보관.</td>
+                <td class="qa-trap">무료에는 팀 작업 공간이 없고 기록도 7일뿐입니다. SAML 통합 로그인은 모든 요금제에서 월 $199을 더 내야 합니다. 15만 건을 넘었을 때의 건당 요금은 페이지에 없습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 유효 요청 100만 건을 쓰는 성장 중인 API</th>
+                <td><strong>언키 프로 · 100만 건 등급</strong></td>
+                <td><span class="price-main">월 $75</span><br><span class="price-sub">25만 건 $25 · 50만 건 $50 · 100만 건 $75 · 200만 건 $100 · 1,000만 건 $250 · 5,000만 건 $500 · 1억 건 $1,000</span></td>
+                <td>월 유효 요청 100만 건, API 키 100만 개, 요청·감사 기록 90일 보관, API 무제한, 팀원과 함께 쓰는 작업 공간.</td>
+                <td class="qa-trap">요청 등급을 미리 사는 방식인데, 한 달에 등급을 넘으면 어떻게 되는지는 페이지에 적혀 있지 않습니다. 언키 컴퓨터는 별도 요금제(월 $5~$50, 같은 금액의 사용량 크레딧 포함)로 가상 CPU 초·메모리·저장·외부 전송·활성 키를 받습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">아파치 APISIX 기반 게이트웨이를 클라우드로 배포하는 팀</th>
+                <td><strong>API7 클라우드 스탠더드</strong></td>
+                <td><span class="price-main">백만 호출당 $2</span><br><span class="price-sub">+ 게이트웨이 그룹 월 $250 + 서비스 월 $10 · 게이트웨이 1개·서비스 1개로 1,000만 호출이면 월 $280</span></td>
+                <td>사용 한도 없는 사용량 요금, 요청 제한, 요청 변환, 관측, API 보안과 분석, 컨트롤 플레인 가용 목표 99.95%, 싱가포르·프랑크푸르트·버지니아 지역.</td>
+                <td class="qa-trap">고정 요금(호출 전 월 $260)이 적은 사용량에서는 호출 요금을 압도합니다. 100만 호출이면 청구액 $262 중 호출 요금은 $2뿐입니다. 그 밖의 지역은 월 $200이 더해지고, 프리미엄과 엔터프라이즈 판은 견적 전용입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">가동 보장과 분석까지 필요한 기업 API 운영</th>
+                <td><strong>구글 아피지 사용량 요금 · 베이스</strong></td>
+                <td><span class="price-main">월 $365</span><br><span class="price-sub">지역별 환경 요금 + 표준 프록시 백만 호출당 $20 · 1,000만 호출이면 월 $565</span></td>
+                <td>베이스 환경: 프로젝트당 환경 5개, 환경·지역마다 API 프록시 20개, 표준 프록시만, 초당 요청 최대 50건, 가동 보장 최대 99%, API 모니터링과 개발 도구.</td>
+                <td class="qa-trap">베이스는 표준 프록시만 되고 초당 요청 50건이 상한입니다. 확장형 프록시는 백만 호출당 $100(표준의 5배)이고, API 분석은 백만 호출당 $20, 고급 API 보안은 백만 호출당 $350이며 둘 다 인터미디엇부터 쓸 수 있습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">언키 예산 안에서 SAML 통합 로그인이 필요한 팀</th>
+                <td><strong>언키 프로 + SAML 추가 요금</strong></td>
+                <td><span class="price-main">+월 $199</span><br><span class="price-sub">모든 요금제에 SAML 통합 로그인 추가 · 프로 100만 건 $75 + $199 = 월 $274 → 3년 $9,864</span></td>
+                <td>어떤 언키 요금제에도 SAML 통합 로그인을 더할 수 있고, 엔터프라이즈에는 맞춤 할당량, IP 허용 목록, 전용 슬랙이 붙습니다.</td>
+                <td class="qa-trap">통합 로그인 추가 요금이 붙는 요청 등급보다 비쌉니다. 언키는 유료 요금제 체험이 없다고 적고, 엔터프라이즈 가격은 견적 전용입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 1억 건의 대용량 API</th>
+                <td><strong>API7 클라우드 스탠더드</strong></td>
+                <td><span class="price-main">월 $460</span><br><span class="price-sub">백만 호출당 $2 × 100 = $200 + 게이트웨이 그룹 $250 + 서비스 $10 · 3년 $16,560</span></td>
+                <td>포함 지역의 게이트웨이 그룹 1개와 서비스 1개로 월 1억 호출, 사용 한도 없는 사용량 요금.</td>
+                <td class="qa-trap">언키 프로 1억 건은 월 $1,000(3년 $36,000)이고, 아피지 베이스는 환경 $365 + 계단식 호출 요금 $1,800 = 월 $2,165이지만 베이스는 초당 요청 50건, 표준 프록시만 됩니다. 월 1억 호출은 평균 초당 약 39건이라 순간 폭주가 베이스를 넘습니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">가격은 2027-01-02 00:20 KST에 읽은 세금 전 정가입니다. 언키 요청 등급은 월 단위이고 컴퓨터 요금제는 별도 항목입니다. API7 클라우드는 백만 호출당 요금에 게이트웨이 그룹·서비스 요금이 붙습니다. 아피지 가격은 사용량 요금이며 구독 요금제는 견적 전용입니다. 3년 총액은 정가를 곱한 값이고 따로 적지 않은 추가 요금과 세금은 뺐습니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">월 유효 요청 100만 건이면 언키 프로 100만 건 등급이 월 $75(3년 $2,700)이고 API 키 100만 개, 90일 기록, 팀 작업 공간이 포함됩니다. API7 클라우드는 백만 호출당 $2이지만 게이트웨이 그룹 월 $250과 서비스 월 $10이 붙어, 게이트웨이 하나면 100만 호출에 월 $262, 1,000만 호출에 월 $280입니다. 구글 아피지는 베이스 환경 월 $365(초당 요청 최대 50건, 표준 프록시만)에 표준 호출 백만 건당 $20이라 100만 호출에 월 $385, 1,000만 호출에 월 $565입니다. 확장형 프록시는 백만 건당 $100이고 인터미디엇은 월 $1,460, 컴프리헨시브는 월 $3,431이며 분석은 백만 호출당 $20이 더해집니다. 1,000만 호출 기준으로 언키 $250, API7 $280, 아피지 베이스 $565입니다. 언키 SAML 통합 로그인은 모든 요금제에 월 $199 추가이고, 아피지 구독 요금제(스탠더드·엔터프라이즈·엔터프라이즈 플러스)는 견적 전용입니다.</p>
+        <ul class="tldr-points">
+          <li>언키 API 관리: 무료 $0(API 키 1,000개, 월 유효 요청 15만 건, 기록 7일, 감사 기록 30일, API 무제한). 프로는 25만 건 $25, 50만 건 $50, 100만 건 $75, 200만 건 $100, 1,000만 건 $250, 5,000만 건 $500, 1억 건 $1,000이며 API 키 100만 개, 기록·감사 기록 90일, 팀 작업 공간이 붙습니다. 엔터프라이즈는 맞춤 할당량·IP 허용 목록·전용 슬랙의 맞춤 견적.</li>
+          <li>언키 추가 요금과 컴퓨터: SAML 통합 로그인은 모든 요금제에 월 $199. 컴퓨터 요금제는 스타터 $5, 프로 $25, 비즈니스 $50이며 같은 금액의 사용량 크레딧이 포함됩니다. 사용 단가는 가상 CPU 초 $0.000006944, 메모리 GB초 $0.000003472, 디스크 GB초 $0.00000006, 외부 전송 GB $0.05, 활성 키 월 $0.002. 크레딧은 매 주기 초기화되고 이월되지 않으며, 유료 요금제 체험은 없고 미리 보기 배포도 운영과 같이 청구됩니다.</li>
+          <li>API7 클라우드: 백만 API 호출당 $2(0.01달러 단위로 내림), 게이트웨이 그룹 월 $250, 서비스 월 $10. 싱가포르·프랑크푸르트·버지니아는 포함이고 다른 지역은 월 $200 추가. 스탠더드는 사용량 요금에 컨트롤 플레인 가용 목표 99.95%, 프리미엄은 맞춤, 엔터프라이즈 판은 CPU 코어당 연 라이선스.</li>
+          <li>API7의 기반 오픈소스 게이트웨이 아파치 APISIX는 아파치 2.0 라이선스로 직접 설치가 무료입니다(깃허브 별 17,501개).</li>
+          <li>구글 아피지 사용량 요금: 표준 프록시 호출은 5,000만 건까지 백만 건당 $20, 5,000만~5억 건 $16, 5억 건 초과 $13. 확장형 프록시 호출은 $100, $80, $64. 베이스 환경 월 $365(초당 50건, 99%), 인터미디엇 월 $1,460(초당 100건, 99%), 컴프리헨시브 월 $3,431(자동 확장, 한 지역 99.9%·두 지역 99.99%). 프록시 배포는 20/50/100개 포함이고 추가는 컴프리헨시브에서만 시간당 지역 $0.04. API 분석 백만 호출당 $20, 고급 API 보안 백만 호출당 $350(인터미디엇 이상만). 네트워크 요금 별도, 60일 무료 평가.</li>
+          <li>아피지 구독(스탠더드·엔터프라이즈·엔터프라이즈 플러스)은 견적 전용: 표준 호출 각 12억 5,000만·75억·750억 건(확장형 2억 5,000만·15억·150억 건), 환경 3·6·12개, 배포 250·500·1,500개, 가동 보장 최대 99·99.9·99.99%. 하이브리드 권한은 구독에만 있고 사용량 요금에는 없습니다.</li>
+          <li>월 1,000만 호출·게이트웨이 그룹 1개·서비스 1개 기준 3년 총액: 언키 프로 1,000만 건 월 $250 → $9,000, API7 클라우드 월 $280 → $10,080, 아피지 베이스 월 $565 → $20,340. 월 100만 호출이면 언키 프로 월 $75 → $2,700, API7 월 $262 → $9,432, 아피지 베이스 월 $385 → $13,860.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">요청 등급제 · 월 $25~$1,000</span>
+          <h3>언키 프로</h3>
+          <p class="pick-price">100만 건 월 $75 · 1,000만 건 월 $250 · 1억 건 월 $1,000</p>
+          <p>확인한 모든 사용량에서 언키가 가장 싼 입구입니다. 25만 건 $25, 100만 건 $75, 1,000만 건 $250에 API 키 100만 개, 90일 기록, 팀 작업 공간이 붙습니다. 자체 실행 환경 컴퓨터는 별도 요금제이며 사용량 크레딧은 매달 초기화됩니다.</p>
+          <a class="pick-link" href="#card-unkey">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">호출당 요금 · APISIX 게이트웨이</span>
+          <h3>API7 클라우드 스탠더드</h3>
+          <p class="pick-price">백만 호출당 $2 + 게이트웨이 그룹 월 $250 + 서비스 월 $10</p>
+          <p>API7 클라우드는 아파치 APISIX 게이트웨이 위에서 백만 호출당 $2, 게이트웨이 그룹 월 $250, 서비스 월 $10을 받고 싱가포르·프랑크푸르트·버지니아를 포함합니다. 월 1억 호출이면 약 $460으로 언키 1억 건 등급의 절반이 안 됩니다.</p>
+          <a class="pick-link" href="#card-api7">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">기업 게이트웨이 · 월 $365부터</span>
+          <h3>구글 아피지</h3>
+          <p class="pick-price">베이스 월 $365 · 인터미디엇 $1,460 · 컴프리헨시브 $3,431(지역) + 프록시 백만 호출당 $20~$100</p>
+          <p>아피지는 기업용 경로입니다. 두 지역에서 최대 99.99% 가동 보장 환경, 표준·확장형 프록시, 분석과 고급 보안 추가 기능을 제공합니다. 환경 요금이 바닥값이고 구독 요금제는 견적 전용입니다.</p>
+          <a class="pick-link" href="#card-apigee">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 요청 등급·게이트웨이 요금·추가 기능은 청구서를 어디서 올리나?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">호출당 요금은 청구서의 일부일 뿐이다</p>
+            <p>언키 API 관리 요금제는 사용한 만큼이 아니라 등급제입니다. 무료는 월 유효 요청 15만 건에 API 키 1,000개, 기록 7일이고, 프로는 25만 건 $25부터 1억 건 $1,000까지 일곱 단계이며, 엔터프라이즈는 맞춤 할당량·IP 허용 목록·전용 슬랙이 붙는 견적입니다. 페이지는 선택한 등급을 한 달에 넘으면 어떻게 되는지 적지 않습니다. 요금제 한도에 관한 질문·답변도 컴퓨터 인스턴스 상한을 설명할 뿐 요청 초과를 다루지 않습니다. 컴퓨터는 별도 요금제로, 스타터 $5, 프로 $25, 비즈니스 $50에 같은 금액의 사용량 크레딧이 포함되고 크레딧은 매 결제 주기 초기화되며 이월되지 않습니다. 그 뒤로 가상 CPU 초 $0.000006944, 메모리 GB초 $0.000003472, 디스크 GB초 $0.00000006, 외부 전송 GB $0.05, 활성 키 월 $0.002를 받습니다. 미리 보기 배포도 운영과 같이 청구되고, 유료 요금제 체험은 없으며, SAML 통합 로그인은 모든 요금제에 월 $199입니다.</p>
+            <p>API7 클라우드는 백만 API 호출당 $2로 가장 싸 보이지만 계산기는 게이트웨이 그룹마다 월 $250, 서비스마다 월 $10, 싱가포르·프랑크푸르트·버지니아 밖의 지역에 월 $200을 더합니다. 그래서 대부분 팀에서 실제 청구서는 고정 요금입니다. 월 100만 호출이면 총액 $262 중 호출 요금은 $2이고, 월 1,000만 호출이면 $280입니다. 프리미엄은 맞춤이고, 직접 설치하는 API7 엔터프라이즈 판은 API 게이트웨이 CPU 코어당 연 라이선스라 견적이 필요합니다. 바탕이 되는 아파치 APISIX 게이트웨이는 아파치 2.0 라이선스라 운영을 직접 감당하면 무료로 설치할 수 있습니다(깃허브 별 17,501개).</p>
+            <p>아피지의 진짜 가격은 환경에서 시작합니다. 베이스는 지역마다 월 $365(프로젝트당 환경 5개, 환경당 프록시 20개, 표준 프록시만, 초당 요청 50건, 가동 보장 최대 99%)이고, 인터미디엇은 월 $1,460(프록시·공유 흐름 50개, 확장형 프록시와 추가 기능, 초당 100건), 컴프리헨시브는 월 $3,431(프록시 100개, 자동 확장, 한 지역 99.9%·두 지역 99.99%)입니다. 호출은 따로 두 단가로 받습니다. 표준 프록시는 5,000만 건까지 백만 건당 $20, 5,000만~5억 건 $16, 5억 건 초과 $13이고, 확장형 프록시는 $100, $80, $64입니다. API 분석은 백만 호출당 $20, 고급 API 보안은 백만 호출당 $350이 더해지며 둘 다 인터미디엇이나 컴프리헨시브에서만 살 수 있습니다. 추가 프록시 배포는 컴프리헨시브에서만 지역당 시간 $0.04이고, 네트워크 요금은 따로 붙습니다. 스탠더드·엔터프라이즈·엔터프라이즈 플러스 구독은 영업 문의 전용입니다.</p>
+          <p class="quote">“표준 API 프록시 … 5,000만 호출까지 $20, 5,000만~5억 호출 $16, 5억 호출 초과 $13. 확장형 API 프록시 … $100, $80, $64.” — 구글 클라우드 아피지 요금. “미국 달러 기준. API 호출은 백만 건당 $2 … 게이트웨이 그룹(클러스터)은 그룹당 월 $250. 서비스는 서비스당 월 $10.” — API7 클라우드 요금 계산기.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> 언키·API7·구글 아피지를 요금제별로 비교하면?</h2>
+      <p class="section-lead">표는 업체별로 묶었습니다. 언키 요청 등급과 추가 요금을 맨 앞에, API7 클라우드와 엔터프라이즈 판, 아피지 사용량 요금과 구독 선택지를 뒤에 두었습니다. 각 행은 공식 요금 페이지로 연결됩니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>언키·API7·구글 아피지 요금제, 한도, 결제 규칙 (미국 달러, 세금 전)</caption>
+          <thead>
+            <tr>
+              <th scope="col">업체 · 요금제<br><span class="th-sub">과금 단위</span></th>
+              <th scope="col">가격<br><span class="th-sub">미국 달러, 세금 전</span></th>
+              <th scope="col">포함 내용<br><span class="th-sub">기본 제공</span></th>
+              <th scope="col">한도<br><span class="th-sub">상한, 추가 요금</span></th>
+              <th scope="col">결제 조건<br><span class="th-sub">기간, 추가 항목</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 빠뜨린 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">언키</span>
+                <span class="prod-name">API 관리 · 무료</span>
+              </th>
+              <td><span class="price-main">월 $0</span><span class="price-sub">월 유효 요청 15만 건</span><span class="cta-cell"><a class="cta-sm" href="https://www.unkey.com/pricing" data-tool="unkey" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 언키">요금 확인</a></span></td>
+              <td>API 키 1,000개, 월 유효 요청 15만 건, 요청 기록 7일, 감사 기록 30일, API 무제한.</td>
+              <td>월 유효 요청 15만 건. 팀 작업 공간 없음. SAML 통합 로그인은 월 $199 추가로만.</td>
+              <td>월 단위. 카드 조건 미표기. 컴퓨터는 별도 요금제.</td>
+              <td class="trap-cell">팀 작업 공간이 없고 기록이 7일뿐입니다. 월 15만 건을 넘으면 어떻게 되는지 페이지에 없습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">언키</span>
+                <span class="prod-name">API 관리 · 프로 100만 건</span>
+              </th>
+              <td><span class="price-main">월 $75</span><span class="price-sub">등급 가격. 25만 건 $25, 50만 건 $50</span><span class="cta-cell"><a class="cta-sm" href="https://www.unkey.com/pricing" data-tool="unkey" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 언키">요금 확인</a></span></td>
+              <td>월 유효 요청 100만 건, API 키 100만 개, 요청 기록 90일, 감사 기록 90일, API 무제한, 팀원과 쓰는 작업 공간.</td>
+              <td>월 유효 요청 100만 건. 등급을 미리 선택하며 초과 단가 미표기.</td>
+              <td>월 단위. 모든 요금제에 SAML 통합 로그인 월 $199 추가.</td>
+              <td class="trap-cell">프로는 등급을 딱 골라야 합니다. 다음 단계는 200만 건 월 $100입니다. 컴퓨터와 크레딧은 따로 청구됩니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">언키</span>
+                <span class="prod-name">API 관리 · 프로 1,000만 건</span>
+              </th>
+              <td><span class="price-main">월 $250</span><span class="price-sub">등급 가격. 3년 $9,000</span><span class="cta-cell"><a class="cta-sm" href="https://www.unkey.com/pricing" data-tool="unkey" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 언키">요금 확인</a></span></td>
+              <td>월 유효 요청 1,000만 건, API 키 100만 개, 기록·감사 기록 90일, API 무제한, 팀 작업 공간.</td>
+              <td>월 유효 요청 1,000만 건. 다음 등급은 5,000만 건 월 $500.</td>
+              <td>월 단위. 공개된 연 결제 할인 없음.</td>
+              <td class="trap-cell">$250은 여전히 월 정가입니다. 컴퓨터 사용량을 더하고, 필요하면 SAML 통합 로그인 월 $199도 더해야 합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">언키</span>
+                <span class="prod-name">API 관리 · 프로 1억 건</span>
+              </th>
+              <td><span class="price-main">월 $1,000</span><span class="price-sub">등급 가격. 3년 $36,000</span><span class="cta-cell"><a class="cta-sm" href="https://www.unkey.com/pricing" data-tool="unkey" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 언키">요금 확인</a></span></td>
+              <td>월 유효 요청 1억 건, API 키 100만 개, 기록·감사 기록 90일, API 무제한, 팀 작업 공간.</td>
+              <td>공개된 마지막 등급. 그 이상은 엔터프라이즈 견적.</td>
+              <td>월 단위.</td>
+              <td class="trap-cell">1억 건에서 언키는 API7 클라우드의 월 $460보다 비쌉니다. 1억 건을 넘으면 적힌 가격이 아예 없습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">언키</span>
+                <span class="prod-name">SAML 통합 로그인 추가</span>
+              </th>
+              <td><span class="price-main">+월 $199</span><span class="price-sub">모든 요금제에 적용</span><span class="cta-cell"><a class="cta-sm" href="https://www.unkey.com/pricing" data-tool="unkey" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 언키">요금 확인</a></span></td>
+              <td>무료·프로·비즈니스 중 쓰고 있는 요금제에 SAML 통합 로그인을 더합니다.</td>
+              <td>요금제 가격 위에 매월 더합니다.</td>
+              <td>월 추가 요금.</td>
+              <td class="trap-cell">추가 요금이 프로 100만 건 등급($75)보다 비쌉니다. 그 규모에서 프로와 통합 로그인을 합치면 월 $274로 API7 고정 요금에 맞먹습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">언키</span>
+                <span class="prod-name">API 관리 · 엔터프라이즈</span>
+              </th>
+              <td><span class="price-main">맞춤 견적</span><span class="price-sub">문의</span><span class="cta-cell"><a class="cta-sm" href="https://www.unkey.com/pricing" data-tool="unkey" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 언키">요금 확인</a></span></td>
+              <td>맞춤 할당량, IP 허용 목록, 전용 슬랙. 컴퓨터 엔터프라이즈는 전용 인프라와 맞춤 한도를 더합니다.</td>
+              <td>맞춤 할당량. 공개 상한 없음.</td>
+              <td>견적.</td>
+              <td class="trap-cell">가격이 공개되지 않아 API7 프리미엄이나 아피지 구독과 비교하려면 양쪽에서 견적을 받아야 합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">API7 클라우드</span>
+                <span class="prod-name">스탠더드(사용량 요금)</span>
+              </th>
+              <td><span class="price-main">백만 호출당 $2</span><span class="price-sub">+ 게이트웨이 그룹 월 $250 + 서비스 월 $10</span><span class="cta-cell"><a class="cta-sm" href="https://api7.ai/pricing" data-tool="api7" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — API7 클라우드">요금 확인</a></span></td>
+              <td>아파치 APISIX의 모든 기능에 기업용 트래픽 관리, 요청 제한, 변환, 관측, API 보안과 분석. 컨트롤 플레인 가용 목표 99.95%.</td>
+              <td>사용 한도 없음. 싱가포르·프랑크푸르트·버지니아 포함, 다른 지역 월 $200 추가. 사용량은 0.01달러 단위 내림.</td>
+              <td>월 사용량 요금. 1,000만 호출에 그룹 1개·서비스 1개면 월 $280.</td>
+              <td class="trap-cell">월 $260의 고정 요금이 100만 호출 청구액의 99%입니다. 체험 기간은 요금 페이지에 적혀 있지 않습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">API7 클라우드</span>
+                <span class="prod-name">프리미엄</span>
+              </th>
+              <td><span class="price-main">맞춤 견적</span><span class="price-sub">문의</span><span class="cta-cell"><a class="cta-sm" href="https://api7.ai/pricing" data-tool="api7" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — API7 클라우드">요금 확인</a></span></td>
+              <td>스탠더드의 모든 기능에 일대일 설계, 구현 지원, 구조 검토, 고객이 운영하는 데이터 플레인의 고가용성 참조 구조, 24시간 프리미엄 지원, 오프라인 결제.</td>
+              <td>맞춤. 고객 운영 데이터 플레인의 99.99% 목표는 검증이 필요하며 API7 클라우드 가동 보장이 아님.</td>
+              <td>맞춤.</td>
+              <td class="trap-cell">가격이 공개되지 않았고 99.99% 수치는 고객 데이터 플레인에 대한 검증 목표일 뿐 제품 보장이 아닙니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">API7</span>
+                <span class="prod-name">엔터프라이즈 판(직접 설치)</span>
+              </th>
+              <td><span class="price-main">맞춤 견적</span><span class="price-sub">게이트웨이 CPU 코어당 연 라이선스</span><span class="cta-cell"><a class="cta-sm" href="https://api7.ai/pricing" data-tool="api7" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — API7">요금 확인</a></span></td>
+              <td>CPU 코어당 라이선스로 직접 설치하는 API7 게이트웨이. 라이선스 하나가 모든 코어와 운영 클러스터를 덮습니다. 99.95% 목표는 API7 클라우드에만 해당하며 이 직접 설치 판에는 적용되지 않습니다.</td>
+              <td>모든 게이트웨이의 CPU 코어 합계로 가격을 정하며 견적 필요.</td>
+              <td>연 라이선스, 견적.</td>
+              <td class="trap-cell">코어당 연 가격은 견적 전용입니다. 바탕이 되는 아파치 APISIX 게이트웨이는 아파치 2.0이라 운영을 직접 감당하면 무료로 설치할 수 있습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">구글 아피지</span>
+                <span class="prod-name">사용량 요금 · 베이스 환경</span>
+              </th>
+              <td><span class="price-main">월 $365</span><span class="price-sub">지역당 + 표준 프록시 백만 호출당 $20</span><span class="cta-cell"><a class="cta-sm" href="https://cloud.google.com/apigee/pricing" data-tool="apigee" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 구글 아피지">요금 확인</a></span></td>
+              <td>프로젝트당 환경 5개, 환경·지역마다 API 프록시 20개, 표준 API 프록시만, API 모니터링과 개발 도구, 초당 요청 최대 50건, 가동 보장 최대 99%.</td>
+              <td>초당 50건, 프록시 20개, 표준 프록시만, 프록시 배포 20개 포함.</td>
+              <td>환경·지역마다 월 단위. 호출은 월 단위. 60일 무료 평가.</td>
+              <td class="trap-cell">베이스는 확장형 프록시를 못 쓰고 초당 50건이 상한입니다. 분석·고급 보안 추가 기능은 베이스에서 못 사고 네트워크 요금은 따로 붙습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">구글 아피지</span>
+                <span class="prod-name">사용량 요금 · 인터미디엇 환경</span>
+              </th>
+              <td><span class="price-main">월 $1,460</span><span class="price-sub">지역당 + 표준 백만 호출당 $20 또는 확장형 $100</span><span class="cta-cell"><a class="cta-sm" href="https://cloud.google.com/apigee/pricing" data-tool="apigee" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 구글 아피지">요금 확인</a></span></td>
+              <td>프로젝트당 환경 5개, 환경·지역마다 프록시·공유 흐름 50개, 표준·확장형 프록시, 공유 흐름, API 제품, 포털, 추가 기능, 초당 요청 최대 100건, 가동 보장 최대 99%.</td>
+              <td>초당 100건, 프록시 50개, 배포 50개 포함.</td>
+              <td>환경·지역마다 월 단위. 추가 기능은 백만 호출당 과금.</td>
+              <td class="trap-cell">인터미디엇은 베이스의 네 배입니다. 분석(백만 호출당 $20)과 고급 API 보안(백만 호출당 $350)은 따로이고 여기서부터만 쓸 수 있습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">구글 아피지</span>
+                <span class="prod-name">사용량 요금 · 컴프리헨시브 환경</span>
+              </th>
+              <td><span class="price-main">월 $3,431</span><span class="price-sub">지역당 + 호출 요금. 3년 기본 $123,516</span><span class="cta-cell"><a class="cta-sm" href="https://cloud.google.com/apigee/pricing" data-tool="apigee" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 구글 아피지">요금 확인</a></span></td>
+              <td>프로젝트당 환경 85개, 환경·지역마다 프록시·공유 흐름 100개, 추가 프록시 배포, 여러 지역, 자동 확장, 한 지역 99.9%·두 지역 99.99% 가동 보장.</td>
+              <td>프록시 100개. 추가 배포는 지역당 시간 $0.04. 자동 확장.</td>
+              <td>환경·지역마다 월 단위.</td>
+              <td class="trap-cell">환경 요금만 지역당 연 $41,172입니다. 추가 프록시 배포는 시간 단위로 받고 컴프리헨시브에서만 살 수 있습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">구글 아피지</span>
+                <span class="prod-name">구독 · 스탠더드 / 엔터프라이즈 / 엔터프라이즈 플러스</span>
+              </th>
+              <td><span class="price-main">맞춤 견적</span><span class="price-sub">영업 문의</span><span class="cta-cell"><a class="cta-sm" href="https://cloud.google.com/apigee/pricing" data-tool="apigee" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 구글 아피지">요금 확인</a></span></td>
+              <td>스탠더드: 표준 12억 5,000만 또는 확장형 2억 5,000만 호출, 환경 3개, 배포 250개, 99%. 엔터프라이즈: 75억 / 15억 호출, 환경 6개, 배포 500개, 99.9%. 엔터프라이즈 플러스: 750억 / 150억 호출, 환경 12개, 배포 1,500개, 99.99%. 하이브리드 권한은 구독에만.</td>
+              <td>등급별 호출 상한은 적힌 대로. 초과 조건 미공개.</td>
+              <td>연 구독, 견적 전용.</td>
+              <td class="trap-cell">구독 세 등급 모두 영업 문의 전용입니다. 하이브리드 권한은 사용량 요금에서는 쓸 수 없습니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">언키 요청 등급은 월 정가이고, 컴퓨터 요금제(월 $5·$25·$50에 같은 금액 사용량 크레딧)는 별도 항목이라 요청 등급 가격에 포함하지 않았습니다. API7 가격은 API7 클라우드 계산기 값입니다. 아피지 가격은 구글 클라우드 아피지 요금 페이지의 사용량 요금이며 구독 요금제는 견적 전용입니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 업체의 요금제·요금·한도에는 무엇이 들어 있나?</h2>
+      <p class="section-lead">대부분의 구매자가 고르게 될 요금제, 수치의 근거가 된 공식 페이지, 결정을 바꾸는 조건을 카드 세 장에 정리했습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-unkey" aria-labelledby="card-card-unkey-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">가장 싼 입구 · 무료 15만 건</span>
+          </div>
+          <h3 id="card-card-unkey-title">언키 — 요청 등급제와 컴퓨터 요금</h3>
+          <p class="card-price">무료 $0 · 프로 요청 등급 월 $25~$1,000 · SAML 추가 월 $199 · 엔터프라이즈 맞춤</p>
+          <dl class="specs">
+            <dt>무료 $0</dt><dd>API 키 1,000개, 월 유효 요청 15만 건, 요청 기록 7일, 감사 기록 30일, API 무제한. 팀 작업 공간 없음.</dd>
+            <dt>프로 요청 등급</dt><dd>25만 건 $25, 50만 건 $50, 100만 건 $75, 200만 건 $100, 1,000만 건 $250, 5,000만 건 $500, 1억 건 $1,000. API 키 100만 개, 기록·감사 기록 90일, 팀 작업 공간.</dd>
+            <dt>SAML 통합 로그인</dt><dd>모든 요금제에 월 $199로 추가. 엔터프라이즈에는 맞춤 할당량, IP 허용 목록, 전용 슬랙이 붙습니다.</dd>
+            <dt>컴퓨터 요금제</dt><dd>스타터 $5, 프로 $25, 비즈니스 $50에 같은 금액의 사용량 크레딧 포함. 크레딧은 매 주기 초기화되고 이월되지 않음. 가상 CPU 초 $0.000006944, 메모리 GB초 $0.000003472, 디스크 GB초 $0.00000006, 외부 전송 GB $0.05, 활성 키 월 $0.002.</dd>
+            <dt>청구 규칙</dt><dd>유료 요금제 체험 없음. 미리 보기 배포는 운영과 같이 청구. 활성 키는 그 달에 한 번 이상 검증된 키. 비즈니스는 인스턴스당 vCPU 16개·메모리 32GiB까지.</dd>
+            <dt>페이지에 없는 것</dt><dd>선택한 등급을 유효 요청이 넘었을 때의 처리와 엔터프라이즈 가격.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 확인한 요청량 모두에서 언키가 가장 싸고 읽기 쉽습니다. 요청 등급을 고르고, 통합 로그인이 필요하면 $199를 더하고, 컴퓨터 요금제는 따로 잡으면 됩니다. 위험은 등급이 뛰는 지점과 적혀 있지 않은 초과 규칙입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">unkey.com/pricing</span>
+                <a class="cta" href="https://www.unkey.com/pricing" data-tool="unkey" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 언키">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-api7" aria-labelledby="card-card-api7-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">호출당 요금 · APISIX 게이트웨이</span>
+          </div>
+          <h3 id="card-card-api7-title">API7 클라우드 — 아파치 APISIX 위 백만 호출당 $2</h3>
+          <p class="card-price">백만 호출당 $2 + 게이트웨이 그룹 월 $250 + 서비스 월 $10 · 프리미엄 맞춤</p>
+          <dl class="specs">
+            <dt>호출 단가</dt><dd>API 호출은 백만 건당 $2이며 0.01달러 단위로 내립니다. 스탠더드는 사용 한도가 없습니다.</dd>
+            <dt>고정 요금</dt><dd>게이트웨이 그룹(클러스터)당 월 $250, 서비스당 월 $10. 싱가포르에서 1,000만 호출에 그룹 1개·서비스 1개면 월 $280.</dd>
+            <dt>지역</dt><dd>싱가포르·프랑크푸르트·버지니아 포함. 그 밖의 지역은 월 $200 추가.</dd>
+            <dt>가동 보장과 지원</dt><dd>스탠더드는 API7이 운영하는 컨트롤 플레인에 월 가용 목표 99.95%를 제공. 프리미엄은 일대일 설계, 고가용성 참조 구조, 24시간 프리미엄 지원을 맞춤 가격으로 더합니다.</dd>
+            <dt>엔터프라이즈 판</dt><dd>직접 설치하는 API7 게이트웨이를 CPU 코어당 연 라이선스로 판매. 라이선스 하나가 모든 코어와 운영 클러스터를 덮고 견적 전용입니다.</dd>
+            <dt>오픈소스</dt><dd>아파치 APISIX는 아파치 2.0 라이선스라 직접 설치가 무료입니다(깃허브 별 17,501개).</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> API7 클라우드는 호출 단가에서 이기고 고정 요금에서 집니다. 월 1억 호출이면 $460이라 언키 $1,000보다 싸지만, 1,000만 호출 아래에서는 월 $260 바닥 요금이 더 큽니다. 지역과 프리미엄 지원 필요 여부를 확인하세요.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">api7.ai/pricing</span>
+                <a class="cta" href="https://api7.ai/pricing" data-tool="api7" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — API7">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">github.com/apache/apisix</span>
+                <a class="cta" href="https://github.com/apache/apisix" data-tool="api7" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — github.com/apache/apisix">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-apigee" aria-labelledby="card-card-apigee-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">기업 게이트웨이 · 환경 월 $365부터</span>
+          </div>
+          <h3 id="card-card-apigee-title">구글 아피지 — 환경 요금과 백만 호출당 프록시 요금</h3>
+          <p class="card-price">베이스 월 $365 · 인터미디엇 $1,460 · 컴프리헨시브 $3,431(지역) + 프록시 백만 호출당 $20~$100</p>
+          <dl class="specs">
+            <dt>표준 프록시 호출</dt><dd>5,000만 건까지 백만 건당 $20, 5,000만~5억 건 $16, 5억 건 초과 $13.</dd>
+            <dt>확장형 프록시 호출</dt><dd>5,000만 건까지 백만 건당 $100, 5,000만~5억 건 $80, 5억 건 초과 $64. 인터미디엇 이상에서만.</dd>
+            <dt>환경</dt><dd>베이스 월 $365(초당 요청 최대 50건, 99%), 인터미디엇 월 $1,460(초당 100건, 99%), 컴프리헨시브 월 $3,431(자동 확장, 한 지역 99.9%·두 지역 99.99%). 지역마다 받습니다.</dd>
+            <dt>배포와 추가 기능</dt><dd>프록시 배포 20·50·100개 포함. 추가는 컴프리헨시브에서만 지역당 시간 $0.04. API 분석 백만 호출당 $20, 고급 API 보안 백만 호출당 $350(인터미디엇·컴프리헨시브만).</dd>
+            <dt>평가와 구독</dt><dd>자체 샌드박스에서 60일 무료 평가(가동 보장 없음). 구독 스탠더드·엔터프라이즈·엔터프라이즈 플러스는 영업 문의 전용이고 하이브리드 권한은 구독에만 있습니다.</dd>
+            <dt>네트워크</dt><dd>IP 주소, 외부 데이터 전송, 전달 규칙 등 네트워크 요금은 구글 클라우드 요율로 따로 붙습니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 지역별 99.99% 가동 보장과 확장형 프록시, 구글 클라우드 연동이 필요하면 아피지가 기업용 선택입니다. 환경 요금이 바닥값이고 추가 기능이 비쌉니다. 분석만 해도 표준 호출 백만 건당 $20 위에 백만 건당 $20이 더 붙습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">cloud.google.com/apigee/pricing</span>
+                <a class="cta" href="https://cloud.google.com/apigee/pricing" data-tool="apigee" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 구글 아피지">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 요금 페이지가 공개하지 않은 항목은?</h2>
+      <p class="section-lead">2027-01-02 공식 페이지에 적혀 있지 않아 추정하지 않고 미공개로 둔 항목입니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>언키 — 유효 요청 초과 단가와 처리</strong> — 프로 등급은 1억 건에서 끝나는데 건당 초과 요금이 없고, 요금제 한도 질문·답변도 컴퓨터 인스턴스 상한만 설명할 뿐 요청 초과를 다루지 않습니다.</li>
+              <li><strong>언키 — 엔터프라이즈 가격</strong> — 맞춤 할당량, IP 허용 목록, 전용 슬랙은 견적 전용이라 시작 가격이 없습니다.</li>
+              <li><strong>API7 클라우드 — 체험 기간</strong> — 페이지에 “지금 체험 시작”이 있지만 체험 일수나 체험 한도는 적혀 있지 않습니다.</li>
+              <li><strong>API7 — 프리미엄과 엔터프라이즈 판 가격</strong> — 프리미엄은 맞춤, 엔터프라이즈 판은 게이트웨이 CPU 코어당 연 라이선스인데 코어당 가격이나 최소 코어 수가 없습니다.</li>
+              <li><strong>API7 — 전체 지역 목록</strong> — 싱가포르·프랑크푸르트·버지니아만 포함 지역으로 적고 나머지는 “기타 지역(월 $200 추가)”으로 묶어 목록이 없습니다.</li>
+              <li><strong>구글 아피지 — 구독 등급 가격과 초과 조건</strong> — 스탠더드·엔터프라이즈·엔터프라이즈 플러스는 영업 문의 전용이라 시작 가격, 연 요금, 초과 단가가 없습니다.</li>
+              <li><strong>구글 아피지 — 네트워크와 데이터 전송</strong> — IP 주소, 외부 데이터 전송, 전달 규칙 같은 네트워크 요금은 구글 클라우드 네트워크 요율로 따로 받으며 아피지 요금 페이지에는 없습니다.</li>
+          </ul>
+          <p>예산이 이 항목에 달려 있다면 계약 전에 업체에 서면으로 물어봐야 합니다. 공개 정가가 아닙니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 이 글에서 확인한 것과 확인하지 않은 것은?</h2>
+      <p class="section-lead">2027-01-02 00:20 KST에 언키·API7·구글 아피지 공식 요금 페이지를 읽었고, 브라우저에서 언키 API 관리 탭과 요청 등급 선택 상자를 열었으며 아파치 APISIX 저장소도 확인했습니다. 계정을 만들거나 트래픽을 보내거나 영업 견적을 요청하지는 않았습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">2027-01-02 00:20 KST에 언키·API7·구글 아피지 공식 요금 페이지를 읽었고, 브라우저에서 언키 API 관리 탭과 요청 등급 선택 상자를 열었으며 아파치 APISIX 저장소도 확인했습니다. 계정을 만들거나 트래픽을 보내거나 영업 견적을 요청하지는 않았습니다.</p>
+        <ul class="tldr-points">
+          <li>가격은 세금 전 미국 달러 정가이며, 이 글의 모든 수치에 “2027-01-02 00:20 KST 확인” 시각이 적용됩니다.</li>
+          <li>월 1,000만 호출, 게이트웨이 그룹 1개·서비스 1개, 포함 지역 기준 3년 총액: 언키 프로 1,000만 건 등급 $250 × 36 = $9,000, API7 클라우드(호출 $20 + 그룹 $250 + 서비스 $10) $280 × 36 = $10,080, 아피지 베이스($365 + 1,000만 × $20/백만) $565 × 36 = $20,340.</li>
+          <li>월 100만 호출 기준 3년 총액: 언키 프로 100만 건 $75 × 36 = $2,700, API7 클라우드 $262 × 36 = $9,432, 아피지 베이스 $385 × 36 = $13,860. 월 1억 호출: 언키 1억 건 등급 $1,000 × 36 = $36,000, API7 클라우드 $460 × 36 = $16,560, 아피지 베이스 $2,165 × 36 = $77,940(초당 50건 상한에 걸리기 전 계산).</li>
+          <li>총액에서 뺀 것: 언키 컴퓨터 사용량(가상 CPU 초·메모리·저장·외부 전송·활성 키로 따로 청구), 언키 SAML 추가 월 $199, 아피지 추가 기능, 추가 배포, 네트워크 요금, 세금.</li>
+          <li>이 글은 지연 시간, 처리량, 게이트웨이 기능을 측정하지 않았습니다. 세 제품은 범위가 다르며(언키는 API 키와 키 검증에 초점) 비교는 공개 정가와 공개 한도에 한정했습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> API 게이트웨이를 고르기 전에 무엇을 확인해야 하나?</h2>
+      <p class="section-lead">개발자와 예산 담당자가 계약 전에 함께 볼 짧은 확인 목록입니다.</p>
+      <ol class="steps">
+          <li>업체마다 청구 단위를 세세요. 언키는 월 유효 요청(등급), API7은 백만 호출에 게이트웨이 그룹·서비스, 아피지는 표준·확장형 프록시 호출에 환경 요금입니다.</li>
+          <li>언키는 지금 사용량보다 한 단계 위 요청 등급을 고르고, 한 달에 그 등급을 넘으면 어떻게 되는지 서면으로 확인하세요. 컴퓨터 요금제 월 $5~$50과 사용량은 따로 계산해야 합니다.</li>
+          <li>API7은 호출 단가를 비교하기 전에 고정 요금 월 $260(게이트웨이 그룹 1개·서비스 1개)을 더하고, 지역이 싱가포르·프랑크푸르트·버지니아 중 하나인지 확인하세요.</li>
+          <li>아피지는 환경부터 정하세요. 베이스는 초당 50건, 표준 프록시만 됩니다. 확장형 프록시나 추가 기능이 필요하면 월 $1,460 인터미디엇입니다.</li>
+          <li>실제로 쓸 추가 기능을 더하세요. 언키 SAML 통합 로그인 월 $199, 아피지 API 분석 백만 호출당 $20, 고급 API 보안 백만 호출당 $350(인터미디엇·컴프리헨시브만).</li>
+          <li>견적 전용 등급은 모두 서면 견적을 요청하세요. 언키 엔터프라이즈, API7 프리미엄과 엔터프라이즈 판, 아피지 스탠더드·엔터프라이즈·엔터프라이즈 플러스 구독입니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 언키·API7·구글 아피지 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>월 100만 API 요청에는 어디가 가장 싼가?</span></h3>
+          <p>언키 프로 100만 건 등급이 월 $75(3년 $2,700)입니다. API7 클라우드는 월 100만 호출에 $262(호출 $2 + 게이트웨이 그룹 $250 + 서비스 $10), 구글 아피지 베이스는 월 $385(환경 $365 + 표준 호출 백만 건당 $20)입니다. 세 곳이 재는 단위가 다르니 내 업무량에 맞는 단위로 비교해야 합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>언키 무료에는 무엇이 들어 있나?</span></h3>
+          <p>언키 무료는 $0이고 API 키 1,000개, 월 유효 요청 15만 건, 요청 기록 7일, 감사 기록 30일, API 무제한이 들어 있습니다. 팀 작업 공간, API 키 100만 개, 90일 기록은 프로부터이고 SAML 통합 로그인은 모든 요금제에 월 $199를 더해야 합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>요청량이 늘면 언키 프로는 얼마인가?</span></h3>
+          <p>프로 요청 등급은 25만 건 $25, 50만 건 $50, 100만 건 $75, 200만 건 $100, 1,000만 건 $250, 5,000만 건 $500, 1억 건 $1,000이며 모두 API 키 100만 개, 90일 기록·감사 기록, 팀 작업 공간이 붙습니다. 언키 컴퓨터는 사용량으로 따로 청구되는 별도 요금제입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>API7 클라우드는 어떻게 과금되나?</span></h3>
+          <p>백만 API 호출당 $2(0.01달러 단위 내림), 게이트웨이 그룹당 월 $250, 서비스당 월 $10입니다. 싱가포르·프랑크푸르트·버지니아는 포함이고 다른 지역은 월 $200이 더해집니다. 싱가포르에서 1,000만 호출에 게이트웨이 그룹 1개·서비스 1개면 월 $280입니다. 프리미엄과 엔터프라이즈 판은 견적 전용입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>구글 아피지는 얼마인가?</span></h3>
+          <p>사용량 요금은 지역마다 베이스 환경 월 $365(초당 요청 50건, 표준 프록시만), 인터미디엇 월 $1,460(초당 100건), 컴프리헨시브 월 $3,431이고, 여기에 표준 프록시 호출이 5,000만 건까지 백만 건당 $20, 5,000만~5억 건 $16, 5억 건 초과 $13(확장형은 $100, $80, $64)이 붙습니다. API 분석은 백만 호출당 $20, 고급 API 보안은 백만 호출당 $350입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>아피지에도 무료 등급이 있나?</span></h3>
+          <p>자체 샌드박스에서 60일 무료 평가가 있고 가동 보장은 없습니다. 그 뒤에는 사용량 요금을 내거나 구독을 맺어야 합니다. 스탠더드·엔터프라이즈·엔터프라이즈 플러스 구독은 영업 문의 전용이며, 구독에만 하이브리드 권한이 붙고 사용량 요금에는 없습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>API7 게이트웨이를 무료로 직접 설치할 수 있나?</span></h3>
+          <p>네. API7 게이트웨이는 아파치 APISIX를 바탕으로 하며 APISIX는 아파치 2.0 라이선스라 직접 설치가 무료입니다(깃허브 별 17,501개). API7은 API7 클라우드와 직접 설치하는 API7 엔터프라이즈 판을 팔며, 엔터프라이즈 판은 게이트웨이 CPU 코어당 연 라이선스로 견적이 필요합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>이 요금 페이지에 공개되지 않은 것은?</span></h3>
+          <p>언키는 요청 초과 단가와 엔터프라이즈 가격을 밝히지 않습니다. API7은 체험 기간, 프리미엄 가격, 엔터프라이즈 판 코어당 가격, 전체 지역 목록이 없습니다. 아피지는 구독 등급 가격, 초과 조건, 네트워크 요율을 적지 않습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-02 00:20 KST에 읽은 공식 페이지와 저장소입니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>언키 — 요금</span></h3>
+          <p>https://www.unkey.com/pricing — API 관리: 무료 $0(API 키 1,000개, 월 유효 요청 15만 건, 기록 7일, 감사 기록 30일, API 무제한), 프로 등급 25만 건 $25·50만 건 $50·100만 건 $75·200만 건 $100·1,000만 건 $250·5,000만 건 $500·1억 건 $1,000(API 키 100만 개, 기록·감사 기록 90일, 팀 작업 공간), 엔터프라이즈 맞춤(맞춤 할당량, IP 허용 목록, 전용 슬랙), SAML 통합 로그인 모든 요금제 월 $199 추가. 컴퓨터: 스타터 $5·프로 $25·비즈니스 $50에 같은 금액 사용량 크레딧, 가상 CPU 초 $0.000006944·메모리 GB초 $0.000003472·디스크 GB초 $0.00000006·외부 전송 GB $0.05·활성 키 월 $0.002, 크레딧 이월 없음, 유료 요금제 체험 없음.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>API7 — 요금</span></h3>
+          <p>https://api7.ai/pricing — API7 클라우드 스탠더드 사용량 요금: API 호출 백만 건당 $2(0.01달러 단위 내림), 게이트웨이 그룹 월 $250, 서비스 월 $10, 싱가포르·프랑크푸르트·버지니아 포함, 다른 지역 월 $200 추가, 컨트롤 플레인 가용 목표 99.95%. 프리미엄 맞춤. API7 엔터프라이즈 판은 게이트웨이 CPU 코어당 연 라이선스, 견적 전용.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>아파치 APISIX — 깃허브 저장소</span></h3>
+          <p>https://github.com/apache/apisix — 아파치 2.0 라이선스 오픈소스 API 게이트웨이, 별 17,501개, 저장소 활동 중(2026-12-31 반영).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>구글 클라우드 아피지 — 요금</span></h3>
+          <p>https://cloud.google.com/apigee/pricing — 표준 프록시 호출 백만 건당 $20(5,000만 건까지)·$16(5,000만~5억 건)·$13(5억 건 초과), 확장형 프록시 $100·$80·$64. 베이스 환경 지역당 월 $365(초당 요청 최대 50건, 가동 보장 최대 99%), 인터미디엇 월 $1,460(초당 100건), 컴프리헨시브 월 $3,431(자동 확장, 한 지역 99.9%·두 지역 99.99%). 배포 20·50·100개 포함, 추가는 컴프리헨시브에서 지역당 시간 $0.04. API 분석 백만 호출당 $20, 고급 API 보안 백만 호출당 $350. 네트워크 별도. 60일 무료 평가. 구독 등급 영업 문의.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격은 2027-01-02 00:20 KST에 확인한 세금 전 미국 달러 정가이며 바뀔 수 있습니다. 제휴·협찬 링크가 없습니다: 이 페이지의 모든 링크는 업체 공식 사이트나 저장소로 바로 연결되며 수수료를 받지 않습니다. 언키 요청 등급과 컴퓨터 요금제는 별도 상품이라 둘 다 적었습니다. API7 클라우드 가격은 공개 요금 계산기 값이고 엔터프라이즈 판 코어당 라이선스와 프리미엄은 견적 전용입니다. 아피지 가격은 구글 클라우드 요금 페이지의 사용량 요금이며 구독 등급은 견적 전용입니다. 3년 총액은 정가를 곱한 값이고 따로 적지 않은 추가 요금과 세금은 뺐습니다. 이 글은 가격 비교이며 법률·기술 자문이 아닙니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

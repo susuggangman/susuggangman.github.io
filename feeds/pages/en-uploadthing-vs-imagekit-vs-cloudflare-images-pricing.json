@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0",
+  "kind": "page",
+  "site_name": "A2A Labs 비교 가이드",
+  "site_url": "https://a2alabs.dev/",
+  "id": "en-uploadthing-vs-imagekit-vs-cloudflare-images-pricing",
+  "locale": "en",
+  "currency": "USD",
+  "category": "AI & SaaS Tools",
+  "title": "UploadThing vs ImageKit vs Cloudflare Images 2027: Free Storage, Bandwidth Caps and What a Traffic Spike Costs",
+  "url": "https://a2alabs.dev/en/uploadthing-vs-imagekit-vs-cloudflare-images-pricing.html",
+  "summary": "UploadThing, ImageKit and Cloudflare Images all put files on a fast delivery network, but they meter different things. UploadThing bills storage only and calls uploads and downloads unlimited on every plan. ImageKit bills bandwidth, storage, video processing units and AI extension units, with hard monthly caps on the free plan. Cloudflare Images bills unique transformations, images stored and images delivered, and does not look at gigabytes of delivery at all. This guide reads the official pricing pages and billing documentation of the three services on 2027-01-02, prices the same image workload and the same 2TB spike on each, and lists the numbers the pages do not print.",
+  "updated_at": "2027-01-02T02:30:00+09:00",
+  "page_url": "https://a2alabs.dev/feeds/pages/en-uploadthing-vs-imagekit-vs-cloudflare-images-pricing.json",
+  "index_url": "https://a2alabs.dev/feeds/index.json",
+  "source_feed": "https://a2alabs.dev/feeds/catalog.json",
+  "description": "A2A Labs 비교 가이드 — 'UploadThing vs ImageKit vs Cloudflare Images 2027: Free Storage, Bandwidth Caps and What a Traffic Spike Costs' 가이드 1개만 담은 페이지별 JSON입니다. 전체 피드(feeds/catalog.json) items[] 의 해당 가이드 항목과 같은 스키마를 guide 에 담았습니다.",
+  "guide": {
+    "id": "en-uploadthing-vs-imagekit-vs-cloudflare-images-pricing",
+    "locale": "en",
+    "currency": "USD",
+    "category": "AI & SaaS Tools",
+    "title": "UploadThing vs ImageKit vs Cloudflare Images 2027: Free Storage, Bandwidth Caps and What a Traffic Spike Costs",
+    "url": "https://a2alabs.dev/en/uploadthing-vs-imagekit-vs-cloudflare-images-pricing.html",
+    "summary": "UploadThing, ImageKit and Cloudflare Images all put files on a fast delivery network, but they meter different things. UploadThing bills storage only and calls uploads and downloads unlimited on every plan. ImageKit bills bandwidth, storage, video processing units and AI extension units, with hard monthly caps on the free plan. Cloudflare Images bills unique transformations, images stored and images delivered, and does not look at gigabytes of delivery at all. This guide reads the official pricing pages and billing documentation of the three services on 2027-01-02, prices the same image workload and the same 2TB spike on each, and lists the numbers the pages do not print.",
+    "updated_at": "2027-01-02T02:30:00+09:00",
+    "disclosure": "No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.",
+    "product_count": 3,
+    "products": [
+      {
+        "name": "UploadThing — pay for storage only, and never for traffic",
+        "anchor": "card-uploadthing",
+        "badge": "2GB free · storage-only meter · unlimited uploads and downloads",
+        "price": "2GB App $0 · 100GB App $10/mo · usage-based $25/mo (250GB) + $0.08/GB",
+        "highlights": [
+          "Free plan: 2GB of storage shared between all apps, unlimited uploads and downloads, 7-day audit log retention, upload components and server callbacks, $0 a month.",
+          "Paid plans: 100GB App at $10 a month with 30-day audit logs, regions and private files; usage-based at $25 a month with 250GB included and $0.08 per GB over 250GB.",
+          "What is not billed: The vendor states it does not charge for seats, requests or bandwidth: only storage is metered. Downloads stay unlimited on every plan.",
+          "What it does not do: There is no image resizing, format conversion or transformation pipeline on the pricing page; it is an upload and file-serving layer.",
+          "Not printed: What happens when the free 2GB is full, the overage rate above 100GB on the 100GB plan, per-file size limits, file-count limits and whether a card is required for the free plan."
+        ],
+        "verdict": "UploadThing is the cheapest and simplest option if you only need to get files in and serve them back: $10 covers 100GB and traffic is not metered at all. It is not a replacement for an image CDN — there is no resizing — and the pages leave the 2GB edge case unstated, so ask before a launch.",
+        "url": "https://uploadthing.com/pricing",
+        "offers": [
+          {
+            "provider": "uploadthing.com/pricing",
+            "url": "https://uploadthing.com/pricing",
+            "price": 0.0,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "docs.uploadthing.com/blog/usage-based",
+            "url": "https://docs.uploadthing.com/blog/usage-based",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "ImageKit — transformations, media library and delivery, with bandwidth as the bill",
+        "anchor": "card-imagekit",
+        "badge": "20GB free bandwidth · hard stop at the limit · $0.45–$0.50 per extra GB",
+        "price": "Forever Free $0 · Lite $9/mo · Pro $89/mo · Enterprise custom",
+        "highlights": [
+          "Free plan: 20GB bandwidth a month, 3GB storage fixed, 500 video units, 650 extension units, 2 users, 500 purge requests, 0 custom domains, 25MB image uploads.",
+          "What counts as bandwidth: The optimized file delivered, not the original: a 500KB photo optimized to 30KB fetched 2 million times is 60GB. Browser-cached requests are not counted; ImageKit CDN cache responses are.",
+          "Lite $9: 40GB bandwidth then $0.50 per GB; 10GB storage then $0.10 per GB; but only 500 video units and 650 extension units (fixed), 3 users, no custom domain.",
+          "Pro $89: 225GB bandwidth then $0.45 per GB; 225GB storage then $0.09 per GB; 5,000 video units ($9 per 10,000 over); 4,000 extension units ($9 per 5,000 over, cap 8,000); 5 users ($9 each); 1 custom domain ($9 each).",
+          "When you hit the limit: Free monthly limits stop the feature mid-month until the 1st (delivery stops at 20GB); storage never resets and blocks new uploads when full. Paid plans allow overage on bandwidth and storage only.",
+          "Not printed: Region-specific pricing beyond the page, enterprise custom terms, and the exact behaviour of AI operations beyond the free monthly limits."
+        ],
+        "verdict": "ImageKit is the easiest way to get resizing and a media library for $9 a month, and the store scenario fits Lite comfortably. The danger is the free plan’s hard stop: hit 20GB on the 12th and images are gone until the next month, and a 2TB spike costs about $888 on Pro.",
+        "url": "https://imagekit.io/plans/",
+        "offers": [
+          {
+            "provider": "imagekit.io/plans",
+            "url": "https://imagekit.io/plans/",
+            "price": 0.0,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "imagekit.io/docs/how-pricing-works",
+            "url": "https://imagekit.io/docs/how-pricing-works",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "Cloudflare Images — pay per unique transformation, stored image and delivered image",
+        "anchor": "card-cloudflare",
+        "badge": "5,000 free transformations · per-image billing · no free storage",
+        "price": "Free $0 (transform only) · Paid: $0.50/1,000 transformations + $5/100,000 stored + $1/100,000 delivered",
+        "highlights": [
+          "Free plan: 5,000 unique transformations a month on images stored outside Cloudflare; past that, cached transformations keep serving, new ones return error 9422, and there is no charge.",
+          "Images stored: $5 per 100,000 images a month, only on the Paid plan; only uploaded images count and predefined variants do not add to storage.",
+          "Images delivered: $1 per 100,000 images a month; counted only for HTTP 200 responses larger than 1,024 bytes.",
+          "Transformations: First 5,000 unique transformations included on Paid, then $0.50 per 1,000. A unique transformation is one source image plus one parameter set; format and quality are excluded; repeated requests in the same month count once.",
+          "External storage: Images kept in R2 or another origin are billed only for transformations, but R2 storage is separate: $0.0185 per GB-month for new pay-as-you-go subscriptions from 2027-01-01 ($0.015 for existing until 2027-03-15).",
+          "Not printed: Enterprise or volume pricing and the maximum image size are not on the pricing page; the Free plan has no storage in Images at all."
+        ],
+        "verdict": "Cloudflare Images is the cheapest for big files and viral pages because it never looks at gigabytes: $24.50 a month covers the 20,000-image store and a 2TB month costs about $373. It punishes sites that generate many different sizes — each new width is another unique transformation every month.",
+        "url": "https://developers.cloudflare.com/images/pricing/",
+        "offers": [
+          {
+            "provider": "developers.cloudflare.com/images/pricing",
+            "url": "https://developers.cloudflare.com/images/pricing/",
+            "price": 0.0,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "developers.cloudflare.com/r2/pricing",
+            "url": "https://developers.cloudflare.com/r2/pricing/",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      }
+    ],
+    "price_basis": {
+      "type": "listed_price",
+      "currency": "USD",
+      "conditions": "File and image upload, transformation and delivery · free limits, bandwidth, overage · USD list price before tax",
+      "checked_at": "2027-01-02T02:30:00+09:00",
+      "checked_at_kst": "2027-01-02 02:30 KST",
+      "checked_at_utc": "2027-01-01T17:30Z",
+      "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+      "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+      "basis_line": "Checked 2027-01-02 02:30 KST · USD · Image upload and CDN pricing · official pages · Prices may change"
+    },
+    "sources": [
+      {
+        "provider": "UploadThing — Pricing",
+        "url": "https://uploadthing.com/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "UploadThing — Usage-based pricing announcement",
+        "url": "https://docs.uploadthing.com/blog/usage-based",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "ImageKit — Plans and pricing",
+        "url": "https://imagekit.io/plans/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "ImageKit — How pricing works and answers",
+        "url": "https://imagekit.io/docs/how-pricing-works",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Cloudflare Images — Pricing",
+        "url": "https://developers.cloudflare.com/images/pricing/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Cloudflare R2 — Pricing reference",
+        "url": "https://developers.cloudflare.com/r2/pricing/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      }
+    ],
+    "last_checked_at": "2027-01-02T02:30:00+09:00",
+    "price_checked_at": "2027-01-02T02:30:00+09:00",
+    "link_status": "ok",
+    "freshness_tier": "A",
+    "next_review_at": "2027-01-16",
+    "freshness_status": "fresh",
+    "effective_review_at": "2027-01-16",
+    "review_reason": "scheduled_refresh",
+    "promo_expires_at": null,
+    "promo_note": null,
+    "season_ends_at": null,
+    "season_status": null,
+    "season_note": null,
+    "link_status_checked_at": "2027-01-02T07:25:13+09:00",
+    "link_status_counts": {
+      "ok": 1,
+      "redirect": 0,
+      "blocked": 0,
+      "broken": 0,
+      "unchecked": 5
+    }
+  }
+}

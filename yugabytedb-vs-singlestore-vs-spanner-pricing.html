@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>유가바이트DB 에이온 vs 싱글스토어 vs 구글 클라우드 스패너 2027: 가상 코어 단가·지역 간 전송료·다중 지역 함정</title>
+  <meta name="description" content="2027-01-02 확인한 유가바이트DB 에이온(YugabyteDB Aeon)·싱글스토어(SingleStore)·구글 클라우드 스패너(Google Cloud Spanner) 요금: 유가바이트DB 에이온은 스탠다드 가상 코어당 월 $125(프로페셔널 $167)에 저장 GB당 월 $0.10, 싱글스토어 스탠다드는 가상 코어 2개에 시간당 $0.99부터 저장 GB당 월 $0.023, 스패너는 지역 스탠다드 노드 시간당 $0.90이며 이중 지역·다중 지역은 엔터프라이즈 플러스 노드 시간당 $4.617·$3.705에 복제 GB당 $0.04~$0.11이 붙습니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/yugabytedb-vs-singlestore-vs-spanner-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/yugabytedb-vs-singlestore-vs-spanner-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/yugabytedb-vs-singlestore-vs-spanner-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/yugabytedb-vs-singlestore-vs-spanner-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/yugabytedb-vs-singlestore-vs-spanner-pricing.html">
+  <meta property="og:title" content="유가바이트DB 에이온 vs 싱글스토어 vs 구글 클라우드 스패너 2027: 가상 코어 단가·지역 간 전송료·다중 지역 함정">
+  <meta property="og:description" content="가상 코어 4개급 컴퓨트·저장 100GiB·다중 지역 복제 기준으로 분산 SQL 데이터베이스 요금 비교: 공개 단가, 전송료, 3년 총액.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/yugabytedb-vs-singlestore-vs-spanner-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="유가바이트DB 에이온·싱글스토어·구글 클라우드 스패너 요금 비교 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="유가바이트DB 에이온 vs 싱글스토어 vs 구글 클라우드 스패너 2027: 가상 코어 단가·지역 간 전송료·다중 지역 함정">
+  <meta name="twitter:description" content="가상 코어 4개급 컴퓨트·저장 100GiB·다중 지역 복제 기준으로 분산 SQL 데이터베이스 요금 비교: 공개 단가, 전송료, 3년 총액.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/yugabytedb-vs-singlestore-vs-spanner-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "유가바이트DB 에이온 vs 싱글스토어 vs 구글 클라우드 스패너 2027: 가상 코어 단가·지역 간 전송료·다중 지역 함정",
+  "url": "https://a2alabs.dev/yugabytedb-vs-singlestore-vs-spanner-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2027-01-02 확인한 유가바이트DB 에이온(YugabyteDB Aeon)·싱글스토어(SingleStore)·구글 클라우드 스패너(Google Cloud Spanner) 요금: 유가바이트DB 에이온은 스탠다드 가상 코어당 월 $125(프로페셔널 $167)에 저장 GB당 월 $0.10, 싱글스토어 스탠다드는 가상 코어 2개에 시간당 $0.99부터 저장 GB당 월 $0.023, 스패너는 지역 스탠다드 노드 시간당 $0.90이며 이중 지역·다중 지역은 엔터프라이즈 플러스 노드 시간당 $4.617·$3.705에 복제 GB당 $0.04~$0.11이 붙습니다.",
+  "numberOfItems": 13,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "유가바이트DB 에이온 스탠다드 — 가상 코어당 월 $125 문서 요율 시간당 $0.17 ≈ 월 $124.10 · 상황 A 월 $522.50",
+      "description": "분산 포스트그레스·카산드라 인터페이스, 단일 지역 영역 장애 대비, 변경 데이터 캡처, 가상 사설 연결·프라이빗 링크, 암호화, 백업, 연중무휴 지원, 아마존·애저·구글 클라우드.",
+      "url": "https://www.yugabyte.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "유가바이트DB 에이온 프로페셔널 — 가상 코어당 월 $167 다중 지역: 가상 코어 4개 기준 월 $682.50~$688.50",
+      "description": "스탠다드 기능에 다중 지역 확장 클러스터, 읽기 복제본, 행 단위 지역 분할, 성능 분석 도구, 감사 기록 내보내기, 웹훅·외부 알림을 더함.",
+      "url": "https://www.yugabyte.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "유가바이트DB 에이온 저장·전송·추가 항목 — 저장 $0.10 · 백업 $0.025 · 전송 $0.01~$0.10 지역 간 아시아태평양 GB당 $0.08, 기타 $0.02, 인터넷 $0.10",
+      "description": "저장, 클라우드 백업, 같은 지역·지역 간·인터넷 전송, 아마존 프로비저닝 입출력 IOPS당 월 $0.0066.",
+      "url": "https://www.yugabyte.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "유가바이트DB 에이온 무료 선택지 — 샌드박스 $0 단일 노드, 가상 코어 최대 2개, 메모리 4GB, 저장 10GB",
+      "description": "계정당 무료 샌드박스 클러스터 1개, 동시 연결 15개, 자동 업그레이드, 무료 서버리스 포스트그레스 클러스터(가상 코어 1개, 메모리 8GiB), 큰 클러스터용 무료 체험 크레딧.",
+      "url": "https://docs.yugabyte.com/stable/faq/yugabytedb-managed-faq/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "싱글스토어 공유(무료) — 무료 클러스터 공유 클러스터 1개 무료",
+      "description": "평가·개발·비운영 테스트용 공유 클러스터: 모든 SQL·프로그래밍 기능, 모니터링, 자체 지원.",
+      "url": "https://www.singlestore.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "싱글스토어 스탠다드(S-0, 가상 코어 4개) — 0.5크레딧당 시간 $0.99 S-0 가상 코어 4개·32GB = 시간당 $1.98 · 월 $722.70 · 저장 포함 $727.30",
+      "description": "S-0 배포: 가상 코어 4개, 메모리 32GB, 마이SQL 호환 SQL, 읽기 복제본, 데이터베이스 분기, 30일 모니터링, 99.9%(1개 영역)·99.99%(2개 영역) 가동률, 표준 지원, 무료 크레딧 $500.",
+      "url": "https://www.singlestore.com/cloud-pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "싱글스토어 엔터프라이즈(S-0, 가상 코어 4개) — 시간당 $1.49부터 크레딧 1.5배: S-0 시간당 $1.485 = 월 $1,084.05(단일 영역) 또는 $1,409.27(다중 영역)",
+      "description": "스탠다드 기능에 온라인 시점 복구, 스마트 재해 복구, 감사 기록, 고객 관리 암호화 키, 99.9%·99.99% 가동률, 30일 체험.",
+      "url": "https://www.singlestore.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "싱글스토어 저장·데이터 전송 — GB당 월 $0.023~$0.040 지역 등급별, 스마트 재해 복구 전송 TB당 $20~$150",
+      "description": "저장은 압축 후 월 평균 GB로 과금, 백업·시점 복구는 표준 저장 요율, 플로우 처리 GB당 $0.02, 스마트 재해 복구 전송 TB 단위.",
+      "url": "https://www.singlestore.com/cloud-pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "구글 클라우드 스패너 스탠다드(지역) — 노드 시간당 $0.90 1년 약정 $0.72, 3년 $0.54 · 월 $657 + 저장 $30 = $709",
+      "description": "지역 구성, 노드 1개 = 처리 단위 1,000개·복제본 3개, 99.99% 가동률 보장, 최소 100 처리 단위까지 세분화, 그래프 기능, 90일 무료 체험 인스턴스 최대 10GiB.",
+      "url": "https://cloud.google.com/spanner/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "구글 클라우드 스패너 엔터프라이즈·엔터프라이즈 플러스(지역) — 노드 시간당 $1.23 / $1.71 1년 약정 $0.984 / $1.368 · 3년 $0.738 / $1.026",
+      "description": "엔터프라이즈는 읽기 복제본(복제본 시간당 $0.41) 선택 가능, 엔터프라이즈 플러스는 이중 지역·다중 지역, 지역 분할, 99.999% 가동률 보장을 더함.",
+      "url": "https://cloud.google.com/spanner/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "구글 클라우드 스패너 이중 지역·다중 지역(엔터프라이즈 플러스) — 노드 시간당 $4.617 / $3.705 이중 지역 복제본 6개, 다중 지역 5개 이상 · 월 $3,370.41 또는 $2,704.65",
+      "description": "팍소스 복제 기반 전 세계 일관성, 이중 지역 6개 복제본, 다중 지역 5개 이상 복제본, 북미·유럽·아시아 구성 선택.",
+      "url": "https://cloud.google.com/spanner/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "구글 클라우드 스패너 복제·저장·백업·네트워크 — 복제 GiB당 $0.04~$0.17 지역 SSD 저장 월 GiB당 $0.30 · 지역 백업 $0.10 · 네트워크 GiB당 $0.01~$0.12",
+      "description": "다른 지역 복제본에 쓰기 GiB마다 복제 요금, 데이터베이스 저장은 GiB월, 백업은 최소 24시간, 같은 대륙 지역 간 네트워크 GiB당 $0.01.",
+      "url": "https://cloud.google.com/spanner/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "구글 클라우드 스패너 데이터 부스트·무료 체험 — 처리 단위 1,000시간당 $1.17 90일 무료 체험 인스턴스, 최대 10GiB, 스탠다드 기능",
+      "description": "데이터 부스트: 별도 쿼리용 서버리스 처리 단위(SPU), 초 단위 과금에 1분 최소, 무료 체험 인스턴스와 신규 고객 $300 크레딧.",
+      "url": "https://cloud.google.com/spanner/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/yugabytedb-vs-singlestore-vs-spanner-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "유가바이트DB 에이온 요금은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "스탠다드 가상 코어당 월 $125부터, 프로페셔널 가상 코어당 월 $167부터이고 저장 GB당 월 $0.10, 백업 GB당 월 $0.025, 전송 GB당 $0.01~$0.10이 더해집니다. 문서의 스탠다드 요율표는 시간당 $0.17로 월 730시간 기준 약 $124.10이며, 엔터프라이즈는 견적입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "싱글스토어 요금은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "무료 공유 클러스터(비운영)가 있고 스탠다드 배포는 가상 코어 2개에 시간당 $0.99부터(연산 크레딧당 $3.96)입니다. 가상 코어 4개 S-0 배포는 시간당 $1.98, 월 $722.70에 저장 GB당 월 $0.023~$0.040이 더해집니다. 엔터프라이즈는 크레딧을 1.5배 써 시간당 $1.49부터입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "구글 클라우드 스패너 요금은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지역 스탠다드 노드는 시간당 $0.90(월 730시간에 $657), 엔터프라이즈 $1.23, 엔터프라이즈 플러스 $1.71이며 지역 SSD 저장은 GiB당 월 $0.30, 백업은 GiB당 월 $0.10입니다. 이중 지역·다중 지역은 엔터프라이즈 플러스가 필요해 기본 구성 기준 노드 시간당 $4.617·$3.705입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "단일 지역 데이터베이스는 어디가 가장 싼가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가상 코어 4개급 연산에 저장·백업·전송 100GiB씩이면 유가바이트DB 에이온 스탠다드 월 $522.50, 스패너 스탠다드 노드 1개 월 $709, 싱글스토어 스탠다드 S-0 월 $727.30(인터넷 전송 미포함)입니다. 3년 총액은 $18,810, $25,524, $26,182.80입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지역이 여러 곳이면 가격은 어떻게 되나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "유가바이트DB 에이온 프로페셔널은 가상 코어 4개 기준 추가 항목 전 월 $682.50~$688.50, 싱글스토어 엔터프라이즈 다중 가용 영역은 1등급 지역 월 $1,409.27(4등급 지역은 최대 $1,937.74), 스패너 엔터프라이즈 플러스는 다중 지역 월 $2,798.65 또는 이중 지역 월 $3,466.41에 쓰기 GiB당 복제 요금이 더해집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스패너 스탠다드로 다중 지역을 쓸 수 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 스탠다드와 엔터프라이즈는 지역 전용이고 이중 지역·다중 지역은 엔터프라이즈 플러스가 필요합니다. 표시된 구성 기준 노드 시간당 이중 지역 $4.617, 다중 지역 $3.705입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "싱글스토어 클러스터를 일시 중지하면 요금은?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "연산은 초 단위로 측정되어 일시 중지하면 멈추지만 저장 요금은 계속 나갑니다. 백업과 시점 복구는 해당 지역 등급의 표준 저장 요율로 과금됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "싱글스토어에 숨은 배수는 무엇인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "엔터프라이즈 크레딧 1.5배, 다중 가용 영역 1.3배, 캐시 확장 1.3·1.7배, 연산 확장 2·4배, 지역 등급 1.0·1.125·1.25·1.375배가 모두 크레딧 가격 $3.96에 곱해집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료 등급이 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "유가바이트DB 에이온은 무료 샌드박스 1개(단일 노드, 가상 코어 최대 2개, 메모리 4GB, 저장 10GB, 백업·장애 대비 없음)와 무료 서버리스 포스트그레스 클러스터가 있고, 싱글스토어는 가동률 보장 없는 무료 공유 클러스터 1개, 스패너는 스탠다드 기능으로 10GiB까지 쓰는 90일 무료 체험 인스턴스가 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "코크로치DB 클라우드는 왜 바꿨나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "라이브 A2A Labs 가이드 ‘터소 vs 플래닛스케일 vs 코크로치DB 클라우드’가 이미 코크로치DB 클라우드를 다루고 있어, 다중 지역 구성 가격까지 전체 요율표를 공개하는 구글 클라우드 스패너로 바꿨습니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "유가바이트DB 에이온 vs 싱글스토어 vs 스패너 요금 비교",
+      "item": "https://a2alabs.dev/yugabytedb-vs-singlestore-vs-spanner-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "유가바이트DB 에이온 vs 싱글스토어 vs 구글 클라우드 스패너 2027: 가상 코어 단가·지역 간 전송료·다중 지역 함정",
+  "description": "2027-01-02 확인한 유가바이트DB 에이온(YugabyteDB Aeon)·싱글스토어(SingleStore)·구글 클라우드 스패너(Google Cloud Spanner) 요금: 유가바이트DB 에이온은 스탠다드 가상 코어당 월 $125(프로페셔널 $167)에 저장 GB당 월 $0.10, 싱글스토어 스탠다드는 가상 코어 2개에 시간당 $0.99부터 저장 GB당 월 $0.023, 스패너는 지역 스탠다드 노드 시간당 $0.90이며 이중 지역·다중 지역은 엔터프라이즈 플러스 노드 시간당 $4.617·$3.705에 복제 GB당 $0.04~$0.11이 붙습니다.",
+  "url": "https://a2alabs.dev/yugabytedb-vs-singlestore-vs-spanner-pricing.html",
+  "image": "https://a2alabs.dev/en/og/yugabytedb-vs-singlestore-vs-spanner-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">유가바이트DB 에이온 vs 싱글스토어 vs 스패너 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2027-01-02 03:15 KST 확인 · 미국 달러</li>
+      <li>분산 SQL 데이터베이스 · 가상 코어·노드 시간·저장·지역 간 전송</li>
+      <li>유가바이트DB 에이온 · 싱글스토어 헬리오스 · 구글 클라우드 스패너</li>
+    </ul>
+    <h1>
+      유가바이트DB 에이온 vs 싱글스토어 vs 구글 클라우드 스패너 2027: 가상 코어 단가·지역 간 전송료·다중 지역 함정
+      <span class="h1-sub">단일 지역에서는 어디가 가장 싸고, 지역을 하나 더 붙이면 청구서는 어떻게 뛰는가?</span>
+    </h1>
+    <div class="lede">
+      <p>유가바이트DB 에이온(YugabyteDB Aeon), 싱글스토어 헬리오스(SingleStore Helios), 구글 클라우드 스패너(Google Cloud Spanner)는 모두 여러 가용 영역이나 지역에 걸쳐 분산 SQL 데이터베이스를 운영하지만, 용량을 파는 단위가 다릅니다. 유가바이트DB 에이온은 스탠다드 가상 코어당 월 $125, 프로페셔널 가상 코어당 월 $167이고 저장은 GB당 월 $0.10, 지역 간 전송은 GB당 $0.02~$0.08입니다. 싱글스토어 헬리오스는 연산 크레딧을 시간당 $3.96에 팝니다. 가장 작은 스탠다드 배포(가상 코어 2개)가 시간당 $0.99, 가상 코어 4개 배포가 시간당 $1.98이고, 엔터프라이즈는 크레딧을 스탠다드의 1.5배 소비합니다. 구글 클라우드 스패너는 노드 단위로 팝니다. 지역 스탠다드 노드는 시간당 $0.90이지만 이중 지역·다중 지역 구성은 엔터프라이즈 플러스가 필요해 노드 시간당 $4.617·$3.705이고, 쓰기 GB마다 다른 지역 복제 비용이 따로 붙습니다.</p>
+      <p>이 글은 단일 지역 작업량(가상 코어 4개급 연산, 저장 100GiB, 백업 100GiB, 인터넷 전송 100GiB)과 다중 지역 작업량을 각 공개 요율에 적용해 비교하고, 지역 배수·최소 과금·추가 항목까지 정리합니다. 브리프에 있던 코크로치DB 클라우드는 라이브 A2A Labs 가이드 ‘터소 vs 플래닛스케일 vs 코크로치DB 클라우드’가 이미 다루고 있어 구글 클라우드 스패너로 바꿨으며, 모든 링크는 업체 공식 페이지로 바로 연결되고 제휴 링크는 쓰지 않았습니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-02T03:15+09:00">2027-01-02 03:15 KST</time> (18:15 UTC)</li>
+      <li><strong>기준</strong>공식 요금 페이지, 요율표, 청구 문서, 클라우드 가격 문서</li>
+      <li><strong>통화</strong>미국 달러, 세금 전</li>
+      <li><strong>플랜</strong>유가바이트DB 에이온 스탠다드 가상 코어당 월 $125, 프로페셔널 $167, 엔터프라이즈 견적 · 싱글스토어 공유 무료, 스탠다드 시간당 $0.99부터, 엔터프라이즈 $1.49부터 · 스패너 스탠다드·엔터프라이즈·엔터프라이즈 플러스 노드 시간당 요금에 저장·복제 별도</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-02 03:15 KST · USD · 분산 SQL 데이터베이스 클라우드 요금 · official pages · Prices may change</p>
+        <p>모든 수치는 2027-01-02 03:15 KST에 유가바이트 공식 요금 페이지와 문서의 클라우드 청구 안내, 싱글스토어 공식 요금 페이지와 헬리오스 가격 페이지, 구글 클라우드 스패너 공식 요금 페이지에서 직접 읽었습니다. 업체가 요율을 공개하지 않은 곳은 다른 업체 가격으로 추정하지 않고 미공개로 적었습니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 단일 지역과 다중 지역 데이터베이스에서 유가바이트DB 에이온·싱글스토어·스패너 요금은 각각 얼마일까?</h2>
+      <p class="section-lead">가격은 2027-01-02 03:15 KST에 확인한 공식 정가입니다. 상황 A는 미국 단일 지역에서 가상 코어 4개급 연산, 저장 100GiB, 백업 100GiB, 월 인터넷 전송 100GiB입니다. 상황 B는 지역 간 전송 100GiB가 있는 다중 지역 배포입니다. 싱글스토어는 공개된 배포 크기로, 스패너는 노드 단위로 계산했으며 스패너 노드 1개(처리 단위 1,000개)는 가상 코어와 같은 단위가 아닙니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · 유가바이트DB 에이온 vs 싱글스토어 vs 스패너 · 확인 2027-01-02 03:15 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">한눈에 보기: 단일 지역 가상 코어 4개급 데이터베이스 기준 유가바이트DB 에이온·싱글스토어·스패너(미국 달러, 세금 전)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">단일 지역 운영 데이터베이스, 가상 코어 4개급 연산·저장 100GiB·백업·전송</th>
+                <td><strong>유가바이트DB 에이온 스탠다드</strong></td>
+                <td><span class="price-main">월 $522.50</span><br><span class="price-sub">4 × $125 + 저장 $10 + 백업 $2.50 + 전송 $10 · 3년 $18,810</span></td>
+                <td>분산 포스트그레스와 카산드라 인터페이스, 3개 영역 장애 대비, 가상 사설 연결·프라이빗 링크, 백업, 연중무휴 지원, 아마존·애저·구글 클라우드.</td>
+                <td class="qa-trap">요금 페이지는 가상 코어당 월 $125부터라고 하고 문서 요율표는 시간당 $0.17(월 730시간 기준 약 $124.10)이라 차이가 있습니다. 장애 대비를 하려면 최소 3개 노드(복제 3)가 필요해 실제 가상 코어 수는 더 늘어납니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">작은 싱글스토어 배포의 최저 시작 가격</th>
+                <td><strong>싱글스토어 스탠다드 S-0</strong></td>
+                <td><span class="price-main">월 $727.30</span><br><span class="price-sub">시간당 $0.99 × 730 = $722.70 + 저장 $2.30 + 백업 $2.30</span></td>
+                <td>가상 코어 4개, 메모리 32GB, 마이SQL 호환 분산 SQL, 읽기 복제본, 데이터베이스 분기, 99.9% 또는 99.99% 가동률, 30일 모니터링, 표준 지원, 무료 크레딧 $500.</td>
+                <td class="qa-trap">가동 시간 기준이라 일시 중지하면 연산 요금은 멈추지만 저장 요금은 계속 나옵니다. 다중 가용 영역 1.3배, 엔터프라이즈 1.5배, 지역 등급 최대 1.375배가 곱해지면 이 배포가 약 $939.51 이상이 됩니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">분산 SQL 추가 요금 없이 관리형 포스트그레스 호환 데이터베이스를 쓰려는 경우</th>
+                <td><strong>구글 클라우드 스패너 스탠다드</strong></td>
+                <td><span class="price-main">월 $709</span><br><span class="price-sub">노드 1개 시간당 $0.90 = $657 + 저장 $30 + 백업 $10 + 전송 $12 · 3년 $25,524</span></td>
+                <td>지역 스탠다드 에디션, 노드 1개(처리 단위 1,000개, 복제본 3개), 99.99% 가동률 보장, 최소 100 처리 단위까지 세분화, 90일 무료 체험 인스턴스(최대 10GiB).</td>
+                <td class="qa-trap">스탠다드로는 이중 지역·다중 지역 구성을 할 수 없고 엔터프라이즈 플러스(노드 시간당 $4.617·$3.705)가 필요합니다. 연산은 최소 1시간이 과금되고 인터넷 전송은 GiB당 $0.12입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">한 지역에서 쓰고 다른 지역에서 읽는 다중 지역 데이터베이스</th>
+                <td><strong>유가바이트DB 에이온 프로페셔널</strong></td>
+                <td><span class="price-main">월 $682.50~$688.50</span><br><span class="price-sub">4 × $167 + 저장 $10 + 백업 $2.50 + 지역 간 전송 $2(기타) 또는 $8(아시아태평양)</span></td>
+                <td>다중 지역 확장 클러스터, 읽기 복제본, 행 단위 지역 분할, 성능 분석 도구, 감사 기록 내보내기, 연중무휴 지원.</td>
+                <td class="qa-trap">엔터프라이즈 보안과 재해 복구 추가 항목은 가상 코어당 월 $25씩이라 가상 코어 4개에 둘 다 켜면 월 $200이 더 붙습니다. 엔터프라이즈 가격은 견적입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">강한 일관성과 복제본 5~6개가 필요한 다중 지역</th>
+                <td><strong>구글 클라우드 스패너 엔터프라이즈 플러스</strong></td>
+                <td><span class="price-main">월 $2,798.65~$3,466.41</span><br><span class="price-sub">다중 지역 $3.705 또는 이중 지역 $4.617 + 저장·백업·복제 예시 $12 · 3년 $100,751~$124,791</span></td>
+                <td>엔터프라이즈 플러스 다중 지역·이중 지역 구성, 복제본 5개 이상 또는 6개, 읽기 복제본, 전 세계 일관성, 99.999% 가동률 보장, 지역 분할.</td>
+                <td class="qa-trap">쓰기 GiB마다 다른 지역 복제본에 복제 요금이 붙습니다(북미 내 $0.04에서 아시아 $0.11, 최대 $0.17). 쓰기가 많으면 연산 요금과 복제 요금을 함께 냅니다. 요율은 가격 선택 상자에서 고른 구성마다 다릅니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">2027-01-02 03:15 KST에 유가바이트 공식 요금 페이지와 클러스터 비용 문서, 싱글스토어 요금·헬리오스 가격 페이지, 구글 클라우드 스패너 요금 페이지에서 확인했습니다. 단일 지역 시나리오는 유가바이트·싱글스토어 가상 코어 4개를 스패너 노드 1개와 비교했으며, 스패너 노드는 가상 코어와 같은 단위가 아닙니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">단일 지역에서 가상 코어 4개급 연산, 저장 100GiB, 백업 100GiB, 인터넷 전송 100GiB를 쓰면 유가바이트DB 에이온 스탠다드는 월 $522.50(3년 $18,810, 문서 요율 시간당 $0.17을 쓰면 $518.90), 싱글스토어 스탠다드 S-0는 인터넷 전송을 빼고 월 $727.30(3년 $26,182.80), 스패너 스탠다드 노드 1개는 월 $709(3년 $25,524)입니다. 다중 지역에서는 유가바이트 프로페셔널이 추가 항목 전 월 $682.50~$688.50(아시아태평양 전송 기준 3년 $24,786), 싱글스토어 엔터프라이즈 다중 가용 영역이 월 $1,426.56~$1,955, 스패너 엔터프라이즈 플러스가 다중 지역 월 $2,798.65와 이중 지역 월 $3,466.41(3년 $100,751~$124,791)입니다.</p>
+        <ul class="tldr-points">
+          <li>유가바이트DB 에이온은 스탠다드 가상 코어당 월 $125, 프로페셔널 $167부터이고, 문서의 스탠다드 요율표는 시간당 $0.17로 월 730시간 기준 약 $124.10이라 광고 가격보다 조금 낮습니다.</li>
+          <li>유가바이트DB 에이온은 저장 GB당 월 $0.10, 백업 GB당 월 $0.025, 같은 지역 전송 GB당 $0.01, 지역 간 전송은 아시아태평양 밖 $0.02·안 $0.08, 인터넷 전송 GB당 $0.10, 아마존 프로비저닝 입출력은 IOPS당 월 $0.0066을 더합니다.</li>
+          <li>유가바이트 프로페셔널 추가 항목은 가상 코어당 월 $25씩으로 엔터프라이즈 보안(통합 로그인, 고객 관리 키, 감사 기록 보관)과 비즈니스 연속성(시점 복구, 장애 조치 흐름)이 있으며, 엔터프라이즈는 견적입니다.</li>
+          <li>유가바이트DB 에이온은 분 단위로 과금하고 일시 중지한 클러스터는 가상 코어 요금을 멈추지만 저장·백업 요금은 계속 받습니다. 무료 샌드박스 1개(단일 노드, 가상 코어 최대 2개, 메모리 4GB, 저장 10GB, 10일 비활성 후 일시 중지·15일 후 삭제)와 무료 서버리스 포스트그레스 클러스터(가상 코어 1개, 메모리 8GiB)가 있습니다.</li>
+          <li>싱글스토어 헬리오스는 연산 크레딧이 $3.96입니다. S-00(가상 코어 2개, 16GB)은 0.25크레딧·시간당 $0.99, S-0(4개, 32GB)은 0.5크레딧·시간당 $1.98, S-1(8개, 64GB)은 1크레딧·시간당 $3.96이고 S-20은 시간당 $79.20입니다.</li>
+          <li>싱글스토어 배수는 겹쳐 곱해집니다. 엔터프라이즈 1.5배, 다중 가용 영역 1.3배, 캐시 확장 1.3·1.7배, 연산 확장 2·4배, 지역 등급 1.0·1.125·1.25·1.375배입니다.</li>
+          <li>싱글스토어 저장은 월 평균 GB 기준 등급별 $0.023~$0.040이고 연산은 초 단위 과금이며, 일시 중지해도 저장 요금은 계속 나옵니다. 백업과 시점 복구도 표준 저장 요율을 쓰고, 인터넷 전송 요금은 요율표에 없습니다.</li>
+          <li>구글 클라우드 스패너 지역 노드는 스탠다드 시간당 $0.90, 엔터프라이즈 $1.23, 엔터프라이즈 플러스 $1.71이고 1년·3년 약정 할인(스탠다드 $0.72·$0.54)이 있으며, 연산은 최소 1시간 과금 뒤 분 단위입니다.</li>
+          <li>스패너 이중 지역·다중 지역은 엔터프라이즈 플러스 전용이며 선택 상자에 표시된 구성 기준 노드 시간당 $4.617·$3.705이고, 쓰기 GiB마다 다른 지역 복제본에 $0.04~$0.17이 붙습니다.</li>
+          <li>스패너 저장은 지역 SSD GiB당 월 $0.30, 이중 지역 SSD $0.54, 다중 지역 SSD $0.52이고 백업은 GiB당 월 $0.10~$0.30, 인터넷 전송은 대부분 지역 GiB당 $0.12·중국 $0.23입니다. 90일 무료 체험 인스턴스는 스탠다드 기능으로 10GiB까지 쓸 수 있습니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">단일 지역 최저 청구액 · 월 $522.50</span>
+          <h3>유가바이트DB 에이온 스탠다드</h3>
+          <p class="pick-price">가상 코어당 월 $125 + 저장 GB당 월 $0.10 + 전송</p>
+          <p>단일 지역에서 분산 SQL을 가장 싸게 시작할 수 있고, 다중 지역으로 넓힐 때도 프로페셔널(가상 코어당 $167)이 셋 중 가장 쌉니다. 엔터프라이즈 보안과 재해 복구 추가 항목은 가상 코어당 월 $25씩입니다.</p>
+          <a class="pick-link" href="#card-yugabyte">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">저장 최저가 · GB당 월 $0.023, 시간당 $0.99 시작</span>
+          <h3>싱글스토어 헬리오스</h3>
+          <p class="pick-price">가상 코어 2개 배포 시간당 $0.99부터 · 저장 GB당 월 $0.023~$0.040</p>
+          <p>셋 중 저장 단가가 가장 낮고 가상 코어 2개짜리 작은 배포도 있습니다. 다만 시간당 연산 요금이 비싸고 엔터프라이즈·다중 가용 영역·지역 등급 배수가 크레딧에 곱해집니다.</p>
+          <a class="pick-link" href="#card-singlestore">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">전 세계 일관성 · 다중 지역은 엔터프라이즈 플러스만</span>
+          <h3>구글 클라우드 스패너</h3>
+          <p class="pick-price">스탠다드 노드 시간당 $0.90 · 엔터프라이즈 $1.23 · 엔터프라이즈 플러스 $1.71 · 이중 지역 $4.617 · 다중 지역 $3.705</p>
+          <p>요율표가 가장 투명하고 90일 무료 체험이 있지만, 스탠다드는 단일 지역만 됩니다. 다중 지역 쓰기에는 엔터프라이즈 플러스 연산·비싼 저장·GiB당 복제 요금이 모두 붙습니다.</p>
+          <a class="pick-link" href="#card-spanner">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 어떤 배수와 전송 요금이 분산 SQL 청구서를 뛰게 하는가?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">가상 코어 단가 뒤에 숨은 복제본 수, 배수, GiB당 복제 요금</p>
+            <p>유가바이트DB 에이온의 광고는 가상 코어당 단가이고, 장애 대비 클러스터는 최소 3개 노드(복제 3)가 필요하므로 스탠다드의 최소 운영 규모는 노드 1개가 아니라 3개입니다. 요금 페이지와 문서도 조금 다릅니다. 페이지는 가상 코어당 월 $125부터라고 하고, 클러스터 비용 문서는 스탠다드 요율표로 시간당 $0.17(월 730시간 기준 약 $124.10)을 씁니다. 여기에 저장 GB당 월 $0.10, 백업 $0.025, 인터넷 전송 GB당 $0.10, 지역 간 전송은 아시아태평양 밖 $0.02·안 $0.08, 프로페셔널 추가 항목 두 가지(가상 코어당 월 $25)가 더해집니다.</p>
+            <p>싱글스토어의 시간당 $0.99 시작가는 읽기 쉽지만 곱셈이 숨어 있습니다. 엔터프라이즈 1.5배, 다중 가용 영역 1.3배, 캐시 확장 1.3·1.7배, 연산 확장 2·4배, 지역 등급 최대 1.375배가 모두 기본 크레딧 가격 $3.96에 곱해집니다. 한 영역에서 월 $722.70인 가상 코어 4개 스탠다드 배포가 다중 가용 영역에서 $939.51, 엔터프라이즈 다중 가용 영역에서 $1,409.27이 되고, 여기에 4등급 지역 배수가 더해질 수 있습니다. 일시 중지하면 연산 요금은 멈추지만 저장 요금은 계속 나가며, 인터넷 전송 요금은 요율표에 공개되지 않았습니다.</p>
+            <p>스패너의 함정은 가장 싼 연산 등급으로 다중 지역을 할 수 없다는 점입니다. 스탠다드 시간당 $0.90은 단일 지역 전용이고, 이중 지역·다중 지역은 엔터프라이즈 플러스가 필요해 선택 상자에 표시된 구성 기준 노드 시간당 $4.617·$3.705이며 구성마다 요율이 다릅니다. 여기에 다른 지역 복제본에 복제되는 쓰기 GiB마다 $0.04(북미 내)에서 $0.07(유럽)·$0.11(아시아)·최대 $0.17(라틴아메리카)이 붙고, 이중 지역 저장은 GiB당 월 $0.54로 오르며, 연산은 30분만 늘려도 최소 1시간이 과금됩니다.</p>
+          <p class="quote">“기본 지역 인스턴스 구성의 노드 하나에는 복제본이 세 개 있습니다. 기본 이중 지역 인스턴스 구성의 노드 하나에는 복제본이 여섯 개 있으며 엔터프라이즈 플러스 에디션에서만 쓸 수 있습니다.” — 구글 클라우드 스패너 요금 페이지, 2027-01-02 03:15 KST 확인</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> 세 서비스의 연산 요금·저장·전송·다중 지역 선택지는 나란히 어떻게 다른가?</h2>
+      <p class="section-lead">별도 표기가 없으면 미국 달러 기준입니다. 스패너 요율은 요금 페이지의 기본 선택 상자 값(지역은 아이오와, 이중 지역은 오스트레일리아1, 다중 지역은 아시아1)이며 구성마다 다릅니다. 3년 금액은 상황 A(단일 지역, 가상 코어 4개급, 저장·백업·전송 각 100GiB) 기준입니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>분산 SQL 연산·저장·전송·다중 지역 요율(2027-01-02 03:15 KST 확인)</caption>
+          <thead>
+            <tr>
+              <th scope="col">요금제·요율<br><span class="th-sub">업체, 과금 단위</span></th>
+              <th scope="col">가격<br><span class="th-sub">미국 달러, 세금 전</span></th>
+              <th scope="col">포함 범위<br><span class="th-sub">제공 기능</span></th>
+              <th scope="col">한도<br><span class="th-sub">용량, 지역</span></th>
+              <th scope="col">청구<br><span class="th-sub">과금 단위, 약정</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 감추는 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">유가바이트DB 에이온</span>
+                <span class="prod-name">스탠다드</span>
+              </th>
+              <td><span class="price-main">가상 코어당 월 $125</span><span class="price-sub">문서 요율 시간당 $0.17 ≈ 월 $124.10 · 상황 A 월 $522.50</span><span class="cta-cell"><a class="cta-sm" href="https://www.yugabyte.com/pricing/" data-tool="yugabyte" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 유가바이트DB 에이온">요금 확인</a></span></td>
+              <td>분산 포스트그레스·카산드라 인터페이스, 단일 지역 영역 장애 대비, 변경 데이터 캡처, 가상 사설 연결·프라이빗 링크, 암호화, 백업, 연중무휴 지원, 아마존·애저·구글 클라우드.</td>
+              <td>장애 대비에는 최소 3개 노드(복제 3), 저장·전송은 별도.</td>
+              <td>분 단위 과금 후 일별 집계, 일시 중지 클러스터도 저장·백업 요금은 계속.</td>
+              <td class="trap-cell">요금 페이지는 $125, 문서는 시간당 $0.17이라 다릅니다. 저장 GB당 월 $0.10, 백업 $0.025, 인터넷 GB당 $0.10, 지역 간 전송이 더해집니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">유가바이트DB 에이온</span>
+                <span class="prod-name">프로페셔널</span>
+              </th>
+              <td><span class="price-main">가상 코어당 월 $167</span><span class="price-sub">다중 지역: 가상 코어 4개 기준 월 $682.50~$688.50</span><span class="cta-cell"><a class="cta-sm" href="https://www.yugabyte.com/pricing/" data-tool="yugabyte" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 유가바이트DB 에이온">요금 확인</a></span></td>
+              <td>스탠다드 기능에 다중 지역 확장 클러스터, 읽기 복제본, 행 단위 지역 분할, 성능 분석 도구, 감사 기록 내보내기, 웹훅·외부 알림을 더함.</td>
+              <td>다중 지역 기능 사용 가능, 추가 항목은 선택.</td>
+              <td>분 단위 과금, 선택 추가 항목은 가상 코어당 월정액.</td>
+              <td class="trap-cell">엔터프라이즈 보안과 비즈니스 연속성이 가상 코어당 월 $25씩이라 가상 코어 4개에 둘 다 켜면 월 $200이 더 듭니다. 엔터프라이즈는 견적입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">유가바이트DB 에이온</span>
+                <span class="prod-name">저장·전송·추가 항목</span>
+              </th>
+              <td><span class="price-main">저장 $0.10 · 백업 $0.025 · 전송 $0.01~$0.10</span><span class="price-sub">지역 간 아시아태평양 GB당 $0.08, 기타 $0.02, 인터넷 $0.10</span><span class="cta-cell"><a class="cta-sm" href="https://www.yugabyte.com/pricing/" data-tool="yugabyte" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 유가바이트DB 에이온">요금 확인</a></span></td>
+              <td>저장, 클라우드 백업, 같은 지역·지역 간·인터넷 전송, 아마존 프로비저닝 입출력 IOPS당 월 $0.0066.</td>
+              <td>백업 기본 24시간 주기·8일 보관, 변경 가능.</td>
+              <td>GB월·전송 GB 기준, 분 또는 일 단위 측정.</td>
+              <td class="trap-cell">지역 간 전송이 아시아태평양에서는 다른 지역의 네 배이고, 아마존 프로비저닝 입출력은 IOPS마다 월정액이 붙습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">유가바이트DB 에이온</span>
+                <span class="prod-name">무료 선택지</span>
+              </th>
+              <td><span class="price-main">샌드박스 $0</span><span class="price-sub">단일 노드, 가상 코어 최대 2개, 메모리 4GB, 저장 10GB</span><span class="cta-cell"><a class="cta-sm" href="https://docs.yugabyte.com/stable/faq/yugabytedb-managed-faq/" data-tool="yugabyte" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 유가바이트DB 에이온">요금 확인</a></span></td>
+              <td>계정당 무료 샌드박스 클러스터 1개, 동시 연결 15개, 자동 업그레이드, 무료 서버리스 포스트그레스 클러스터(가상 코어 1개, 메모리 8GiB), 큰 클러스터용 무료 체험 크레딧.</td>
+              <td>샌드박스는 10일 비활성 후 일시 중지·15일 후 삭제, 백업·가상 사설 연결 없음, 복제 1.</td>
+              <td>무료, 전용 클러스터는 사용량 과금 또는 구독.</td>
+              <td class="trap-cell">샌드박스는 장애 대비와 백업이 없어 운영용이 아닙니다. 전용 클러스터는 가상 코어당 노드마다 연결 15개를 허용합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">싱글스토어</span>
+                <span class="prod-name">공유(무료)</span>
+              </th>
+              <td><span class="price-main">무료 클러스터</span><span class="price-sub">공유 클러스터 1개 무료</span><span class="cta-cell"><a class="cta-sm" href="https://www.singlestore.com/pricing/" data-tool="singlestore" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 싱글스토어">요금 확인</a></span></td>
+              <td>평가·개발·비운영 테스트용 공유 클러스터: 모든 SQL·프로그래밍 기능, 모니터링, 자체 지원.</td>
+              <td>무료 클러스터 1개, 운영용 아님.</td>
+              <td>무료, 가동률 보장 없음.</td>
+              <td class="trap-cell">가동률 보장, 읽기 복제본, 데이터베이스 분기, 전담 지원이 없어 운영에는 시간당 $0.99 스탠다드부터 필요합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">싱글스토어</span>
+                <span class="prod-name">스탠다드(S-0, 가상 코어 4개)</span>
+              </th>
+              <td><span class="price-main">0.5크레딧당 시간 $0.99</span><span class="price-sub">S-0 가상 코어 4개·32GB = 시간당 $1.98 · 월 $722.70 · 저장 포함 $727.30</span><span class="cta-cell"><a class="cta-sm" href="https://www.singlestore.com/cloud-pricing/" data-tool="singlestore" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 싱글스토어">요금 확인</a></span></td>
+              <td>S-0 배포: 가상 코어 4개, 메모리 32GB, 마이SQL 호환 SQL, 읽기 복제본, 데이터베이스 분기, 30일 모니터링, 99.9%(1개 영역)·99.99%(2개 영역) 가동률, 표준 지원, 무료 크레딧 $500.</td>
+              <td>배포당 가상 코어 4개·32GB, 캐시·연산 확장 배수 적용.</td>
+              <td>초 단위 측정, 크레딧당 $3.96, 월 청구, 일시 중지 시 연산 중단.</td>
+              <td class="trap-cell">다중 가용 영역은 배수 1.3(월 $939.51), 지역 등급은 최대 1.375. 백업·시점 복구는 저장 요율로 과금되고 인터넷 전송은 미공개입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">싱글스토어</span>
+                <span class="prod-name">엔터프라이즈(S-0, 가상 코어 4개)</span>
+              </th>
+              <td><span class="price-main">시간당 $1.49부터</span><span class="price-sub">크레딧 1.5배: S-0 시간당 $1.485 = 월 $1,084.05(단일 영역) 또는 $1,409.27(다중 영역)</span><span class="cta-cell"><a class="cta-sm" href="https://www.singlestore.com/pricing/" data-tool="singlestore" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 싱글스토어">요금 확인</a></span></td>
+              <td>스탠다드 기능에 온라인 시점 복구, 스마트 재해 복구, 감사 기록, 고객 관리 암호화 키, 99.9%·99.99% 가동률, 30일 체험.</td>
+              <td>엔터프라이즈 에디션은 크레딧을 1.5배 소비.</td>
+              <td>초 단위 측정, 월 또는 연 결제.</td>
+              <td class="trap-cell">다중 가용 영역과 지역 등급 배수가 엔터프라이즈 1.5배 위에 또 곱해집니다. 관리형·전용 지역 중 전용 지역은 별도 문의입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">싱글스토어</span>
+                <span class="prod-name">저장·데이터 전송</span>
+              </th>
+              <td><span class="price-main">GB당 월 $0.023~$0.040</span><span class="price-sub">지역 등급별, 스마트 재해 복구 전송 TB당 $20~$150</span><span class="cta-cell"><a class="cta-sm" href="https://www.singlestore.com/cloud-pricing/" data-tool="singlestore" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 싱글스토어">요금 확인</a></span></td>
+              <td>저장은 압축 후 월 평균 GB로 과금, 백업·시점 복구는 표준 저장 요율, 플로우 처리 GB당 $0.02, 스마트 재해 복구 전송 TB 단위.</td>
+              <td>1등급 $0.023, 2등급 $0.025, 3등급 $0.026, 4등급 $0.040.</td>
+              <td>클러스터 가동·일시 중지와 관계없이 저장 요금 부과, 연산은 초 단위.</td>
+              <td class="trap-cell">데이터 적재는 무료지만 내보내기, 다른 지역·사업자 복제, 인터넷 전송은 싱글스토어 공개 요율 없이 클라우드 사업자 시작 요율을 따릅니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">구글 클라우드 스패너</span>
+                <span class="prod-name">스탠다드(지역)</span>
+              </th>
+              <td><span class="price-main">노드 시간당 $0.90</span><span class="price-sub">1년 약정 $0.72, 3년 $0.54 · 월 $657 + 저장 $30 = $709</span><span class="cta-cell"><a class="cta-sm" href="https://cloud.google.com/spanner/pricing" data-tool="spanner" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 구글 클라우드 스패너">요금 확인</a></span></td>
+              <td>지역 구성, 노드 1개 = 처리 단위 1,000개·복제본 3개, 99.99% 가동률 보장, 최소 100 처리 단위까지 세분화, 그래프 기능, 90일 무료 체험 인스턴스 최대 10GiB.</td>
+              <td>지역만 가능, 이중 지역·다중 지역 불가.</td>
+              <td>연산 최소 1시간 과금 뒤 분 단위, 저장은 GiB시간.</td>
+              <td class="trap-cell">스탠다드로 다중 지역 불가. 저장은 SSD GiB당 월 $0.30, 인터넷 전송은 GiB당 $0.12(중국 $0.23)입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">구글 클라우드 스패너</span>
+                <span class="prod-name">엔터프라이즈·엔터프라이즈 플러스(지역)</span>
+              </th>
+              <td><span class="price-main">노드 시간당 $1.23 / $1.71</span><span class="price-sub">1년 약정 $0.984 / $1.368 · 3년 $0.738 / $1.026</span><span class="cta-cell"><a class="cta-sm" href="https://cloud.google.com/spanner/pricing" data-tool="spanner" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 구글 클라우드 스패너">요금 확인</a></span></td>
+              <td>엔터프라이즈는 읽기 복제본(복제본 시간당 $0.41) 선택 가능, 엔터프라이즈 플러스는 이중 지역·다중 지역, 지역 분할, 99.999% 가동률 보장을 더함.</td>
+              <td>엔터프라이즈·플러스는 읽기 복제본 선택 가능, 이중·다중 지역은 플러스만.</td>
+              <td>노드 시간당 최소 1시간 과금, 읽기 복제본은 복제본 시간당.</td>
+              <td class="trap-cell">읽기 복제본은 복제본 시간당 $0.41·$0.57에 자체 저장(GiB당 월 SSD $0.10)과 지역 배수가 더해집니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">구글 클라우드 스패너</span>
+                <span class="prod-name">이중 지역·다중 지역(엔터프라이즈 플러스)</span>
+              </th>
+              <td><span class="price-main">노드 시간당 $4.617 / $3.705</span><span class="price-sub">이중 지역 복제본 6개, 다중 지역 5개 이상 · 월 $3,370.41 또는 $2,704.65</span><span class="cta-cell"><a class="cta-sm" href="https://cloud.google.com/spanner/pricing" data-tool="spanner" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 구글 클라우드 스패너">요금 확인</a></span></td>
+              <td>팍소스 복제 기반 전 세계 일관성, 이중 지역 6개 복제본, 다중 지역 5개 이상 복제본, 북미·유럽·아시아 구성 선택.</td>
+              <td>엔터프라이즈 플러스 전용, 선택한 구성에 따라 요율 다름.</td>
+              <td>노드 시간당 최소 1시간 과금, 저장은 이중 지역 SSD GiB당 월 $0.54·다중 지역 $0.52.</td>
+              <td class="trap-cell">표시된 값은 이중 지역 $4.617가 다중 지역 $3.705보다 비쌉니다. 선택 상자에서 실제 구성 가격을 확인해야 합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">구글 클라우드 스패너</span>
+                <span class="prod-name">복제·저장·백업·네트워크</span>
+              </th>
+              <td><span class="price-main">복제 GiB당 $0.04~$0.17</span><span class="price-sub">지역 SSD 저장 월 GiB당 $0.30 · 지역 백업 $0.10 · 네트워크 GiB당 $0.01~$0.12</span><span class="cta-cell"><a class="cta-sm" href="https://cloud.google.com/spanner/pricing" data-tool="spanner" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 구글 클라우드 스패너">요금 확인</a></span></td>
+              <td>다른 지역 복제본에 쓰기 GiB마다 복제 요금, 데이터베이스 저장은 GiB월, 백업은 최소 24시간, 같은 대륙 지역 간 네트워크 GiB당 $0.01.</td>
+              <td>같은 지역 내 복제와 들어오는 전송은 무료.</td>
+              <td>복제는 쓰기 GiB 기준(만료 규칙·변경 스트림·보조 색인 포함), 저장·백업은 GiB시간.</td>
+              <td class="trap-cell">다른 지역 복제본마다 복제 요금이 붙어 월 100GiB 쓰기면 $12 이상이 더하고, 이중 지역 저장은 GiB당 월 $0.54입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">구글 클라우드 스패너</span>
+                <span class="prod-name">데이터 부스트·무료 체험</span>
+              </th>
+              <td><span class="price-main">처리 단위 1,000시간당 $1.17</span><span class="price-sub">90일 무료 체험 인스턴스, 최대 10GiB, 스탠다드 기능</span><span class="cta-cell"><a class="cta-sm" href="https://cloud.google.com/spanner/pricing" data-tool="spanner" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 구글 클라우드 스패너">요금 확인</a></span></td>
+              <td>데이터 부스트: 별도 쿼리용 서버리스 처리 단위(SPU), 초 단위 과금에 1분 최소, 무료 체험 인스턴스와 신규 고객 $300 크레딧.</td>
+              <td>무료 체험은 스탠다드 기능만, 계속 쓰려면 유료 엔터프라이즈 인스턴스로 전환.</td>
+              <td>데이터 부스트는 처리 단위 1,000시간당, 무료 체험은 90일 무료.</td>
+              <td class="trap-cell">무료 체험 인스턴스는 스탠다드라 엔터프라이즈 플러스로 먼저 올려야 다중 지역으로 옮길 수 있고, 인스턴스를 옮기는 동안에는 원본과 대상 모두 과금됩니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">2027-01-02 03:15 KST 확인. 유가바이트DB 에이온 요금 페이지는 스탠다드 가상 코어당 월 $125를, 문서 요율표는 시간당 $0.17을 쓰므로 둘 다 표시했습니다. 싱글스토어 요율은 헬리오스 가격 페이지 기준이며 인터넷 전송 공개 요율은 없습니다. 스패너 요율은 기본 선택 상자 값(아이오와, 오스트레일리아1, 아시아1)이고 구성마다 다르며, 이중 지역·다중 지역은 엔터프라이즈 플러스가 필요합니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 데이터베이스의 청구서는 어떻게 만들어지고 어디서 뛰는가?</h2>
+      <p class="section-lead">과금 단위가 셋으로 다릅니다. 유가바이트DB 에이온은 가상 코어 월정액에 저장·전송 GB를 더하고, 싱글스토어는 시간당 연산 크레딧에 여러 배수를 곱하며, 스패너는 에디션별 노드 시간에 GiB당 복제 요금을 더합니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-yugabyte" aria-labelledby="card-card-yugabyte-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">스탠다드 $125/가상 코어 · 프로페셔널 $167 · 저장 $0.10/GB</span>
+          </div>
+          <h3 id="card-card-yugabyte-title">유가바이트DB 에이온 — 가상 코어와 지역 간 전송 최저가</h3>
+          <p class="card-price">스탠다드 가상 코어당 월 $125부터 · 프로페셔널 $167부터 · 저장 GB당 월 $0.10</p>
+          <dl class="specs">
+            <dt>요금제</dt><dd>스탠다드는 가상 코어당 월 $125부터(스타트업·확장 기업용, 영역 단위 장애 대비), 프로페셔널은 $167부터(다중 지역, 지역 단위 장애 대비, 데이터 거주지 요구), 엔터프라이즈는 견적입니다.</dd>
+            <dt>요율표 차이</dt><dd>요금 페이지는 가상 코어당 월 $125부터라고 하고, 클러스터 비용 문서는 스탠다드 요율표로 시간당 $0.17(분당 $0.00283333)을 써 월 730시간 기준 약 $124.10입니다. 내 청구에 어느 것이 적용되는지 확인하세요.</dd>
+            <dt>저장·전송</dt><dd>저장 GB당 월 $0.10, 클라우드 백업 GB당 월 $0.025, 같은 지역 전송 GB당 $0.01, 지역 간 아시아태평양 GB당 $0.08·기타 $0.02, 인터넷 GB당 $0.10, 아마존 프로비저닝 입출력 IOPS당 월 $0.0066.</dd>
+            <dt>프로페셔널 추가 항목</dt><dd>엔터프라이즈 보안(통합 로그인, 감사 기록 보관 기간 설정, 고급 보안 프로필, 고객 관리 키) 가상 코어당 월 $25, 비즈니스 연속성(시점 복구, 재해 복구 흐름) 가상 코어당 월 $25이며 둘 다 엔터프라이즈에 포함됩니다.</dd>
+            <dt>과금·일시 중지</dt><dd>분 단위로 과금하고 일별 집계합니다. 일시 중지한 클러스터는 가상 코어 요금이 멈추지만 저장·백업 요금은 계속 나가며, 기본 백업은 24시간 주기·8일 보관입니다.</dd>
+            <dt>무료 선택지</dt><dd>무료 샌드박스 1개(단일 노드, 가상 코어 최대 2개, 메모리 4GB, 저장 10GB, 연결 15개, 10일 비활성 후 일시 중지·15일 후 삭제), 무료 서버리스 포스트그레스 클러스터(가상 코어 1개, 메모리 8GiB), 무료 체험 크레딧.</dd>
+            <dt>배포</dt><dd>에이온과 에이온 비와이오씨 가격이 같고 아마존·애저·구글 클라우드에서 동작합니다. 장애 대비 전용 클러스터는 복제 3을 쓰고 가상 코어당 노드마다 연결 15개를 허용합니다.</dd>
+            <dt>미공개 항목</dt><dd>엔터프라이즈 가격, 비와이오씨의 내부 비용, 연간 약정 할인은 페이지에 없습니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 단일 지역 가상 코어 4개 데이터베이스에서 월 $522.50로 가장 싸고, 다중 지역으로 넓힐 때도 프로페셔널(월 $682.50~$688.50)이 가장 쌉니다. 가상 코어당 월 $25짜리 보안·연속성 추가 항목을 예산에 넣고, $125와 시간당 $0.17 중 어느 값이 적용되는지 계약 전에 확인하세요.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">유가바이트 공식 요금 페이지</span>
+                <a class="cta" href="https://www.yugabyte.com/pricing/" data-tool="yugabyte" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 유가바이트DB 에이온">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">유가바이트DB 에이온 클러스터 비용 문서</span>
+                <a class="cta" href="https://docs.yugabyte.com/stable/yugabyte-cloud/cloud-admin/cloud-billing-costs/" data-tool="yugabyte" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 유가바이트DB 에이온 클러스터 비용 문서">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-singlestore" aria-labelledby="card-card-singlestore-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">시간당 $0.99 시작 · 크레딧 $3.96 · 배수 겹침</span>
+          </div>
+          <h3 id="card-card-singlestore-title">싱글스토어 헬리오스 — 저장과 시작 가격은 싸고 배수는 비싼 구조</h3>
+          <p class="card-price">스탠다드 시간당 $0.99(S-00)부터 · 엔터프라이즈 시간당 $1.49부터 · 저장 GB당 월 $0.023~$0.040</p>
+          <dl class="specs">
+            <dt>연산 크레딧</dt><dd>크레딧당 $3.96: S-00(가상 코어 2개, 16GB) 0.25크레딧·시간당 $0.99, S-0(4개, 32GB) 0.5크레딧·시간당 $1.98, S-1(8개, 64GB) 1크레딧·시간당 $3.96, S-20(160개, 1,280GB) 20크레딧·시간당 $79.20.</dd>
+            <dt>배수</dt><dd>엔터프라이즈 크레딧 1.5배, 다중 가용 영역 1.3배, 캐시 확장 1.3·1.7배, 연산 확장 2·4배, 지역 등급 1.0·1.125·1.25·1.375배이며 전용 지역은 별도 문의입니다.</dd>
+            <dt>저장</dt><dd>월 평균 GB 기준 1등급 $0.023, 2등급 $0.025, 3등급 $0.026, 4등급 $0.040. 압축 후 데이터 기준이며 백업·시점 복구도 표준 저장 요율을 씁니다.</dd>
+            <dt>데이터 전송</dt><dd>데이터 적재는 무료, 플로우 처리 GB당 $0.02, 스마트 재해 복구 전송 TB당 등급별 $20·$90·$100·$150. 그 밖의 내보내기·인터넷 전송은 클라우드 사업자 시작 요율을 따르며 공개되지 않았습니다.</dd>
+            <dt>일시 중지</dt><dd>클러스터는 초 단위로 측정되고 일시 중지하면 연산 요금은 즉시 멈추지만 저장 요금은 계속 부과됩니다.</dd>
+            <dt>무료·체험</dt><dd>무료 공유 클러스터 1개(가동률 보장·자체 지원·비운영), 스탠다드 무료 크레딧 $500, 엔터프라이즈 30일 체험, 자체 서버 설치형은 연간 계약·문의.</dd>
+            <dt>기능</dt><dd>마이SQL 호환 분산 SQL, 유니버설 저장소, 읽기 복제본, 데이터베이스 분기, 스트리밍 파이프라인, 벡터·시계열 함수, 99.9%·99.99% 가동률, 연중무휴 지원.</dd>
+            <dt>미공개 항목</dt><dd>인터넷 전송 요율, 전용 지역 가격, 대량 할인 기준은 공개되지 않았습니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 저장 단가가 GB당 월 $0.023로 가장 낮고 가상 코어 2개짜리 작은 시작점도 있습니다. 연산은 크레딧당 $3.96으로 단순합니다. 다만 엔터프라이즈 1.5배, 다중 가용 영역 1.3배, 4등급 지역 1.375배가 겹치면 월 $722.70 배포가 $1,900을 넘고 인터넷 전송 요금은 공개되지 않았습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">싱글스토어 공식 요금 페이지</span>
+                <a class="cta" href="https://www.singlestore.com/pricing/" data-tool="singlestore" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 싱글스토어">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">싱글스토어 헬리오스 가격 페이지</span>
+                <a class="cta" href="https://www.singlestore.com/cloud-pricing/" data-tool="singlestore" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 싱글스토어 헬리오스 가격 페이지">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-spanner" aria-labelledby="card-card-spanner-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">스탠다드 $0.90 · 엔터프라이즈 플러스 다중 지역 $3.705~$4.617 · 복제 GiB당</span>
+          </div>
+          <h3 id="card-card-spanner-title">구글 클라우드 스패너 — 투명한 요율표, 다중 지역은 4~5배</h3>
+          <p class="card-price">스탠다드 노드 시간당 $0.90 · 엔터프라이즈 $1.23 · 엔터프라이즈 플러스 $1.71 · 이중 지역 $4.617 · 다중 지역 $3.705</p>
+          <dl class="specs">
+            <dt>에디션</dt><dd>지역 기준 스탠다드 노드 시간당 $0.90, 엔터프라이즈 $1.23, 엔터프라이즈 플러스 $1.71. 1년 약정 $0.72·$0.984·$1.368, 3년 약정 $0.54·$0.738·$1.026.</dd>
+            <dt>다중 지역</dt><dd>이중 지역(복제본 6개)과 다중 지역(복제본 5개 이상)은 엔터프라이즈 플러스 전용이며 선택 상자 표시 기준 노드 시간당 $4.617·$3.705입니다. 구성마다 요율이 다릅니다.</dd>
+            <dt>노드·최소 과금</dt><dd>노드 1개 = 처리 단위 1,000개, 최소 100 처리 단위까지 세분화. 연산은 최소 1시간 과금 후 분 단위이며, 읽기 복제본은 엔터프라이즈 복제본 시간당 $0.41·엔터프라이즈 플러스 $0.57.</dd>
+            <dt>저장·백업</dt><dd>지역 SSD GiB당 월 $0.30(하드디스크 $0.06), 이중 지역 SSD $0.54, 다중 지역 SSD $0.52. 백업은 지역 $0.10, 이중·다중 $0.30이며 최소 24시간 과금.</dd>
+            <dt>복제</dt><dd>같은 지역 내 복제는 무료, 지역 간은 다른 지역 복제본마다 쓰기 GiB당 $0.04(북미 내)·$0.07(유럽)·$0.11(아시아)·최대 $0.17(라틴아메리카). 페이지 예시로 다중 지역 구성에 10GiB 쓰면 $1.20.</dd>
+            <dt>네트워크·추가 기능</dt><dd>들어오는 전송과 같은 지역 전송 무료, 같은 대륙 지역 간 GiB당 $0.01, 인터넷 GiB당 $0.12(첫 1TB)·중국 $0.23. 데이터 부스트는 처리 단위 1,000시간당 $1.17에 1분 최소.</dd>
+            <dt>무료 체험</dt><dd>90일 무료 체험 인스턴스로 스탠다드 기능과 그래프 기능을 10GiB까지 사용. 계속 쓰려면 유료 엔터프라이즈 인스턴스로 올려야 하며 신규 고객 $300 크레딧과는 별도입니다.</dd>
+            <dt>미공개 항목</dt><dd>선택 상자 밖 구성의 요율과 엔터프라이즈 협상 조건은 공개되지 않았고, 인스턴스를 옮기는 동안에는 원본과 대상 모두 과금됩니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 요율표가 가장 투명하고 90일 무료 체험이 있는 유일한 선택지지만 스탠다드는 단일 지역 전용입니다. 설계가 이중 지역·다중 지역으로 가는 순간 엔터프라이즈 플러스 노드 시간당 $4.617·$3.705, 저장 GiB당 월 $0.52~$0.54, GiB당 복제 요금이 겹쳐 다른 둘보다 훨씬 비싸집니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">구글 클라우드 스패너 요금 페이지</span>
+                <a class="cta" href="https://cloud.google.com/spanner/pricing" data-tool="spanner" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 구글 클라우드 스패너">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">스패너 무료 체험 인스턴스 문서</span>
+                <a class="cta" href="https://cloud.google.com/spanner/docs/free-trial-instance" data-tool="spanner" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 스패너 무료 체험 인스턴스 문서">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 공식 페이지에 없어서 비교할 수 없는 항목은 무엇인가?</h2>
+      <p class="section-lead">엔터프라이즈 요금은 어디나 견적이고, 전송·할인 요율 몇 가지가 빠져 있습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>유가바이트 엔터프라이즈 가격</strong> — 영업 문의이며 엔터프라이즈 보안·연속성 기능이 여기 묶입니다.</li>
+              <li><strong>유가바이트 $125와 시간당 $0.17</strong> — 요금 페이지는 가상 코어당 월 $125부터, 문서 요율표는 시간당 $0.17(월 730시간 기준 약 $124.10)을 쓰며 차이를 설명하지 않습니다.</li>
+              <li><strong>유가바이트 비와이오씨·연간 할인</strong> — 에이온 비와이오씨는 기능 기준으로 에이온과 같은 가격이지만 내 클라우드 인프라 비용과 약정 할인은 공개되지 않았습니다.</li>
+              <li><strong>싱글스토어 인터넷 전송</strong> — 요율표에 저장·플로우·스마트 재해 복구만 있고 인터넷 전송 GB당 요율이 없습니다. 내보내기와 교차 클라우드 전송은 클라우드 사업자 시작 요율을 따릅니다.</li>
+              <li><strong>싱글스토어 전용 지역</strong> — 전용 지역 가격과 대량 할인 기준은 영업 문의입니다.</li>
+              <li><strong>싱글스토어 엔터프라이즈 세부 가격</strong> — 요금 페이지에는 시간당 $1.49 시작만 있고, 더 큰 배포는 크레딧으로 계산하되 협상 할인은 공개되지 않습니다.</li>
+              <li><strong>스패너 구성별 요율</strong> — 이중 지역·다중 지역 요율은 선택 상자 구성마다 다르며 기본 선택 값만 확인했습니다.</li>
+              <li><strong>스패너 엔터프라이즈 할인</strong> — 1년·3년 약정 할인은 공개되어 있지만 추가 엔터프라이즈 조건은 협의입니다.</li>
+              <li><strong>코크로치DB 클라우드 요율</strong> — 라이브 A2A Labs 가이드 ‘터소 vs 플래닛스케일 vs 코크로치DB 클라우드’가 이미 다루고 있어 이 비교에서 빼고 스패너로 바꿨습니다.</li>
+          </ul>
+          <p>업체가 비율을 공개하지 않으면 다른 업체 가격으로 추정하지 않고 미공개로 적었습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 이 비교에서 실제로 확인한 가격·용량·가정은 무엇인가?</h2>
+      <p class="section-lead">아래 모든 수치는 2027-01-02 03:15 KST에 업체 공식 요금 페이지와 요율표 문서에서 직접 읽었습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">아래 모든 수치는 2027-01-02 03:15 KST에 업체 공식 요금 페이지와 요율표 문서에서 직접 읽었습니다.</p>
+        <ul class="tldr-points">
+          <li>확인 시각은 2027-01-02 03:15 KST(협정 세계시 18:15)이며 가격은 미국 달러 세금 전이고 바뀔 수 있습니다.</li>
+          <li>유가바이트DB 에이온 요율은 공식 요금 페이지에서, 분 단위 과금·일시 중지·백업 기본값·샌드박스 한도는 문서에서 가져왔습니다.</li>
+          <li>싱글스토어 요율과 배수는 공식 요금 페이지와 헬리오스 가격 페이지에서 가져왔고, 저장은 압축 후 월 평균 GB 기준입니다.</li>
+          <li>스패너 요율은 공식 요금 페이지에서 가져왔고, 이중 지역·다중 지역 수치는 기본 선택 상자 값(오스트레일리아1, 아시아1)이며 구성마다 다릅니다.</li>
+          <li>상황 A는 미국 단일 지역에서 가상 코어 4개급 연산, 저장 100GiB, 백업 100GiB, 월 인터넷 전송 100GiB입니다. 싱글스토어 인터넷 전송은 공개되지 않았고, 스패너는 노드 1개(처리 단위 1,000개)로 계산했으며 가상 코어와 같은 단위가 아닙니다.</li>
+          <li>상황 B는 지역 간 전송 또는 복제 100GiB가 있는 다중 지역입니다. 별도 표기가 없으면 연간 할인·세금·지원 요금제·약정 할인은 넣지 않았습니다.</li>
+          <li>데이터베이스를 설치하거나 시험하지 않았고 유가바이트 무료 체험, 싱글스토어 30일 체험, 스패너 90일 무료 체험 인스턴스도 시작하지 않았습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 가격만 보고 분산 SQL 클라우드를 고르기 전에 무엇을 확인해야 할까?</h2>
+      <p class="section-lead">실제 클러스터 구성과 쓰기량으로 아래 여섯 가지를 확인한 뒤 광고 단가를 비교하세요.</p>
+      <ol class="steps">
+          <li>가상 코어만 세지 말고 복제본을 세세요. 유가바이트DB의 장애 대비 클러스터는 최소 3개 노드(복제 3)가 필요하고, 스패너 지역 노드는 이미 복제본 3개를 포함하므로 가상 코어당·노드당 가격을 그대로 비교할 수 없습니다.</li>
+          <li>배수를 모두 적용하세요. 싱글스토어 엔터프라이즈는 크레딧 1.5배, 다중 가용 영역 1.3배, 캐시 확장 최대 1.7배, 지역 등급 최대 1.375배를 쓰므로 실제 배포 크기와 지역 등급으로 계산해야 합니다.</li>
+          <li>가장 싼 등급이 내 구성을 지원하는지 확인하세요. 스패너 스탠다드는 지역 전용이고 이중 지역·다중 지역에는 엔터프라이즈 플러스 노드 시간당 $4.617·$3.705가 필요합니다.</li>
+          <li>복제와 전송 요금을 계산하세요. 스패너는 다른 지역 복제본마다 쓰기 GiB당 $0.04~$0.17과 인터넷 GiB당 $0.12, 유가바이트는 지역 간 GB당 $0.02·$0.08과 인터넷 $0.10, 싱글스토어는 인터넷 전송과 일반 지역 간 전송 요율 모두 미공개입니다.</li>
+          <li>저장과 백업을 더하세요. 유가바이트는 저장 GB당 월 $0.10·백업 $0.025, 싱글스토어는 GB당 월 $0.023~$0.040에 백업은 저장 요율, 스패너는 지역 SSD GiB당 월 $0.30(이중 $0.54·다중 $0.52)과 백업 GiB당 월 $0.10~$0.30입니다.</li>
+          <li>최소 과금과 무료 한도를 확인하세요. 스패너 연산은 최소 1시간 과금, 싱글스토어는 일시 중지해도 저장 요금이 계속, 유가바이트는 일시 중지 시 가상 코어만 멈추고 저장은 계속이며, 무료 클러스터는 모두 운영용이 아닙니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>유가바이트DB 에이온 요금은 얼마인가?</span></h3>
+          <p>스탠다드 가상 코어당 월 $125부터, 프로페셔널 가상 코어당 월 $167부터이고 저장 GB당 월 $0.10, 백업 GB당 월 $0.025, 전송 GB당 $0.01~$0.10이 더해집니다. 문서의 스탠다드 요율표는 시간당 $0.17로 월 730시간 기준 약 $124.10이며, 엔터프라이즈는 견적입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>싱글스토어 요금은 얼마인가?</span></h3>
+          <p>무료 공유 클러스터(비운영)가 있고 스탠다드 배포는 가상 코어 2개에 시간당 $0.99부터(연산 크레딧당 $3.96)입니다. 가상 코어 4개 S-0 배포는 시간당 $1.98, 월 $722.70에 저장 GB당 월 $0.023~$0.040이 더해집니다. 엔터프라이즈는 크레딧을 1.5배 써 시간당 $1.49부터입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>구글 클라우드 스패너 요금은 얼마인가?</span></h3>
+          <p>지역 스탠다드 노드는 시간당 $0.90(월 730시간에 $657), 엔터프라이즈 $1.23, 엔터프라이즈 플러스 $1.71이며 지역 SSD 저장은 GiB당 월 $0.30, 백업은 GiB당 월 $0.10입니다. 이중 지역·다중 지역은 엔터프라이즈 플러스가 필요해 기본 구성 기준 노드 시간당 $4.617·$3.705입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>단일 지역 데이터베이스는 어디가 가장 싼가?</span></h3>
+          <p>가상 코어 4개급 연산에 저장·백업·전송 100GiB씩이면 유가바이트DB 에이온 스탠다드 월 $522.50, 스패너 스탠다드 노드 1개 월 $709, 싱글스토어 스탠다드 S-0 월 $727.30(인터넷 전송 미포함)입니다. 3년 총액은 $18,810, $25,524, $26,182.80입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>지역이 여러 곳이면 가격은 어떻게 되나?</span></h3>
+          <p>유가바이트DB 에이온 프로페셔널은 가상 코어 4개 기준 추가 항목 전 월 $682.50~$688.50, 싱글스토어 엔터프라이즈 다중 가용 영역은 1등급 지역 월 $1,409.27(4등급 지역은 최대 $1,937.74), 스패너 엔터프라이즈 플러스는 다중 지역 월 $2,798.65 또는 이중 지역 월 $3,466.41에 쓰기 GiB당 복제 요금이 더해집니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>스패너 스탠다드로 다중 지역을 쓸 수 있나?</span></h3>
+          <p>아니요. 스탠다드와 엔터프라이즈는 지역 전용이고 이중 지역·다중 지역은 엔터프라이즈 플러스가 필요합니다. 표시된 구성 기준 노드 시간당 이중 지역 $4.617, 다중 지역 $3.705입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>싱글스토어 클러스터를 일시 중지하면 요금은?</span></h3>
+          <p>연산은 초 단위로 측정되어 일시 중지하면 멈추지만 저장 요금은 계속 나갑니다. 백업과 시점 복구는 해당 지역 등급의 표준 저장 요율로 과금됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>싱글스토어에 숨은 배수는 무엇인가?</span></h3>
+          <p>엔터프라이즈 크레딧 1.5배, 다중 가용 영역 1.3배, 캐시 확장 1.3·1.7배, 연산 확장 2·4배, 지역 등급 1.0·1.125·1.25·1.375배가 모두 크레딧 가격 $3.96에 곱해집니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>무료 등급이 있나?</span></h3>
+          <p>유가바이트DB 에이온은 무료 샌드박스 1개(단일 노드, 가상 코어 최대 2개, 메모리 4GB, 저장 10GB, 백업·장애 대비 없음)와 무료 서버리스 포스트그레스 클러스터가 있고, 싱글스토어는 가동률 보장 없는 무료 공유 클러스터 1개, 스패너는 스탠다드 기능으로 10GiB까지 쓰는 90일 무료 체험 인스턴스가 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>코크로치DB 클라우드는 왜 바꿨나?</span></h3>
+          <p>라이브 A2A Labs 가이드 ‘터소 vs 플래닛스케일 vs 코크로치DB 클라우드’가 이미 코크로치DB 클라우드를 다루고 있어, 다중 지역 구성 가격까지 전체 요율표를 공개하는 구글 클라우드 스패너로 바꿨습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-02 03:15 KST에 확인한 업체 공식 페이지와 요율표 문서입니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>유가바이트DB 에이온 — 요금</span></h3>
+          <p>https://www.yugabyte.com/pricing/ — 스탠다드 가상 코어당 월 $125, 프로페셔널 $167, 엔터프라이즈 문의, 저장 GB당 월 $0.10, 백업 $0.025, 전송 요율, 프로비저닝 입출력, 프로페셔널 추가 항목 가상 코어당 월 $25.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>유가바이트DB — 클러스터 비용·에이온 자주 묻는 질문</span></h3>
+          <p>https://docs.yugabyte.com/stable/yugabyte-cloud/cloud-admin/cloud-billing-costs/ 및 https://docs.yugabyte.com/stable/faq/yugabytedb-managed-faq/ — 스탠다드 요율표 시간당 $0.17, 분 단위 과금, 일시 중지 클러스터, 샌드박스 한도, 백업 기본값, 가상 코어당 연결 수.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>싱글스토어 — 요금·헬리오스 가격</span></h3>
+          <p>https://www.singlestore.com/pricing/ 및 https://www.singlestore.com/cloud-pricing/ — 무료 공유 클러스터, 스탠다드 시간당 $0.99부터, 엔터프라이즈 $1.49부터, 크레딧당 $3.96, 배포 크기, 에디션·지역·가용 영역·캐시·연산 배수, 등급별 저장, 플로우·스마트 재해 복구 전송, 무료 크레딧 $500.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>구글 클라우드 스패너 — 요금</span></h3>
+          <p>https://cloud.google.com/spanner/pricing — 스탠다드 $0.90, 엔터프라이즈 $1.23, 엔터프라이즈 플러스 $1.71, 이중 지역 $4.617, 다중 지역 $3.705, 약정 할인, 저장·백업 요율, 복제표, 네트워크 요율, 데이터 부스트, 무료 체험 인스턴스.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>구글 클라우드 스패너 — 무료 체험 인스턴스 문서</span></h3>
+          <p>https://cloud.google.com/spanner/docs/free-trial-instance — 90일 무료 체험, 최대 10GiB, 스탠다드 기능, 계속 쓰려면 유료 엔터프라이즈 인스턴스로 전환.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격은 2027-01-02 03:15 KST에 확인한 세금 전 정가이며 바뀔 수 있습니다. 제휴·협찬 링크가 없습니다: 이 페이지의 모든 링크는 업체 공식 사이트로 바로 연결되며 수수료를 받지 않습니다. 코크로치DB 클라우드는 라이브 A2A Labs 가이드가 이미 터소·플래닛스케일·코크로치DB 클라우드를 비교해 구글 클라우드 스패너로 바꿨습니다. 데이터베이스를 설치하거나 시험하지 않았고, 시나리오는 공개 요율로 계산한 예시입니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

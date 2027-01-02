@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zilliz Cloud vs turbopuffer vs LanceDB 2027: Free Vector-DB Limits, Read and Write Meters and the Bill When Queries Explode</title>
+  <meta name="description" content="Zilliz Cloud vs turbopuffer vs LanceDB pricing checked 2027-01-02 01:50 KST: Zilliz Free covers 5 GB and 2.5M vCUs a month, serverless is $4 per million vCUs plus $0.30/GB-month and dedicated clusters start at $126 a month; turbopuffer has no free tier, starts at a $16 monthly minimum with $0.33/GB storage, $2/GB writes and $1/PB queries; LanceDB is free Apache 2.0 self-hosted and Enterprise is quote only ($60,000 a year on AWS Marketplace).">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/zilliz-vs-turbopuffer-vs-lancedb-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/zilliz-vs-turbopuffer-vs-lancedb-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/zilliz-vs-turbopuffer-vs-lancedb-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/zilliz-vs-turbopuffer-vs-lancedb-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/zilliz-vs-turbopuffer-vs-lancedb-pricing.html">
+  <meta property="og:title" content="Zilliz Cloud vs turbopuffer vs LanceDB 2027: Free Vector-DB Limits, Read and Write Meters and the Bill When Queries Explode">
+  <meta property="og:description" content="Zilliz Free 5 GB and 2.5M vCUs, turbopuffer $16 minimum with per-PB queries, LanceDB free self-hosted and Enterprise from $60,000 a year: what 5M vectors cost at 1M and 100M reads a month.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/zilliz-vs-turbopuffer-vs-lancedb-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zilliz Cloud vs turbopuffer vs LanceDB pricing comparison for 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zilliz Cloud vs turbopuffer vs LanceDB 2027: Free Vector-DB Limits, Read and Write Meters and the Bill When Queries Explode">
+  <meta name="twitter:description" content="Zilliz Free 5 GB and 2.5M vCUs, turbopuffer $16 minimum with per-PB queries, LanceDB free self-hosted and Enterprise from $60,000 a year: what 5M vectors cost at 1M and 100M reads a month.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/zilliz-vs-turbopuffer-vs-lancedb-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Zilliz Cloud vs turbopuffer vs LanceDB 2027: Free Vector-DB Limits, Read and Write Meters and the Bill When Queries Explode",
+  "url": "https://a2alabs.dev/en/zilliz-vs-turbopuffer-vs-lancedb-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Zilliz Cloud vs turbopuffer vs LanceDB pricing checked 2027-01-02 01:50 KST: Zilliz Free covers 5 GB and 2.5M vCUs a month, serverless is $4 per million vCUs plus $0.30/GB-month and dedicated clusters start at $126 a month; turbopuffer has no free tier, starts at a $16 monthly minimum with $0.33/GB storage, $2/GB writes and $1/PB queries; LanceDB is free Apache 2.0 self-hosted and Enterprise is quote only ($60,000 a year on AWS Marketplace).",
+  "numberOfItems": 12,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Zilliz Cloud Free — $0 no payment method required",
+      "description": "5 GB storage (about one million 768-dim vectors), 2.5 million vCUs a month for search, queries and writes, up to 5 collections, community support via Slack invite.",
+      "url": "https://zilliz.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Zilliz Cloud Standard — Serverless — From $0/mo $4 per million vCUs · storage $0.30/GB-month (GCP us-west1 list price)",
+      "description": "Managed vector database with core APIs, backup and restore, basic monitoring, encryption in transit and at rest, 30-day trial, community support; shared environment, system-managed auto-scaling, AWS and Google Cloud.",
+      "url": "https://zilliz.com/pricing/pricing-guide",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Zilliz Cloud Standard — Dedicated — From $126/mo $0.174/CU-hour GCP ($0.175 AWS us-east-1) · storage $0.02–$0.025/GB-month",
+      "description": "Isolated, reserved clusters: performance-optimized about 2M 768-dim vectors per CU (500–1500 QPS, 10 ms), capacity-optimized about 8M per CU (100–300 QPS, 50–100 ms), tiered-storage about 40M per CU (10–50 QPS, 100–1000 ms); manual scaling up to 32 CUs; 30-day trial; backup, restore and basic monitoring.",
+      "url": "https://zilliz.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Zilliz Cloud Enterprise (Dedicated) — From $197/mo AWS us-west-2 list: $0.273/CU-hr performance or capacity · $0.41 tiered · audit log add-on $0.034/CU-hr",
+      "description": "99.95% uptime SLA (99.99% if multi-replica), audit logs, SSO (SAML 2.0), granular RBAC, multi-replica and elastic scaling (up to 2,048 CUs; CU × replica ≤ 204,800), private endpoint and VPC peering, 24/7/365 support with emergency 30-minute response, configurable auto-scaling, multi-AZ, snapshot.",
+      "url": "https://zilliz.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Zilliz Cloud Business Critical — Custom let’s talk · quote only",
+      "description": "Global cluster with high-level availability and disaster recovery, customer-managed encryption keys (CMEK), full-path in-transit encryption (edge TLS and internal), HIPAA-eligible with enhanced data privacy, priority support and rapid incident response, multi-zone, point-in-time recovery.",
+      "url": "https://zilliz.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Zilliz Cloud On-demand Compute (new) — $0.41/CU-hour query CU $0.41 · indexing CU $0.41 · billed by CU-minute",
+      "description": "Run lake-scale search and indexing jobs on zero-copy external data: query jobs and system-managed index builds, pay only for active job runtime, no always-on compute.",
+      "url": "https://zilliz.com/pricing/pricing-guide",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Zilliz Cloud BYOC and Milvus OSS — Custom / $0 BYOC quote only · Milvus Apache 2.0 free",
+      "description": "BYOC: deploy Zilliz Cloud on your own infrastructure with the same features and experience as SaaS dedicated clusters. Milvus: open-source vector database (Apache 2.0, GitHub 46,975 stars) you run yourself.",
+      "url": "https://zilliz.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "turbopuffer launch — $16/mo minimum storage ≤ $0.33/GB · writes ≤ $2.00/GB · queries ≤ $1.00/PB",
+      "description": "All database features on multi-tenant infrastructure, SOC 2 report and GDPR-ready DPA, community Slack and email support; no per-collection or per-namespace limit printed except 100K docs per namespace in the calculator.",
+      "url": "https://turbopuffer.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "turbopuffer scale — $256/mo minimum same usage rates · audit log streams +$128/mo",
+      "description": "All database features plus business associate agreement (BAA), single sign-on (SSO), audit logs, audit log streams (+$128/mo), IP allowlisting, private Slack channel, support hours 8-5.",
+      "url": "https://turbopuffer.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "turbopuffer enterprise — ≥ $4,096/mo +35% usage premium · quote only",
+      "description": "All database features plus single-tenancy, BYOC, private networking, CMEK per namespace, 24/7 support, 99.95% uptime SLA, audit log streams (+$128/mo), audit logs, SSO, BAA, IP allowlisting, private Slack.",
+      "url": "https://turbopuffer.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "LanceDB OSS (Embedded) — $0 Apache 2.0 · GitHub 12,181 stars",
+      "description": "Embedded vector, full-text and hybrid search, multimodal data on the Lance columnar format; runs in your application’s process with data on local disk or object storage; no account, key or card.",
+      "url": "https://github.com/lancedb/lancedb",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "LanceDB Enterprise — Custom AWS Marketplace: 12-month commit $60,000 + $0.01 per LCU unit (1% of a standard CU)",
+      "description": "Distributed fleet: independently scaled query compute, distributed NVMe data cache, platform-managed indexing and compaction, distributed write/read, Arrow Flight SQL analytics, materialized views, tiered index cache, horizontal scaling, BYOC or managed on Kubernetes (AWS, GCP, Azure), SOC 2 Type II, HIPAA, GDPR.",
+      "url": "https://aws.amazon.com/marketplace/pp/prodview-7iy473li6ul34",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/zilliz-vs-turbopuffer-vs-lancedb-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Zilliz Cloud free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Free tier has 5 GB of storage (about one million 768-dim vectors), 2.5 million vCUs a month for search, queries and writes, up to 5 collections and community support, with no payment method required. Above the limits you move to Standard: serverless from $0 a month at $4 per million vCUs and $0.30/GB-month, or dedicated from $126 a month at $0.174 per CU-hour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my Zilliz serverless bill jump?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each read scans the whole collection and costs at least 6 vCUs, so the cost scales with the data scanned and the data returned, not just the number of requests. Zilliz’s own table shows 1M reads on 5M 768-dim vectors = 35M vCUs ($140); 100M reads on the same data is 3.5 billion vCUs, about $14,000. A partition-key filter reduces the scan, and at high QPS a dedicated CU (about $127 a month) is far cheaper."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does turbopuffer price queries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Queries are billed on the data queried, which is the logical size of the queried namespace or 1.28 GB, whichever is greater, plus the data returned at a flat rate per GB, at $1 per petabyte queried. An 80% marginal discount applies to data queried between 32 GB and 128 GB and 96% beyond 128 GB; late-interaction ANN queries are billed as two queries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does turbopuffer have a free tier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every plan has a monthly minimum: launch $16, scale $256, enterprise from $4,096 a month with a 35% usage premium. Unused minimums do not roll over, and usage beyond the minimum is billed at actual rates: storage ≤ $0.33/GB, writes ≤ $2.00/GB, queries ≤ $1.00/PB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does turbopuffer charge writes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every write is billed at least 10 KB even if it is smaller, so a 1 KB write costs the same as a 10 KB write. A batch discount grows with batch size and reaches 50% at about 3.2 MB; non-indexed attributes get a 50% discount that stacks with the batch discount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is LanceDB free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LanceDB Embedded is free Apache 2.0 software (GitHub 12,181 stars) that runs inside your application process on local disk or object storage; you pay for storage, compute and operations. LanceDB Enterprise is a separate commercial distributed edition with quote-only pricing; the official AWS Marketplace listing is a 12-month annual commit of $60,000 plus $0.01 per unit where 1 unit is 1% of a standard compute unit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between LanceDB Embedded and Enterprise?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Embedded runs on a single host in your application process with application-managed indexing and compaction. Enterprise spreads query execution, indexing and maintenance across a cluster with its own query fleet, distributed NVMe cache, Arrow Flight SQL analytics, tiered index cache and platform-managed maintenance, deployed by LanceDB or in your cloud (BYOC) on Kubernetes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheapest for 5 million vectors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 1 million reads and 500,000 writes a month: turbopuffer about $34 a month (above the $16 minimum), Zilliz dedicated capacity-optimized about $128 a month, Zilliz serverless about $149 a month, and LanceDB OSS $0 in licence fees plus your storage and compute. At 100 million reads: Zilliz dedicated stays about $128, turbopuffer rises to about $1,808 and Zilliz serverless to about $14,009."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I self-host Milvus for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Milvus is Apache 2.0 open-source software (GitHub 46,975 stars) that you can run yourself with no licence fee; you pay for the servers, storage and operations, including indexing, compaction, backups and upgrades. Zilliz Cloud BYOC also runs the managed platform on your own infrastructure, at a custom price."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Zilliz Cloud vs turbopuffer vs LanceDB Pricing Compared",
+      "item": "https://a2alabs.dev/en/zilliz-vs-turbopuffer-vs-lancedb-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Zilliz Cloud vs turbopuffer vs LanceDB 2027: Free Vector-DB Limits, Read and Write Meters and the Bill When Queries Explode",
+  "description": "Zilliz Cloud vs turbopuffer vs LanceDB pricing checked 2027-01-02 01:50 KST: Zilliz Free covers 5 GB and 2.5M vCUs a month, serverless is $4 per million vCUs plus $0.30/GB-month and dedicated clusters start at $126 a month; turbopuffer has no free tier, starts at a $16 monthly minimum with $0.33/GB storage, $2/GB writes and $1/PB queries; LanceDB is free Apache 2.0 self-hosted and Enterprise is quote only ($60,000 a year on AWS Marketplace).",
+  "url": "https://a2alabs.dev/en/zilliz-vs-turbopuffer-vs-lancedb-pricing.html",
+  "image": "https://a2alabs.dev/en/og/zilliz-vs-turbopuffer-vs-lancedb-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-02 01:50 KST · USD</li>
+      <li>Serverless and dedicated vector databases · free limits, read/write meters, self-hosting</li>
+      <li>Zilliz Cloud and Milvus · turbopuffer · LanceDB</li>
+    </ul>
+    <h1>
+      Zilliz Cloud vs turbopuffer vs LanceDB 2027: Free Vector-DB Limits, Read and Write Meters and the Bill When Queries Explode
+      <span class="h1-sub">All three store and search vectors and all three can be tried without a sales call, but only Zilliz has a free managed tier; turbopuffer is a commercial-only service with a monthly minimum, and LanceDB is free open-source software whose paid Enterprise edition is quote only.</span>
+    </h1>
+    <div class="lede">
+      <p>Zilliz Cloud, turbopuffer and LanceDB all sell vector storage and fast similarity search for AI applications, and all three can be started without a contract. Their pricing models are not alike. Zilliz Cloud has a free managed tier (5 GB and 2.5 million vCUs a month) and then two very different paths: serverless metered per vCU and gigabyte, or dedicated clusters billed per compute unit per hour. turbopuffer has no free tier and charges a monthly minimum on every plan, then per gigabyte of logical storage and writes and per petabyte of queries. LanceDB is an Apache 2.0 embedded library you run yourself for free; its distributed Enterprise edition is sold through a contact form and an AWS Marketplace annual commit.</p>
+      <p>This guide reads the official pricing pages, list prices, billing FAQs and documentation of Zilliz, turbopuffer and LanceDB on 2027-01-02 01:50 KST, prices 5 million 768-dimension vectors at 1 million and at 100 million reads a month, and lists what the pages leave out.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-02T01:50+09:00">2027-01-02 01:50 KST</time> (16:50 UTC)</li>
+      <li><strong>Basis</strong>Official pricing pages, list-price and billing documentation, rate cards</li>
+      <li><strong>Currency</strong>USD, before tax</li>
+      <li><strong>Plans</strong>Zilliz Cloud Free, Standard (Serverless, Dedicated), Enterprise, Business Critical, On-demand Compute, BYOC and Milvus OSS · turbopuffer launch, scale, enterprise · LanceDB OSS (Embedded), LanceDB Enterprise</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-02 01:50 KST · USD · Vector database pricing · official pages · Prices may change</p>
+        <p>Every figure comes from the vendor’s own pricing page, list-price page, FAQ or documentation read on 2027-01-02 01:50 KST. All three quote USD before tax. Zilliz’s serverless list price appeared only when the list-price page was set to the Standard plan and Google Cloud us-west1; the AWS regions checked showed serverless as not available. turbopuffer publishes “≤” ceiling rates rather than flat prices. LanceDB’s pricing URL redirects to a demo form, so its only public USD figures are an AWS Marketplace annual commit and a compute-unit rate. Each gap is marked as not disclosed instead of estimated.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> What do Zilliz Cloud, turbopuffer and LanceDB cost for 5 million vectors at 1 million and 100 million reads a month?</h2>
+      <p class="section-lead">At 5 million 768-dimension vectors with 1 million reads and 500,000 writes a month, turbopuffer comes to about $34 a month above its $16 minimum, a Zilliz dedicated capacity-optimized cluster to about $128 a month, Zilliz serverless to about $149 a month, and LanceDB OSS to $0 in licence fees; at 100 million reads a month, Zilliz serverless jumps to about $14,000 while a dedicated cluster stays near $128 and turbopuffer reaches about $1,800.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · Zilliz Cloud vs turbopuffer vs LanceDB · CHECKED 2027-01-02 01:50 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer: Zilliz Cloud, turbopuffer and LanceDB at a glance (USD, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Prototype under 5 GB and 2.5 million vCUs a month</th>
+                <td><strong>Zilliz Cloud Free</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">5 GB storage · 2.5M vCUs/month · up to 5 collections</span></td>
+                <td>Managed Milvus with 5 GB of storage (about one million 768-dimensional vectors), 2.5 million vCUs a month for search, queries and writes, up to 5 collections, community support, no payment method required.</td>
+                <td class="qa-trap">The free tier stops at 5 GB, 2.5 million vCUs and 5 collections; beyond that you need Standard, and each read costs a minimum of 6 vCUs. The free tier page does not print an overage path.</td>
+              </tr>
+              <tr>
+                <th scope="row">5M 768-dim vectors, 1M reads and 500k writes a month on serverless</th>
+                <td><strong>Zilliz Cloud Standard — Serverless</strong></td>
+                <td><span class="price-main">≈ $149/mo</span><br><span class="price-sub">storage $7.50 + reads $140 + writes $1.84 · $5,376 over three years</span></td>
+                <td>Pay per vCU ($4 per million) and per GB-month ($0.30), billed only for what your read and write operations consume, 30-day trial, backup and restore, encryption in transit and at rest.</td>
+                <td class="qa-trap">Each read scans the whole collection and costs at least 6 vCUs; 1M reads on 5M 768-dim vectors is 35M vCUs ($140). Each write request rounds up to the next whole vCU and an upsert adds 1 vCU per entity; bulk imports are free. The serverless list price appeared on the Standard plan in GCP us-west1; the AWS regions checked showed it as not available.</td>
+              </tr>
+              <tr>
+                <th scope="row">Same workload on turbopuffer launch</th>
+                <td><strong>turbopuffer launch</strong></td>
+                <td><span class="price-main">≈ $34/mo</span><br><span class="price-sub">17.92 GB × $0.33 + 5 GB writes × $2 + 17.92 PB × $1 · min $16 · $1,218 over three years</span></td>
+                <td>All database features on multi-tenant infrastructure, SOC 2 report and GDPR-ready DPA, community Slack and email support; storage ≤ $0.33/GB, writes ≤ $2.00/GB, queries ≤ $1.00/PB, logical-byte billing.</td>
+                <td class="qa-trap">There is no free tier: every plan has a monthly minimum ($16 on launch) and unused minimums do not roll over. Every write is billed at least 10 KB even if it is smaller; a query bills the greater of the namespace’s logical size or 1.28 GB, so query cost scales with the size of the whole namespace, not the rows returned.</td>
+              </tr>
+              <tr>
+                <th scope="row">Same workload on LanceDB open source</th>
+                <td><strong>LanceDB OSS (Embedded)</strong></td>
+                <td><span class="price-main">$0 licence</span><br><span class="price-sub">Apache 2.0 · you pay storage and compute</span></td>
+                <td>Embedded vector, full-text and hybrid search and multimodal data on the Lance columnar format; runs in your application process with data on local disk or object storage; no account, key or card.</td>
+                <td class="qa-trap">Embedded runs in a single process, so scale is limited to one host, and indexing and compaction are application-managed rather than platform-managed. You pay for object storage, servers and operations, and there is no managed SLA or support.</td>
+              </tr>
+              <tr>
+                <th scope="row">5M vectors on a Zilliz dedicated cluster</th>
+                <td><strong>Zilliz Cloud Standard — Dedicated (capacity-optimized)</strong></td>
+                <td><span class="price-main">≈ $128/mo</span><br><span class="price-sub">1 CU × $0.174/hr × 730 + 25 GB storage × $0.02 · $4,590 over three years</span></td>
+                <td>Isolated, reserved cluster billed per CU per hour ($0.174/hr performance-optimized or capacity-optimized on GCP us-west1; $0.175 on AWS us-east-1), 1 CU handles about 8 million 768-dim vectors capacity-optimized (2M performance-optimized, 40M tiered-storage), storage $0.02/GB-month.</td>
+                <td class="qa-trap">Standard Dedicated starts at $126 a month, so one CU is the practical floor even if 5M vectors fit under one CU’s capacity. Storage continues while a cluster is suspended; storage is billed with a 1-hour minimum and backups with a 1-day minimum; 30-day trial then paid.</td>
+              </tr>
+              <tr>
+                <th scope="row">Enterprise needing SSO, audit logs, a BAA and private networking</th>
+                <td><strong>Zilliz Enterprise or turbopuffer scale/enterprise</strong></td>
+                <td><span class="price-main">From $197/mo or $256/mo</span><br><span class="price-sub">Zilliz Enterprise from $197/mo (Dedicated) · turbopuffer scale $256/mo minimum · enterprise from $4,096/mo</span></td>
+                <td>Zilliz Enterprise: 99.95% uptime SLA, audit logs, SSO (SAML 2.0), granular RBAC, multi-replica and elastic scaling, private endpoint and VPC peering, 24/7/365 support, list rates $0.273/CU-hour performance or capacity, $0.41 tiered, audit log add-on $0.034/CU-hour, storage $0.025/GB-month. turbopuffer scale: BAA, SSO, audit logs, IP allowlisting, private Slack, 8-5 support; enterprise adds single-tenancy, BYOC, private networking, CMEK per namespace, 24/7 and a 99.95% uptime SLA.</td>
+                <td class="qa-trap">turbopuffer’s enterprise plan starts at $4,096 a month with a 35% usage premium, and audit log streams cost $128/mo on scale and enterprise; Zilliz Enterprise list rates are higher than Standard ($0.273 vs $0.174 per CU-hour) and the Enterprise plan starts at $197 a month; LanceDB Enterprise is quote only.</td>
+              </tr>
+              <tr>
+                <th scope="row">100 million reads a month on 5M vectors</th>
+                <td><strong>Zilliz dedicated cluster (not serverless)</strong></td>
+                <td><span class="price-main">≈ $128/mo vs ≈ $14,009/mo serverless</span><br><span class="price-sub">1 CU capacity-optimized handles 100–300 QPS · serverless 100M reads = 3.5B vCUs = $14,000</span></td>
+                <td>A dedicated capacity-optimized CU ($0.174/hr, about $127 a month) is sized for 100–300 QPS, which covers 100 million reads a month at roughly 38 queries a second average, plus storage at $0.02/GB-month.</td>
+                <td class="qa-trap">On serverless the same 100 million reads at 5M 768-dim vectors cost 3.5 billion vCUs — $14,000 a month — because each read scans the collection. turbopuffer bills 100M × 17.92 GB = 1,792 PB at $1/PB = $1,792 plus storage and writes (about $1,808), so the cheapest choice flips completely between serverless and dedicated.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Prices are list prices before tax read 2027-01-02 01:50 KST. The 5M-vector example is our own arithmetic with stated assumptions: 768-dimension f32 vectors (3,072 bytes each) at turbopuffer plus 512 bytes of attributes = 17.92 GB logical, and 25 GB at Zilliz (its free-tier rule of thumb is 5 GB per 1M 768-dim vectors); 1M reads on 5M 768-dim vectors = 35M vCUs ($140) from Zilliz’s serverless cost doc; 500k single-vector writes at turbopuffer are billed at the 10 KB minimum each = 5 GB; 100M reads = 3.5B vCUs at Zilliz serverless. It is not a quote.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">Zilliz Cloud is the only one of the three with a free managed tier: 5 GB, 2.5 million vCUs a month and 5 collections. Above it, the choice between serverless and dedicated decides the bill: serverless is $4 per million vCUs and $0.30 per GB-month, which is about $149 a month at 5 million 768-dimension vectors, 1 million reads and 500,000 writes — but the same dataset with 100 million reads costs 3.5 billion vCUs, or about $14,000 a month, because every read scans the collection. A single capacity-optimized dedicated compute unit at $0.174 an hour (about $127 a month, $4,590 over three years with storage) handles 8 million vectors and 100–300 queries per second, so it is far cheaper once reads are heavy. turbopuffer has no free tier and a $16 monthly minimum on launch ($256 on scale, from $4,096 a month on enterprise), then $0.33/GB storage, $2/GB writes and $1 per petabyte queried; at 5 million vectors its logical-byte billing comes to about $34 a month, and 100 million reads reach about $1,800. LanceDB is free Apache 2.0 software you embed in one process, with storage and compute on your bill, while its distributed Enterprise edition is quote only — the official AWS Marketplace listing shows a $60,000 12-month commit plus $0.01 per 1% compute unit.</p>
+        <ul class="tldr-points">
+          <li>Zilliz Cloud Free: $0 with 5 GB of storage (about 1 million 768-dim vectors), 2.5 million vCUs a month for search, queries and writes, up to 5 collections, community support and no payment method required.</li>
+          <li>Zilliz Cloud Standard: serverless from $0 a month, $4 per million vCUs and $0.30 per GB-month (GCP us-west1 list price) or dedicated from $126 a month at $0.174 per CU-hour (GCP) or $0.175 (AWS us-east-1); dedicated storage $0.02–$0.025 per GB-month.</li>
+          <li>Zilliz serverless cost rules: insert 1 KB = 0.25 vCU, delete 1 vCU per entity (even if the key does not exist), upsert = data KB × 0.25 + 1 vCU per entity, every write request rounds up to 1 vCU, every read costs at least 6 vCUs, bulk imports are free; 1M reads on 5M 768-dim vectors = 35M vCUs ($140), on 10M = 55M ($220).</li>
+          <li>Zilliz dedicated capacity: a performance-optimized CU handles about 2 million 768-dim vectors (500–1500 QPS, 10 ms), capacity-optimized about 8 million (100–300 QPS, 50–100 ms), tiered-storage about 40 million (10–50 QPS, 100–1000 ms); from $63, $16 and $5 per million vectors per month respectively.</li>
+          <li>Zilliz Enterprise (from $197/month dedicated): 99.95% uptime SLA (99.99% with multi-replica), audit logs, SSO (SAML 2.0), granular RBAC, multi-replica and elastic scaling, private endpoint and VPC peering, 24/7/365 support; list rates $0.273/CU-hour performance or capacity, $0.41 tiered, audit log add-on $0.034/CU-hour, storage $0.025/GB-month, class 1 requests $5/M, class 2 $0.4/M; Business Critical adds CMEK, HIPAA eligibility and global clusters, quote only.</li>
+          <li>Zilliz suspended clusters: vector database charges stop while creating, suspending, resuming or suspended, but storage charges continue until the cluster is deleted; storage has a 1-hour minimum and backups a 1-day minimum; the annual plan adds credits based on usage.</li>
+          <li>turbopuffer: launch $16/month minimum, scale $256/month minimum, enterprise from $4,096/month with a 35% usage premium; rates storage ≤ $0.33/GB, writes ≤ $2.00/GB, queries ≤ $1.00/PB; audit log streams +$128/mo; scale adds BAA, SSO, audit logs, IP allowlisting and 8-5 support; enterprise adds single-tenancy, BYOC, private networking, CMEK per namespace, 24/7 and a 99.95% SLA.</li>
+          <li>turbopuffer meters: logical bytes (f32 4 bytes/dimension; f16 2 bytes for storage and querying but 4 bytes per dimension for writes); indexed attributes billed at the same rate, non-indexed attributes at 50% off; every write is billed at least 10 KB and batches get up to 50% off at about 3.2 MB; a query bills the greater of the namespace’s logical size or 1.28 GB plus data returned, with 80% marginal discount between 32 GB and 128 GB and 96% beyond 128 GB; unused minimums do not roll over.</li>
+          <li>LanceDB: OSS core Apache 2.0, GitHub 12,181 stars, embedded single-process library with data on local disk or object storage and manual indexing and compaction; Enterprise is distributed (BYOC or managed on Kubernetes, Arrow Flight SQL, platform-managed maintenance, SOC 2 Type II, HIPAA, GDPR) and quote only — AWS Marketplace lists a 12-month annual commit at $60,000 plus $0.01 per unit where 1 unit = 1% of a standard compute unit.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Free 5 GB and 2.5M vCUs · serverless $4/M vCUs · dedicated from $126</span>
+          <h3>Zilliz Cloud (and Milvus)</h3>
+          <p class="pick-price">Free $0 · Standard serverless from $0/mo · Standard dedicated from $126/mo · Enterprise from $197/mo · Business Critical custom</p>
+          <p>The only free managed tier here: 5 GB and 2.5 million vCUs a month. Serverless meters every read and write in vCUs at $4 per million, which is cheap at 1 million reads and about $14,000 at 100 million; a single dedicated CU at $0.174 an hour (about $127 a month) is far cheaper for heavy reads.</p>
+          <a class="pick-link" href="#card-zilliz">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">No free tier · $16 monthly minimum · $1 per petabyte queried</span>
+          <h3>turbopuffer</h3>
+          <p class="pick-price">launch $16/mo minimum · scale $256/mo minimum · enterprise from $4,096/mo + 35% premium</p>
+          <p>Commercial-only, with logical-byte billing: $0.33/GB storage, $2/GB writes (10 KB minimum per write) and $1 per petabyte queried. At 5 million vectors that is about $34 a month; at 100 million reads it climbs to about $1,800 because every query bills the greater of the namespace size or 1.28 GB.</p>
+          <a class="pick-link" href="#card-turbopuffer">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Free Apache 2.0 self-hosted · Enterprise quote only ($60,000/yr on AWS Marketplace)</span>
+          <h3>LanceDB</h3>
+          <p class="pick-price">OSS Embedded $0 licence · Enterprise custom (AWS Marketplace 12-month commit $60,000)</p>
+          <p>Free Apache 2.0 library that runs inside your application process on local disk or object storage; you pay storage, compute and operations. The distributed Enterprise edition is quote only — the official AWS Marketplace listing is a $60,000 12-month commit plus $0.01 per 1% compute unit.</p>
+          <a class="pick-link" href="#card-lancedb">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Where do vector database meters hide the real bill?</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Every read scans the collection, every write has a floor, and every plan has a minimum</p>
+            <p>Zilliz Cloud has the most moving parts because it sells two products under one name. The free tier is generous on paper (5 GB, 2.5 million vCUs a month, up to 5 collections), but serverless billing is where the surprises live. A read is billed by the data scanned, and Zilliz’s docs say each search or query scans the whole collection unless you filter on a partition key — the size of the result set matters too, because returning the vector field costs far more vCUs than returning IDs. Every read costs a minimum of 6 vCUs, and the published example table shows the scale: 1 million reads on 1 million 768-dim vectors is 15 million vCUs ($60), on 5 million it is 35 million ($140), on 10 million 55 million ($220). Scaled to 100 million reads on 5 million vectors, the same rate gives 3.5 billion vCUs, about $14,000 a month, whereas one capacity-optimized dedicated compute unit at $0.174 an hour (about $127 a month) is sized for 100–300 QPS and 8 million vectors. That is the single biggest trap: serverless is brilliant at low traffic and ruinous at high query volume, and dedicated clusters start at a $126 monthly floor (Enterprise $197), so the cheap option flips depending on QPS. Writes have their own floors: insert 1 KB = 0.25 vCU, delete 1 vCU per entity even when the primary key does not exist, upsert = size × 0.25 + 1 vCU per entity, and every write request rounds up to at least 1 vCU so small unbatched writes cost far more per row. Storage is separate at $0.30/GB-month on serverless ($0.02–$0.025 on dedicated), a suspended cluster still pays storage until deleted, and storage has a 1-hour minimum while backups have a 1-day minimum. Finally, the serverless list price we could read was on the Standard plan in Google Cloud us-west1; the AWS regions checked on the same list-price page showed serverless as not available, so region choice changes what you can buy.</p>
+            <p>turbopuffer is refreshingly direct — no free tier, three plans with monthly minimums ($16 launch, $256 scale, from $4,096 enterprise with a 35% usage premium) — and the traps are in the meter definitions. Storage, writes and queries are all billed on logical bytes, not physical bytes: each vector dimension uses 4 bytes in f32, and f16 uses 2 bytes for storage and querying but still counts 4 bytes per dimension for writes because f16 does not lower the cost of maintaining the ANN index linearly. Indexed attributes (vectors, filters, full-text fields) are billed at the same rate as vectors; attributes explicitly not indexed get a 50% discount; with multiple vector columns, filterable attributes are billed once per vector column. Writes have a minimum charge: every write is billed at least 10 KB even if the actual write is 1 KB, and there is a batch discount that grows with batch size to 50% at about 3.2 MB — so writing one vector per request is up to ten times more expensive per byte than batching. Queries are the quiet monster: the data queried is the logical size of the queried namespace or 1.28 GB, whichever is greater, and that is charged for every query, so a 17.92 GB namespace with 100 million queries bills 1,792 PB. There are marginal discounts on data queried between 32 GB and 128 GB (80%) and beyond 128 GB (96%), plus a flat rate per GB returned, and late-interaction ANN queries are billed as two queries. Finally, unused minimum commitments do not roll over to the next month, and beyond the minimum you pay actual usage — so the $16 launch plan is a floor, not a credit.</p>
+            <p>LanceDB’s trap is the gap between the free library and the paid product. The open-source core is Apache 2.0 and free, and the docs are clear about what you are taking on: LanceDB Embedded runs inside your application’s process, is limited to a single host, and requires application-managed indexing and compaction — the docs list index maintenance, compaction, cache and distributed scale as the reasons to move to Enterprise. There is no self-serve cloud rate card: lancedb.com/pricing redirects to a contact/demo form, and the documentation now covers only Embedded (OSS) and Enterprise. The only public USD figures are on AWS Marketplace, where LanceDB Enterprise is listed as a 12-month annual commit with a $60,000 commit amount (customisable through a private offer) plus a usage dimension of $0.01 per LCU unit, where each unit is 1% of a standard LanceDB Compute Unit; all fees are non-refundable and non-cancellable except as required by law. Enterprise adds the distributed query fleet, NVMe data cache, platform-managed indexing and compaction, Arrow Flight SQL, BYOC or managed deployment on Kubernetes, SOC 2 Type II, HIPAA and GDPR. For a team that wants a managed service with a public monthly price, the $60,000-a-year listing is the number to plan against until a quote says otherwise.</p>
+          <p class="quote">“During each search or query, Zilliz Cloud scans the whole collection in a cluster. If you use a partition key as a filter during a search or query, Zilliz Cloud will only scan part of the collection that matches the specified partition key. … Each read operation will cost a minimum of 6 vCUs.” — Zilliz Cloud serverless cost docs. “Minimum charge: Every write is billed at least 10 KB, even if the actual size is smaller. … Data queried is calculated as the logical size of the queried namespace or 1.28 GB, whichever is greater.” — turbopuffer pricing FAQ. “Unused amounts don’t roll over to the next month.” — turbopuffer pricing FAQ. “LanceDB Embedded runs in your application’s process … LanceDB Embedded requires application-managed maintenance; Enterprise schedules it in the background.” — LanceDB docs. “Commit Amount: $60,000.00 … lcu: LanceDB Usage (each unit is 1 percent of standard LCU): $0.01.” — AWS Marketplace listing for LanceDB Enterprise.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do Zilliz Cloud, turbopuffer and LanceDB compare plan by plan?</h2>
+      <p class="section-lead">Rows are grouped by vendor: Zilliz Cloud and Milvus first, then turbopuffer, then LanceDB OSS and Enterprise. Each row links to the official page or document it came from.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Zilliz Cloud, turbopuffer and LanceDB plans, limits and billing terms (USD, before tax)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Product · Plan<br><span class="th-sub">pricing model</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD, before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">included</span></th>
+              <th scope="col">Free limit · cap<br><span class="th-sub">when the bill starts</span></th>
+              <th scope="col">Billing<br><span class="th-sub">meter, what counts</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Zilliz Cloud</span>
+                <span class="prod-name">Free</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">no payment method required</span><span class="cta-cell"><a class="cta-sm" href="https://zilliz.com/pricing" data-tool="zilliz" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Zilliz Cloud">Check pricing</a></span></td>
+              <td>5 GB storage (about one million 768-dim vectors), 2.5 million vCUs a month for search, queries and writes, up to 5 collections, community support via Slack invite.</td>
+              <td>5 GB storage, 2.5M vCUs a month, 5 collections.</td>
+              <td>Nothing printed for overage; above the free tier you move to Standard (serverless from $0 or dedicated from $126/month).</td>
+              <td class="trap-cell">Minimum 6 vCUs per read; no audit logs, SSO, SLA or private networking; shared environment; over the limits requires an upgrade.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Zilliz Cloud</span>
+                <span class="prod-name">Standard — Serverless</span>
+              </th>
+              <td><span class="price-main">From $0/mo</span><span class="price-sub">$4 per million vCUs · storage $0.30/GB-month (GCP us-west1 list price)</span><span class="cta-cell"><a class="cta-sm" href="https://zilliz.com/pricing/pricing-guide" data-tool="zilliz" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Zilliz Cloud">Check pricing</a></span></td>
+              <td>Managed vector database with core APIs, backup and restore, basic monitoring, encryption in transit and at rest, 30-day trial, community support; shared environment, system-managed auto-scaling, AWS and Google Cloud.</td>
+              <td>Pay per operation; no monthly floor printed. Reads minimum 6 vCUs each; writes round up to 1 vCU per request.</td>
+              <td>vCU unit price $4 per million vCUs; storage $0.30/GB-month; data transfer first 100 GB free then public egress $0.12/GB (GCP); read vCUs scale with data scanned and returned; write vCUs scale with KB inserted and entities deleted.</td>
+              <td class="trap-cell">Each read scans the whole collection; 100M reads on 5M 768-dim vectors is 3.5B vCUs ($14,000). Upserts add 1 vCU per entity; bulk import free; the list price page showed serverless as not available in the AWS regions checked and available in GCP us-west1.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Zilliz Cloud</span>
+                <span class="prod-name">Standard — Dedicated</span>
+              </th>
+              <td><span class="price-main">From $126/mo</span><span class="price-sub">$0.174/CU-hour GCP ($0.175 AWS us-east-1) · storage $0.02–$0.025/GB-month</span><span class="cta-cell"><a class="cta-sm" href="https://zilliz.com/pricing" data-tool="zilliz" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Zilliz Cloud">Check pricing</a></span></td>
+              <td>Isolated, reserved clusters: performance-optimized about 2M 768-dim vectors per CU (500–1500 QPS, 10 ms), capacity-optimized about 8M per CU (100–300 QPS, 50–100 ms), tiered-storage about 40M per CU (10–50 QPS, 100–1000 ms); manual scaling up to 32 CUs; 30-day trial; backup, restore and basic monitoring.</td>
+              <td>Billed per CU per hour, hourly; dedicated plan starts at $126/month (about one capacity-optimized CU).</td>
+              <td>CU-hour rate $0.174 (GCP) or $0.175 (AWS us-east-1) for performance or capacity, $0.261/$0.263 for tiered-storage; dedicated storage billed hourly at $0.02–$0.025/GB-month; backup, volume and request charges as listed.</td>
+              <td class="trap-cell">One CU is the practical floor even for 5M vectors; storage continues while suspended; storage minimum 1 hour and backup minimum 1 day; no SSO, audit logs or SLA (Enterprise only).</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Zilliz Cloud</span>
+                <span class="prod-name">Enterprise (Dedicated)</span>
+              </th>
+              <td><span class="price-main">From $197/mo</span><span class="price-sub">AWS us-west-2 list: $0.273/CU-hr performance or capacity · $0.41 tiered · audit log add-on $0.034/CU-hr</span><span class="cta-cell"><a class="cta-sm" href="https://zilliz.com/pricing" data-tool="zilliz" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Zilliz Cloud">Check pricing</a></span></td>
+              <td>99.95% uptime SLA (99.99% if multi-replica), audit logs, SSO (SAML 2.0), granular RBAC, multi-replica and elastic scaling (up to 2,048 CUs; CU × replica ≤ 204,800), private endpoint and VPC peering, 24/7/365 support with emergency 30-minute response, configurable auto-scaling, multi-AZ, snapshot.</td>
+              <td>From $197/month dedicated; billing per CU-hour.</td>
+              <td>List rates (AWS us-west-2): performance or capacity $0.273/CU-hr, tiered $0.41, audit log add-on $0.034/CU-hr, storage $0.025/GB-month, backup $0.025, class 1 requests $5/M, class 2 $0.4/M, public egress $0.09/GB (NA/EU) to $0.14/GB (Asia/Oceania).</td>
+              <td class="trap-cell">Enterprise list rates are about 56% higher than Standard’s for the same CU type; audit log is a paid add-on; Business Critical features such as CMEK and HIPAA are a separate tier.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Zilliz Cloud</span>
+                <span class="prod-name">Business Critical</span>
+              </th>
+              <td><span class="price-main">Custom</span><span class="price-sub">let’s talk · quote only</span><span class="cta-cell"><a class="cta-sm" href="https://zilliz.com/pricing" data-tool="zilliz" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Zilliz Cloud">Check pricing</a></span></td>
+              <td>Global cluster with high-level availability and disaster recovery, customer-managed encryption keys (CMEK), full-path in-transit encryption (edge TLS and internal), HIPAA-eligible with enhanced data privacy, priority support and rapid incident response, multi-zone, point-in-time recovery.</td>
+              <td>Custom.</td>
+              <td>Custom contract via sales.</td>
+              <td class="trap-cell">No list price; CMEK, full-path encryption and HIPAA are reserved for this tier; the bypass/parallel features listed in the table require a demo.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Zilliz Cloud</span>
+                <span class="prod-name">On-demand Compute (new)</span>
+              </th>
+              <td><span class="price-main">$0.41/CU-hour</span><span class="price-sub">query CU $0.41 · indexing CU $0.41 · billed by CU-minute</span><span class="cta-cell"><a class="cta-sm" href="https://zilliz.com/pricing/pricing-guide" data-tool="zilliz" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Zilliz Cloud">Check pricing</a></span></td>
+              <td>Run lake-scale search and indexing jobs on zero-copy external data: query jobs and system-managed index builds, pay only for active job runtime, no always-on compute.</td>
+              <td>Pay only for active job runtime; charge = CU size × active minutes × CU-hour price / 60.</td>
+              <td>Query CU $0.41/CU-hour; indexing CU $0.41/CU-hour; billed by CU-minute.</td>
+              <td class="trap-cell">Both query and indexing CUs are $0.41; there is no free allowance printed for on-demand compute and it is sold as a separate option from clusters.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Zilliz Cloud</span>
+                <span class="prod-name">BYOC and Milvus OSS</span>
+              </th>
+              <td><span class="price-main">Custom / $0</span><span class="price-sub">BYOC quote only · Milvus Apache 2.0 free</span><span class="cta-cell"><a class="cta-sm" href="https://zilliz.com/pricing" data-tool="zilliz" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Zilliz Cloud">Check pricing</a></span></td>
+              <td>BYOC: deploy Zilliz Cloud on your own infrastructure with the same features and experience as SaaS dedicated clusters. Milvus: open-source vector database (Apache 2.0, GitHub 46,975 stars) you run yourself.</td>
+              <td>BYOC custom; Milvus self-host has no licence fee.</td>
+              <td>BYOC via sales; Milvus costs your infrastructure and operations.</td>
+              <td class="trap-cell">BYOC has no public price; Milvus OSS self-hosting means you operate indexing, compaction, backups and upgrades yourself.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">turbopuffer</span>
+                <span class="prod-name">launch</span>
+              </th>
+              <td><span class="price-main">$16/mo minimum</span><span class="price-sub">storage ≤ $0.33/GB · writes ≤ $2.00/GB · queries ≤ $1.00/PB</span><span class="cta-cell"><a class="cta-sm" href="https://turbopuffer.com/pricing" data-tool="turbopuffer" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — turbopuffer">Check pricing</a></span></td>
+              <td>All database features on multi-tenant infrastructure, SOC 2 report and GDPR-ready DPA, community Slack and email support; no per-collection or per-namespace limit printed except 100K docs per namespace in the calculator.</td>
+              <td>$16/month minimum usage; no free tier.</td>
+              <td>Logical bytes: storage ≤ $0.33/GB, writes ≤ $2.00/GB (minimum 10 KB per write), queries ≤ $1.00/PB (data queried = greater of namespace logical size or 1.28 GB, plus data returned).</td>
+              <td class="trap-cell">Unused minimum does not roll over; commercial-only model with no free tier; no SSO, BAA or audit logs on launch.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">turbopuffer</span>
+                <span class="prod-name">scale</span>
+              </th>
+              <td><span class="price-main">$256/mo minimum</span><span class="price-sub">same usage rates · audit log streams +$128/mo</span><span class="cta-cell"><a class="cta-sm" href="https://turbopuffer.com/pricing" data-tool="turbopuffer" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — turbopuffer">Check pricing</a></span></td>
+              <td>All database features plus business associate agreement (BAA), single sign-on (SSO), audit logs, audit log streams (+$128/mo), IP allowlisting, private Slack channel, support hours 8-5.</td>
+              <td>$256/month minimum usage.</td>
+              <td>Same rates: storage ≤ $0.33/GB, writes ≤ $2.00/GB, queries ≤ $1.00/PB.</td>
+              <td class="trap-cell">The jump from $16 to $256 is the price of SSO, BAA and audit logs; audit log streams cost $128/mo extra; there is still no single-tenancy or BYOC.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">turbopuffer</span>
+                <span class="prod-name">enterprise</span>
+              </th>
+              <td><span class="price-main">≥ $4,096/mo</span><span class="price-sub">+35% usage premium · quote only</span><span class="cta-cell"><a class="cta-sm" href="https://turbopuffer.com/pricing" data-tool="turbopuffer" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — turbopuffer">Check pricing</a></span></td>
+              <td>All database features plus single-tenancy, BYOC, private networking, CMEK per namespace, 24/7 support, 99.95% uptime SLA, audit log streams (+$128/mo), audit logs, SSO, BAA, IP allowlisting, private Slack.</td>
+              <td>≥ $4,096/month; 35% usage premium.</td>
+              <td>Minimum $4,096/month plus 35% usage premium; volume and custom terms negotiable.</td>
+              <td class="trap-cell">The 35% usage premium applies on top of the rates (or a negotiated alternative); enterprise features like private networking and CMEK are only here; there are no migration tools — only Enterprise Solutions Engineering helps large customers.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">LanceDB</span>
+                <span class="prod-name">OSS (Embedded)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">Apache 2.0 · GitHub 12,181 stars</span><span class="cta-cell"><a class="cta-sm" href="https://github.com/lancedb/lancedb" data-tool="lancedb" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — LanceDB">Check pricing</a></span></td>
+              <td>Embedded vector, full-text and hybrid search, multimodal data on the Lance columnar format; runs in your application’s process with data on local disk or object storage; no account, key or card.</td>
+              <td>No licence fee; limited by one host’s resources.</td>
+              <td>You pay for object storage, servers, backups and staff; no LanceDB invoice for the OSS library.</td>
+              <td class="trap-cell">Single process, manual indexing and compaction, in-process caches; no distributed query fleet, Arrow Flight SQL or platform-managed maintenance; no managed SLA or support.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">LanceDB</span>
+                <span class="prod-name">Enterprise</span>
+              </th>
+              <td><span class="price-main">Custom</span><span class="price-sub">AWS Marketplace: 12-month commit $60,000 + $0.01 per LCU unit (1% of a standard CU)</span><span class="cta-cell"><a class="cta-sm" href="https://aws.amazon.com/marketplace/pp/prodview-7iy473li6ul34" data-tool="lancedb" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — LanceDB">Check pricing</a></span></td>
+              <td>Distributed fleet: independently scaled query compute, distributed NVMe data cache, platform-managed indexing and compaction, distributed write/read, Arrow Flight SQL analytics, materialized views, tiered index cache, horizontal scaling, BYOC or managed on Kubernetes (AWS, GCP, Azure), SOC 2 Type II, HIPAA, GDPR.</td>
+              <td>Annual commit (customisable via private offer); usage draws against the commit.</td>
+              <td>AWS Marketplace listing: 12-month contract, commit amount $60,000, additional usage dimension lcu at $0.01 per unit (each unit = 1% of standard LanceDB Compute Unit); billed through your AWS account; fees non-refundable and non-cancellable except as required by law.</td>
+              <td class="trap-cell">lancedb.com/pricing redirects to a demo form — no self-serve rate card, free tier or monthly plan is published; the public Marketplace listing is an annual commit from $60,000, and lancedb.com only says Enterprise is quote-based.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Zilliz prices come from zilliz.com/pricing, the list-price page (pricing-guide), the free-tier page and docs.zilliz.com serverless cost docs; turbopuffer from turbopuffer.com/pricing; LanceDB from GitHub, docs.lancedb.com and the AWS Marketplace listing. All read 2027-01-02 01:50 KST before tax. Three-year totals are our own arithmetic for the stated workload and exclude taxes, backups and support.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What does each vendor actually count when it bills you?</h2>
+      <p class="section-lead">Three cards cover the meter each vendor uses, the caps that move you to a paid tier and the extras that sit outside the headline price.</p>
+
+      <div class="cards">
+        <article class="card" id="card-zilliz" aria-labelledby="card-card-zilliz-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Free 5 GB and 2.5M vCUs · serverless $4/M vCUs · dedicated from $126</span>
+          </div>
+          <h3 id="card-card-zilliz-title">Zilliz Cloud — serverless metered per vCU, dedicated metered per CU-hour</h3>
+          <p class="card-price">Free $0 · Standard serverless from $0/mo · Standard dedicated from $126/mo · Enterprise from $197/mo · Business Critical custom</p>
+          <dl class="specs">
+            <dt>Free</dt><dd>5 GB storage (about 1 million 768-dim vectors), 2.5 million vCUs a month, up to 5 collections, community support, no payment method. Built on Milvus.</dd>
+            <dt>Serverless meter</dt><dd>vCU unit price $4 per million; insert 1 KB = 0.25 vCU, delete 1 vCU per entity (even if missing), upsert = KB × 0.25 + 1 vCU per entity; every write request rounds up to 1 vCU; every read costs at least 6 vCUs and scans the whole collection; bulk import free; storage $0.30/GB-month.</dd>
+            <dt>Read examples</dt><dd>1M reads on 1M 768-dim vectors = 15M vCUs ($60); on 5M = 35M ($140); on 10M = 55M ($220); on 1M 1536-dim = 25M ($100); on 100M 1536-dim = 290M ($1,160); partition-key filters cut the scan.</dd>
+            <dt>Dedicated</dt><dd>Per CU-hour: GCP us-west1 $0.174 performance or capacity, $0.261 tiered; AWS us-east-1 $0.175 / $0.263; storage $0.02–$0.025/GB-month. Capacity: performance-optimized ~2M 768-dim vectors/CU (500–1500 QPS, 10 ms), capacity-optimized ~8M/CU (100–300 QPS, 50–100 ms), tiered-storage ~40M/CU (10–50 QPS, 100–1000 ms).</dd>
+            <dt>Enterprise and Business Critical</dt><dd>Enterprise from $197/mo: 99.95% SLA, audit logs, SSO (SAML 2.0), granular RBAC, multi-replica, private endpoint/VPC peering, 24/7 support; list $0.273/CU-hr performance or capacity, $0.41 tiered, audit log +$0.034/CU-hr. Business Critical: CMEK, full-path encryption, HIPAA-eligible, global cluster, quote only.</dd>
+            <dt>Self-host</dt><dd>Milvus is Apache 2.0 (GitHub 46,975 stars) and free to self-host; Zilliz Cloud BYOC runs the managed platform on your own infrastructure at a custom price. Suspended clusters stop compute charges but keep storage charges; storage minimum 1 hour, backup minimum 1 day.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Zilliz Cloud is the only one of the three with a free managed tier and its dedicated clusters are remarkably cheap for steady, high-query workloads (about $127 a month for 8 million vectors at 100–300 QPS); the danger is running high query volume on serverless, where 100 million reads can cost about $14,000 a month.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">zilliz.com/pricing</span>
+                <a class="cta" href="https://zilliz.com/pricing" data-tool="zilliz" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Zilliz Cloud">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">zilliz.com/pricing/pricing-guide</span>
+                <a class="cta" href="https://zilliz.com/pricing/pricing-guide" data-tool="zilliz" data-placement="card" rel="noopener" target="_blank" aria-label="Check zilliz.com/pricing/pricing-guide">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-turbopuffer" aria-labelledby="card-card-turbopuffer-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">No free tier · monthly minimums $16 to $4,096 · logical-byte billing</span>
+          </div>
+          <h3 id="card-card-turbopuffer-title">turbopuffer — storage, writes and queries billed on logical bytes with a monthly minimum</h3>
+          <p class="card-price">launch $16/mo minimum · scale $256/mo minimum · enterprise from $4,096/mo + 35% usage premium</p>
+          <dl class="specs">
+            <dt>Rates</dt><dd>Storage ≤ $0.33/GB, writes ≤ $2.00/GB, queries ≤ $1.00/PB; storage, writes and queries all on logical bytes; f32 4 bytes per dimension, f16 2 bytes for storage and querying but 4 bytes per dimension for writes.</dd>
+            <dt>Writes</dt><dd>Every write is billed at least 10 KB even if smaller; batch discount grows with batch size and reaches 50% at about 3.2 MB (1 KB batch bills 10 KB; 6 MB batch bills 3 MB); discount stacks with the 50% non-indexed-attribute discount.</dd>
+            <dt>Queries</dt><dd>Data queried = logical size of the queried namespace or 1.28 GB, whichever is greater, plus data returned at a flat rate per GB; 80% marginal discount on data queried between 32 GB and 128 GB, 96% beyond 128 GB; late-interaction ANN queries billed as two queries.</dd>
+            <dt>Plans</dt><dd>launch $16/mo minimum: multi-tenant, SOC 2, GDPR DPA, community Slack and email. scale $256/mo minimum: adds BAA, SSO, audit logs, IP allowlisting, private Slack, 8-5 support; audit log streams +$128/mo. enterprise ≥ $4,096/mo + 35% usage premium: single-tenancy, BYOC, private networking, CMEK per namespace, 24/7, 99.95% uptime SLA.</dd>
+            <dt>Commitment rules</dt><dd>Unused minimum commitments do not roll over; usage beyond the minimum is billed at actual rates; no free tier — the company says it chose a commercial-only model to maintain support and development.</dd>
+            <dt>Migration</dt><dd>No migration tools are offered; Enterprise Solutions Engineering can chart a path for large customers.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> turbopuffer is the cheapest for small-to-medium datasets with moderate queries (about $34 a month for 5 million vectors at 1 million reads) and the pricing is unusually transparent about what counts; the minimums ($16, $256, $4,096) and the per-query namespace-size rule are what to watch as data and traffic grow.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">turbopuffer.com/pricing</span>
+                <a class="cta" href="https://turbopuffer.com/pricing" data-tool="turbopuffer" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — turbopuffer">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">turbopuffer.com/docs</span>
+                <a class="cta" href="https://turbopuffer.com/docs" data-tool="turbopuffer" data-placement="card" rel="noopener" target="_blank" aria-label="Check turbopuffer.com/docs">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-lancedb" aria-labelledby="card-card-lancedb-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Free Apache 2.0 embedded · Enterprise quote only</span>
+          </div>
+          <h3 id="card-card-lancedb-title">LanceDB — a free embedded library in your process, or a distributed Enterprise quote</h3>
+          <p class="card-price">OSS Embedded $0 licence · Enterprise custom (AWS Marketplace 12-month commit $60,000)</p>
+          <dl class="specs">
+            <dt>OSS Embedded</dt><dd>Apache 2.0 (GitHub 12,181 stars); vector, full-text and hybrid search and multimodal data on the Lance columnar format; runs in your application process; data on local disk or object storage; manual indexing and compaction.</dd>
+            <dt>Enterprise</dt><dd>Distributed fleet: independently scaled query compute, distributed NVMe data cache, platform-managed indexing and compaction, distributed write and read, Arrow Flight SQL, materialized views, tiered index cache; BYOC or managed deployment on Kubernetes (AWS, GCP, Azure); SOC 2 Type II, HIPAA, GDPR.</dd>
+            <dt>Public price</dt><dd>lancedb.com/pricing redirects to a contact/demo form. The official AWS Marketplace listing “LanceDB Enterprise - Annual Commit” is a 12-month contract with a $60,000 commit amount (customisable via private offer) plus a usage dimension lcu at $0.01 per unit, where each unit is 1% of a standard LanceDB Compute Unit.</dd>
+            <dt>Commercial terms</dt><dd>AWS Marketplace: fees non-refundable and non-cancellable except as required by law; billed through your AWS account; usage draws against the commitment.</dd>
+            <dt>What the licence covers</dt><dd>Apache 2.0 covers the lancedb/lancedb library; Enterprise is a separate commercial offering whose licence and contract terms need confirmation with LanceDB.</dd>
+            <dt>What is not published</dt><dd>No self-serve cloud plan, no monthly rate card, no free managed tier and no published overage; the Marketplace commit is the only public USD figure.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> LanceDB is the best fit for a team that wants a free, embedded vector store inside its own application and can manage indexing and compaction itself; anyone who needs a managed or distributed service with a published monthly price has only a $60,000-a-year Marketplace commit and a sales quote to plan against.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">github.com/lancedb/lancedb</span>
+                <a class="cta" href="https://github.com/lancedb/lancedb" data-tool="lancedb" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — LanceDB">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">AWS Marketplace — LanceDB Enterprise</span>
+                <a class="cta" href="https://aws.amazon.com/marketplace/pp/prodview-7iy473li6ul34" data-tool="lancedb" data-placement="card" rel="noopener" target="_blank" aria-label="Check AWS Marketplace — LanceDB Enterprise">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What do the official pages not disclose?</h2>
+      <p class="section-lead">Items the official pricing pages and documentation did not print on 2027-01-02 and that are left as not disclosed instead of estimated.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>Zilliz Cloud — serverless availability by region and any monthly minimum</strong> — The list-price page showed serverless as not available in the AWS regions checked and at $4 per million vCUs in GCP us-west1; no monthly minimum or free allowance for serverless beyond the separate Free tier is printed.</li>
+              <li><strong>Zilliz Cloud — Business Critical and BYOC prices</strong> — Both are quote only; CMEK, full-path encryption, HIPAA and global clusters are reserved for Business Critical, and BYOC pricing is not public.</li>
+              <li><strong>Zilliz Cloud — annual discount amount</strong> — The FAQ says committing to an annual plan gives additional credits based on usage, without printing the credit amount or the discount rate.</li>
+              <li><strong>turbopuffer — migration tools and enterprise volume pricing</strong> — No migration tools are offered; Enterprise volume pricing and custom arrangements are discussed with sales and not printed.</li>
+              <li><strong>turbopuffer — the 100K docs per namespace figure and namespace limits</strong> — The calculator shows “100K docs per namespace” for namespaces without explaining whether that is a limit or a reference size; no per-namespace price is printed.</li>
+              <li><strong>LanceDB — self-serve cloud plans and Enterprise price beyond the Marketplace commit</strong> — lancedb.com/pricing redirects to a demo form; the Cloud dashboard exists but no rate card, free tier or monthly plan is published, and the Marketplace commit is customisable through private offers.</li>
+              <li><strong>All three — taxes, backups, data transfer and support contracts</strong> — Prices are USD before tax. Backup storage, cross-region data transfer, audit log add-ons, dedicated support and compliance agreements are billed separately or quoted, and are not included here.</li>
+          </ul>
+          <p>If your budget depends on these items, ask the vendor in writing before committing; they are not public list prices.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What did this guide verify, and what did it leave out?</h2>
+      <p class="section-lead">On 2027-01-02 01:50 KST the official pricing pages, list-price page, free-tier page, billing and cost documentation of Zilliz Cloud, turbopuffer and LanceDB (plus its AWS Marketplace listing) were read without signing in. No account was created, no cluster was launched and no data was loaded.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">On 2027-01-02 01:50 KST the official pricing pages, list-price page, free-tier page, billing and cost documentation of Zilliz Cloud, turbopuffer and LanceDB (plus its AWS Marketplace listing) were read without signing in. No account was created, no cluster was launched and no data was loaded.</p>
+        <ul class="tldr-points">
+          <li>Prices are list prices in USD before tax; the Checked 2027-01-02 01:50 KST timestamp applies to every figure in this guide.</li>
+          <li>The 5M-vector example is our own arithmetic with stated assumptions: 768-dimension f32 vectors = 3,072 bytes each; turbopuffer logical size 5M × (3,072 + 512 attribute bytes) = 17.92 GB, so storage 17.92 × $0.33 = $5.91, writes 500k × 10 KB minimum = 5 GB × $2 = $10, queries 1M × 17.92 GB = 17.92 PB × $1 = $17.92, total $33.83 a month (above the $16 minimum); Zilliz storage 25 GB (5 GB per 1M 768-dim vectors rule of thumb) × $0.30 = $7.50, reads 1M on 5M 768-dim = 35M vCUs = $140, writes 500k × 3.5 KB = 1.79 GB × 0.25 vCU/KB = 0.46M vCUs = $1.84, total ≈ $149.34 a month; Zilliz dedicated capacity-optimized 1 CU × $0.174 × 730 = $127.02 plus 25 GB × $0.02 = $0.50.</li>
+          <li>Zilliz’s vCU rules and example tables, turbopuffer’s logical-byte and query rules, and LanceDB’s Embedded vs Enterprise split are taken from each vendor’s own documentation, not measured on a live cluster.</li>
+          <li>Business Critical and BYOC prices, turbopuffer Enterprise volume terms and LanceDB Enterprise self-serve prices were not printed on the pages read and are marked as not disclosed.</li>
+          <li>This guide does not benchmark search latency, recall, throughput or migration effort, and it is not legal, security or tax advice.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before choosing a vector database plan?</h2>
+      <p class="section-lead">A short checklist for the engineer and whoever approves the bill.</p>
+      <ol class="steps">
+          <li>Measure both the dataset and the query rate: Zilliz serverless and turbopuffer both charge reads by the data scanned — Zilliz scans the whole collection per read and turbopuffer bills the greater of the namespace size or 1.28 GB per query — so 100 million reads can cost 100 times the 1 million-read bill.</li>
+          <li>Compare serverless with a dedicated cluster at your real query volume: Zilliz serverless 1M reads on 5M 768-dim vectors is $140, but 100M reads is $14,000, while one capacity-optimized dedicated CU at $0.174 an hour (about $127 a month) covers 8M vectors at 100–300 QPS.</li>
+          <li>Count writes by size and batching: Zilliz serverless bills 0.25 vCU per KB inserted, 1 vCU per deleted entity and 1 vCU per upserted entity, rounding each request up to 1 vCU; turbopuffer bills every write at least 10 KB and discounts batches up to 50% at about 3.2 MB.</li>
+          <li>Check the minimum you cannot avoid: turbopuffer launch is $16 a month, scale $256 and enterprise from $4,096 with a 35% usage premium, and unused minimums do not roll over; Zilliz Standard dedicated starts at $126 a month and Enterprise at $197 a month; LanceDB Enterprise is an annual commit from $60,000 on AWS Marketplace.</li>
+          <li>Check the features you need: SSO, audit logs, a BAA, private networking and CMEK are Zilliz Enterprise/Business Critical, turbopuffer scale/enterprise or Zilliz BYOC; Milvus (Apache 2.0) and LanceDB OSS (Apache 2.0) are free to self-host but you run indexing, compaction and backups.</li>
+          <li>Before committing, ask in writing for Zilliz’s annual discount and Business Critical/BYOC price, turbopuffer’s enterprise volume terms and migration path, and LanceDB Enterprise’s quote beyond the $60,000 Marketplace commit.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Zilliz Cloud vs turbopuffer vs LanceDB: frequently asked questions</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is Zilliz Cloud free?</span></h3>
+          <p>Yes. The Free tier has 5 GB of storage (about one million 768-dim vectors), 2.5 million vCUs a month for search, queries and writes, up to 5 collections and community support, with no payment method required. Above the limits you move to Standard: serverless from $0 a month at $4 per million vCUs and $0.30/GB-month, or dedicated from $126 a month at $0.174 per CU-hour.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Why did my Zilliz serverless bill jump?</span></h3>
+          <p>Each read scans the whole collection and costs at least 6 vCUs, so the cost scales with the data scanned and the data returned, not just the number of requests. Zilliz’s own table shows 1M reads on 5M 768-dim vectors = 35M vCUs ($140); 100M reads on the same data is 3.5 billion vCUs, about $14,000. A partition-key filter reduces the scan, and at high QPS a dedicated CU (about $127 a month) is far cheaper.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How does turbopuffer price queries?</span></h3>
+          <p>Queries are billed on the data queried, which is the logical size of the queried namespace or 1.28 GB, whichever is greater, plus the data returned at a flat rate per GB, at $1 per petabyte queried. An 80% marginal discount applies to data queried between 32 GB and 128 GB and 96% beyond 128 GB; late-interaction ANN queries are billed as two queries.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does turbopuffer have a free tier?</span></h3>
+          <p>No. Every plan has a monthly minimum: launch $16, scale $256, enterprise from $4,096 a month with a 35% usage premium. Unused minimums do not roll over, and usage beyond the minimum is billed at actual rates: storage ≤ $0.33/GB, writes ≤ $2.00/GB, queries ≤ $1.00/PB.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How does turbopuffer charge writes?</span></h3>
+          <p>Every write is billed at least 10 KB even if it is smaller, so a 1 KB write costs the same as a 10 KB write. A batch discount grows with batch size and reaches 50% at about 3.2 MB; non-indexed attributes get a 50% discount that stacks with the batch discount.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is LanceDB free?</span></h3>
+          <p>LanceDB Embedded is free Apache 2.0 software (GitHub 12,181 stars) that runs inside your application process on local disk or object storage; you pay for storage, compute and operations. LanceDB Enterprise is a separate commercial distributed edition with quote-only pricing; the official AWS Marketplace listing is a 12-month annual commit of $60,000 plus $0.01 per unit where 1 unit is 1% of a standard compute unit.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is the difference between LanceDB Embedded and Enterprise?</span></h3>
+          <p>Embedded runs on a single host in your application process with application-managed indexing and compaction. Enterprise spreads query execution, indexing and maintenance across a cluster with its own query fleet, distributed NVMe cache, Arrow Flight SQL analytics, tiered index cache and platform-managed maintenance, deployed by LanceDB or in your cloud (BYOC) on Kubernetes.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest for 5 million vectors?</span></h3>
+          <p>At 1 million reads and 500,000 writes a month: turbopuffer about $34 a month (above the $16 minimum), Zilliz dedicated capacity-optimized about $128 a month, Zilliz serverless about $149 a month, and LanceDB OSS $0 in licence fees plus your storage and compute. At 100 million reads: Zilliz dedicated stays about $128, turbopuffer rises to about $1,808 and Zilliz serverless to about $14,009.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Can I self-host Milvus for free?</span></h3>
+          <p>Yes. Milvus is Apache 2.0 open-source software (GitHub 46,975 stars) that you can run yourself with no licence fee; you pay for the servers, storage and operations, including indexing, compaction, backups and upgrades. Zilliz Cloud BYOC also runs the managed platform on your own infrastructure, at a custom price.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official pages and documents read on 2027-01-02 01:50 KST.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Zilliz Cloud — Pricing</span></h3>
+          <p>https://zilliz.com/pricing — Free: 5 GB storage, 2.5M vCUs a month, up to 5 collections; Standard: from $0/month (Serverless), from $126/month (Dedicated), 30-day trial; Enterprise: from $197/month (Dedicated), 99.95% SLA, audit logs, SSO (SAML 2.0), granular RBAC, multi-replica, private endpoint/VPC peering, 24/7 support; Business Critical: CMEK, full-path encryption, HIPAA-eligible, global cluster, quote; On-demand Compute: zero-copy external data, pay only active job runtime; BYOC: deploy on your infrastructure; dedicated CU capacity: performance-optimized 2M vectors/CU (500–1500 QPS, 10 ms) from $63/M vectors/month, capacity-optimized 8M/CU (100–300 QPS, 50–100 ms) from $16/M, tiered-storage 40M/CU (10–50 QPS, 100–1000 ms) from $5/M.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Zilliz Cloud — List price (pricing guide)</span></h3>
+          <p>https://zilliz.com/pricing/pricing-guide — On-demand compute query CU $0.41/CU-hour, indexing CU $0.41/CU-hour, billed by CU-minute; Standard GCP us-west1: dedicated performance or capacity $0.174/CU-hour, tiered $0.261, storage $0.02/GB-month, backup $0.02, volume $0.04, public egress $0.12/GB, cross-region $0.02–$0.08/GB, first 100 GB free; serverless read/write vCU $4 per million vCUs, serverless storage $0.30/GB-month; Standard AWS us-east-1: $0.175/CU-hour, tiered $0.263, storage $0.025, egress $0.09–$0.14/GB; Enterprise AWS us-west-2: $0.273/CU-hour performance or capacity, $0.41 tiered, audit log add-on $0.034/CU-hour, storage $0.025, class 1 $5/M, class 2 $0.4/M; suspended cluster: storage continues, storage minimum 1 hour, backup minimum 1 day.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Zilliz Cloud — Free tier page</span></h3>
+          <p>https://zilliz.com/zilliz-cloud-free-tier — 5 GB storage for approximately one million 768-dimensional vectors, up to five collections, 2.5 million vCUs a month, no payment method required.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Zilliz Cloud — Serverless cluster cost docs</span></h3>
+          <p>https://docs.zilliz.com/docs/serverless-cluster-cost — vCU unit price $4 per million; write: insert 1 KB = 0.25 vCU, delete 1 vCU per entity, upsert KB × 0.25 + 1 vCU per entity, each request rounds up to 1 vCU, bulk import free; read: minimum 6 vCUs per read, scans whole collection, partition-key filter reduces scan; examples: 1M 768-dim vectors write 0.75M vCUs ($3), 1M reads on 1M 768-dim = 15M vCUs ($60), 5M = 35M ($140), 10M = 55M ($220), 1M 1536-dim = 25M ($100).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>turbopuffer — Pricing</span></h3>
+          <p>https://turbopuffer.com/pricing — launch $16/month minimum usage: all database features, multi-tenancy, SOC 2, GDPR DPA, community Slack and email; scale $256/month minimum: BAA, SSO, audit logs, audit log streams +$128/mo, IP allowlisting, private Slack, 8-5 support; enterprise ≥ $4,096/month + 35% usage premium: single-tenancy, BYOC, private networking, CMEK per namespace, 24/7, 99.95% uptime SLA; storage ≤ $0.33/GB, writes ≤ $2.00/GB, queries ≤ $1.00/PB; FAQ: unused minimums do not roll over, beyond minimum pay actual usage, logical bytes, f32 4 bytes/dim, f16 2 bytes for storage and querying but 4 bytes for writes, indexed attributes same rate, non-indexed 50% off, per-vector-column billing for filterable attributes, query = max(namespace size, 1.28 GB) + data returned, 80% discount 32–128 GB, 96% beyond 128 GB, writes 10 KB minimum, batch discount up to 50% at ~3.2 MB, no migration tools.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>LanceDB — Docs (Embedded vs Enterprise)</span></h3>
+          <p>https://docs.lancedb.com/enterprise/v1-14-3/basics/embedded-vs-enterprise — Embedded runs in the application process, data on local disk or object storage, single process, in-process caches, manual indexing and compaction; Enterprise is a distributed fleet with independently scaled query compute, distributed NVMe cache, platform-managed maintenance, Arrow Flight SQL, BYOC or managed deployment, SOC 2 Type II, HIPAA, GDPR; reflow/limits and deployment details.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>LanceDB — GitHub and AWS Marketplace</span></h3>
+          <p>https://github.com/lancedb/lancedb — Apache 2.0, 12,181 stars, pushed 2027-01-01. https://aws.amazon.com/marketplace/pp/prodview-7iy473li6ul34 — LanceDB Enterprise - Annual Commit: 12-month contract, commit amount $60,000, additional usage dimension lcu at $0.01 per unit (each unit = 1% of standard LanceDB Compute Unit), fees non-refundable and non-cancellable except as required by law.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices are list prices in US dollars before tax, checked 2027-01-02 01:50 KST, and may change. No affiliate or sponsored links on this page: every link goes to the vendor’s official site and we earn no commission. Three-year totals are our own arithmetic for the stated workload (5M 768-dimension vectors, 1M reads and 500k writes a month) and exclude taxes, backups, data transfer, support and engineering time. Zilliz Business Critical and BYOC, turbopuffer Enterprise volume pricing and LanceDB Enterprise self-serve prices were not printed on the pages read and are marked as not disclosed. This is a price comparison, not legal, security or tax advice.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

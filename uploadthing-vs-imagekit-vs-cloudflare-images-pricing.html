@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>업로드싱 vs 이미지킷 vs 클라우드플레어 이미지 2027: 무료 저장 용량, 대역폭 한도, 트래픽 급증 때 청구액 비교</title>
+  <meta name="description" content="업로드싱·이미지킷·클라우드플레어 이미지 요금을 2027-01-02에 확인했습니다. 업로드싱은 저장 2GB까지 무료이고 업로드·다운로드가 무제한이며, 이미지킷 무료는 대역폭 20GB와 저장 3GB가 다 차면 기능이 멈추고, 클라우드플레어 이미지 무료는 한 달 고유 변환 5,000회까지이지만 이미지 저장은 되지 않습니다. 유료 등급에서 이미지킷은 대역폭 1GB당 $0.45~$0.50을 더 받고, 클라우드플레어는 고유 변환 1,000회당 $0.50에 이미지 전송 10만 장당 $1, 업로드싱은 저장 용량만 250GB 초과분 1GB당 $0.08을 받습니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/uploadthing-vs-imagekit-vs-cloudflare-images-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/uploadthing-vs-imagekit-vs-cloudflare-images-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/uploadthing-vs-imagekit-vs-cloudflare-images-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/uploadthing-vs-imagekit-vs-cloudflare-images-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/uploadthing-vs-imagekit-vs-cloudflare-images-pricing.html">
+  <meta property="og:title" content="업로드싱 vs 이미지킷 vs 클라우드플레어 이미지 2027: 무료 저장 용량, 대역폭 한도, 트래픽 급증 때 청구액 비교">
+  <meta property="og:description" content="이미지를 내보내는 세 가지 방법: 저장만 세는 요금, 20GB에서 멈추는 무료 대역폭, 기가바이트 대신 고유 변환 횟수를 세는 요금.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/uploadthing-vs-imagekit-vs-cloudflare-images-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="업로드싱 vs 이미지킷 vs 클라우드플레어 이미지 2027 요금 비교">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="업로드싱 vs 이미지킷 vs 클라우드플레어 이미지 2027: 무료 저장 용량, 대역폭 한도, 트래픽 급증 때 청구액 비교">
+  <meta name="twitter:description" content="이미지를 내보내는 세 가지 방법: 저장만 세는 요금, 20GB에서 멈추는 무료 대역폭, 기가바이트 대신 고유 변환 횟수를 세는 요금.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/uploadthing-vs-imagekit-vs-cloudflare-images-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "업로드싱 vs 이미지킷 vs 클라우드플레어 이미지 2027: 무료 저장 용량, 대역폭 한도, 트래픽 급증 때 청구액 비교",
+  "url": "https://a2alabs.dev/uploadthing-vs-imagekit-vs-cloudflare-images-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "업로드싱·이미지킷·클라우드플레어 이미지 요금을 2027-01-02에 확인했습니다. 업로드싱은 저장 2GB까지 무료이고 업로드·다운로드가 무제한이며, 이미지킷 무료는 대역폭 20GB와 저장 3GB가 다 차면 기능이 멈추고, 클라우드플레어 이미지 무료는 한 달 고유 변환 5,000회까지이지만 이미지 저장은 되지 않습니다. 유료 등급에서 이미지킷은 대역폭 1GB당 $0.45~$0.50을 더 받고, 클라우드플레어는 고유 변환 1,000회당 $0.50에 이미지 전송 10만 장당 $1, 업로드싱은 저장 용량만 250GB 초과분 1GB당 $0.08을 받습니다.",
+  "numberOfItems": 9,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "업로드싱 2GB 요금제 — $0 저장은 모든 앱이 함께 씀",
+      "description": "저장 2GB, 업로드·다운로드 무제한, 감사 로그 보관 7일, 업로드 버튼·드롭 영역·서버 콜백 흐름.",
+      "url": "https://uploadthing.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "업로드싱 100GB 요금제 — 월 $10 3년 $360",
+      "description": "저장 100GB, 감사 로그 보관 30일, 지역 선택, 비공개 파일, 업로드·다운로드 무제한.",
+      "url": "https://uploadthing.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "업로드싱 사용량 요금제 — 월 $25 250GB 포함 · 초과 1GB당 $0.08 · 500GB면 월 $45(3년 $1,620)",
+      "description": "저장 250GB 포함, 감사 로그 보관 30일, 지역 선택, 비공개 파일, 업로드·다운로드 무제한, 초과 저장 1GB당 $0.08.",
+      "url": "https://uploadthing.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "이미지킷 영구 무료 — $0 기간 제한 없이 무료",
+      "description": "한 달 대역폭 20GB, 저장 3GB, 비디오 500단위, 확장 650단위, 사용자 2명, 캐시 삭제 500회, 한도 안의 모든 변환, 커뮤니티 지원.",
+      "url": "https://imagekit.io/plans/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "이미지킷 라이트 — 월 $9 3년 $324. 쇼핑몰 시나리오는 월 $9에 들어감",
+      "description": "대역폭 40GB, 저장 10GB, 비디오 500단위, 확장 650단위, 사용자 3명, 캐시 삭제 1,000회, 대역폭·저장 초과 허용, 이메일 지원.",
+      "url": "https://imagekit.io/plans/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "이미지킷 프로 — 월 $89 3년 $3,204 · 500GB 시나리오 월 $113.75 · 2TB 급증 약 $887.75",
+      "description": "대역폭 225GB, 저장 225GB, 비디오 5,000단위, 확장 4,000단위, 사용자 5명, 내 도메인 1개, 캐시 삭제 1,000회, 인공지능·자동화 무제한, 30분 상담.",
+      "url": "https://imagekit.io/plans/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "클라우드플레어 이미지 무료 — $0 다른 곳에 둔 이미지의 변환만",
+      "description": "클라우드플레어 밖(예: R2)에 둔 이미지를 이미지 전송 주소나 이미지 바인딩으로 한 달 고유 변환 5,000회까지 최적화.",
+      "url": "https://developers.cloudflare.com/images/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "클라우드플레어 이미지 유료 — 저장·전송·변환 — $5 + 사용량 쇼핑몰 시나리오: 저장 $5 + 전송 $2 + 변환 $17.50 = 월 $24.50(3년 $882)",
+      "description": "클라우드플레어에 저장한 이미지 10만 장당 월 $5, 전송 10만 장당 월 $1, 고유 변환은 매달 5,000회 포함 뒤 1,000회당 $0.50.",
+      "url": "https://developers.cloudflare.com/images/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "클라우드플레어 이미지 유료 — 외부 저장(R2) — 1,000회당 $0.50 변환 5,000회까지 무료 · R2 저장 별도(새 종량제 2027-01-01부터 GB당 월 $0.0185)",
+      "description": "R2 등 다른 원본에 둔 이미지를 변환·전송. 이미지 청구서에는 변환만 붙고 R2 저장·작업은 R2가 따로 청구.",
+      "url": "https://developers.cloudflare.com/images/pricing/",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/uploadthing-vs-imagekit-vs-cloudflare-images-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "업로드싱 무료 요금제에는 무엇이 들어 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "업로드싱 2GB 요금제는 월 $0이고 모든 앱이 함께 쓰는 저장 2GB, 업로드·다운로드 무제한, 감사 로그 보관 7일을 줍니다. 지역 선택과 비공개 파일은 유료 기능입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "업로드싱은 대역폭을 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "업체는 저장만 과금하고 좌석·요청·대역폭은 받지 않는다고 밝혔고, 요금 페이지에도 모든 요금제 업로드·다운로드 무제한이 적혀 있습니다. 100GB 요금제는 월 $10, 사용량 요금제는 월 $25에 250GB 포함과 250GB 초과 1GB당 $0.08입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "업로드싱 무료 2GB가 다 차면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요금 페이지에 적혀 있지 않습니다. 저장 한도와 전송 무제한만 있고 한도에 닿았을 때의 처리나 100GB 요금제 초과 요율이 없으니, 운영에 쓰기 전에 업체에 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이미지킷 무료 요금제에는 무엇이 들어 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이미지킷 영구 무료는 한 달 대역폭 20GB, 저장 3GB, 비디오 500단위, 확장 650단위, 사용자 2명, 캐시 삭제 500회를 주고 한도 안에서 모든 변환과 커뮤니티 지원을 포함합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이미지킷 무료 한도에 닿으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월 한도(대역폭, 비디오 단위, 확장 단위)는 다음 달 1일까지 해당 기능을 멈춥니다. 대역폭 20GB를 다 쓰면 모든 파일 전송이 끊깁니다. 저장 3GB는 고정이라 가득 차면 새 업로드가 멈춥니다. 무료에는 초과 청구서가 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이미지킷은 대역폭을 어떻게 세나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원본이 아니라 전달한 최적화 파일의 크기로 셉니다. 방문자 브라우저 캐시에서 나온 요청은 세지 않지만 이미지킷 자체 전송망 캐시에서 나온 응답은 매번 셉니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "클라우드플레어 이미지 무료 요금제에는 무엇이 들어 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "클라우드플레어 밖에 둔 이미지의 고유 변환을 한 달 5,000회까지 무료로 줍니다. 클라우드플레어 이미지 안 저장은 없고, 5,000회를 넘으면 새 변환은 오류 9422를 내며 기존 캐시 변환은 계속 나오고 요금은 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "클라우드플레어 이미지의 고유 변환이란 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원본 이미지 1장과 최적화 파라미터 조합 1개입니다. 같은 사진을 100x100과 200x200으로 내보내면 고유 변환 2회이고, 형식과 품질은 계산에서 빼며, 같은 달 같은 변환을 반복 요청하면 한 번만 셉니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "클라우드플레어 이미지 유료 요금제는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "고유 변환 5,000회가 포함되고 그 뒤 1,000회당 $0.50, 클라우드플레어에 저장한 이미지는 10만 장당 월 $5, 전송은 10만 장당 월 $1입니다. 전송은 HTTP 200이면서 1,024바이트를 넘는 응답만 셉니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "클라우드플레어 R2 저장은 클라우드플레어 이미지 요금에 들어 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. R2에 둔 이미지는 이미지 청구서에 변환만 붙고 R2 저장은 따로입니다. R2 스탠더드 저장은 새 종량제 구독에 2027-01-01부터, 기존 구독에 2027-03-15부터 GB당 월 $0.0185이고 기존은 $0.015입니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "업로드싱 vs 이미지킷 vs 클라우드플레어 이미지 요금 비교",
+      "item": "https://a2alabs.dev/uploadthing-vs-imagekit-vs-cloudflare-images-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "업로드싱 vs 이미지킷 vs 클라우드플레어 이미지 2027: 무료 저장 용량, 대역폭 한도, 트래픽 급증 때 청구액 비교",
+  "description": "업로드싱·이미지킷·클라우드플레어 이미지 요금을 2027-01-02에 확인했습니다. 업로드싱은 저장 2GB까지 무료이고 업로드·다운로드가 무제한이며, 이미지킷 무료는 대역폭 20GB와 저장 3GB가 다 차면 기능이 멈추고, 클라우드플레어 이미지 무료는 한 달 고유 변환 5,000회까지이지만 이미지 저장은 되지 않습니다. 유료 등급에서 이미지킷은 대역폭 1GB당 $0.45~$0.50을 더 받고, 클라우드플레어는 고유 변환 1,000회당 $0.50에 이미지 전송 10만 장당 $1, 업로드싱은 저장 용량만 250GB 초과분 1GB당 $0.08을 받습니다.",
+  "url": "https://a2alabs.dev/uploadthing-vs-imagekit-vs-cloudflare-images-pricing.html",
+  "image": "https://a2alabs.dev/en/og/uploadthing-vs-imagekit-vs-cloudflare-images-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">업로드싱 vs 이미지킷 vs 클라우드플레어 이미지 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2027-01-02 02:30 KST 확인 · USD</li>
+      <li>파일·이미지 업로드와 변환·전송 · 무료 한도, 대역폭, 초과 요금</li>
+      <li>업로드싱 · 이미지킷 · 클라우드플레어 이미지</li>
+    </ul>
+    <h1>
+      업로드싱 vs 이미지킷 vs 클라우드플레어 이미지 2027: 무료 저장 용량, 대역폭 한도, 트래픽 급증 때 청구액 비교
+      <span class="h1-sub">한 곳은 저장만 세고 다운로드를 무제한으로 두며, 한 곳은 한 달 대역폭 20GB가 떨어지는 순간 이미지 전송을 멈추고, 한 곳은 기가바이트 대신 고유 변환 횟수와 전송 장수를 셉니다. 2TB가 몰린 한 달의 값이 저장 위치에 따라 $10, $888, 약 $373으로 갈립니다.</span>
+    </h1>
+    <div class="lede">
+      <p>업로드싱, 이미지킷, 클라우드플레어 이미지는 모두 파일을 빠른 전송망에 올리지만 세는 단위가 다릅니다. 업로드싱은 저장 용량만 과금하고 모든 요금제에서 업로드와 다운로드를 무제한이라고 적습니다. 이미지킷은 대역폭, 저장, 비디오 처리 단위, 인공지능 확장 단위를 세고 무료 요금제에는 달마다 단단한 한도가 있습니다. 클라우드플레어 이미지는 고유 변환 횟수, 저장한 이미지 장수, 전송한 이미지 장수를 세며 전송 기가바이트는 아예 보지 않습니다.</p>
+      <p>이 글은 2027-01-02에 세 서비스의 공식 요금 페이지와 과금 안내를 읽고, 같은 이미지 작업과 같은 2TB 급증을 세 곳에 각각 넣어 계산했습니다. 페이지에 적히지 않은 숫자도 함께 정리했습니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-02T02:30+09:00">2027-01-02 02:30 KST</time> (17:30 UTC)</li>
+      <li><strong>기준</strong>공식 요금 페이지, 과금 안내, 요금 항목 설명 문서</li>
+      <li><strong>통화</strong>USD, 세금 전</li>
+      <li><strong>플랜</strong>업로드싱 2GB~100GB~사용량 기반 · 이미지킷 영구 무료~라이트 $9~프로 $89~엔터프라이즈 · 클라우드플레어 이미지 무료~유료(저장·전송·변환)</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-02 02:30 KST · USD · 이미지 업로드·전송 요금 · official pages · Prices may change</p>
+        <p>모든 숫자는 2027-01-02 02:30 KST에 읽은 각 사 공식 요금 페이지와 안내 문서에서 나왔습니다. 업로드싱은 세 요금제를 적으면서 무료 2GB가 다 찼을 때 어떻게 되는지와 100GB 요금제의 초과 요율은 적지 않았습니다. 이미지킷은 무료 요금제의 단단한 한도와 유료 요금제의 GB당 요율을 적고, 대역폭은 전송하는 최적화 파일 크기로 센다고 밝힙니다. 클라우드플레어는 단위별 요율과 고유 변환의 정의를 자세히 적습니다. 적히지 않은 숫자는 추측하지 않고 미공개로 표시했습니다. 모든 가격은 세금 전 미국 달러입니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 무료 저장 용량이나 대역폭이 떨어지면 업로드싱·이미지킷·클라우드플레어 이미지는 각각 얼마인가?</h2>
+      <p class="section-lead">무료 요금제가 멈추는 방식이 서로 다릅니다. 업로드싱 무료는 모든 앱이 함께 쓰는 저장 2GB에서 멈추고 그다음은 적혀 있지 않습니다. 이미지킷 무료는 한 달 대역폭 20GB나 저장 3GB를 다 쓰면 파일 전송이나 새 업로드가 멈춥니다. 클라우드플레어 이미지 무료는 다른 곳에 둔 이미지의 고유 변환 5,000회까지이고 클라우드플레어 안에는 이미지를 저장할 수 없습니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · 업로드싱 vs 이미지킷 vs 클라우드플레어 이미지 · 확인 2027-01-02 02:30 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">한눈에 보기: 업로드싱·이미지킷·클라우드플레어 이미지 요금 (USD, 세금 전)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">사용자 프로필 사진을 올리는 시제품, 저장 총 2GB 미만, 크기 변환 없음</th>
+                <td><strong>업로드싱 2GB 요금제</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">모든 앱이 함께 쓰는 저장 2GB · 업로드·다운로드 무제한</span></td>
+                <td>업로드싱 무료는 저장 2GB, 업로드·다운로드 무제한, 감사 로그 보관 7일, 업로드 버튼·드롭 영역·서버 콜백 흐름을 줍니다. 지역 선택과 비공개 파일은 유료 기능입니다.</td>
+                <td class="qa-trap">2GB는 계정의 모든 앱이 함께 쓰고 다 찼을 때 어떻게 되는지 페이지에 없습니다. 이미지킷 무료는 대역폭 20GB에서 전송이 끊기고 저장 3GB에서 새 업로드가 멈추며, 클라우드플레어 이미지 무료는 클라우드플레어 안에 저장 자체가 안 됩니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">상품 이미지 2만 장을 200,000번 전송하고 고유 변환 40,000회를 쓰는 쇼핑몰</th>
+                <td><strong>이미지킷 라이트 또는 클라우드플레어 이미지 유료</strong></td>
+                <td><span class="price-main">월 $9 또는 월 $24.50</span><br><span class="price-sub">이미지킷 라이트 $9 · 클라우드플레어 저장 $5 + 전송 $2 + 변환 $17.50 · 업로드싱 100GB $10(변환 없음)</span></td>
+                <td>이미지킷 라이트는 월 $9에 대역폭 40GB와 저장 10GB를 주고 초과분은 GB당 $0.50과 $0.10입니다. 클라우드플레어 이미지 유료는 저장 10만 장당 $5, 전송 10만 장당 $1, 고유 변환 5,000회를 넘는 1,000회당 $0.50입니다.</td>
+                <td class="qa-trap">이미지킷 라이트는 내 도메인이 없고 사용자가 3명뿐이며 비디오 500단위·확장 650단위도 무료와 같습니다. 클라우드플레어는 고유 변환 40,000회 중 5,000회를 빼고 35,000회에 $17.50이 붙는 반면 전송 20만 장은 $2뿐이라, 같은 크기를 다시 쓰게 해야 값을 줄일 수 있습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">글 하나가 터져 한 달에 이미지 2TB가 전송되는 상황</th>
+                <td><strong>클라우드플레어 이미지 유료 또는 업로드싱</strong></td>
+                <td><span class="price-main">월 $372.50 또는 $10</span><br><span class="price-sub">이미지킷 프로 약 $887.75 · 라이트 약 $989 · 무료 요금제는 전송 중단</span></td>
+                <td>클라우드플레어는 전송 기가바이트를 세지 않습니다. 이미지 한 장이 약 60KB라면 2TB는 약 3,500만 장 전송이고 10만 장당 $1로 $350에 저장 $5, 변환 $17.50이 붙습니다. 업로드싱은 모든 요금제에서 다운로드 무제한을 적고 저장만 과금합니다.</td>
+                <td class="qa-trap">이미지킷은 최적화된 대역폭 GB당 요금입니다. 프로에서 2TB는 포함 225GB를 빼고 1,775GB에 $0.45씩 $798.75가 붙어 요금제 $89까지 약 $887.75입니다. 무료 요금제는 다음 달 1일까지 전송이 멈춥니다. 클라우드플레어도 HTTP 200이고 1,024바이트를 넘는 전송은 모두 셉니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">트래픽은 적지만 이미지 저장량이 500GB로 느는 보관소</th>
+                <td><strong>클라우드플레어 이미지 유료</strong></td>
+                <td><span class="price-main">월 $5~$85</span><br><span class="price-sub">클라우드플레어는 GB가 아니라 장수로 과금 · 업로드싱 $45 · 이미지킷 프로 $113.75</span></td>
+                <td>클라우드플레어 이미지는 파일 크기와 무관하게 저장 10만 장당 월 $5이라, 5MB 이미지 10만 장(500GB)이면 $5이고 300KB 이미지 170만 장(500GB)이면 $85입니다. 업로드싱 사용량 요금제는 $25에 250GB 초과분 1GB당 $0.08이라 500GB면 월 $45, 이미지킷 프로는 $89에 225GB 초과분 1GB당 $0.09라 500GB면 월 $113.75입니다.</td>
+                <td class="qa-trap">클라우드플레어 이미지에는 무료 저장이 없습니다. 무료 요금제는 클라우드플레어 밖(주로 R2)에 둔 이미지를 변환만 하고, R2 저장은 따로 청구됩니다. 이미지킷 무료 저장 3GB는 초기화되지 않아 가득 차면 새 업로드가 그냥 멈춥니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">내 이미지 도메인과 여러 사용자가 필요하지만 예산이 작은 팀</th>
+                <td><strong>이미지킷 프로</strong></td>
+                <td><span class="price-main">월 $89</span><br><span class="price-sub">3년 $3,204 · 내 도메인 1개 포함(추가 1개당 $9) · 사용자 5명 포함(추가 1명당 $9)</span></td>
+                <td>이미지킷 프로는 대역폭 225GB, 저장 225GB, 비디오 5,000단위, 확장 4,000단위, 사용자 5명, 내 도메인 1개, 인공지능 기능 무제한, 30분 구현 상담을 줍니다.</td>
+                <td class="qa-trap">무료와 라이트에는 내 도메인이 하나도 없고 사용자도 2명과 3명에서 더 늘릴 수 없습니다. 비디오와 확장 단위는 라이트에서도 500·650 그대로라 무료에서 라이트로 올려도 비디오·인공지능 작업량은 늘지 않습니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">월 청구액은 표시된 시나리오에 공개 요율을 곱한 저희 계산값이며 견적이 아닙니다. 3년 총액은 월 청구액의 36배이고 세금은 뺐습니다. 쇼핑몰 시나리오는 약 300KB 이미지 2만 장(6GB) 저장, 최적화 후 60KB로 한 달 200,000번 전송(12GB), 한 달 고유 변환 40,000회를 가정했습니다. 클라우드플레어 저장과 전송은 10만 장 단위로 $5와 $1씩 붙습니다. 이미지킷과 클라우드플레어 가격은 정가이고, 업로드싱은 2GB에서 멈출 때의 처리와 100GB 초과 요율이 적혀 있지 않습니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">파일을 저장하고 내보내기만 하면 업로드싱이 가장 단순하고 쌉니다. 앱이 함께 쓰는 2GB까지 $0, 100GB에 $10, 아니면 $25에 250GB를 넘는 1GB당 $0.08이고 업로드·다운로드 무제한에 대역폭 계량이 없습니다. 이미지 크기를 즉석에서 바꿔야 하면 이미지킷 라이트가 월 $9에 대역폭 40GB와 저장 10GB로 가장 싸게 시작하지만, 무료 20GB 한도는 넘는 순간 멈추고 초과분은 GB당 $0.45~$0.50입니다. 클라우드플레어 이미지는 기가바이트를 보지 않고 고유 변환 5,000회를 넘는 1,000회당 $0.50, 저장 10만 장당 $5, 전송 10만 장당 $1을 받아 큰 파일과 바쁜 페이지에 싸지만, 여러 크기를 만들어 내는 사이트에는 매달 변환 비용이 쌓입니다.</p>
+        <ul class="tldr-points">
+          <li>업로드싱 무료(2GB 요금제): $0, 모든 앱이 함께 쓰는 저장 2GB, 감사 로그 보관 7일, 업로드·다운로드 무제한. 지역·비공개 파일은 유료. 100GB 요금제는 월 $10, 사용량 요금제는 월 $25에 250GB 포함과 초과 1GB당 $0.08.</li>
+          <li>업로드싱은 좌석·요청·대역폭을 받지 않는다고 밝혔습니다. 무료 2GB가 찼을 때의 처리와 100GB 요금제 초과 요율은 페이지에 없습니다.</li>
+          <li>이미지킷 영구 무료: 대역폭 20GB, 저장 3GB, 비디오 500단위, 확장 650단위, 사용자 2명, 캐시 삭제 500회. 월 한도에 닿으면 그달 안에 기능이 멈추고 저장은 초기화되지 않습니다.</li>
+          <li>이미지킷 라이트 월 $9: 대역폭 40GB(초과 GB당 $0.50), 저장 10GB(초과 GB당 $0.10)이지만 비디오 500·확장 650단위와 사용자 3명은 그대로이고 내 도메인은 없습니다. 프로 월 $89: 대역폭 225GB($0.45/GB), 저장 225GB($0.09/GB), 비디오 5,000단위, 확장 4,000단위, 사용자 5명, 내 도메인 1개.</li>
+          <li>클라우드플레어 이미지 무료: 다른 곳에 둔 이미지의 고유 변환 월 5,000회 무료. 넘으면 새 변환은 오류 9422를 내고 기존 캐시 변환은 계속 나오며 초과 요금은 없습니다. 클라우드플레어 안에 저장하려면 유료 요금제가 필요합니다.</li>
+          <li>클라우드플레어 이미지 유료: 고유 변환 5,000회 포함 뒤 1,000회당 $0.50, 저장 10만 장당 월 $5, 전송 10만 장당 월 $1. 고유 변환은 원본 이미지와 변환 파라미터 조합 1개이고 형식과 품질은 계산에서 뺍니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">2GB 무료 · 저장만 과금 · 다운로드 무제한</span>
+          <h3>업로드싱</h3>
+          <p class="pick-price">2GB 요금제 $0 · 100GB 요금제 월 $10 · 사용량 요금제 월 $25(250GB) + 1GB당 $0.08</p>
+          <p>업로드싱은 업로드 서비스가 먼저입니다. 업로드 버튼과 서버 콜백을 주고 청구는 저장 용량만 합니다. 무료 2GB는 모든 앱이 함께 쓰고, 업체는 좌석·요청·대역폭을 받지 않는다고 밝힙니다. 이미지 크기 변환은 하지 않으며 2GB가 다 찼을 때 어떻게 되는지는 페이지에 없습니다.</p>
+          <a class="pick-link" href="#card-uploadthing">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">무료 대역폭 20GB · 라이트 월 $9 · 초과 GB당 $0.45~$0.50</span>
+          <h3>이미지킷</h3>
+          <p class="pick-price">영구 무료 $0 · 라이트 월 $9 · 프로 월 $89 · 엔터프라이즈 맞춤</p>
+          <p>이미지킷은 이미지·비디오 변환, 미디어 보관함, 전송망을 함께 주고 대역폭을 최적화된 파일 크기로 셉니다. 무료 요금제는 대역폭 20GB나 저장 3GB에 닿을 때까지는 넉넉하지만, 닿으면 달이 바뀌거나 업그레이드할 때까지 전송이나 업로드가 멈춥니다. 라이트는 싸지만 무료의 비디오·인공지능 한도를 그대로 두고 내 도메인도 주지 않습니다.</p>
+          <a class="pick-link" href="#card-imagekit">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">변환 5,000회 무료 · 저장 10만 장당 $5 · 전송 10만 장당 $1</span>
+          <h3>클라우드플레어 이미지</h3>
+          <p class="pick-price">무료 $0(변환만) · 유료: 변환 1,000회당 $0.50 + 저장 10만 장당 $5 + 전송 10만 장당 $1</p>
+          <p>클라우드플레어 이미지는 기가바이트가 아니라 장수로 값을 매깁니다. 고유 변환, 저장한 이미지, 전송한 이미지를 셉니다. 무료 요금제는 다른 곳에 둔 이미지를 변환만 하고 클라우드플레어 안에 저장하려면 유료 요금제가 필요합니다. 큰 파일과 바쁜 페이지에는 싸지만 여러 크기와 변형을 만드는 사이트는 고유 변환마다 값을 냅니다.</p>
+          <a class="pick-link" href="#card-cloudflare">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 어디서 청구서가 뛰는가: 대역폭 기가바이트, 저장, 비디오 단위, 아니면 고유 변환 횟수인가?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">가격표가 감추는 것들</p>
+            <p>업로드싱의 함정은 가격표가 가장자리를 적지 않았다는 점입니다. 요금제는 2GB $0, 100GB $10, 250GB 포함 사용량 요금제 $25부터이고, 업체는 저장만 과금하며 좌석·요청·대역폭은 받지 않는다고 분명히 밝힙니다. 그래서 트래픽은 공짜이고 저장이 유일한 변수라 다운로드가 많은 앱에는 좋습니다. 그런데 요금 페이지는 모든 앱이 함께 쓰는 무료 2GB가 다 찼을 때 어떻게 되는지 적지 않았고, 100GB 요금제는 101GB가 됐을 때의 초과 요율이 없으며, 250GB를 넘는 1GB당 $0.08은 사용량 요금제에만 적혀 있습니다. 지역 선택과 비공개 파일은 유료 기능이고, 무료 요금제 감사 로그는 7일(유료 30일)만 남기며, 파일 수나 파일당 크기 한도도 적혀 있지 않습니다. 동영상을 저장하는 프로젝트는 100GB를 금세 넘는데, 그때 값을 적어 둔 길은 사용량 요금제뿐이라 500GB면 $25 + 250 × $0.08 = 월 $45입니다.</p>
+            <p>이미지킷의 함정은 무료 한도가 단단히 멈추고, 더 싼 유료 등급도 그 한도를 대부분 그대로 둔다는 점입니다. 영구 무료에서 대역폭 20GB, 비디오 처리 500단위, 확장 650단위는 달마다 한도에 닿으면 그 기능이 그냥 멈추고, 저장 3GB는 초기화되지 않아 가득 차면 업그레이드할 때까지 새 업로드가 멈춥니다. 대역폭은 원본이 아니라 전송하는 최적화 파일 크기로 세고, 방문자 브라우저 캐시에서 나온 요청은 세지 않지만 이미지킷 자체 전송망 캐시에서 나온 응답은 매번 셉니다. 월 $9 라이트로 올리면 대역폭(GB당 $0.50)과 저장(GB당 $0.10)은 초과를 허용하지만, 비디오 500단위와 확장 650단위는 그대로이고 사용자는 3명에서 늘릴 수 없으며 내 도메인은 여전히 0개입니다. 월 $89 프로에서야 대역폭 225GB(초과 GB당 $0.45), 저장 225GB(초과 GB당 $0.09), 비디오 5,000단위(초과 1만 단위당 $9), 확장 4,000단위(초과 5,000단위당 $9, 기본 상한 8,000), 사용자 5명(추가 1명당 $9), 내 도메인 1개(추가 1개당 $9)가 붙습니다. $500~$5,000 선결제는 15% 할인이고, 월 사용량이 $300을 넘으면 이미지킷이 맞춤 요금을 위해 연락한다고 적혀 있습니다.</p>
+            <p>클라우드플레어 이미지의 함정은 고유 변환을 세는 규칙입니다. 무료 요금제는 다른 곳에 둔 이미지의 고유 변환을 한 달 5,000회까지 주고, 넘으면 기존 캐시 변환은 계속 나오지만 새 변환은 오류 9422를 내며 초과 요금은 없습니다. 5,000회를 넘기는 길은 유료 요금제뿐입니다. 고유 변환은 원본 이미지 1장과 최적화 파라미터 조합 1개이고, 몇 번을 전송하든 한 달에 한 번만 계산하며, 형식과 품질은 같은지 다른지를 가릴 때 빼지만 너비와 높이 등 다른 파라미터는 뺄 수 없습니다. 그래서 상품 페이지가 같은 사진을 12가지 너비로 매달 요청하면 고유 변환이 12회씩 쌓이지만, 한 크기를 100만 번 보여도 1회입니다. 유료 요금제에서 변환은 고유 변환 5,000회를 넘는 1,000회당 $0.50, 저장은 업로드한 이미지 10만 장당 월 $5(미리 정의한 변형은 저장 수에 안 들어감), 전송은 HTTP 200이면서 1,024바이트를 넘는 응답만 세어 10만 장당 월 $1입니다. R2처럼 클라우드플레어 밖에 둔 이미지는 변환 요금만 내지만 R2 저장은 따로이고, R2 스탠더드 저장은 새 종량제 구독에 2027-01-01부터, 기존 구독에 2027-03-15부터 GB당 월 $0.0185로 오릅니다.</p>
+          <p class="quote">“2GB 요금제 … 저장 2GB … 감사 로그 보관 7일 … 업로드와 다운로드 무제한.” — 업로드싱 요금 페이지. “영구 무료 $0/월 … 대역폭 20GB … 저장 3GB … 비디오 500단위 … 확장 650단위 … 사용자 2명 … 캐시 삭제 500회.” — 이미지킷 요금 페이지. “무료 요금제에서는 한 달에 고유 변환을 5,000회까지 무료로 요청할 수 있습니다 … 새 변환은 오류 9422를 반환합니다 … 저장 10만 장당 월 $5, 전송 10만 장당 월 $1.” — 클라우드플레어 이미지 요금 안내.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> 같은 이미지 작업을 업로드싱·이미지킷·클라우드플레어 이미지는 각각 어떻게 값 매기는가?</h2>
+      <p class="section-lead">무료 등급부터 이미지 2만 장 쇼핑몰 시나리오에 맞는 유료 등급까지 늘어놓았습니다. 가격은 적힌 요율을 그대로 쓴 값이고, 3년 총액은 저희가 곱한 값이며 세금은 뺐습니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>업로드싱 vs 이미지킷 vs 클라우드플레어 이미지 — 요금제, 한도, 계량 기준 (USD, 세금 전)</caption>
+          <thead>
+            <tr>
+              <th scope="col">제품 · 요금제<br><span class="th-sub">과금 방식</span></th>
+              <th scope="col">가격<br><span class="th-sub">USD, 세금 전</span></th>
+              <th scope="col">포함 범위<br><span class="th-sub">쓸 수 있는 기능</span></th>
+              <th scope="col">무료 한도 · 제한<br><span class="th-sub">과금이 시작되는 곳</span></th>
+              <th scope="col">청구 방식<br><span class="th-sub">무엇을 세나</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 감추는 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">업로드싱</span>
+                <span class="prod-name">2GB 요금제</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">저장은 모든 앱이 함께 씀</span><span class="cta-cell"><a class="cta-sm" href="https://uploadthing.com/pricing" data-tool="uploadthing" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 업로드싱">요금 확인</a></span></td>
+              <td>저장 2GB, 업로드·다운로드 무제한, 감사 로그 보관 7일, 업로드 버튼·드롭 영역·서버 콜백 흐름.</td>
+              <td>모든 앱이 함께 쓰는 저장 2GB. 지역 선택과 비공개 파일 없음.</td>
+              <td>무료. 저장 용량만 적힌 계량 항목.</td>
+              <td class="trap-cell">2GB가 다 찼을 때 어떻게 되는지 페이지에 없습니다. 지역 선택과 비공개 파일은 유료 기능뿐입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">업로드싱</span>
+                <span class="prod-name">100GB 요금제</span>
+              </th>
+              <td><span class="price-main">월 $10</span><span class="price-sub">3년 $360</span><span class="cta-cell"><a class="cta-sm" href="https://uploadthing.com/pricing" data-tool="uploadthing" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 업로드싱">요금 확인</a></span></td>
+              <td>저장 100GB, 감사 로그 보관 30일, 지역 선택, 비공개 파일, 업로드·다운로드 무제한.</td>
+              <td>저장 100GB. 100GB를 넘는 초과 요율은 적혀 있지 않음.</td>
+              <td>매달 정액. 업체 설명으로 좌석·요청·대역폭은 받지 않음.</td>
+              <td class="trap-cell">101GB의 초과 요율이 없습니다. 100GB를 넘으면 사용량 요금제($25에 250GB 초과분 1GB당 $0.08)로 옮겨야 합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">업로드싱</span>
+                <span class="prod-name">사용량 요금제</span>
+              </th>
+              <td><span class="price-main">월 $25</span><span class="price-sub">250GB 포함 · 초과 1GB당 $0.08 · 500GB면 월 $45(3년 $1,620)</span><span class="cta-cell"><a class="cta-sm" href="https://uploadthing.com/pricing" data-tool="uploadthing" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 업로드싱">요금 확인</a></span></td>
+              <td>저장 250GB 포함, 감사 로그 보관 30일, 지역 선택, 비공개 파일, 업로드·다운로드 무제한, 초과 저장 1GB당 $0.08.</td>
+              <td>적힌 상한 없음. 250GB를 넘는 1GB마다 $0.08씩 증가.</td>
+              <td>기본 월 $25에 250GB 초과 1GB당 $0.08. 업체 발표로 좌석·요청·대역폭은 받지 않음.</td>
+              <td class="trap-cell">저장만 세므로 트래픽 급증은 무료이지만, 이미지킷이나 클라우드플레어를 대신할 크기 변환 기능은 없습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">이미지킷</span>
+                <span class="prod-name">영구 무료</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">기간 제한 없이 무료</span><span class="cta-cell"><a class="cta-sm" href="https://imagekit.io/plans/" data-tool="imagekit" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 이미지킷">요금 확인</a></span></td>
+              <td>한 달 대역폭 20GB, 저장 3GB, 비디오 500단위, 확장 650단위, 사용자 2명, 캐시 삭제 500회, 한도 안의 모든 변환, 커뮤니티 지원.</td>
+              <td>한 달 대역폭 20GB, 비디오 500단위, 확장 650단위. 저장 3GB 고정, 사용자 2명, 내 도메인 0개.</td>
+              <td>무료이고 초과 요금 없음. 월 한도는 1일에 초기화.</td>
+              <td class="trap-cell">월 한도에 닿으면 그 기능이 1일까지 멈춥니다. 대역폭 20GB에서 모든 파일 전송이 끊기고 저장 3GB에서 새 업로드가 멈춥니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">이미지킷</span>
+                <span class="prod-name">라이트</span>
+              </th>
+              <td><span class="price-main">월 $9</span><span class="price-sub">3년 $324. 쇼핑몰 시나리오는 월 $9에 들어감</span><span class="cta-cell"><a class="cta-sm" href="https://imagekit.io/plans/" data-tool="imagekit" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 이미지킷">요금 확인</a></span></td>
+              <td>대역폭 40GB, 저장 10GB, 비디오 500단위, 확장 650단위, 사용자 3명, 캐시 삭제 1,000회, 대역폭·저장 초과 허용, 이메일 지원.</td>
+              <td>대역폭 40GB 뒤 GB당 $0.50, 저장 10GB 뒤 GB당 $0.10. 비디오 500·확장 650단위 고정, 사용자 3명, 내 도메인 0개.</td>
+              <td>기본 $9에 초과 대역폭 1GB당 $0.50, 초과 저장 1GB당 $0.10.</td>
+              <td class="trap-cell">비디오·확장 단위가 무료와 같아 인공지능·비디오 작업량이 늘지 않습니다. 내 도메인이 없고 사용자도 3명에서 고정입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">이미지킷</span>
+                <span class="prod-name">프로</span>
+              </th>
+              <td><span class="price-main">월 $89</span><span class="price-sub">3년 $3,204 · 500GB 시나리오 월 $113.75 · 2TB 급증 약 $887.75</span><span class="cta-cell"><a class="cta-sm" href="https://imagekit.io/plans/" data-tool="imagekit" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 이미지킷">요금 확인</a></span></td>
+              <td>대역폭 225GB, 저장 225GB, 비디오 5,000단위, 확장 4,000단위, 사용자 5명, 내 도메인 1개, 캐시 삭제 1,000회, 인공지능·자동화 무제한, 30분 상담.</td>
+              <td>대역폭 225GB 뒤 GB당 $0.45, 저장 225GB 뒤 GB당 $0.09, 비디오 1만 단위당 $9, 확장 5,000단위당 $9(상한 8,000), 사용자 추가 1명당 $9.</td>
+              <td>기본 $89에 모든 핵심 항목 초과 요금. $500~$5,000 선결제 15% 할인.</td>
+              <td class="trap-cell">대역폭 초과가 큰 숫자입니다. 2TB가 오는 달에는 $798.75가 더해집니다. 내 도메인은 첫 1개 뒤 1개당 $9입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">클라우드플레어 이미지</span>
+                <span class="prod-name">무료</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">다른 곳에 둔 이미지의 변환만</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/images/pricing/" data-tool="cloudflare-images" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 클라우드플레어 이미지">요금 확인</a></span></td>
+              <td>클라우드플레어 밖(예: R2)에 둔 이미지를 이미지 전송 주소나 이미지 바인딩으로 한 달 고유 변환 5,000회까지 최적화.</td>
+              <td>한 달 고유 변환 5,000회. 클라우드플레어 안 저장 없음.</td>
+              <td>무료. 한도를 넘으면 새 변환은 오류 9422, 기존 캐시 변환은 계속 제공.</td>
+              <td class="trap-cell">무료에서는 클라우드플레어 안에 이미지를 저장할 수 없습니다. 5,000회를 넘으면 새 변환이 실패하고 유료 요금제 없이는 변환을 더 살 수 없습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">클라우드플레어 이미지</span>
+                <span class="prod-name">유료 — 저장·전송·변환</span>
+              </th>
+              <td><span class="price-main">$5 + 사용량</span><span class="price-sub">쇼핑몰 시나리오: 저장 $5 + 전송 $2 + 변환 $17.50 = 월 $24.50(3년 $882)</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/images/pricing/" data-tool="cloudflare-images" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 클라우드플레어 이미지">요금 확인</a></span></td>
+              <td>클라우드플레어에 저장한 이미지 10만 장당 월 $5, 전송 10만 장당 월 $1, 고유 변환은 매달 5,000회 포함 뒤 1,000회당 $0.50.</td>
+              <td>단단한 한도 없음. 저장 2만 장 $5, 전송 20만 장 $2, 고유 변환 40,000회 $17.50.</td>
+              <td>저장 10만 장당, 전송 10만 장당(HTTP 200이고 1,024바이트 초과만), 고유 변환 1,000회당.</td>
+              <td class="trap-cell">고유 변환은 원본 이미지와 파라미터 조합마다입니다. 사진 1장을 12가지 너비로 내보내면 한 달 12회이고, 한 너비를 100만 번 보여도 1회입니다. 변형 정의는 무료지만 새 크기마다 횟수가 늘어납니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">클라우드플레어 이미지</span>
+                <span class="prod-name">유료 — 외부 저장(R2)</span>
+              </th>
+              <td><span class="price-main">1,000회당 $0.50</span><span class="price-sub">변환 5,000회까지 무료 · R2 저장 별도(새 종량제 2027-01-01부터 GB당 월 $0.0185)</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/images/pricing/" data-tool="cloudflare-images" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 클라우드플레어 이미지">요금 확인</a></span></td>
+              <td>R2 등 다른 원본에 둔 이미지를 변환·전송. 이미지 청구서에는 변환만 붙고 R2 저장·작업은 R2가 따로 청구.</td>
+              <td>한 달 고유 변환 5,000회 무료 뒤 1,000회당 $0.50. 클라우드플레어 예시에서 R2 저장 10GB 무료 포함.</td>
+              <td>이미지 청구서에는 변환만. R2 저장은 새 종량제 구독 2027-01-01부터 GB당 월 $0.0185, 기존 구독은 2027-03-15까지 $0.015.</td>
+              <td class="trap-cell">R2 저장은 두 번째 청구서이고 가격도 오릅니다. 클라우드플레어 예시에서 R2 25GB는 10GB 무료를 빼고 15GB가 과금되어 월 $0.28입니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">2027-01-02 02:30 KST에 읽은 세금 전 미국 달러 정가입니다. 쇼핑몰 시나리오는 약 300KB 이미지 2만 장(6GB) 저장, 최적화 후 60KB로 20만 번 전송(12GB), 한 달 고유 변환 4만 회입니다. 클라우드플레어 이미지는 저장과 전송을 10만 장 단위($5와 $1), 변환을 1,000회 단위로 계산해 4만 회에서 무료 5,000회를 뺀 35,000회에 $17.50이 붙습니다. 이미지킷 라이트는 대역폭 12GB와 저장 6GB가 40GB·10GB 안에 들어 월 $9입니다. 업로드싱은 2GB 한도 처리와 100GB 초과 요율이 적혀 있지 않습니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 요금제에는 무엇이 들어 있고, 무료 한도는 정확히 어디까지인가?</h2>
+      <p class="section-lead">카드마다 적힌 허용량, 다음 등급으로 넘어가는 기능, 총액을 바꾸는 초과 규칙을 정리했습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-uploadthing" aria-labelledby="card-card-uploadthing-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">2GB 무료 · 저장만 과금 · 업로드·다운로드 무제한</span>
+          </div>
+          <h3 id="card-card-uploadthing-title">업로드싱 — 저장만 내고 트래픽에는 내지 않음</h3>
+          <p class="card-price">2GB 요금제 $0 · 100GB 요금제 월 $10 · 사용량 요금제 월 $25(250GB) + 1GB당 $0.08</p>
+          <dl class="specs">
+            <dt>무료 요금제</dt><dd>모든 앱이 함께 쓰는 저장 2GB, 업로드·다운로드 무제한, 감사 로그 보관 7일, 업로드 컴포넌트와 서버 콜백, 월 $0.</dd>
+            <dt>유료 요금제</dt><dd>100GB 요금제 월 $10에 감사 로그 30일, 지역 선택, 비공개 파일. 사용량 요금제 월 $25에 250GB 포함, 250GB 초과분 1GB당 $0.08.</dd>
+            <dt>안 받는 것</dt><dd>업체는 좌석·요청·대역폭을 받지 않고 저장만 계량한다고 밝힙니다. 다운로드는 모든 요금제에서 무제한입니다.</dd>
+            <dt>하지 않는 것</dt><dd>요금 페이지에 이미지 크기 변환, 형식 변환, 이미지 처리 파이프라인은 없습니다. 업로드와 파일 제공 계층입니다.</dd>
+            <dt>미공개</dt><dd>무료 2GB가 다 찼을 때의 처리, 100GB 요금제의 100GB 초과 요율, 파일당 크기, 파일 수 한도, 무료 요금제 카드 필요 여부.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 파일을 올리고 다시 내보내기만 하면 업로드싱이 가장 싸고 단순합니다. $10이면 100GB이고 트래픽은 아예 계량하지 않습니다. 다만 이미지 전송망을 대신하지는 못하고 크기 변환도 없으며, 2GB 한도 처리에 대한 설명이 비어 있으니 출시 전에 확인하세요.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">uploadthing.com/pricing</span>
+                <a class="cta" href="https://uploadthing.com/pricing" data-tool="uploadthing" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 업로드싱">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">docs.uploadthing.com/blog/usage-based</span>
+                <a class="cta" href="https://docs.uploadthing.com/blog/usage-based" data-tool="uploadthing" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — docs.uploadthing.com/blog/usage-based">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-imagekit" aria-labelledby="card-card-imagekit-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">무료 대역폭 20GB · 한도에서 멈춤 · 초과 GB당 $0.45~$0.50</span>
+          </div>
+          <h3 id="card-card-imagekit-title">이미지킷 — 변환, 미디어 보관함, 전송을 주고 대역폭을 청구서로 받음</h3>
+          <p class="card-price">영구 무료 $0 · 라이트 월 $9 · 프로 월 $89 · 엔터프라이즈 맞춤</p>
+          <dl class="specs">
+            <dt>무료 요금제</dt><dd>한 달 대역폭 20GB, 저장 3GB 고정, 비디오 500단위, 확장 650단위, 사용자 2명, 캐시 삭제 500회, 내 도메인 0개, 이미지 업로드 25MB.</dd>
+            <dt>대역폭을 세는 법</dt><dd>원본이 아니라 전달한 최적화 파일입니다. 500KB 사진을 30KB로 줄여 200만 번 전송하면 60GB입니다. 브라우저 캐시 요청은 빼고 이미지킷 전송망 캐시 응답은 셉니다.</dd>
+            <dt>라이트 월 $9</dt><dd>대역폭 40GB 뒤 GB당 $0.50, 저장 10GB 뒤 GB당 $0.10. 다만 비디오 500단위와 확장 650단위는 고정, 사용자 3명, 내 도메인 없음.</dd>
+            <dt>프로 월 $89</dt><dd>대역폭 225GB 뒤 GB당 $0.45, 저장 225GB 뒤 GB당 $0.09, 비디오 5,000단위(초과 1만 단위당 $9), 확장 4,000단위(초과 5,000단위당 $9, 상한 8,000), 사용자 5명(추가 $9), 내 도메인 1개(추가 $9).</dd>
+            <dt>한도에 닿으면</dt><dd>무료 월 한도는 그달 안에 기능이 멈춥니다(대역폭 20GB에서 전송 중단). 저장은 초기화되지 않아 가득 차면 새 업로드가 막힙니다. 유료는 대역폭·저장만 초과 허용.</dd>
+            <dt>미공개</dt><dd>페이지 밖 지역별 가격, 엔터프라이즈 조건, 무료 월 한도를 넘는 인공지능 작업의 정확한 처리.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 이미지킷은 크기 변환과 미디어 보관함을 월 $9에 얻는 가장 쉬운 길이고 쇼핑몰 시나리오도 라이트에 넉넉히 들어갑니다. 위험은 무료 요금제의 단단한 멈춤입니다. 12일에 20GB를 채우면 다음 달까지 이미지가 사라지고, 2TB가 오는 달은 프로에서도 약 $888입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">imagekit.io/plans</span>
+                <a class="cta" href="https://imagekit.io/plans/" data-tool="imagekit" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 이미지킷">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">imagekit.io/docs/how-pricing-works</span>
+                <a class="cta" href="https://imagekit.io/docs/how-pricing-works" data-tool="imagekit" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — imagekit.io/docs/how-pricing-works">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-cloudflare" aria-labelledby="card-card-cloudflare-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">변환 5,000회 무료 · 이미지 장수 과금 · 무료 저장 없음</span>
+          </div>
+          <h3 id="card-card-cloudflare-title">클라우드플레어 이미지 — 고유 변환, 저장 이미지, 전송 이미지를 장수로 계산</h3>
+          <p class="card-price">무료 $0(변환만) · 유료: 변환 1,000회당 $0.50 + 저장 10만 장당 $5 + 전송 10만 장당 $1</p>
+          <dl class="specs">
+            <dt>무료 요금제</dt><dd>다른 곳에 둔 이미지의 고유 변환을 한 달 5,000회까지. 넘으면 기존 캐시 변환은 계속 나오고 새 변환은 오류 9422를 내며 요금은 없습니다.</dd>
+            <dt>이미지 저장</dt><dd>유료 요금제에서만 월 $5에 10만 장. 업로드한 이미지만 세고 미리 정의한 변형은 저장 수에 들어가지 않습니다.</dd>
+            <dt>이미지 전송</dt><dd>월 $1에 10만 장. HTTP 200이면서 1,024바이트를 넘는 응답만 셉니다.</dd>
+            <dt>변환</dt><dd>유료는 고유 변환 5,000회 포함 뒤 1,000회당 $0.50. 고유 변환은 원본 이미지 1장과 파라미터 조합 1개이고 형식·품질은 빼며, 같은 달 반복 요청은 한 번만 셉니다.</dd>
+            <dt>외부 저장</dt><dd>R2 등에 둔 이미지는 변환만 청구하지만 R2 저장은 별도로 새 종량제 구독 2027-01-01부터, 기존 구독 2027-03-15부터 GB당 월 $0.0185(기존 $0.015)입니다.</dd>
+            <dt>미공개</dt><dd>엔터프라이즈·볼륨 가격과 최대 이미지 크기는 요금 페이지에 없고, 무료 요금제에는 클라우드플레어 이미지 저장이 아예 없습니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 클라우드플레어 이미지는 기가바이트를 보지 않아 큰 파일과 터지는 페이지에 가장 쌉니다. 저장 2만 장 쇼핑몰이 월 $24.50이고 2TB가 오는 달도 약 $373입니다. 대신 여러 크기를 만드는 사이트에는 매달 고유 변환이 새로 쌓여 불리합니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">developers.cloudflare.com/images/pricing</span>
+                <a class="cta" href="https://developers.cloudflare.com/images/pricing/" data-tool="cloudflare-images" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 클라우드플레어 이미지">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">developers.cloudflare.com/r2/pricing</span>
+                <a class="cta" href="https://developers.cloudflare.com/r2/pricing/" data-tool="cloudflare-images" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — developers.cloudflare.com/r2/pricing">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 요금 페이지에 적히지 않은 것은 무엇인가?</h2>
+      <p class="section-lead">페이지에 이름은 있거나 요금제 구조상 따라오지만 공개 숫자가 없는 항목입니다. 추측하지 않고 미공개로 적었습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>업로드싱 — 2GB 한도 처리와 100GB 초과 요율</strong> — 요금 페이지는 저장 한도와 전송 무제한을 적지만 무료 2GB가 찼을 때의 처리와 100GB 요금제의 초과 요율을 적지 않습니다.</li>
+              <li><strong>업로드싱 — 파일 수, 파일 크기, 카드 필요 여부</strong> — 어느 요금제에도 파일당 크기 한도, 파일 수 한도, 카드 필요 여부가 없습니다.</li>
+              <li><strong>이미지킷 — 엔터프라이즈와 맞춤 조건</strong> — 엔터프라이즈는 맞춤이고 다른 클라우드 지역과 맞춤 처리 한도는 견적입니다.</li>
+              <li><strong>이미지킷 — 라이트의 비디오·확장 한도</strong> — 라이트는 무료와 같은 500·650단위이고 라이트에서 더 사는 방법의 값은 페이지에 없습니다.</li>
+              <li><strong>클라우드플레어 이미지 — 엔터프라이즈·볼륨 가격</strong> — 단위 요율만 적혀 있고 볼륨 할인이나 엔터프라이즈 계약은 나오지 않습니다.</li>
+              <li><strong>클라우드플레어 이미지 — 예시 밖 R2 비용</strong> — R2 저장·작업과 2027년 1월 가격 인상은 이미지와 따로 안내되며 이미지 청구서에 들어가지 않습니다.</li>
+          </ul>
+          <p>예산이 이 항목들에 달려 있다면 계약 전에 업체에 서면으로 받아 두세요. 공개 정가가 아닙니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 이 글이 실제로 확인한 것과 가정한 것은 무엇인가?</h2>
+      <p class="section-lead">모든 내용은 2027-01-02 02:30 KST에 각 사 공식 페이지와 안내 문서에서 읽었습니다. 쇼핑몰·급증·보관소 시나리오는 적힌 요율에 대한 저희 계산입니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">모든 내용은 2027-01-02 02:30 KST에 각 사 공식 페이지와 안내 문서에서 읽었습니다. 쇼핑몰·급증·보관소 시나리오는 적힌 요율에 대한 저희 계산입니다.</p>
+        <ul class="tldr-points">
+          <li>직접 읽음: 업로드싱 요금 페이지·사용량 요금 발표·자주 묻는 질문, 이미지킷 요금 페이지·요금 항목 설명·답변 페이지, 클라우드플레어 이미지 요금 안내와 그 예시가 인용한 R2 요금 자료.</li>
+          <li>가정: 약 300KB 이미지 2만 장(6GB) 저장, 최적화 60KB로 한 달 20만 번 전송(12GB), 한 달 고유 변환 4만 회. 2TB 급증은 이미지 한 장 60KB로 약 3,500만 번 전송이라고 가정했습니다.</li>
+          <li>저희 계산: 클라우드플레어는 저장 $5 + 전송 $2 + (40,000 − 5,000) ÷ 1,000 × $0.50 = 월 $24.50, 이미지킷 프로 2TB는 $89 + 1,775 × $0.45 = $887.75, 업로드싱 500GB는 $25 + 250 × $0.08 = $45입니다. 3년 총액은 월 청구액의 36배입니다.</li>
+          <li>빼지 않은 것: 판매세, 선결제 할인(이미지킷 $500~$5,000 15%), 적은 예시 밖의 클라우드플레어 R2 저장·작업, 협상 가격.</li>
+          <li>시험하지 않은 것: 세 곳 모두 파일을 올리거나 트래픽을 보내 보지 않았습니다. 한도와 멈춤 처리, 청구 규칙은 각 사가 자기 페이지에 적은 그대로입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 계약 전에 무엇을 순서대로 확인해야 하는가?</h2>
+      <p class="section-lead">청구액을 가장 크게 바꾸는 순서로 여섯 단계입니다.</p>
+      <ol class="steps">
+          <li>숫자 세 개를 적습니다. 저장 기가바이트, 한 달 전송 기가바이트, 이미지 한 장당 내보내는 크기 수. 업로드싱은 첫째만, 이미지킷은 첫째와 둘째, 클라우드플레어는 첫째와 셋째를 봅니다.</li>
+          <li>이미지 크기를 바꿀 일이 없다면 업로드싱이 가장 쌉니다. 2GB 무료, 100GB $10, 아니면 $25에 250GB 포함과 초과 1GB당 $0.08이고 다운로드 무제한에 대역폭 계량이 없습니다.</li>
+          <li>크기 변환이 필요하면 고유 변환을 셉니다. 클라우드플레어에서 사진 1장을 12가지 너비로 내보내면 한 달 12회이고, 상품 2,000개를 5가지 크기로 내보내면 한 달 1만 회라 무료 5,000회를 넘는 5,000회에 $2.50입니다.</li>
+          <li>무료 요금제가 어떻게 멈추는지 봅니다. 업로드싱은 적혀 있지 않고, 이미지킷은 20GB에서 다음 달 1일까지 전송이 멈추고, 클라우드플레어는 5,000회 뒤 새 변환이 오류 9422를 냅니다.</li>
+          <li>급증을 계산합니다. 2TB 전송은 이미지킷 프로 약 $887.75, 클라우드플레어 이미지 60KB 기준 약 $373, 저장이 들어가면 업로드싱 100GB 요금제 $10입니다.</li>
+          <li>유료 등급의 작은 글씨를 봅니다. 이미지킷 라이트는 무료의 비디오·인공지능 한도를 그대로 두고 내 도메인이 없고, 클라우드플레어 무료는 저장이 없으며, 업로드싱 유료만 지역·비공개 파일·30일 감사 로그를 줍니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>업로드싱 무료 요금제에는 무엇이 들어 있나요?</span></h3>
+          <p>업로드싱 2GB 요금제는 월 $0이고 모든 앱이 함께 쓰는 저장 2GB, 업로드·다운로드 무제한, 감사 로그 보관 7일을 줍니다. 지역 선택과 비공개 파일은 유료 기능입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>업로드싱은 대역폭을 받나요?</span></h3>
+          <p>업체는 저장만 과금하고 좌석·요청·대역폭은 받지 않는다고 밝혔고, 요금 페이지에도 모든 요금제 업로드·다운로드 무제한이 적혀 있습니다. 100GB 요금제는 월 $10, 사용량 요금제는 월 $25에 250GB 포함과 250GB 초과 1GB당 $0.08입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>업로드싱 무료 2GB가 다 차면 어떻게 되나요?</span></h3>
+          <p>요금 페이지에 적혀 있지 않습니다. 저장 한도와 전송 무제한만 있고 한도에 닿았을 때의 처리나 100GB 요금제 초과 요율이 없으니, 운영에 쓰기 전에 업체에 확인하세요.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>이미지킷 무료 요금제에는 무엇이 들어 있나요?</span></h3>
+          <p>이미지킷 영구 무료는 한 달 대역폭 20GB, 저장 3GB, 비디오 500단위, 확장 650단위, 사용자 2명, 캐시 삭제 500회를 주고 한도 안에서 모든 변환과 커뮤니티 지원을 포함합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>이미지킷 무료 한도에 닿으면 어떻게 되나요?</span></h3>
+          <p>월 한도(대역폭, 비디오 단위, 확장 단위)는 다음 달 1일까지 해당 기능을 멈춥니다. 대역폭 20GB를 다 쓰면 모든 파일 전송이 끊깁니다. 저장 3GB는 고정이라 가득 차면 새 업로드가 멈춥니다. 무료에는 초과 청구서가 없습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>이미지킷은 대역폭을 어떻게 세나요?</span></h3>
+          <p>원본이 아니라 전달한 최적화 파일의 크기로 셉니다. 방문자 브라우저 캐시에서 나온 요청은 세지 않지만 이미지킷 자체 전송망 캐시에서 나온 응답은 매번 셉니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>클라우드플레어 이미지 무료 요금제에는 무엇이 들어 있나요?</span></h3>
+          <p>클라우드플레어 밖에 둔 이미지의 고유 변환을 한 달 5,000회까지 무료로 줍니다. 클라우드플레어 이미지 안 저장은 없고, 5,000회를 넘으면 새 변환은 오류 9422를 내며 기존 캐시 변환은 계속 나오고 요금은 없습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>클라우드플레어 이미지의 고유 변환이란 무엇인가요?</span></h3>
+          <p>원본 이미지 1장과 최적화 파라미터 조합 1개입니다. 같은 사진을 100x100과 200x200으로 내보내면 고유 변환 2회이고, 형식과 품질은 계산에서 빼며, 같은 달 같은 변환을 반복 요청하면 한 번만 셉니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>클라우드플레어 이미지 유료 요금제는 얼마인가요?</span></h3>
+          <p>고유 변환 5,000회가 포함되고 그 뒤 1,000회당 $0.50, 클라우드플레어에 저장한 이미지는 10만 장당 월 $5, 전송은 10만 장당 월 $1입니다. 전송은 HTTP 200이면서 1,024바이트를 넘는 응답만 셉니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>클라우드플레어 R2 저장은 클라우드플레어 이미지 요금에 들어 있나요?</span></h3>
+          <p>아니요. R2에 둔 이미지는 이미지 청구서에 변환만 붙고 R2 저장은 따로입니다. R2 스탠더드 저장은 새 종량제 구독에 2027-01-01부터, 기존 구독에 2027-03-15부터 GB당 월 $0.0185이고 기존은 $0.015입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-02 02:30 KST(17:30 UTC)에 읽은 공식 페이지와 안내 문서입니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>업로드싱 — 요금</span></h3>
+          <p>https://uploadthing.com/pricing — 2GB 요금제 $0: 모든 앱이 함께 쓰는 저장 2GB, 감사 로그 보관 7일, 업로드·다운로드 무제한. 100GB 요금제 월 $10: 저장 100GB, 감사 로그 30일, 지역 선택, 비공개 파일. 사용량 요금제 월 $25부터: 250GB 포함, 250GB 초과 1GB당 $0.08. 가격은 미국 달러.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>업로드싱 — 사용량 요금 발표</span></h3>
+          <p>https://docs.uploadthing.com/blog/usage-based — 기본 월 $25, 250GB 포함, 추가 1GB당 $0.08. 좌석·요청·대역폭은 받지 않음.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>이미지킷 — 요금제</span></h3>
+          <p>https://imagekit.io/plans/ — 영구 무료 $0: 대역폭 20GB, 저장 3GB, 비디오 500단위, 확장 650단위, 사용자 2명, 캐시 삭제 500회. 라이트 월 $9: 대역폭 40GB(초과 $0.50/GB), 저장 10GB(초과 $0.10/GB). 프로 월 $89: 대역폭 225GB($0.45/GB), 저장 225GB($0.09/GB), 비디오 5,000단위, 확장 4,000단위, 사용자 5명, 내 도메인 1개. 엔터프라이즈 맞춤. $500~$5,000 선결제 15% 할인.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>이미지킷 — 요금 계산 방식과 답변</span></h3>
+          <p>https://imagekit.io/docs/how-pricing-works, https://imagekit.io/imagekit-answers/ — 대역폭은 최적화해 전달한 크기 기준, 브라우저 캐시 요청은 제외, 무료 월 한도는 1일까지 기능 중단, 저장 3GB 고정, 라이트는 대역폭·저장만 초과 허용.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>클라우드플레어 이미지 — 요금</span></h3>
+          <p>https://developers.cloudflare.com/images/pricing/ — 무료: 한 달 고유 변환 5,000회, 초과 시 오류 9422, 요금 없음. 유료: 변환 5,000회 포함 + 1,000회당 $0.50, 저장 10만 장당 월 $5, 전송 10만 장당 월 $1, 고유 변환 규칙, 전송은 HTTP 200·1,024바이트 초과만, R2 스탠더드 새 구독 2027-01-01부터 GB당 월 $0.0185·기존은 2027-03-15까지 $0.015.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>클라우드플레어 R2 — 요금 참고</span></h3>
+          <p>https://developers.cloudflare.com/r2/pricing/ — R2 저장·작업은 이미지와 따로 청구, 이미지 요금 예시는 R2 10GB 무료와 2027년 요율 사용.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격은 2027-01-02 02:30 KST에 확인한 세금 전 미국 달러 정가이며 바뀔 수 있습니다. 제휴·협찬 링크가 없습니다. 이 페이지의 모든 링크는 업체 공식 사이트나 안내 문서로 바로 연결되며 수수료를 받지 않습니다. 예시 작업의 월 청구액은 공개 요율을 곱한 저희 계산값이고 3년 총액은 그 36배에서 세금, 적은 예시 밖의 클라우드플레어 R2 저장, 선결제 할인을 뺀 값입니다. 업로드싱의 2GB 한도 처리와 100GB 초과 요율, 이미지킷 엔터프라이즈 조건, 클라우드플레어 볼륨 가격은 페이지에 없어 미공개로 적었습니다. 이 글은 가격 비교이며 법률·세무 자문이 아닙니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

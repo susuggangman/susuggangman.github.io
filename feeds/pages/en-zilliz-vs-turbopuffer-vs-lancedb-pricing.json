@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0",
+  "kind": "page",
+  "site_name": "A2A Labs 비교 가이드",
+  "site_url": "https://a2alabs.dev/",
+  "id": "en-zilliz-vs-turbopuffer-vs-lancedb-pricing",
+  "locale": "en",
+  "currency": "USD",
+  "category": "AI & SaaS Tools",
+  "title": "Zilliz Cloud vs turbopuffer vs LanceDB 2027: Free Vector-DB Limits, Read and Write Meters and the Bill When Queries Explode",
+  "url": "https://a2alabs.dev/en/zilliz-vs-turbopuffer-vs-lancedb-pricing.html",
+  "summary": "Zilliz Cloud, turbopuffer and LanceDB all sell vector storage and fast similarity search for AI applications, and all three can be started without a contract. Their pricing models are not alike. Zilliz Cloud has a free managed tier (5 GB and 2.5 million vCUs a month) and then two very different paths: serverless metered per vCU and gigabyte, or dedicated clusters billed per compute unit per hour. turbopuffer has no free tier and charges a monthly minimum on every plan, then per gigabyte of logical storage and writes and per petabyte of queries. LanceDB is an Apache 2.0 embedded library you run yourself for free; its distributed Enterprise edition is sold through a contact form and an AWS Marketplace annual commit. This guide reads the official pricing pages, list prices, billing FAQs and documentation of Zilliz, turbopuffer and LanceDB on 2027-01-02 01:50 KST, prices 5 million 768-dimension vectors at 1 million and at 100 million reads a month, and lists what the pages leave out.",
+  "updated_at": "2027-01-02T01:50:00+09:00",
+  "page_url": "https://a2alabs.dev/feeds/pages/en-zilliz-vs-turbopuffer-vs-lancedb-pricing.json",
+  "index_url": "https://a2alabs.dev/feeds/index.json",
+  "source_feed": "https://a2alabs.dev/feeds/catalog.json",
+  "description": "A2A Labs 비교 가이드 — 'Zilliz Cloud vs turbopuffer vs LanceDB 2027: Free Vector-DB Limits, Read and Write Meters and the Bill When Queries Explode' 가이드 1개만 담은 페이지별 JSON입니다. 전체 피드(feeds/catalog.json) items[] 의 해당 가이드 항목과 같은 스키마를 guide 에 담았습니다.",
+  "guide": {
+    "id": "en-zilliz-vs-turbopuffer-vs-lancedb-pricing",
+    "locale": "en",
+    "currency": "USD",
+    "category": "AI & SaaS Tools",
+    "title": "Zilliz Cloud vs turbopuffer vs LanceDB 2027: Free Vector-DB Limits, Read and Write Meters and the Bill When Queries Explode",
+    "url": "https://a2alabs.dev/en/zilliz-vs-turbopuffer-vs-lancedb-pricing.html",
+    "summary": "Zilliz Cloud, turbopuffer and LanceDB all sell vector storage and fast similarity search for AI applications, and all three can be started without a contract. Their pricing models are not alike. Zilliz Cloud has a free managed tier (5 GB and 2.5 million vCUs a month) and then two very different paths: serverless metered per vCU and gigabyte, or dedicated clusters billed per compute unit per hour. turbopuffer has no free tier and charges a monthly minimum on every plan, then per gigabyte of logical storage and writes and per petabyte of queries. LanceDB is an Apache 2.0 embedded library you run yourself for free; its distributed Enterprise edition is sold through a contact form and an AWS Marketplace annual commit. This guide reads the official pricing pages, list prices, billing FAQs and documentation of Zilliz, turbopuffer and LanceDB on 2027-01-02 01:50 KST, prices 5 million 768-dimension vectors at 1 million and at 100 million reads a month, and lists what the pages leave out.",
+    "updated_at": "2027-01-02T01:50:00+09:00",
+    "disclosure": "No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.",
+    "product_count": 3,
+    "products": [
+      {
+        "name": "Zilliz Cloud — serverless metered per vCU, dedicated metered per CU-hour",
+        "anchor": "card-zilliz",
+        "badge": "Free 5 GB and 2.5M vCUs · serverless $4/M vCUs · dedicated from $126",
+        "price": "Free $0 · Standard serverless from $0/mo · Standard dedicated from $126/mo · Enterprise from $197/mo · Business Critical custom",
+        "highlights": [
+          "Free: 5 GB storage (about 1 million 768-dim vectors), 2.5 million vCUs a month, up to 5 collections, community support, no payment method. Built on Milvus.",
+          "Serverless meter: vCU unit price $4 per million; insert 1 KB = 0.25 vCU, delete 1 vCU per entity (even if missing), upsert = KB × 0.25 + 1 vCU per entity; every write request rounds up to 1 vCU; every read costs at least 6 vCUs and scans the whole collection; bulk import free; storage $0.30/GB-mont…",
+          "Read examples: 1M reads on 1M 768-dim vectors = 15M vCUs ($60); on 5M = 35M ($140); on 10M = 55M ($220); on 1M 1536-dim = 25M ($100); on 100M 1536-dim = 290M ($1,160); partition-key filters cut the scan.",
+          "Dedicated: Per CU-hour: GCP us-west1 $0.174 performance or capacity, $0.261 tiered; AWS us-east-1 $0.175 / $0.263; storage $0.02–$0.025/GB-month. Capacity: performance-optimized ~2M 768-dim vectors/CU (500–1500 QPS, 10 ms), capacity-optimized ~8M/CU (100–300 QPS, 50–100 ms), tiered-storage ~40M/CU…",
+          "Enterprise and Business Critical: Enterprise from $197/mo: 99.95% SLA, audit logs, SSO (SAML 2.0), granular RBAC, multi-replica, private endpoint/VPC peering, 24/7 support; list $0.273/CU-hr performance or capacity, $0.41 tiered, audit log +$0.034/CU-hr. Business Critical: CMEK, full-path encryptio…",
+          "Self-host: Milvus is Apache 2.0 (GitHub 46,975 stars) and free to self-host; Zilliz Cloud BYOC runs the managed platform on your own infrastructure at a custom price. Suspended clusters stop compute charges but keep storage charges; storage minimum 1 hour, backup minimum 1 day."
+        ],
+        "verdict": "Zilliz Cloud is the only one of the three with a free managed tier and its dedicated clusters are remarkably cheap for steady, high-query workloads (about $127 a month for 8 million vectors at 100–300 QPS); the danger is running high query volume on serverless, where 100 million reads can cost about $14,000 a month.",
+        "url": "https://zilliz.com/pricing",
+        "offers": [
+          {
+            "provider": "zilliz.com/pricing",
+            "url": "https://zilliz.com/pricing",
+            "price": 0.0,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "zilliz.com/pricing/pricing-guide",
+            "url": "https://zilliz.com/pricing/pricing-guide",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "turbopuffer — storage, writes and queries billed on logical bytes with a monthly minimum",
+        "anchor": "card-turbopuffer",
+        "badge": "No free tier · monthly minimums $16 to $4,096 · logical-byte billing",
+        "price": "launch $16/mo minimum · scale $256/mo minimum · enterprise from $4,096/mo + 35% usage premium",
+        "highlights": [
+          "Rates: Storage ≤ $0.33/GB, writes ≤ $2.00/GB, queries ≤ $1.00/PB; storage, writes and queries all on logical bytes; f32 4 bytes per dimension, f16 2 bytes for storage and querying but 4 bytes per dimension for writes.",
+          "Writes: Every write is billed at least 10 KB even if smaller; batch discount grows with batch size and reaches 50% at about 3.2 MB (1 KB batch bills 10 KB; 6 MB batch bills 3 MB); discount stacks with the 50% non-indexed-attribute discount.",
+          "Queries: Data queried = logical size of the queried namespace or 1.28 GB, whichever is greater, plus data returned at a flat rate per GB; 80% marginal discount on data queried between 32 GB and 128 GB, 96% beyond 128 GB; late-interaction ANN queries billed as two queries.",
+          "Plans: launch $16/mo minimum: multi-tenant, SOC 2, GDPR DPA, community Slack and email. scale $256/mo minimum: adds BAA, SSO, audit logs, IP allowlisting, private Slack, 8-5 support; audit log streams +$128/mo. enterprise ≥ $4,096/mo + 35% usage premium: single-tenancy, BYOC, private networking, CM…",
+          "Commitment rules: Unused minimum commitments do not roll over; usage beyond the minimum is billed at actual rates; no free tier — the company says it chose a commercial-only model to maintain support and development.",
+          "Migration: No migration tools are offered; Enterprise Solutions Engineering can chart a path for large customers."
+        ],
+        "verdict": "turbopuffer is the cheapest for small-to-medium datasets with moderate queries (about $34 a month for 5 million vectors at 1 million reads) and the pricing is unusually transparent about what counts; the minimums ($16, $256, $4,096) and the per-query namespace-size rule are what to watch as data and traffic grow.",
+        "url": "https://turbopuffer.com/pricing",
+        "offers": [
+          {
+            "provider": "turbopuffer.com/pricing",
+            "url": "https://turbopuffer.com/pricing",
+            "price": 16.0,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "turbopuffer.com/docs",
+            "url": "https://turbopuffer.com/docs",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "LanceDB — a free embedded library in your process, or a distributed Enterprise quote",
+        "anchor": "card-lancedb",
+        "badge": "Free Apache 2.0 embedded · Enterprise quote only",
+        "price": "OSS Embedded $0 licence · Enterprise custom (AWS Marketplace 12-month commit $60,000)",
+        "highlights": [
+          "OSS Embedded: Apache 2.0 (GitHub 12,181 stars); vector, full-text and hybrid search and multimodal data on the Lance columnar format; runs in your application process; data on local disk or object storage; manual indexing and compaction.",
+          "Enterprise: Distributed fleet: independently scaled query compute, distributed NVMe data cache, platform-managed indexing and compaction, distributed write and read, Arrow Flight SQL, materialized views, tiered index cache; BYOC or managed deployment on Kubernetes (AWS, GCP, Azure); SOC 2 Type II,…",
+          "Public price: lancedb.com/pricing redirects to a contact/demo form. The official AWS Marketplace listing “LanceDB Enterprise - Annual Commit” is a 12-month contract with a $60,000 commit amount (customisable via private offer) plus a usage dimension lcu at $0.01 per unit, where each unit is 1% of a…",
+          "Commercial terms: AWS Marketplace: fees non-refundable and non-cancellable except as required by law; billed through your AWS account; usage draws against the commitment.",
+          "What the licence covers: Apache 2.0 covers the lancedb/lancedb library; Enterprise is a separate commercial offering whose licence and contract terms need confirmation with LanceDB.",
+          "What is not published: No self-serve cloud plan, no monthly rate card, no free managed tier and no published overage; the Marketplace commit is the only public USD figure."
+        ],
+        "verdict": "LanceDB is the best fit for a team that wants a free, embedded vector store inside its own application and can manage indexing and compaction itself; anyone who needs a managed or distributed service with a published monthly price has only a $60,000-a-year Marketplace commit and a sales quote to plan against.",
+        "url": "https://github.com/lancedb/lancedb",
+        "offers": [
+          {
+            "provider": "github.com/lancedb/lancedb",
+            "url": "https://github.com/lancedb/lancedb",
+            "price": 0.0,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "AWS Marketplace — LanceDB Enterprise",
+            "url": "https://aws.amazon.com/marketplace/pp/prodview-7iy473li6ul34",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      }
+    ],
+    "price_basis": {
+      "type": "listed_price",
+      "currency": "USD",
+      "conditions": "Serverless and dedicated vector databases · free limits, read/write meters, self-hosting · USD list price before tax",
+      "checked_at": "2027-01-02T01:50:00+09:00",
+      "checked_at_kst": "2027-01-02 01:50 KST",
+      "checked_at_utc": "2027-01-01T16:50Z",
+      "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+      "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+      "basis_line": "Checked 2027-01-02 01:50 KST · USD · Vector database pricing · official pages · Prices may change"
+    },
+    "sources": [
+      {
+        "provider": "Zilliz Cloud — Pricing",
+        "url": "https://zilliz.com/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Zilliz Cloud — List price (pricing guide)",
+        "url": "https://zilliz.com/pricing/pricing-guide",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Zilliz Cloud — Free tier page",
+        "url": "https://zilliz.com/zilliz-cloud-free-tier",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Zilliz Cloud — Serverless cluster cost docs",
+        "url": "https://docs.zilliz.com/docs/serverless-cluster-cost",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "turbopuffer — Pricing",
+        "url": "https://turbopuffer.com/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "LanceDB — Docs (Embedded vs Enterprise)",
+        "url": "https://docs.lancedb.com/enterprise/v1-14-3/basics/embedded-vs-enterprise",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "LanceDB — GitHub and AWS Marketplace",
+        "url": "https://github.com/lancedb/lancedb",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      }
+    ],
+    "last_checked_at": "2027-01-02T01:50:00+09:00",
+    "price_checked_at": "2027-01-02T01:50:00+09:00",
+    "link_status": "unchecked",
+    "freshness_tier": "A",
+    "next_review_at": "2027-01-16",
+    "freshness_status": "fresh",
+    "effective_review_at": "2027-01-16",
+    "review_reason": "scheduled_refresh",
+    "promo_expires_at": null,
+    "promo_note": null,
+    "season_ends_at": null,
+    "season_status": null,
+    "season_note": null,
+    "link_status_checked_at": "2027-01-02T07:25:13+09:00",
+    "link_status_counts": {
+      "ok": 0,
+      "redirect": 0,
+      "blocked": 0,
+      "broken": 0,
+      "unchecked": 9
+    }
+  }
+}
