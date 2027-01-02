@@ -7214,7 +7214,7 @@ def _attach_parts(catalog, entry, items, written_parts):
 # ---------------------------------------------------------------------------
 LITE_DIR_NAME = "lite"
 LITE_LIST_SHARD_SIZE = 50
-LITE_SEARCH_BUCKET_COUNT = 1024
+LITE_SEARCH_BUCKET_COUNT = 4096
 LITE_SEARCH_GUIDE_CHUNK = 512
 LITE_R_MAX_SUB_LEN = 24
 LITE_FIELD_BITS = {
@@ -7402,6 +7402,40 @@ def build_lite_feeds(catalog):
                     full_bytes += size
         list_categories[name] = desc
 
+    # 1.5) 언어별 병합 목록 샤드 — locale 필터·다중 카테고리 병합(영문 등 id 인터리브)도 샤드 직접 점프
+    locale_lists = {}
+    for loc in sorted(set((it.get("locale") or "ko") for it in items)):
+        litems = [it for it in items if (it.get("locale") or "ko") == loc]
+        if not litems:
+            continue
+        slug = f"locale-{loc}"
+        desc = {"slug": slug, "locale": loc, "count": len(litems), "shards": [], "full_shards": []}
+        total_shards = (len(litems) + LITE_LIST_SHARD_SIZE - 1) // LITE_LIST_SHARD_SIZE
+        for si in range(total_shards):
+            chunk = litems[si * LITE_LIST_SHARD_SIZE:(si + 1) * LITE_LIST_SHARD_SIZE]
+            for kind, d, full, key in (("list", list_dir, False, "shards"), ("full", full_dir, True, "full_shards")):
+                fname = f"{slug}-{si + 1:05d}.json"
+                doc = {
+                    "schema_version": "1.0", "kind": "lite_" + kind, "locale": loc,
+                    "shard": si + 1, "total_shards": total_shards, "count": len(chunk),
+                    "first_id": chunk[0].get("id"), "last_id": chunk[-1].get("id"),
+                    "guides": [_lite_list_record(it, full) for it in chunk],
+                }
+                size = _lite_write_json(d / fname, doc)
+                written[kind].add(fname)
+                desc[key].append({
+                    "part": si + 1, "file": f"{LITE_DIR_NAME}/{kind}/{fname}",
+                    "url": f"{SITE_URL}feeds/{LITE_DIR_NAME}/{kind}/{fname}",
+                    "count": len(chunk), "first_id": chunk[0].get("id"), "last_id": chunk[-1].get("id"), "bytes": size,
+                })
+                if kind == "list":
+                    list_files += 1
+                    list_bytes += size
+                else:
+                    full_files += 1
+                    full_bytes += size
+        locale_lists[loc] = desc
+
     # 2) 검색 역색인
     token_acc = {}   # key -> {pid: mask}
     hangul_acc = {}  # key -> {pid: mask}
@@ -7555,6 +7589,7 @@ def build_lite_feeds(catalog):
             "full_total_shards": full_files,
             "full_total_bytes": full_bytes,
             "categories": list_categories,
+            "locales": locale_lists,
         },
         "search": {
             "dir": f"{LITE_DIR_NAME}/search/",
