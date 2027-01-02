@@ -1288,6 +1288,888 @@
     ],
     "how_to": "가이드 하나만 필요하면 전체 피드 대신 https://a2alabs.dev/feeds/pages/{id}.json 을 받으세요. {id}는 feeds/catalog.json items[].id(또는 list_guides 의 id)와 같고 영문 가이드는 en- 접두어가 붙습니다. 문서의 guide 는 전체 피드 items[] 의 해당 항목과 같은 스키마(제품·가격·offers·신선도 필드)이며, 문서의 updated_at 은 그 가이드의 조사 기준일입니다. 파일마다 1,000,000바이트 이하이고 시즌 종료(excluded_expired) 가이드는 생성하지 않습니다."
   },
+  "lite": {
+    "schema_version": "1.0",
+    "updated_at": "2027-01-02T09:44:06+09:00",
+    "note": "Free Workers(CPU 10ms) 대응 경량 인덱스 — 목록은 카테고리별 50개 샤드, 검색은 FNV-1a 버킷 역색인만 요청 시 읽습니다. 기존 catalog.json·parts·pages 키와 호환됩니다.",
+    "list": {
+      "dir": "lite/list/",
+      "full_dir": "lite/full/",
+      "shard_size": 50,
+      "total_shards": 41,
+      "total_bytes": 1008445,
+      "full_total_shards": 41,
+      "full_total_bytes": 2997363,
+      "categories": {
+        "생활·가전": {
+          "slug": "home-appliances",
+          "category": "생활·가전",
+          "locale": "ko",
+          "count": 138,
+          "shards": [
+            {
+              "part": 1,
+              "file": "lite/list/home-appliances-00001.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/home-appliances-00001.json",
+              "count": 50,
+              "first_id": "adjustable-dumbbell",
+              "last_id": "heated-foot-bath",
+              "bytes": 25747
+            },
+            {
+              "part": 2,
+              "file": "lite/list/home-appliances-00002.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/home-appliances-00002.json",
+              "count": 50,
+              "first_id": "heated-hand-warmer",
+              "last_id": "shoe-dryer-uv",
+              "bytes": 25495
+            },
+            {
+              "part": 3,
+              "file": "lite/list/home-appliances-00003.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/home-appliances-00003.json",
+              "count": 38,
+              "first_id": "shower-head-filter",
+              "last_id": "yoga-mat-comparison",
+              "bytes": 19985
+            }
+          ],
+          "full_shards": [
+            {
+              "part": 1,
+              "file": "lite/full/home-appliances-00001.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/home-appliances-00001.json",
+              "count": 50,
+              "first_id": "adjustable-dumbbell",
+              "last_id": "heated-foot-bath",
+              "bytes": 64219
+            },
+            {
+              "part": 2,
+              "file": "lite/full/home-appliances-00002.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/home-appliances-00002.json",
+              "count": 50,
+              "first_id": "heated-hand-warmer",
+              "last_id": "shoe-dryer-uv",
+              "bytes": 61618
+            },
+            {
+              "part": 3,
+              "file": "lite/full/home-appliances-00003.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/home-appliances-00003.json",
+              "count": 38,
+              "first_id": "shower-head-filter",
+              "last_id": "yoga-mat-comparison",
+              "bytes": 50780
+            }
+          ]
+        },
+        "여행·티켓·투어": {
+          "slug": "travel-tickets",
+          "category": "여행·티켓·투어",
+          "locale": "ko",
+          "count": 122,
+          "shards": [
+            {
+              "part": 1,
+              "file": "lite/list/travel-tickets-00001.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/travel-tickets-00001.json",
+              "count": 50,
+              "first_id": "amsterdam-tours-tickets",
+              "last_id": "indonesia-esim-7-days",
+              "bytes": 30958
+            },
+            {
+              "part": 2,
+              "file": "lite/list/travel-tickets-00002.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/travel-tickets-00002.json",
+              "count": 50,
+              "first_id": "istanbul-tours-tickets",
+              "last_id": "strasbourg-tours-tickets",
+              "bytes": 31316
+            },
+            {
+              "part": 3,
+              "file": "lite/list/travel-tickets-00003.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/travel-tickets-00003.json",
+              "count": 22,
+              "first_id": "suvarnabhumi-airport-to-bangkok-transport",
+              "last_id": "zurich-tours-tickets",
+              "bytes": 14031
+            }
+          ],
+          "full_shards": [
+            {
+              "part": 1,
+              "file": "lite/full/travel-tickets-00001.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/travel-tickets-00001.json",
+              "count": 50,
+              "first_id": "amsterdam-tours-tickets",
+              "last_id": "indonesia-esim-7-days",
+              "bytes": 108279
+            },
+            {
+              "part": 2,
+              "file": "lite/full/travel-tickets-00002.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/travel-tickets-00002.json",
+              "count": 50,
+              "first_id": "istanbul-tours-tickets",
+              "last_id": "strasbourg-tours-tickets",
+              "bytes": 97493
+            },
+            {
+              "part": 3,
+              "file": "lite/full/travel-tickets-00003.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/travel-tickets-00003.json",
+              "count": 22,
+              "first_id": "suvarnabhumi-airport-to-bangkok-transport",
+              "last_id": "zurich-tours-tickets",
+              "bytes": 43743
+            }
+          ]
+        },
+        "여행·호텔·숙소": {
+          "slug": "hotels",
+          "category": "여행·호텔·숙소",
+          "locale": "ko",
+          "count": 101,
+          "shards": [
+            {
+              "part": 1,
+              "file": "lite/list/hotels-00001.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/hotels-00001.json",
+              "count": 50,
+              "first_id": "amsterdam-hotels",
+              "last_id": "kuala-lumpur-hotels",
+              "bytes": 30364
+            },
+            {
+              "part": 2,
+              "file": "lite/list/hotels-00002.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/hotels-00002.json",
+              "count": 50,
+              "first_id": "kyoto-hotels",
+              "last_id": "zagreb-hotels",
+              "bytes": 29954
+            },
+            {
+              "part": 3,
+              "file": "lite/list/hotels-00003.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/hotels-00003.json",
+              "count": 1,
+              "first_id": "zurich-hotels",
+              "last_id": "zurich-hotels",
+              "bytes": 811
+            }
+          ],
+          "full_shards": [
+            {
+              "part": 1,
+              "file": "lite/full/hotels-00001.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/hotels-00001.json",
+              "count": 50,
+              "first_id": "amsterdam-hotels",
+              "last_id": "kuala-lumpur-hotels",
+              "bytes": 89968
+            },
+            {
+              "part": 2,
+              "file": "lite/full/hotels-00002.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/hotels-00002.json",
+              "count": 50,
+              "first_id": "kyoto-hotels",
+              "last_id": "zagreb-hotels",
+              "bytes": 85639
+            },
+            {
+              "part": 3,
+              "file": "lite/full/hotels-00003.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/hotels-00003.json",
+              "count": 1,
+              "first_id": "zurich-hotels",
+              "last_id": "zurich-hotels",
+              "bytes": 2085
+            }
+          ]
+        },
+        "AI·SaaS 툴": {
+          "slug": "ai-tools",
+          "category": "AI·SaaS 툴",
+          "locale": "ko",
+          "count": 664,
+          "shards": [
+            {
+              "part": 1,
+              "file": "lite/list/ai-tools-00001.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-00001.json",
+              "count": 50,
+              "first_id": "100ms-vs-daily-co-vs-livekit-pricing",
+              "last_id": "ai-pdf-summarizers-pricing",
+              "bytes": 28283
+            },
+            {
+              "part": 2,
+              "file": "lite/list/ai-tools-00002.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-00002.json",
+              "count": 50,
+              "first_id": "ai-podcast-audio-editors-pricing",
+              "last_id": "anker-prime-charger-vs-ugreen-nexode-charger-vs-satechi-gan-charger-pricing",
+              "bytes": 28899
+            },
+            {
+              "part": 3,
+              "file": "lite/list/ai-tools-00003.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-00003.json",
+              "count": 50,
+              "first_id": "anker-prime-vs-ugreen-nexode-vs-sharge-power-bank-pricing",
+              "last_id": "blinkist-vs-shortform-vs-headway-pricing",
+              "bytes": 31790
+            },
+            {
+              "part": 4,
+              "file": "lite/list/ai-tools-00004.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-00004.json",
+              "count": 50,
+              "first_id": "blinq-vs-popl-vs-hihello-pricing",
+              "last_id": "co-star-vs-the-pattern-vs-chani-pricing",
+              "bytes": 32328
+            },
+            {
+              "part": 5,
+              "file": "lite/list/ai-tools-00005.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-00005.json",
+              "count": 50,
+              "first_id": "codecademy-vs-datacamp-vs-leetcode-premium-pricing",
+              "last_id": "e2b-vs-modal-vs-beam-cloud-pricing",
+              "bytes": 31756
+            },
+            {
+              "part": 6,
+              "file": "lite/list/ai-tools-00006.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-00006.json",
+              "count": 50,
+              "first_id": "ecoflow-delta-vs-jackery-explorer-vs-anker-solix-pricing",
+              "last_id": "function-health-vs-nutrisense-vs-signos-pricing",
+              "bytes": 31641
+            },
+            {
+              "part": 7,
+              "file": "lite/list/ai-tools-00007.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-00007.json",
+              "count": 50,
+              "first_id": "furbo-vs-petcube-vs-eufy-pet-camera-pricing",
+              "last_id": "ipad-air-vs-galaxy-tab-s11-vs-remarkable-paper-pro",
+              "bytes": 32189
+            },
+            {
+              "part": 8,
+              "file": "lite/list/ai-tools-00008.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-00008.json",
+              "count": 50,
+              "first_id": "iphone-18-pro-vs-galaxy-s26-ultra-vs-pixel-11-pro",
+              "last_id": "macwhisper-vs-voiceink-vs-willow-pricing",
+              "bytes": 31844
+            },
+            {
+              "part": 9,
+              "file": "lite/list/ai-tools-00009.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-00009.json",
+              "count": 50,
+              "first_id": "maestra-vs-vozo-ai-vs-dubverse-pricing",
+              "last_id": "onesignal-vs-knock-vs-courier",
+              "bytes": 31097
+            },
+            {
+              "part": 10,
+              "file": "lite/list/ai-tools-00010.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-00010.json",
+              "count": 50,
+              "first_id": "ooni-vs-gozney-vs-solo-stove-pi-pricing",
+              "last_id": "quince-vs-stitch-fix-vs-everlane-pricing",
+              "bytes": 31721
+            },
+            {
+              "part": 11,
+              "file": "lite/list/ai-tools-00011.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-00011.json",
+              "count": 50,
+              "first_id": "quo-openphone-vs-burner-vs-hushed-pricing",
+              "last_id": "simplisafe-vs-adt-vs-vivint-monitoring-contracts",
+              "bytes": 32209
+            },
+            {
+              "part": 12,
+              "file": "lite/list/ai-tools-00012.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-00012.json",
+              "count": 50,
+              "first_id": "simply-piano-vs-yousician-vs-flowkey",
+              "last_id": "tinybird-vs-motherduck-vs-evidence-dev-pricing",
+              "bytes": 31942
+            },
+            {
+              "part": 13,
+              "file": "lite/list/ai-tools-00013.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-00013.json",
+              "count": 50,
+              "first_id": "todoist-vs-ticktick-vs-things-3-pricing",
+              "last_id": "wyze-vs-blink-vs-tapo-camera-pricing",
+              "bytes": 31541
+            },
+            {
+              "part": 14,
+              "file": "lite/list/ai-tools-00014.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-00014.json",
+              "count": 14,
+              "first_id": "xbox-elite-series-2-vs-dualsense-edge-vs-razer-wolverine-v3-pro-pricing",
+              "last_id": "zwift-vs-rouvy-vs-mywhoosh-pricing",
+              "bytes": 9109
+            }
+          ],
+          "full_shards": [
+            {
+              "part": 1,
+              "file": "lite/full/ai-tools-00001.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-00001.json",
+              "count": 50,
+              "first_id": "100ms-vs-daily-co-vs-livekit-pricing",
+              "last_id": "ai-pdf-summarizers-pricing",
+              "bytes": 89213
+            },
+            {
+              "part": 2,
+              "file": "lite/full/ai-tools-00002.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-00002.json",
+              "count": 50,
+              "first_id": "ai-podcast-audio-editors-pricing",
+              "last_id": "anker-prime-charger-vs-ugreen-nexode-charger-vs-satechi-gan-charger-pricing",
+              "bytes": 87296
+            },
+            {
+              "part": 3,
+              "file": "lite/full/ai-tools-00003.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-00003.json",
+              "count": 50,
+              "first_id": "anker-prime-vs-ugreen-nexode-vs-sharge-power-bank-pricing",
+              "last_id": "blinkist-vs-shortform-vs-headway-pricing",
+              "bytes": 82226
+            },
+            {
+              "part": 4,
+              "file": "lite/full/ai-tools-00004.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-00004.json",
+              "count": 50,
+              "first_id": "blinq-vs-popl-vs-hihello-pricing",
+              "last_id": "co-star-vs-the-pattern-vs-chani-pricing",
+              "bytes": 81063
+            },
+            {
+              "part": 5,
+              "file": "lite/full/ai-tools-00005.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-00005.json",
+              "count": 50,
+              "first_id": "codecademy-vs-datacamp-vs-leetcode-premium-pricing",
+              "last_id": "e2b-vs-modal-vs-beam-cloud-pricing",
+              "bytes": 83352
+            },
+            {
+              "part": 6,
+              "file": "lite/full/ai-tools-00006.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-00006.json",
+              "count": 50,
+              "first_id": "ecoflow-delta-vs-jackery-explorer-vs-anker-solix-pricing",
+              "last_id": "function-health-vs-nutrisense-vs-signos-pricing",
+              "bytes": 84816
+            },
+            {
+              "part": 7,
+              "file": "lite/full/ai-tools-00007.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-00007.json",
+              "count": 50,
+              "first_id": "furbo-vs-petcube-vs-eufy-pet-camera-pricing",
+              "last_id": "ipad-air-vs-galaxy-tab-s11-vs-remarkable-paper-pro",
+              "bytes": 82297
+            },
+            {
+              "part": 8,
+              "file": "lite/full/ai-tools-00008.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-00008.json",
+              "count": 50,
+              "first_id": "iphone-18-pro-vs-galaxy-s26-ultra-vs-pixel-11-pro",
+              "last_id": "macwhisper-vs-voiceink-vs-willow-pricing",
+              "bytes": 81886
+            },
+            {
+              "part": 9,
+              "file": "lite/full/ai-tools-00009.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-00009.json",
+              "count": 50,
+              "first_id": "maestra-vs-vozo-ai-vs-dubverse-pricing",
+              "last_id": "onesignal-vs-knock-vs-courier",
+              "bytes": 81504
+            },
+            {
+              "part": 10,
+              "file": "lite/full/ai-tools-00010.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-00010.json",
+              "count": 50,
+              "first_id": "ooni-vs-gozney-vs-solo-stove-pi-pricing",
+              "last_id": "quince-vs-stitch-fix-vs-everlane-pricing",
+              "bytes": 84630
+            },
+            {
+              "part": 11,
+              "file": "lite/full/ai-tools-00011.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-00011.json",
+              "count": 50,
+              "first_id": "quo-openphone-vs-burner-vs-hushed-pricing",
+              "last_id": "simplisafe-vs-adt-vs-vivint-monitoring-contracts",
+              "bytes": 86299
+            },
+            {
+              "part": 12,
+              "file": "lite/full/ai-tools-00012.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-00012.json",
+              "count": 50,
+              "first_id": "simply-piano-vs-yousician-vs-flowkey",
+              "last_id": "tinybird-vs-motherduck-vs-evidence-dev-pricing",
+              "bytes": 81576
+            },
+            {
+              "part": 13,
+              "file": "lite/full/ai-tools-00013.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-00013.json",
+              "count": 50,
+              "first_id": "todoist-vs-ticktick-vs-things-3-pricing",
+              "last_id": "wyze-vs-blink-vs-tapo-camera-pricing",
+              "bytes": 81345
+            },
+            {
+              "part": 14,
+              "file": "lite/full/ai-tools-00014.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-00014.json",
+              "count": 14,
+              "first_id": "xbox-elite-series-2-vs-dualsense-edge-vs-razer-wolverine-v3-pro-pricing",
+              "last_id": "zwift-vs-rouvy-vs-mywhoosh-pricing",
+              "bytes": 24885
+            }
+          ]
+        },
+        "AI & SaaS Tools": {
+          "slug": "ai-tools-en",
+          "category": "AI & SaaS Tools",
+          "locale": "en",
+          "count": 664,
+          "shards": [
+            {
+              "part": 1,
+              "file": "lite/list/ai-tools-en-00001.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-en-00001.json",
+              "count": 50,
+              "first_id": "en-100ms-vs-daily-co-vs-livekit-pricing",
+              "last_id": "en-ai-pdf-summarizers-pricing",
+              "bytes": 21867
+            },
+            {
+              "part": 2,
+              "file": "lite/list/ai-tools-en-00002.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-en-00002.json",
+              "count": 50,
+              "first_id": "en-ai-podcast-audio-editors-pricing",
+              "last_id": "en-anker-prime-charger-vs-ugreen-nexode-charger-vs-satechi-gan-charger-pricing",
+              "bytes": 22356
+            },
+            {
+              "part": 3,
+              "file": "lite/list/ai-tools-en-00003.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-en-00003.json",
+              "count": 50,
+              "first_id": "en-anker-prime-vs-ugreen-nexode-vs-sharge-power-bank-pricing",
+              "last_id": "en-blinkist-vs-shortform-vs-headway-pricing",
+              "bytes": 24575
+            },
+            {
+              "part": 4,
+              "file": "lite/list/ai-tools-en-00004.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-en-00004.json",
+              "count": 50,
+              "first_id": "en-blinq-vs-popl-vs-hihello-pricing",
+              "last_id": "en-co-star-vs-the-pattern-vs-chani-pricing",
+              "bytes": 24125
+            },
+            {
+              "part": 5,
+              "file": "lite/list/ai-tools-en-00005.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-en-00005.json",
+              "count": 50,
+              "first_id": "en-codecademy-vs-datacamp-vs-leetcode-premium-pricing",
+              "last_id": "en-e2b-vs-modal-vs-beam-cloud-pricing",
+              "bytes": 24147
+            },
+            {
+              "part": 6,
+              "file": "lite/list/ai-tools-en-00006.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-en-00006.json",
+              "count": 50,
+              "first_id": "en-ecoflow-delta-vs-jackery-explorer-vs-anker-solix-pricing",
+              "last_id": "en-function-health-vs-nutrisense-vs-signos-pricing",
+              "bytes": 23952
+            },
+            {
+              "part": 7,
+              "file": "lite/list/ai-tools-en-00007.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-en-00007.json",
+              "count": 50,
+              "first_id": "en-furbo-vs-petcube-vs-eufy-pet-camera-pricing",
+              "last_id": "en-ipad-air-vs-galaxy-tab-s11-vs-remarkable-paper-pro",
+              "bytes": 24368
+            },
+            {
+              "part": 8,
+              "file": "lite/list/ai-tools-en-00008.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-en-00008.json",
+              "count": 50,
+              "first_id": "en-iphone-18-pro-vs-galaxy-s26-ultra-vs-pixel-11-pro",
+              "last_id": "en-macwhisper-vs-voiceink-vs-willow-pricing",
+              "bytes": 24176
+            },
+            {
+              "part": 9,
+              "file": "lite/list/ai-tools-en-00009.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-en-00009.json",
+              "count": 50,
+              "first_id": "en-maestra-vs-vozo-ai-vs-dubverse-pricing",
+              "last_id": "en-onesignal-vs-knock-vs-courier",
+              "bytes": 23944
+            },
+            {
+              "part": 10,
+              "file": "lite/list/ai-tools-en-00010.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-en-00010.json",
+              "count": 50,
+              "first_id": "en-ooni-vs-gozney-vs-solo-stove-pi-pricing",
+              "last_id": "en-quince-vs-stitch-fix-vs-everlane-pricing",
+              "bytes": 23920
+            },
+            {
+              "part": 11,
+              "file": "lite/list/ai-tools-en-00011.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-en-00011.json",
+              "count": 50,
+              "first_id": "en-quo-openphone-vs-burner-vs-hushed-pricing",
+              "last_id": "en-simplisafe-vs-adt-vs-vivint-monitoring-contracts",
+              "bytes": 24569
+            },
+            {
+              "part": 12,
+              "file": "lite/list/ai-tools-en-00012.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-en-00012.json",
+              "count": 50,
+              "first_id": "en-simply-piano-vs-yousician-vs-flowkey",
+              "last_id": "en-tinybird-vs-motherduck-vs-evidence-dev-pricing",
+              "bytes": 23910
+            },
+            {
+              "part": 13,
+              "file": "lite/list/ai-tools-en-00013.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-en-00013.json",
+              "count": 50,
+              "first_id": "en-todoist-vs-ticktick-vs-things-3-pricing",
+              "last_id": "en-wyze-vs-blink-vs-tapo-camera-pricing",
+              "bytes": 24030
+            },
+            {
+              "part": 14,
+              "file": "lite/list/ai-tools-en-00014.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/ai-tools-en-00014.json",
+              "count": 14,
+              "first_id": "en-xbox-elite-series-2-vs-dualsense-edge-vs-razer-wolverine-v3-pro-pricing",
+              "last_id": "en-zwift-vs-rouvy-vs-mywhoosh-pricing",
+              "bytes": 6965
+            }
+          ],
+          "full_shards": [
+            {
+              "part": 1,
+              "file": "lite/full/ai-tools-en-00001.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-en-00001.json",
+              "count": 50,
+              "first_id": "en-100ms-vs-daily-co-vs-livekit-pricing",
+              "last_id": "en-ai-pdf-summarizers-pricing",
+              "bytes": 83442
+            },
+            {
+              "part": 2,
+              "file": "lite/full/ai-tools-en-00002.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-en-00002.json",
+              "count": 50,
+              "first_id": "en-ai-podcast-audio-editors-pricing",
+              "last_id": "en-anker-prime-charger-vs-ugreen-nexode-charger-vs-satechi-gan-charger-pricing",
+              "bytes": 83166
+            },
+            {
+              "part": 3,
+              "file": "lite/full/ai-tools-en-00003.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-en-00003.json",
+              "count": 50,
+              "first_id": "en-anker-prime-vs-ugreen-nexode-vs-sharge-power-bank-pricing",
+              "last_id": "en-blinkist-vs-shortform-vs-headway-pricing",
+              "bytes": 75636
+            },
+            {
+              "part": 4,
+              "file": "lite/full/ai-tools-en-00004.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-en-00004.json",
+              "count": 50,
+              "first_id": "en-blinq-vs-popl-vs-hihello-pricing",
+              "last_id": "en-co-star-vs-the-pattern-vs-chani-pricing",
+              "bytes": 73171
+            },
+            {
+              "part": 5,
+              "file": "lite/full/ai-tools-en-00005.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-en-00005.json",
+              "count": 50,
+              "first_id": "en-codecademy-vs-datacamp-vs-leetcode-premium-pricing",
+              "last_id": "en-e2b-vs-modal-vs-beam-cloud-pricing",
+              "bytes": 75678
+            },
+            {
+              "part": 6,
+              "file": "lite/full/ai-tools-en-00006.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-en-00006.json",
+              "count": 50,
+              "first_id": "en-ecoflow-delta-vs-jackery-explorer-vs-anker-solix-pricing",
+              "last_id": "en-function-health-vs-nutrisense-vs-signos-pricing",
+              "bytes": 76703
+            },
+            {
+              "part": 7,
+              "file": "lite/full/ai-tools-en-00007.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-en-00007.json",
+              "count": 50,
+              "first_id": "en-furbo-vs-petcube-vs-eufy-pet-camera-pricing",
+              "last_id": "en-ipad-air-vs-galaxy-tab-s11-vs-remarkable-paper-pro",
+              "bytes": 74603
+            },
+            {
+              "part": 8,
+              "file": "lite/full/ai-tools-en-00008.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-en-00008.json",
+              "count": 50,
+              "first_id": "en-iphone-18-pro-vs-galaxy-s26-ultra-vs-pixel-11-pro",
+              "last_id": "en-macwhisper-vs-voiceink-vs-willow-pricing",
+              "bytes": 73852
+            },
+            {
+              "part": 9,
+              "file": "lite/full/ai-tools-en-00009.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-en-00009.json",
+              "count": 50,
+              "first_id": "en-maestra-vs-vozo-ai-vs-dubverse-pricing",
+              "last_id": "en-onesignal-vs-knock-vs-courier",
+              "bytes": 74317
+            },
+            {
+              "part": 10,
+              "file": "lite/full/ai-tools-en-00010.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-en-00010.json",
+              "count": 50,
+              "first_id": "en-ooni-vs-gozney-vs-solo-stove-pi-pricing",
+              "last_id": "en-quince-vs-stitch-fix-vs-everlane-pricing",
+              "bytes": 76480
+            },
+            {
+              "part": 11,
+              "file": "lite/full/ai-tools-en-00011.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-en-00011.json",
+              "count": 50,
+              "first_id": "en-quo-openphone-vs-burner-vs-hushed-pricing",
+              "last_id": "en-simplisafe-vs-adt-vs-vivint-monitoring-contracts",
+              "bytes": 78252
+            },
+            {
+              "part": 12,
+              "file": "lite/full/ai-tools-en-00012.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-en-00012.json",
+              "count": 50,
+              "first_id": "en-simply-piano-vs-yousician-vs-flowkey",
+              "last_id": "en-tinybird-vs-motherduck-vs-evidence-dev-pricing",
+              "bytes": 72930
+            },
+            {
+              "part": 13,
+              "file": "lite/full/ai-tools-en-00013.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-en-00013.json",
+              "count": 50,
+              "first_id": "en-todoist-vs-ticktick-vs-things-3-pricing",
+              "last_id": "en-wyze-vs-blink-vs-tapo-camera-pricing",
+              "bytes": 73374
+            },
+            {
+              "part": 14,
+              "file": "lite/full/ai-tools-en-00014.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/ai-tools-en-00014.json",
+              "count": 14,
+              "first_id": "en-xbox-elite-series-2-vs-dualsense-edge-vs-razer-wolverine-v3-pro-pricing",
+              "last_id": "en-zwift-vs-rouvy-vs-mywhoosh-pricing",
+              "bytes": 22295
+            }
+          ]
+        },
+        "Travel & Tickets": {
+          "slug": "travel-tickets-en",
+          "category": "Travel & Tickets",
+          "locale": "en",
+          "count": 152,
+          "shards": [
+            {
+              "part": 1,
+              "file": "lite/list/travel-tickets-en-00001.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/travel-tickets-en-00001.json",
+              "count": 50,
+              "first_id": "en-amsterdam-hotels",
+              "last_id": "en-geneva-tours-tickets",
+              "bytes": 22060
+            },
+            {
+              "part": 2,
+              "file": "lite/list/travel-tickets-en-00002.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/travel-tickets-en-00002.json",
+              "count": 50,
+              "first_id": "en-ghent-hotels",
+              "last_id": "en-okinawa-naha-hotels",
+              "bytes": 21585
+            },
+            {
+              "part": 3,
+              "file": "lite/list/travel-tickets-en-00003.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/travel-tickets-en-00003.json",
+              "count": 50,
+              "first_id": "en-oslo-hotels",
+              "last_id": "en-zagreb-tours-tickets",
+              "bytes": 21824
+            },
+            {
+              "part": 4,
+              "file": "lite/list/travel-tickets-en-00004.json",
+              "url": "https://a2alabs.dev/feeds/lite/list/travel-tickets-en-00004.json",
+              "count": 2,
+              "first_id": "en-zurich-hotels",
+              "last_id": "en-zurich-tours-tickets",
+              "bytes": 1062
+            }
+          ],
+          "full_shards": [
+            {
+              "part": 1,
+              "file": "lite/full/travel-tickets-en-00001.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/travel-tickets-en-00001.json",
+              "count": 50,
+              "first_id": "en-amsterdam-hotels",
+              "last_id": "en-geneva-tours-tickets",
+              "bytes": 91514
+            },
+            {
+              "part": 2,
+              "file": "lite/full/travel-tickets-en-00002.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/travel-tickets-en-00002.json",
+              "count": 50,
+              "first_id": "en-ghent-hotels",
+              "last_id": "en-okinawa-naha-hotels",
+              "bytes": 84782
+            },
+            {
+              "part": 3,
+              "file": "lite/full/travel-tickets-en-00003.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/travel-tickets-en-00003.json",
+              "count": 50,
+              "first_id": "en-oslo-hotels",
+              "last_id": "en-zagreb-tours-tickets",
+              "bytes": 86979
+            },
+            {
+              "part": 4,
+              "file": "lite/full/travel-tickets-en-00004.json",
+              "url": "https://a2alabs.dev/feeds/lite/full/travel-tickets-en-00004.json",
+              "count": 2,
+              "first_id": "en-zurich-hotels",
+              "last_id": "en-zurich-tours-tickets",
+              "bytes": 3977
+            }
+          ]
+        }
+      }
+    },
+    "search": {
+      "dir": "lite/search/",
+      "bucket_count": 1024,
+      "bucket_files": 1024,
+      "bucket_pattern": "b-{bucket:04d}.json",
+      "bucket_url_pattern": "https://a2alabs.dev/feeds/lite/search/b-{bucket:04d}.json",
+      "guide_chunk_size": 512,
+      "guide_chunks": 4,
+      "guide_pattern": "g-{chunk:04d}.json",
+      "total_bytes": 72009777,
+      "pid_encoding": "pid = guide_index*16 + product_index (guide_index = feeds/catalog.json items[] 순서)",
+      "field_bits": {
+        "name": 1,
+        "badge": 2,
+        "slug": 4,
+        "highlights": 8,
+        "verdict": 16,
+        "price": 32,
+        "title": 64,
+        "summary": 128,
+        "category": 256
+      },
+      "weights": {
+        "name": 10.0,
+        "badge": 5.0,
+        "slug": 8.0,
+        "highlights": 4.0,
+        "verdict": 3.0,
+        "price": 2.0,
+        "title": 5.0,
+        "meta": 1.0
+      },
+      "postings": {
+        "T": "key → \"pid36:maskhex,...\" — 바운드(단어 경계) 일치 토큰·복합어. 필드 비트마스크(1 name·2 badge·4 slug·8 highlights·16 verdict·32 price·64 title·128 summary·256 category)",
+        "H": "key → \"pid36:maskhex,...\" — 한글 부분문자열(3자 이상, 가중치 0.6)",
+        "R": "key → \"pid36,...,~guide36,...\" — 원문 부분문자열 존재(productBlob=pid, guide summary=~guide). wholeQuery +5 보정 판정용"
+      },
+      "hash": "FNV-1a 32bit over UTF-16 code units; bucket = hash % bucket_count",
+      "r_max_sub_len": 24,
+      "complex_alts": [
+        "2short.ai",
+        "air fryer",
+        "best value",
+        "chiang mai",
+        "da nang",
+        "day trip",
+        "e-sim",
+        "electric blanket",
+        "fan heater",
+        "food waste",
+        "food waste disposer",
+        "frying pan",
+        "hong kong",
+        "kuala lumpur",
+        "lowest price",
+        "make.com",
+        "new york",
+        "nha trang",
+        "opus clip",
+        "phu quoc",
+        "south korea",
+        "united kingdom",
+        "united states",
+        "vacuum cleaner",
+        "video editor",
+        "viet nam"
+      ]
+    }
+  },
   "excluded_expired": [
     {
       "slug": "lotteworld-everland-christmas",

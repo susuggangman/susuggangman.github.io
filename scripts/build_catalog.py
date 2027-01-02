@@ -7200,6 +7200,394 @@ def _attach_parts(catalog, entry, items, written_parts):
     return entry
 
 
+# ---------------------------------------------------------------------------
+# 경량 메타 인덱스(2027-01-02) — Cloudflare Workers Free(CPU 10ms/요청)에서도 동작하도록
+# 요청당 파싱 크기를 수십 KB로 제한하는 빌드 타임 산출물입니다. 기존 피드(catalog.json·parts·pages·index.json 키)와 호환됩니다.
+#   feeds/lite/list/<slug>-NNNNN.json : 목록용 소형 레코드(가이드 50개씩, 요약 140자 compact)
+#   feeds/lite/full/<slug>-NNNNN.json : full:true 용(전체 요약 + product_names)
+#   feeds/lite/search/b-NNNN.json     : 검색 역색인 버킷(FNV-1a 해시, 1024버킷)
+#       T:<key>  바운드 일치 토큰·복합어 → "pid36:maskhex,..." (필드 비트마스크)
+#       H:<key>  한글 부분문자열(3자 이상) → "pid36:maskhex,..."
+#       R:<key>  원문 부분문자열 존재(wholeQuery +5 보정) → "pid36,...,~guide36,..."
+#   feeds/lite/search/g-NN.json       : pid → guide id 매핑(512개씩)
+#   pid = guide_index*16 + product_index (카탈로그 items 순서 그대로 → 동점 폴백 순서 보존)
+# ---------------------------------------------------------------------------
+LITE_DIR_NAME = "lite"
+LITE_LIST_SHARD_SIZE = 50
+LITE_SEARCH_BUCKET_COUNT = 1024
+LITE_SEARCH_GUIDE_CHUNK = 512
+LITE_R_MAX_SUB_LEN = 24
+LITE_FIELD_BITS = {
+    "name": 1, "badge": 2, "slug": 4, "highlights": 8, "verdict": 16,
+    "price": 32, "title": 64, "summary": 128, "category": 256,
+}
+LITE_WEIGHTS = {
+    "name": 10.0, "badge": 5.0, "slug": 8.0, "highlights": 4.0, "verdict": 3.0,
+    "price": 2.0, "title": 5.0, "meta": 1.0,
+}
+# mcp-worker/worker.js SYNONYM_GROUPS 중 공백·기호가 들어간 대안(고정 목록). 바뀌면 함께 갱신합니다.
+LITE_COMPLEX_ALTS = [
+    "2short.ai", "air fryer", "best value", "chiang mai", "da nang", "day trip", "e-sim",
+    "electric blanket", "fan heater", "food waste", "food waste disposer", "frying pan",
+    "hong kong", "kuala lumpur", "lowest price", "make.com", "new york", "nha trang",
+    "opus clip", "phu quoc", "south korea", "united kingdom", "united states",
+    "vacuum cleaner", "video editor", "viet nam",
+]
+_LITE_WORD_RE = re.compile(r"[0-9a-z가-힣]+")
+_LITE_HANGUL_RE = re.compile(r"^[가-힣]+$")
+
+
+def _lite_fnv1a(s):
+    """JS Worker 의 해시와 동일(FNV-1a 32bit, UTF-16 code unit)."""
+    h = 2166136261
+    data = s.encode("utf-16-le")
+    for i in range(0, len(data), 2):
+        h ^= data[i] | (data[i + 1] << 8)
+        h = (h * 16777619) & 0xFFFFFFFF
+    return h
+
+
+def _lite_b36(n):
+    if n == 0:
+        return "0"
+    digs = "0123456789abcdefghijklmnopqrstuvwxyz"
+    out = []
+    while n:
+        out.append(digs[n % 36])
+        n //= 36
+    return "".join(reversed(out))
+
+
+def _lite_is_word_char(ch):
+    if not ch:
+        return False
+    o = ord(ch)
+    return ch.isdigit() or ("a" <= ch <= "z") or (0xAC00 <= o <= 0xD7A3)
+
+
+def _lite_has_boundary_match(text, needle):
+    """JS hasBoundaryMatch 와 동일 — 앞뒤가 [0-9a-z가-힣] 이 아닌 위치의 일치."""
+    start = 0
+    while True:
+        i = text.find(needle, start)
+        if i < 0:
+            return False
+        before = text[i - 1] if i > 0 else ""
+        j = i + len(needle)
+        after = text[j] if j < len(text) else ""
+        if not _lite_is_word_char(before) and not _lite_is_word_char(after):
+            return True
+        start = i + 1
+
+
+def _lite_truncate_summary(s):
+    """JS guideSummary 와 동일: 140 UTF-16 code unit 초과면 140자 자르고 trimEnd() + '…'."""
+    units = s.encode("utf-16-le")
+    if len(units) // 2 <= 140:
+        return s
+    cut = units[:280].decode("utf-16-le", errors="ignore").rstrip()
+    return cut + "…"
+
+
+def _lite_product_count(it):
+    pc = it.get("product_count")
+    if pc is not None:
+        return pc
+    return len(it.get("products") or [])
+
+
+def _lite_list_record(it, full):
+    rec = {
+        "i": it.get("id"),
+        "l": it.get("locale") or "ko",
+        "c": it.get("currency") or "",
+        "g": it.get("category"),
+        "t": it.get("title"),
+        "u": it.get("url"),
+        "d": it.get("updated_at"),
+        "p": _lite_product_count(it),
+    }
+    summ = str(it.get("summary") or "")
+    if full:
+        rec["s"] = summ
+        rec["n"] = [p.get("name") for p in (it.get("products") or [])]
+    else:
+        rec["s"] = _lite_truncate_summary(summ)
+    return rec
+
+
+def _lite_write_json(path, doc):
+    text = json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n"
+    path.write_text(text, encoding="utf-8")
+    return len(text.encode("utf-8"))
+
+
+def _lite_product_fields(it, p):
+    """scoreProductTerms 와 같은 9개 필드(비트, 원문)."""
+    return (
+        (1, str(p.get("name") or "")),
+        (2, str(p.get("badge") or "")),
+        (4, str(it.get("id") or "")),
+        (8, " ".join(str(h) for h in (p.get("highlights") or []))),
+        (16, str(p.get("verdict") or "")),
+        (32, " ".join([str(p.get("price") or ""), str(p.get("price_note") or ""), str(p.get("price_detail") or "")])),
+        (64, str(it.get("title") or "")),
+        (128, str(it.get("summary") or "")),
+        (256, str(it.get("category") or "")),
+    )
+
+
+def _lite_blob_text(p):
+    """JS productBlob 과 동일한 문자열(소문자)."""
+    parts = [
+        str(p.get("name") or ""),
+        str(p.get("badge") or ""),
+        " ".join(str(h) for h in (p.get("highlights") or [])),
+        str(p.get("verdict") or ""),
+        str(p.get("price") or ""),
+        str(p.get("price_note") or ""),
+        str(p.get("price_detail") or ""),
+    ]
+    return " ".join(parts).lower()
+
+
+def build_lite_feeds(catalog):
+    """경량 목록 샤드·검색 역색인을 feeds/lite/ 아래에 생성하고 index.json 에 넣을 메타를 돌려줍니다."""
+    items = catalog.get("items") or []
+    base_dir = FEED_DIR / LITE_DIR_NAME
+    list_dir = base_dir / "list"
+    full_dir = base_dir / "full"
+    search_dir = base_dir / "search"
+    for d in (list_dir, full_dir, search_dir):
+        d.mkdir(parents=True, exist_ok=True)
+    written = {"list": set(), "full": set(), "search": set()}
+
+    # 1) 목록 메타 샤드 — 카테고리별(cat-<slug> 와 같은 순서)
+    used_slugs = set()
+    list_categories = {}
+    list_files = list_bytes = full_files = full_bytes = 0
+    for cat in catalog.get("categories") or []:
+        name = cat.get("name") or cat.get("id")
+        citems = [it for it in items if it.get("category") == name]
+        if not citems:
+            continue
+        slug = _category_feed_slug(name, used_slugs)
+        desc = {
+            "slug": slug, "category": name, "locale": cat.get("locale") or "ko",
+            "count": len(citems), "shards": [], "full_shards": [],
+        }
+        total_shards = (len(citems) + LITE_LIST_SHARD_SIZE - 1) // LITE_LIST_SHARD_SIZE
+        for si in range(total_shards):
+            chunk = citems[si * LITE_LIST_SHARD_SIZE:(si + 1) * LITE_LIST_SHARD_SIZE]
+            for kind, d, full, key in (("list", list_dir, False, "shards"), ("full", full_dir, True, "full_shards")):
+                fname = f"{slug}-{si + 1:05d}.json"
+                doc = {
+                    "schema_version": "1.0", "kind": "lite_" + kind, "category": name,
+                    "locale": cat.get("locale") or "ko", "shard": si + 1, "total_shards": total_shards,
+                    "count": len(chunk), "first_id": chunk[0].get("id"), "last_id": chunk[-1].get("id"),
+                    "guides": [_lite_list_record(it, full) for it in chunk],
+                }
+                size = _lite_write_json(d / fname, doc)
+                written[kind].add(fname)
+                desc[key].append({
+                    "part": si + 1, "file": f"{LITE_DIR_NAME}/{kind}/{fname}",
+                    "url": f"{SITE_URL}feeds/{LITE_DIR_NAME}/{kind}/{fname}",
+                    "count": len(chunk), "first_id": chunk[0].get("id"), "last_id": chunk[-1].get("id"), "bytes": size,
+                })
+                if kind == "list":
+                    list_files += 1
+                    list_bytes += size
+                else:
+                    full_files += 1
+                    full_bytes += size
+        list_categories[name] = desc
+
+    # 2) 검색 역색인
+    token_acc = {}   # key -> {pid: mask}
+    hangul_acc = {}  # key -> {pid: mask}
+    raw_acc = {}     # key -> [pid | -(guide_idx+1)]
+
+    def t_add(key, pid, bit):
+        d = token_acc.get(key)
+        if d is None:
+            d = token_acc[key] = {}
+        d[pid] = d.get(pid, 0) | bit
+
+    def h_add(key, pid, bit):
+        d = hangul_acc.get(key)
+        if d is None:
+            d = hangul_acc[key] = {}
+        d[pid] = d.get(pid, 0) | bit
+
+    def r_add(key, entry):
+        lst = raw_acc.get(key)
+        if lst is None:
+            raw_acc[key] = [entry]
+        else:
+            lst.append(entry)
+
+    for gi, it in enumerate(items):
+        gi_key = -(gi + 1)  # 요약(summary) 쪽 존재 표시
+        # 가이드 summary 원문 부분문자열
+        summ_low = str(it.get("summary") or "").lower()
+        if summ_low:
+            ssubs = set()
+            for w in _LITE_WORD_RE.findall(summ_low):
+                L = len(w)
+                lim = min(L, LITE_R_MAX_SUB_LEN)
+                for a in range(L):
+                    for b in range(a + 1, min(L, a + LITE_R_MAX_SUB_LEN) + 1):
+                        ssubs.add(w[a:b])
+            for s in ssubs:
+                r_add(s, gi_key)
+            sruns = [(m.start(), m.end(), m.group(0)) for m in _LITE_WORD_RE.finditer(summ_low)]
+            for ri in range(len(sruns) - 1):
+                if summ_low[sruns[ri][1]:sruns[ri + 1][0]] == " ":
+                    r_add(summ_low[sruns[ri][0]:sruns[ri + 1][1]], gi_key)
+        for pi, p in enumerate(it.get("products") or []):
+            pid = gi * 16 + pi
+            special_mask = {}
+            for bit, txt in _lite_product_fields(it, p):
+                low = txt.lower()
+                if not low:
+                    continue
+                for w in _LITE_WORD_RE.findall(low):
+                    t_add(w, pid, bit)
+                    if len(w) >= 3 and _LITE_HANGUL_RE.match(w):
+                        L = len(w)
+                        for a in range(L):
+                            for b in range(a + 3, L + 1):
+                                h_add(w[a:b], pid, bit)
+                for alt in LITE_COMPLEX_ALTS:
+                    if alt in low and _lite_has_boundary_match(low, alt):
+                        special_mask[alt] = special_mask.get(alt, 0) | bit
+            for alt, mask in special_mask.items():
+                t_add(alt, pid, mask)
+            # productBlob 원문 부분문자열(wholeQuery +5 보정)
+            blob = _lite_blob_text(p)
+            if blob:
+                bsubs = set()
+                for w in _LITE_WORD_RE.findall(blob):
+                    L = len(w)
+                    for a in range(L):
+                        for b in range(a + 1, min(L, a + LITE_R_MAX_SUB_LEN) + 1):
+                            bsubs.add(w[a:b])
+                for s in bsubs:
+                    r_add(s, pid)
+                bruns = [(m.start(), m.end(), m.group(0)) for m in _LITE_WORD_RE.finditer(blob)]
+                for ri in range(len(bruns) - 1):
+                    if blob[bruns[ri][1]:bruns[ri + 1][0]] == " ":
+                        r_add(blob[bruns[ri][0]:bruns[ri + 1][1]], pid)
+
+    # 버킷에 기록
+    B = LITE_SEARCH_BUCKET_COUNT
+    buckets = [None] * B
+
+    def bucket_for(key):
+        idx = _lite_fnv1a(key) % B
+        b = buckets[idx]
+        if b is None:
+            b = buckets[idx] = {}
+        return b
+
+    for key, d in token_acc.items():
+        post = ",".join(f"{_lite_b36(pid)}:{mask:x}" for pid, mask in sorted(d.items()))
+        bucket_for(key)["T:" + key] = post
+    token_acc = None
+    for key, d in hangul_acc.items():
+        post = ",".join(f"{_lite_b36(pid)}:{mask:x}" for pid, mask in sorted(d.items()))
+        bucket_for(key)["H:" + key] = post
+    hangul_acc = None
+    for key, lst in raw_acc.items():
+        entries = sorted(set(lst))
+        parts = []
+        for x in entries:
+            if x >= 0:
+                parts.append(_lite_b36(x))
+            else:
+                parts.append("~" + _lite_b36(-x - 1))
+        bucket_for(key)["R:" + key] = ",".join(parts)
+    raw_acc = None
+
+    search_files = 0
+    search_bytes = 0
+    for i in range(B):
+        fname = f"b-{i:04d}.json"
+        bk = buckets[i] or {}
+        doc = {"schema_version": "1.0", "kind": "lite_search", "bucket": i, "bucket_count": B, "keys": {k: bk[k] for k in sorted(bk)}}
+        size = _lite_write_json(search_dir / fname, doc)
+        written["search"].add(fname)
+        search_files += 1
+        search_bytes += size
+    buckets = None
+    guide_chunks = 0
+    for ci in range(0, len(items), LITE_SEARCH_GUIDE_CHUNK):
+        chunk_items = items[ci:ci + LITE_SEARCH_GUIDE_CHUNK]
+        fname = f"g-{ci // LITE_SEARCH_GUIDE_CHUNK:04d}.json"
+        doc = {
+            "schema_version": "1.0", "kind": "lite_guides", "chunk": ci // LITE_SEARCH_GUIDE_CHUNK,
+            "ids": [it.get("id") for it in chunk_items],
+            "locales": [(it.get("locale") or "ko") for it in chunk_items],
+        }
+        size = _lite_write_json(search_dir / fname, doc)
+        written["search"].add(fname)
+        guide_chunks += 1
+        search_bytes += size
+
+    # 이번 실행에서 만들지 않은 옛 파일 정리
+    removed = 0
+    for kind, d in (("list", list_dir), ("full", full_dir), ("search", search_dir)):
+        for old in d.glob("*.json"):
+            if old.name not in written[kind]:
+                old.unlink()
+                removed += 1
+
+    lite_meta = {
+        "schema_version": "1.0",
+        "updated_at": catalog["updated_at"],
+        "note": "Free Workers(CPU 10ms) 대응 경량 인덱스 — 목록은 카테고리별 50개 샤드, 검색은 FNV-1a 버킷 역색인만 요청 시 읽습니다. 기존 catalog.json·parts·pages 키와 호환됩니다.",
+        "list": {
+            "dir": f"{LITE_DIR_NAME}/list/",
+            "full_dir": f"{LITE_DIR_NAME}/full/",
+            "shard_size": LITE_LIST_SHARD_SIZE,
+            "total_shards": list_files,
+            "total_bytes": list_bytes,
+            "full_total_shards": full_files,
+            "full_total_bytes": full_bytes,
+            "categories": list_categories,
+        },
+        "search": {
+            "dir": f"{LITE_DIR_NAME}/search/",
+            "bucket_count": B,
+            "bucket_files": search_files,
+            "bucket_pattern": "b-{bucket:04d}.json",
+            "bucket_url_pattern": f"{SITE_URL}feeds/{LITE_DIR_NAME}/search/b-{{bucket:04d}}.json",
+            "guide_chunk_size": LITE_SEARCH_GUIDE_CHUNK,
+            "guide_chunks": guide_chunks,
+            "guide_pattern": "g-{chunk:04d}.json",
+            "total_bytes": search_bytes,
+            "pid_encoding": "pid = guide_index*16 + product_index (guide_index = feeds/catalog.json items[] 순서)",
+            "field_bits": LITE_FIELD_BITS,
+            "weights": LITE_WEIGHTS,
+            "postings": {
+                "T": "key → \"pid36:maskhex,...\" — 바운드(단어 경계) 일치 토큰·복합어. 필드 비트마스크(1 name·2 badge·4 slug·8 highlights·16 verdict·32 price·64 title·128 summary·256 category)",
+                "H": "key → \"pid36:maskhex,...\" — 한글 부분문자열(3자 이상, 가중치 0.6)",
+                "R": "key → \"pid36,...,~guide36,...\" — 원문 부분문자열 존재(productBlob=pid, guide summary=~guide). wholeQuery +5 보정 판정용",
+            },
+            "hash": "FNV-1a 32bit over UTF-16 code units; bucket = hash % bucket_count",
+            "r_max_sub_len": LITE_R_MAX_SUB_LEN,
+            "complex_alts": LITE_COMPLEX_ALTS,
+        },
+    }
+    stats = {
+        "list_shards": list_files, "list_bytes": list_bytes,
+        "full_shards": full_files, "full_bytes": full_bytes,
+        "search_files": search_files, "search_bytes": search_bytes,
+        "guide_chunks": guide_chunks, "removed_stale": removed,
+    }
+    return lite_meta, stats
+
+
 def build_split_feeds(catalog):
     """경량 분할 피드(index.json·catalog-ko/en.json·cat-<slug>.json)와 1MB 이하 조각을 생성하고 요약을 돌려줍니다."""
     FEED_DIR.mkdir(parents=True, exist_ok=True)
@@ -7305,6 +7693,9 @@ def build_split_feeds(catalog):
         ),
     }
 
+    # 2.7) 경량 메타 인덱스(목록 소형 샤드 + 검색 역색인) — Free Workers CPU 10ms 대응(2027-01-02)
+    lite_meta, lite_stats = build_lite_feeds(catalog)
+
     # 3) 분할 피드 안내(index.json)
     all_parts = (catalog_entry.get("parts") or []) + [p for e in files for p in (e.get("parts") or [])]
     excluded_expired = catalog.get("excluded_expired") or []
@@ -7372,6 +7763,7 @@ def build_split_feeds(catalog):
         "pages_max_bytes": pages_summary["max_bytes"],
         "pages_total_bytes": pages_summary["total_bytes"],
         "pages_policy": pages_policy,
+        "lite": lite_meta,
         "excluded_expired": excluded_expired,
         "excluded_expired_note": (
             "시즌 종료 안내 배너(data-season-status=\"expired\")가 붙은 가이드입니다. "
@@ -7396,6 +7788,7 @@ def build_split_feeds(catalog):
         "parts_total": len(all_parts),
         "catalog_parts": len(catalog_entry.get("parts") or []),
         "pages": pages_summary,
+        "lite": lite_stats,
     }
 
 
@@ -7671,6 +8064,14 @@ def main():
         f"wrote feeds/pages/ — files={pages.get('count', 0)}, max_bytes={pages.get('max_bytes', 0)} "
         f"({pages.get('max_id')}), total_bytes={pages.get('total_bytes', 0)}, removed_stale={pages.get('removed', 0)}"
     )
+    lite_stats = split.get("lite") or {}
+    if lite_stats:
+        print(
+            f"wrote feeds/lite/ — list_shards={lite_stats.get('list_shards', 0)} ({lite_stats.get('list_bytes', 0)}B), "
+            f"full_shards={lite_stats.get('full_shards', 0)} ({lite_stats.get('full_bytes', 0)}B), "
+            f"search_files={lite_stats.get('search_files', 0)} ({lite_stats.get('search_bytes', 0)}B), "
+            f"guide_chunks={lite_stats.get('guide_chunks', 0)}, removed_stale={lite_stats.get('removed_stale', 0)}"
+        )
     en_index = build_en_index(catalog)
     if en_index:
         print(f"wrote {en_index} — en_guides={catalog.get('locale_counts', {}).get('en', 0)}")
