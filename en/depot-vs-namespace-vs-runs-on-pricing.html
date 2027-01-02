@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Depot vs Namespace vs RunsOn 2027: Per-Minute GitHub Actions Runner Pricing, Cache Storage Fees and Monthly Minimums</title>
+  <meta name="description" content="Checked 2027-01-01 23:50 KST in USD before tax. Depot charges $20/mo (Developer, 2,000 included GitHub Actions minutes, 25 GB storage) or $200/mo (Startup, 20,000 minutes, 250 GB), then $0.006 per billed minute at the 2-vCPU base, doubled to $0.012 for 4 vCPU; storage beyond the plan is $0.20 per GB-month. Namespace is pay-as-you-go or $100/mo Team (100,000 unit minutes) and $250/mo Business (250,000 unit minutes), with a 4 vCPU / 8 GB Linux runner at $0.004 per minute prepaid or $0.006 overage, macOS at $0.04, and storage at $0.0048 per GB-day ($0.20 per GB-month). RunsOn sells an annual licence by monthly runner launches — Starter $350 a year (under 50,000 launches) — and you pay AWS directly at cost; its own calculator puts 10,000 five-minute jobs on 4-vCPU Spot at $142.68 a month. Three-year totals for 10,000 five-minute jobs a month on 4-vCPU Linux: RunsOn $5,136.48, Namespace $9,000.00, Depot $22,068.00.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/depot-vs-namespace-vs-runs-on-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/depot-vs-namespace-vs-runs-on-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/depot-vs-namespace-vs-runs-on-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/depot-vs-namespace-vs-runs-on-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/depot-vs-namespace-vs-runs-on-pricing.html">
+  <meta property="og:title" content="Depot vs Namespace vs RunsOn 2027: Per-Minute GitHub Actions Runner Pricing, Cache Storage Fees and Monthly Minimums">
+  <meta property="og:description" content="Depot Developer $20/mo 2,000 min then $0.006/billed min (4 vCPU 2x = $0.012) · Namespace Team $100/mo 100,000 unit min, 4 vCPU $0.004/min prepaid · RunsOn Starter $350/yr + AWS at cost, 10k×5min Spot $142.68/mo · 3-yr: RunsOn $5,136.48 &lt; Namespace $9,000 &lt; Depot $22,068">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/depot-vs-namespace-vs-runs-on-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Depot vs Namespace vs RunsOn GitHub Actions runner pricing comparison, checked 2027-01-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Depot vs Namespace vs RunsOn 2027: Per-Minute GitHub Actions Runner Pricing, Cache Storage Fees and Monthly Minimums">
+  <meta name="twitter:description" content="Depot Developer $20/mo 2,000 min then $0.006/billed min (4 vCPU 2x = $0.012) · Namespace Team $100/mo 100,000 unit min, 4 vCPU $0.004/min prepaid · RunsOn Starter $350/yr + AWS at cost, 10k×5min Spot $142.68/mo · 3-yr: RunsOn $5,136.48 &lt; Namespace $9,000 &lt; Depot $22,068">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/depot-vs-namespace-vs-runs-on-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Depot vs Namespace vs RunsOn 2027: Per-Minute GitHub Actions Runner Pricing, Cache Storage Fees and Monthly Minimums",
+  "url": "https://a2alabs.dev/en/depot-vs-namespace-vs-runs-on-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2027-01-01 23:50 KST in USD before tax. Depot charges $20/mo (Developer, 2,000 included GitHub Actions minutes, 25 GB storage) or $200/mo (Startup, 20,000 minutes, 250 GB), then $0.006 per billed minute at the 2-vCPU base, doubled to $0.012 for 4 vCPU; storage beyond the plan is $0.20 per GB-month. Namespace is pay-as-you-go or $100/mo Team (100,000 unit minutes) and $250/mo Business (250,000 unit minutes), with a 4 vCPU / 8 GB Linux runner at $0.004 per minute prepaid or $0.006 overage, macOS at $0.04, and storage at $0.0048 per GB-day ($0.20 per GB-month). RunsOn sells an annual licence by monthly runner launches — Starter $350 a year (under 50,000 launches) — and you pay AWS directly at cost; its own calculator puts 10,000 five-minute jobs on 4-vCPU Spot at $142.68 a month. Three-year totals for 10,000 five-minute jobs a month on 4-vCPU Linux: RunsOn $5,136.48, Namespace $9,000.00, Depot $22,068.00.",
+  "numberOfItems": 15,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Depot Developer — $20/mo 2,000 GHA min + 25 GB",
+      "description": "2,000 sandbox minutes, 2,000 GitHub Actions minutes, 500 container build minutes, 25 GB cache/registry/package storage, 1,000,000 test results, 1 user, community support, unlimited concurrency, 2 to 64 vCPU Intel or Arm runners, Linux, Windows and macOS",
+      "url": "https://depot.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Depot Startup — $200/mo 20,000 GHA min + 250 GB",
+      "description": "20,000 sandbox minutes, 20,000 GitHub Actions minutes, 5,000 container build minutes, 250 GB storage, unlimited users, RBAC, email support, 16-vCPU container builders, 7-day trial",
+      "url": "https://depot.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Depot Business — Custom volume pricing, custom allowances",
+      "description": "Custom usage and volume pricing, duplicate in your AWS account, dedicated infrastructure, GPU-enabled builds, static IPs, firewall rules, PrivateLink, SSO with SAML and SCIM, audit logging, Slack Connect, AWS Marketplace billing",
+      "url": "https://depot.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Depot GitHub Actions runner sizes — $0.006/min 2 vCPU 1x · 4 vCPU $0.012 2x",
+      "description": "Linux and Arm: 2 vCPU $0.006 (1x), 4 $0.012 (2x), 8 $0.024 (4x), 16 $0.048 (8x), 32 $0.096 (16x), 64 $0.192 (32x); Windows $0.008–$0.256; macOS (8 vCPU) $0.08/min",
+      "url": "https://depot.dev/docs/github-actions/runner-types",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Depot Storage, builds and registry — $0.20/GB-month container builds $0.04/min · Fast CDN $0.10/GB",
+      "description": "One combined storage pool for container build cache, Depot Cache and Depot Registry, sampled hourly; container builds $0.04/min on the default 16-vCPU builder; standard CDN transfer free; test results $0.000001 per passing test after 1,000,000 free",
+      "url": "https://depot.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Namespace Developer — $0/mo pay as you go at overage rates",
+      "description": "Pay-as-you-go compute, Docker builds ($0.05 each), Devboxes from $0.004/min, managed GitHub runners, ephemeral environments, Linux AMD64 and ARM64, macOS on Apple Silicon, 32 vCPU Linux concurrency, 3-hour max instance, 30-day trial",
+      "url": "https://namespace.so/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Namespace Team — $100/mo 100,000 unit minutes + 1,000 Docker builds",
+      "description": "100,000 unit minutes shared across CI and remote builds, 1,000 Docker builds (extra $10 per 1,000), 5,000 GB-hr cache snapshots free, 3,000 GB-day cache storage free, 64 vCPU Linux concurrency, 5-hour max instances, Windows, email support, 30-day trial",
+      "url": "https://namespace.so/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Namespace Business — $250/mo 250,000 unit minutes + 2,500 Docker builds",
+      "description": "250,000 unit minutes, 2,500 Docker builds, 15,000 GB-hr snapshots free, 9,000 GB-day storage free, 160 vCPU Linux concurrency, up to 24-hour instances, larger shapes, Windows, dedicated Slack channel, RBAC",
+      "url": "https://namespace.so/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Namespace Linux runner rates — $0.004/min prepaid 4 vCPU / 8 GB · $0.006 overage",
+      "description": "Prepaid / overage per minute: 2 vCPU 4 GB $0.002 / $0.003; 2 vCPU 8 GB and 4 vCPU 8 GB $0.004 / $0.006; 4 vCPU 16 GB and 8 vCPU 16 GB $0.008 / $0.012; 8 vCPU 32 GB and 16 vCPU 32 GB $0.016 / $0.024; 16 vCPU 64 GB and 32 vCPU 64 GB $0.032 / $0.048; 32 vCPU 128 GB $0.064 / $0.096",
+      "url": "https://namespace.so/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Namespace macOS and storage rates — macOS $0.04/min 4 vCPU / 7 GB prepaid · $0.06 overage",
+      "description": "macOS (Apple M4 Pro, some M2 Pro, multiplier 10): 4 vCPU / 7 GB $0.04 / $0.06; 6 / 14 GB $0.06 / $0.09; 12 / 28 GB $0.12 / $0.18. Storage: registry, GitHub artifacts, Turborepo and Gradle caches $0.20/GB-month; cache volume storage $0.0048/GB-day; snapshots $0.002/GB-hr; Bazel CAS $0.20/GB-month and $0.10 per 1,000 hits",
+      "url": "https://namespace.so/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "RunsOn Starter — $350/yr under 50,000 launches/mo · ≈ $29.17/mo",
+      "description": "One licence for all your GitHub orgs and AWS accounts, Flex and Fleet, all releases and AMIs, email support and community Slack, no per-seat or per-minute fees; 15-day free trial (payment details required)",
+      "url": "https://runs-on.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "RunsOn Growth / Scale / Enterprise — $1,050/yr Growth 50k–200k · Scale $2,100 · Enterprise $4,200",
+      "description": "Growth 50,000–199,999 launches $1,050/yr; Scale 200,000–499,999 $2,100/yr; Enterprise 500,000+ $4,200/yr (unlimited launches, server and agent source code, priority Slack Connect support, optional homepage logo; buy on AWS Marketplace or by card)",
+      "url": "https://runs-on.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "RunsOn AWS cost example (calculator) — $106.49/mo 10,000 jobs × 5 min, Spot m8a.xlarge, us-east-1",
+      "description": "AWS runners $106.49 + control plane $7.02 + licence $29.17 = $142.68 a month; 30 seconds per job for startup and shutdown, minimum 1 billed minute per runner, 30 GB gp3 disk and public IPv4 included; Spot averaged over 7 days in the cheapest zone",
+      "url": "https://runs-on.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "RunsOn Free non-commercial licence — $0 licence nonprofits, open source, educators, personal",
+      "description": "Full product with a public link back to RunsOn; AWS costs still apply; no licence fee",
+      "url": "https://runs-on.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "Baseline GitHub-hosted Actions runners — $0.012/min Linux 4-core · 2-core $0.006",
+      "description": "GitHub-hosted Linux 2-core $0.006/min, 4-core $0.012, 8-core $0.022, 16-core $0.042, 32-core $0.082, 64-core $0.162, 96-core $0.252; Windows 2-core $0.010; macOS 3/4-core $0.062, 12-core $0.077",
+      "url": "https://docs.github.com/en/billing/reference/actions-minute-multipliers",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/depot-vs-namespace-vs-runs-on-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which is cheapest for 10,000 five-minute jobs a month on 4 vCPU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "RunsOn Starter at $142.68 a month ($5,136.48 over 3 years) using its own calculator: $350-a-year licence, $106.49 of AWS Spot runners and $7.02 of AWS control plane. Namespace Team is $250 a month ($9,000.00) after overage on 200,000 unit minutes. Depot is $680 a month on Startup ($24,480.00) and $613 a month on Developer ($22,068.00)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Depot so much more expensive at 4 vCPU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depot’s 4-vCPU runner costs $0.012 a minute — the same as GitHub-hosted 4-core — and counts as a 2x minutes multiplier against included minutes. 50,000 elapsed minutes therefore become 100,000 billed minutes at $0.006 each, leaving $588–$480 of overage on top of the plan fee. Depot’s advantage is faster caches and no per-job rounding, not a lower list price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a Namespace unit minute?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One compute unit is 1 vCPU and 2 GB RAM for one minute times a platform multiplier: Linux 1, Windows 2, macOS 10, Apple-silicon Linux 7. A 4 vCPU / 8 GB Linux runner consumes 4 unit minutes per minute. Team $100 includes 100,000 unit minutes (25,000 minutes on that shape) and Business $250 includes 250,000."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between prepaid and overage in Namespace pricing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each shape has two rates. Prepaid is the rate while your plan’s included unit minutes remain (4 vCPU / 8 GB: $0.004/min) and overage is the rate beyond them ($0.006/min, 50% higher). The Developer plan is pay-as-you-go and is billed at overage rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does RunsOn’s licence work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "RunsOn sells one annual licence per company priced by monthly runner launches: Starter $350 a year for under 50,000 launches, Growth $1,050 for 50,000–199,999, Scale $2,100 for 200,000–499,999 and Enterprise $4,200 for 500,000 or more. There are no per-seat or per-minute fees; you pay AWS directly for the infrastructure, and Starter, Growth and Scale come with a 15-day trial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as a runner launch on RunsOn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An attempt to start a runner for a GitHub Actions job or to provide capacity. A workflow with four parallel jobs usually needs four launches, each retry counts again, and failed or cancelled jobs count if RunsOn tried to start a runner. Jobs on other runners do not count."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happened to BuildJet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BuildJet for GitHub Actions has been shut down. The buildjet.com home page carries a notice saying “BuildJet for GitHub Actions has been shut down” and buildjet.com/pricing returns a 404. That is why this comparison uses Namespace as the third service."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does RunsOn include cache storage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. RunsOn’s calculator says cache storage, data transfer and taxes are extra and are billed by AWS. Its $106.49 runner figure includes the EC2 instance, a 30 GB gp3 disk and public IPv4 for 10,000 five-minute jobs with 30 seconds per job for startup and shutdown."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free option?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Namespace Developer is $0 a month pay-as-you-go and every plan has a 30-day trial. Depot offers a 7-day trial on Developer and Startup. RunsOn has a 15-day trial on paid plans and a free non-commercial licence for nonprofits, open-source projects, educators and personal projects with a public link back (AWS costs still apply)."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Depot vs Namespace vs RunsOn Pricing Compared",
+      "item": "https://a2alabs.dev/en/depot-vs-namespace-vs-runs-on-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Depot vs Namespace vs RunsOn 2027: Per-Minute GitHub Actions Runner Pricing, Cache Storage Fees and Monthly Minimums",
+  "description": "Checked 2027-01-01 23:50 KST in USD before tax. Depot charges $20/mo (Developer, 2,000 included GitHub Actions minutes, 25 GB storage) or $200/mo (Startup, 20,000 minutes, 250 GB), then $0.006 per billed minute at the 2-vCPU base, doubled to $0.012 for 4 vCPU; storage beyond the plan is $0.20 per GB-month. Namespace is pay-as-you-go or $100/mo Team (100,000 unit minutes) and $250/mo Business (250,000 unit minutes), with a 4 vCPU / 8 GB Linux runner at $0.004 per minute prepaid or $0.006 overage, macOS at $0.04, and storage at $0.0048 per GB-day ($0.20 per GB-month). RunsOn sells an annual licence by monthly runner launches — Starter $350 a year (under 50,000 launches) — and you pay AWS directly at cost; its own calculator puts 10,000 five-minute jobs on 4-vCPU Spot at $142.68 a month. Three-year totals for 10,000 five-minute jobs a month on 4-vCPU Linux: RunsOn $5,136.48, Namespace $9,000.00, Depot $22,068.00.",
+  "url": "https://a2alabs.dev/en/depot-vs-namespace-vs-runs-on-pricing.html",
+  "image": "https://a2alabs.dev/en/og/depot-vs-namespace-vs-runs-on-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-01 23:50 KST · USD</li>
+      <li>GitHub Actions runners · per-minute rates, multipliers, cache storage, plan minimums</li>
+      <li>Depot · Namespace · RunsOn</li>
+    </ul>
+    <h1>
+      Depot vs Namespace vs RunsOn 2027: Per-Minute GitHub Actions Runner Pricing, Cache Storage Fees and Monthly Minimums
+      <span class="h1-sub">Which faster GitHub Actions runner costs least once per-minute multipliers, included minutes, cache storage and monthly minimums are counted?</span>
+    </h1>
+    <div class="lede">
+      <p>GitHub Actions standard runners bill $0.006 a minute for a 2-core Linux machine ($0.012 for 4-core), and minutes round up per job. Faster-runner services attack the bill from different sides: Depot sells bigger runners with a faster cache and no per-job rounding, Namespace sells compute by “unit minutes” with a high included allowance, and RunsOn sells only an annual licence and makes you pay AWS directly. We read the official pricing pages of <strong>Depot</strong>, <strong>Namespace</strong> and <strong>RunsOn</strong> plus GitHub’s own Actions rate card on 2027-01-01 23:50 KST.</p>
+      <p>For <strong>10,000 jobs a month of 5 minutes each on a 4-vCPU Linux runner with 50 GB of cache</strong>, <strong>RunsOn Starter comes to $142.68 a month ($5,136.48 over 3 years)</strong> — that is the $350-a-year licence ($29.17 a month), $106.49 of AWS Spot runners and $7.02 for the AWS control plane, using RunsOn’s own calculator. <strong>Namespace Team is $250 a month ($9,000.00)</strong>: the 200,000 unit minutes this workload consumes exceed the 100,000 included, so 25,000 minutes pay $0.006 overage on top of the $100 plan; Business at $250 with 250,000 included lands at the same $250. <strong>Depot is $680 a month ($24,480.00) on Startup</strong> — or $613 on Developer — because a 4-vCPU runner has a 2x multiplier that doubles 50,000 elapsed minutes into 100,000 billed minutes at $0.006.</p>
+      <p>Note: BuildJet, the original third service in this comparison, has shut down — buildjet.com shows “BuildJet for GitHub Actions has been shut down” and its pricing URL returns 404. We replaced it with Namespace, another active GitHub Actions runner service, and changed the slug to match.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-01T23:50+09:00">2027-01-01 23:50 KST</time> (14:50 UTC)</li>
+      <li><strong>Basis</strong>Faster GitHub Actions runners · per-minute rates, size multipliers, included minutes, cache storage, plan minimums · USD before tax</li>
+      <li><strong>Currency</strong>USD before tax</li>
+      <li><strong>Plans</strong>Depot Developer/Startup/Business · Namespace Developer/Team/Business · RunsOn Starter/Growth/Scale</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-01 23:50 KST · USD · GitHub Actions runners · per-minute rates, multipliers, cache storage, plan minimums · official pages · Prices may change</p>
+        <p>No affiliate or sponsored links on this page. Every link goes directly to the provider’s official pricing page or documentation and we earn no commission. We did not run builds on any of the three or measure cache speed-ups. Every rate, included minute, multiplier and storage price below is what the official pages showed at 2027-01-01 23:50 KST in USD before tax. The 3-year totals are our own arithmetic for the stated scenario; the RunsOn AWS runner figure is the figure RunsOn’s own pricing calculator shows for the same workload, and excludes cache storage, data transfer and taxes.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which faster GitHub Actions runner is cheapest for 10,000 five-minute jobs a month on 4 vCPU? — Quick Answer</h2>
+      <p class="section-lead"><strong>RunsOn Starter is the lowest 3-year total at $5,136.48 ($142.68 a month)</strong> for 10,000 five-minute jobs on a 4-vCPU Linux runner: a $350-a-year licence, $106.49 of AWS Spot compute and a $7.02 AWS control plane, from RunsOn’s own calculator. <strong>Namespace Team is $9,000.00 over 3 years ($250 a month)</strong> because 200,000 unit minutes go past the 100,000 included and 25,000 minutes pay $0.006 overage; Business at $250 also covers the whole workload for the same $250. <strong>Depot Startup is $24,480.00 ($680 a month)</strong> (Developer $613 a month with 25 GB of storage overage): its 4-vCPU rate is $0.012 a minute and the 2x multiplier drains included minutes twice as fast, so 50,000 elapsed minutes become 100,000 billed minutes.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · DEPOT VS NAMESPACE VS RUNSON · CHECKED 2027-01-01 23:50 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by job volume, runner size, cache storage and whether you want AWS in your own account (USD, checked 2027-01-01 23:50 KST)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Lowest 3-year total for 10,000 five-minute jobs a month on 4-vCPU Linux with 50 GB cache</th>
+                <td><strong>RunsOn (Starter)</strong></td>
+                <td><span class="price-main">$142.68/mo</span><br><span class="price-sub">$350/yr licence + AWS at cost · 3-year $5,136.48</span></td>
+                <td>Annual licence for under 50,000 runner launches a month ($350/yr = $29.17/mo), 4-vCPU Spot AWS runners ($106.49/mo in RunsOn’s calculator for 10,000 × 5 min, including 30 GB gp3 and IPv4), AWS control plane $7.02/mo; Flex and Fleet included, no per-seat or per-minute fee</td>
+                <td class="qa-trap">The calculator assumes Spot capacity averaged over 7 days and rounds each job up to a whole minute with a 30-second startup/shutdown allowance; on-demand EC2 or longer startups cost more.</td>
+              </tr>
+              <tr>
+                <th scope="row">Included unit minutes with no AWS account to manage</th>
+                <td><strong>Namespace (Team)</strong></td>
+                <td><span class="price-main">$250/mo</span><br><span class="price-sub">$100 plan + $150 overage · 3-year $9,000.00</span></td>
+                <td>Team $100/mo includes 100,000 unit minutes and 1,000 Docker builds; a 4 vCPU / 8 GB Linux runner costs $0.004/min prepaid, $0.006/min overage; 3,000 GB-day cache storage and 5,000 GB-hr snapshots free; 30-day trial</td>
+                <td class="qa-trap">Rates differ between “prepaid” (inside the plan) and “overage”: the $0.004/min figure only applies while included unit minutes remain — past them the same runner costs 50% more.</td>
+              </tr>
+              <tr>
+                <th scope="row">Small team that wants pay-as-you-go with no monthly fee</th>
+                <td><strong>Namespace (Developer)</strong></td>
+                <td><span class="price-main">$307.20/mo</span><br><span class="price-sub">pay as you go $0.006/min · 3-year $11,059.20</span></td>
+                <td>Developer $0/mo, pay per use at the overage rate: 4 vCPU / 8 GB Linux at $0.006/min; cache volume storage $0.0048/GB-day; Docker builds $0.05 each; 30-day free trial of compute</td>
+                <td class="qa-trap">Team at $100 already beats Developer at this size: paying $100 buys 100,000 unit minutes worth $400 at the $0.004 prepaid rate.</td>
+              </tr>
+              <tr>
+                <th scope="row">Teams that want a monthly plan, a single invoice and fast caches</th>
+                <td><strong>Depot (Developer)</strong></td>
+                <td><span class="price-main">$613/mo</span><br><span class="price-sub">$20 plan + $588 min + $5 storage · 3-year $22,068.00</span></td>
+                <td>Developer $20/mo includes 2,000 GitHub Actions minutes, 2,000 sandbox minutes, 500 container build minutes and 25 GB storage; 4-vCPU Linux runners $0.012/min (2x multiplier); extra storage $0.20/GB-month; no 1-minute minimum; 2 to 64 vCPU Intel or Arm, Linux, Windows and macOS runners</td>
+                <td class="qa-trap">The included minutes are measured in billed minutes, so a 4-vCPU runner burns the 2,000-minute allowance in 1,000 elapsed minutes.</td>
+              </tr>
+              <tr>
+                <th scope="row">Larger team that needs unlimited users and 250 GB of storage</th>
+                <td><strong>Depot (Startup)</strong></td>
+                <td><span class="price-main">$680/mo</span><br><span class="price-sub">$200 plan + $480 min · 3-year $24,480.00</span></td>
+                <td>Startup $200/mo includes 20,000 GitHub Actions minutes, 20,000 sandbox minutes, 5,000 container build minutes, 250 GB storage, unlimited users, RBAC, email support; 7-day trial; SSO optional $500/mo</td>
+                <td class="qa-trap">Startup’s extra 18,000 included minutes are worth $108 at list while the plan costs $180 more than Developer — you pay for users and storage, not for minutes.</td>
+              </tr>
+              <tr>
+                <th scope="row">Larger runners (8, 16 or 32 vCPU) or macOS builds</th>
+                <td><strong>Compare all three per minute</strong></td>
+                <td><span class="price-main">$0.012–$0.192</span><br><span class="price-sub">Depot 4–64 vCPU · Namespace $0.008–$0.032 · RunsOn AWS at cost</span></td>
+                <td>Depot Linux per minute: 4 vCPU $0.012 (2x), 8 $0.024 (4x), 16 $0.048 (8x), 32 $0.096 (16x), 64 $0.192 (32x); macOS $0.08/min; Windows $0.008–$0.256. Namespace Linux per minute: 8 vCPU / 32 GB $0.016 prepaid, 16 vCPU / 64 GB $0.032, 32 / 128 $0.064, 64 / 256 $0.16; macOS 4 vCPU $0.04 prepaid ($0.06 overage). RunsOn: any EC2 size at AWS list</td>
+                <td class="qa-trap">A bigger runner is not automatically cheaper: at Depot’s 2x multiplier a 4-vCPU runner halves the effective included minutes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Scenario for every total: 10,000 jobs a month of 5 minutes each on a 4-vCPU Linux x64 runner (50,000 job-minutes), 50 GB of cache stored all month, 1 user, before tax, 36 months. Depot: 4 vCPU $0.012/min with a 2x minutes multiplier, so 50,000 × 2 = 100,000 billed minutes; Developer 100,000 − 2,000 = 98,000 × $0.006 = $588 + $20 + $5 storage (25 GB over 25 GB included) = $613 → $22,068.00; Startup 100,000 − 20,000 = 80,000 × $0.006 = $480 + $200 = $680 → $24,480.00. Namespace: 4 vCPU / 8 GB has multiplier 4, so 10,000 × 5 × 4 = 200,000 unit minutes. Developer (pay as you go) 50,000 shape-min × $0.006 = $300 + 50 GB × 30 days × $0.0048 = $7.20 → $307.20 → $11,059.20. Team $100 includes 100,000 unit minutes; 25,000 shape-min overage × $0.006 = $150 → $250 → $9,000.00; Business $250 includes 250,000 unit minutes → $250 → $9,000.00. RunsOn: Starter $350/yr ($29.17/mo) + AWS runners $106.49 + AWS control plane $7.02 = $142.68 → $5,136.48, from RunsOn’s calculator for 10,000 jobs × 5 min on a Spot m8a.xlarge in us-east-1 (30-second startup/shutdown per job, 1-minute minimum, 30 GB gp3 and public IPv4 included; AWS rates updated 2026-12-30).</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">RunsOn Starter is the cheapest at $5,136.48 over 3 years ($142.68 a month), because you pay AWS at cost and only a $350 annual licence; Namespace Team is $9,000.00 ($250 a month) after overage on 200,000 unit minutes; Depot is $24,480.00 on Startup ($22,068.00 on Developer) because 4-vCPU runners cost $0.012 a minute and count 2x against included minutes.</p>
+        <ul class="tldr-points">
+          <li><strong>Depot:</strong> Developer $20/mo (1 user, 2,000 GitHub Actions minutes, 2,000 sandbox minutes, 500 container build minutes, 25 GB storage), Startup $200/mo (unlimited users, 20,000, 20,000, 5,000, 250 GB, RBAC, email support), Business custom. Runners $0.006/min at 2 vCPU, $0.012 at 4, $0.024 at 8, $0.048 at 16, $0.096 at 32, $0.192 at 64; Windows $0.008–$0.256; macOS $0.08. Storage $0.20/GB-month, container builds $0.04/min, Fast CDN $0.10/GB, sandboxes $0.00005/sec/vCPU.</li>
+          <li><strong>Namespace:</strong> Developer $0 pay as you go, Team $100/mo (100,000 unit minutes, 1,000 Docker builds), Business $250/mo (250,000 unit minutes, 2,500 builds), Enterprise custom. One unit minute = 1 vCPU + 2 GB RAM for a minute × platform multiplier (Linux 1, Windows 2, macOS 10, Apple-silicon Linux 7). Linux 4 vCPU / 8 GB is $0.004/min prepaid and $0.006/min overage; macOS 4 vCPU $0.04 prepaid ($0.06 overage).</li>
+          <li><strong>Namespace storage:</strong> cache volume snapshots $0.002/GB-hr (5,000 GB-hr free on Team), cache volume storage $0.0048/GB-day (3,000 GB-day free on Team), container registry, GitHub artifacts, Turborepo and Gradle caches $0.20/GB-month; extra Docker builds $10 per 1,000.</li>
+          <li><strong>RunsOn:</strong> one annual licence per company priced by monthly runner launches: Starter under 50,000 launches $350/yr, Growth 50,000–199,999 $1,050/yr, Scale 200,000–499,999 $2,100/yr, Enterprise 500,000+ $4,200/yr. No per-seat or per-minute fees; you pay AWS directly. 15-day trial on Starter, Growth and Scale; free non-commercial licence with a backlink; idle stack about $6.66/mo.</li>
+          <li><strong>How launches count:</strong> a launch is an attempt to start a runner for a job or to provide capacity; a workflow with four parallel jobs needs four launches; each retry counts again, and failed or cancelled jobs count if RunsOn tried to start a runner. Jobs on other runners do not count.</li>
+          <li><strong>GitHub’s own yardstick:</strong> GitHub-hosted Linux runners cost $0.006/min (2-core) and $0.012/min (4-core) list, so RunsOn’s calculator puts the same 10,000 five-minute jobs on GitHub-hosted at $600 a month — 4.2x the RunsOn total.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Lowest 3-year total · $142.68/mo</span>
+          <h3>RunsOn (Starter)</h3>
+          <p class="pick-price">$350/yr licence ($29.17/mo) + AWS at cost · 10,000 × 5 min Spot $142.68/mo all-in</p>
+          <p>No per-minute or per-seat markup: you pay AWS directly and RunsOn only for the annual licence tiered by launches. Its calculator puts 10,000 five-minute 4-vCPU jobs on Spot at $142.68 a month versus $600 on GitHub-hosted. You still own the AWS account, the cache storage and the on-demand option.</p>
+          <a class="pick-link" href="#card-runson">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Included unit minutes, no monthly minimum on pay-as-you-go · $250/mo on Team</span>
+          <h3>Namespace</h3>
+          <p class="pick-price">Team $100/mo (100,000 unit min) · Business $250/mo (250,000) · 4 vCPU $0.004/min prepaid, $0.006 overage</p>
+          <p>A generous 3-year deal at $250 a month once you pass the Team allowance, and a $30-day trial. The rate jumps 50% from prepaid to overage, and pay-as-you-go Developer costs more than Team at this volume.</p>
+          <a class="pick-link" href="#card-namespace">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Monthly plan with fast caches · $680/mo on Startup</span>
+          <h3>Depot</h3>
+          <p class="pick-price">Developer $20 (2,000 min, 25 GB) · Startup $200 (20,000 min, 250 GB) · 4 vCPU $0.012/min with 2x multiplier</p>
+          <p>No per-job rounding, 2 to 64 vCPU Linux/Windows/macOS runners and a shared storage pool ($0.20/GB-month). But its 4-vCPU rate matches GitHub-hosted $0.012 a minute and the 2x multiplier drains included minutes twice as fast.</p>
+          <a class="pick-link" href="#card-depot">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> What catches hide in faster-runner pricing? — Watch Out</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Seven catches behind the GitHub Actions runner price</p>
+            <p><strong>Depot’s included minutes are billed minutes, not elapsed minutes.</strong> Depot documents that billed minutes equal elapsed minutes multiplied by the runner’s size multiplier — 1x for 2 vCPU, 2x for 4, 4x for 8, 8x for 16, 16x for 32, 32x for 64 — and “what you pay is the total billed minutes minus the included minutes of your plan”. A 4-vCPU job burns the Developer plan’s 2,000 minutes in 1,000 elapsed minutes and the 4-vCPU price is $0.012 a minute, the same as GitHub-hosted 4-core.</p>
+            <p><strong>Depot Startup’s bigger allowance is poor value on minutes alone.</strong> Startup costs $180 more than Developer a month and adds 18,000 included minutes, worth $108 at the $0.006 rate. The real reasons to upgrade are unlimited users, 250 GB of storage instead of 25 GB (extra storage is $0.20 per GB-month) and RBAC — not cheaper minutes. SSO on Startup is an optional $500 a month.</p>
+            <p><strong>Namespace’s cheap rate is “prepaid” and the overage is 50% higher.</strong> The rate table lists a prepaid and an overage price for every shape: a 4 vCPU / 8 GB Linux runner is $0.004 a minute prepaid but $0.006 overage, and the same gap appears at every size (8 vCPU $0.016 vs $0.024; macOS 4 vCPU $0.04 vs $0.06). Prepaid only means minutes inside your plan’s unit-minute allowance; pay-as-you-go Developer runs at the overage rate.</p>
+            <p><strong>Namespace bills unit minutes, not clock minutes.</strong> One unit minute is 1 vCPU and 2 GB RAM for one minute times a platform multiplier — Linux 1, Windows 2, macOS 10, Apple-silicon Linux 7. A job on 4 vCPU / 8 GB consumes 4 unit minutes a minute, so Team’s 100,000 unit minutes are only 25,000 minutes (about 416 hours) on that shape. Billing rounds to a minimum of 1 minute and drops the next 15 seconds.</p>
+            <p><strong>What counts as a RunsOn launch is wider than “successful job”.</strong> RunsOn counts an attempt to start a runner for a job or to provide capacity: a workflow with four parallel jobs needs four launches, each retry counts again, and failed or cancelled jobs count if RunsOn tried to start a runner. The plan was sized by monthly launches, so a flaky test suite with retries can push you toward Growth ($1,050 a year from 50,000 launches).</p>
+            <p><strong>RunsOn’s number is AWS at cost, with assumptions.</strong> The $106.49 of AWS runners assumes a Spot m8a.xlarge averaged over the cheapest zone in the last 7 days, adds 30 seconds per job for startup and shutdown, rounds each job up to a whole minute with a 1-minute minimum, and includes a 30 GB gp3 disk and public IPv4. Cache storage, data transfer and taxes are extra; the control plane costs about $6.66 a month even with zero jobs; on-demand EC2 instead of Spot is more.</p>
+            <p><strong>Storage and cache fees sit outside the per-minute fight.</strong> Depot charges $0.20 per GB-month beyond the plan (average storage sampled hourly) and $0.10/GB for Fast CDN registry pulls; Namespace charges $0.0048 per GB-day for cache volume storage and $0.002 per GB-hour for snapshots above the plan’s free allowance, plus $0.20/GB-month for registry, GitHub artifacts, Turborepo and Gradle caches; RunsOn leaves cache storage to your AWS bill. A 50 GB cache costs $10 a month at Deposit’s or Namespace’s GB-month rate and $7.20 at Namespace’s GB-day rate.</p>
+          <p class="quote">Depot pricing: “Developer $20 per month … 2,000 GitHub Actions minutes … 25 GB cache, registry, and package storage … Startup $200 per month … 20,000 GitHub Actions minutes … 250 GB … Additional usage: GitHub Actions Runners $0.006 / minute Base 2-vCPU Linux runner … Container builds $0.04 / minute Default 16-vCPU builder … Cache, registry, and package storage $0.20 / GB / month.” Depot docs: “depot-ubuntu-24.04 2 CPUs $0.006 1x … depot-ubuntu-24.04-4 4 CPUs $0.012 2x … depot-ubuntu-24.04-8 8 CPUs $0.024 4x … Billed minutes multiples the Minutes multiplier by the Elapsed minutes … What you pay is the total Billed minutes minus the included minutes of your plan.” Namespace pricing: “Team $100 per month … 100,000 unit minutes … Business $250 per month … 250,000 unit minutes … A compute unit = 1 vCPU + 2 GB RAM for 1 minute × platform multiplier … Linux 4 vCPU 8 GB multiplier 4 Prepaid $0.004/min Overage $0.006/min … Cache volume snapshots $0.002/GB-hr … Cache volume storage $0.0048/GB-day … GitHub Artifacts $0.2/GB-mo.” RunsOn pricing: “Starter Under 50,000 launches / month $350 / year … Growth 50,000–199,999 $1,050 / year … Scale 200,000–499,999 $2,100 / year … One license per company … RunsOn charges no per-seat or per-minute fees … Each job launches one m8a.xlarge runner. We add 30 seconds per job for startup and shutdown, with a minimum of one billed minute per runner … With zero jobs, the control plane still costs about $6.66 per month.”</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do Depot, Namespace and RunsOn plans, per-minute rates and storage fees compare? — Full Table</h2>
+      <p class="section-lead">Every published plan, per-minute rate, multiplier, included allowance and storage fee from the three price lists — Depot Developer, Startup and Business with runner sizes; Namespace Developer, Team, Business and unit-minute shapes; RunsOn Starter, Growth, Scale and Enterprise plus the AWS calculator assumptions — with price, what is included, limits, billing and the catch.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>GitHub Actions runner services compared — USD before tax, checked 2027-01-01 23:50 KST</caption>
+          <thead>
+            <tr>
+              <th scope="col">Service · Plan<br><span class="th-sub">tier or runner</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD, before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">included, features</span></th>
+              <th scope="col">Limit<br><span class="th-sub">caps, concurrency</span></th>
+              <th scope="col">Billing<br><span class="th-sub">multipliers, overage</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Depot</span>
+                <span class="prod-name">Developer</span>
+              </th>
+              <td><span class="price-main">$20/mo</span><span class="price-sub">2,000 GHA min + 25 GB</span><span class="cta-cell"><a class="cta-sm" href="https://depot.dev/pricing" data-tool="depot" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Depot">Check pricing</a></span></td>
+              <td>2,000 sandbox minutes, 2,000 GitHub Actions minutes, 500 container build minutes, 25 GB cache/registry/package storage, 1,000,000 test results, 1 user, community support, unlimited concurrency, 2 to 64 vCPU Intel or Arm runners, Linux, Windows and macOS</td>
+              <td>1 user; 25 GB storage; no email support, RBAC or SSO; 7-day trial</td>
+              <td>Extra minutes $0.006/min at the 2-vCPU base ($0.012 at 4 vCPU); storage $0.20/GB-month; builds $0.04/min</td>
+              <td class="trap-cell">2,000 included minutes are billed minutes — a 4-vCPU runner uses them in 1,000 elapsed minutes.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Depot</span>
+                <span class="prod-name">Startup</span>
+              </th>
+              <td><span class="price-main">$200/mo</span><span class="price-sub">20,000 GHA min + 250 GB</span><span class="cta-cell"><a class="cta-sm" href="https://depot.dev/pricing" data-tool="depot" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Depot">Check pricing</a></span></td>
+              <td>20,000 sandbox minutes, 20,000 GitHub Actions minutes, 5,000 container build minutes, 250 GB storage, unlimited users, RBAC, email support, 16-vCPU container builders, 7-day trial</td>
+              <td>SSO optional $500/mo; no BYOC, audit logging, static IPs or dedicated infrastructure (Business)</td>
+              <td>Extra minutes $0.006/min at 2-vCPU base; storage $0.20/GB-month</td>
+              <td class="trap-cell">The extra 18,000 included minutes are worth $108 while the plan costs $180 more — you buy users and storage.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Depot</span>
+                <span class="prod-name">Business</span>
+              </th>
+              <td><span class="price-main">Custom</span><span class="price-sub">volume pricing, custom allowances</span><span class="cta-cell"><a class="cta-sm" href="https://depot.dev/pricing" data-tool="depot" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Depot">Check pricing</a></span></td>
+              <td>Custom usage and volume pricing, duplicate in your AWS account, dedicated infrastructure, GPU-enabled builds, static IPs, firewall rules, PrivateLink, SSO with SAML and SCIM, audit logging, Slack Connect, AWS Marketplace billing</td>
+              <td>Quoted; no list price</td>
+              <td>Negotiated</td>
+              <td class="trap-cell">Everything enterprise — SSO included, BYOC, GPU builds, audit logs — starts at this unpublished tier.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Depot</span>
+                <span class="prod-name">GitHub Actions runner sizes</span>
+              </th>
+              <td><span class="price-main">$0.006/min</span><span class="price-sub">2 vCPU 1x · 4 vCPU $0.012 2x</span><span class="cta-cell"><a class="cta-sm" href="https://depot.dev/docs/github-actions/runner-types" data-tool="depot" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Depot">Check pricing</a></span></td>
+              <td>Linux and Arm: 2 vCPU $0.006 (1x), 4 $0.012 (2x), 8 $0.024 (4x), 16 $0.048 (8x), 32 $0.096 (16x), 64 $0.192 (32x); Windows $0.008–$0.256; macOS (8 vCPU) $0.08/min</td>
+              <td>Size is picked per job by runner label; minutes are billed monthly, tracked by the second with no 1-minute minimum</td>
+              <td>Billed minutes = elapsed × multiplier; included minutes are deducted from billed minutes</td>
+              <td class="trap-cell">A 4-vCPU runner at $0.012 equals GitHub-hosted 4-core — Depot’s edge is cache speed, not list price.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Depot</span>
+                <span class="prod-name">Storage, builds and registry</span>
+              </th>
+              <td><span class="price-main">$0.20/GB-month</span><span class="price-sub">container builds $0.04/min · Fast CDN $0.10/GB</span><span class="cta-cell"><a class="cta-sm" href="https://depot.dev/pricing" data-tool="depot" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Depot">Check pricing</a></span></td>
+              <td>One combined storage pool for container build cache, Depot Cache and Depot Registry, sampled hourly; container builds $0.04/min on the default 16-vCPU builder; standard CDN transfer free; test results $0.000001 per passing test after 1,000,000 free</td>
+              <td>Storage beyond the plan is $0.20 per GB-month; Fast CDN billed from the first GB</td>
+              <td>50 GB cache on Developer: 25 GB over × $0.20 = $5 a month</td>
+              <td class="trap-cell">Storage is the average over the month sampled hourly — old caches keep billing until pruned.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Namespace</span>
+                <span class="prod-name">Developer</span>
+              </th>
+              <td><span class="price-main">$0/mo</span><span class="price-sub">pay as you go at overage rates</span><span class="cta-cell"><a class="cta-sm" href="https://namespace.so/pricing" data-tool="namespace" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Namespace">Check pricing</a></span></td>
+              <td>Pay-as-you-go compute, Docker builds ($0.05 each), Devboxes from $0.004/min, managed GitHub runners, ephemeral environments, Linux AMD64 and ARM64, macOS on Apple Silicon, 32 vCPU Linux concurrency, 3-hour max instance, 30-day trial</td>
+              <td>No included unit minutes; no Windows or Apple-silicon Linux; max 3-hour instances; cache snapshots $0.002/GB-hr and storage $0.0048/GB-day with no free allowance</td>
+              <td>4 vCPU / 8 GB Linux $0.006/min → 50,000 min = $300 + 50 GB × 30 days × $0.0048 = $7.20</td>
+              <td class="trap-cell">At 200,000 unit minutes Team ($100) is cheaper than pay-as-you-go ($300) — the free plan is for small use.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Namespace</span>
+                <span class="prod-name">Team</span>
+              </th>
+              <td><span class="price-main">$100/mo</span><span class="price-sub">100,000 unit minutes + 1,000 Docker builds</span><span class="cta-cell"><a class="cta-sm" href="https://namespace.so/pricing" data-tool="namespace" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Namespace">Check pricing</a></span></td>
+              <td>100,000 unit minutes shared across CI and remote builds, 1,000 Docker builds (extra $10 per 1,000), 5,000 GB-hr cache snapshots free, 3,000 GB-day cache storage free, 64 vCPU Linux concurrency, 5-hour max instances, Windows, email support, 30-day trial</td>
+              <td>Over 100,000 unit minutes bills at overage rates (4 vCPU / 8 GB: $0.006/min); no larger shapes, 24-hour instances or dedicated Slack (Business)</td>
+              <td>200,000 unit minutes (10,000 jobs × 5 min × 4) → 100,000 over = 25,000 shape-min × $0.006 = $150 → $250 a month</td>
+              <td class="trap-cell">Unit minutes are not minutes: 100,000 unit minutes is 25,000 minutes on a 4 vCPU / 8 GB runner.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Namespace</span>
+                <span class="prod-name">Business</span>
+              </th>
+              <td><span class="price-main">$250/mo</span><span class="price-sub">250,000 unit minutes + 2,500 Docker builds</span><span class="cta-cell"><a class="cta-sm" href="https://namespace.so/pricing" data-tool="namespace" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Namespace">Check pricing</a></span></td>
+              <td>250,000 unit minutes, 2,500 Docker builds, 15,000 GB-hr snapshots free, 9,000 GB-day storage free, 160 vCPU Linux concurrency, up to 24-hour instances, larger shapes, Windows, dedicated Slack channel, RBAC</td>
+              <td>Still no high-memory instances (Enterprise); 48 vCPU macOS concurrency</td>
+              <td>Our 200,000 unit minutes fit exactly inside the 250,000 allowance → $250 a month</td>
+              <td class="trap-cell">Business and Team cost the same $250 at this size — Business is the better deal once you cross Team’s allowance.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Namespace</span>
+                <span class="prod-name">Linux runner rates</span>
+              </th>
+              <td><span class="price-main">$0.004/min prepaid</span><span class="price-sub">4 vCPU / 8 GB · $0.006 overage</span><span class="cta-cell"><a class="cta-sm" href="https://namespace.so/pricing" data-tool="namespace" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Namespace">Check pricing</a></span></td>
+              <td>Prepaid / overage per minute: 2 vCPU 4 GB $0.002 / $0.003; 2 vCPU 8 GB and 4 vCPU 8 GB $0.004 / $0.006; 4 vCPU 16 GB and 8 vCPU 16 GB $0.008 / $0.012; 8 vCPU 32 GB and 16 vCPU 32 GB $0.016 / $0.024; 16 vCPU 64 GB and 32 vCPU 64 GB $0.032 / $0.048; 32 vCPU 128 GB $0.064 / $0.096</td>
+              <td>A compute unit = 1 vCPU + 2 GB RAM for 1 minute × platform multiplier (Linux 1); minimum 1 minute, 15 seconds rounded down</td>
+              <td>One unit minute costs $0.001 at the Team prepaid rate</td>
+              <td class="trap-cell">Every size has two rates — the low “prepaid” one applies only inside the plan’s included unit minutes.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Namespace</span>
+                <span class="prod-name">macOS and storage rates</span>
+              </th>
+              <td><span class="price-main">macOS $0.04/min</span><span class="price-sub">4 vCPU / 7 GB prepaid · $0.06 overage</span><span class="cta-cell"><a class="cta-sm" href="https://namespace.so/pricing" data-tool="namespace" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Namespace">Check pricing</a></span></td>
+              <td>macOS (Apple M4 Pro, some M2 Pro, multiplier 10): 4 vCPU / 7 GB $0.04 / $0.06; 6 / 14 GB $0.06 / $0.09; 12 / 28 GB $0.12 / $0.18. Storage: registry, GitHub artifacts, Turborepo and Gradle caches $0.20/GB-month; cache volume storage $0.0048/GB-day; snapshots $0.002/GB-hr; Bazel CAS $0.20/GB-month and $0.10 per 1,000 hits</td>
+              <td>Developer macOS concurrency 12 vCPU, Team 24, Business 48; Apple-silicon Linux 7x multiplier, in early access</td>
+              <td>50 GB cache stored: $7.20 a month at $0.0048/GB-day (free on Team up to 3,000 GB-day)</td>
+              <td class="trap-cell">Storage is listed per day and per hour, not per month — 30× or 730× the unit matters.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">RunsOn</span>
+                <span class="prod-name">Starter</span>
+              </th>
+              <td><span class="price-main">$350/yr</span><span class="price-sub">under 50,000 launches/mo · ≈ $29.17/mo</span><span class="cta-cell"><a class="cta-sm" href="https://runs-on.com/pricing" data-tool="runson" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — RunsOn">Check pricing</a></span></td>
+              <td>One licence for all your GitHub orgs and AWS accounts, Flex and Fleet, all releases and AMIs, email support and community Slack, no per-seat or per-minute fees; 15-day free trial (payment details required)</td>
+              <td>Under 50,000 launches a month; AWS charges start when you deploy; cancel before the trial ends to avoid the annual charge</td>
+              <td>Annual fee charged by Stripe; runs on AWS at cost + ≈$6.66–7.02/mo control plane</td>
+              <td class="trap-cell">The licence is annual and billed at trial end; an idle stack still costs about $6.66 a month in AWS.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">RunsOn</span>
+                <span class="prod-name">Growth / Scale / Enterprise</span>
+              </th>
+              <td><span class="price-main">$1,050/yr</span><span class="price-sub">Growth 50k–200k · Scale $2,100 · Enterprise $4,200</span><span class="cta-cell"><a class="cta-sm" href="https://runs-on.com/pricing" data-tool="runson" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — RunsOn">Check pricing</a></span></td>
+              <td>Growth 50,000–199,999 launches $1,050/yr; Scale 200,000–499,999 $2,100/yr; Enterprise 500,000+ $4,200/yr (unlimited launches, server and agent source code, priority Slack Connect support, optional homepage logo; buy on AWS Marketplace or by card)</td>
+              <td>Going over your plan keeps jobs running but after two consecutive months they may ask you to upgrade; 15 days to bring usage back</td>
+              <td>Annual; Enterprise can be bought on AWS Marketplace</td>
+              <td class="trap-cell">Launches are counted per runner start attempt — a matrix or retries multiply them.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">RunsOn</span>
+                <span class="prod-name">AWS cost example (calculator)</span>
+              </th>
+              <td><span class="price-main">$106.49/mo</span><span class="price-sub">10,000 jobs × 5 min, Spot m8a.xlarge, us-east-1</span><span class="cta-cell"><a class="cta-sm" href="https://runs-on.com/pricing" data-tool="runson" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — RunsOn">Check pricing</a></span></td>
+              <td>AWS runners $106.49 + control plane $7.02 + licence $29.17 = $142.68 a month; 30 seconds per job for startup and shutdown, minimum 1 billed minute per runner, 30 GB gp3 disk and public IPv4 included; Spot averaged over 7 days in the cheapest zone</td>
+              <td>Cache storage, data transfer and taxes are extra; AWS rates updated 2026-12-30; on-demand instead of Spot costs more</td>
+              <td>GitHub-hosted comparison for the same 10,000 jobs on a 4-core runner: $600 a month ($0.012/min)</td>
+              <td class="trap-cell">The $106.49 assumes Spot — on-demand instances change the bill substantially.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">RunsOn</span>
+                <span class="prod-name">Free non-commercial licence</span>
+              </th>
+              <td><span class="price-main">$0 licence</span><span class="price-sub">nonprofits, open source, educators, personal</span><span class="cta-cell"><a class="cta-sm" href="https://runs-on.com/pricing" data-tool="runson" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — RunsOn">Check pricing</a></span></td>
+              <td>Full product with a public link back to RunsOn; AWS costs still apply; no licence fee</td>
+              <td>Requires a public link back; commercial use needs a paid plan</td>
+              <td>AWS costs only</td>
+              <td class="trap-cell">Free means the licence only — the AWS runner and control-plane bills remain.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">15</span>
+                <span class="prod-brand">Baseline</span>
+                <span class="prod-name">GitHub-hosted Actions runners</span>
+              </th>
+              <td><span class="price-main">$0.012/min</span><span class="price-sub">Linux 4-core · 2-core $0.006</span><span class="cta-cell"><a class="cta-sm" href="https://docs.github.com/en/billing/reference/actions-minute-multipliers" data-tool="github" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Baseline">Check pricing</a></span></td>
+              <td>GitHub-hosted Linux 2-core $0.006/min, 4-core $0.012, 8-core $0.022, 16-core $0.042, 32-core $0.082, 64-core $0.162, 96-core $0.252; Windows 2-core $0.010; macOS 3/4-core $0.062, 12-core $0.077</td>
+              <td>Each job rounds up to the next whole minute; included minutes apply only to GitHub Free/Pro personal accounts and come out of a monetary allowance on paid plans</td>
+              <td>10,000 jobs × 5 min on a 4-core runner = $600 a month (as RunsOn’s comparison shows)</td>
+              <td class="trap-cell">Per-job rounding and a 4-core list price of $0.012 make GitHub-hosted the yardstick every faster-runner service beats.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Prices are USD list prices checked 2027-01-01 23:50 KST and exclude tax. “Not disclosed” means the pricing page publishes no rate. Depot and Namespace display per-minute rates in USD; Namespace calls minutes inside a plan “prepaid” and charges “overage” above the allowance. RunsOn sells an annual licence only and AWS costs are paid to AWS — the $106.49 and $7.02 figures are RunsOn’s own calculator outputs for the stated workload. GitHub-hosted rates are from GitHub’s actions-minute-multipliers reference. BuildJet has shut down and is not included.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What does each runner service include, and what is the verdict? — Plan Details</h2>
+      <p class="section-lead">Three services in alphabetical order — Depot, Namespace and RunsOn — with plan fees, per-minute mechanics, storage rules and a verdict for each.</p>
+
+      <div class="cards">
+        <article class="card" id="card-depot" aria-labelledby="card-card-depot-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Monthly plans, no per-job rounding · $680/mo on Startup</span>
+          </div>
+          <h3 id="card-card-depot-title">Depot — $20 or $200 a month, then $0.006 per billed minute at the 2-vCPU base</h3>
+          <p class="card-price">Developer $20/mo (2,000 min, 25 GB) · Startup $200/mo (20,000 min, 250 GB) · runners $0.006/min 2 vCPU, $0.012 4 vCPU, $0.024 8 vCPU · storage $0.20/GB-month</p>
+          <dl class="specs">
+            <dt>Plans</dt><dd>Developer $20/mo (1 user, 2,000 GHA minutes, 2,000 sandbox minutes, 500 build minutes, 25 GB); Startup $200/mo (unlimited users, 20,000 / 20,000 / 5,000 / 250 GB, RBAC, email support); Business custom</dd>
+            <dt>Runner rates</dt><dd>Linux and Arm per minute: 2 vCPU $0.006 (1x), 4 $0.012 (2x), 8 $0.024 (4x), 16 $0.048 (8x), 32 $0.096 (16x), 64 $0.192 (32x); Windows $0.008–$0.256; macOS $0.08</dd>
+            <dt>Multipliers</dt><dd>Billed minutes = elapsed minutes × size multiplier; included minutes are deducted from billed minutes; per-second tracking with no 1-minute minimum</dd>
+            <dt>Storage and more</dt><dd>Cache, registry and package storage $0.20/GB-month (hourly average); container builds $0.04/min on 16-vCPU builders; test results $0.000001 per passing test; Fast CDN $0.10/GB</dd>
+            <dt>Add-ons</dt><dd>Startup SSO optional $500/mo; 7-day trial on Developer and Startup; usage caps available</dd>
+            <dt>3-year totals</dt><dd>Developer $613/mo → $22,068.00 · Startup $680/mo → $24,480.00 (our 10,000 × 5 min, 4 vCPU, 50 GB scenario)</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Polished plans, no per-job rounding and the widest runner range (2 to 64 vCPU, Windows and macOS). But at 4 vCPU its $0.012 a minute equals GitHub-hosted list and the 2x multiplier doubles the minutes against your allowance, so Depot is the most expensive total in our scenario.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">depot.dev — pricing</span>
+                <a class="cta" href="https://depot.dev/pricing" data-tool="depot" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Depot">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">depot.dev — runner types docs</span>
+                <a class="cta" href="https://depot.dev/docs/github-actions/runner-types" data-tool="depot" data-placement="card" rel="noopener" target="_blank" aria-label="Check depot.dev — runner types docs">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-namespace" aria-labelledby="card-card-namespace-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Included unit minutes, no monthly minimum · Team $250/mo</span>
+          </div>
+          <h3 id="card-card-namespace-title">Namespace — Team $100 for 100,000 unit minutes, Business $250 for 250,000</h3>
+          <p class="card-price">Developer $0 pay as you go · Team $100/mo · Business $250/mo · 4 vCPU / 8 GB Linux $0.004/min prepaid, $0.006/min overage</p>
+          <dl class="specs">
+            <dt>Plans</dt><dd>Developer $0 pay as you go; Team $100/mo (100,000 unit minutes, 1,000 Docker builds, 64 vCPU concurrency, 5-hour instances); Business $250/mo (250,000 unit minutes, 2,500 builds, 160 vCPU, 24-hour instances, larger shapes, Slack); Enterprise custom</dd>
+            <dt>Unit minutes</dt><dd>1 unit minute = 1 vCPU + 2 GB RAM for 1 minute × platform multiplier (Linux 1, Windows 2, macOS 10, Apple-silicon Linux 7); minimum 1 minute, 15 seconds rounded down</dd>
+            <dt>Linux rates</dt><dd>Prepaid / overage per minute: 4 vCPU / 8 GB $0.004 / $0.006; 8 vCPU / 32 GB $0.016 / $0.024; 16 / 64 $0.032 / $0.048; 32 / 128 $0.064 / $0.096; 64 / 256 $0.16 / $0.24</dd>
+            <dt>macOS rates</dt><dd>Apple M4 Pro: 4 vCPU / 7 GB $0.04 prepaid, $0.06 overage; 6 / 14 GB $0.06 / $0.09; 12 / 28 GB $0.12 / $0.18</dd>
+            <dt>Storage</dt><dd>Registry, GitHub artifacts, Turborepo and Gradle caches $0.20/GB-month; cache volume storage $0.0048/GB-day; snapshots $0.002/GB-hr; Team includes 3,000 GB-day storage and 5,000 GB-hr snapshots free</dd>
+            <dt>3-year totals</dt><dd>Developer $307.20/mo → $11,059.20 · Team $250/mo → $9,000.00 · Business $250/mo → $9,000.00</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The best fit when you cross the Team allowance: at 200,000 unit minutes Team costs the same $250 as Business, which covers everything. Watch that “prepaid” rates apply only inside the plan and that unit minutes are vCPU-weighted — a 4 vCPU runner eats four at a time.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">namespace.so — pricing</span>
+                <a class="cta" href="https://namespace.so/pricing" data-tool="namespace" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Namespace">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">namespace.so — pricing (markdown)</span>
+                <a class="cta" href="https://namespace.so/pricing.md" data-tool="namespace" data-placement="card" rel="noopener" target="_blank" aria-label="Check namespace.so — pricing (markdown)">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-runson" aria-labelledby="card-card-runson-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Lowest total · $142.68/mo with AWS at cost</span>
+          </div>
+          <h3 id="card-card-runson-title">RunsOn — one annual licence by monthly launches, you pay AWS directly</h3>
+          <p class="card-price">Starter $350/yr (under 50,000 launches) · Growth $1,050/yr · Scale $2,100/yr · Enterprise $4,200/yr · AWS at cost</p>
+          <dl class="specs">
+            <dt>Licence tiers</dt><dd>By monthly runner launches: Starter under 50,000 $350/yr; Growth 50,000–199,999 $1,050/yr; Scale 200,000–499,999 $2,100/yr; Enterprise 500,000+ $4,200/yr</dd>
+            <dt>No per-minute fees</dt><dd>One licence per company covers all GitHub orgs and AWS accounts; Flex and Fleet included; no per-seat or per-minute charges</dd>
+            <dt>Calculator example</dt><dd>10,000 jobs × 5 min, 4 vCPU Spot m8a.xlarge, us-east-1: licence $29.17 + AWS runners $106.49 + control plane $7.02 = $142.68/mo; GitHub-hosted $600/mo</dd>
+            <dt>AWS assumptions</dt><dd>30 seconds per job for startup and shutdown, minimum 1 billed minute per runner, 30 GB gp3 disk and public IPv4 included, Spot averaged over 7 days in the cheapest zone, AWS rates updated 2026-12-30</dd>
+            <dt>Trials and free use</dt><dd>15-day free trial on Starter, Growth and Scale (payment details required); free non-commercial licence with a public link back; idle stack about $6.66/mo</dd>
+            <dt>3-year total</dt><dd>$142.68/mo × 36 = $5,136.48 (licence $1,050 over 3 years + AWS $4,086.48)</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The cheapest total by a wide margin ($5,136.48 over 3 years) because there is no per-minute markup: you pay AWS list and a $350-a-year licence. In return you own the AWS account, cache storage and data transfer, and a retry-heavy workflow can push you into a higher launch tier.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">runs-on.com — pricing</span>
+                <a class="cta" href="https://runs-on.com/pricing" data-tool="runson" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — RunsOn">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">runs-on.com — docs</span>
+                <a class="cta" href="https://runs-on.com/docs/" data-tool="runson" data-placement="card" rel="noopener" target="_blank" aria-label="Check runs-on.com — docs">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What prices do the runner pages leave out? — Not Published</h2>
+      <p class="section-lead">Not every rate is on the pricing pages. We list what was missing rather than estimating it.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>BuildJet — all pricing</strong> — BuildJet for GitHub Actions has been shut down; buildjet.com/pricing returns 404 and the home page shows a shutdown notice.</li>
+              <li><strong>RunsOn — on-demand EC2 figure</strong> — The calculator defaults to Spot and averages it over 7 days; the page did not show the on-demand EC2 total in the text we read.</li>
+              <li><strong>RunsOn — cache storage and data transfer</strong> — These are billed by AWS directly and are not on the RunsOn pricing page.</li>
+              <li><strong>Depot — Business pricing</strong> — Custom allowances and volume discounts are quoted; no list price is published.</li>
+              <li><strong>Depot — SSO on Startup</strong> — Listed as optional at $500/month; no further volume terms are published.</li>
+              <li><strong>Namespace — Enterprise pricing</strong> — Custom pricing with volume discounts; no figure is published.</li>
+              <li><strong>Namespace — high-memory shapes</strong> — Available only on Enterprise; no rates are listed.</li>
+          </ul>
+          <p>Missing prices are marked “Not disclosed” rather than guessed. Check the vendor’s calculator before committing to a tier.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> How did we calculate the 3-year runner bill? — Verified Scope</h2>
+      <p class="section-lead">We used only published rates from 2027-01-01 23:50 KST in one shared workload. We did not run builds or measure cache speed-ups.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">We used only published rates from 2027-01-01 23:50 KST in one shared workload. We did not run builds or measure cache speed-ups.</p>
+        <ul class="tldr-points">
+          <li><strong>Assumptions:</strong> 10,000 jobs a month of 5 minutes each on a 4-vCPU Linux x64 runner (50,000 job-minutes), 50 GB of cache stored all month, 1 user, before tax, 36 months; AWS us-east-1.</li>
+          <li><strong>Depot:</strong> 4 vCPU is $0.012/min with a 2x multiplier → 100,000 billed minutes. Developer: 98,000 × $0.006 = $588 + $20 + $5 storage = $613/mo → $22,068.00. Startup: 80,000 × $0.006 = $480 + $200 = $680/mo → $24,480.00.</li>
+          <li><strong>Namespace:</strong> 4 vCPU / 8 GB has multiplier 4 → 200,000 unit minutes. Developer: 50,000 shape-min × $0.006 = $300 + $7.20 storage = $307.20/mo → $11,059.20. Team: $100 + 25,000 shape-min overage × $0.006 = $150 → $250/mo → $9,000.00. Business: $250 covers 250,000 unit minutes → $9,000.00.</li>
+          <li><strong>RunsOn:</strong> Starter licence $350/yr ($29.17/mo) + AWS runners $106.49 + AWS control plane $7.02 = $142.68/mo → $5,136.48 over 3 years (RunsOn’s own calculator for the same 10,000 × 5 min workload on a Spot m8a.xlarge).</li>
+          <li><strong>What the totals exclude:</strong> tax, cache storage and data transfer on RunsOn (billed by AWS), and the fact that Spot capacity can be interrupted or priced differently on the day.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before choosing a faster GitHub Actions runner? — Checklist</h2>
+      <p class="section-lead">Eight checks from size multipliers to what counts as a launch, in order.</p>
+      <ol class="steps">
+          <li>Write down elapsed job-minutes by runner size: Depot bills elapsed minutes × multiplier (2x at 4 vCPU) and Namespace bills unit minutes (4 per minute at 4 vCPU / 8 GB).</li>
+          <li>Compare the 4-vCPU per-minute rate: Depot $0.012, Namespace $0.004 prepaid ($0.006 overage), RunsOn AWS Spot at cost, GitHub-hosted $0.012.</li>
+          <li>Divide your plan’s included allowance by the multiplier: Depot Developer 2,000 billed minutes = 1,000 minutes of 4 vCPU; Namespace Team 100,000 unit minutes = 25,000 minutes of 4 vCPU / 8 GB.</li>
+          <li>Check the overage price, not just the headline: Namespace’s overage is 50% higher than prepaid; Depot’s overage is $0.006 per billed minute even on 4 vCPU runners.</li>
+          <li>Add cache storage: Depot $0.20/GB-month beyond 25 GB (Developer) or 250 GB (Startup); Namespace $0.0048/GB-day with 3,000 GB-day free on Team; on RunsOn it is on your AWS bill.</li>
+          <li>Check concurrency and session limits: Namespace Developer 32 vCPU and 3-hour instances, Team 64 vCPU and 5 hours, Business 160 vCPU and 24 hours; Depot has unlimited concurrency on every plan.</li>
+          <li>Check the monthly minimum: Depot $20/$200, Namespace $0/$100/$250, RunsOn $350/yr (≈$29.17/mo) plus about $6.66–7.02/mo of AWS control plane even with zero jobs.</li>
+          <li>Count what a “launch” is on RunsOn: parallel jobs, retries and failed attempts all count, and the tier thresholds are 50,000, 200,000 and 500,000 launches a month.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Depot, Namespace and RunsOn pricing — frequently asked questions</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest for 10,000 five-minute jobs a month on 4 vCPU?</span></h3>
+          <p>RunsOn Starter at $142.68 a month ($5,136.48 over 3 years) using its own calculator: $350-a-year licence, $106.49 of AWS Spot runners and $7.02 of AWS control plane. Namespace Team is $250 a month ($9,000.00) after overage on 200,000 unit minutes. Depot is $680 a month on Startup ($24,480.00) and $613 a month on Developer ($22,068.00).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Why is Depot so much more expensive at 4 vCPU?</span></h3>
+          <p>Depot’s 4-vCPU runner costs $0.012 a minute — the same as GitHub-hosted 4-core — and counts as a 2x minutes multiplier against included minutes. 50,000 elapsed minutes therefore become 100,000 billed minutes at $0.006 each, leaving $588–$480 of overage on top of the plan fee. Depot’s advantage is faster caches and no per-job rounding, not a lower list price.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is a Namespace unit minute?</span></h3>
+          <p>One compute unit is 1 vCPU and 2 GB RAM for one minute times a platform multiplier: Linux 1, Windows 2, macOS 10, Apple-silicon Linux 7. A 4 vCPU / 8 GB Linux runner consumes 4 unit minutes per minute. Team $100 includes 100,000 unit minutes (25,000 minutes on that shape) and Business $250 includes 250,000.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is the difference between prepaid and overage in Namespace pricing?</span></h3>
+          <p>Each shape has two rates. Prepaid is the rate while your plan’s included unit minutes remain (4 vCPU / 8 GB: $0.004/min) and overage is the rate beyond them ($0.006/min, 50% higher). The Developer plan is pay-as-you-go and is billed at overage rates.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How does RunsOn’s licence work?</span></h3>
+          <p>RunsOn sells one annual licence per company priced by monthly runner launches: Starter $350 a year for under 50,000 launches, Growth $1,050 for 50,000–199,999, Scale $2,100 for 200,000–499,999 and Enterprise $4,200 for 500,000 or more. There are no per-seat or per-minute fees; you pay AWS directly for the infrastructure, and Starter, Growth and Scale come with a 15-day trial.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What counts as a runner launch on RunsOn?</span></h3>
+          <p>An attempt to start a runner for a GitHub Actions job or to provide capacity. A workflow with four parallel jobs usually needs four launches, each retry counts again, and failed or cancelled jobs count if RunsOn tried to start a runner. Jobs on other runners do not count.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What happened to BuildJet?</span></h3>
+          <p>BuildJet for GitHub Actions has been shut down. The buildjet.com home page carries a notice saying “BuildJet for GitHub Actions has been shut down” and buildjet.com/pricing returns a 404. That is why this comparison uses Namespace as the third service.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does RunsOn include cache storage?</span></h3>
+          <p>No. RunsOn’s calculator says cache storage, data transfer and taxes are extra and are billed by AWS. Its $106.49 runner figure includes the EC2 instance, a 30 GB gp3 disk and public IPv4 for 10,000 five-minute jobs with 30 seconds per job for startup and shutdown.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is there a free option?</span></h3>
+          <p>Namespace Developer is $0 a month pay-as-you-go and every plan has a 30-day trial. Depot offers a 7-day trial on Developer and Startup. RunsOn has a 15-day trial on paid plans and a free non-commercial licence for nonprofits, open-source projects, educators and personal projects with a public link back (AWS costs still apply).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official pricing and documentation pages read on 2027-01-01 23:50 KST. No affiliate links.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Depot — Pricing</span></h3>
+          <p>https://depot.dev/pricing — Developer $20/mo (2,000 GHA minutes, 25 GB) and Startup $200/mo (20,000 minutes, 250 GB), Business custom; GitHub Actions $0.006/min base 2-vCPU Linux runner; container builds $0.04/min; storage $0.20/GB-month; sandboxes $0.00005/sec/vCPU; test results $0.000001; Fast CDN $0.10/GB; FAQ on multipliers, granularity and storage.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Depot — GitHub Actions runner types</span></h3>
+          <p>https://depot.dev/docs/github-actions/runner-types — Linux 2 vCPU $0.006 (1x) up to 64 vCPU $0.192 (32x), Windows $0.008–$0.256, macOS $0.08; billing: billed minutes = elapsed minutes × multiplier, included minutes deducted from billed minutes.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Namespace — Pricing</span></h3>
+          <p>https://namespace.so/pricing and https://namespace.so/pricing.md — Developer $0, Team $100/mo (100,000 unit minutes), Business $250/mo (250,000), Enterprise custom; unit-minute definition and multipliers; Linux, Windows, macOS and Apple-silicon per-minute prepaid and overage rates; storage rates; 30-day trial.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>RunsOn — Pricing</span></h3>
+          <p>https://runs-on.com/pricing — Starter $350/yr, Growth $1,050/yr, Scale $2,100/yr, Enterprise $4,200/yr by monthly launches; no per-seat or per-minute fees; AWS at cost; calculator example ($29.17 + $106.49 + $7.02 = $142.68 vs GitHub-hosted $600); idle stack ≈$6.66/mo; 15-day trial; free non-commercial licence; FAQ on what counts as a launch.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>RunsOn — Docs</span></h3>
+          <p>https://runs-on.com/docs/ — Flex and Fleet installation and usage documentation referenced by the pricing page.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>GitHub — Actions minute multipliers</span></h3>
+          <p>https://docs.github.com/en/billing/reference/actions-minute-multipliers — GitHub-hosted Linux 2-core $0.006/min, 4-core $0.012, 8-core $0.022, 16-core $0.042, 32-core $0.082, 64-core $0.162, 96-core $0.252; Windows 2-core $0.010; macOS 3/4-core $0.062, 12-core $0.077.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>BuildJet — shutdown notice</span></h3>
+          <p>https://buildjet.com and https://buildjet.com/for-github-actions — “Notice: BuildJet for GitHub Actions has been shut down”; https://buildjet.com/pricing returns 404.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices and terms were checked on 2027-01-01 at 23:50 KST (14:50 UTC) in USD before tax and may change. This page is independent research and is not affiliated with Depot, Namespace, RunsOn or GitHub; there are no affiliate or sponsored links. The 3-year totals are our own arithmetic for the stated scenario; the RunsOn AWS figures are RunsOn’s own calculator output for the same workload on Spot, and exclude cache storage, data transfer and tax. We did not run builds or measure cache speed-ups. BuildJet has shut down; its pricing page is a 404.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

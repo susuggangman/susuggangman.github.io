@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firebolt vs StarTree vs Materialize 2027: Real-Time Analytics Compute Hours, Storage and the Idle Cluster Trap</title>
+  <meta name="description" content="Firebolt vs StarTree vs Materialize pricing checked 2027-01-02: Firebolt bills per-second compute in Firebolt Units ($0.23 per FBU per hour Standard US, $0.35 Enterprise) with storage at $27.07 per TiB a month, and a compute-optimized S engine costs $0.92 an hour; StarTree Cloud charges $0.21 per production vCPU per hour on its public SaaS and $0.11 per vCPU on BYOC plus your cloud bill; Materialize charges $1.50 per compute credit, with its smallest M.1-pico cluster at 0.09 credits an hour (about $99 a month running 24/7) and its M.1-small at 6 credits an hour ($6,570 a month).">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/firebolt-vs-startree-vs-materialize-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/firebolt-vs-startree-vs-materialize-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/firebolt-vs-startree-vs-materialize-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/firebolt-vs-startree-vs-materialize-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/firebolt-vs-startree-vs-materialize-pricing.html">
+  <meta property="og:title" content="Firebolt vs StarTree vs Materialize 2027: Real-Time Analytics Compute Hours, Storage and the Idle Cluster Trap">
+  <meta property="og:description" content="Three real-time analytics platforms and three meters: Firebolt bills per-second engine hours, StarTree per production vCPU hour, and Materialize per compute credit tied to cluster size.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/firebolt-vs-startree-vs-materialize-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Firebolt vs StarTree vs Materialize pricing comparison for 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Firebolt vs StarTree vs Materialize 2027: Real-Time Analytics Compute Hours, Storage and the Idle Cluster Trap">
+  <meta name="twitter:description" content="Three real-time analytics platforms and three meters: Firebolt bills per-second engine hours, StarTree per production vCPU hour, and Materialize per compute credit tied to cluster size.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/firebolt-vs-startree-vs-materialize-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Firebolt vs StarTree vs Materialize 2027: Real-Time Analytics Compute Hours, Storage and the Idle Cluster Trap",
+  "url": "https://a2alabs.dev/en/firebolt-vs-startree-vs-materialize-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Firebolt vs StarTree vs Materialize pricing checked 2027-01-02: Firebolt bills per-second compute in Firebolt Units ($0.23 per FBU per hour Standard US, $0.35 Enterprise) with storage at $27.07 per TiB a month, and a compute-optimized S engine costs $0.92 an hour; StarTree Cloud charges $0.21 per production vCPU per hour on its public SaaS and $0.11 per vCPU on BYOC plus your cloud bill; Materialize charges $1.50 per compute credit, with its smallest M.1-pico cluster at 0.09 credits an hour (about $99 a month running 24/7) and its M.1-small at 6 credits an hour ($6,570 a month).",
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Firebolt Firebolt Core (self-managed) — $0 free self-managed engine; you pay your own infrastructure",
+      "description": "Firebolt’s core engine for self-hosted deployments with unlimited self-hosting; the managed service is not included.",
+      "url": "https://docs.firebolt.io/managed-service/billing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Firebolt Standard — compute-optimized S — $0.92/hr 4 FBU × $0.23 (US) · 8 vCPU, 16 GB, 475 GB SSD · 24/7 $671.60/mo + storage",
+      "description": "8 vCPU, 16 GB RAM, 475 GB SSD cache, roughly half the price of storage-optimized nodes; per-second billing, auto-stop and auto-resume, RBAC, SSO, MFA and audit logs; $200 free credits.",
+      "url": "https://www.firebolt.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Firebolt Standard — storage-optimized S — $1.84/hr 8 FBU × $0.23 (US) · 8 vCPU, 16 GB, 1,875 GB SSD · 24/7 $1,343.20/mo + storage",
+      "description": "Same 8 vCPU with a 1,875 GB SSD cache for production workloads with larger hot data; per-second billing and auto-stop.",
+      "url": "https://www.firebolt.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Firebolt Enterprise — compute-optimized S — $1.40/hr 4 FBU × $0.35 (US) · 24/7 $1,022/mo + storage",
+      "description": "Standard features plus AWS PrivateLink, multi-cluster scaling, auto-scaling for concurrency, HIPAA compliance support and premium 24x7 support; same 8 vCPU, 16 GB node.",
+      "url": "https://docs.firebolt.io/managed-service/billing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "StarTree Public SaaS — $0.21/vCPU-hr per production vCPU · 8 vCPU 24/7 $1,226.40/mo · all-inclusive",
+      "description": "Fully managed Apache Pinot: platform, managed service and dedicated infrastructure, automatic scaling, backups and security, standard 3 availability zones, all regions, AWS/GCP/Azure marketplace, 24x7 support; no ingest or storage fees.",
+      "url": "https://startree.ai/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "StarTree Private BYOC — $0.11/vCPU-hr per production vCPU · platform and managed service only · 8 vCPU 24/7 $642.40/mo",
+      "description": "StarTree manages the platform inside your AWS, GCP or Azure account, data stays in your environment, 24x7 support, discounted non-production vCPUs.",
+      "url": "https://startree.ai/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "StarTree BYOK (own Kubernetes) — Quote custom terms · air-gapped supported · premium or standard support",
+      "description": "Full StarTree stack deployed inside your own Kubernetes cluster including air-gapped environments, no delegated data-plane access required.",
+      "url": "https://startree.ai/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Materialize Cloud On-Demand — M.1-pico — $98.55/mo $1.50/credit · 0.09 credits/hr · 13.3 GiB · storage $0.030/GB-month",
+      "description": "Fully managed AWS us-east-1 (also us-west-2, eu-west-1), most small cluster sizes, monthly billing, cancel anytime, automated no-downtime upgrades, SOC 2, encryption, backups, unlimited storage and streaming sources.",
+      "url": "https://materialize.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Materialize Cloud On-Demand — M.1-small — $6,570/mo $1.50/credit · 6 credits/hr · 212 GiB · 8h/day $2,160/mo",
+      "description": "212 GiB RAM cluster for production workloads, all On-Demand features, monthly billing, cancel anytime.",
+      "url": "https://materialize.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Materialize Community License (self-managed) — $0 free forever up to 24 GiB memory and 48 GiB disk",
+      "description": "Self-managed production-ready deployment up to 24 GiB memory and 48 GiB disk, support via chatbot and community Slack, self-service setup.",
+      "url": "https://materialize.com/pricing/",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/firebolt-vs-startree-vs-materialize-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Firebolt cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Firebolt fully managed costs compute plus storage. Compute-optimized S is $0.92 an hour in US Standard ($0.23 per FBU-hour, 4 FBU) and $1.40 in US Enterprise; storage is $27.07 per TiB a month in US East. Running one compute-optimized S engine 24/7 with 1 TiB is $698.67 a month; eight hours a day is $247.87."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Firebolt bill idle engines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Firebolt bills compute per second while an engine is running, and an engine counts as running while it is available for querying. Auto-stop and auto-resume reduce the bill only if the engine is actually stopped; storage continues to be billed while stopped and for 7 days after data is deleted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What storage rates does Firebolt charge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Storage is pass-through Amazon S3 cost on compressed data including indexes: $27.07 per TiB a month in US East, US West and Ireland, $28.84 in Frankfurt, and $29.43 in Singapore and Mumbai. Deleted data is retained for 7 days and billed until permanent deletion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does StarTree Cloud cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "StarTree Public SaaS is $0.21 per production vCPU per hour, all-inclusive with no ingest or storage fees; 8 production vCPUs running 24/7 is $1,226.40 a month. Private BYOC is $0.11 per production vCPU per hour for the platform only, with cloud infrastructure billed by your provider."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between StarTree Public SaaS and BYOC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Public SaaS includes platform, managed service and dedicated infrastructure in StarTree’s cloud; BYOC runs the platform inside your AWS, GCP or Azure account for $0.11 per production vCPU-hour, keeps data in your environment and leaves compute and storage on your cloud bill."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Materialize cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Materialize Cloud On-Demand is $1.50 per compute credit. Clusters range from M.1-pico at 0.09 credits an hour (about $99 a month running 24/7) and M.1-small at 6 credits an hour ($6,570 a month) to M.1-8xlarge at 96 credits an hour. Storage is $0.00004110 per GB-hour and networking $0.12 per GB on top."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Materialize’s Community License include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Community License is a free self-managed deployment limited to 24 GiB memory and 48 GiB disk, with support through the AI chatbot and community Slack. The Enterprise License for unlimited scale is annual and its price is not printed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the M.1-pico quickstart cluster?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every new Materialize region starts with an M.1-pico cluster named quickstart. It runs from the moment the region is enabled and bills after the free trial until you drop it, even if you are not querying it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Firebolt Enterprise differ from Standard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enterprise costs $0.35 per FBU-hour in the US versus $0.23 for Standard and adds AWS PrivateLink, multi-cluster scaling, auto-scaling for concurrency, HIPAA compliance support and premium 24x7 support. Dedicated adds single-tenant infrastructure and is quote-only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there free options from these vendors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Firebolt Core is a free self-managed engine, Firebolt offers $200 in free credits on the managed service, Materialize’s Community License is free up to 24 GiB memory and 48 GiB disk with a free Cloud trial, and StarTree Cloud offers a trial on its marketplace listings but no price-free tier is printed."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Firebolt vs StarTree vs Materialize Pricing Compared",
+      "item": "https://a2alabs.dev/en/firebolt-vs-startree-vs-materialize-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Firebolt vs StarTree vs Materialize 2027: Real-Time Analytics Compute Hours, Storage and the Idle Cluster Trap",
+  "description": "Firebolt vs StarTree vs Materialize pricing checked 2027-01-02: Firebolt bills per-second compute in Firebolt Units ($0.23 per FBU per hour Standard US, $0.35 Enterprise) with storage at $27.07 per TiB a month, and a compute-optimized S engine costs $0.92 an hour; StarTree Cloud charges $0.21 per production vCPU per hour on its public SaaS and $0.11 per vCPU on BYOC plus your cloud bill; Materialize charges $1.50 per compute credit, with its smallest M.1-pico cluster at 0.09 credits an hour (about $99 a month running 24/7) and its M.1-small at 6 credits an hour ($6,570 a month).",
+  "url": "https://a2alabs.dev/en/firebolt-vs-startree-vs-materialize-pricing.html",
+  "image": "https://a2alabs.dev/en/og/firebolt-vs-startree-vs-materialize-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-02 02:30 KST · USD</li>
+      <li>Real-time analytics and OLAP databases · compute hours, storage, networking, idle cost</li>
+      <li>Firebolt · StarTree Cloud · Materialize</li>
+    </ul>
+    <h1>
+      Firebolt vs StarTree vs Materialize 2027: Real-Time Analytics Compute Hours, Storage and the Idle Cluster Trap
+      <span class="h1-sub">Firebolt charges $0.92 an hour for a compute-optimized S engine and keeps billing storage after an engine stops, StarTree charges $0.21 per production vCPU per hour on SaaS but only $0.11 on BYOC where the cloud bill is yours, and Materialize charges $1.50 per compute credit while cluster sizes run from 0.09 credits an hour to 96. An engine left on 24/7 costs many times the same engine run eight hours a day.</span>
+    </h1>
+    <div class="lede">
+      <p>Firebolt, StarTree and Materialize all serve real-time analytical queries, but they count different units. Firebolt bills compute per second in Firebolt Units while its engines are running, plus pass-through S3 storage per TiB. StarTree Cloud bills per production vCPU-hour and includes infrastructure and storage on its public SaaS, while its BYOC price covers only the platform. Materialize bills compute credits per hour for each cluster, with cluster sizes ranging from 0.09 credits an hour to 96, plus storage per GB-hour and data transfer per GB.</p>
+      <p>This guide reads the official pricing pages and billing documentation of the three vendors on 2027-01-02, prices an 8-vCPU-class workload running 24/7 and eight hours a day with 1 TiB stored on each, and lists the idle, retention, storage and deployment terms the headline rates do not show.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-02T02:30+09:00">2027-01-02 02:30 KST</time> (17:30 UTC)</li>
+      <li><strong>Basis</strong>Official pricing pages, billing documentation and deployment model tables</li>
+      <li><strong>Currency</strong>USD, before tax</li>
+      <li><strong>Plans</strong>Firebolt Core (free self-managed) + Standard–Enterprise–Dedicated managed · StarTree Public SaaS–Private BYOC–BYOK · Materialize Cloud On-Demand–Cloud Capacity + Community and Enterprise self-managed</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-02 02:30 KST · USD · Real-time analytics pricing · official pages · Prices may change</p>
+        <p>Every figure comes from the vendors’ own pricing pages and billing docs read on 2027-01-02 02:30 KST. Firebolt prices compute in Firebolt Units by edition and US/non-US region and prints node hourly rates; its pricing page itself returned a timeout repeatedly during our check, so the tables are taken from Firebolt’s official docs.firebolt.io billing page and its search-indexed pricing page. StarTree prints list rates per production vCPU-hour and says discounted non-production rates are available without printing them. Materialize prints the credit rate, storage, networking and every cluster size but not its Enterprise price or the duration of its free trial. Where a number is not printed it is marked as not disclosed and no estimate is substituted. Prices are USD before tax.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> What do Firebolt, StarTree and Materialize cost for 8 vCPU-class real-time analytics running 24/7 with 1 TiB stored?</h2>
+      <p class="section-lead">Firebolt Standard is $0.92 an hour for a compute-optimized S engine plus $27.07 a month for 1 TiB; StarTree Public SaaS is $0.21 per production vCPU-hour, or $1,226.40 a month for 8 vCPUs; Materialize ranges from about $99 a month for its smallest cluster to $6,570 a month for its 212 GiB M.1-small cluster.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · Firebolt vs StarTree vs Materialize · CHECKED 2027-01-02 02:30 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer: Firebolt, StarTree and Materialize at a glance (USD, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">An 8-vCPU-class analytics workload running 24/7 with 1 TiB stored</th>
+                <td><strong>Firebolt Standard</strong></td>
+                <td><span class="price-main">$698.67/mo</span><br><span class="price-sub">Firebolt $671.60 compute + $27.07 storage · StarTree Public SaaS $1,226.40 · Materialize M.1-small $6,570</span></td>
+                <td>Firebolt Standard compute-optimized S node (8 vCPU, 16 GB RAM, 475 GB SSD, 4 FBU) at $0.92 an hour × 730 = $671.60 a month, plus 1 TiB stored at $27.07 = $698.67 a month ($25,152.12 over 3 years). StarTree Public SaaS at $0.21 per production vCPU-hour × 8 × 730 = $1,226.40 a month ($44,150.40 over 3 years), with no separate ingest or storage fee. Materialize M.1-small (6 credits an hour, 212 GiB) × 730 × $1.50 = $6,570 a month before storage and networking.</td>
+                <td class="qa-trap">Firebolt bills every second the engine is running, even with no queries, and storage keeps billing for 7 days after data is deleted. StarTree’s BYOC price of $0.11 per vCPU-hour is platform only: the cloud infrastructure is billed by AWS, GCP or Azure on top. Materialize’s smallest cluster is about $99 a month, but the next step up (nano) is 8.3 times larger and the largest cluster is 1,067 times larger than pico.</td>
+              </tr>
+              <tr>
+                <th scope="row">A nightly batch and office-hours analytics workload running 8 hours a day</th>
+                <td><strong>Firebolt Standard</strong></td>
+                <td><span class="price-main">$247.87/mo</span><br><span class="price-sub">Firebolt $0.92 × 240h + $27.07 storage · Materialize M.1-small 8h/day $2,160/mo · StarTree billed every hour the vCPU runs</span></td>
+                <td>Firebolt compute-optimized S running 240 hours a month = $220.80 plus $27.07 storage = $247.87 a month ($8,923.32 over 3 years), with auto-stop and per-second billing. Materialize M.1-small for 240 hours = 6 × 240 × $1.50 = $2,160 a month plus storage and networking. StarTree bills per production vCPU-hour, so an engine that only runs 8 hours a day is charged only for those hours if you stop it.</td>
+                <td class="qa-trap">Auto-stop only saves money if the engine is actually stopped; Firebolt bills for the time the engine is available for querying, and Materialize bills the cluster while it is running. StarTree’s non-production vCPU discount rate is not printed.</td>
+              </tr>
+              <tr>
+                <th scope="row">A team that wants a fully managed service with no storage or ingest line item</th>
+                <td><strong>StarTree Public SaaS</strong></td>
+                <td><span class="price-main">$0.21/vCPU-hr</span><br><span class="price-sub">8 vCPU 24/7 $1,226.40/mo · all-inclusive platform, infrastructure and storage</span></td>
+                <td>StarTree’s Public SaaS gives fully managed Apache Pinot on a dedicated infrastructure with automatic scaling, backups, security, standard 3 availability-zone deployment in all regions and 24x7 support for $0.21 per production vCPU per hour, with no hidden ingest or storage fees and availability on AWS, GCP and Azure marketplaces.</td>
+                <td class="qa-trap">The rate covers production vCPUs; StarTree says non-production vCPUs get a discount but does not print it, and annual or volume discounts are quote-only. What counts as production is not defined on the page.</td>
+              </tr>
+              <tr>
+                <th scope="row">A team running inside its own cloud account with strict data residency</th>
+                <td><strong>StarTree Private BYOC</strong></td>
+                <td><span class="price-main">$0.11/vCPU-hr</span><br><span class="price-sub">platform and managed service only · cloud infrastructure billed separately</span></td>
+                <td>StarTree’s Private BYOC runs the managed platform inside your AWS, GCP or Azure account for $0.11 per production vCPU per hour, keeping data in your environment with 24x7 support and including only the platform and managed service.</td>
+                <td class="qa-trap">The $0.11 rate is less than half of SaaS only because the infrastructure is not included: the cloud provider bills compute and storage on top, so the total cannot be known from the StarTree pricing page. BYOK is custom-priced.</td>
+              </tr>
+              <tr>
+                <th scope="row">A developer who wants to run the database locally for free</th>
+                <td><strong>Firebolt Core or Materialize Community License</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">Firebolt Core self-managed free · Materialize Community up to 24 GiB memory and 48 GiB disk</span></td>
+                <td>Firebolt Core is the free self-managed engine, with pricing depending on your own infrastructure. Materialize’s Community License is free forever for self-managed deployments up to 24 GiB memory and 48 GiB disk, with chatbot and Slack community support.</td>
+                <td class="qa-trap">Materialize Community is capped at 24 GiB memory and 48 GiB disk and has no priority support, and its Enterprise license is annual with no printed price; Firebolt Core cannot be used to build a hosted SaaS competing with Firebolt’s managed service.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Monthly bills are our own multiplication of each vendor’s printed rates for the stated scenario and are not quotes. 730 hours a month is used for 24/7 and 240 hours for 8 hours a day. Firebolt 1 TiB is compressed data including indexes at the US East storage rate of $27.07; StarTree Public SaaS assumes 8 production vCPUs and includes infrastructure and storage; Materialize M.1-small is 212 GiB RAM at 6 compute credits an hour and 24 hours of running, before storage and networking. Three-year totals are 36 times the monthly bill and exclude tax. Dedicated editions, BYOK, committed-use discounts and Enterprise licenses are quote-only.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">For 8 vCPU-class analytics running 24/7 with 1 TiB stored, Firebolt Standard is $698.67 a month (compute-optimized S at $0.92 an hour plus $27.07 storage), StarTree Public SaaS is $1,226.40 a month all-inclusive at $0.21 per production vCPU-hour, and Materialize ranges from about $99 a month for its smallest M.1-pico cluster to $6,570 a month for M.1-small. Cut the hours to eight a day and Firebolt drops to $247.87, because it bills per second while the engine runs. Idle engines are the biggest trap: Firebolt bills whenever an engine is available, storage keeps billing after deletion for 7 days, and Materialize cluster sizes jump from 0.09 to 96 credits an hour.</p>
+        <ul class="tldr-points">
+          <li>Firebolt fully managed pricing = compute + storage. Storage is pass-through S3 on compressed data: US East, US West and Ireland $27.07 per TiB a month; Frankfurt $28.84; Singapore and Mumbai $29.43; deleted data is retained and billed for 7 days.</li>
+          <li>Firebolt compute is billed per second while engines run: Standard US $0.23 per FBU-hour, Enterprise US $0.35, Standard non-US $0.28, Enterprise non-US $0.42. Compute-optimized S is 4 FBU at $0.92 an hour (US Standard); storage-optimized S is 8 FBU at $1.84; S node has 8 vCPU, 16 GB RAM and 475 GB SSD; $200 free credits.</li>
+          <li>Firebolt Core is free self-managed; Standard, Enterprise and Dedicated are managed; pay-as-you-go or committed-use discounts (committed rate not printed); Dedicated is quote-only; Enterprise adds PrivateLink, multi-cluster autoscaling and HIPAA.</li>
+          <li>StarTree Cloud Public SaaS $0.21 per production vCPU-hour (all-inclusive platform, infrastructure and storage, no ingest or storage fee, 3 availability zones in all regions, 24x7 support); Private BYOC $0.11 per production vCPU-hour (platform only, cloud infrastructure billed by your provider); BYOK custom.</li>
+          <li>Materialize Cloud On-Demand: $1.50 per compute credit, storage $0.00004110 per GB-hour (about $0.030 per GB-month), networking $0.12 per GB; Cloud Capacity annual: storage $0.00003151 per GB-hour and networking $0.09 per GB with volume discounts on prepaid spend.</li>
+          <li>Materialize cluster sizes: M.1-pico 0.09 credits/h (13.3 GiB, about $99/mo 24/7), nano 0.75, micro 1.5, xsmall 3, small 6 (212 GiB), up to M.1-8xlarge 96 (3,290 GiB); every new region starts with a M.1-pico quickstart cluster that bills after the trial until dropped; Community License free up to 24 GiB memory and 48 GiB disk.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Per-second compute · storage per TiB · idle engine bills</span>
+          <h3>Firebolt</h3>
+          <p class="pick-price">Standard compute-optimized S $0.92/hr · storage $27.07/TiB/mo · Enterprise $1.40/hr (US) · Core free</p>
+          <p>Firebolt is the most predictable managed option when engines actually stop: per-second billing, storage at S3 cost, and a $200 credit. Its compute-optimized S node (8 vCPU, 16 GB, 475 GB SSD) costs $0.92 an hour in US Standard or $1.40 in US Enterprise, and storage continues for 7 days after deletion. Running 24/7 with 1 TiB costs $698.67 a month.</p>
+          <a class="pick-link" href="#card-firebolt">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Per production vCPU-hour · SaaS all-inclusive · BYOC platform only</span>
+          <h3>StarTree Cloud</h3>
+          <p class="pick-price">Public SaaS $0.21/vCPU-hr · Private BYOC $0.11/vCPU-hr · BYOK custom</p>
+          <p>StarTree sells managed Apache Pinot by the production vCPU-hour. Public SaaS includes platform, infrastructure, storage and 3 availability zones for $0.21 an hour, so there is no separate storage bill. BYOC halves the rate to $0.11 but only covers the platform: your AWS, GCP or Azure bill comes on top. Non-production discounts, volume discounts and BYOK are not printed.</p>
+          <a class="pick-link" href="#card-startree">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">$1.50 per compute credit · cluster sizes 0.09 to 96 credits/hr · storage and networking on top</span>
+          <h3>Materialize</h3>
+          <p class="pick-price">On-Demand $1.50/credit · M.1-pico 0.09 credits/hr (~$99/mo) · M.1-small 6 credits/hr ($6,570/mo 24/7) · Community free</p>
+          <p>Materialize prices each cluster in compute credits per hour, so the bill follows the cluster size you choose, not the data volume. The smallest cluster is about $99 a month; the M.1-small cluster is 66 times that at $6,570 a month, before $0.030 per GB-month of storage and $0.12 per GB of networking. Annual Cloud Capacity adds volume discounts, and the Community license is free up to 24 GiB memory.</p>
+          <a class="pick-link" href="#card-materialize">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Where does the bill jump: idle engine hours, storage retention, BYOC infrastructure or cluster size?</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">What the price tags skip</p>
+            <p>Firebolt’s trap is time, not data. Compute is billed per second only while an engine is running, which sounds forgiving, but the engine counts as running whenever it is available for querying, so an engine left on with no queries still bills. The pricing page’s own example shows a compute-optimized S engine at $0.92 an hour: left on 24/7 that is $672 a month in compute alone, and $698.67 with 1 TiB of storage. Storage is pass-through Amazon S3 cost on the compressed size (including indexes and raw data): $27.07 per TiB a month in US East, US West and Ireland, $28.84 in Frankfurt and $29.43 in Singapore and Mumbai. Deleted data is retained for 7 days for recovery, that window is fixed and not configurable, and storage costs keep accruing until permanent deletion. Enterprise rates are about 52% higher per FBU ($0.35 vs $0.23 in the US), and non-US regions add about 20% to compute. The storage-optimized S node at $1.84 an hour is exactly double the compute-optimized S node, so choosing the compute-optimized family for smaller active datasets halves the compute bill. Committed-use discounts, multi-cluster Enterprise features and the Dedicated single-tenant edition are quote-only.</p>
+            <p>StarTree’s trap is that the two deployment models are not comparable at face value. The Public SaaS rate of $0.21 per production vCPU-hour is all-inclusive: StarTree runs the platform, dedicated infrastructure, storage, autoscaling, backups and security in its own cloud with a standard 3-availability-zone deployment and says there are no ingest or storage fees. The Private BYOC rate of $0.11 per production vCPU-hour looks less than half, but it covers only the platform and managed service deployed inside your AWS, GCP or Azure account; the cloud provider bills compute, storage and networking on top, so the true total cannot be computed from StarTree’s pricing page. Both rates are list prices, discounts exist for non-production vCPUs but the rate is not printed, annual and volume discounts are quote-only, and the page does not define what makes a vCPU “production”. BYOK (bring your own Kubernetes, including air-gapped deployments) is custom-priced with premium or standard support.</p>
+            <p>Materialize’s trap is the cluster-size ladder and the quickstart cluster that is always running. Compute is billed in credits per hour: $1.50 per compute credit on both On-Demand and Capacity, with cluster sizes running from M.1-pico at 0.09 credits an hour (13.3 GiB, about $99 a month) through 0.75, 1.5, 3, 6, 9, 12, 18, 24, 36 and 48 to M.1-8xlarge at 96 credits an hour (3,290 GiB) — 1,067 times the smallest cluster. Our 24/7 M.1-small example alone is $6,570 a month, and eight hours a day is still $2,160. Every new region starts with an M.1-pico cluster named quickstart that runs from the moment the region is enabled and bills after the free trial until you drop it. On top of compute, On-Demand storage is $0.00004110 per GB-hour (about $0.030 per GB-month, so 1 TiB is about $30 a month) and networking is $0.12 per GB; Cloud Capacity lowers these to $0.00003151 per GB-hour and $0.09 per GB but is an annual prepaid plan with invoice billing and quote-only volume discounts. The Community License is free only up to 24 GiB memory and 48 GiB disk; the Enterprise license and the length of the free Cloud trial are not printed.</p>
+          <p class="quote">“Compute costs are measured in Firebolt Units (FBUs) … Costs are only billed for the time Firebolt engines are running … Firebolt retains data in Amazon S3 for 7 days after deletion … Storage costs continue to accrue.” — Firebolt billing documentation. “Public SaaS … $0.21/hr per production vCPU … Private BYOC … $0.11/hr per production vCPU … Platform and managed service only … Infrastructure billed by your provider.” — StarTree Cloud pricing page. “$1.50 / Compute Credit … Storage (per GB per hour) $0.00004110 … Networking (per GB) $0.12 … Every new region starts with an M.1-pico cluster named quickstart.” — Materialize pricing page.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do Firebolt, StarTree and Materialize price the same 8-vCPU, 1 TiB analytics workload?</h2>
+      <p class="section-lead">Rows list the printed rates and deployment models. Monthly figures are our arithmetic for 730 hours a month running 24/7 unless stated.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Firebolt vs StarTree vs Materialize — compute, storage, networking and limits (USD, before tax)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Product · Plan<br><span class="th-sub">pricing model</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD, before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">included</span></th>
+              <th scope="col">Free allowance · limit<br><span class="th-sub">when billing starts</span></th>
+              <th scope="col">Billing<br><span class="th-sub">meter, what counts</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Firebolt</span>
+                <span class="prod-name">Firebolt Core (self-managed)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">free self-managed engine; you pay your own infrastructure</span><span class="cta-cell"><a class="cta-sm" href="https://docs.firebolt.io/managed-service/billing" data-tool="firebolt" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Firebolt">Check pricing</a></span></td>
+              <td>Firebolt’s core engine for self-hosted deployments with unlimited self-hosting; the managed service is not included.</td>
+              <td>No managed compute, storage, upgrades or support; cannot be used to build a hosted SaaS competing with Firebolt.</td>
+              <td>Your own infrastructure cost only.</td>
+              <td class="trap-cell">Self-managed means you run and pay for the servers; managed features and support are not included.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Firebolt</span>
+                <span class="prod-name">Standard — compute-optimized S</span>
+              </th>
+              <td><span class="price-main">$0.92/hr</span><span class="price-sub">4 FBU × $0.23 (US) · 8 vCPU, 16 GB, 475 GB SSD · 24/7 $671.60/mo + storage</span><span class="cta-cell"><a class="cta-sm" href="https://www.firebolt.io/pricing" data-tool="firebolt" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Firebolt">Check pricing</a></span></td>
+              <td>8 vCPU, 16 GB RAM, 475 GB SSD cache, roughly half the price of storage-optimized nodes; per-second billing, auto-stop and auto-resume, RBAC, SSO, MFA and audit logs; $200 free credits.</td>
+              <td>Storage extra at $27.07/TiB/month in US East; compute billed while the engine is running.</td>
+              <td>Per second while the engine runs; $0.23 per FBU-hour US Standard; $0.28 non-US; 730h = $671.60.</td>
+              <td class="trap-cell">An engine left available bills around the clock even without queries; non-US regions cost more; Enterprise is $1.40/hr.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Firebolt</span>
+                <span class="prod-name">Standard — storage-optimized S</span>
+              </th>
+              <td><span class="price-main">$1.84/hr</span><span class="price-sub">8 FBU × $0.23 (US) · 8 vCPU, 16 GB, 1,875 GB SSD · 24/7 $1,343.20/mo + storage</span><span class="cta-cell"><a class="cta-sm" href="https://www.firebolt.io/pricing" data-tool="firebolt" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Firebolt">Check pricing</a></span></td>
+              <td>Same 8 vCPU with a 1,875 GB SSD cache for production workloads with larger hot data; per-second billing and auto-stop.</td>
+              <td>Double the compute-optimized rate; storage extra.</td>
+              <td>Per second while running; $1.84/hr US Standard, $2.80/hr Enterprise US, $2.24/hr non-US Standard.</td>
+              <td class="trap-cell">Choosing storage-optimized by default doubles compute cost; compute-optimized is about 2x cheaper for dev or smaller hot datasets.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Firebolt</span>
+                <span class="prod-name">Enterprise — compute-optimized S</span>
+              </th>
+              <td><span class="price-main">$1.40/hr</span><span class="price-sub">4 FBU × $0.35 (US) · 24/7 $1,022/mo + storage</span><span class="cta-cell"><a class="cta-sm" href="https://docs.firebolt.io/managed-service/billing" data-tool="firebolt" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Firebolt">Check pricing</a></span></td>
+              <td>Standard features plus AWS PrivateLink, multi-cluster scaling, auto-scaling for concurrency, HIPAA compliance support and premium 24x7 support; same 8 vCPU, 16 GB node.</td>
+              <td>Storage extra; Dedicated single-tenant edition is quote-only.</td>
+              <td>Per second while running; $0.35 per FBU-hour US Enterprise, $0.42 non-US; committed-use discounts quote-only.</td>
+              <td class="trap-cell">About 52% more per hour than Standard for governance and scaling features; annual committed rate is not printed.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">StarTree</span>
+                <span class="prod-name">Public SaaS</span>
+              </th>
+              <td><span class="price-main">$0.21/vCPU-hr</span><span class="price-sub">per production vCPU · 8 vCPU 24/7 $1,226.40/mo · all-inclusive</span><span class="cta-cell"><a class="cta-sm" href="https://startree.ai/pricing/" data-tool="startree" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — StarTree">Check pricing</a></span></td>
+              <td>Fully managed Apache Pinot: platform, managed service and dedicated infrastructure, automatic scaling, backups and security, standard 3 availability zones, all regions, AWS/GCP/Azure marketplace, 24x7 support; no ingest or storage fees.</td>
+              <td>Production vCPUs only; non-production discounted rate not printed; annual and volume pricing quoted.</td>
+              <td>Per production vCPU-hour; list price; volume discounts contact sales.</td>
+              <td class="trap-cell">The all-inclusive price is only for the Public SaaS model; what counts as production is not defined.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">StarTree</span>
+                <span class="prod-name">Private BYOC</span>
+              </th>
+              <td><span class="price-main">$0.11/vCPU-hr</span><span class="price-sub">per production vCPU · platform and managed service only · 8 vCPU 24/7 $642.40/mo</span><span class="cta-cell"><a class="cta-sm" href="https://startree.ai/pricing/" data-tool="startree" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — StarTree">Check pricing</a></span></td>
+              <td>StarTree manages the platform inside your AWS, GCP or Azure account, data stays in your environment, 24x7 support, discounted non-production vCPUs.</td>
+              <td>Cloud infrastructure is billed by your provider on top; data governance is shared responsibility.</td>
+              <td>Per production vCPU-hour for the platform only.</td>
+              <td class="trap-cell">The rate is less than half of SaaS because compute, storage and networking are not included; the total is not on StarTree’s page.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">StarTree</span>
+                <span class="prod-name">BYOK (own Kubernetes)</span>
+              </th>
+              <td><span class="price-main">Quote</span><span class="price-sub">custom terms · air-gapped supported · premium or standard support</span><span class="cta-cell"><a class="cta-sm" href="https://startree.ai/pricing/" data-tool="startree" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — StarTree">Check pricing</a></span></td>
+              <td>Full StarTree stack deployed inside your own Kubernetes cluster including air-gapped environments, no delegated data-plane access required.</td>
+              <td>Custom terms for regulated and security-first teams; price not printed.</td>
+              <td>Custom contract, quote-only.</td>
+              <td class="trap-cell">No list price; you also run and pay for the Kubernetes infrastructure.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Materialize</span>
+                <span class="prod-name">Cloud On-Demand — M.1-pico</span>
+              </th>
+              <td><span class="price-main">$98.55/mo</span><span class="price-sub">$1.50/credit · 0.09 credits/hr · 13.3 GiB · storage $0.030/GB-month</span><span class="cta-cell"><a class="cta-sm" href="https://materialize.com/pricing/" data-tool="materialize" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Materialize">Check pricing</a></span></td>
+              <td>Fully managed AWS us-east-1 (also us-west-2, eu-west-1), most small cluster sizes, monthly billing, cancel anytime, automated no-downtime upgrades, SOC 2, encryption, backups, unlimited storage and streaming sources.</td>
+              <td>0.09 compute credits an hour per cluster; storage $0.00004110/GB-hour and networking $0.12/GB on top.</td>
+              <td>Compute credits per hour × $1.50; clusters from about $99/mo; per-second or hourly cluster usage.</td>
+              <td class="trap-cell">Every new region starts a M.1-pico quickstart cluster that bills after the trial until you drop it; storage and networking add to compute.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Materialize</span>
+                <span class="prod-name">Cloud On-Demand — M.1-small</span>
+              </th>
+              <td><span class="price-main">$6,570/mo</span><span class="price-sub">$1.50/credit · 6 credits/hr · 212 GiB · 8h/day $2,160/mo</span><span class="cta-cell"><a class="cta-sm" href="https://materialize.com/pricing/" data-tool="materialize" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Materialize">Check pricing</a></span></td>
+              <td>212 GiB RAM cluster for production workloads, all On-Demand features, monthly billing, cancel anytime.</td>
+              <td>6 credits an hour; storage and networking extra; no annual volume discount on On-Demand.</td>
+              <td>6 × $1.50 = $9 an hour; $6,570 for 730 hours; $2,160 for 240 hours.</td>
+              <td class="trap-cell">A 66-fold jump from pico for 16 times the memory; running 24/7 costs $236,520 over 3 years.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Materialize</span>
+                <span class="prod-name">Community License (self-managed)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">free forever up to 24 GiB memory and 48 GiB disk</span><span class="cta-cell"><a class="cta-sm" href="https://materialize.com/pricing/" data-tool="materialize" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Materialize">Check pricing</a></span></td>
+              <td>Self-managed production-ready deployment up to 24 GiB memory and 48 GiB disk, support via chatbot and community Slack, self-service setup.</td>
+              <td>Hard cap of 24 GiB memory and 48 GiB disk; no priority support.</td>
+              <td>Free; your own infrastructure cost.</td>
+              <td class="trap-cell">The cap is small for production; the Enterprise license for unlimited scale is annual and its price is not printed.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">List prices in USD before tax read 2027-01-02 02:30 KST. Firebolt compute rates are per second while engines run, shown here as hourly node rates: compute-optimized S is 4 FBU and storage-optimized S is 8 FBU, at $0.23 per FBU-hour US Standard and $0.35 US Enterprise (non-US $0.28 and $0.42). Storage is $27.07 per TiB a month in US East. StarTree Public SaaS is $0.21 and BYOC $0.11 per production vCPU-hour. Materialize is $1.50 per compute credit, with 730 hours a month for 24/7 and 240 hours for 8 hours a day. Three-year totals are 36 times the monthly figures and exclude tax, storage and networking unless stated.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What does each plan include, and where does the meter actually turn?</h2>
+      <p class="section-lead">Each card lists the printed rates, what counts toward the meter and the deployment limits that change the bill.</p>
+
+      <div class="cards">
+        <article class="card" id="card-firebolt" aria-labelledby="card-card-firebolt-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Per-second compute · storage per TiB · idle engine bills</span>
+          </div>
+          <h3 id="card-card-firebolt-title">Firebolt — per-second engine time in Firebolt Units plus pass-through S3 storage</h3>
+          <p class="card-price">Standard compute-optimized S $0.92/hr · storage $27.07/TiB/mo · Enterprise $1.40/hr (US) · Core free</p>
+          <dl class="specs">
+            <dt>Compute</dt><dd>Billed per second while engines run in Firebolt Units: Standard US $0.23/FBU-hour, Enterprise US $0.35, Standard non-US $0.28, Enterprise non-US $0.42. Compute-optimized S is 4 FBU ($0.92/hr US Standard), storage-optimized S is 8 FBU ($1.84/hr).</dd>
+            <dt>Node sizes</dt><dd>Storage-optimized S/M/L/XL: $1.84/$3.68/$7.36/$14.72 an hour US Standard. Compute-optimized S/M/L/XL: $0.92/$1.84/$3.68/$7.36. S node has 8 vCPU, 16 GB RAM and 475 GB SSD (storage-optimized has 1,875 GB).</dd>
+            <dt>Storage</dt><dd>$27.07 per TiB a month in US East, US West and Ireland; $28.84 Frankfurt; $29.43 Singapore and Mumbai. Charged on compressed data including indexes and raw data; deleted data is retained and billed for 7 days.</dd>
+            <dt>Plans and credits</dt><dd>Standard, Enterprise and Dedicated managed editions; pay-as-you-go or committed-use prepaid discounts (rate not printed); $200 free credits; Firebolt Core self-managed free; Enterprise adds PrivateLink, multi-cluster scaling, concurrency auto-scaling and HIPAA.</dd>
+            <dt>Billing example</dt><dd>The pricing page’s example: 1× S compute-optimized US East running 730 hours = $672 compute + $27 storage for 1 TiB ≈ $699 a month. Our arithmetic: $698.67; 8 hours a day is $247.87.</dd>
+            <dt>Not disclosed</dt><dd>Committed-use discount rates, Dedicated edition price, non-US support terms and prices for volumes beyond the calculator are not printed.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Firebolt is the most predictable managed option if your engines really stop: per-second compute, S3-cost storage and a $200 credit. Leave an engine on 24/7 and the compute bill is about 25 times the storage bill for 1 TiB; Enterprise and non-US rates add 52% and 20% to the hourly rate.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">firebolt.io/pricing</span>
+                <a class="cta" href="https://www.firebolt.io/pricing" data-tool="firebolt" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Firebolt">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">docs.firebolt.io billing</span>
+                <a class="cta" href="https://docs.firebolt.io/managed-service/billing" data-tool="firebolt" data-placement="card" rel="noopener" target="_blank" aria-label="Check docs.firebolt.io billing">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-startree" aria-labelledby="card-card-startree-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Per production vCPU-hour · SaaS all-inclusive · BYOC platform only</span>
+          </div>
+          <h3 id="card-card-startree-title">StarTree Cloud — one vCPU-hour rate for managed Apache Pinot, with a much lower rate that excludes infrastructure</h3>
+          <p class="card-price">Public SaaS $0.21/vCPU-hr · Private BYOC $0.11/vCPU-hr · BYOK custom</p>
+          <dl class="specs">
+            <dt>Public SaaS</dt><dd>$0.21 per production vCPU-hour: fully managed platform, managed service and dedicated infrastructure in StarTree’s cloud, automatic scaling, backups, security, standard 3 availability zones in all regions, AWS/GCP/Azure marketplaces, 24x7 support, no ingest or storage fees.</dd>
+            <dt>Private BYOC</dt><dd>$0.11 per production vCPU-hour: platform and managed service only, deployed in your AWS, GCP or Azure account; data stays in your environment; infrastructure billed by your cloud provider; 24x7 support.</dd>
+            <dt>BYOK</dt><dd>Deploy the full StarTree stack in your own Kubernetes cluster, including air-gapped environments, with no delegated data-plane access; custom terms, premium or standard support; price not printed.</dd>
+            <dt>Discounts</dt><dd>Discounted rates for non-production vCPUs are mentioned but not printed; annual and volume pricing is quote-only; list prices shown apply to production vCPUs.</dd>
+            <dt>Examples</dt><dd>1 production vCPU 24/7 = $153.30/mo on SaaS, $80.30/mo on BYOC platform; 8 vCPUs = $1,226.40/mo SaaS or $642.40/mo BYOC plus cloud infrastructure (3 years $44,150.40 SaaS).</dd>
+            <dt>Not disclosed</dt><dd>Non-production vCPU rate, production definition, volume discount schedule, BYOK price and cloud infrastructure cost on BYOC are not printed.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> StarTree’s Public SaaS is the simplest all-inclusive price of the three: 8 production vCPUs running 24/7 with no storage line item is $1,226.40 a month. Its BYOC rate is only comparable after you add your cloud provider’s bill for compute, storage and networking.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">startree.ai/pricing</span>
+                <a class="cta" href="https://startree.ai/pricing/" data-tool="startree" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — StarTree Cloud">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">startree.ai BYOC guide</span>
+                <a class="cta" href="https://startree.ai/resources/byoc-beyond-the-checkbox/" data-tool="startree" data-placement="card" rel="noopener" target="_blank" aria-label="Check startree.ai BYOC guide">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-materialize" aria-labelledby="card-card-materialize-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">$1.50 per compute credit · cluster sizes 0.09 to 96 credits/hr · storage and networking on top</span>
+          </div>
+          <h3 id="card-card-materialize-title">Materialize — compute credits per hour by cluster size, plus storage per GB-hour and networking per GB</h3>
+          <p class="card-price">On-Demand $1.50/credit · M.1-pico 0.09 credits/hr (~$99/mo) · M.1-small 6 credits/hr ($6,570/mo 24/7) · Community free</p>
+          <dl class="specs">
+            <dt>Compute credits</dt><dd>$1.50 per compute credit on On-Demand and Capacity. Cluster sizes run from M.1-pico 0.09 credits/hr (13.3 GiB) through 0.75, 1.5, 3, 6, 9, 12, 18, 24, 36 and 48 to M.1-8xlarge 96 credits/hr (3,290 GiB).</dd>
+            <dt>Storage and networking</dt><dd>On-Demand: storage $0.00004110 per GB-hour (about $0.030 per GB-month) and networking $0.12 per GB. Capacity: storage $0.00003151 per GB-hour and networking $0.09 per GB.</dd>
+            <dt>Cloud Capacity</dt><dd>Annual plan with prepaid spend and volume discounts (not printed), invoice billing, dedicated account team, guided onboarding; same $1.50 list credit rate.</dd>
+            <dt>Quickstart cluster</dt><dd>Every new region starts with an M.1-pico cluster named quickstart that runs from the moment the region is enabled and bills after the free trial until you drop it.</dd>
+            <dt>Self-managed</dt><dd>Community License free forever up to 24 GiB memory and 48 GiB disk; Enterprise License annual with unlimited scale and no printed price; free Cloud trial.</dd>
+            <dt>Not disclosed</dt><dd>Enterprise License price, the length of the free Cloud trial, the exact volume discount schedule and per-region availability of free-trial cluster sizes are not printed.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Materialize’s cost is decided by cluster size, not data volume: pico is about $99 a month and M.1-small is $6,570. Lock the cluster to the smallest size that meets latency, drop the default quickstart cluster in unused regions, and remember storage and networking come on top.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">materialize.com/pricing</span>
+                <a class="cta" href="https://materialize.com/pricing/" data-tool="materialize" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Materialize">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">materialize.com/docs clusters</span>
+                <a class="cta" href="https://materialize.com/docs/concepts/clusters/" data-tool="materialize" data-placement="card" rel="noopener" target="_blank" aria-label="Check materialize.com/docs clusters">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What is not printed on the pricing pages?</h2>
+      <p class="section-lead">These items are named on the pages or implied by the plans but carry no public number, so they are marked as not disclosed instead of being guessed.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>Firebolt — committed-use discount rates</strong> — Committed-use prepaid plans are offered with discounts against pay-as-you-go, but the discounted FBU rate is not printed.</li>
+              <li><strong>Firebolt — Dedicated edition price</strong> — The single-tenant Dedicated edition is quote-only and its price is not printed.</li>
+              <li><strong>Firebolt — data transfer and networking</strong> — The billing page lists compute and storage only; any data transfer or networking charges are not printed.</li>
+              <li><strong>StarTree — non-production vCPU rate and production definition</strong> — Discounted rates for non-production vCPUs are mentioned without a number, and what counts as production is not defined.</li>
+              <li><strong>StarTree — BYOK and volume discount pricing</strong> — BYOK terms are custom and annual or volume discounts are quote-only.</li>
+              <li><strong>Materialize — Enterprise License and trial length</strong> — The Enterprise License is annual with no printed price; the page offers a free Cloud trial without printing its length.</li>
+              <li><strong>Materialize — Cloud Capacity volume discounts</strong> — Capacity offers volume discounts off list price on prepaid spend, but the tiers are not printed.</li>
+          </ul>
+          <p>If your budget depends on one of these items, ask the vendor for it in writing before you commit; none of them is a public list price.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What did this guide actually verify, and what did it assume?</h2>
+      <p class="section-lead">Everything here was read on the vendors’ own pages and documentation on 2027-01-02 02:30 KST. The 8-vCPU, 1 TiB scenario and monthly bills are our own arithmetic.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">Everything here was read on the vendors’ own pages and documentation on 2027-01-02 02:30 KST. The 8-vCPU, 1 TiB scenario and monthly bills are our own arithmetic.</p>
+        <ul class="tldr-points">
+          <li>Read directly: Firebolt’s pricing and billing documentation (docs.firebolt.io/managed-service/billing), StarTree’s Cloud pricing page, and Materialize’s pricing page and cluster sizing table. Firebolt’s marketing pricing page timed out repeatedly during the check; its pricing content was read from the search-indexed page and the official docs billing page.</li>
+          <li>Assumed: 8 vCPU-class compute, 1 TiB of compressed data stored and 730 hours a month for 24/7 or 240 hours a month for 8 hours a day. For Materialize, cluster sizes are chosen by memory (M.1-pico 13.3 GiB, M.1-small 212 GiB), so the comparison is by cluster size rather than an exact vCPU match.</li>
+          <li>Our arithmetic: Firebolt 0.92 × 730 = $671.60 + $27.07 storage = $698.67; 8h/day $220.80 + $27.07 = $247.87. StarTree 8 × 730 × $0.21 = $1,226.40; BYOC $642.40 platform only. Materialize M.1-pico 0.09 × 730 × $1.50 = $98.55; M.1-small 6 × 730 × $1.50 = $6,570; 8h/day $2,160; 1 TiB storage $30.00 a month on-demand.</li>
+          <li>Not included: sales tax, VAT, negotiated discounts, BYOK and Dedicated editions, Materialize storage and networking unless stated, and cloud infrastructure behind StarTree BYOC.</li>
+          <li>Not tested: we did not create accounts or run benchmark queries on any of the three; limits, billing rules and deployment terms are as the vendors describe them on their own pages.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> How do you pick the right one before you commit?</h2>
+      <p class="section-lead">Six steps in the order that changes the bill most.</p>
+      <ol class="steps">
+          <li>Write down the hours, not just the data: Firebolt, StarTree and Materialize all bill compute by time, so a workload that runs 8 hours a day is a quarter of the 24/7 bill on Firebolt and Materialize if the engine or cluster is truly stopped.</li>
+          <li>Check what happens when idle: Firebolt bills whenever an engine is available for querying; Materialize bills a running cluster and starts a M.1-pico quickstart cluster in every new region; StarTree bills production vCPU-hours.</li>
+          <li>Add storage and data transfer: Firebolt storage is $27.07 per TiB a month in the US and keeps billing 7 days after deletion; Materialize adds $0.030 per GB-month and $0.12 per GB of networking; StarTree Public SaaS says there are no ingest or storage fees.</li>
+          <li>Pick the deployment model: StarTree Public SaaS is all-inclusive at $0.21 per vCPU-hour, BYOC is $0.11 plus your cloud bill, and Firebolt Core and Materialize Community are free self-managed options with different limits.</li>
+          <li>Check the edition and region: Firebolt Enterprise costs $0.35 per FBU-hour in the US versus $0.23 Standard and non-US regions cost more; ensure your region’s storage rate before you model.</li>
+          <li>Model three years, not one month: our 24/7 example is $25,152 on Firebolt Standard with 1 TiB, $44,150 on StarTree SaaS at 8 vCPUs and $3,548 to $236,520 on Materialize depending on cluster size.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Firebolt cost?</span></h3>
+          <p>Firebolt fully managed costs compute plus storage. Compute-optimized S is $0.92 an hour in US Standard ($0.23 per FBU-hour, 4 FBU) and $1.40 in US Enterprise; storage is $27.07 per TiB a month in US East. Running one compute-optimized S engine 24/7 with 1 TiB is $698.67 a month; eight hours a day is $247.87.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How does Firebolt bill idle engines?</span></h3>
+          <p>Firebolt bills compute per second while an engine is running, and an engine counts as running while it is available for querying. Auto-stop and auto-resume reduce the bill only if the engine is actually stopped; storage continues to be billed while stopped and for 7 days after data is deleted.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What storage rates does Firebolt charge?</span></h3>
+          <p>Storage is pass-through Amazon S3 cost on compressed data including indexes: $27.07 per TiB a month in US East, US West and Ireland, $28.84 in Frankfurt, and $29.43 in Singapore and Mumbai. Deleted data is retained for 7 days and billed until permanent deletion.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does StarTree Cloud cost?</span></h3>
+          <p>StarTree Public SaaS is $0.21 per production vCPU per hour, all-inclusive with no ingest or storage fees; 8 production vCPUs running 24/7 is $1,226.40 a month. Private BYOC is $0.11 per production vCPU per hour for the platform only, with cloud infrastructure billed by your provider.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is the difference between StarTree Public SaaS and BYOC?</span></h3>
+          <p>Public SaaS includes platform, managed service and dedicated infrastructure in StarTree’s cloud; BYOC runs the platform inside your AWS, GCP or Azure account for $0.11 per production vCPU-hour, keeps data in your environment and leaves compute and storage on your cloud bill.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Materialize cost?</span></h3>
+          <p>Materialize Cloud On-Demand is $1.50 per compute credit. Clusters range from M.1-pico at 0.09 credits an hour (about $99 a month running 24/7) and M.1-small at 6 credits an hour ($6,570 a month) to M.1-8xlarge at 96 credits an hour. Storage is $0.00004110 per GB-hour and networking $0.12 per GB on top.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does Materialize’s Community License include?</span></h3>
+          <p>The Community License is a free self-managed deployment limited to 24 GiB memory and 48 GiB disk, with support through the AI chatbot and community Slack. The Enterprise License for unlimited scale is annual and its price is not printed.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is the M.1-pico quickstart cluster?</span></h3>
+          <p>Every new Materialize region starts with an M.1-pico cluster named quickstart. It runs from the moment the region is enabled and bills after the free trial until you drop it, even if you are not querying it.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How does Firebolt Enterprise differ from Standard?</span></h3>
+          <p>Enterprise costs $0.35 per FBU-hour in the US versus $0.23 for Standard and adds AWS PrivateLink, multi-cluster scaling, auto-scaling for concurrency, HIPAA compliance support and premium 24x7 support. Dedicated adds single-tenant infrastructure and is quote-only.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Are there free options from these vendors?</span></h3>
+          <p>Firebolt Core is a free self-managed engine, Firebolt offers $200 in free credits on the managed service, Materialize’s Community License is free up to 24 GiB memory and 48 GiB disk with a free Cloud trial, and StarTree Cloud offers a trial on its marketplace listings but no price-free tier is printed.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official pages and documentation read 2027-01-02 02:30 KST (17:30 UTC).</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Firebolt — Pricing and billing documentation</span></h3>
+          <p>https://docs.firebolt.io/managed-service/billing — storage $27.07/TiB/month US East/US West/Ireland, $28.84 Frankfurt, $29.43 Singapore/Mumbai; 7-day retention after deletion billed; FBU rates Standard US $0.23, Enterprise US $0.35, Standard non-US $0.28, Enterprise non-US $0.42; node rates compute-optimized S 4 FBU $0.92 US Standard and storage-optimized S 8 FBU $1.84; per-second billing while running; PAYG or committed use; Dedicated quote.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Firebolt — Pricing page (search-indexed)</span></h3>
+          <p>https://www.firebolt.io/pricing — engine calculator example: 1× S compute-optimized US East 730 hours = $672 compute + $27 storage for 1 TiB ≈ $699/month; $200 free credits; per-second billing, scale to zero, auto-stop/start; Rock-solid SLA and SOC2/HIPAA/ISO mentioned.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>StarTree — Cloud pricing</span></h3>
+          <p>https://startree.ai/pricing/ — Public SaaS $0.21/hr per production vCPU (platform, managed service, dedicated infrastructure, no ingest/storage fees, 3 AZ, all regions, 24x7 support); Private BYOC $0.11/hr per production vCPU (platform and managed service only, infrastructure billed by provider); BYOK custom; discounted non-production vCPUs; annual and volume pricing.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Materialize — Pricing</span></h3>
+          <p>https://materialize.com/pricing/ — Cloud On-Demand $1.50/compute credit, storage $0.00004110/GB-hour, networking $0.12/GB, clusters from about $99/month; Cloud Capacity annual with storage $0.00003151/GB-hour, networking $0.09/GB, volume discounts; cluster sizes 0.09 to 96 credits/hour; M.1-pico quickstart cluster per region bills until dropped; Community License free up to 24 GiB memory/48 GiB disk; Enterprise license annual.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Materialize — Clusters documentation</span></h3>
+          <p>https://materialize.com/docs/concepts/clusters/ — cluster sizes M.1-pico to M.1-8xlarge and compute credit sizing; clusters are pools of compute resources for running workloads.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Firebolt — Firebolt Core/self-managed and Materialize Emulator references</span></h3>
+          <p>https://docs.firebolt.io/managed-service/billing and https://materialize.com/pricing/ — free self-managed options: Firebolt Core with pricing based on your infrastructure and a restriction on hosting a competing SaaS; Materialize Emulator all-in-one Docker image for local development.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices are list prices in US dollars before tax, checked 2027-01-02 02:30 KST, and may change. No affiliate or sponsored links on this page: every link goes to the vendor’s official site or documentation and we earn no commission. Monthly bills on sample workloads are our own multiplication of the published rates; three-year totals are 36 times those bills and exclude storage, networking and taxes unless stated. Firebolt’s marketing pricing page timed out during the check, so its rates are taken from the official docs.firebolt.io billing page and the search-indexed pricing page; Firebolt commits, Dedicated, StarTree non-production and BYOK, and Materialize Enterprise and Capacity volume discounts are not printed and are marked as not disclosed. Materialize cluster sizes are memory-based, so the comparison is by cluster size rather than an exact vCPU match. This is a price comparison, not legal or tax advice.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

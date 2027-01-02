@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0",
+  "kind": "page",
+  "site_name": "A2A Labs 비교 가이드",
+  "site_url": "https://a2alabs.dev/",
+  "id": "en-firebolt-vs-startree-vs-materialize-pricing",
+  "locale": "en",
+  "currency": "USD",
+  "category": "AI & SaaS Tools",
+  "title": "Firebolt vs StarTree vs Materialize 2027: Real-Time Analytics Compute Hours, Storage and the Idle Cluster Trap",
+  "url": "https://a2alabs.dev/en/firebolt-vs-startree-vs-materialize-pricing.html",
+  "summary": "Firebolt, StarTree and Materialize all serve real-time analytical queries, but they count different units. Firebolt bills compute per second in Firebolt Units while its engines are running, plus pass-through S3 storage per TiB. StarTree Cloud bills per production vCPU-hour and includes infrastructure and storage on its public SaaS, while its BYOC price covers only the platform. Materialize bills compute credits per hour for each cluster, with cluster sizes ranging from 0.09 credits an hour to 96, plus storage per GB-hour and data transfer per GB. This guide reads the official pricing pages and billing documentation of the three vendors on 2027-01-02, prices an 8-vCPU-class workload running 24/7 and eight hours a day with 1 TiB stored on each, and lists the idle, retention, storage and deployment terms the headline rates do not show.",
+  "updated_at": "2027-01-02T02:30:00+09:00",
+  "page_url": "https://a2alabs.dev/feeds/pages/en-firebolt-vs-startree-vs-materialize-pricing.json",
+  "index_url": "https://a2alabs.dev/feeds/index.json",
+  "source_feed": "https://a2alabs.dev/feeds/catalog.json",
+  "description": "A2A Labs 비교 가이드 — 'Firebolt vs StarTree vs Materialize 2027: Real-Time Analytics Compute Hours, Storage and the Idle Cluster Trap' 가이드 1개만 담은 페이지별 JSON입니다. 전체 피드(feeds/catalog.json) items[] 의 해당 가이드 항목과 같은 스키마를 guide 에 담았습니다.",
+  "guide": {
+    "id": "en-firebolt-vs-startree-vs-materialize-pricing",
+    "locale": "en",
+    "currency": "USD",
+    "category": "AI & SaaS Tools",
+    "title": "Firebolt vs StarTree vs Materialize 2027: Real-Time Analytics Compute Hours, Storage and the Idle Cluster Trap",
+    "url": "https://a2alabs.dev/en/firebolt-vs-startree-vs-materialize-pricing.html",
+    "summary": "Firebolt, StarTree and Materialize all serve real-time analytical queries, but they count different units. Firebolt bills compute per second in Firebolt Units while its engines are running, plus pass-through S3 storage per TiB. StarTree Cloud bills per production vCPU-hour and includes infrastructure and storage on its public SaaS, while its BYOC price covers only the platform. Materialize bills compute credits per hour for each cluster, with cluster sizes ranging from 0.09 credits an hour to 96, plus storage per GB-hour and data transfer per GB. This guide reads the official pricing pages and billing documentation of the three vendors on 2027-01-02, prices an 8-vCPU-class workload running 24/7 and eight hours a day with 1 TiB stored on each, and lists the idle, retention, storage and deployment terms the headline rates do not show.",
+    "updated_at": "2027-01-02T02:30:00+09:00",
+    "disclosure": "No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.",
+    "product_count": 3,
+    "products": [
+      {
+        "name": "Firebolt — per-second engine time in Firebolt Units plus pass-through S3 storage",
+        "anchor": "card-firebolt",
+        "badge": "Per-second compute · storage per TiB · idle engine bills",
+        "price": "Standard compute-optimized S $0.92/hr · storage $27.07/TiB/mo · Enterprise $1.40/hr (US) · Core free",
+        "highlights": [
+          "Compute: Billed per second while engines run in Firebolt Units: Standard US $0.23/FBU-hour, Enterprise US $0.35, Standard non-US $0.28, Enterprise non-US $0.42. Compute-optimized S is 4 FBU ($0.92/hr US Standard), storage-optimized S is 8 FBU ($1.84/hr).",
+          "Node sizes: Storage-optimized S/M/L/XL: $1.84/$3.68/$7.36/$14.72 an hour US Standard. Compute-optimized S/M/L/XL: $0.92/$1.84/$3.68/$7.36. S node has 8 vCPU, 16 GB RAM and 475 GB SSD (storage-optimized has 1,875 GB).",
+          "Storage: $27.07 per TiB a month in US East, US West and Ireland; $28.84 Frankfurt; $29.43 Singapore and Mumbai. Charged on compressed data including indexes and raw data; deleted data is retained and billed for 7 days.",
+          "Plans and credits: Standard, Enterprise and Dedicated managed editions; pay-as-you-go or committed-use prepaid discounts (rate not printed); $200 free credits; Firebolt Core self-managed free; Enterprise adds PrivateLink, multi-cluster scaling, concurrency auto-scaling and HIPAA.",
+          "Billing example: The pricing page’s example: 1× S compute-optimized US East running 730 hours = $672 compute + $27 storage for 1 TiB ≈ $699 a month. Our arithmetic: $698.67; 8 hours a day is $247.87.",
+          "Not disclosed: Committed-use discount rates, Dedicated edition price, non-US support terms and prices for volumes beyond the calculator are not printed."
+        ],
+        "verdict": "Firebolt is the most predictable managed option if your engines really stop: per-second compute, S3-cost storage and a $200 credit. Leave an engine on 24/7 and the compute bill is about 25 times the storage bill for 1 TiB; Enterprise and non-US rates add 52% and 20% to the hourly rate.",
+        "url": "https://www.firebolt.io/pricing",
+        "offers": [
+          {
+            "provider": "firebolt.io/pricing",
+            "url": "https://www.firebolt.io/pricing",
+            "price": 0.92,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "docs.firebolt.io billing",
+            "url": "https://docs.firebolt.io/managed-service/billing",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "StarTree Cloud — one vCPU-hour rate for managed Apache Pinot, with a much lower rate that excludes infrastructure",
+        "anchor": "card-startree",
+        "badge": "Per production vCPU-hour · SaaS all-inclusive · BYOC platform only",
+        "price": "Public SaaS $0.21/vCPU-hr · Private BYOC $0.11/vCPU-hr · BYOK custom",
+        "highlights": [
+          "Public SaaS: $0.21 per production vCPU-hour: fully managed platform, managed service and dedicated infrastructure in StarTree’s cloud, automatic scaling, backups, security, standard 3 availability zones in all regions, AWS/GCP/Azure marketplaces, 24x7 support, no ingest or storage fees.",
+          "Private BYOC: $0.11 per production vCPU-hour: platform and managed service only, deployed in your AWS, GCP or Azure account; data stays in your environment; infrastructure billed by your cloud provider; 24x7 support.",
+          "BYOK: Deploy the full StarTree stack in your own Kubernetes cluster, including air-gapped environments, with no delegated data-plane access; custom terms, premium or standard support; price not printed.",
+          "Discounts: Discounted rates for non-production vCPUs are mentioned but not printed; annual and volume pricing is quote-only; list prices shown apply to production vCPUs.",
+          "Examples: 1 production vCPU 24/7 = $153.30/mo on SaaS, $80.30/mo on BYOC platform; 8 vCPUs = $1,226.40/mo SaaS or $642.40/mo BYOC plus cloud infrastructure (3 years $44,150.40 SaaS).",
+          "Not disclosed: Non-production vCPU rate, production definition, volume discount schedule, BYOK price and cloud infrastructure cost on BYOC are not printed."
+        ],
+        "verdict": "StarTree’s Public SaaS is the simplest all-inclusive price of the three: 8 production vCPUs running 24/7 with no storage line item is $1,226.40 a month. Its BYOC rate is only comparable after you add your cloud provider’s bill for compute, storage and networking.",
+        "url": "https://startree.ai/pricing/",
+        "offers": [
+          {
+            "provider": "startree.ai/pricing",
+            "url": "https://startree.ai/pricing/",
+            "price": 0.21,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "startree.ai BYOC guide",
+            "url": "https://startree.ai/resources/byoc-beyond-the-checkbox/",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "Materialize — compute credits per hour by cluster size, plus storage per GB-hour and networking per GB",
+        "anchor": "card-materialize",
+        "badge": "$1.50 per compute credit · cluster sizes 0.09 to 96 credits/hr · storage and networking on top",
+        "price": "On-Demand $1.50/credit · M.1-pico 0.09 credits/hr (~$99/mo) · M.1-small 6 credits/hr ($6,570/mo 24/7) · Community free",
+        "highlights": [
+          "Compute credits: $1.50 per compute credit on On-Demand and Capacity. Cluster sizes run from M.1-pico 0.09 credits/hr (13.3 GiB) through 0.75, 1.5, 3, 6, 9, 12, 18, 24, 36 and 48 to M.1-8xlarge 96 credits/hr (3,290 GiB).",
+          "Storage and networking: On-Demand: storage $0.00004110 per GB-hour (about $0.030 per GB-month) and networking $0.12 per GB. Capacity: storage $0.00003151 per GB-hour and networking $0.09 per GB.",
+          "Cloud Capacity: Annual plan with prepaid spend and volume discounts (not printed), invoice billing, dedicated account team, guided onboarding; same $1.50 list credit rate.",
+          "Quickstart cluster: Every new region starts with an M.1-pico cluster named quickstart that runs from the moment the region is enabled and bills after the free trial until you drop it.",
+          "Self-managed: Community License free forever up to 24 GiB memory and 48 GiB disk; Enterprise License annual with unlimited scale and no printed price; free Cloud trial.",
+          "Not disclosed: Enterprise License price, the length of the free Cloud trial, the exact volume discount schedule and per-region availability of free-trial cluster sizes are not printed."
+        ],
+        "verdict": "Materialize’s cost is decided by cluster size, not data volume: pico is about $99 a month and M.1-small is $6,570. Lock the cluster to the smallest size that meets latency, drop the default quickstart cluster in unused regions, and remember storage and networking come on top.",
+        "url": "https://materialize.com/pricing/",
+        "offers": [
+          {
+            "provider": "materialize.com/pricing",
+            "url": "https://materialize.com/pricing/",
+            "price": 1.5,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "materialize.com/docs clusters",
+            "url": "https://materialize.com/docs/concepts/clusters/",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      }
+    ],
+    "price_basis": {
+      "type": "listed_price",
+      "currency": "USD",
+      "conditions": "Real-time analytics and OLAP databases · compute hours, storage, networking, idle cost · USD list price before tax",
+      "checked_at": "2027-01-02T02:30:00+09:00",
+      "checked_at_kst": "2027-01-02 02:30 KST",
+      "checked_at_utc": "2027-01-01T17:30Z",
+      "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+      "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+      "basis_line": "Checked 2027-01-02 02:30 KST · USD · Real-time analytics pricing · official pages · Prices may change"
+    },
+    "sources": [
+      {
+        "provider": "Firebolt — Pricing and billing documentation",
+        "url": "https://docs.firebolt.io/managed-service/billing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Firebolt — Pricing page (search-indexed)",
+        "url": "https://www.firebolt.io/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "StarTree — Cloud pricing",
+        "url": "https://startree.ai/pricing/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Materialize — Pricing",
+        "url": "https://materialize.com/pricing/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Materialize — Clusters documentation",
+        "url": "https://materialize.com/docs/concepts/clusters/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Firebolt — Firebolt Core/self-managed and Materialize Emulator references",
+        "url": "https://materialize.com/pricing/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      }
+    ],
+    "last_checked_at": "2027-01-02T02:30:00+09:00",
+    "price_checked_at": "2027-01-02T02:30:00+09:00",
+    "link_status": "unchecked",
+    "freshness_tier": "A",
+    "next_review_at": "2027-01-16",
+    "freshness_status": "fresh",
+    "effective_review_at": "2027-01-16",
+    "review_reason": "scheduled_refresh",
+    "promo_expires_at": null,
+    "promo_note": null,
+    "season_ends_at": null,
+    "season_status": null,
+    "season_note": null,
+    "link_status_checked_at": "2027-01-02T07:25:13+09:00",
+    "link_status_counts": {
+      "ok": 0,
+      "redirect": 0,
+      "blocked": 0,
+      "broken": 0,
+      "unchecked": 6
+    }
+  }
+}

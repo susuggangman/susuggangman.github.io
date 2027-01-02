@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Depot vs Namespace vs RunsOn 2027: GitHub Actions 고속 러너 분당 요금·캐시 저장소 추가금·월 기본료 비교</title>
+  <meta name="description" content="2027-01-01 23:50 KST 확인, 세금 전 미국 달러. Depot은 월 20달러(Developer, GitHub Actions 2,000분·저장소 25기가바이트 포함) 또는 월 200달러(Startup, 2만 분·250기가바이트)에 가상 코어 2개 기준 분당 0.006달러이고 4가상 코어는 두 배인 0.012달러이며 저장소 초과분은 기가바이트·월당 0.20달러입니다. Namespace는 사용한 만큼 또는 월 100달러 Team(10만 유닛분)·월 250달러 Business(25만 유닛분)이고 4가상 코어·8기가바이트 리눅스 러너가 포함분 기준 분당 0.004달러, 초과 0.006달러이며 저장소는 기가바이트·일당 0.0048달러입니다. RunsOn은 월 러너 실행 횟수에 따른 연 라이선스(Starter 연 350달러, 월 5만 회 미만)만 팔고 AWS에 원가를 직접 지급합니다. 자체 계산기 기준 4가상 코어 스팟으로 5분 작업 1만 개가 월 142.68달러입니다. 4가상 코어 리눅스로 월 5분 작업 1만 개 기준 3년 총비용은 RunsOn 5,136.48달러, Namespace 9,000달러, Depot 22,068달러입니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/depot-vs-namespace-vs-runs-on-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/depot-vs-namespace-vs-runs-on-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/depot-vs-namespace-vs-runs-on-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/depot-vs-namespace-vs-runs-on-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/depot-vs-namespace-vs-runs-on-pricing.html">
+  <meta property="og:title" content="Depot vs Namespace vs RunsOn 2027: GitHub Actions 고속 러너 분당 요금·캐시 저장소 추가금·월 기본료 비교">
+  <meta property="og:description" content="Depot Developer 월 $20에 2,000분, 이후 과금 분당 $0.006(4가상 코어 2배 = $0.012) · Namespace Team 월 $100에 10만 유닛분, 4가상 코어 분당 $0.004 · RunsOn Starter 연 $350 + AWS 원가, 1만 개×5분 스팟 월 $142.68 · 3년: RunsOn $5,136.48 &lt; Namespace $9,000 &lt; Depot $22,068">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/depot-vs-namespace-vs-runs-on-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Depot·Namespace·RunsOn GitHub Actions 러너 가격 비교, 2027-01-01 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Depot vs Namespace vs RunsOn 2027: GitHub Actions 고속 러너 분당 요금·캐시 저장소 추가금·월 기본료 비교">
+  <meta name="twitter:description" content="Depot Developer 월 $20에 2,000분, 이후 과금 분당 $0.006(4가상 코어 2배 = $0.012) · Namespace Team 월 $100에 10만 유닛분, 4가상 코어 분당 $0.004 · RunsOn Starter 연 $350 + AWS 원가, 1만 개×5분 스팟 월 $142.68 · 3년: RunsOn $5,136.48 &lt; Namespace $9,000 &lt; Depot $22,068">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/depot-vs-namespace-vs-runs-on-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Depot vs Namespace vs RunsOn 2027: GitHub Actions 고속 러너 분당 요금·캐시 저장소 추가금·월 기본료 비교",
+  "url": "https://a2alabs.dev/depot-vs-namespace-vs-runs-on-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2027-01-01 23:50 KST 확인, 세금 전 미국 달러. Depot은 월 20달러(Developer, GitHub Actions 2,000분·저장소 25기가바이트 포함) 또는 월 200달러(Startup, 2만 분·250기가바이트)에 가상 코어 2개 기준 분당 0.006달러이고 4가상 코어는 두 배인 0.012달러이며 저장소 초과분은 기가바이트·월당 0.20달러입니다. Namespace는 사용한 만큼 또는 월 100달러 Team(10만 유닛분)·월 250달러 Business(25만 유닛분)이고 4가상 코어·8기가바이트 리눅스 러너가 포함분 기준 분당 0.004달러, 초과 0.006달러이며 저장소는 기가바이트·일당 0.0048달러입니다. RunsOn은 월 러너 실행 횟수에 따른 연 라이선스(Starter 연 350달러, 월 5만 회 미만)만 팔고 AWS에 원가를 직접 지급합니다. 자체 계산기 기준 4가상 코어 스팟으로 5분 작업 1만 개가 월 142.68달러입니다. 4가상 코어 리눅스로 월 5분 작업 1만 개 기준 3년 총비용은 RunsOn 5,136.48달러, Namespace 9,000달러, Depot 22,068달러입니다.",
+  "numberOfItems": 15,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Depot Developer — 월 $20 GitHub Actions 2,000분 + 25 GB",
+      "description": "샌드박스 2,000분, GitHub Actions 2,000분, 컨테이너 빌드 500분, 캐시·저장소·패키지 25기가바이트, 통과 테스트 100만 건, 사용자 1명, 커뮤니티 지원, 동시성 제한 없음, 2~64가상 코어 인텔·Arm 리눅스·윈도우·맥 러너",
+      "url": "https://depot.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Depot Startup — 월 $200 GitHub Actions 2만 분 + 250 GB",
+      "description": "샌드박스 2만 분, GitHub Actions 2만 분, 컨테이너 빌드 5,000분, 저장소 250기가바이트, 사용자 무제한, 역할 기반 접근, 이메일 지원, 16가상 코어 컨테이너 빌더, 7일 체험",
+      "url": "https://depot.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Depot Business — 맞춤 사용량·볼륨 할인, 맞춤 포함량",
+      "description": "맞춤 사용료와 볼륨 할인, 자사 AWS 계정 배포, 전용 인프라, 그래픽 처리 장치 빌드, 고정 IP, 방화벽 규칙, 프라이빗링크, SAML·계정 자동 연동 통합 로그인, 감사 로그, 슬랙 커넥트, AWS 마켓플레이스 결제",
+      "url": "https://depot.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Depot GitHub Actions 러너 크기 — 분당 $0.006 2가상 코어 1배 · 4가상 코어 $0.012 2배",
+      "description": "리눅스·Arm: 2가상 코어 $0.006(1배), 4 $0.012(2배), 8 $0.024(4배), 16 $0.048(8배), 32 $0.096(16배), 64 $0.192(32배). 윈도우 $0.008~$0.256, 맥(8가상 코어) 분당 $0.08",
+      "url": "https://depot.dev/docs/github-actions/runner-types",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Depot 저장소·빌드·저장소 배포망 — GB·월당 $0.20 컨테이너 빌드 분당 $0.04 · 빠른 배포망 $0.10/GB",
+      "description": "컨테이너 빌드 캐시, Depot 캐시, Depot 저장소를 하나로 묶어 매시간 표본한 월 평균. 기본 16가상 코어 빌더 분당 $0.04. 기본 배포망 전송 무료. 통과 테스트 100만 건 이후 건당 $0.000001",
+      "url": "https://depot.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Namespace Developer — 월 $0 사용한 만큼 초과 요율로 결제",
+      "description": "사용한 만큼 컴퓨트, 도커 빌드 개당 $0.05, 개발 환경 분당 $0.004부터, 관리형 GitHub 러너, 임시 환경, 리눅스 AMD64·ARM64, 애플 실리콘 맥, 리눅스 동시 가상 코어 32개, 최대 3시간 인스턴스, 30일 체험",
+      "url": "https://namespace.so/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Namespace Team — 월 $100 유닛분 10만 + 도커 빌드 1,000",
+      "description": "CI와 원격 빌드에 함께 쓰는 유닛분 10만, 도커 빌드 1,000회(추가 1,000회당 $10), 캐시 스냅샷 5,000 GB·시간 무료, 캐시 저장소 3,000 GB·일 무료, 리눅스 동시 가상 코어 64개, 최대 5시간 인스턴스, 윈도우, 이메일 지원, 30일 체험",
+      "url": "https://namespace.so/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Namespace Business — 월 $250 유닛분 25만 + 도커 빌드 2,500",
+      "description": "유닛분 25만, 도커 빌드 2,500회, 스냅샷 15,000 GB·시간 무료, 저장소 9,000 GB·일 무료, 리눅스 동시 가상 코어 160개, 최대 24시간 인스턴스, 큰 모양, 윈도우, 전용 슬랙 채널, 역할 기반 접근",
+      "url": "https://namespace.so/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Namespace 리눅스 러너 요율 — 포함분 분당 $0.004 4가상 코어·8 GB · 초과 $0.006",
+      "description": "포함분/초과(분당): 2가상 코어·4 GB $0.002/$0.003, 2가상 코어·8 GB와 4가상 코어·8 GB $0.004/$0.006, 4가상 코어·16 GB와 8가상 코어·16 GB $0.008/$0.012, 8가상 코어·32 GB와 16가상 코어·32 GB $0.016/$0.024, 16가상 코어·64 GB와 32가상 코어·64 GB $0.032/$0.048, 32가상 코어·128 GB $0.064/$0.096",
+      "url": "https://namespace.so/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Namespace 맥·저장소 요율 — 맥 분당 $0.04 4가상 코어·7 GB 포함분 · 초과 $0.06",
+      "description": "맥(애플 M4 Pro, 일부 M2 Pro, 배수 10): 4가상 코어·7 GB $0.04/$0.06, 6·14 GB $0.06/$0.09, 12·28 GB $0.12/$0.18. 저장소: 저장소·GitHub 아티팩트·터보레포·그래들 캐시 기가바이트·월당 $0.20, 캐시 볼륨 저장소 GB·일당 $0.0048, 스냅샷 GB·시간당 $0.002, Bazel CAS 기가바이트·월당 $0.20과 적중 1,000회당 $0.10",
+      "url": "https://namespace.so/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "RunsOn Starter — 연 $350 월 5만 회 미만 · 월 약 $29.17",
+      "description": "모든 GitHub 조직과 AWS 계정을 덮는 라이선스 하나, Flex와 Fleet, 모든 릴리스와 이미지, 이메일 지원과 커뮤니티 슬랙, 좌석·분당 수수료 없음, 15일 무료 체험(결제 정보 필요)",
+      "url": "https://runs-on.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "RunsOn Growth / Scale / Enterprise — 연 $1,050 Growth 5만~20만 · Scale $2,100 · Enterprise $4,200",
+      "description": "Growth 5만~19만9,999회 연 $1,050, Scale 20만~49만9,999회 연 $2,100, Enterprise 50만 회 이상 연 $4,200(실행 무제한, 서버·에이전트 소스 코드, 우선 슬랙 커넥트 지원, 홈페이지 로고 선택, AWS 마켓플레이스 또는 카드 결제)",
+      "url": "https://runs-on.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "RunsOn AWS 비용 예시(계산기) — 월 $106.49 1만 개×5분, 스팟 m8a.xlarge, us-east-1",
+      "description": "AWS 러너 $106.49 + 제어 서버 $7.02 + 라이선스 $29.17 = 월 $142.68. 작업마다 시작·종료 30초, 러너당 최소 1분 과금, 30기가바이트 gp3와 공인 IPv4 포함, 스팟은 가장 싼 지역의 7일 평균",
+      "url": "https://runs-on.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "RunsOn 비상업용 무료 라이선스 — 라이선스 $0 비영리·오픈소스·교육자·개인",
+      "description": "RunsOn으로 연결되는 공개 링크를 다는 조건으로 전체 기능 사용, AWS 비용은 그대로 부담, 라이선스 요금 없음",
+      "url": "https://runs-on.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "비교 기준 GitHub 호스팅 Actions 러너 — 분당 $0.012 리눅스 4코어 · 2코어 $0.006",
+      "description": "GitHub 호스팅 리눅스 2코어 분당 $0.006, 4코어 $0.012, 8코어 $0.022, 16코어 $0.042, 32코어 $0.082, 64코어 $0.162, 96코어 $0.252. 윈도우 2코어 $0.010, 맥 3·4코어 $0.062, 12코어 $0.077",
+      "url": "https://docs.github.com/en/billing/reference/actions-minute-multipliers",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/depot-vs-namespace-vs-runs-on-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "4가상 코어로 한 달에 5분 작업 1만 개를 돌리면 어디가 가장 싼가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "RunsOn Starter가 자체 계산기 기준 월 142.68달러(3년 5,136.48달러)로 가장 쌉니다. 연 350달러 라이선스, AWS 스팟 러너 106.49달러, AWS 제어 서버 7.02달러입니다. Namespace Team은 20만 유닛분 초과분을 더해 월 250달러(3년 9,000달러), Depot은 Startup 월 680달러(3년 24,480달러)이고 Developer는 월 613달러(3년 22,068달러)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Depot이 4가상 코어에서 왜 이렇게 비싼가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depot의 4가상 코어 러너는 분당 0.012달러로 GitHub 호스팅 4코어와 같고 포함 시간에 2배 배수가 붙습니다. 그래서 경과 50,000분이 과금 100,000분이 되어 분당 0.006달러로 $588~$480의 초과 요금이 플랜 요금 위에 붙습니다. Depot의 강점은 더 낮은 정가가 아니라 캐시 속도와 작업별 올림 없음입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Namespace 유닛분은 무엇인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "컴퓨트 유닛 하나는 1가상 코어와 2기가바이트 램을 1분 쓰는 값에 플랫폼 배수를 곱한 것입니다. 리눅스 1, 윈도우 2, 맥 10, 애플 실리콘 리눅스 7입니다. 4가상 코어·8기가바이트 리눅스 러너는 분당 유닛분 4를消耗합니다. Team 월 100은 10만 유닛분(이 크기로 25,000분), Business 월 250은 25만 유닛분입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Namespace의 포함분과 초과는 어떻게 다른가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모든 크기에 요율이 둘입니다. 포함분 요율은 플랜의 포함 유닛분이 남아 있는 동안 적용되는 값(4가상 코어·8기가바이트 분당 0.004달러)이고 초과 요율은 그 뒤의 값(분당 0.006달러로 50% 높음)입니다. Developer 플랜은 사용한 만큼 내며 초과 요율로 청구됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "RunsOn 라이선스는 어떻게 작동하나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "RunsOn은 월 러너 실행 횟수로 정한 회사당 연 라이선스 하나를 팝니다. Starter는 5만 회 미만 연 350달러, Growth는 5만~19만9,999회 연 1,050달러, Scale은 20만~49만9,999회 연 2,100달러, Enterprise는 50만 회 이상 연 4,200달러입니다. 좌석·분당 수수료가 없고 인프라는 AWS에 직접 지급하며 Starter·Growth·Scale은 15일 체험이 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "RunsOn에서 무엇이 실행 횟수로 계산되나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GitHub Actions 작업을 위해 러너를 띄우려는 시도나 용량을 확보하려는 시도입니다. 동시에 도는 작업 4개짜리 작업 흐름은 보통 4회로 세고, 재시도마다 다시 세며, 러너를 띄우려고 한 실패·취소 작업도 셉니다. 다른 러너에서 돈 작업은 세지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "BuildJet은 어떻게 되었나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BuildJet for GitHub Actions는 종료되었습니다. buildjet.com 홈페이지에 “BuildJet for GitHub Actions가 종료되었습니다”라는 공지가 있고 buildjet.com/pricing은 404를 반환합니다. 그래서 이번 비교의 세 번째 서비스로 Namespace를 사용했습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "RunsOn에 캐시 저장소가 포함되나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. RunsOn 계산기는 캐시 저장소, 데이터 전송, 세금이 별도이며 AWS가 청구한다고 적습니다. 106.49달러 러너 금액에는 5분 작업 1만 개, 작업마다 30초의 시작·종료, 30기가바이트 gp3 디스크와 공인 IPv4가 포함됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료로 쓸 수 있는 방법이 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Namespace Developer는 월 0달러 사용한 만큼이고 모든 플랜에 30일 체험이 있습니다. Depot은 Developer와 Startup에 7일 체험을 줍니다. RunsOn은 유료 플랜에 15일 체험이 있고 비영리·오픈소스·교육자·개인 프로젝트에는 공개 링크 표시 조건의 무료 라이선스가 있습니다(AWS 비용은 그대로 부담)."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Depot vs Namespace vs RunsOn 가격 비교",
+      "item": "https://a2alabs.dev/depot-vs-namespace-vs-runs-on-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Depot vs Namespace vs RunsOn 2027: GitHub Actions 고속 러너 분당 요금·캐시 저장소 추가금·월 기본료 비교",
+  "description": "2027-01-01 23:50 KST 확인, 세금 전 미국 달러. Depot은 월 20달러(Developer, GitHub Actions 2,000분·저장소 25기가바이트 포함) 또는 월 200달러(Startup, 2만 분·250기가바이트)에 가상 코어 2개 기준 분당 0.006달러이고 4가상 코어는 두 배인 0.012달러이며 저장소 초과분은 기가바이트·월당 0.20달러입니다. Namespace는 사용한 만큼 또는 월 100달러 Team(10만 유닛분)·월 250달러 Business(25만 유닛분)이고 4가상 코어·8기가바이트 리눅스 러너가 포함분 기준 분당 0.004달러, 초과 0.006달러이며 저장소는 기가바이트·일당 0.0048달러입니다. RunsOn은 월 러너 실행 횟수에 따른 연 라이선스(Starter 연 350달러, 월 5만 회 미만)만 팔고 AWS에 원가를 직접 지급합니다. 자체 계산기 기준 4가상 코어 스팟으로 5분 작업 1만 개가 월 142.68달러입니다. 4가상 코어 리눅스로 월 5분 작업 1만 개 기준 3년 총비용은 RunsOn 5,136.48달러, Namespace 9,000달러, Depot 22,068달러입니다.",
+  "url": "https://a2alabs.dev/depot-vs-namespace-vs-runs-on-pricing.html",
+  "image": "https://a2alabs.dev/en/og/depot-vs-namespace-vs-runs-on-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Depot vs Namespace vs RunsOn 가격 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2027-01-01 23:50 KST 확인 · 미국 달러</li>
+      <li>GitHub Actions 러너 · 분당 요금, 배수, 캐시 저장소, 월 기본료</li>
+      <li>Depot · Namespace · RunsOn</li>
+    </ul>
+    <h1>
+      Depot vs Namespace vs RunsOn 2027: GitHub Actions 고속 러너 분당 요금·캐시 저장소 추가금·월 기본료 비교
+      <span class="h1-sub">분당 배수와 포함 시간, 캐시 저장소, 월 기본료까지 세면 고속 GitHub Actions 러너는 어디가 가장 쌀까?</span>
+    </h1>
+    <div class="lede">
+      <p>GitHub Actions 기본 러너는 2코어 리눅스 기준 분당 0.006달러(4코어 0.012달러)를 받고 작업마다 분 단위로 올림합니다. 고속 러너 서비스는 청구서를 서로 다른 방향에서 줄입니다. Depot은 더 큰 러너와 빠른 캐시, 작업별 올림 없음을 팔고, Namespace는 “유닛분”이라는 단위로 컴퓨트를 팔며 포함량이 넉넉하고, RunsOn은 연 라이선스만 팔고 AWS에 직접 내게 합니다. 2027-01-01 23:50 KST에 <strong>Depot</strong>, <strong>Namespace</strong>, <strong>RunsOn</strong>의 공식 요금 페이지와 GitHub 자체 Actions 요금표를 직접 읽었습니다.</p>
+      <p><strong>4가상 코어 리눅스 러너로 한 달에 5분짜리 작업 1만 개, 캐시 50기가바이트</strong>를 쓰는 기준으로 <strong>RunsOn Starter가 월 142.68달러(3년 5,136.48달러)</strong>로 가장 쌉니다. 연 350달러 라이선스(월 29.17달러), AWS 스팟 러너 106.49달러, AWS 제어 서버 7.02달러를 RunsOn 자체 계산기로 계산한 값입니다. <strong>Namespace Team은 월 250달러(3년 9,000달러)</strong>입니다. 이 작업이 쓰는 20만 유닛분이 포함 10만 유닛분을 넘어 25,000분에 대해 초과 요금 분당 0.006달러가 월 100달러 플랜 위에 붙습니다. 25만 유닛분을 포함하는 Business도 월 250달러로 Total이 같습니다. <strong>Depot은 Startup 월 680달러(3년 24,480달러)</strong>, Developer는 월 613달러입니다. 4가상 코어 러너가 분당 0.012달러이고 2배 배수가 붙어 5만 경과 분이 10만 과금 분이 되기 때문입니다.</p>
+      <p>참고: 이 비교의 원래 세 번째 서비스였던 BuildJet은 종료되었습니다. buildjet.com에는 “BuildJet for GitHub Actions가 종료되었습니다”라는 공지가 있고 요금 주소는 404를 반환합니다. 그래서 같은 범주의 현역 서비스인 Namespace로 교체하고 slug도 그에 맞게 바꿨습니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-01T23:50+09:00">2027-01-01 23:50 KST</time> (14:50 UTC)</li>
+      <li><strong>기준</strong>고속 GitHub Actions 러너 · 분당 요금, 크기 배수, 포함 시간, 캐시 저장소, 월 기본료 · 세금 전 미국 달러</li>
+      <li><strong>통화</strong>세금 전 미국 달러</li>
+      <li><strong>플랜</strong>Depot Developer/Startup/Business · Namespace Developer/Team/Business · RunsOn Starter/Growth/Scale</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-01 23:50 KST · USD · GitHub Actions 러너 · 분당 요금, 배수, 캐시 저장소, 월 기본료 · official pages · Prices may change</p>
+        <p>이 페이지에는 제휴·협찬 링크가 없습니다. 모든 링크는 각 사업자 공식 요금 페이지나 안내 문서로 바로 연결되고 수수료를 받지 않습니다. 세 서비스에서 빌드를 돌리거나 캐시 속도 향상을 측정하지 않았습니다. 아래 요율, 포함 시간, 배수, 저장소 가격은 2027-01-01 23:50 KST 공식 페이지에 표시된 값이며 세금 전 미국 달러입니다. 3년 총비용은 명시한 시나리오를 가정해 직접 계산한 값이고, RunsOn의 AWS 러너 금액은 같은 작업에 대해 RunsOn 자체 계산기가 보여 주는 값이며 캐시 저장소, 데이터 전송, 세금은 빠져 있습니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 4가상 코어로 한 달에 5분 작업 1만 개를 돌릴 때 어느 고속 러너가 가장 쌀까? — 한눈에 보기</h2>
+      <p class="section-lead"><strong>RunsOn Starter가 3년 총비용 5,136.48달러(월 142.68달러)로 가장 쌉니다.</strong> 4가상 코어 리눅스 러너로 5분 작업 1만 개를 돌리면 연 350달러 라이선스, AWS 스팟 컴퓨트 106.49달러, AWS 제어 서버 7.02달러로 RunsOn 자체 계산기가 계산합니다. <strong>Namespace Team은 3년 9,000달러(월 250달러)</strong>입니다. 20만 유닛분이 포함 10만 유닛분을 넘어 25,000분이 초과 요금 분당 0.006달러를 냅니다. 월 250달러 Business는 25만 유닛분을 포함해 같은 작업을 모두 덮으며 Total도 같은 250달러입니다. <strong>Depot Startup은 3년 24,480달러(월 680달러)</strong>이고 Developer는 월 613달러입니다. 4가상 코어 요율이 분당 0.012달러이고 2배 배수가 포함 시간을 두 배 빨리 소진해 5만 경과 분이 10만 과금 분이 됩니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · DEPOT VS NAMESPACE VS RUNSON · 확인 2027-01-01 23:50 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">한눈에 보기 — 작업량, 러너 크기, 캐시 저장소, AWS 계정 직접 관리 여부에 따른 추천 (미국 달러, 2027-01-01 23:50 KST 확인)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">4가상 코어 리눅스·캐시 50기가바이트로 한 달 5분 작업 1만 개 기준 3년 총비용 최저</th>
+                <td><strong>RunsOn(Starter)</strong></td>
+                <td><span class="price-main">월 $142.68</span><br><span class="price-sub">연 $350 라이선스 + AWS 원가 · 3년 $5,136.48</span></td>
+                <td>월 러너 실행 5만 회 미만 연 라이선스 $350(월 $29.17). 4가상 코어 AWS 스팟 러너(1만 개×5분에 RunsOn 계산기 월 $106.49, 30기가바이트 gp3와 공인 IPv4 포함), AWS 제어 서버 월 $7.02. Flex와 Fleet 포함, 좌석·분당 수수료 없음</td>
+                <td class="qa-trap">계산기는 스팟 가격을 7일 평균으로 가정하고 작업마다 시작·종료 30초를 더한 뒤 1분 단위로 올림합니다. 켜 둔 자원(온디맨드)이나 더 긴 시작 시간은 더 비쌉니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">AWS 계정 관리 없이 넉넉한 포함 유닛분을 쓰고 싶을 때</th>
+                <td><strong>Namespace(Team)</strong></td>
+                <td><span class="price-main">월 $250</span><br><span class="price-sub">플랜 $100 + 초과 $150 · 3년 $9,000.00</span></td>
+                <td>Team 월 $100에 10만 유닛분과 도커 빌드 1,000회 포함. 4가상 코어·8기가바이트 리눅스 러너는 포함분 기준 분당 $0.004, 초과 시 분당 $0.006. 캐시 저장소 3,000 GB·일과 스냅샷 5,000 GB·시간 무료. 30일 체험</td>
+                <td class="qa-trap">요율이 “포함분”과 “초과”로 나뉩니다. 분당 $0.004은 포함 유닛분이 남아 있을 때만 적용되고, 넘으면 같은 러너가 50% 비싸집니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 기본료 없이 사용한 만큼만 내고 싶은 작은 팀</th>
+                <td><strong>Namespace(Developer)</strong></td>
+                <td><span class="price-main">월 $307.20</span><br><span class="price-sub">사용한 만큼 분당 $0.006 · 3년 $11,059.20</span></td>
+                <td>Developer 월 $0, 초과 요율로 사용한 만큼: 4가상 코어·8기가바이트 리눅스 분당 $0.006. 캐시 볼륨 저장소 GB·일당 $0.0048, 도커 빌드 개당 $0.05. 컴퓨트 30일 무료 체험</td>
+                <td class="qa-trap">이 규모에서는 월 $100 Team이 Developer보다 이미 쌉니다. $100을 내면 포함분 요율 $0.004 기준 40만 달러어치에 해당하는 10만 유닛분을 받습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 플랜과 단일 청구서, 빠른 캐시를 원하는 팀</th>
+                <td><strong>Depot(Developer)</strong></td>
+                <td><span class="price-main">월 $613</span><br><span class="price-sub">플랜 $20 + 분 $588 + 저장소 $5 · 3년 $22,068.00</span></td>
+                <td>Developer 월 $20에 GitHub Actions 2,000분, 샌드박스 2,000분, 컨테이너 빌드 500분, 저장소 25기가바이트 포함. 4가상 코어 리눅스 러너 분당 $0.012(2배 배수), 저장소 초과 기가바이트·월당 $0.20, 1분 최소 없음. 2~64가상 코어 인텔·Arm, 리눅스·윈도우·맥 러너</td>
+                <td class="qa-trap">포함 시간이 과금 분 기준이라 4가상 코어 러너는 2,000분 포함량을 경과 1,000분 만에 다 씁니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">사용자 무제한과 저장소 250기가바이트가 필요한 더 큰 팀</th>
+                <td><strong>Depot(Startup)</strong></td>
+                <td><span class="price-main">월 $680</span><br><span class="price-sub">플랜 $200 + 분 $480 · 3년 $24,480.00</span></td>
+                <td>Startup 월 $200에 GitHub Actions 2만 분, 샌드박스 2만 분, 컨테이너 빌드 5,000분, 저장소 250기가바이트, 사용자 무제한, 역할 기반 접근, 이메일 지원 포함. 7일 체험, 통합 로그인 선택 월 $500</td>
+                <td class="qa-trap">Startup의 추가 포함 18,000분은 정가로 $108어치인데 플랜은 Developer보다 월 $180 비쌉니다. 이 차액은 사용자와 저장소 몫입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">8·16·32가상 코어 같은 큰 러너나 맥 빌드</th>
+                <td><strong>세 서비스 분당 요금 비교</strong></td>
+                <td><span class="price-main">$0.012~$0.192</span><br><span class="price-sub">Depot 4~64가상 코어 · Namespace $0.008~$0.032 · RunsOn AWS 원가</span></td>
+                <td>Depot 리눅스 분당: 4가상 코어 $0.012(2배), 8 $0.024(4배), 16 $0.048(8배), 32 $0.096(16배), 64 $0.192(32배), 맥 $0.08, 윈도우 $0.008~$0.256. Namespace 리눅스 분당: 8가상 코어·32기가바이트 $0.016 포함분, 16·64 $0.032, 32·128 $0.064, 64·256 $0.16. 맥 4가상 코어 $0.04 포함분($0.06 초과). RunsOn은 모든 EC2 크기를 AWS 정가로</td>
+                <td class="qa-trap">큰 러너가 자동으로 싸지지 않습니다. Depot 2배 배수에서는 4가상 코어 러너가 포함 시간을 절반만 씁니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">모든 총비용의 가정: 4가상 코어 리눅스 x64 러너로 한 달에 5분 작업 10,000개(작업 분 50,000), 캐시 50기가바이트를 한 달 내내 보관, 사용자 1명, 세금 전, 36개월. Depot: 4가상 코어 분당 $0.012에 2배 배수라 50,000 × 2 = 과금 100,000분. Developer는 100,000 − 2,000 = 98,000 × $0.006 = $588 + $20 + 저장소 $5(포함 25기가바이트 초과 25기가바이트) = 월 $613 → $22,068.00. Startup은 100,000 − 20,000 = 80,000 × $0.006 = $480 + $200 = 월 $680 → $24,480.00. Namespace: 4가상 코어·8기가바이트 배수 4라 10,000 × 5 × 4 = 20만 유닛분. Developer(사용한 만큼)는 러너 50,000분 × $0.006 = $300 + 50기가바이트 × 30일 × $0.0048 = $7.20 → 월 $307.20 → $11,059.20. Team $100은 10만 유닛분 포함이라 25,000분 초과 × $0.006 = $150 → 월 $250 → $9,000.00. Business $250은 25만 유닛분 포함 → 월 $250 → $9,000.00. RunsOn: Starter 연 $350(월 $29.17) + AWS 러너 $106.49 + AWS 제어 서버 $7.02 = 월 $142.68 → $5,136.48. RunsOn 계산기의 us-east-1 스팟 m8a.xlarge, 작업마다 시작·종료 30초 포함, 러너당 최소 1분 과금, 30기가바이트 gp3와 공인 IPv4 포함, AWS 요율 2026-12-30 갱신 기준.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">RunsOn Starter가 3년 5,136.48달러(월 142.68달러)로 가장 쌉니다. AWS에 원가만 지급하고 연 350달러 라이선스만 내기 때문입니다. Namespace Team은 20만 유닛분 초과분을 더해 3년 9,000달러(월 250달러), Depot은 Startup 3년 24,480달러(Developer 22,068달러)입니다. 4가상 코어 러너가 분당 0.012달러이고 포함 시간을 2배로 세기 때문입니다.</p>
+        <ul class="tldr-points">
+          <li><strong>Depot:</strong> Developer 월 $20(사용자 1명, GitHub Actions 2,000분, 샌드박스 2,000분, 컨테이너 빌드 500분, 저장소 25기가바이트), Startup 월 $200(사용자 무제한, 2만·2만·5,000분·250기가바이트, 역할 기반 접근, 이메일 지원), Business 맞춤. 러너는 2가상 코어 분당 $0.006, 4 $0.012, 8 $0.024, 16 $0.048, 32 $0.096, 64 $0.192, 윈도우 $0.008~$0.256, 맥 $0.08입니다. 저장소 기가바이트·월당 $0.20, 컨테이너 빌드 분당 $0.04, 빠른 배포망 기가바이트당 $0.10, 샌드박스 초당·가상 코어당 $0.00005입니다.</li>
+          <li><strong>Namespace:</strong> Developer 월 $0 사용한 만큼, Team 월 $100(10만 유닛분, 도커 빌드 1,000), Business 월 $250(25만 유닛분, 빌드 2,500), Enterprise 맞춤. 유닛분은 1가상 코어·2기가바이트를 1분 쓰는 값에 플랫폼 배수를 곱합니다(리눅스 1, 윈도우 2, 맥 10, 애플 실리콘 리눅스 7). 리눅스 4가상 코어·8기가바이트는 포함분 분당 $0.004, 초과 분당 $0.006, 맥 4가상 코어는 $0.04($0.06 초과)입니다.</li>
+          <li><strong>Namespace 저장소:</strong> 캐시 볼륨 스냅샷 GB·시간당 $0.002(Team 5,000 GB·시간 무료), 캐시 볼륨 저장소 GB·일당 $0.0048(Team 3,000 GB·일 무료), 컨테이너 저장소·GitHub 아티팩트·터보레포·그래들 캐시 기가바이트·월당 $0.20, 도커 빌드 1,000회 추가당 $10입니다.</li>
+          <li><strong>RunsOn:</strong> 월 러너 실행 횟수에 따른 회사당 연 라이선스 하나입니다. Starter 5만 회 미만 연 $350, Growth 5만~19만9,999회 연 $1,050, Scale 20만~49만9,999회 연 $2,100, Enterprise 50만 회 이상 연 $4,200. 좌석·분당 수수료가 없고 AWS에 직접 지급합니다. Starter·Growth·Scale은 15일 체험, 비상업용은 링크 표시 조건으로 무료 라이선스, 유휴 스택은 월 약 $6.66입니다.</li>
+          <li><strong>실행 횟수 계산:</strong> 동시에 도는 작업 4개짜리 작업 흐름은 실행 4회로 셉니다. 재시도마다 다시 세고, 러너를 띄우려고 한 실패·취소 작업도 셉니다. 다른 러너에서 돈 작업은 세지 않습니다.</li>
+          <li><strong>GitHub 기본 비교:</strong> GitHub 호스팅 리눅스 러너는 2코어 분당 $0.006, 4코어 분당 $0.012입니다. RunsOn 계산기는 같은 5분 작업 1만 개를 GitHub 호스팅으로 돌리면 월 $600이라고 비교합니다. RunsOn Total의 4.2배입니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">3년 총비용 최저 · 월 $142.68</span>
+          <h3>RunsOn(Starter)</h3>
+          <p class="pick-price">연 $350 라이선스(월 $29.17) + AWS 원가 · 1만 개×5분 스팟 전부 포함 월 $142.68</p>
+          <p>분당 마진도 좌석 요금도 없습니다. AWS에 직접 내고 RunsOn에는 실행 횟수별 연 라이선스만 냅니다. 계산기 기준 4가상 코어 5분 작업 1만 개가 스팟으로 월 142.68달러이고 GitHub 호스팅은 600달러입니다. 다만 AWS 계정, 캐시 저장소, 켜 둔 자원 선택은 내 몫입니다.</p>
+          <a class="pick-link" href="#card-runson">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">포함 유닛분과 사용한 만큼 요금 · Team 월 $250</span>
+          <h3>Namespace</h3>
+          <p class="pick-price">Team 월 $100(10만 유닛분) · Business 월 $250(25만) · 4가상 코어 포함분 분당 $0.004, 초과 $0.006</p>
+          <p>Team 한도를 넘으면 3년 9,000달러(월 250달러)로 괜찮은 선택이고 30일 체험도 줍니다. 포함분과 초과 요율 차이가 50%이고, 이 사용량에서는 사용한 만큼 내는 Developer가 Team보다 비쌉니다.</p>
+          <a class="pick-link" href="#card-namespace">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">월 플랜과 빠른 캐시 · Startup 월 $680</span>
+          <h3>Depot</h3>
+          <p class="pick-price">Developer 월 $20(2,000분, 25기가바이트) · Startup 월 $200(2만 분, 250기가바이트) · 4가상 코어 분당 $0.012에 2배 배수</p>
+          <p>작업별 올림이 없고 2~64가상 코어 리눅스·윈도우·맥 러너와 공유 저장소(기가바이트·월당 $0.20)를 줍니다. 다만 4가상 코어 요율이 GitHub 호스팅과 같은 분당 0.012달러이고 2배 배수가 포함 시간을 두 배 빨리 소진합니다.</p>
+          <a class="pick-link" href="#card-depot">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 고속 러너 가격에는 어떤 함정이 있을까? — 결제 전 함정·주의</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">GitHub Actions 러너 가격 뒤에 숨은 일곱 가지 함정</p>
+            <p><strong>Depot의 포함 시간은 경과 분이 아니라 과금 분입니다.</strong> Depot 안내는 과금 분이 경과 분에 러너 크기 배수를 곱한 값이라고 적습니다. 2가상 코어 1배, 4가상 코어 2배, 8가상 코어 4배, 16가상 코어 8배, 32가상 코어 16배, 64가상 코어 32배이고 “내는 돈은 전체 과금 분에서 플랜 포함 분을 뺀 값”입니다. 4가상 코어 작업은 Developer의 2,000분을 경과 1,000분 만에 다 쓰고, 4가상 코어 가격은 분당 $0.012로 GitHub 호스팅 4코어와 같습니다.</p>
+            <p><strong>Depot Startup의 큰 포함량은 분만 보면 손해입니다.</strong> Startup은 Developer보다 월 $180 비싸고 포함 분이 18,000분 늘어나는데 $0.006 기준으로 $108어치입니다. 업그레이드 이유는 사용자 무제한, 25기가바이트 대신 250기가바이트 저장소(초과분 기가바이트·월당 $0.20), 역할 기반 접근입니다. Startup의 통합 로그인은 선택 사항으로 월 $500입니다.</p>
+            <p><strong>Namespace의 싼 요율은 “포함분”이고 초과 요율은 50% 비쌉니다.</strong> 요금표는 모든 모양에 포함분 요율과 초과 요율을 둡니다. 4가상 코어·8기가바이트 리눅스는 포함분 분당 $0.004, 초과 분당 $0.006이고 이 차이는 모든 크기에 있습니다(8가상 코어 $0.016 대 $0.024, 맥 4가상 코어 $0.04 대 $0.06). 포함분은 플랜 유닛분 안에서만 적용되고 사용한 만큼 내는 Developer는 초과 요율로 청구됩니다.</p>
+            <p><strong>Namespace는 시계 분이 아니라 유닛분을 셉니다.</strong> 유닛분 하나는 1가상 코어와 2기가바이트를 1분 쓰는 값에 플랫폼 배수를 곱한 것입니다(리눅스 1, 윈도우 2, 맥 10, 애플 실리콘 리눅스 7). 4가상 코어·8기가바이트 작업은 분당 유닛분 4를 쓰므로 Team의 10만 유닛분은 이 크기에서 25,000분(약 416시간)뿐입니다. 최소 1분으로 올리고 다음 15초는 버립니다.</p>
+            <p><strong>RunsOn의 실행 횟수는 “성공한 작업”보다 넓습니다.</strong> RunsOn은 작업을 위해 러너를 띄우려고 한 시도나 용량을 확보하려는 시도를 셉니다. 동시에 도는 작업 4개짜리 작업 흐름은 4회, 재시도마다 다시 세고, 러너를 띄우려 한 실패·취소 작업도 셉니다. 플랜이 월 실행 횟수로 정해져 불안정한 테스트의 재시도가 쌓이면 5만 회부터 Growth(연 $1,050)로 밀려납니다.</p>
+            <p><strong>RunsOn의 금액은 가정이 붙은 AWS 원가입니다.</strong> AWS 러너 $106.49는 지난 7일 동안 가장 싼 지역의 스팟 m8a.xlarge 평균을 가정하고, 작업마다 시작·종료 30초를 더하고, 작업마다 최소 1분으로 올림하며, 30기가바이트 gp3 디스크와 공인 IPv4를 포함합니다. 캐시 저장소, 데이터 전송, 세금은 별도입니다. 유휴 스택도 작업이 0개여도 제어 서버에 월 약 $6.66이 들고, 스팟 대신 켜 둔 자원을 쓰면 더 비쌉니다.</p>
+            <p><strong>저장소와 캐시 요금은 분당 경쟁 밖에 있습니다.</strong> Depot은 플랜을 넘으면 기가바이트·월당 $0.20(월 평균을 매시간 표본)이고 빠른 배포망 저장소 전송은 기가바이트당 $0.10입니다. Namespace는 캐시 볼륨 저장소 GB·일당 $0.0048, 스냅샷 GB·시간당 $0.002를 무료 한도 위에서 받고 저장소·GitHub 아티팩트·터보레포·그래들 캐시는 기가바이트·월당 $0.20입니다. RunsOn은 캐시 저장소를 AWS 청구서로 넘깁니다. 캐시 50기가바이트는 월 요율로 10달러, Namespace의 GB·일 요율로는 7.20달러입니다.</p>
+          <p class="quote">Depot 요금 페이지: “Developer 월 $20 … GitHub Actions 2,000분 … 캐시·저장소·패키지 25 GB … Startup 월 $200 … GitHub Actions 2만 분 … 250 GB … 추가 사용료: GitHub Actions 러너 분당 $0.006(2가상 코어 리눅스 기본) … 컨테이너 빌드 분당 $0.04(16가상 코어 빌더 기본) … 캐시·저장소·패키지 기가바이트·월당 $0.20.” Depot 안내 문서: “depot-ubuntu-24.04 2 CPU $0.006 1배 … depot-ubuntu-24.04-4 4 CPU $0.012 2배 … depot-ubuntu-24.04-8 8 CPU $0.024 4배 … 과금 분은 경과 분에 배수를 곱한 값 … 내는 돈은 전체 과금 분에서 플랜 포함 분을 뺀 값.” Namespace 요금: “Team 월 $100 … 10만 유닛분 … Business 월 $250 … 25만 유닛분 … 컴퓨트 유닛은 1가상 코어+2 GB 램을 1분 쓰는 값에 플랫폼 배수를 곱한 것 … 리눅스 4가상 코어 8 GB 배수 4 포함분 $0.004/분 초과 $0.006/분 … 캐시 볼륨 스냅샷 GB·시간당 $0.002 … 캐시 볼륨 저장소 GB·일당 $0.0048 … GitHub 아티팩트 GB·월당 $0.2.” RunsOn 요금: “Starter 월 5만 회 미만 연 $350 … Growth 5만~19만9,999회 연 $1,050 … Scale 20만~49만9,999회 연 $2,100 … 회사당 라이선스 하나 … RunsOn은 좌석이나 분당 수수료를 받지 않습니다 … 작업마다 m8a.xlarge 러너 하나를 띄웁니다. 작업마다 시작·종료 30초를 더하고 러너당 최소 1분을 청구합니다 … 작업이 0개여도 제어 서버는 월 약 $6.66입니다.”</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> Depot·Namespace·RunsOn의 플랜·분당 요금·저장소 비용은 어떻게 다른가? — 전체 비교표</h2>
+      <p class="section-lead">세 요금표에 공개된 모든 플랜, 분당 요율, 배수, 포함량, 저장소 요금을 담았습니다. Depot Developer·Startup·Business와 러너 크기, Namespace Developer·Team·Business와 유닛분 모양, RunsOn Starter·Growth·Scale·Enterprise와 AWS 계산기 가정을 가격, 포함 내용, 한도, 결제 조건, 함정과 함께 정리했습니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>GitHub Actions 러너 서비스 비교 — 세금 전 미국 달러, 2027-01-01 23:50 KST 확인</caption>
+          <thead>
+            <tr>
+              <th scope="col">서비스 · 플랜<br><span class="th-sub">등급 또는 러너</span></th>
+              <th scope="col">가격<br><span class="th-sub">미국 달러, 세금 전</span></th>
+              <th scope="col">포함 내용<br><span class="th-sub">포함분, 기능</span></th>
+              <th scope="col">한도<br><span class="th-sub">상한, 동시성</span></th>
+              <th scope="col">결제 조건<br><span class="th-sub">배수, 초과 요금</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 빠뜨린 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Depot</span>
+                <span class="prod-name">Developer</span>
+              </th>
+              <td><span class="price-main">월 $20</span><span class="price-sub">GitHub Actions 2,000분 + 25 GB</span><span class="cta-cell"><a class="cta-sm" href="https://depot.dev/pricing" data-tool="depot" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Depot">요금 확인</a></span></td>
+              <td>샌드박스 2,000분, GitHub Actions 2,000분, 컨테이너 빌드 500분, 캐시·저장소·패키지 25기가바이트, 통과 테스트 100만 건, 사용자 1명, 커뮤니티 지원, 동시성 제한 없음, 2~64가상 코어 인텔·Arm 리눅스·윈도우·맥 러너</td>
+              <td>사용자 1명·저장소 25기가바이트, 이메일 지원·역할 기반 접근·통합 로그인 없음, 7일 체험</td>
+              <td>2가상 코어 기준 분당 $0.006, 4가상 코어 $0.012, 저장소 기가바이트·월당 $0.20, 빌드 분당 $0.04</td>
+              <td class="trap-cell">포함 2,000분은 과금 분 기준이라 4가상 코어 러너는 경과 1,000분에 다 씁니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Depot</span>
+                <span class="prod-name">Startup</span>
+              </th>
+              <td><span class="price-main">월 $200</span><span class="price-sub">GitHub Actions 2만 분 + 250 GB</span><span class="cta-cell"><a class="cta-sm" href="https://depot.dev/pricing" data-tool="depot" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Depot">요금 확인</a></span></td>
+              <td>샌드박스 2만 분, GitHub Actions 2만 분, 컨테이너 빌드 5,000분, 저장소 250기가바이트, 사용자 무제한, 역할 기반 접근, 이메일 지원, 16가상 코어 컨테이너 빌더, 7일 체험</td>
+              <td>통합 로그인 선택 월 $500, 자사 클라우드 배포·감사 로그·고정 IP·전용 인프라 없음(Business)</td>
+              <td>초과 분당 $0.006(2가상 코어 기준), 저장소 기가바이트·월당 $0.20</td>
+              <td class="trap-cell">추가 포함 18,000분은 $108어치인데 플랜은 $180 더 비쌉니다. 사용자와 저장소를 사는 것입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Depot</span>
+                <span class="prod-name">Business</span>
+              </th>
+              <td><span class="price-main">맞춤</span><span class="price-sub">사용량·볼륨 할인, 맞춤 포함량</span><span class="cta-cell"><a class="cta-sm" href="https://depot.dev/pricing" data-tool="depot" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Depot">요금 확인</a></span></td>
+              <td>맞춤 사용료와 볼륨 할인, 자사 AWS 계정 배포, 전용 인프라, 그래픽 처리 장치 빌드, 고정 IP, 방화벽 규칙, 프라이빗링크, SAML·계정 자동 연동 통합 로그인, 감사 로그, 슬랙 커넥트, AWS 마켓플레이스 결제</td>
+              <td>견적 방식, 정가 없음</td>
+              <td>협상</td>
+              <td class="trap-cell">기업 기능(통합 로그인, 자사 클라우드 배포, 그래픽 처리 장치 빌드, 감사 로그)이 모두 이 비공개 등급에서 시작됩니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Depot</span>
+                <span class="prod-name">GitHub Actions 러너 크기</span>
+              </th>
+              <td><span class="price-main">분당 $0.006</span><span class="price-sub">2가상 코어 1배 · 4가상 코어 $0.012 2배</span><span class="cta-cell"><a class="cta-sm" href="https://depot.dev/docs/github-actions/runner-types" data-tool="depot" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Depot">요금 확인</a></span></td>
+              <td>리눅스·Arm: 2가상 코어 $0.006(1배), 4 $0.012(2배), 8 $0.024(4배), 16 $0.048(8배), 32 $0.096(16배), 64 $0.192(32배). 윈도우 $0.008~$0.256, 맥(8가상 코어) 분당 $0.08</td>
+              <td>크기는 러너 라벨로 작업마다 선택, 초 단위로 추적하고 월 단위 청구, 1분 최소 없음</td>
+              <td>과금 분 = 경과 분 × 배수, 포함 분은 과금 분에서 차감</td>
+              <td class="trap-cell">4가상 코어 $0.012는 GitHub 호스팅 4코어와 같습니다. Depot의 강점은 요금이 아니라 캐시 속도입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Depot</span>
+                <span class="prod-name">저장소·빌드·저장소 배포망</span>
+              </th>
+              <td><span class="price-main">GB·월당 $0.20</span><span class="price-sub">컨테이너 빌드 분당 $0.04 · 빠른 배포망 $0.10/GB</span><span class="cta-cell"><a class="cta-sm" href="https://depot.dev/pricing" data-tool="depot" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Depot">요금 확인</a></span></td>
+              <td>컨테이너 빌드 캐시, Depot 캐시, Depot 저장소를 하나로 묶어 매시간 표본한 월 평균. 기본 16가상 코어 빌더 분당 $0.04. 기본 배포망 전송 무료. 통과 테스트 100만 건 이후 건당 $0.000001</td>
+              <td>플랜 초과 저장소 기가바이트·월당 $0.20, 빠른 배포망은 첫 기가바이트부터 과금</td>
+              <td>Developer에서 캐시 50기가바이트: 25기가바이트 초과 × $0.20 = 월 $5</td>
+              <td class="trap-cell">저장소는 매시간 표본한 월 평균이라 오래된 캐시를 지우기 전까지 계속 청구됩니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Namespace</span>
+                <span class="prod-name">Developer</span>
+              </th>
+              <td><span class="price-main">월 $0</span><span class="price-sub">사용한 만큼 초과 요율로 결제</span><span class="cta-cell"><a class="cta-sm" href="https://namespace.so/pricing" data-tool="namespace" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Namespace">요금 확인</a></span></td>
+              <td>사용한 만큼 컴퓨트, 도커 빌드 개당 $0.05, 개발 환경 분당 $0.004부터, 관리형 GitHub 러너, 임시 환경, 리눅스 AMD64·ARM64, 애플 실리콘 맥, 리눅스 동시 가상 코어 32개, 최대 3시간 인스턴스, 30일 체험</td>
+              <td>포함 유닛분 없음, 윈도우·애플 실리콘 리눅스 없음, 최대 3시간 인스턴스. 캐시 스냅샷 GB·시간당 $0.002, 저장소 GB·일당 $0.0048로 무료 한도 없음</td>
+              <td>4가상 코어·8기가바이트 리눅스 분당 $0.006 → 50,000분 $300 + 50기가바이트 × 30일 × $0.0048 = $7.20</td>
+              <td class="trap-cell">20만 유닛분에서는 Team($100)이 사용한 만큼($300)보다 쌉니다. 무료 플랜은 작은 사용량용입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Namespace</span>
+                <span class="prod-name">Team</span>
+              </th>
+              <td><span class="price-main">월 $100</span><span class="price-sub">유닛분 10만 + 도커 빌드 1,000</span><span class="cta-cell"><a class="cta-sm" href="https://namespace.so/pricing" data-tool="namespace" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Namespace">요금 확인</a></span></td>
+              <td>CI와 원격 빌드에 함께 쓰는 유닛분 10만, 도커 빌드 1,000회(추가 1,000회당 $10), 캐시 스냅샷 5,000 GB·시간 무료, 캐시 저장소 3,000 GB·일 무료, 리눅스 동시 가상 코어 64개, 최대 5시간 인스턴스, 윈도우, 이메일 지원, 30일 체험</td>
+              <td>유닛분 10만 초과 시 초과 요율(4가상 코어·8기가바이트 분당 $0.006). 큰 모양·24시간 인스턴스·전용 슬랙은 Business</td>
+              <td>20만 유닛분(1만 개 × 5분 × 4) → 10만 초과 = 러너 기준 25,000분 × $0.006 = $150 → 월 $250</td>
+              <td class="trap-cell">유닛분은 분이 아닙니다. 10만 유닛분은 4가상 코어·8기가바이트 러너로 25,000분뿐입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Namespace</span>
+                <span class="prod-name">Business</span>
+              </th>
+              <td><span class="price-main">월 $250</span><span class="price-sub">유닛분 25만 + 도커 빌드 2,500</span><span class="cta-cell"><a class="cta-sm" href="https://namespace.so/pricing" data-tool="namespace" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Namespace">요금 확인</a></span></td>
+              <td>유닛분 25만, 도커 빌드 2,500회, 스냅샷 15,000 GB·시간 무료, 저장소 9,000 GB·일 무료, 리눅스 동시 가상 코어 160개, 최대 24시간 인스턴스, 큰 모양, 윈도우, 전용 슬랙 채널, 역할 기반 접근</td>
+              <td>고메모리 인스턴스는 Enterprise 전용. 맥 동시 가상 코어 48개</td>
+              <td>이 작업의 20만 유닛분이 25만 포함량에 그대로 들어가 월 $250</td>
+              <td class="trap-cell">이 규모에서는 Business와 Team이 같은 250달러입니다. Team 한도를 넘으면 Business가 더 나은 거래입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Namespace</span>
+                <span class="prod-name">리눅스 러너 요율</span>
+              </th>
+              <td><span class="price-main">포함분 분당 $0.004</span><span class="price-sub">4가상 코어·8 GB · 초과 $0.006</span><span class="cta-cell"><a class="cta-sm" href="https://namespace.so/pricing" data-tool="namespace" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Namespace">요금 확인</a></span></td>
+              <td>포함분/초과(분당): 2가상 코어·4 GB $0.002/$0.003, 2가상 코어·8 GB와 4가상 코어·8 GB $0.004/$0.006, 4가상 코어·16 GB와 8가상 코어·16 GB $0.008/$0.012, 8가상 코어·32 GB와 16가상 코어·32 GB $0.016/$0.024, 16가상 코어·64 GB와 32가상 코어·64 GB $0.032/$0.048, 32가상 코어·128 GB $0.064/$0.096</td>
+              <td>컴퓨트 유닛은 1가상 코어+2 GB 램을 1분 쓰는 값에 플랫폼 배수(리눅스 1)를 곱함. 최소 1분, 15초는 버림</td>
+              <td>Team 포함분 요율에서 유닛분 하나가 $0.001</td>
+              <td class="trap-cell">모든 크기에 요율이 둘입니다. 낮은 “포함분” 요율은 플랜 포함 유닛분 안에서만 적용됩니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Namespace</span>
+                <span class="prod-name">맥·저장소 요율</span>
+              </th>
+              <td><span class="price-main">맥 분당 $0.04</span><span class="price-sub">4가상 코어·7 GB 포함분 · 초과 $0.06</span><span class="cta-cell"><a class="cta-sm" href="https://namespace.so/pricing" data-tool="namespace" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Namespace">요금 확인</a></span></td>
+              <td>맥(애플 M4 Pro, 일부 M2 Pro, 배수 10): 4가상 코어·7 GB $0.04/$0.06, 6·14 GB $0.06/$0.09, 12·28 GB $0.12/$0.18. 저장소: 저장소·GitHub 아티팩트·터보레포·그래들 캐시 기가바이트·월당 $0.20, 캐시 볼륨 저장소 GB·일당 $0.0048, 스냅샷 GB·시간당 $0.002, Bazel CAS 기가바이트·월당 $0.20과 적중 1,000회당 $0.10</td>
+              <td>맥 동시 가상 코어 Developer 12, Team 24, Business 48. 애플 실리콘 리눅스는 7배 배수에 초기 접근 단계</td>
+              <td>캐시 50기가바이트 보관은 GB·일 $0.0048 기준 월 $7.20(Team은 3,000 GB·일까지 무료)</td>
+              <td class="trap-cell">저장소가 월이 아니라 일·시간 단위로 적혀 있습니다. 30배, 730배 차이를 확인하세요.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">RunsOn</span>
+                <span class="prod-name">Starter</span>
+              </th>
+              <td><span class="price-main">연 $350</span><span class="price-sub">월 5만 회 미만 · 월 약 $29.17</span><span class="cta-cell"><a class="cta-sm" href="https://runs-on.com/pricing" data-tool="runson" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — RunsOn">요금 확인</a></span></td>
+              <td>모든 GitHub 조직과 AWS 계정을 덮는 라이선스 하나, Flex와 Fleet, 모든 릴리스와 이미지, 이메일 지원과 커뮤니티 슬랙, 좌석·분당 수수료 없음, 15일 무료 체험(결제 정보 필요)</td>
+              <td>월 5만 회 미만. 배포하면 AWS 요금이 시작됨. 체험 종료 전에 취소하지 않으면 연 요금 청구</td>
+              <td>Stripe로 연 요금 결제, AWS는 원가로 지급 + 제어 서버 월 약 $6.66~7.02</td>
+              <td class="trap-cell">라이선스는 연 단위이고 체험 종료 때 청구됩니다. 유휴 스택도 AWS에 월 약 $6.66이 듭니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">RunsOn</span>
+                <span class="prod-name">Growth / Scale / Enterprise</span>
+              </th>
+              <td><span class="price-main">연 $1,050</span><span class="price-sub">Growth 5만~20만 · Scale $2,100 · Enterprise $4,200</span><span class="cta-cell"><a class="cta-sm" href="https://runs-on.com/pricing" data-tool="runson" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — RunsOn">요금 확인</a></span></td>
+              <td>Growth 5만~19만9,999회 연 $1,050, Scale 20만~49만9,999회 연 $2,100, Enterprise 50만 회 이상 연 $4,200(실행 무제한, 서버·에이전트 소스 코드, 우선 슬랙 커넥트 지원, 홈페이지 로고 선택, AWS 마켓플레이스 또는 카드 결제)</td>
+              <td>플랜을 넘어도 작업은 계속 돌지만 2개월 연속 넘으면 업그레이드를 요청할 수 있고 15일 안에 사용량을 맞춰야 함</td>
+              <td>연 결제, Enterprise는 AWS 마켓플레이스 구매 가능</td>
+              <td class="trap-cell">실행 횟수는 러너 시작 시도마다 셉니다. 병렬 작업이나 재시도가 횟수를 늘립니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">RunsOn</span>
+                <span class="prod-name">AWS 비용 예시(계산기)</span>
+              </th>
+              <td><span class="price-main">월 $106.49</span><span class="price-sub">1만 개×5분, 스팟 m8a.xlarge, us-east-1</span><span class="cta-cell"><a class="cta-sm" href="https://runs-on.com/pricing" data-tool="runson" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — RunsOn">요금 확인</a></span></td>
+              <td>AWS 러너 $106.49 + 제어 서버 $7.02 + 라이선스 $29.17 = 월 $142.68. 작업마다 시작·종료 30초, 러너당 최소 1분 과금, 30기가바이트 gp3와 공인 IPv4 포함, 스팟은 가장 싼 지역의 7일 평균</td>
+              <td>캐시 저장소·데이터 전송·세금 별도. AWS 요율 2026-12-30 갱신. 스팟 대신 켜 둔 자원을 쓰면 더 비쌈</td>
+              <td>같은 1만 개 작업의 GitHub 호스팅 4코어 비교: 월 $600(분당 $0.012)</td>
+              <td class="trap-cell">$106.49는 스팟을 가정합니다. 켜 둔 자원(온디맨드)을 쓰면 청구서가 크게 달라집니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">RunsOn</span>
+                <span class="prod-name">비상업용 무료 라이선스</span>
+              </th>
+              <td><span class="price-main">라이선스 $0</span><span class="price-sub">비영리·오픈소스·교육자·개인</span><span class="cta-cell"><a class="cta-sm" href="https://runs-on.com/pricing" data-tool="runson" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — RunsOn">요금 확인</a></span></td>
+              <td>RunsOn으로 연결되는 공개 링크를 다는 조건으로 전체 기능 사용, AWS 비용은 그대로 부담, 라이선스 요금 없음</td>
+              <td>공개 링크 표시 조건, 상업적 사용은 유료 플랜</td>
+              <td>AWS 비용만</td>
+              <td class="trap-cell">무료는 라이선스뿐입니다. AWS 러너와 제어 서버 청구서는 남습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">15</span>
+                <span class="prod-brand">비교 기준</span>
+                <span class="prod-name">GitHub 호스팅 Actions 러너</span>
+              </th>
+              <td><span class="price-main">분당 $0.012</span><span class="price-sub">리눅스 4코어 · 2코어 $0.006</span><span class="cta-cell"><a class="cta-sm" href="https://docs.github.com/en/billing/reference/actions-minute-multipliers" data-tool="github" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 비교 기준">요금 확인</a></span></td>
+              <td>GitHub 호스팅 리눅스 2코어 분당 $0.006, 4코어 $0.012, 8코어 $0.022, 16코어 $0.042, 32코어 $0.082, 64코어 $0.162, 96코어 $0.252. 윈도우 2코어 $0.010, 맥 3·4코어 $0.062, 12코어 $0.077</td>
+              <td>작업마다 다음 정수 분으로 올림. 포함 시간은 GitHub Free·Pro 개인 계정에만 있고 유료 플랜에서는 금액 한도에서 차감</td>
+              <td>4코어로 5분 작업 1만 개 = 월 $600(RunsOn 비교 기준)</td>
+              <td class="trap-cell">작업별 올림과 4코어 정가 $0.012가 모든 고속 러너가 넘어야 하는 기준선입니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">가격은 2027-01-01 23:50 KST 확인한 세금 전 미국 달러 표시가입니다. “미공개”는 요금 페이지에 요율이 없다는 뜻입니다. Depot과 Namespace는 분당 요율을 미국 달러로 표시하며, Namespace는 플랜 안의 분을 “포함분”, 초과분을 “초과”라고 부릅니다. RunsOn은 연 라이선스만 팔고 AWS 비용은 AWS에 직접 냅니다. $106.49와 $7.02는 RunsOn 자체 계산기가 위 작업에 대해 보여 주는 값입니다. GitHub 호스팅 요금은 GitHub의 분 배수 안내 문서에서 가져왔습니다. BuildJet은 종료되어 포함하지 않았습니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 러너 서비스는 무엇을 포함하고 결론은 어떻게 되나? — 플랜 상세</h2>
+      <p class="section-lead">Depot, Namespace, RunsOn을 알파벳 순으로 정리했습니다. 플랜 요금, 분당 과금 구조, 저장소 규칙과 각 서비스에 대한 결론을 담았습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-depot" aria-labelledby="card-card-depot-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">월 플랜, 작업별 올림 없음 · Startup 월 $680</span>
+          </div>
+          <h3 id="card-card-depot-title">Depot — 월 $20 또는 $200, 이후 2가상 코어 기준 과금 분당 $0.006</h3>
+          <p class="card-price">Developer 월 $20(2,000분, 25 GB) · Startup 월 $200(2만 분, 250 GB) · 러너 2가상 코어 분당 $0.006, 4 $0.012, 8 $0.024 · 저장소 GB·월당 $0.20</p>
+          <dl class="specs">
+            <dt>플랜</dt><dd>Developer 월 $20(사용자 1명, GitHub Actions 2,000분, 샌드박스 2,000분, 빌드 500분, 25기가바이트), Startup 월 $200(사용자 무제한, 2만·2만·5,000분·250기가바이트, 역할 기반 접근, 이메일 지원), Business 맞춤</dd>
+            <dt>러너 요율</dt><dd>리눅스·Arm 분당: 2가상 코어 $0.006(1배), 4 $0.012(2배), 8 $0.024(4배), 16 $0.048(8배), 32 $0.096(16배), 64 $0.192(32배). 윈도우 $0.008~$0.256, 맥 $0.08</dd>
+            <dt>배수</dt><dd>과금 분 = 경과 분 × 크기 배수. 포함 분은 과금 분에서 차감. 초 단위 추적, 1분 최소 없음</dd>
+            <dt>저장소 등</dt><dd>캐시·저장소·패키지 기가바이트·월당 $0.20(매시간 평균), 컨테이너 빌드 16가상 코어 빌더 분당 $0.04, 통과 테스트 건당 $0.000001, 빠른 배포망 기가바이트당 $0.10</dd>
+            <dt>추가</dt><dd>Startup 통합 로그인 선택 월 $500, Developer·Startup 7일 체험, 사용 한도 설정 가능</dd>
+            <dt>3년 총비용</dt><dd>Developer 월 $613 → $22,068.00 · Startup 월 $680 → $24,480.00(4가상 코어·5분·1만 개·50 GB 시나리오)</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 플랜이 정돈되어 있고 작업별 올림이 없으며 러너 범위(2~64가상 코어, 윈도우·맥)가 가장 넓습니다. 다만 4가상 코어 분당 $0.012가 GitHub 호스팅 정가와 같고 2배 배수가 포함 시간을 두 배로 세서 이 시나리오에서는 총비용이 가장 높습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">depot.dev — 요금</span>
+                <a class="cta" href="https://depot.dev/pricing" data-tool="depot" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Depot">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">depot.dev — 러너 종류 안내</span>
+                <a class="cta" href="https://depot.dev/docs/github-actions/runner-types" data-tool="depot" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — depot.dev — 러너 종류 안내">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-namespace" aria-labelledby="card-card-namespace-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">포함 유닛분, 월 기본료 없음 · Team 월 $250</span>
+          </div>
+          <h3 id="card-card-namespace-title">Namespace — Team 월 $100에 10만 유닛분, Business 월 $250에 25만 유닛분</h3>
+          <p class="card-price">Developer 월 $0 사용한 만큼 · Team 월 $100 · Business 월 $250 · 4가상 코어·8 GB 리눅스 포함분 분당 $0.004, 초과 $0.006</p>
+          <dl class="specs">
+            <dt>플랜</dt><dd>Developer 월 $0 사용한 만큼, Team 월 $100(유닛분 10만, 도커 빌드 1,000, 동시 가상 코어 64개, 5시간 인스턴스), Business 월 $250(유닛분 25만, 빌드 2,500, 160가상 코어, 24시간 인스턴스, 큰 모양, 슬랙), Enterprise 맞춤</dd>
+            <dt>유닛분</dt><dd>유닛분 하나 = 1가상 코어·2 GB 램을 1분 쓰는 값 × 플랫폼 배수(리눅스 1, 윈도우 2, 맥 10, 애플 실리콘 리눅스 7). 최소 1분, 15초 버림</dd>
+            <dt>리눅스 요율</dt><dd>포함분/초과(분당): 4가상 코어·8 GB $0.004/$0.006, 8가상 코어·32 GB $0.016/$0.024, 16·64 $0.032/$0.048, 32·128 $0.064/$0.096, 64·256 $0.16/$0.24</dd>
+            <dt>맥 요율</dt><dd>애플 M4 Pro: 4가상 코어·7 GB 포함분 $0.04·초과 $0.06, 6·14 GB $0.06/$0.09, 12·28 GB $0.12/$0.18</dd>
+            <dt>저장소</dt><dd>저장소·GitHub 아티팩트·터보레포·그래들 캐시 GB·월당 $0.20, 캐시 볼륨 저장소 GB·일당 $0.0048, 스냅샷 GB·시간당 $0.002. Team은 저장소 3,000 GB·일과 스냅샷 5,000 GB·시간 무료</dd>
+            <dt>3년 총비용</dt><dd>Developer 월 $307.20 → $11,059.20 · Team 월 $250 → $9,000.00 · Business 월 $250 → $9,000.00</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> Team 한도를 넘는 규모에 가장 잘 맞습니다. 20만 유닛분에서는 Team과 Business가 둘 다 월 250달러이고 Business가 전부를 덮습니다. 다만 “포함분” 요율은 플랜 안에서만 적용되고 유닛분은 가상 코어 가중치라 4가상 코어 러너는 한 번에 4를 먹습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">namespace.so — 요금</span>
+                <a class="cta" href="https://namespace.so/pricing" data-tool="namespace" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Namespace">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">namespace.so — 요금(마크다운)</span>
+                <a class="cta" href="https://namespace.so/pricing.md" data-tool="namespace" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — namespace.so — 요금(마크다운)">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-runson" aria-labelledby="card-card-runson-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">총비용 최저 · AWS 원가로 월 $142.68</span>
+          </div>
+          <h3 id="card-card-runson-title">RunsOn — 월 실행 횟수별 연 라이선스 하나, AWS에는 직접 지급</h3>
+          <p class="card-price">Starter 연 $350(5만 회 미만) · Growth 연 $1,050 · Scale 연 $2,100 · Enterprise 연 $4,200 · AWS 원가</p>
+          <dl class="specs">
+            <dt>라이선스 등급</dt><dd>월 러너 실행 횟수 기준: Starter 5만 회 미만 연 $350, Growth 5만~19만9,999회 연 $1,050, Scale 20만~49만9,999회 연 $2,100, Enterprise 50만 회 이상 연 $4,200</dd>
+            <dt>분당 수수료 없음</dt><dd>회사당 라이선스 하나로 모든 GitHub 조직과 AWS 계정을 덮음. Flex와 Fleet 포함. 좌석·분당 수수료 없음</dd>
+            <dt>계산기 예시</dt><dd>1만 개×5분, 4가상 코어 스팟 m8a.xlarge, us-east-1: 라이선스 $29.17 + AWS 러너 $106.49 + 제어 서버 $7.02 = 월 $142.68. GitHub 호스팅 월 $600</dd>
+            <dt>AWS 가정</dt><dd>작업마다 시작·종료 30초, 러너당 최소 1분 과금, 30기가바이트 gp3와 공인 IPv4 포함, 스팟은 가장 싼 지역 7일 평균, AWS 요율 2026-12-30 갱신</dd>
+            <dt>체험·무료</dt><dd>Starter·Growth·Scale 15일 무료 체험(결제 정보 필요), 공개 링크 조건 비상업용 무료 라이선스, 유휴 스택 월 약 $6.66</dd>
+            <dt>3년 총비용</dt><dd>월 $142.68 × 36 = $5,136.48(라이선스 3년 $1,050 + AWS $4,086.48)</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 분당 마진이 없어 AWS 정가와 연 350달러 라이선스만 내면 되므로 3년 5,136.48달러로 크게 앞섭니다. 대신 AWS 계정, 캐시 저장소, 데이터 전송을 직접 맡고, 재시도가 많은 작업 흐름은 더 높은 실행 등급으로 밀릴 수 있습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">runs-on.com — 요금</span>
+                <a class="cta" href="https://runs-on.com/pricing" data-tool="runson" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — RunsOn">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">runs-on.com — 안내 문서</span>
+                <a class="cta" href="https://runs-on.com/docs/" data-tool="runson" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — runs-on.com — 안내 문서">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 러너 요금 페이지가 밝히지 않은 가격은 무엇인가? — 미공개 항목</h2>
+      <p class="section-lead">요금 페이지에 없는 요율이 있습니다. 추정하지 않고 빠진 항목을 그대로 적었습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>BuildJet — 모든 가격</strong> — BuildJet for GitHub Actions는 종료되었습니다. buildjet.com/pricing은 404이고 홈페이지에 종료 공지가 있습니다.</li>
+              <li><strong>RunsOn — 켜 둔 자원(온디맨드) 금액</strong> — 계산기는 스팟을 기본으로 하고 7일 평균을 씁니다. 읽은 페이지 본문에는 온디맨드 EC2 Total이 표시되지 않았습니다.</li>
+              <li><strong>RunsOn — 캐시 저장소와 데이터 전송</strong> — AWS가 직접 청구하며 RunsOn 요금 페이지에 없습니다.</li>
+              <li><strong>Depot — Business 가격</strong> — 맞춤 포함량과 볼륨 할인은 견적이며 정가가 없습니다.</li>
+              <li><strong>Depot — Startup 통합 로그인</strong> — 선택 사항 월 $500으로 적혀 있고 그 이상의 조건은 없습니다.</li>
+              <li><strong>Namespace — Enterprise 가격</strong> — 볼륨 할인이 붙는 맞춤 가격이며 금액이 없습니다.</li>
+              <li><strong>Namespace — 고메모리 모양</strong> — Enterprise 전용이며 요율이 없습니다.</li>
+          </ul>
+          <p>공개되지 않은 가격은 추측하지 않고 “미공개”로 적었습니다. 등급을 약정하기 전에 사업자 계산기를 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 3년 러너 총비용은 어떻게 계산했나? — 확인 범위</h2>
+      <p class="section-lead">2027-01-01 23:50 KST 공개 요율만 사용해 하나의 작업량으로 계산했습니다. 빌드를 돌리거나 캐시 속도 향상을 측정하지 않았습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">2027-01-01 23:50 KST 공개 요율만 사용해 하나의 작업량으로 계산했습니다. 빌드를 돌리거나 캐시 속도 향상을 측정하지 않았습니다.</p>
+        <ul class="tldr-points">
+          <li><strong>가정:</strong> 4가상 코어 리눅스 x64 러너로 한 달에 5분 작업 1만 개(작업 분 50,000), 캐시 50기가바이트를 한 달 내내 보관, 사용자 1명, 세금 전, 36개월, AWS us-east-1.</li>
+          <li><strong>Depot:</strong> 4가상 코어는 분당 $0.012에 2배 배수 → 과금 10만 분. Developer: 98,000 × $0.006 = $588 + $20 + 저장소 $5 = 월 $613 → $22,068.00. Startup: 80,000 × $0.006 = $480 + $200 = 월 $680 → $24,480.00.</li>
+          <li><strong>Namespace:</strong> 4가상 코어·8기가바이트는 배수 4 → 20만 유닛분. Developer: 러너 50,000분 × $0.006 = $300 + 저장소 $7.20 = 월 $307.20 → $11,059.20. Team: $100 + 25,000분 초과 × $0.006 = $150 → 월 $250 → $9,000.00. Business: $250으로 25만 유닛분 포함 → $9,000.00.</li>
+          <li><strong>RunsOn:</strong> Starter 연 $350(월 $29.17) + AWS 러너 $106.49 + AWS 제어 서버 $7.02 = 월 $142.68 → 3년 $5,136.48. 같은 1만 개×5분 작업을 us-east-1 스팟 m8a.xlarge로 돌린 RunsOn 자체 계산기 값입니다.</li>
+          <li><strong>총비용에서 뺀 것:</strong> 세금, RunsOn의 캐시 저장소·데이터 전송(AWS가 청구), 그리고 스팟 용량이 중단되거나 그날 가격이 달라질 수 있다는 점.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 고속 GitHub Actions 러너를 고르기 전에 무엇을 확인해야 하나? — 체크리스트</h2>
+      <p class="section-lead">크기 배수부터 실행 횟수의 정의까지 여덟 가지를 순서대로 확인하세요.</p>
+      <ol class="steps">
+          <li>러너 크기별 경과 작업 분을 적으세요. Depot은 경과 분 × 배수(4가상 코어 2배), Namespace는 유닛분(4가상 코어·8기가바이트 분당 4)을 셉니다.</li>
+          <li>4가상 코어 분당 요율을 비교하세요. Depot $0.012, Namespace 포함분 $0.004(초과 $0.006), RunsOn은 AWS 스팟 원가, GitHub 호스팅 $0.012입니다.</li>
+          <li>플랜 포함량을 배수로 나누세요. Depot Developer 2,000 과금 분 = 4가상 코어 경과 1,000분, Namespace Team 10만 유닛분 = 4가상 코어·8기가바이트 25,000분입니다.</li>
+          <li>겉으로 보이는 요율이 아니라 초과 요율을 보세요. Namespace 초과는 포함분보다 50% 비싸고, Depot 초과는 4가상 코어 러너에서도 과금 분당 $0.006입니다.</li>
+          <li>캐시 저장소를 더하세요. Depot은 25기가바이트(Developer) 또는 250기가바이트(Startup) 초과 시 기가바이트·월당 $0.20, Namespace는 GB·일당 $0.0048에 Team 3,000 GB·일 무료, RunsOn은 AWS 청구서로 넘어갑니다.</li>
+          <li>동시성과 세션 한도를 보세요. Namespace Developer 32가상 코어·3시간, Team 64가상 코어·5시간, Business 160가상 코어·24시간. Depot은 모든 플랜에서 동시성 제한이 없습니다.</li>
+          <li>월 최소 요금을 확인하세요. Depot $20/$200, Namespace $0/$100/$250, RunsOn은 연 $350(월 약 $29.17)에 작업이 0개여도 AWS 제어 서버 월 약 $6.66~7.02가 붙습니다.</li>
+          <li>RunsOn의 “실행”이 무엇인지 세세요. 병렬 작업, 재시도, 실패한 시도가 모두 들어가고 등급 경계는 월 5만, 20만, 50만 회입니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Depot·Namespace·RunsOn 요금에 대해 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>4가상 코어로 한 달에 5분 작업 1만 개를 돌리면 어디가 가장 싼가?</span></h3>
+          <p>RunsOn Starter가 자체 계산기 기준 월 142.68달러(3년 5,136.48달러)로 가장 쌉니다. 연 350달러 라이선스, AWS 스팟 러너 106.49달러, AWS 제어 서버 7.02달러입니다. Namespace Team은 20만 유닛분 초과분을 더해 월 250달러(3년 9,000달러), Depot은 Startup 월 680달러(3년 24,480달러)이고 Developer는 월 613달러(3년 22,068달러)입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Depot이 4가상 코어에서 왜 이렇게 비싼가?</span></h3>
+          <p>Depot의 4가상 코어 러너는 분당 0.012달러로 GitHub 호스팅 4코어와 같고 포함 시간에 2배 배수가 붙습니다. 그래서 경과 50,000분이 과금 100,000분이 되어 분당 0.006달러로 $588~$480의 초과 요금이 플랜 요금 위에 붙습니다. Depot의 강점은 더 낮은 정가가 아니라 캐시 속도와 작업별 올림 없음입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Namespace 유닛분은 무엇인가?</span></h3>
+          <p>컴퓨트 유닛 하나는 1가상 코어와 2기가바이트 램을 1분 쓰는 값에 플랫폼 배수를 곱한 것입니다. 리눅스 1, 윈도우 2, 맥 10, 애플 실리콘 리눅스 7입니다. 4가상 코어·8기가바이트 리눅스 러너는 분당 유닛분 4를消耗합니다. Team 월 100은 10만 유닛분(이 크기로 25,000분), Business 월 250은 25만 유닛분입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Namespace의 포함분과 초과는 어떻게 다른가?</span></h3>
+          <p>모든 크기에 요율이 둘입니다. 포함분 요율은 플랜의 포함 유닛분이 남아 있는 동안 적용되는 값(4가상 코어·8기가바이트 분당 0.004달러)이고 초과 요율은 그 뒤의 값(분당 0.006달러로 50% 높음)입니다. Developer 플랜은 사용한 만큼 내며 초과 요율로 청구됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>RunsOn 라이선스는 어떻게 작동하나?</span></h3>
+          <p>RunsOn은 월 러너 실행 횟수로 정한 회사당 연 라이선스 하나를 팝니다. Starter는 5만 회 미만 연 350달러, Growth는 5만~19만9,999회 연 1,050달러, Scale은 20만~49만9,999회 연 2,100달러, Enterprise는 50만 회 이상 연 4,200달러입니다. 좌석·분당 수수료가 없고 인프라는 AWS에 직접 지급하며 Starter·Growth·Scale은 15일 체험이 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>RunsOn에서 무엇이 실행 횟수로 계산되나?</span></h3>
+          <p>GitHub Actions 작업을 위해 러너를 띄우려는 시도나 용량을 확보하려는 시도입니다. 동시에 도는 작업 4개짜리 작업 흐름은 보통 4회로 세고, 재시도마다 다시 세며, 러너를 띄우려고 한 실패·취소 작업도 셉니다. 다른 러너에서 돈 작업은 세지 않습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>BuildJet은 어떻게 되었나?</span></h3>
+          <p>BuildJet for GitHub Actions는 종료되었습니다. buildjet.com 홈페이지에 “BuildJet for GitHub Actions가 종료되었습니다”라는 공지가 있고 buildjet.com/pricing은 404를 반환합니다. 그래서 이번 비교의 세 번째 서비스로 Namespace를 사용했습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>RunsOn에 캐시 저장소가 포함되나?</span></h3>
+          <p>아니요. RunsOn 계산기는 캐시 저장소, 데이터 전송, 세금이 별도이며 AWS가 청구한다고 적습니다. 106.49달러 러너 금액에는 5분 작업 1만 개, 작업마다 30초의 시작·종료, 30기가바이트 gp3 디스크와 공인 IPv4가 포함됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>무료로 쓸 수 있는 방법이 있나?</span></h3>
+          <p>Namespace Developer는 월 0달러 사용한 만큼이고 모든 플랜에 30일 체험이 있습니다. Depot은 Developer와 Startup에 7일 체험을 줍니다. RunsOn은 유료 플랜에 15일 체험이 있고 비영리·오픈소스·교육자·개인 프로젝트에는 공개 링크 표시 조건의 무료 라이선스가 있습니다(AWS 비용은 그대로 부담).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-01 23:50 KST에 읽은 공식 요금·안내 페이지입니다. 제휴 링크는 없습니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Depot — 요금</span></h3>
+          <p>https://depot.dev/pricing — Developer 월 $20(GitHub Actions 2,000분, 25 GB), Startup 월 $200(2만 분, 250 GB), Business 맞춤. GitHub Actions 2가상 코어 리눅스 기본 분당 $0.006, 컨테이너 빌드 분당 $0.04, 저장소 기가바이트·월당 $0.20, 샌드박스 초당·가상 코어당 $0.00005, 통과 테스트 $0.000001, 빠른 배포망 기가바이트당 $0.10. 배수·청구 단위·저장소 자주 묻는 질문.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Depot — GitHub Actions 러너 종류</span></h3>
+          <p>https://depot.dev/docs/github-actions/runner-types — 리눅스 2가상 코어 $0.006(1배)부터 64가상 코어 $0.192(32배)까지, 윈도우 $0.008~$0.256, 맥 $0.08. 과금 분 = 경과 분 × 배수, 포함 분은 과금 분에서 차감.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Namespace — 요금</span></h3>
+          <p>https://namespace.so/pricing 및 https://namespace.so/pricing.md — Developer 월 $0, Team 월 $100(10만 유닛분), Business 월 $250(25만 유닛분), Enterprise 맞춤. 유닛분 정의와 배수, 리눅스·윈도우·맥·애플 실리콘 리눅스 분당 포함분·초과 요율, 저장소 요율, 30일 체험.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>RunsOn — 요금</span></h3>
+          <p>https://runs-on.com/pricing — Starter 연 $350, Growth 연 $1,050, Scale 연 $2,100, Enterprise 연 $4,200(월 실행 횟수 기준). 좌석·분당 수수료 없음, AWS 원가 지급, 계산기 예시($29.17+$106.49+$7.02=$142.68 대 GitHub 호스팅 $600), 유휴 스택 월 약 $6.66, 15일 체험, 비상업용 무료 라이선스, 실행 횟수 자주 묻는 질문.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>RunsOn — 안내 문서</span></h3>
+          <p>https://runs-on.com/docs/ — 요금 페이지에서 참조한 Flex·Fleet 설치와 사용 안내.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>GitHub — Actions 분 배수</span></h3>
+          <p>https://docs.github.com/en/billing/reference/actions-minute-multipliers — GitHub 호스팅 리눅스 2코어 분당 $0.006, 4코어 $0.012, 8코어 $0.022, 16코어 $0.042, 32코어 $0.082, 64코어 $0.162, 96코어 $0.252. 윈도우 2코어 $0.010, 맥 3·4코어 $0.062, 12코어 $0.077.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>BuildJet — 종료 공지</span></h3>
+          <p>https://buildjet.com 및 https://buildjet.com/for-github-actions — “BuildJet for GitHub Actions가 종료되었습니다” 공지, https://buildjet.com/pricing은 404.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격과 조건은 2027-01-01 23:50 KST(14:50 UTC)에 세금 전 미국 달러로 확인했으며 바뀔 수 있습니다. 이 페이지는 독립 조사 자료이고 Depot, Namespace, RunsOn, GitHub과 제휴 관계가 없으며 제휴·협찬 링크가 없습니다. 3년 총비용은 명시한 시나리오를 가정해 직접 계산한 값이고 RunsOn의 AWS 금액은 같은 작업에 대한 RunsOn 자체 계산기 값으로 캐시 저장소, 데이터 전송, 세금이 빠져 있습니다. 빌드를 돌리거나 캐시 속도 향상을 측정하지 않았습니다. BuildJet은 종료되어 요금 페이지가 404입니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>파이어볼트 vs 스타트리 vs 머티리얼라이즈 2027: 실시간 분석 연산 시간, 저장료, 켜 둔 클러스터의 함정</title>
+  <meta name="description" content="파이어볼트·스타트리·머티리얼라이즈 요금을 2027-01-02에 확인했습니다. 파이어볼트는 초 단위 연산을 파이어볼트 단위(FBU)로 청구하고(미국 스탠더드 시간당 $0.23, 엔터프라이즈 $0.35), 저장은 TiB당 월 $27.07이며, 연산 최적화 S 엔진은 시간당 $0.92입니다. 스타트리 클라우드는 공개 서비스가 운영 vCPU 시간당 $0.21, 자체 클라우드(BYOC)가 vCPU 시간당 $0.11에 클라우드 요금이 별도입니다. 머티리얼라이즈는 연산 크레딧당 $1.50이고 가장 작은 M.1-pico 클러스터는 시간당 0.09크레딧(24시간 가동 월 약 $99), M.1-small은 시간당 6크레딧(월 $6,570)입니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/firebolt-vs-startree-vs-materialize-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/firebolt-vs-startree-vs-materialize-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/firebolt-vs-startree-vs-materialize-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/firebolt-vs-startree-vs-materialize-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/firebolt-vs-startree-vs-materialize-pricing.html">
+  <meta property="og:title" content="파이어볼트 vs 스타트리 vs 머티리얼라이즈 2027: 실시간 분석 연산 시간, 저장료, 켜 둔 클러스터의 함정">
+  <meta property="og:description" content="실시간 분석 플랫폼 세 곳의 서로 다른 기준. 파이어볼트는 초 단위 엔진 시간, 스타트리는 운영 vCPU 시간, 머티리얼라이즈는 클러스터 크기에 묶인 연산 크레딧으로 청구합니다.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/firebolt-vs-startree-vs-materialize-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="파이어볼트 vs 스타트리 vs 머티리얼라이즈 2027 요금 비교">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="파이어볼트 vs 스타트리 vs 머티리얼라이즈 2027: 실시간 분석 연산 시간, 저장료, 켜 둔 클러스터의 함정">
+  <meta name="twitter:description" content="실시간 분석 플랫폼 세 곳의 서로 다른 기준. 파이어볼트는 초 단위 엔진 시간, 스타트리는 운영 vCPU 시간, 머티리얼라이즈는 클러스터 크기에 묶인 연산 크레딧으로 청구합니다.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/firebolt-vs-startree-vs-materialize-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "파이어볼트 vs 스타트리 vs 머티리얼라이즈 2027: 실시간 분석 연산 시간, 저장료, 켜 둔 클러스터의 함정",
+  "url": "https://a2alabs.dev/firebolt-vs-startree-vs-materialize-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "파이어볼트·스타트리·머티리얼라이즈 요금을 2027-01-02에 확인했습니다. 파이어볼트는 초 단위 연산을 파이어볼트 단위(FBU)로 청구하고(미국 스탠더드 시간당 $0.23, 엔터프라이즈 $0.35), 저장은 TiB당 월 $27.07이며, 연산 최적화 S 엔진은 시간당 $0.92입니다. 스타트리 클라우드는 공개 서비스가 운영 vCPU 시간당 $0.21, 자체 클라우드(BYOC)가 vCPU 시간당 $0.11에 클라우드 요금이 별도입니다. 머티리얼라이즈는 연산 크레딧당 $1.50이고 가장 작은 M.1-pico 클러스터는 시간당 0.09크레딧(24시간 가동 월 약 $99), M.1-small은 시간당 6크레딧(월 $6,570)입니다.",
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "파이어볼트 파이어볼트 코어(자체 운영) — $0 무료 자체 운영 엔진. 기반 시설은 직접 부담",
+      "description": "자체 서버에 설치하는 파이어볼트 핵심 엔진, 자체 호스팅 무제한. 관리형 서비스는 포함되지 않음.",
+      "url": "https://docs.firebolt.io/managed-service/billing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "파이어볼트 스탠더드 — 연산 최적화 S — 시간당 $0.92 4 FBU × $0.23(미국) · 8 vCPU, 16GB, 475GB SSD · 24시간 월 $671.60 + 저장",
+      "description": "8 vCPU, 16GB 램, 475GB SSD 캐시로 저장 최적화 노드보다 약 절반 가격. 초 단위 청구, 자동 정지·재개, 역할 기반 접근 제어, 싱글 사인온, 다중 인증, 감사 기록. 무료 크레딧 $200.",
+      "url": "https://www.firebolt.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "파이어볼트 스탠더드 — 저장 최적화 S — 시간당 $1.84 8 FBU × $0.23(미국) · 8 vCPU, 16GB, 1,875GB SSD · 24시간 월 $1,343.20 + 저장",
+      "description": "같은 8 vCPU에 1,875GB SSD 캐시를 붙여 활성 자료가 큰 운영 작업에 맞춤. 초 단위 청구와 자동 정지.",
+      "url": "https://www.firebolt.io/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "파이어볼트 엔터프라이즈 — 연산 최적화 S — 시간당 $1.40 4 FBU × $0.35(미국) · 24시간 월 $1,022 + 저장",
+      "description": "스탠더드 기능에 AWS 사설 연결, 다중 클러스터 확장, 동시성 자동 확장, 의료 정보 보호 지원, 프리미엄 24시간 지원을 더함. 같은 8 vCPU·16GB 노드.",
+      "url": "https://docs.firebolt.io/managed-service/billing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "스타트리 공개 서비스 — vCPU 시간당 $0.21 운영 vCPU당 · 8 vCPU 24시간 월 $1,226.40 · 모두 포함",
+      "description": "완전 관리형 아파치 피노: 플랫폼, 관리형 서비스, 전용 기반 시설, 자동 확장, 백업, 보안, 표준 3개 가용 영역, 모든 지역, AWS·GCP·애저 마켓플레이스, 24시간 지원, 입력·저장 요금 없음.",
+      "url": "https://startree.ai/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "스타트리 자체 클라우드(BYOC) — vCPU 시간당 $0.11 운영 vCPU당 · 플랫폼과 관리형 서비스만 · 8 vCPU 24시간 월 $642.40",
+      "description": "고객 AWS·GCP·애저 계정 안에서 스타트리가 플랫폼을 관리, 자료는 고객 환경에 둠, 24시간 지원, 비운영 vCPU 할인.",
+      "url": "https://startree.ai/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "스타트리 자체 쿠버네티스(BYOK) — 견적 맞춤 조건 · 공기 차단 지원 · 프리미엄·스탠더드 지원",
+      "description": "고객의 쿠버네티스 클러스터 안에 스타트리 전체 스택을 배포하며 공기 차단 환경도 지원. 데이터 영역 접근 위임 불필요.",
+      "url": "https://startree.ai/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "머티리얼라이즈 클라우드 사용량 — M.1-pico — 월 $98.55 크레딧당 $1.50 · 시간당 0.09크레딧 · 13.3GiB · 저장 GB·월 $0.030",
+      "description": "AWS 미국 동부 1(미국 서부 2, 유럽 서부 1도 가능) 완전 관리형, 대부분의 작은 클러스터 크기, 월 결제·언제든 해지, 무중단 자동 업그레이드, 보안 인증, 암호화, 백업, 저장·입력 소스 무제한.",
+      "url": "https://materialize.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "머티리얼라이즈 클라우드 사용량 — M.1-small — 월 $6,570 크레딧당 $1.50 · 시간당 6크레딧 · 212GiB · 하루 8시간 월 $2,160",
+      "description": "212GiB 램 클러스터, 모든 사용량 요금제 기능, 월 결제, 언제든 해지.",
+      "url": "https://materialize.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "머티리얼라이즈 커뮤니티 라이선스(자체 운영) — $0 메모리 24GiB·디스크 48GiB까지 기간 제한 없이 무료",
+      "description": "메모리 24GiB, 디스크 48GiB까지 자체 운영으로 실제 서비스 수준 배포, 챗봇과 커뮤니티 슬랙 지원, 셀프서비스 설치.",
+      "url": "https://materialize.com/pricing/",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/firebolt-vs-startree-vs-materialize-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "파이어볼트 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "파이어볼트 관리형은 연산과 저장을 더합니다. 연산 최적화 S는 미국 스탠더드 시간당 $0.92(FBU 시간당 $0.23, 4 FBU), 미국 엔터프라이즈 $1.40이고 저장은 미국 동부 TiB당 월 $27.07입니다. 연산 최적화 S 엔진 하나를 1TiB로 24시간 돌리면 월 $698.67, 하루 8시간은 $247.87입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "파이어볼트는 켜 둔 엔진에 어떻게 청구하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "엔진이 돌아가는 동안 초 단위로 청구하며, 엔진이 질의할 수 있는 상태면 돌아가는 것으로 셉니다. 자동 정지·재개는 실제로 멈춰야 아끼고, 저장은 멈춘 동안과 삭제 뒤 7일까지 계속 청구됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "파이어볼트 저장 요율은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "저장은 색인을 포함한 압축 자료에 대한 아마존 S3 비용 그대로라 미국 동부·서부·아일랜드 TiB당 월 $27.07, 프랑크푸르트 $28.84, 싱가포르·뭄바이 $29.43입니다. 삭제한 자료는 7일 보관되고 영구 삭제 전까지 청구됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스타트리 클라우드 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "스타트리 공개 서비스는 운영 vCPU 시간당 $0.21로 입력·저장 요금이 모두 포함이며, 운영 vCPU 8개를 24시간 돌리면 월 $1,226.40입니다. 자체 클라우드는 운영 vCPU 시간당 $0.11로 플랫폼만 덮고 클라우드 기반 시설은 사업자가 따로 청구합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스타트리 공개 서비스와 자체 클라우드의 차이는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공개 서비스는 플랫폼, 관리형 서비스, 전용 기반 시설을 스타트리 클라우드에서 운영하고, 자체 클라우드는 고객 AWS·GCP·애저 계정 안에서 운영 vCPU 시간당 $0.11에 플랫폼을 돌리며 자료를 고객 환경에 두고 연산·저장 요금은 고객 클라우드에 붙습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "머티리얼라이즈 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "머티리얼라이즈 클라우드 사용량 요금제는 연산 크레딧당 $1.50입니다. 클러스터는 M.1-pico 시간당 0.09크레딧(24시간 월 약 $99), M.1-small 시간당 6크레딧(월 $6,570)부터 M.1-8xlarge 시간당 96크레딧까지이며 저장 GB·시간당 $0.00004110과 네트워크 GB당 $0.12가 더해집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "머티리얼라이즈 커뮤니티 라이선스에는 무엇이 들어 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "커뮤니티 라이선스는 메모리 24GiB·디스크 48GiB까지로 제한된 무료 자체 운영 배포이고 인공지능 챗봇과 커뮤니티 슬랙 지원을 줍니다. 무제한 확장의 엔터프라이즈 라이선스는 연 단위이고 가격이 적혀 있지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "M.1-pico 빠른 시작 클러스터는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "머티리얼라이즈의 모든 새 지역은 M.1-pico “빠른 시작” 클러스터로 시작합니다. 지역을 켜는 순간부터 돌며 무료 체험이 끝난 뒤 정리할 때까지 질의가 없어도 청구됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "파이어볼트 엔터프라이즈는 스탠더드와 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "엔터프라이즈는 미국에서 FBU 시간당 $0.35로 스탠더드 $0.23보다 비싸고 AWS 사설 연결, 다중 클러스터 확장, 동시성 자동 확장, 의료 정보 보호 지원, 프리미엄 24시간 지원을 더합니다. 데디케이티드는 단일 고객 기반 시설을 더하며 견적 전용입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세 업체에 무료 옵션이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "파이어볼트 코어는 무료 자체 운영 엔진이고 파이어볼트 관리형에는 $200 무료 크레딧이 있습니다. 머티리얼라이즈는 커뮤니티 라이선스가 메모리 24GiB·디스크 48GiB까지 무료이고 무료 클라우드 체험이 있으며, 스타트리 클라우드는 마켓플레이스 목록에서 체험을 제공하지만 무료 등급 가격은 적혀 있지 않습니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "파이어볼트 vs 스타트리 vs 머티리얼라이즈 요금 비교",
+      "item": "https://a2alabs.dev/firebolt-vs-startree-vs-materialize-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "파이어볼트 vs 스타트리 vs 머티리얼라이즈 2027: 실시간 분석 연산 시간, 저장료, 켜 둔 클러스터의 함정",
+  "description": "파이어볼트·스타트리·머티리얼라이즈 요금을 2027-01-02에 확인했습니다. 파이어볼트는 초 단위 연산을 파이어볼트 단위(FBU)로 청구하고(미국 스탠더드 시간당 $0.23, 엔터프라이즈 $0.35), 저장은 TiB당 월 $27.07이며, 연산 최적화 S 엔진은 시간당 $0.92입니다. 스타트리 클라우드는 공개 서비스가 운영 vCPU 시간당 $0.21, 자체 클라우드(BYOC)가 vCPU 시간당 $0.11에 클라우드 요금이 별도입니다. 머티리얼라이즈는 연산 크레딧당 $1.50이고 가장 작은 M.1-pico 클러스터는 시간당 0.09크레딧(24시간 가동 월 약 $99), M.1-small은 시간당 6크레딧(월 $6,570)입니다.",
+  "url": "https://a2alabs.dev/firebolt-vs-startree-vs-materialize-pricing.html",
+  "image": "https://a2alabs.dev/en/og/firebolt-vs-startree-vs-materialize-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">파이어볼트 vs 스타트리 vs 머티리얼라이즈 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2027-01-02 02:30 KST 확인 · USD</li>
+      <li>실시간 분석·열 기반 분석 데이터베이스 · 연산 시간, 저장, 네트워크, 유휴 비용</li>
+      <li>파이어볼트 · 스타트리 클라우드 · 머티리얼라이즈</li>
+    </ul>
+    <h1>
+      파이어볼트 vs 스타트리 vs 머티리얼라이즈 2027: 실시간 분석 연산 시간, 저장료, 켜 둔 클러스터의 함정
+      <span class="h1-sub">파이어볼트는 연산 최적화 S 엔진에 시간당 $0.92를 받고 엔진을 멈춰도 저장료는 계속 나가며, 스타트리는 공개 서비스에서 운영 vCPU 시간당 $0.21이지만 자체 클라우드에서는 $0.11에 클라우드 요금이 따로 붙습니다. 머티리얼라이즈는 연산 크레딧당 $1.50이고 클러스터 크기는 시간당 0.09크레딧부터 96크레딧까지입니다. 엔진을 24시간 켜 두면 하루 8시간만 돌릴 때보다 몇 배가 됩니다.</span>
+    </h1>
+    <div class="lede">
+      <p>파이어볼트, 스타트리, 머티리얼라이즈는 모두 실시간 분석 질의를 처리하지만 세는 단위가 다릅니다. 파이어볼트는 엔진이 돌아가는 동안 초 단위로 파이어볼트 단위(FBU)를 청구하고, 아마존 저장소 비용 그대로인 TiB당 저장료를 더합니다. 스타트리 클라우드는 운영 vCPU 시간당 요금을 받고 공개 서비스에는 기반 시설과 저장이 포함되지만 자체 클라우드 요금은 플랫폼만 덮습니다. 머티리얼라이즈는 클러스터마다 시간당 연산 크레딧을 청구하며 클러스터 크기가 시간당 0.09크레딧부터 96크레딧까지이고, 저장은 GB·시간, 데이터 전송은 GB당 더합니다.</p>
+      <p>이 글은 2027-01-02에 세 업체의 공식 요금 페이지와 청구 안내를 읽고, 8 vCPU급 작업을 1TiB 저장 조건으로 24시간 가동과 하루 8시간 가동으로 각각 계산했습니다. 대표 요율이 감추는 유휴, 보관, 저장, 배포 조건도 정리했습니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-02T02:30+09:00">2027-01-02 02:30 KST</time> (17:30 UTC)</li>
+      <li><strong>기준</strong>공식 요금 페이지, 청구 안내, 배포 방식 표</li>
+      <li><strong>통화</strong>USD, 세금 전</li>
+      <li><strong>플랜</strong>파이어볼트 코어(무료 자체 운영) + 스탠더드~엔터프라이즈~데디케이티드 관리형 · 스타트리 공개 서비스~자체 클라우드~자체 쿠버네티스 · 머티리얼라이즈 클라우드 사용량~연 약정 + 커뮤니티·엔터프라이즈 자체 운영</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-02 02:30 KST · USD · 실시간 분석 요금 · official pages · Prices may change</p>
+        <p>모든 숫자는 2027-01-02 02:30 KST에 읽은 각 사 공식 요금 페이지와 청구 안내에서 나왔습니다. 파이어볼트는 연산을 등급과 미국·미국 외 지역별 파이어볼트 단위로 값 매기고 노드 시간 요금을 적습니다. 확인 중 파이어볼트 요금 페이지가 여러 번 시간 초과로 열리지 않아, 표는 파이어볼트 공식 안내 페이지(docs.firebolt.io)와 검색 색인된 요금 페이지에서 가져왔습니다. 스타트리는 운영 vCPU 시간당 정가를 적고 비운영 vCPU 할인이 있다고만 하며 요율은 적지 않습니다. 머티리얼라이즈는 크레딧 단가, 저장, 네트워크, 모든 클러스터 크기를 적지만 엔터프라이즈 가격과 무료 체험 기간은 적지 않습니다. 적히지 않은 숫자는 추측하지 않고 미공개로 적었습니다. 모든 가격은 세금 전 미국 달러입니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 8 vCPU급 실시간 분석을 1TiB 저장으로 24시간 돌리면 파이어볼트·스타트리·머티리얼라이즈는 각각 얼마인가?</h2>
+      <p class="section-lead">파이어볼트 스탠더드는 연산 최적화 S 엔진 시간당 $0.92에 1TiB 저장 월 $27.07, 스타트리 공개 서비스는 운영 vCPU 시간당 $0.21로 8 vCPU면 월 $1,226.40, 머티리얼라이즈는 가장 작은 클러스터 월 약 $99부터 212GiB M.1-small 월 $6,570까지입니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · 파이어볼트 vs 스타트리 vs 머티리얼라이즈 · 확인 2027-01-02 02:30 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">한눈에 보기: 파이어볼트·스타트리·머티리얼라이즈 요금 (USD, 세금 전)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1TiB를 저장하고 24시간 돌리는 8 vCPU급 분석 작업</th>
+                <td><strong>파이어볼트 스탠더드</strong></td>
+                <td><span class="price-main">월 $698.67</span><br><span class="price-sub">파이어볼트 연산 $671.60 + 저장 $27.07 · 스타트리 공개 서비스 $1,226.40 · 머티리얼라이즈 M.1-small $6,570</span></td>
+                <td>파이어볼트 스탠더드 연산 최적화 S 노드(8 vCPU, 16GB 램, 475GB SSD, 4 FBU)는 시간당 $0.92 × 730 = 월 $671.60에 1TiB 저장 $27.07을 더해 월 $698.67(3년 $25,152.12)입니다. 스타트리 공개 서비스는 운영 vCPU 시간당 $0.21 × 8 × 730 = 월 $1,226.40(3년 $44,150.40)이고 입력·저장 요금이 따로 없습니다. 머티리얼라이즈 M.1-small(시간당 6크레딧, 212GiB)은 6 × 730 × $1.50 = 월 $6,570에 저장·네트워크가 더해집니다.</td>
+                <td class="qa-trap">파이어볼트는 질의가 없어도 엔진이 돌아가는 동안 초마다 청구하고, 삭제한 자료도 7일 동안 저장료가 계속 나갑니다. 스타트리 자체 클라우드의 vCPU 시간당 $0.11은 플랫폼만의 값이라 AWS·GCP·애저 기반 시설 요금이 따로 붙습니다. 머티리얼라이즈는 가장 작은 클러스터가 약 $99지만 다음 단계(nano)는 8.3배, 가장 큰 클러스터는 1,067배입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">야간 일괄 처리와 업무 시간 분석만 돌리는 하루 8시간 작업</th>
+                <td><strong>파이어볼트 스탠더드</strong></td>
+                <td><span class="price-main">월 $247.87</span><br><span class="price-sub">파이어볼트 $0.92 × 240시간 + 저장 $27.07 · 머티리얼라이즈 M.1-small 8시간 $2,160 · 스타트리는 돌린 vCPU 시간만 청구</span></td>
+                <td>파이어볼트 연산 최적화 S를 한 달 240시간 돌리면 $220.80에 저장 $27.07을 더해 월 $247.87(3년 $8,923.32)이고, 자동 정지와 초 단위 청구가 적용됩니다. 머티리얼라이즈 M.1-small을 240시간 돌리면 6 × 240 × $1.50 = 월 $2,160에 저장·네트워크가 더해집니다. 스타트리는 운영 vCPU 시간당 청구라 하루 8시간만 돌리고 멈추면 그 시간만 냅니다.</td>
+                <td class="qa-trap">자동 정지는 엔진을 실제로 멈춰야 아낍니다. 파이어볼트는 엔진이 질의 가능한 상태인 시간을, 머티리얼라이즈는 클러스터가 돌아가는 시간을 청구합니다. 스타트리 비운영 vCPU 할인율은 적혀 있지 않습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">저장·입력 항목 없이 완전 관리형 서비스를 쓰고 싶은 팀</th>
+                <td><strong>스타트리 공개 서비스</strong></td>
+                <td><span class="price-main">vCPU 시간당 $0.21</span><br><span class="price-sub">8 vCPU 24시간 월 $1,226.40 · 플랫폼·기반 시설·저장 모두 포함</span></td>
+                <td>스타트리 공개 서비스는 전용 기반 시설에서 완전 관리형 아파치 피노를 주고 자동 확장, 백업, 보안, 모든 지역의 표준 3개 가용 영역 배포, 24시간 지원을 운영 vCPU 시간당 $0.21에 포함합니다. 입력·저장 요금이 따로 없고 AWS·GCP·애저 마켓플레이스에서 쓸 수 있습니다.</td>
+                <td class="qa-trap">요금은 운영 vCPU에 붙습니다. 스타트리는 비운영 vCPU 할인이 있다고만 하고 요율을 적지 않으며 연·대량 할인은 견적입니다. 무엇이 운영인지도 페이지에 정의되어 있지 않습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">자사 클라우드 계정 안에서 자료를 두고 규제를 지켜야 하는 팀</th>
+                <td><strong>스타트리 자체 클라우드(BYOC)</strong></td>
+                <td><span class="price-main">vCPU 시간당 $0.11</span><br><span class="price-sub">플랫폼과 관리형 서비스만 · 클라우드 기반 시설은 별도</span></td>
+                <td>스타트리 자체 클라우드는 관리형 플랫폼을 고객의 AWS·GCP·애저 계정 안에서 운영 vCPU 시간당 $0.11에 돌리고 자료를 고객 환경에 둡니다. 24시간 지원과 플랫폼·관리형 서비스만 포함합니다.</td>
+                <td class="qa-trap">$0.11은 기반 시설이 빠져 있어 공개 서비스의 절반이 안 됩니다. 클라우드 사업자가 연산·저장 요금을 따로 청구하므로 스타트리 요금 페이지만으로 총액을 알 수 없고 자체 쿠버네티스 설치는 맞춤 가격입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">개발자가 데이터베이스를 무료로 로컬에서 돌려 보고 싶은 경우</th>
+                <td><strong>파이어볼트 코어 또는 머티리얼라이즈 커뮤니티 라이선스</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">파이어볼트 코어 무료 자체 운영 · 머티리얼라이즈 커뮤니티 메모리 24GiB·디스크 48GiB까지</span></td>
+                <td>파이어볼트 코어는 무료 자체 운영 엔진이고 가격은 고객 기반 시설에 따라 달라집니다. 머티리얼라이즈 커뮤니티 라이선스는 메모리 24GiB와 디스크 48GiB까지 자체 운영 배포를 기간 제한 없이 무료로 주며 챗봇과 커뮤니티 슬랙 지원을 줍니다.</td>
+                <td class="qa-trap">머티리얼라이즈 커뮤니티는 메모리 24GiB·디스크 48GiB 상한과 우선 지원이 없고 엔터프라이즈 라이선스는 연 단위에 가격이 적혀 있지 않습니다. 파이어볼트 코어는 파이어볼트 관리형 서비스와 경쟁하는 호스팅 서비스를 만드는 데 쓸 수 없습니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">월 청구액은 표시한 조건에 공개 요율을 곱한 저희 계산값이며 견적이 아닙니다. 24시간은 월 730시간, 하루 8시간은 월 240시간으로 계산했습니다. 파이어볼트 1TiB는 미국 동부 저장 요율 $27.07로 계산한 색인 포함 압축 자료입니다. 스타트리 공개 서비스는 운영 vCPU 8개를 가정하고 기반 시설·저장이 포함됩니다. 머티리얼라이즈 M.1-small은 212GiB 램에 시간당 연산 크레딧 6개, 24시간 가동 기준이고 저장·네트워크는 빠졌습니다. 3년 총액은 월 청구액의 36배이며 세금은 뺐습니다. 데디케이티드 등급, 자체 쿠버네티스, 연 약정 할인, 엔터프라이즈 라이선스는 견적 전용입니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">1TiB를 저장하고 8 vCPU급 분석을 24시간 돌리면 파이어볼트 스탠더드는 월 $698.67(연산 최적화 S 시간당 $0.92 + 저장 $27.07), 스타트리 공개 서비스는 운영 vCPU 시간당 $0.21로 모두 포함 월 $1,226.40, 머티리얼라이즈는 가장 작은 M.1-pico 클러스터 월 약 $99부터 M.1-small 월 $6,570까지입니다. 하루 8시간으로 줄이면 파이어볼트는 초 단위 청구라 월 $247.87로 내려갑니다. 가장 큰 함정은 켜 둔 시간입니다. 파이어볼트는 엔진이 질의 가능한 동안 계속 청구하고 삭제한 자료도 7일 더 저장료가 나가며, 머티리얼라이즈 클러스터는 시간당 0.09크레딧부터 96크레딧까지 뜁니다.</p>
+        <ul class="tldr-points">
+          <li>파이어볼트 관리형 요금 = 연산 + 저장. 저장은 압축 자료에 대한 아마존 저장소 비용 그대로라 미국 동부·서부·아일랜드 TiB당 월 $27.07, 프랑크푸르트 $28.84, 싱가포르·뭄바이 $29.43이고 삭제한 자료도 7일 보관하며 청구합니다.</li>
+          <li>파이어볼트 연산은 엔진이 돌아가는 동안 초 단위로 청구: 스탠더드 미국 FBU 시간당 $0.23, 엔터프라이즈 미국 $0.35, 스탠더드 미국 외 $0.28, 엔터프라이즈 미국 외 $0.42. 연산 최적화 S는 4 FBU로 시간당 $0.92(미국 스탠더드), 저장 최적화 S는 8 FBU로 $1.84. S 노드는 8 vCPU·16GB 램·475GB SSD. 무료 크레딧 $200.</li>
+          <li>파이어볼트 코어는 무료 자체 운영, 스탠더드·엔터프라이즈·데디케이티드는 관리형이며 사용한 만큼 또는 연 약정 할인(약정 요율 미표기)이고 데디케이티드는 견적 전용. 엔터프라이즈는 사설 연결, 다중 클러스터 자동 확장, 의료 정보 보호를 더합니다.</li>
+          <li>스타트리 클라우드 공개 서비스 운영 vCPU 시간당 $0.21(플랫폼·기반 시설·저장 포함, 입력·저장 요금 없음, 모든 지역 3개 가용 영역, 24시간 지원), 자체 클라우드 운영 vCPU 시간당 $0.11(플랫폼만, 클라우드 요금 별도), 자체 쿠버네티스는 맞춤.</li>
+          <li>머티리얼라이즈 클라우드 사용량: 연산 크레딧당 $1.50, 저장 GB·시간당 $0.00004110(GB·월 약 $0.030), 네트워크 GB당 $0.12. 연 약정: 저장 GB·시간당 $0.00003151, 네트워크 GB당 $0.09, 선불 사용액 대량 할인.</li>
+          <li>머티리얼라이즈 클러스터: M.1-pico 시간당 0.09크레딧(13.3GiB, 24시간 월 약 $99), nano 0.75, micro 1.5, xsmall 3, small 6(212GiB), 최대 M.1-8xlarge 96(3,290GiB). 새 지역은 M.1-pico 빠른 시작 클러스터로 시작해 체험 뒤 정리할 때까지 청구. 커뮤니티 라이선스는 메모리 24GiB·디스크 48GiB까지 무료.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">초 단위 연산 · TiB당 저장 · 켜 둔 엔진 청구</span>
+          <h3>파이어볼트</h3>
+          <p class="pick-price">스탠더드 연산 최적화 S 시간당 $0.92 · 저장 TiB당 월 $27.07 · 엔터프라이즈 시간당 $1.40(미국) · 코어 무료</p>
+          <p>파이어볼트는 엔진을 실제로 멈출 때 가장 예측 가능한 관리형 선택입니다. 초 단위 청구, 아마존 저장소 비용 그대로인 저장, $200 크레딧을 줍니다. 연산 최적화 S 노드(8 vCPU, 16GB, 475GB SSD)는 미국 스탠더드 시간당 $0.92, 미국 엔터프라이즈 $1.40이고 저장은 삭제 뒤 7일 더 청구됩니다. 1TiB로 24시간 돌리면 월 $698.67입니다.</p>
+          <a class="pick-link" href="#card-firebolt">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">운영 vCPU 시간당 · 공개 서비스 모두 포함 · 자체 클라우드는 플랫폼만</span>
+          <h3>스타트리 클라우드</h3>
+          <p class="pick-price">공개 서비스 vCPU 시간당 $0.21 · 자체 클라우드 $0.11 · 자체 쿠버네티스 맞춤</p>
+          <p>스타트리는 관리형 아파치 피노를 운영 vCPU 시간당 값으로 팝니다. 공개 서비스는 플랫폼, 기반 시설, 저장, 3개 가용 영역을 시간당 $0.21에 포함해 저장 청구서가 따로 없습니다. 자체 클라우드는 $0.11로 절반이지만 플랫폼만 덮어 AWS·GCP·애저 요금이 따로 붙습니다. 비운영 할인, 대량 할인, 자체 쿠버네티스 가격은 적혀 있지 않습니다.</p>
+          <a class="pick-link" href="#card-startree">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">연산 크레딧당 $1.50 · 시간당 0.09~96크레딧 · 저장·네트워크 별도</span>
+          <h3>머티리얼라이즈</h3>
+          <p class="pick-price">사용량 $1.50/크레딧 · M.1-pico 시간당 0.09크레딧(월 약 $99) · M.1-small 시간당 6크레딧(월 $6,570) · 커뮤니티 무료</p>
+          <p>머티리얼라이즈는 클러스터마다 시간당 연산 크레딧을 받아 청구액이 자료 양이 아니라 고른 클러스터 크기를 따라갑니다. 가장 작은 클러스터가 월 약 $99이고 M.1-small은 그 66배인 월 $6,570이며, 저장 GB·월 $0.030과 네트워크 GB당 $0.12가 더해집니다. 연 약정은 대량 할인을 주고 커뮤니티 라이선스는 메모리 24GiB까지 무료입니다.</p>
+          <a class="pick-link" href="#card-materialize">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 청구서는 어디서 뛰는가: 유휴 엔진 시간, 저장 보관, 자체 클라우드 기반 시설, 클러스터 크기?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">가격표가 감추는 것들</p>
+            <p>파이어볼트의 함정은 자료 양이 아니라 시간입니다. 연산은 엔진이 돌아가는 동안만 초 단위로 청구되어 관대해 보이지만, 엔진은 질의할 수 있는 상태면 돌아가는 것으로 세므로 질의가 없어도 켜 둔 엔진은 계속 청구됩니다. 요금 페이지 예시는 연산 최적화 S 엔진이 시간당 $0.92이고 24시간 켜 두면 연산만 월 $672, 1TiB 저장을 더하면 월 $698.67입니다. 저장은 압축 크기(색인과 원본 포함)에 대한 아마존 저장소 비용 그대로라 미국 동부·서부·아일랜드 TiB당 월 $27.07, 프랑크푸르트 $28.84, 싱가포르·뭄바이 $29.43입니다. 삭제한 자료는 복구를 위해 7일 보관하고 이 기간은 설정으로 줄일 수 없으며 영구 삭제 전까지 저장료가 계속 쌓입니다. 엔터프라이즈는 FBU당 요율이 미국에서 $0.35로 스탠더드 $0.23보다 약 52% 높고 미국 외 지역은 연산에 약 20%가 더 붙습니다. 저장 최적화 S 노드는 시간당 $1.84로 연산 최적화 S 노드의 두 배라, 활성 자료가 작으면 연산 최적화 계열을 고르면 연산 비용이 절반이 됩니다. 연 약정 할인, 다중 클러스터 엔터프라이즈 기능, 단일 고객용 데디케이티드 등급은 견적 전용입니다.</p>
+            <p>스타트리의 함정은 두 배포 방식의 요금을 그대로 비교할 수 없다는 점입니다. 공개 서비스의 운영 vCPU 시간당 $0.21은 모두 포함입니다. 스타트리가 자기 클라우드에서 전용 기반 시설, 저장, 자동 확장, 백업, 보안을 운영하고 표준 3개 가용 영역 배포를 적용하며 입력·저장 요금이 없다고 밝힙니다. 자체 클라우드의 vCPU 시간당 $0.11은 절반이 안 되어 보이지만 고객의 AWS·GCP·애저 계정 안에 배포된 플랫폼과 관리형 서비스만 덮습니다. 연산·저장·네트워크 요금은 클라우드 사업자가 따로 청구하므로 스타트리 요금 페이지만으로 실제 총액을 계산할 수 없습니다. 두 요율 모두 정가이고 비운영 vCPU 할인이 있다고만 하며 요율을 적지 않았고 연·대량 할인은 견적입니다. 페이지는 어떤 vCPU가 “운영”인지도 정의하지 않습니다. 자체 쿠버네티스(공기 차단 배포 포함)는 프리미엄 또는 스탠더드 지원과 함께 맞춤 가격입니다.</p>
+            <p>머티리얼라이즈의 함정은 클러스터 크기 사다리와 항상 돌아가는 빠른 시작 클러스터입니다. 연산은 시간당 크레딧으로 청구하며 사용량과 연 약정 모두 크레딧당 $1.50입니다. 클러스터 크기는 M.1-pico 시간당 0.09크레딧(13.3GiB, 월 약 $99)부터 0.75, 1.5, 3, 6, 9, 12, 18, 24, 36, 48을 거쳐 M.1-8xlarge 시간당 96크레딧(3,290GiB)까지로 가장 작은 클러스터의 1,067배입니다. 24시간 돌리는 M.1-small 예시만 월 $6,570이고 하루 8시간으로 줄여도 $2,160입니다. 새 지역은 활성화 순간부터 도는 M.1-pico “빠른 시작” 클러스터로 시작해 무료 체험이 끝난 뒤 정리할 때까지 청구됩니다. 연산 위에 사용량 요금제 저장은 GB·시간당 $0.00004110(GB·월 약 $0.030이라 1TiB면 월 약 $30), 네트워크는 GB당 $0.12입니다. 연 약정은 저장 GB·시간당 $0.00003151, 네트워크 GB당 $0.09로 낮추지만 연 선불 계획이고 세금계산서 결제에 대량 할인율은 견적입니다. 커뮤니티 라이선스는 메모리 24GiB·디스크 48GiB까지 무료이고, 엔터프라이즈 라이선스와 무료 클라우드 체험 기간은 적혀 있지 않습니다.</p>
+          <p class="quote">“연산 비용은 파이어볼트 단위(FBU)로 측정합니다 … 파이어볼트 엔진이 돌아가는 시간에만 청구합니다 … 파이어볼트는 삭제 후 7일 동안 아마존 S3에 자료를 보관합니다 … 저장 비용은 계속 발생합니다.” — 파이어볼트 청구 안내. “공개 서비스 … 운영 vCPU 시간당 $0.21 … 자체 클라우드 … 운영 vCPU 시간당 $0.11 … 플랫폼과 관리형 서비스만 … 기반 시설은 클라우드 사업자가 청구합니다.” — 스타트리 클라우드 요금 페이지. “연산 크레딧당 $1.50 … 저장(GB·시간당) $0.00004110 … 네트워크(GB당) $0.12 … 새 지역은 M.1-pico 빠른 시작 클러스터로 시작합니다.” — 머티리얼라이즈 요금 페이지.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> 같은 8 vCPU·1TiB 분석 작업을 파이어볼트·스타트리·머티리얼라이즈는 어떻게 값 매기는가?</h2>
+      <p class="section-lead">적힌 요율과 배포 방식을 늘어놓았습니다. 월 금액은 따로 적지 않은 한 월 730시간 24시간 가동 기준의 저희 계산입니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>파이어볼트 vs 스타트리 vs 머티리얼라이즈 — 연산, 저장, 네트워크, 한도 (USD, 세금 전)</caption>
+          <thead>
+            <tr>
+              <th scope="col">제품 · 요금제<br><span class="th-sub">과금 방식</span></th>
+              <th scope="col">가격<br><span class="th-sub">USD, 세금 전</span></th>
+              <th scope="col">포함 범위<br><span class="th-sub">쓸 수 있는 기능</span></th>
+              <th scope="col">무료 한도 · 제한<br><span class="th-sub">과금이 시작되는 곳</span></th>
+              <th scope="col">청구 방식<br><span class="th-sub">무엇을 세나</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 감추는 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">파이어볼트</span>
+                <span class="prod-name">파이어볼트 코어(자체 운영)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">무료 자체 운영 엔진. 기반 시설은 직접 부담</span><span class="cta-cell"><a class="cta-sm" href="https://docs.firebolt.io/managed-service/billing" data-tool="firebolt" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 파이어볼트">요금 확인</a></span></td>
+              <td>자체 서버에 설치하는 파이어볼트 핵심 엔진, 자체 호스팅 무제한. 관리형 서비스는 포함되지 않음.</td>
+              <td>관리형 연산·저장·업그레이드·지원 없음. 파이어볼트 관리형과 경쟁하는 호스팅 서비스에 쓸 수 없음.</td>
+              <td>고객 기반 시설 비용만.</td>
+              <td class="trap-cell">자체 운영은 서버를 직접 운영하고 비용을 내야 하며 관리형 기능과 지원이 빠짐.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">파이어볼트</span>
+                <span class="prod-name">스탠더드 — 연산 최적화 S</span>
+              </th>
+              <td><span class="price-main">시간당 $0.92</span><span class="price-sub">4 FBU × $0.23(미국) · 8 vCPU, 16GB, 475GB SSD · 24시간 월 $671.60 + 저장</span><span class="cta-cell"><a class="cta-sm" href="https://www.firebolt.io/pricing" data-tool="firebolt" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 파이어볼트">요금 확인</a></span></td>
+              <td>8 vCPU, 16GB 램, 475GB SSD 캐시로 저장 최적화 노드보다 약 절반 가격. 초 단위 청구, 자동 정지·재개, 역할 기반 접근 제어, 싱글 사인온, 다중 인증, 감사 기록. 무료 크레딧 $200.</td>
+              <td>저장 별도(미국 동부 TiB당 월 $27.07). 엔진이 돌아가는 동안 연산 청구.</td>
+              <td>엔진이 돌아가는 동안 초 단위, 미국 스탠더드 FBU 시간당 $0.23, 미국 외 $0.28, 730시간 $671.60.</td>
+              <td class="trap-cell">질의가 없어도 엔진이 질의 가능하면 종일 청구, 미국 외 지역은 더 비쌈, 엔터프라이즈는 시간당 $1.40.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">파이어볼트</span>
+                <span class="prod-name">스탠더드 — 저장 최적화 S</span>
+              </th>
+              <td><span class="price-main">시간당 $1.84</span><span class="price-sub">8 FBU × $0.23(미국) · 8 vCPU, 16GB, 1,875GB SSD · 24시간 월 $1,343.20 + 저장</span><span class="cta-cell"><a class="cta-sm" href="https://www.firebolt.io/pricing" data-tool="firebolt" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 파이어볼트">요금 확인</a></span></td>
+              <td>같은 8 vCPU에 1,875GB SSD 캐시를 붙여 활성 자료가 큰 운영 작업에 맞춤. 초 단위 청구와 자동 정지.</td>
+              <td>연산 최적화 요금의 두 배. 저장 별도.</td>
+              <td>돌아가는 동안 초 단위, 미국 스탠더드 시간당 $1.84, 미국 엔터프라이즈 $2.80, 미국 외 스탠더드 $2.24.</td>
+              <td class="trap-cell">기본값처럼 저장 최적화를 고르면 연산 비용이 두 배. 개발이나 활성 자료가 작은 작업에는 연산 최적화가 약 2배 저렴.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">파이어볼트</span>
+                <span class="prod-name">엔터프라이즈 — 연산 최적화 S</span>
+              </th>
+              <td><span class="price-main">시간당 $1.40</span><span class="price-sub">4 FBU × $0.35(미국) · 24시간 월 $1,022 + 저장</span><span class="cta-cell"><a class="cta-sm" href="https://docs.firebolt.io/managed-service/billing" data-tool="firebolt" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 파이어볼트">요금 확인</a></span></td>
+              <td>스탠더드 기능에 AWS 사설 연결, 다중 클러스터 확장, 동시성 자동 확장, 의료 정보 보호 지원, 프리미엄 24시간 지원을 더함. 같은 8 vCPU·16GB 노드.</td>
+              <td>저장 별도. 단일 고객 데디케이티드 등급은 견적 전용.</td>
+              <td>돌아가는 동안 초 단위, 미국 엔터프라이즈 FBU 시간당 $0.35, 미국 외 $0.42. 연 약정 할인은 견적.</td>
+              <td class="trap-cell">거버넌스와 확장 기능을 위해 시간당 약 52% 더 냄. 연 약정 요율은 적혀 있지 않음.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">스타트리</span>
+                <span class="prod-name">공개 서비스</span>
+              </th>
+              <td><span class="price-main">vCPU 시간당 $0.21</span><span class="price-sub">운영 vCPU당 · 8 vCPU 24시간 월 $1,226.40 · 모두 포함</span><span class="cta-cell"><a class="cta-sm" href="https://startree.ai/pricing/" data-tool="startree" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 스타트리">요금 확인</a></span></td>
+              <td>완전 관리형 아파치 피노: 플랫폼, 관리형 서비스, 전용 기반 시설, 자동 확장, 백업, 보안, 표준 3개 가용 영역, 모든 지역, AWS·GCP·애저 마켓플레이스, 24시간 지원, 입력·저장 요금 없음.</td>
+              <td>운영 vCPU만. 비운영 할인율 미표기. 연·대량 가격은 견적.</td>
+              <td>운영 vCPU 시간당 정가. 대량 할인은 영업 문의.</td>
+              <td class="trap-cell">모두 포함 가격은 공개 서비스에만 해당하고 무엇이 운영인지 정의되어 있지 않음.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">스타트리</span>
+                <span class="prod-name">자체 클라우드(BYOC)</span>
+              </th>
+              <td><span class="price-main">vCPU 시간당 $0.11</span><span class="price-sub">운영 vCPU당 · 플랫폼과 관리형 서비스만 · 8 vCPU 24시간 월 $642.40</span><span class="cta-cell"><a class="cta-sm" href="https://startree.ai/pricing/" data-tool="startree" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 스타트리">요금 확인</a></span></td>
+              <td>고객 AWS·GCP·애저 계정 안에서 스타트리가 플랫폼을 관리, 자료는 고객 환경에 둠, 24시간 지원, 비운영 vCPU 할인.</td>
+              <td>클라우드 기반 시설은 사업자가 따로 청구. 책임 분담 모델.</td>
+              <td>플랫폼만 운영 vCPU 시간당.</td>
+              <td class="trap-cell">절반이 안 되는 요금은 연산·저장·네트워크가 빠져 있어서. 총액은 스타트리 페이지에 없음.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">스타트리</span>
+                <span class="prod-name">자체 쿠버네티스(BYOK)</span>
+              </th>
+              <td><span class="price-main">견적</span><span class="price-sub">맞춤 조건 · 공기 차단 지원 · 프리미엄·스탠더드 지원</span><span class="cta-cell"><a class="cta-sm" href="https://startree.ai/pricing/" data-tool="startree" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 스타트리">요금 확인</a></span></td>
+              <td>고객의 쿠버네티스 클러스터 안에 스타트리 전체 스택을 배포하며 공기 차단 환경도 지원. 데이터 영역 접근 위임 불필요.</td>
+              <td>규제·보안 우선 팀을 위한 맞춤 조건. 가격 미표기.</td>
+              <td>맞춤 계약, 견적 전용.</td>
+              <td class="trap-cell">정가가 없고 쿠버네티스 기반 시설 운영·비용도 고객 몫.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">머티리얼라이즈</span>
+                <span class="prod-name">클라우드 사용량 — M.1-pico</span>
+              </th>
+              <td><span class="price-main">월 $98.55</span><span class="price-sub">크레딧당 $1.50 · 시간당 0.09크레딧 · 13.3GiB · 저장 GB·월 $0.030</span><span class="cta-cell"><a class="cta-sm" href="https://materialize.com/pricing/" data-tool="materialize" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 머티리얼라이즈">요금 확인</a></span></td>
+              <td>AWS 미국 동부 1(미국 서부 2, 유럽 서부 1도 가능) 완전 관리형, 대부분의 작은 클러스터 크기, 월 결제·언제든 해지, 무중단 자동 업그레이드, 보안 인증, 암호화, 백업, 저장·입력 소스 무제한.</td>
+              <td>클러스터당 시간당 연산 크레딧 0.09, 저장 GB·시간당 $0.00004110과 네트워크 GB당 $0.12가 위에 붙음.</td>
+              <td>연산 크레딧 시간당 × $1.50. 클러스터 월 약 $99부터. 클러스터 사용 시간 기준.</td>
+              <td class="trap-cell">새 지역은 M.1-pico 빠른 시작 클러스터가 체험 뒤에도 정리할 때까지 청구. 저장·네트워크가 연산에 더해짐.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">머티리얼라이즈</span>
+                <span class="prod-name">클라우드 사용량 — M.1-small</span>
+              </th>
+              <td><span class="price-main">월 $6,570</span><span class="price-sub">크레딧당 $1.50 · 시간당 6크레딧 · 212GiB · 하루 8시간 월 $2,160</span><span class="cta-cell"><a class="cta-sm" href="https://materialize.com/pricing/" data-tool="materialize" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 머티리얼라이즈">요금 확인</a></span></td>
+              <td>212GiB 램 클러스터, 모든 사용량 요금제 기능, 월 결제, 언제든 해지.</td>
+              <td>시간당 6크레딧. 저장·네트워크 별도. 사용량 요금제에는 연 대량 할인 없음.</td>
+              <td>6 × $1.50 = 시간당 $9, 730시간 $6,570, 240시간 $2,160.</td>
+              <td class="trap-cell">메모리 16배에 가격은 pico의 66배. 24시간 3년이면 $236,520.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">머티리얼라이즈</span>
+                <span class="prod-name">커뮤니티 라이선스(자체 운영)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">메모리 24GiB·디스크 48GiB까지 기간 제한 없이 무료</span><span class="cta-cell"><a class="cta-sm" href="https://materialize.com/pricing/" data-tool="materialize" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 머티리얼라이즈">요금 확인</a></span></td>
+              <td>메모리 24GiB, 디스크 48GiB까지 자체 운영으로 실제 서비스 수준 배포, 챗봇과 커뮤니티 슬랙 지원, 셀프서비스 설치.</td>
+              <td>메모리 24GiB·디스크 48GiB 상한. 우선 지원 없음.</td>
+              <td>무료. 기반 시설 비용은 고객 부담.</td>
+              <td class="trap-cell">실제 서비스에는 상한이 작고, 무제한 확장의 엔터프라이즈 라이선스는 연 단위에 가격이 적혀 있지 않음.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">2027-01-02 02:30 KST에 읽은 세금 전 미국 달러 정가입니다. 파이어볼트 연산은 엔진이 돌아가는 동안 초 단위이고 여기에는 시간당 노드 요금을 적었습니다. 연산 최적화 S는 4 FBU, 저장 최적화 S는 8 FBU이며 FBU 시간당 미국 스탠더드 $0.23, 미국 엔터프라이즈 $0.35(미국 외 $0.28·$0.42)입니다. 저장은 미국 동부 TiB당 월 $27.07입니다. 스타트리 공개 서비스는 운영 vCPU 시간당 $0.21, 자체 클라우드는 $0.11입니다. 머티리얼라이즈는 연산 크레딧당 $1.50이고 24시간은 730시간, 하루 8시간은 240시간으로 계산했습니다. 3년 총액은 월 금액의 36배이고 따로 적지 않은 한 세금, 저장, 네트워크는 뺐습니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 요금제에는 무엇이 들어 있고, 요금 기준은 정확히 어디서 시작되는가?</h2>
+      <p class="section-lead">카드마다 적힌 요율, 기준에 포함되는 것, 청구액을 바꾸는 배포 한도를 정리했습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-firebolt" aria-labelledby="card-card-firebolt-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">초 단위 연산 · TiB당 저장 · 켜 둔 엔진 청구</span>
+          </div>
+          <h3 id="card-card-firebolt-title">파이어볼트 — 파이어볼트 단위로 초 단위 엔진 시간을 받고 아마존 저장소 비용을 더함</h3>
+          <p class="card-price">스탠더드 연산 최적화 S 시간당 $0.92 · 저장 TiB당 월 $27.07 · 엔터프라이즈 시간당 $1.40(미국) · 코어 무료</p>
+          <dl class="specs">
+            <dt>연산</dt><dd>엔진이 돌아가는 동안 초 단위로 FBU를 청구: 미국 스탠더드 FBU 시간당 $0.23, 미국 엔터프라이즈 $0.35, 미국 외 스탠더드 $0.28, 엔터프라이즈 $0.42. 연산 최적화 S는 4 FBU(미국 스탠더드 시간당 $0.92), 저장 최적화 S는 8 FBU(시간당 $1.84).</dd>
+            <dt>노드 크기</dt><dd>저장 최적화 S/M/L/XL: 미국 스탠더드 시간당 $1.84/$3.68/$7.36/$14.72. 연산 최적화 S/M/L/XL: $0.92/$1.84/$3.68/$7.36. S 노드는 8 vCPU·16GB 램·475GB SSD(저장 최적화는 1,875GB).</dd>
+            <dt>저장</dt><dd>미국 동부·서부·아일랜드 TiB당 월 $27.07, 프랑크푸르트 $28.84, 싱가포르·뭄바이 $29.43. 색인과 원본을 포함한 압축 자료 기준이며 삭제한 자료도 7일 보관하고 청구.</dd>
+            <dt>요금제와 크레딧</dt><dd>스탠더드·엔터프라이즈·데디케이티드 관리형, 사용한 만큼 또는 연 약정 선불 할인(요율 미표기), 무료 크레딧 $200, 파이어볼트 코어 자체 운영 무료. 엔터프라이즈는 사설 연결, 다중 클러스터 확장, 동시성 자동 확장, 의료 정보 보호를 더함.</dd>
+            <dt>청구 예시</dt><dd>요금 페이지 예시: 연산 최적화 S 미국 동부 730시간 = 연산 $672 + 1TiB 저장 $27 ≈ 월 $699. 저희 계산은 $698.67, 하루 8시간은 $247.87.</dd>
+            <dt>미공개</dt><dd>연 약정 할인율, 데디케이티드 등급 가격, 미국 외 지원 조건, 계산기 범위를 넘는 물량 가격은 적혀 있지 않음.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 엔진을 실제로 멈춘다면 파이어볼트가 가장 예측 가능한 관리형 선택입니다. 초 단위 연산, 아마존 저장소 비용 그대로인 저장, $200 크레딧을 줍니다. 엔진을 24시간 켜 두면 1TiB 기준 연산료가 저장료의 약 25배이고, 엔터프라이즈와 미국 외 지역은 시간당 요금을 각각 52%, 20% 올립니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">firebolt.io/pricing</span>
+                <a class="cta" href="https://www.firebolt.io/pricing" data-tool="firebolt" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 파이어볼트">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">docs.firebolt.io 청구 안내</span>
+                <a class="cta" href="https://docs.firebolt.io/managed-service/billing" data-tool="firebolt" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — docs.firebolt.io 청구 안내">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-startree" aria-labelledby="card-card-startree-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">운영 vCPU 시간당 · 공개 서비스 모두 포함 · 자체 클라우드는 플랫폼만</span>
+          </div>
+          <h3 id="card-card-startree-title">스타트리 클라우드 — 관리형 아파치 피노를 vCPU 시간당 하나의 요율로, 기반 시설을 뺀 더 낮은 요율도</h3>
+          <p class="card-price">공개 서비스 vCPU 시간당 $0.21 · 자체 클라우드 $0.11 · 자체 쿠버네티스 맞춤</p>
+          <dl class="specs">
+            <dt>공개 서비스</dt><dd>운영 vCPU 시간당 $0.21: 스타트리 클라우드의 완전 관리형 플랫폼, 관리형 서비스, 전용 기반 시설, 자동 확장, 백업, 보안, 모든 지역 표준 3개 가용 영역, AWS·GCP·애저 마켓플레이스, 24시간 지원, 입력·저장 요금 없음.</dd>
+            <dt>자체 클라우드</dt><dd>운영 vCPU 시간당 $0.11: 플랫폼과 관리형 서비스만 고객 AWS·GCP·애저 계정 안에 배포, 자료는 고객 환경에 둠, 클라우드 기반 시설은 사업자가 청구, 24시간 지원.</dd>
+            <dt>자체 쿠버네티스</dt><dd>고객 쿠버네티스 클러스터에 전체 스택 배포, 공기 차단 환경 포함, 데이터 영역 접근 위임 불필요. 맞춤 조건과 프리미엄 또는 스탠더드 지원, 가격 미표기.</dd>
+            <dt>할인</dt><dd>비운영 vCPU 할인이 있다고만 하고 요율 미표기. 연·대량 가격은 견적 전용. 적힌 정가는 운영 vCPU 기준.</dd>
+            <dt>예시</dt><dd>운영 vCPU 1개 24시간 = 공개 서비스 월 $153.30, 자체 클라우드 플랫폼 월 $80.30. 8 vCPU = 공개 서비스 월 $1,226.40, 자체 클라우드 월 $642.40에 클라우드 기반 시설 별도(공개 서비스 3년 $44,150.40).</dd>
+            <dt>미공개</dt><dd>비운영 vCPU 요율, 운영의 정의, 대량 할인표, 자체 쿠버네티스 가격, 자체 클라우드의 클라우드 기반 시설 비용은 적혀 있지 않음.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 스타트리 공개 서비스는 세 곳 중 가장 단순한 모두 포함 가격입니다. 저장 항목 없이 운영 vCPU 8개를 24시간 돌리면 월 $1,226.40입니다. 자체 클라우드 요율은 연산·저장·네트워크 클라우드 요금을 더한 뒤에만 비교할 수 있습니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">startree.ai/pricing</span>
+                <a class="cta" href="https://startree.ai/pricing/" data-tool="startree" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 스타트리 클라우드">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">startree.ai 자체 클라우드 안내</span>
+                <a class="cta" href="https://startree.ai/resources/byoc-beyond-the-checkbox/" data-tool="startree" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — startree.ai 자체 클라우드 안내">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-materialize" aria-labelledby="card-card-materialize-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">연산 크레딧당 $1.50 · 시간당 0.09~96크레딧 · 저장·네트워크 별도</span>
+          </div>
+          <h3 id="card-card-materialize-title">머티리얼라이즈 — 클러스터 크기별 시간당 연산 크레딧에 저장 GB·시간과 네트워크 GB당</h3>
+          <p class="card-price">사용량 $1.50/크레딧 · M.1-pico 시간당 0.09크레딧(월 약 $99) · M.1-small 시간당 6크레딧(월 $6,570) · 커뮤니티 무료</p>
+          <dl class="specs">
+            <dt>연산 크레딧</dt><dd>사용량과 연 약정 모두 크레딧당 $1.50. 클러스터 크기는 M.1-pico 시간당 0.09크레딧(13.3GiB)부터 0.75, 1.5, 3, 6, 9, 12, 18, 24, 36, 48을 거쳐 M.1-8xlarge 시간당 96크레딧(3,290GiB)까지.</dd>
+            <dt>저장·네트워크</dt><dd>사용량: 저장 GB·시간당 $0.00004110(GB·월 약 $0.030), 네트워크 GB당 $0.12. 연 약정: 저장 GB·시간당 $0.00003151, 네트워크 GB당 $0.09.</dd>
+            <dt>클라우드 연 약정</dt><dd>연 선불 사용액과 대량 할인(미표기), 세금계산서 결제, 전담 계정 팀, 안내 온보딩. 크레딧 정가는 $1.50으로 같음.</dd>
+            <dt>빠른 시작 클러스터</dt><dd>모든 새 지역은 활성화 순간부터 도는 M.1-pico “빠른 시작” 클러스터로 시작해 무료 체험이 끝나면 정리할 때까지 청구.</dd>
+            <dt>자체 운영</dt><dd>커뮤니티 라이선스는 메모리 24GiB·디스크 48GiB까지 기간 제한 없이 무료, 엔터프라이즈 라이선스는 연 단위 무제한 확장에 가격 미표기, 클라우드 무료 체험 있음.</dd>
+            <dt>미공개</dt><dd>엔터프라이즈 라이선스 가격, 클라우드 무료 체험 기간, 대량 할인 구간, 지역별 체험 가능 클러스터 크기는 적혀 있지 않음.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 머티리얼라이즈 비용은 자료 양이 아니라 클러스터 크기가 정합니다. pico가 월 약 $99, M.1-small이 $6,570입니다. 지연 목표를 맞추는 가장 작은 크기로 고정하고, 쓰지 않는 지역의 기본 빠른 시작 클러스터를 정리하고, 저장·네트워크가 위에 붙는다는 점을 기억하세요.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">materialize.com/pricing</span>
+                <a class="cta" href="https://materialize.com/pricing/" data-tool="materialize" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 머티리얼라이즈">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">materialize.com/docs 클러스터</span>
+                <a class="cta" href="https://materialize.com/docs/concepts/clusters/" data-tool="materialize" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — materialize.com/docs 클러스터">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 요금 페이지에 적히지 않은 것은 무엇인가?</h2>
+      <p class="section-lead">페이지에 이름은 있거나 요금제 구조상 따라오지만 공개 숫자가 없는 항목입니다. 추측하지 않고 미공개로 적었습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>파이어볼트 — 연 약정 할인율</strong> — 사용한 만큼 결제보다 유리한 선불 연 약정을 제공하지만 할인된 FBU 요율이 적혀 있지 않습니다.</li>
+              <li><strong>파이어볼트 — 데디케이티드 등급 가격</strong> — 단일 고객용 데디케이티드 등급은 견적 전용이고 가격이 적혀 있지 않습니다.</li>
+              <li><strong>파이어볼트 — 데이터 전송·네트워크 요금</strong> — 청구 안내에는 연산과 저장만 있고 데이터 전송·네트워크 요금은 적혀 있지 않습니다.</li>
+              <li><strong>스타트리 — 비운영 vCPU 요율과 운영의 정의</strong> — 비운영 vCPU 할인이 있다고만 하고 숫자가 없으며 무엇이 운영인지 정의하지 않습니다.</li>
+              <li><strong>스타트리 — 자체 쿠버네티스·대량 할인 가격</strong> — 자체 쿠버네티스는 맞춤 조건이고 연·대량 할인은 견적 전용입니다.</li>
+              <li><strong>머티리얼라이즈 — 엔터프라이즈 라이선스와 체험 기간</strong> — 엔터프라이즈 라이선스는 연 단위에 가격이 없고, 무료 클라우드 체험 기간도 적혀 있지 않습니다.</li>
+              <li><strong>머티리얼라이즈 — 클라우드 연 약정 대량 할인</strong> — 연 약정은 선불 사용액에 대량 할인을 주지만 구간이 적혀 있지 않습니다.</li>
+          </ul>
+          <p>예산이 이 항목들에 달려 있다면 계약 전에 업체에 서면으로 받아 두세요. 공개 정가가 아닙니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 이 글이 실제로 확인한 것과 가정한 것은 무엇인가?</h2>
+      <p class="section-lead">모든 내용은 2027-01-02 02:30 KST에 각 사 공식 페이지와 안내 문서에서 읽었습니다. 8 vCPU·1TiB 조건과 월 청구액은 저희 계산입니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">모든 내용은 2027-01-02 02:30 KST에 각 사 공식 페이지와 안내 문서에서 읽었습니다. 8 vCPU·1TiB 조건과 월 청구액은 저희 계산입니다.</p>
+        <ul class="tldr-points">
+          <li>직접 읽음: 파이어볼트 요금 및 청구 안내(docs.firebolt.io/managed-service/billing), 스타트리 클라우드 요금 페이지, 머티리얼라이즈 요금 페이지와 클러스터 크기 표. 확인 중 파이어볼트 홍보 요금 페이지가 여러 번 시간 초과로 열리지 않아, 요금 내용은 검색 색인된 페이지와 공식 안내 청구 페이지에서 읽었습니다.</li>
+          <li>가정: 8 vCPU급 연산, 1TiB 압축 자료 저장, 24시간은 월 730시간, 하루 8시간은 월 240시간. 머티리얼라이즈 클러스터는 메모리 기준(M.1-pico 13.3GiB, M.1-small 212GiB)이라 정확한 vCPU 일대일 비교가 아니라 클러스터 크기로 비교했습니다.</li>
+          <li>저희 계산: 파이어볼트 0.92 × 730 = $671.60 + 저장 $27.07 = $698.67, 하루 8시간 $220.80 + $27.07 = $247.87. 스타트리 8 × 730 × $0.21 = $1,226.40, 자체 클라우드 플랫폼 $642.40. 머티리얼라이즈 M.1-pico 0.09 × 730 × $1.50 = $98.55, M.1-small 6 × 730 × $1.50 = $6,570, 하루 8시간 $2,160, 1TiB 저장 사용량 월 $30.00.</li>
+          <li>빼지 않은 것: 판매세, 부가세, 협상 할인, 자체 쿠버네티스·데디케이티드 등급, 따로 적지 않은 머티리얼라이즈 저장·네트워크, 스타트리 자체 클라우드 뒤의 클라우드 기반 시설.</li>
+          <li>시험하지 않은 것: 세 곳 모두 계정을 만들거나 성능 시험 질의를 돌려 보지 않았습니다. 한도, 청구 규칙, 배포 조건은 각 사가 자기 페이지에 적은 그대로입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 계약 전에 무엇을 순서대로 확인해야 하는가?</h2>
+      <p class="section-lead">청구액을 가장 크게 바꾸는 순서로 여섯 단계입니다.</p>
+      <ol class="steps">
+          <li>자료 양만이 아니라 시간을 적습니다. 파이어볼트, 스타트리, 머티리얼라이즈 모두 시간으로 연산을 청구하므로, 엔진이나 클러스터를 실제로 멈추면 하루 8시간 작업은 24시간 청구의 4분의 1입니다.</li>
+          <li>유휴 때 어떻게 되는지 봅니다. 파이어볼트는 엔진이 질의 가능한 동안 청구하고, 머티리얼라이즈는 돌아가는 클러스터를 청구하며 새 지역마다 M.1-pico 빠른 시작 클러스터가 뜨고, 스타트리는 운영 vCPU 시간을 청구합니다.</li>
+          <li>저장과 데이터 전송을 더합니다. 파이어볼트 저장은 미국 TiB당 월 $27.07이고 삭제 뒤 7일 더 청구되며, 머티리얼라이즈는 저장 GB·월 $0.030과 네트워크 GB당 $0.12가 붙고, 스타트리 공개 서비스는 입력·저장 요금이 없다고 밝힙니다.</li>
+          <li>배포 방식을 고릅니다. 스타트리 공개 서비스는 vCPU 시간당 $0.21 모두 포함, 자체 클라우드는 $0.11에 클라우드 요금 별도, 파이어볼트 코어와 머티리얼라이즈 커뮤니티는 한도가 다른 무료 자체 운영입니다.</li>
+          <li>등급과 지역을 봅니다. 파이어볼트 엔터프라이즈는 미국 FBU 시간당 $0.35로 스탠더드 $0.23보다 비싸고 미국 외 지역도 더 비쌉니다. 계산 전에 해당 지역 저장 요율을 확인합니다.</li>
+          <li>한 달이 아니라 3년을 계산합니다. 24시간 예시는 파이어볼트 스탠더드 1TiB 3년 $25,152, 스타트리 공개 서비스 8 vCPU 3년 $44,150, 머티리얼라이즈는 클러스터 크기에 따라 3년 $3,548부터 $236,520까지입니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>파이어볼트 요금은 얼마인가요?</span></h3>
+          <p>파이어볼트 관리형은 연산과 저장을 더합니다. 연산 최적화 S는 미국 스탠더드 시간당 $0.92(FBU 시간당 $0.23, 4 FBU), 미국 엔터프라이즈 $1.40이고 저장은 미국 동부 TiB당 월 $27.07입니다. 연산 최적화 S 엔진 하나를 1TiB로 24시간 돌리면 월 $698.67, 하루 8시간은 $247.87입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>파이어볼트는 켜 둔 엔진에 어떻게 청구하나요?</span></h3>
+          <p>엔진이 돌아가는 동안 초 단위로 청구하며, 엔진이 질의할 수 있는 상태면 돌아가는 것으로 셉니다. 자동 정지·재개는 실제로 멈춰야 아끼고, 저장은 멈춘 동안과 삭제 뒤 7일까지 계속 청구됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>파이어볼트 저장 요율은 얼마인가요?</span></h3>
+          <p>저장은 색인을 포함한 압축 자료에 대한 아마존 S3 비용 그대로라 미국 동부·서부·아일랜드 TiB당 월 $27.07, 프랑크푸르트 $28.84, 싱가포르·뭄바이 $29.43입니다. 삭제한 자료는 7일 보관되고 영구 삭제 전까지 청구됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>스타트리 클라우드 요금은 얼마인가요?</span></h3>
+          <p>스타트리 공개 서비스는 운영 vCPU 시간당 $0.21로 입력·저장 요금이 모두 포함이며, 운영 vCPU 8개를 24시간 돌리면 월 $1,226.40입니다. 자체 클라우드는 운영 vCPU 시간당 $0.11로 플랫폼만 덮고 클라우드 기반 시설은 사업자가 따로 청구합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>스타트리 공개 서비스와 자체 클라우드의 차이는 무엇인가요?</span></h3>
+          <p>공개 서비스는 플랫폼, 관리형 서비스, 전용 기반 시설을 스타트리 클라우드에서 운영하고, 자체 클라우드는 고객 AWS·GCP·애저 계정 안에서 운영 vCPU 시간당 $0.11에 플랫폼을 돌리며 자료를 고객 환경에 두고 연산·저장 요금은 고객 클라우드에 붙습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>머티리얼라이즈 요금은 얼마인가요?</span></h3>
+          <p>머티리얼라이즈 클라우드 사용량 요금제는 연산 크레딧당 $1.50입니다. 클러스터는 M.1-pico 시간당 0.09크레딧(24시간 월 약 $99), M.1-small 시간당 6크레딧(월 $6,570)부터 M.1-8xlarge 시간당 96크레딧까지이며 저장 GB·시간당 $0.00004110과 네트워크 GB당 $0.12가 더해집니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>머티리얼라이즈 커뮤니티 라이선스에는 무엇이 들어 있나요?</span></h3>
+          <p>커뮤니티 라이선스는 메모리 24GiB·디스크 48GiB까지로 제한된 무료 자체 운영 배포이고 인공지능 챗봇과 커뮤니티 슬랙 지원을 줍니다. 무제한 확장의 엔터프라이즈 라이선스는 연 단위이고 가격이 적혀 있지 않습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>M.1-pico 빠른 시작 클러스터는 무엇인가요?</span></h3>
+          <p>머티리얼라이즈의 모든 새 지역은 M.1-pico “빠른 시작” 클러스터로 시작합니다. 지역을 켜는 순간부터 돌며 무료 체험이 끝난 뒤 정리할 때까지 질의가 없어도 청구됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>파이어볼트 엔터프라이즈는 스탠더드와 무엇이 다른가요?</span></h3>
+          <p>엔터프라이즈는 미국에서 FBU 시간당 $0.35로 스탠더드 $0.23보다 비싸고 AWS 사설 연결, 다중 클러스터 확장, 동시성 자동 확장, 의료 정보 보호 지원, 프리미엄 24시간 지원을 더합니다. 데디케이티드는 단일 고객 기반 시설을 더하며 견적 전용입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>세 업체에 무료 옵션이 있나요?</span></h3>
+          <p>파이어볼트 코어는 무료 자체 운영 엔진이고 파이어볼트 관리형에는 $200 무료 크레딧이 있습니다. 머티리얼라이즈는 커뮤니티 라이선스가 메모리 24GiB·디스크 48GiB까지 무료이고 무료 클라우드 체험이 있으며, 스타트리 클라우드는 마켓플레이스 목록에서 체험을 제공하지만 무료 등급 가격은 적혀 있지 않습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-02 02:30 KST(17:30 UTC)에 읽은 공식 페이지와 안내 문서입니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>파이어볼트 — 요금과 청구 안내</span></h3>
+          <p>https://docs.firebolt.io/managed-service/billing — 저장 미국 동부·서부·아일랜드 TiB당 월 $27.07, 프랑크푸르트 $28.84, 싱가포르·뭄바이 $29.43, 삭제 뒤 7일 보관 청구. FBU 요율 미국 스탠더드 $0.23, 미국 엔터프라이즈 $0.35, 미국 외 스탠더드 $0.28, 엔터프라이즈 $0.42. 연산 최적화 S 4 FBU 시간당 $0.92, 저장 최적화 S 8 FBU $1.84. 엔진이 돌아가는 동안 초 단위 청구, 사용한 만큼 또는 연 약정, 데디케이티드 견적.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>파이어볼트 — 요금 페이지(검색 색인)</span></h3>
+          <p>https://www.firebolt.io/pricing — 엔진 계산기 예시: 연산 최적화 S 미국 동부 730시간 = 연산 $672 + 1TiB 저장 $27 ≈ 월 $699. 무료 크레딧 $200, 초 단위 청구, 0까지 축소, 자동 정지·시작.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>스타트리 — 클라우드 요금</span></h3>
+          <p>https://startree.ai/pricing/ — 공개 서비스 운영 vCPU 시간당 $0.21(플랫폼, 관리형 서비스, 전용 기반 시설, 입력·저장 요금 없음, 3개 가용 영역, 모든 지역, 24시간 지원), 자체 클라우드 운영 vCPU 시간당 $0.11(플랫폼과 관리형 서비스만, 기반 시설은 사업자 청구), 자체 쿠버네티스 맞춤, 비운영 vCPU 할인, 연·대량 가격.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>머티리얼라이즈 — 요금</span></h3>
+          <p>https://materialize.com/pricing/ — 클라우드 사용량 연산 크레딧당 $1.50, 저장 GB·시간당 $0.00004110, 네트워크 GB당 $0.12, 클러스터 월 약 $99부터. 연 약정은 저장 GB·시간당 $0.00003151, 네트워크 GB당 $0.09, 대량 할인. 클러스터 크기 시간당 0.09~96크레딧. 지역별 M.1-pico 빠른 시작 클러스터가 정리할 때까지 청구. 커뮤니티 라이선스 메모리 24GiB·디스크 48GiB까지 무료. 엔터프라이즈 라이선스 연 단위.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>머티리얼라이즈 — 클러스터 안내</span></h3>
+          <p>https://materialize.com/docs/concepts/clusters/ — M.1-pico부터 M.1-8xlarge까지 클러스터 크기와 연산 크레딧 산정. 클러스터는 작업을 실행하는 연산 자원 묶음.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>파이어볼트 — 자체 운영과 머티리얼라이즈 에뮬레이터 안내</span></h3>
+          <p>https://docs.firebolt.io/managed-service/billing, https://materialize.com/pricing/ — 무료 자체 운영 옵션: 파이어볼트 코어는 고객 기반 시설에 따른 가격이며 경쟁 호스팅 서비스 제작 제한, 머티리얼라이즈 에뮬레이터는 로컬 개발용 도커 이미지.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격은 2027-01-02 02:30 KST에 확인한 세금 전 미국 달러 정가이며 바뀔 수 있습니다. 제휴·협찬 링크가 없습니다. 이 페이지의 모든 링크는 업체 공식 사이트나 안내 문서로 바로 연결되며 수수료를 받지 않습니다. 예시 작업의 월 청구액은 공개 요율을 곱한 저희 계산값이고 3년 총액은 그 36배이며 따로 적지 않은 한 저장·네트워크·세금은 뺐습니다. 확인 중 파이어볼트 홍보 요금 페이지가 시간 초과로 열리지 않아 요율은 공식 안내 청구 페이지와 검색 색인된 요금 페이지에서 가져왔습니다. 파이어볼트 연 약정·데디케이티드, 스타트리 비운영·자체 쿠버네티스, 머티리얼라이즈 엔터프라이즈·연 약정 대량 할인은 적혀 있지 않아 미공개로 적었습니다. 머티리얼라이즈 클러스터는 메모리 기준이라 정확한 vCPU 일대일 비교가 아닙니다. 이 글은 가격 비교이며 법률·세무 자문이 아닙니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

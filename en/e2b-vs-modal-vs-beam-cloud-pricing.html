@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E2B vs Modal vs Beam Cloud 2027: Sandbox Per-Second Pricing, Free Credits and the 3-Year Bill</title>
+  <meta name="description" content="Checked 2027-01-01 23:50 KST in USD before tax. E2B Hobby is free with a one-time $100 credit and 10 concurrent sandboxes (1-hour sessions); Pro is $150/mo with per-second usage of $0.000014 per vCPU and $0.0000045 per GiB. Modal Starter is $0/mo with $30 of monthly compute credit and bills Sandboxes at $0.00003942 per core-second plus $0.00000667 per GiB-second. Beam Cloud defaults to the Performance CPU tier at $0.05 per vCPU-hour and $0.01 per GiB-hour, with a $20/mo Developer plan that includes $20 of usage. For a 2 vCPU / 2 GiB sandbox running 300 hours a month, our 3-year totals are Modal Starter $970.92, Beam Developer $1,296.00 and E2B Hobby $1,338.56 (E2B Pro $6,838.56 if you need long sessions or more concurrency).">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/e2b-vs-modal-vs-beam-cloud-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/e2b-vs-modal-vs-beam-cloud-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/e2b-vs-modal-vs-beam-cloud-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/e2b-vs-modal-vs-beam-cloud-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/e2b-vs-modal-vs-beam-cloud-pricing.html">
+  <meta property="og:title" content="E2B vs Modal vs Beam Cloud 2027: Sandbox Per-Second Pricing, Free Credits and the 3-Year Bill">
+  <meta property="og:description" content="E2B Hobby $0 + 2 vCPU $0.000014/s + GiB $0.0000045/s (Pro $150/mo) · Modal $0/mo + $30 credit, Sandbox $0.00003942/core/s · Beam dev $20 with $20 usage, Performance $0.05/vCPU-hr · 300 hr/mo 2 vCPU 3-yr: Modal $970.92 &lt; Beam $1,296 &lt; E2B $1,338.56">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/e2b-vs-modal-vs-beam-cloud-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="E2B vs Modal vs Beam Cloud AI sandbox pricing comparison, checked 2027-01-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="E2B vs Modal vs Beam Cloud 2027: Sandbox Per-Second Pricing, Free Credits and the 3-Year Bill">
+  <meta name="twitter:description" content="E2B Hobby $0 + 2 vCPU $0.000014/s + GiB $0.0000045/s (Pro $150/mo) · Modal $0/mo + $30 credit, Sandbox $0.00003942/core/s · Beam dev $20 with $20 usage, Performance $0.05/vCPU-hr · 300 hr/mo 2 vCPU 3-yr: Modal $970.92 &lt; Beam $1,296 &lt; E2B $1,338.56">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/e2b-vs-modal-vs-beam-cloud-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "E2B vs Modal vs Beam Cloud 2027: Sandbox Per-Second Pricing, Free Credits and the 3-Year Bill",
+  "url": "https://a2alabs.dev/en/e2b-vs-modal-vs-beam-cloud-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2027-01-01 23:50 KST in USD before tax. E2B Hobby is free with a one-time $100 credit and 10 concurrent sandboxes (1-hour sessions); Pro is $150/mo with per-second usage of $0.000014 per vCPU and $0.0000045 per GiB. Modal Starter is $0/mo with $30 of monthly compute credit and bills Sandboxes at $0.00003942 per core-second plus $0.00000667 per GiB-second. Beam Cloud defaults to the Performance CPU tier at $0.05 per vCPU-hour and $0.01 per GiB-hour, with a $20/mo Developer plan that includes $20 of usage. For a 2 vCPU / 2 GiB sandbox running 300 hours a month, our 3-year totals are Modal Starter $970.92, Beam Developer $1,296.00 and E2B Hobby $1,338.56 (E2B Pro $6,838.56 if you need long sessions or more concurrency).",
+  "numberOfItems": 14,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "E2B Hobby — $0/mo + usage $100 one-time credit",
+      "description": "Per-second sandbox billing, 10 concurrent sandboxes, sessions up to 1 hour, up to 8 vCPU / 8 GiB per sandbox, 10 GiB disk free",
+      "url": "https://e2b.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "E2B Pro — $150/mo + usage usage billed by the second",
+      "description": "Everything in Hobby, sessions up to 24 hours, 100 concurrent sandboxes expandable to 1,100, up to 32 vCPU / 32 GiB on request, 20 GiB disk free, SSO add-on available",
+      "url": "https://e2b.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "E2B Enterprise and add-ons — From $2,000/mo commit 500 concurrent sandboxes included",
+      "description": "Committed usage, custom billing, multi-day and persistent sessions, tens of thousands of concurrent sandboxes, up to 32 vCPU / 32 GiB, BYOC option, SSO and SCIM included",
+      "url": "https://e2b.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "E2B Per-second compute rates — $0.000014/vCPU/s memory $0.0000045/GiB/s",
+      "description": "1 vCPU $0.000014/s (about $0.05/hr), 2 vCPU $0.000028/s, 4 vCPU $0.000056/s, 8 vCPU $0.000112/s; memory 1 GiB $0.0000045/s, 2 GiB $0.0000090/s, 4 GiB $0.0000180/s",
+      "url": "https://e2b.dev/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Modal Starter — $0/mo $30/mo compute credit included",
+      "description": "Pay-as-you-go compute; up to 3 seats; 250 containers; 10 GPU concurrency; 200 deployed apps; 1 TiB egress a month; unlimited secrets and custom images; 5 cron jobs; SOC 2, RBAC, audit logs",
+      "url": "https://modal.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Modal Team — $250/mo $100/mo compute credit included",
+      "description": "Unlimited seats, 10,000 containers, 50 GPU concurrency, 1,000 apps, 30-day logs, custom domains, 3 deployment rollbacks, environment budgets, static IP proxy, SSO, 10 TiB egress",
+      "url": "https://modal.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Modal Sandbox CPU and memory — $0.00003942/core/s memory $0.00000667/GiB/s",
+      "description": "Non-preemptible rates: $0.1419 per core-hour (1 physical core = 2 vCPU) and $0.024 per GiB-hour; minimum 0.125 cores and 128 MiB per sandbox",
+      "url": "https://modal.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Modal Functions (preemptible) — $0.0000131/core/s memory $0.00000222/GiB/s",
+      "description": "Preemptible Functions and servers: $0.0131 per 1,000 core-seconds, about $0.047 per core-hour; $0.008 per GiB-hour",
+      "url": "https://modal.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Modal GPU rates (per second) — $0.001192/s H100 SXM5 ≈ $4.29/hr",
+      "description": "H100 SXM5 $4.29/hr, H200 $4.99/hr, B200 $7.49/hr, B300 $8.99/hr, RTX PRO 6000 $3.39/hr, A100 80GB $2.69/hr, L40S $1.99/hr, A10 $0.99/hr, T4 $0.54/hr",
+      "url": "https://modal.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Beam Cloud Developer — $20/mo includes $20 of usage every month",
+      "description": "All three CPU tiers, VMs, sandboxes and serverless; 30 concurrent vCPUs, 5 concurrent GPUs, 1 seat, 30-day logs, community support, unlimited apps and volumes",
+      "url": "https://www.beam.cloud/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Beam Cloud Team — $89/mo + usage 3 seats included, $25 per extra seat",
+      "description": "1,000 concurrent vCPUs, 50 concurrent GPUs, 3 seats, 30-day logs, live chat support, SOC 2, HIPAA compliance",
+      "url": "https://www.beam.cloud/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Beam Cloud CPU tiers (per hour) — Spot $0.0063/vCPU-hr Shared $0.011 · Performance $0.05",
+      "description": "Spot: $0.0063 per vCPU-hr + $0.00135 per GiB-hr ($0.036/hr for 4 vCPU / 8 GiB); Shared: $0.011 + $0.0055 ($0.088/hr); Performance: $0.05 + $0.01 ($0.28/hr); one rate for VMs, sandboxes and CPU functions",
+      "url": "https://www.beam.cloud/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Beam Cloud Serverless GPUs and GPU machines — $3.4992/hr H100 PCIe GPU machines H100 $3.44/GPU-hr",
+      "description": "Serverless GPUs billed by the millisecond: RTX 4090 $0.69/hr, H100 PCIe $3.4992/hr, H200 $3.99/hr, B200 $5.71/hr, B300 $8.75/hr, plus $0.18972 per vCPU-hr and $0.0198 per GiB-hr; GPU machines: H100 $3.44, H200 $7.99, B200 $9.61, B300 $14.39, L40S $1.08, A4000 $0.17 per GPU-hr",
+      "url": "https://www.beam.cloud/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Beam Cloud Storage, egress and cold start — Storage not billed yet planned $0.0001 per GB-hour · egress free",
+      "description": "Egress and bandwidth are $0 on every plan; cold start is not charged — only the time to load application code; BYOC management $0.019 per vCPU-hr + $0.009 per GB-hr",
+      "url": "https://www.beam.cloud/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/e2b-vs-modal-vs-beam-cloud-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which is cheapest for 300 sandbox-hours a month of 2 vCPU and 2 GiB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Modal Starter at $26.97 a month ($970.92 over 3 years) after its $30 monthly compute credit. Beam Cloud Developer is $36.00 a month ($1,296.00) on the default Performance tier, and E2B Hobby is $39.96 a month ($1,338.56 over 3 years after the one-time $100 credit). If you need E2B Pro, the $150 monthly fee brings 3 years to $6,838.56."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is E2B really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "E2B Hobby has no monthly fee but includes only a one-time $100 usage credit, not a monthly one. At $0.1332 an hour for 2 vCPU / 2 GiB that is about 750 hours. Hobby also limits sessions to 1 hour, concurrency to 10 sandboxes and each sandbox to 8 vCPU / 8 GiB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Modal bill Sandboxes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Modal Sandboxes are billed by the second at the non-preemptible rate: $0.00003942 per core-second and $0.00000667 per GiB-second. One physical core equals 2 vCPU, and each container has a minimum request of 0.125 cores and 128 MiB. Modal bills load time and keeps containers alive for 60 seconds after the last input by default, which is also billed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Modal’s $30 monthly credit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Starter includes $30 of compute credit every month for Functions and Sandboxes. It does not cover Model APIs, which are billed per token from the first request since September 1, 2026. Team is $250 a month with $100 of monthly compute credit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What CPU tiers does Beam Cloud offer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Beam has three CPU tiers with one rate for VMs, sandboxes and CPU functions: Spot at $0.0063 per vCPU-hour plus $0.00135 per GiB-hour, Shared at $0.011 plus $0.0055, and Performance at $0.05 plus $0.01. New accounts default to Performance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Beam Cloud charge for cold starts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Beam says it does not charge for the time to spin up a server or load a container image; it only charges for the time to load application code, then bills compute by the millisecond while the code runs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do GPUs cost on each platform?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Modal bills GPUs by the second: H100 SXM5 at $0.001192 per second (about $4.29 an hour), H200 $4.99 an hour, B200 $7.49 an hour. Beam Cloud serverless GPUs: RTX 4090 $0.69 an hour, H100 PCIe $3.4992 an hour, H200 $3.99, B200 $5.71, B300 $8.75, plus CPU and RAM billed with the GPU. E2B’s pricing page does not publish a GPU rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What hidden fees can change the sandbox bill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Modal Sandboxes pay a 3x non-preemptible rate, region selection adds 1.15–1.75x and the default 60-second keepalive is billable. E2B Pro carries a $150 monthly fee plus add-ons ($300 a month for SSO, $500 a month per 500 additional concurrent sandboxes). Beam Cloud has a $20 monthly floor on Developer, charges $25 per extra seat on Team, and plans to bill storage at $0.0001 per GB-hour with no free allowance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free trial or credit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "E2B Hobby comes with a one-time $100 credit and some accounts must verify a non-refundable $5 card payment. Modal Starter gives $30 of compute credit every month and offers startup and academic credits. Beam Cloud’s Developer plan includes $20 of usage a month; neither Modal nor Beam publishes a separate trial period for the paid plans."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "E2B vs Modal vs Beam Cloud Pricing Compared",
+      "item": "https://a2alabs.dev/en/e2b-vs-modal-vs-beam-cloud-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "E2B vs Modal vs Beam Cloud 2027: Sandbox Per-Second Pricing, Free Credits and the 3-Year Bill",
+  "description": "Checked 2027-01-01 23:50 KST in USD before tax. E2B Hobby is free with a one-time $100 credit and 10 concurrent sandboxes (1-hour sessions); Pro is $150/mo with per-second usage of $0.000014 per vCPU and $0.0000045 per GiB. Modal Starter is $0/mo with $30 of monthly compute credit and bills Sandboxes at $0.00003942 per core-second plus $0.00000667 per GiB-second. Beam Cloud defaults to the Performance CPU tier at $0.05 per vCPU-hour and $0.01 per GiB-hour, with a $20/mo Developer plan that includes $20 of usage. For a 2 vCPU / 2 GiB sandbox running 300 hours a month, our 3-year totals are Modal Starter $970.92, Beam Developer $1,296.00 and E2B Hobby $1,338.56 (E2B Pro $6,838.56 if you need long sessions or more concurrency).",
+  "url": "https://a2alabs.dev/en/e2b-vs-modal-vs-beam-cloud-pricing.html",
+  "image": "https://a2alabs.dev/en/og/e2b-vs-modal-vs-beam-cloud-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-01 23:50 KST · USD</li>
+      <li>AI agent sandboxes · per-second CPU, memory, free credits, GPUs</li>
+      <li>E2B · Modal · Beam Cloud</li>
+    </ul>
+    <h1>
+      E2B vs Modal vs Beam Cloud 2027: Sandbox Per-Second Pricing, Free Credits and the 3-Year Bill
+      <span class="h1-sub">Which sandbox and serverless GPU platform costs least once plan fees, included credits and per-second billing are counted?</span>
+    </h1>
+    <div class="lede">
+      <p>AI agents need a fresh machine for every task: run untrusted code, throw the sandbox away, start the next one. All three platforms sell that by the second, but the bill is built in layers: a monthly plan, a one-time or monthly credit, a CPU and memory rate that differs between sandbox and function tiers, and GPU rates on top. We read the official pricing pages of <strong>E2B</strong>, <strong>Modal</strong> and <strong>Beam Cloud</strong> on 2027-01-01 23:50 KST.</p>
+      <p>On a <strong>2 vCPU / 2 GiB sandbox running 300 hours a month</strong> (about 3,000 six-minute runs, peak 10 concurrent, each under one hour), <strong>Modal Starter comes to $26.97 a month after its $30 monthly compute credit ($970.92 over 3 years)</strong>. <strong>Beam Cloud Developer at $36.00 a month ($1,296.00)</strong> rides on the default Performance CPU tier; its Shared or Spot tiers cost less than the $20 plan floor. <strong>E2B Hobby is $39.96 a month once its one-time $100 credit is spent ($1,338.56)</strong>, but Hobby limits sessions to 1 hour and 10 concurrent sandboxes. If you need E2B Pro, the $150 monthly plan fee pushes 3 years to $6,838.56.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-01T23:50+09:00">2027-01-01 23:50 KST</time> (14:50 UTC)</li>
+      <li><strong>Basis</strong>AI agent sandboxes and serverless GPUs · plan fee + credits + per-second CPU and memory · USD before tax</li>
+      <li><strong>Currency</strong>USD before tax</li>
+      <li><strong>Plans</strong>E2B Hobby/Pro/Enterprise · Modal Starter/Team · Beam Developer/Team</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-01 23:50 KST · USD · AI agent sandboxes · per-second CPU, memory, free credits, GPUs · official pages · Prices may change</p>
+        <p>No affiliate or sponsored links on this page. Every link goes directly to the provider’s official pricing page or documentation and we earn no commission. We did not benchmark cold starts, run a test workload on any of the three, or compare latency. Every rate, credit, plan limit and GPU price below is what the official page showed at 2027-01-01 23:50 KST in USD before tax. The 3-year totals are our own arithmetic for the stated scenario and exclude tax, storage, egress and GPU usage.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which AI sandbox platform is cheapest for 300 sandbox-hours a month? — Quick Answer</h2>
+      <p class="section-lead"><strong>Modal Starter is the lowest 3-year total at $26.97 a month ($970.92)</strong> for a 2 vCPU / 2 GiB sandbox running 300 hours a month, because Starter includes $30 of compute every month with no plan fee ($56.97 usage minus $30 credit). <strong>Beam Cloud Developer costs $36.00 a month ($1,296.00)</strong> on its default Performance CPU tier ($0.05 per vCPU-hour + $0.01 per GiB-hour); switching to Shared or Spot drops usage under the $20 monthly floor. <strong>E2B Hobby costs $39.96 a month ($1,338.56 over 3 years after the one-time $100 credit)</strong> and is the cheapest way to use E2B — but only while every session stays under 1 hour and 10 concurrent sandboxes. Pro adds a $150 monthly fee that takes 3 years to $6,838.56.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · E2B VS MODAL VS BEAM CLOUD · CHECKED 2027-01-01 23:50 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by monthly sandbox hours, session length and whether you need GPUs (USD, checked 2027-01-01 23:50 KST)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Cheapest 3-year total for 300 sandbox-hours a month (2 vCPU / 2 GiB)</th>
+                <td><strong>Modal (Starter)</strong></td>
+                <td><span class="price-main">$26.97/mo</span><br><span class="price-sub">$0 plan + $30/mo credit · $970.92 over 3 years</span></td>
+                <td>Sandboxes at $0.00003942 per core-second (1 physical core = 2 vCPU) and $0.00000667 per GiB-second; $0.1899 per hour for 2 vCPU / 2 GiB; up to 3 seats, 250 containers, 10 concurrent GPUs, 200 apps, 1 TiB egress a month, 5 cron jobs</td>
+                <td class="qa-trap">Sandboxes are billed at the non-preemptible 3x rate, and a container is billed for 60 seconds after the last input by default unless you shorten the timeout.</td>
+              </tr>
+              <tr>
+                <th scope="row">Free to start and stay under $10 of usage</th>
+                <td><strong>E2B (Hobby)</strong></td>
+                <td><span class="price-main">$0/mo + usage</span><br><span class="price-sub">$100 one-time credit · 2 vCPU 2 GiB $0.1332/hr</span></td>
+                <td>Per-second billing: $0.000014 per vCPU-second and $0.0000045 per GiB-second; 10 concurrent sandboxes, sessions up to 1 hour, up to 8 vCPU and 8 GiB per sandbox, 10 GiB disk free</td>
+                <td class="qa-trap">Hobby caps sessions at 1 hour and 10 concurrent sandboxes — an agent that runs longer or wider has to jump to the $150/mo Pro plan.</td>
+              </tr>
+              <tr>
+                <th scope="row">Long agent sessions (24 hours) or more than 10 concurrent sandboxes on E2B</th>
+                <td><strong>E2B (Pro)</strong></td>
+                <td><span class="price-main">$150/mo + usage</span><br><span class="price-sub">24-hour sessions · 100 concurrent sandboxes</span></td>
+                <td>Everything in Hobby with sessions up to 24 hours, 100 concurrent sandboxes (expandable to 1,100), up to 32 vCPU and 32 GiB per sandbox on request, 20 GiB disk free, SSO add-on available</td>
+                <td class="qa-trap">The $150 plan fee is 11x the actual compute bill at this size; pay it only if you truly need 1-hour-plus sessions or more concurrency.</td>
+              </tr>
+              <tr>
+                <th scope="row">Cheapest monthly floor with no plan fee and a credit that refills</th>
+                <td><strong>Modal (Starter)</strong></td>
+                <td><span class="price-main">$0/mo</span><br><span class="price-sub">$30 compute credit every month</span></td>
+                <td>No monthly fee; $30 of compute (CPU, memory, GPUs) included monthly; pay-as-you-go after that; up to 3 users per workspace; 1 TiB egress a month; unlimited secrets, custom images and instant deploys</td>
+                <td class="qa-trap">Included compute does not cover Model APIs: tokens are billed from the first request since September 1, 2026.</td>
+              </tr>
+              <tr>
+                <th scope="row">Default pricing without picking a cheaper CPU tier</th>
+                <td><strong>Beam Cloud (Developer)</strong></td>
+                <td><span class="price-main">$20/mo + usage</span><br><span class="price-sub">includes $20 of usage · Performance $0.12/hr for 2 vCPU 2 GiB</span></td>
+                <td>Performance tier $0.05 per vCPU-hour + $0.01 per GiB-hour (AMD Ryzen 9 9950X, dedicated thread), 30 concurrent vCPUs, 5 concurrent GPUs, 1 seat, 30-day logs, SOC 2, no charge for cold start</td>
+                <td class="qa-trap">New accounts default to the Performance tier, which is 4x the Shared rate; you must choose Shared or Spot per workload to pay less.</td>
+              </tr>
+              <tr>
+                <th scope="row">Serverless GPU jobs (fine-tuning, batch inference, image generation)</th>
+                <td><strong>Modal (per-second GPUs)</strong></td>
+                <td><span class="price-main">$0.001192/s</span><br><span class="price-sub">H100 SXM5 ≈ $4.29/hr · B200 $0.002081/s</span></td>
+                <td>Per-second GPU rates: H100 SXM5 $4.29/hr, H200 $4.99/hr, B200 $7.49/hr, RTX PRO 6000 $3.39/hr, L40S $1.99/hr, A10 $0.99/hr, T4 $0.54/hr; no plan fee on Starter</td>
+                <td class="qa-trap">Modal’s big GPU discounts are not in reach without concurrency headroom: Starter stops at 10 GPUs and Team costs $250 a month.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Scenario for every total: one 2 vCPU / 2 GiB sandbox size, 300 sandbox-hours a month (for example 3,000 runs of 6 minutes), peak concurrency at or below 10, every session under 1 hour, 1 seat, no GPU, no storage or egress beyond the included allowance, before tax. E2B Hobby: $0 plan + 300 hr × ($0.000028 + $0.0000090)/s = $39.96 a month → $1,438.56 over 3 years minus the one-time $100 credit = $1,338.56 (Pro: $150 + $39.96 = $189.96 a month → $6,838.56). Modal Starter: $0.1419 per core-hour (1 physical core = 2 vCPU) + $0.024 per GiB-hour = $0.1899/hr × 300 = $56.97 − $30 credit = $26.97 a month → $970.92. Beam Developer (Performance tier): ($0.05 × 2 + $0.01 × 2) = $0.12/hr × 300 = $36.00 → $1,296.00; Shared tier ($0.011 × 2 + $0.0055 × 2 = $0.033/hr × 300 = $9.90) and Spot ($0.0153/hr × 300 = $4.59) both fall below the $20 plan floor, so they cost $20 a month ($720 over 3 years).</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">Modal Starter is the cheapest 3-year total at $970.92 for 300 sandbox-hours a month of 2 vCPU / 2 GiB once its $30 monthly credit is applied; Beam Developer is $1,296.00 on the default Performance tier, and E2B Hobby is $1,338.56 after its one-time $100 credit but caps sessions at 1 hour and 10 concurrent sandboxes (E2B Pro: $6,838.56).</p>
+        <ul class="tldr-points">
+          <li><strong>E2B:</strong> Hobby $0 + one-time $100 credit, 10 concurrent, 1-hour sessions, up to 8 vCPU / 8 GiB; Pro $150/mo, 24-hour sessions, 100 concurrent (to 1,100 with $500/mo packs), 32 vCPU / 32 GiB on request, SSO add-on $300/mo; Enterprise from a $2,000/mo commit. Usage per second: $0.000014 per vCPU, $0.0000045 per GiB ($0.1332/hr for 2 vCPU / 2 GiB).</li>
+          <li><strong>Modal:</strong> Starter $0/mo with $30 of compute credit a month and up to 3 seats; Team $250/mo with $100 of credit, unlimited seats, 10,000 containers and 50 GPU concurrency. Sandbox rates (non-preemptible) $0.00003942 per core-second and $0.00000667 per GiB-second; preemptible Functions $0.0000131 and $0.00000222. Volumes $0.09/GiB-month with 1 TiB free; egress $0.04/GiB.</li>
+          <li><strong>Beam Cloud:</strong> three CPU tiers — Spot $0.0063 per vCPU-hr + $0.00135 per GiB-hr, Shared $0.011 + $0.0055, Performance $0.05 + $0.01 (new accounts default to Performance). Developer $20/mo includes $20 of usage; Team $89/mo plus usage with 3 seats; storage not billed yet (planned $0.0001 per GB-hr); egress free; cold start not charged.</li>
+          <li><strong>GPU rates:</strong> Modal H100 SXM5 $0.001192/s (about $4.29/hr), H200 $4.99/hr, B200 $7.49/hr; Beam serverless H100 PCIe $3.4992/hr, H200 $3.99/hr, RTX 4090 $0.69/hr, plus $0.18972 per vCPU-hr and $0.0198 per GiB-hr with the GPU; Beam GPU machines from $0.17/GPU-hr (A4000) to $14.39 (B300). E2B publishes no GPU rate on its pricing page.</li>
+          <li><strong>Free credits:</strong> E2B’s $100 is one-time, not monthly, and some accounts must add a non-refundable $5 card to get it. Modal’s $30 repeats every month on Starter. Beam folds a $20 usage allowance into the $20 Developer plan, so a $20 bill is the floor even at zero usage.</li>
+          <li><strong>Fine print that moves the bill:</strong> Modal bills container load time and 60 seconds of keepalive after the last input by default; Sandboxes pay 3x list because they are non-preemptible; region selection adds 1.15–1.75x. E2B bills per second of a running sandbox. Beam does not charge cold start or container image loading, only application code loading.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Lowest 3-year total · $26.97/mo</span>
+          <h3>Modal (Starter)</h3>
+          <p class="pick-price">$0/mo + $30 monthly compute credit · Sandbox $0.00003942/core/s + $0.00000667/GiB/s</p>
+          <p>300 hours of 2 vCPU / 2 GiB costs $56.97 and the $30 monthly credit cuts it to $26.97. No plan fee, up to 3 seats, 10 GPU concurrency. The catch: sandboxes bill at the 3x non-preemptible rate, the 60-second keepalive is billable, and Model API tokens never touch the credit.</p>
+          <a class="pick-link" href="#card-modal">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Best if you need 24-hour sessions or long-running agents · $39.96/mo on Hobby</span>
+          <h3>E2B</h3>
+          <p class="pick-price">Hobby $0 + $100 one-time credit · Pro $150/mo · vCPU $0.000014/s + GiB $0.0000045/s</p>
+          <p>The simplest per-second rate of the three ($0.1332/hr for 2 vCPU / 2 GiB) and a $100 credit to start. Hobby’s 1-hour session and 10-concurrency caps are the real wall: the Pro plan costs $150 a month whether you use it or not.</p>
+          <a class="pick-link" href="#card-e2b">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Dedicated CPU and GPUs with free egress · $36.00/mo</span>
+          <h3>Beam Cloud</h3>
+          <p class="pick-price">Developer $20/mo (includes $20 usage) · Performance $0.05/vCPU-hr + $0.01/GiB-hr</p>
+          <p>Dedicated AMD Ryzen 9 threads, no charge for cold start, free egress and serverless H100 at $3.4992/hr. New accounts land on the Performance tier, which is 4x the Shared rate — pick the tier per workload or the $20 floor is all you save.</p>
+          <a class="pick-link" href="#card-beam">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> What catches hide in per-second sandbox billing and free credits? — Watch Out</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Seven catches behind the per-second sandbox price</p>
+            <p><strong>E2B’s $100 is a one-time credit, not a monthly allowance.</strong> Hobby is “FREE with $100 in credits (+usage costs)”. Once the $100 is spent (about 750 hours of 2 vCPU / 2 GiB at $0.1332/hr), Hobby keeps running but bills every second. Some accounts are asked to verify a one-time $5 card payment to prevent abuse, and the page says the $5 is added as usage credits and is non-refundable.</p>
+            <p><strong>E2B Hobby caps sessions at 1 hour and 10 concurrent sandboxes.</strong> A long-running agent or a parallel rollout hits the cap, and the fix is the Pro plan at $150 a month, not a per-second charge. Pro adds 24-hour sessions, 100 concurrent sandboxes and up to 32 vCPU / 32 GiB per sandbox on request; more concurrency costs $500 a month per 500 sandboxes and SSO is a $300 a month add-on.</p>
+            <p><strong>Modal Sandboxes are billed at the non-preemptible 3x rate.</strong> The headline Functions rate ($0.0000131 per core-second, $0.00000222 per GiB-second) is for preemptible Functions; Sandboxes pay $0.00003942 per core-second and $0.00000667 per GiB-second. One physical core counts as 2 vCPU, so a “2 vCPU” sandbox is one core. Region selection adds 1.15–1.75x to base prices.</p>
+            <p><strong>Modal bills loading and a 60-second tail by default.</strong> Modal charges during application load and while the container processes inputs, and keeps containers alive for 60 seconds after the last inputs unless you shorten the timeout. Thousands of short agent calls each pay that tail. Modal’s advice is to request only the 0.125-core / 128 MiB minimum and let the Sandbox burst, because billing follows average active use rather than peak.</p>
+            <p><strong>Modal’s $30 credit does not cover Model APIs.</strong> Included compute applies to Functions and Sandboxes only. Token usage on Model APIs is billed from your first request — Modal’s FAQ states this took effect September 1, 2026 — so a workspace can show a charge even when its $30 of compute is unspent. Starter also caps seats at 3, containers at 250 and GPU concurrency at 10.</p>
+            <p><strong>Beam’s default tier is the expensive one.</strong> New accounts default to the Performance tier: $0.05 per vCPU-hour and $0.01 per GiB-hour, 4x the Shared rate ($0.011 + $0.0055) and 8x the Spot rate ($0.0063 + $0.00135) for CPU. The page says you choose a tier for each workload, so a workload left on Performance silently pays the highest rate. Developer is 1 seat and 30 concurrent vCPUs (a default 4 vCPU VM takes 4 of them); Team is $89 a month plus usage.</p>
+            <p><strong>Beam’s storage free ride is scheduled to end.</strong> Storage is “not billed yet”; planned pricing is $0.0001 per GB-hour (about $0.073 per GB-month) with no free allowance, covering retained VM disks, volumes and snapshots even while compute is stopped. Cache storage, data transfer and taxes are extra on RunsOn-style self-hosted setups too — on Beam egress is free, but the storage meter is coming.</p>
+          <p class="quote">E2B pricing: “Hobby FREE with $100 in credits (+usage costs) … Sessions up to 1 hour … 10 concurrent sandboxes … Up to 8 vCPUs and 8 GiB RAM per sandbox … Pro $150 /month (+usage costs) … Sessions up to 24 hours … 100 concurrent sandboxes, expandable to 1,100 … 1 vCPU $0.000014/s … Memory (GiB) 1 $0.0000045/s … Some accounts are asked to verify with a one-time $5 card payment … The $5 is added to your project as usage credits and is non-refundable.” Modal pricing: “Starter $0 + $30/m compute credits … Team $250 + $100/m compute credits … Sandboxes: CPU $0.00003942/core/sec, $0.1419/core/h … Memory $0.00000667/GiB/sec, $0.024/GiB/h … A default-sized Sandbox costs $0.0207/hour on average and can burst to 4 cores and 8 GiB reliably … We keep containers alive for 60 seconds after the last inputs before we shut them down, which we also bill for … Model APIs … Token usage is always billed, starting from your first request. This took effect September 1, 2026.” Beam pricing: “Performance Default … 1 vCPU $0.05/hr, 1 GiB RAM $0.01/hr … 4 vCPU · 8 GiB VM $0.28/hr … Developer $20/month, Includes $20 of usage every month … Team $89 Per month, plus usage … Storage is not billed yet. Planned pricing … $0.0001 per GB-hour … New accounts default to Performance … We don’t charge for the time to spin up a server or load your container image.”</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do E2B, Modal and Beam Cloud plans, credits and per-second rates compare? — Full Table</h2>
+      <p class="section-lead">Every published plan, credit, per-second CPU and memory rate, GPU rate and free allowance from the three price lists — E2B Hobby, Pro and Enterprise; Modal Starter, Team and Sandbox vs Function rates; Beam Developer, Team and its three CPU tiers — with price, what is included, limits, billing and the catch.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>AI sandbox and serverless GPU plans compared — USD before tax, checked 2027-01-01 23:50 KST</caption>
+          <thead>
+            <tr>
+              <th scope="col">Provider · Plan<br><span class="th-sub">tier or meter</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD, before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">included, features</span></th>
+              <th scope="col">Limit<br><span class="th-sub">caps, concurrency</span></th>
+              <th scope="col">Billing<br><span class="th-sub">credits, per-second</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">E2B</span>
+                <span class="prod-name">Hobby</span>
+              </th>
+              <td><span class="price-main">$0/mo + usage</span><span class="price-sub">$100 one-time credit</span><span class="cta-cell"><a class="cta-sm" href="https://e2b.dev/pricing" data-tool="e2b" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — E2B">Check pricing</a></span></td>
+              <td>Per-second sandbox billing, 10 concurrent sandboxes, sessions up to 1 hour, up to 8 vCPU / 8 GiB per sandbox, 10 GiB disk free</td>
+              <td>10 concurrent sandboxes, 1-hour sessions, 8 vCPU / 8 GiB max, no monthly credit</td>
+              <td>2 vCPU / 2 GiB = $0.1332/hr; $100 credit ≈ 750 hours</td>
+              <td class="trap-cell">The $100 is one-time; some accounts also need a non-refundable $5 card verification.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">E2B</span>
+                <span class="prod-name">Pro</span>
+              </th>
+              <td><span class="price-main">$150/mo + usage</span><span class="price-sub">usage billed by the second</span><span class="cta-cell"><a class="cta-sm" href="https://e2b.dev/pricing" data-tool="e2b" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — E2B">Check pricing</a></span></td>
+              <td>Everything in Hobby, sessions up to 24 hours, 100 concurrent sandboxes expandable to 1,100, up to 32 vCPU / 32 GiB on request, 20 GiB disk free, SSO add-on available</td>
+              <td>Concurrency packs $500/mo per +500 sandboxes (max 1,100); SSO $300/mo; billed through Stripe</td>
+              <td>$150 + $38.94 usage (292.5 hr at $0.1332) = about $188.94/mo</td>
+              <td class="trap-cell">The $150 plan fee dwarfs the compute bill at small volumes; it only pays off for long sessions or wide concurrency.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">E2B</span>
+                <span class="prod-name">Enterprise and add-ons</span>
+              </th>
+              <td><span class="price-main">From $2,000/mo commit</span><span class="price-sub">500 concurrent sandboxes included</span><span class="cta-cell"><a class="cta-sm" href="https://e2b.dev/pricing" data-tool="e2b" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — E2B">Check pricing</a></span></td>
+              <td>Committed usage, custom billing, multi-day and persistent sessions, tens of thousands of concurrent sandboxes, up to 32 vCPU / 32 GiB, BYOC option, SSO and SCIM included</td>
+              <td>Enterprise starts at a $2,000/mo commit; custom deployment and billing quoted</td>
+              <td>Committed spend; add-on pricing is Pro-only</td>
+              <td class="trap-cell">Published self-serve pricing stops at Pro; every larger deal is a negotiated commit.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">E2B</span>
+                <span class="prod-name">Per-second compute rates</span>
+              </th>
+              <td><span class="price-main">$0.000014/vCPU/s</span><span class="price-sub">memory $0.0000045/GiB/s</span><span class="cta-cell"><a class="cta-sm" href="https://e2b.dev/pricing" data-tool="e2b" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — E2B">Check pricing</a></span></td>
+              <td>1 vCPU $0.000014/s (about $0.05/hr), 2 vCPU $0.000028/s, 4 vCPU $0.000056/s, 8 vCPU $0.000112/s; memory 1 GiB $0.0000045/s, 2 GiB $0.0000090/s, 4 GiB $0.0000180/s</td>
+              <td>Disk 10 GiB free on Hobby, 20 GiB free on Pro; 16 and 32 vCPU are Pro on request or Enterprise</td>
+              <td>Charged per second of a running sandbox only; stopped sandboxes do not bill</td>
+              <td class="trap-cell">Default templates set the size: base 2 vCPU / 512 MiB, code interpreter 2 vCPU / 2 GiB, desktop 8 vCPU / 8 GiB.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Modal</span>
+                <span class="prod-name">Starter</span>
+              </th>
+              <td><span class="price-main">$0/mo</span><span class="price-sub">$30/mo compute credit included</span><span class="cta-cell"><a class="cta-sm" href="https://modal.com/pricing" data-tool="modal" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Modal">Check pricing</a></span></td>
+              <td>Pay-as-you-go compute; up to 3 seats; 250 containers; 10 GPU concurrency; 200 deployed apps; 1 TiB egress a month; unlimited secrets and custom images; 5 cron jobs; SOC 2, RBAC, audit logs</td>
+              <td>Seats up to 3; 1-day log retention; no custom domains; no deployment rollbacks; no SSO or HIPAA</td>
+              <td>Usage under $30 a month is covered; $56.97 of usage leaves $26.97 to pay</td>
+              <td class="trap-cell">The credit is compute only — Model API tokens are billed from the first request.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Modal</span>
+                <span class="prod-name">Team</span>
+              </th>
+              <td><span class="price-main">$250/mo</span><span class="price-sub">$100/mo compute credit included</span><span class="cta-cell"><a class="cta-sm" href="https://modal.com/pricing" data-tool="modal" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Modal">Check pricing</a></span></td>
+              <td>Unlimited seats, 10,000 containers, 50 GPU concurrency, 1,000 apps, 30-day logs, custom domains, 3 deployment rollbacks, environment budgets, static IP proxy, SSO, 10 TiB egress</td>
+              <td>Team still excludes HIPAA compatibility and cloud marketplace billing (Enterprise)</td>
+              <td>$250 + usage beyond the $100 monthly credit, billed by the second</td>
+              <td class="trap-cell">Even with $100 of credit, the $250 fee needs about $250 of monthly usage before Team beats paying Starter overage.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Modal</span>
+                <span class="prod-name">Sandbox CPU and memory</span>
+              </th>
+              <td><span class="price-main">$0.00003942/core/s</span><span class="price-sub">memory $0.00000667/GiB/s</span><span class="cta-cell"><a class="cta-sm" href="https://modal.com/pricing" data-tool="modal" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Modal">Check pricing</a></span></td>
+              <td>Non-preemptible rates: $0.1419 per core-hour (1 physical core = 2 vCPU) and $0.024 per GiB-hour; minimum 0.125 cores and 128 MiB per sandbox</td>
+              <td>3x the preemptible Functions list price; region selection 1.15–1.75x base</td>
+              <td>Active CPU and memory billing; charges max(request, usage); load time and 60-second keepalive billed</td>
+              <td class="trap-cell">A short bursty sandbox is cheap only if you request the 0.125-core minimum — a fixed 2-core request bills even while idle.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Modal</span>
+                <span class="prod-name">Functions (preemptible)</span>
+              </th>
+              <td><span class="price-main">$0.0000131/core/s</span><span class="price-sub">memory $0.00000222/GiB/s</span><span class="cta-cell"><a class="cta-sm" href="https://modal.com/pricing" data-tool="modal" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Modal">Check pricing</a></span></td>
+              <td>Preemptible Functions and servers: $0.0131 per 1,000 core-seconds, about $0.047 per core-hour; $0.008 per GiB-hour</td>
+              <td>Can be preempted; non-preemptible execution costs 3x; minimum 0.125 cores and 128 MiB per container</td>
+              <td>Per-second while the container processes inputs plus load time</td>
+              <td class="trap-cell">Preemptible work can be interrupted — the 3x markup buys the guarantee, not a different machine.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Modal</span>
+                <span class="prod-name">GPU rates (per second)</span>
+              </th>
+              <td><span class="price-main">$0.001192/s</span><span class="price-sub">H100 SXM5 ≈ $4.29/hr</span><span class="cta-cell"><a class="cta-sm" href="https://modal.com/pricing" data-tool="modal" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Modal">Check pricing</a></span></td>
+              <td>H100 SXM5 $4.29/hr, H200 $4.99/hr, B200 $7.49/hr, B300 $8.99/hr, RTX PRO 6000 $3.39/hr, A100 80GB $2.69/hr, L40S $1.99/hr, A10 $0.99/hr, T4 $0.54/hr</td>
+              <td>Starter: 10 GPU concurrency, 250 containers; Team: 50 GPU concurrency</td>
+              <td>Per second; region 1.15–1.75x; non-preemptible 3x; counts against the monthly compute credit</td>
+              <td class="trap-cell">Cheap GPUs still need concurrency headroom: more than 10 at once means the $250 Team plan.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Beam Cloud</span>
+                <span class="prod-name">Developer</span>
+              </th>
+              <td><span class="price-main">$20/mo</span><span class="price-sub">includes $20 of usage every month</span><span class="cta-cell"><a class="cta-sm" href="https://www.beam.cloud/pricing" data-tool="beam" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Beam Cloud">Check pricing</a></span></td>
+              <td>All three CPU tiers, VMs, sandboxes and serverless; 30 concurrent vCPUs, 5 concurrent GPUs, 1 seat, 30-day logs, community support, unlimited apps and volumes</td>
+              <td>1 seat; 30 concurrent vCPUs (a default 4 vCPU VM uses 4); 5 concurrent GPUs; no HIPAA</td>
+              <td>Usage under $20 is covered; Performance tier 2 vCPU / 2 GiB at $0.12/hr → $36.00 for 300 hr</td>
+              <td class="trap-cell">New accounts default to Performance, 4x the Shared rate; choosing Shared or Spot per workload is manual.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Beam Cloud</span>
+                <span class="prod-name">Team</span>
+              </th>
+              <td><span class="price-main">$89/mo + usage</span><span class="price-sub">3 seats included, $25 per extra seat</span><span class="cta-cell"><a class="cta-sm" href="https://www.beam.cloud/pricing" data-tool="beam" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Beam Cloud">Check pricing</a></span></td>
+              <td>1,000 concurrent vCPUs, 50 concurrent GPUs, 3 seats, 30-day logs, live chat support, SOC 2, HIPAA compliance</td>
+              <td>Usage billed on top of $89; Growth plan and clusters are contact-us</td>
+              <td>No usage credit listed on Team — $89 plus full usage</td>
+              <td class="trap-cell">Unlike Developer, Team lists no included usage, so the $89 is pure platform fee.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Beam Cloud</span>
+                <span class="prod-name">CPU tiers (per hour)</span>
+              </th>
+              <td><span class="price-main">Spot $0.0063/vCPU-hr</span><span class="price-sub">Shared $0.011 · Performance $0.05</span><span class="cta-cell"><a class="cta-sm" href="https://www.beam.cloud/pricing" data-tool="beam" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Beam Cloud">Check pricing</a></span></td>
+              <td>Spot: $0.0063 per vCPU-hr + $0.00135 per GiB-hr ($0.036/hr for 4 vCPU / 8 GiB); Shared: $0.011 + $0.0055 ($0.088/hr); Performance: $0.05 + $0.01 ($0.28/hr); one rate for VMs, sandboxes and CPU functions</td>
+              <td>Spot may be interrupted and must be restarted manually; Shared up to 8 vCPU / 16 GiB; Performance is AMD Ryzen 9 9950X, one vCPU per thread</td>
+              <td>Billed only while the workload runs; same 2 vCPU / 2 GiB is $0.0153/hr Spot, $0.033 Shared, $0.12 Performance</td>
+              <td class="trap-cell">Headline “sandboxes from $0.06/hr” is the Performance tier for 1 vCPU / 1 GiB — the Shared and Spot rates are far lower.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">Beam Cloud</span>
+                <span class="prod-name">Serverless GPUs and GPU machines</span>
+              </th>
+              <td><span class="price-main">$3.4992/hr H100 PCIe</span><span class="price-sub">GPU machines H100 $3.44/GPU-hr</span><span class="cta-cell"><a class="cta-sm" href="https://www.beam.cloud/pricing" data-tool="beam" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Beam Cloud">Check pricing</a></span></td>
+              <td>Serverless GPUs billed by the millisecond: RTX 4090 $0.69/hr, H100 PCIe $3.4992/hr, H200 $3.99/hr, B200 $5.71/hr, B300 $8.75/hr, plus $0.18972 per vCPU-hr and $0.0198 per GiB-hr; GPU machines: H100 $3.44, H200 $7.99, B200 $9.61, B300 $14.39, L40S $1.08, A4000 $0.17 per GPU-hr</td>
+              <td>Developer 5 concurrent GPUs, Team 50; multi-node clusters and BYOC are contact-us</td>
+              <td>Serverless billed per millisecond while running; GPU machines per GPU-hour including vCPU, RAM and NVMe</td>
+              <td class="trap-cell">The serverless GPU rate excludes the CPU and RAM lines, which are billed with the GPU and add about 5–10% to a full-size job.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">Beam Cloud</span>
+                <span class="prod-name">Storage, egress and cold start</span>
+              </th>
+              <td><span class="price-main">Storage not billed yet</span><span class="price-sub">planned $0.0001 per GB-hour · egress free</span><span class="cta-cell"><a class="cta-sm" href="https://www.beam.cloud/pricing" data-tool="beam" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Beam Cloud">Check pricing</a></span></td>
+              <td>Egress and bandwidth are $0 on every plan; cold start is not charged — only the time to load application code; BYOC management $0.019 per vCPU-hr + $0.009 per GB-hr</td>
+              <td>Planned storage pricing has no free allowance and covers retained disks, volumes and snapshots even while compute is stopped</td>
+              <td>Planned storage uses the same usage credits as compute</td>
+              <td class="trap-cell">Free storage today becomes a line item later, and a stopped VM keeps its disk metered.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Prices are USD list prices checked 2027-01-01 23:50 KST and exclude tax. Discounts and grants (E2B’s one-time $100 credit, Modal’s startup and academic credits, Beam’s volume pricing above $10K/mo) are not included in the totals. “Not disclosed” means the pricing page publishes no rate. E2B publishes no GPU rate on its pricing page. Modal quotes CPU per physical core (2 vCPU) and its Sandbox rate is already the 3x non-preemptible price. Beam Cloud’s Developer plan states “includes $20 of usage every month”, a credit; Team states “$89 per month, plus usage” with no credit listed.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What does each sandbox platform include, and what is the verdict? — Plan Details</h2>
+      <p class="section-lead">Three platforms in alphabetical order — Beam Cloud, E2B and Modal — with plan fees, per-second rates, limits that change the bill and a verdict for each.</p>
+
+      <div class="cards">
+        <article class="card" id="card-e2b" aria-labelledby="card-card-e2b-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Lowest per-hour CPU rate · Hobby $0 with $100 credit</span>
+          </div>
+          <h3 id="card-card-e2b-title">E2B — Hobby with a one-time $100 credit, Pro at $150/mo for long sessions</h3>
+          <p class="card-price">Hobby $0 + usage ($100 credit) · Pro $150/mo + usage · vCPU $0.000014/s · GiB $0.0000045/s</p>
+          <dl class="specs">
+            <dt>Plan fees</dt><dd>Hobby $0 with a one-time $100 credit; Pro $150/mo; Enterprise from a $2,000/mo commit</dd>
+            <dt>Per-second rates</dt><dd>1 vCPU $0.000014/s (about $0.05/hr); 1 GiB memory $0.0000045/s; 2 vCPU / 2 GiB = $0.1332/hr</dd>
+            <dt>Hobby limits</dt><dd>10 concurrent sandboxes, sessions up to 1 hour, up to 8 vCPU / 8 GiB per sandbox, 10 GiB disk free</dd>
+            <dt>Pro limits</dt><dd>100 concurrent sandboxes (to 1,100 with $500/mo packs), 24-hour sessions, 32 vCPU / 32 GiB on request, 20 GiB disk free</dd>
+            <dt>Add-ons</dt><dd>SSO $300/mo per workspace (Pro); extra concurrency $500/mo per 500 sandboxes up to 1,100</dd>
+            <dt>Verification</dt><dd>Some accounts are asked for a one-time $5 card payment, added back as non-refundable usage credits</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The cleanest per-second rate and the cheapest entry with a $100 credit, but the Hobby caps (1-hour sessions, 10 concurrent) are what push real agent workloads onto the $150 Pro plan. On our 300-hour scenario Hobby totals $1,338.56 over 3 years and Pro $6,838.56.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">e2b.dev — pricing</span>
+                <a class="cta" href="https://e2b.dev/pricing" data-tool="e2b" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — E2B">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">e2b.dev — cost calculator</span>
+                <a class="cta" href="https://e2b.dev/pricing" data-tool="e2b" data-placement="card" rel="noopener" target="_blank" aria-label="Check e2b.dev — cost calculator">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-modal" aria-labelledby="card-card-modal-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Lowest 3-year total at 300 hr/mo · $26.97/mo</span>
+          </div>
+          <h3 id="card-card-modal-title">Modal — no plan fee on Starter, $30 of compute credit every month</h3>
+          <p class="card-price">Starter $0/mo + $30/mo credit · Team $250/mo + $100/mo credit · Sandbox 1 core (2 vCPU) $0.1419/hr + $0.024/GiB-hr</p>
+          <dl class="specs">
+            <dt>Plan fees</dt><dd>Starter $0 with $30/mo compute credit (up to 3 seats); Team $250 with $100/mo credit and unlimited seats; Enterprise custom</dd>
+            <dt>Sandbox rates</dt><dd>CPU $0.00003942/core/s ($0.1419/core-hr, 1 core = 2 vCPU); memory $0.00000667/GiB/s ($0.024/GiB-hr); minimum 0.125 core / 128 MiB</dd>
+            <dt>Function rates</dt><dd>Preemptible CPU $0.0000131/core/s and memory $0.00000222/GiB/s; non-preemptible execution is 3x</dd>
+            <dt>GPU rates</dt><dd>H100 SXM5 $0.001192/s (about $4.29/hr), H200 $4.99/hr, B200 $7.49/hr, RTX PRO 6000 $3.39/hr, L40S $1.99/hr, T4 $0.54/hr</dd>
+            <dt>Storage and egress</dt><dd>Volumes $0.09/GiB-month with 1 TiB free; egress $0.04/GiB with 1 TiB (Starter), 10 TiB (Team) included a month</dd>
+            <dt>Billing behavior</dt><dd>Bills load time, run time and a default 60-second keepalive after the last input; region 1.15–1.75x base; Model API tokens billed from the first request</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Cheapest total in our scenario ($970.92 over 3 years): $30 of compute credit every month with no plan fee wipes out $30 of the $56.97 bill. Watch the 3x non-preemptible Sandbox rate, billable keepalive and the credit that never covers Model API tokens.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">modal.com — pricing</span>
+                <a class="cta" href="https://modal.com/pricing" data-tool="modal" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Modal">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">modal.com — docs</span>
+                <a class="cta" href="https://modal.com/docs/guide" data-tool="modal" data-placement="card" rel="noopener" target="_blank" aria-label="Check modal.com — docs">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-beam" aria-labelledby="card-card-beam-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Dedicated CPU, free egress · $36.00/mo on Performance</span>
+          </div>
+          <h3 id="card-card-beam-title">Beam Cloud — one CPU rate for VMs, sandboxes and functions, three tiers to pick from</h3>
+          <p class="card-price">Developer $20/mo (includes $20 usage) · Team $89/mo + usage · CPU $0.05/vCPU-hr + $0.01/GiB-hr on Performance</p>
+          <dl class="specs">
+            <dt>Plan fees</dt><dd>Developer $20/mo with $20 of usage included (1 seat, 30 vCPU, 5 GPU); Team $89/mo plus usage (3 seats, $25 each extra, 1,000 vCPU, 50 GPU); Growth contact us</dd>
+            <dt>CPU tiers</dt><dd>Spot $0.0063/vCPU-hr + $0.00135/GiB-hr; Shared $0.011 + $0.0055; Performance (default) $0.05 + $0.01; 4 vCPU / 8 GiB VM $0.036 / $0.088 / $0.28 per hour</dd>
+            <dt>Serverless GPUs</dt><dd>RTX 4090 $0.69/hr, H100 PCIe $3.4992/hr, H200 $3.99/hr, B200 $5.71/hr, B300 $8.75/hr; CPU $0.18972/vCPU-hr and RAM $0.0198/GiB-hr billed with the GPU</dd>
+            <dt>GPU machines</dt><dd>H100 $3.44/GPU-hr, H200 $7.99, B200 $9.61, B300 $14.39, GH200 $2.52, RTX PRO 6000 $2.41, A100 40GB $2.15, L40S $1.08, A4000 $0.17</dd>
+            <dt>Storage and egress</dt><dd>Egress free on every plan; storage not billed yet, planned at $0.0001 per GB-hour with no free allowance</dd>
+            <dt>Cold start and BYOC</dt><dd>No charge for server spin-up or image loading (only app code load); BYOC management $0.019 per vCPU-hr + $0.009 per GB-hr</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The most transparent CPU pricing of the three and dedicated Ryzen 9 threads on the default tier, plus the cheapest serverless H100 ($3.4992/hr). But the default Performance tier is 4x Shared and 8x Spot, so lazy configuration is expensive; choosing a tier per workload matters.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">beam.cloud — pricing</span>
+                <a class="cta" href="https://www.beam.cloud/pricing" data-tool="beam" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Beam Cloud">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">beam.cloud — cost calculator</span>
+                <a class="cta" href="https://www.beam.cloud/pricing" data-tool="beam" data-placement="card" rel="noopener" target="_blank" aria-label="Check beam.cloud — cost calculator">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What prices and limits do the sandbox pages leave out? — Not Published</h2>
+      <p class="section-lead">This platform does not publish every rate on its pricing page. We list what was missing instead of estimating it.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>E2B — GPU rates</strong> — The E2B pricing page lists vCPU, memory and disk rates only; no GPU price is published there.</li>
+              <li><strong>E2B — Enterprise and BYOC pricing</strong> — Enterprise starts at a $2,000/mo commit with 500 concurrent sandboxes included, but anything beyond that is quoted.</li>
+              <li><strong>Modal — Enterprise GPU pricing</strong> — Enterprise is “custom compute”; per-GPU enterprise discounts and reserved capacity prices are not published.</li>
+              <li><strong>Modal — multi-region pricing table</strong> — Region selection is stated as 1.15–1.75x base prices, but no per-region price list is published.</li>
+              <li><strong>Beam Cloud — Growth plan and clusters</strong> — Growth and multi-node InfiniBand clusters are “contact us”; prices are not published.</li>
+              <li><strong>Beam Cloud — storage price</strong> — Storage is not billed yet; planned $0.0001 per GB-hour is not a current charge.</li>
+              <li><strong>All three — taxes</strong> — Prices are before tax and vary by billing country; none of the pricing pages lists tax rates.</li>
+          </ul>
+          <p>Missing prices are marked “Not disclosed” rather than guessed. Check the live pricing page before committing to a volume.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> How did we calculate the 3-year sandbox bill? — Verified Scope</h2>
+      <p class="section-lead">We used only published rates from 2027-01-01 23:50 KST in one shared scenario. We did not benchmark cold-start time, performance or reliability.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">We used only published rates from 2027-01-01 23:50 KST in one shared scenario. We did not benchmark cold-start time, performance or reliability.</p>
+        <ul class="tldr-points">
+          <li><strong>Assumptions:</strong> one 2 vCPU / 2 GiB sandbox size, 300 sandbox-hours a month (3,000 runs of 6 minutes), peak concurrency at or below 10, every session under 1 hour, 1 seat, no GPU, no storage or egress beyond included allowances, before tax.</li>
+          <li><strong>E2B Hobby:</strong> $0 plan + 300 hr × $0.1332 = $39.96 a month → $1,438.56 over 3 years − $100 one-time credit = $1,338.56. E2B Pro: $150 + $39.96 = $189.96 a month → $6,838.56.</li>
+          <li><strong>Modal Starter:</strong> 1 physical core (2 vCPU) $0.1419/hr + 2 GiB $0.048/hr = $0.1899/hr × 300 = $56.97 − $30 monthly credit = $26.97 a month → $970.92 over 3 years.</li>
+          <li><strong>Beam Developer (Performance):</strong> ($0.05 × 2 + $0.01 × 2) = $0.12/hr × 300 = $36.00 → $1,296.00 over 3 years. Shared ($9.90 of usage) and Spot ($4.59) both hit the $20 plan floor → $720 over 3 years.</li>
+          <li><strong>What the totals exclude:</strong> tax, storage (Beam’s planned meter), egress beyond included amounts, GPU usage, model inference tokens, and the effect of Modal’s 60-second keepalive on very short runs.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before choosing an AI sandbox platform? — Checklist</h2>
+      <p class="section-lead">Eight checks from session length and concurrency to keepalive and GPU concurrency, in order.</p>
+      <ol class="steps">
+          <li>Add up sandbox-hours a month, not sandbox count: 2 vCPU / 2 GiB costs $0.1332/hr on E2B, $0.1899/hr on Modal Sandboxes and $0.12/hr on Beam Performance.</li>
+          <li>Check the longest session you need. E2B Hobby stops at 1 hour, Pro runs 24 hours; Modal and Beam have no stated session cap on the pages read.</li>
+          <li>Check peak concurrency. E2B Hobby allows 10 concurrent; Pro 100 (to 1,100 at $500/mo per 500); Modal Starter 10 GPU concurrency and 250 containers; Beam Developer 30 concurrent vCPUs.</li>
+          <li>Read the credit rules: E2B’s $100 is one-time, Modal’s $30 repeats every month, Beam folds $20 into the Developer plan — and none of them cover model tokens.</li>
+          <li>Look at what time is billed: Modal bills load time plus a 60-second keepalive by default; E2B bills per second of running sandbox; Beam does not charge cold start.</li>
+          <li>Check the CPU tier you will actually get: Beam defaults new accounts to Performance, 4x the Shared rate and 8x Spot.</li>
+          <li>Check GPU concurrency and rate: Modal Starter stops at 10 GPUs; Beam Developer 5; E2B publishes no GPU rate.</li>
+          <li>Count storage and egress: Modal volumes $0.09/GiB-month with 1 TiB free; Beam egress free but storage planned at $0.0001 per GB-hour with no free allowance; E2B disk 10 GiB (Hobby) or 20 GiB (Pro) free.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> E2B, Modal and Beam Cloud pricing — frequently asked questions</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest for 300 sandbox-hours a month of 2 vCPU and 2 GiB?</span></h3>
+          <p>Modal Starter at $26.97 a month ($970.92 over 3 years) after its $30 monthly compute credit. Beam Cloud Developer is $36.00 a month ($1,296.00) on the default Performance tier, and E2B Hobby is $39.96 a month ($1,338.56 over 3 years after the one-time $100 credit). If you need E2B Pro, the $150 monthly fee brings 3 years to $6,838.56.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is E2B really free?</span></h3>
+          <p>E2B Hobby has no monthly fee but includes only a one-time $100 usage credit, not a monthly one. At $0.1332 an hour for 2 vCPU / 2 GiB that is about 750 hours. Hobby also limits sessions to 1 hour, concurrency to 10 sandboxes and each sandbox to 8 vCPU / 8 GiB.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How does Modal bill Sandboxes?</span></h3>
+          <p>Modal Sandboxes are billed by the second at the non-preemptible rate: $0.00003942 per core-second and $0.00000667 per GiB-second. One physical core equals 2 vCPU, and each container has a minimum request of 0.125 cores and 128 MiB. Modal bills load time and keeps containers alive for 60 seconds after the last input by default, which is also billed.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is Modal’s $30 monthly credit?</span></h3>
+          <p>Starter includes $30 of compute credit every month for Functions and Sandboxes. It does not cover Model APIs, which are billed per token from the first request since September 1, 2026. Team is $250 a month with $100 of monthly compute credit.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What CPU tiers does Beam Cloud offer?</span></h3>
+          <p>Beam has three CPU tiers with one rate for VMs, sandboxes and CPU functions: Spot at $0.0063 per vCPU-hour plus $0.00135 per GiB-hour, Shared at $0.011 plus $0.0055, and Performance at $0.05 plus $0.01. New accounts default to Performance.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does Beam Cloud charge for cold starts?</span></h3>
+          <p>No. Beam says it does not charge for the time to spin up a server or load a container image; it only charges for the time to load application code, then bills compute by the millisecond while the code runs.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What do GPUs cost on each platform?</span></h3>
+          <p>Modal bills GPUs by the second: H100 SXM5 at $0.001192 per second (about $4.29 an hour), H200 $4.99 an hour, B200 $7.49 an hour. Beam Cloud serverless GPUs: RTX 4090 $0.69 an hour, H100 PCIe $3.4992 an hour, H200 $3.99, B200 $5.71, B300 $8.75, plus CPU and RAM billed with the GPU. E2B’s pricing page does not publish a GPU rate.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What hidden fees can change the sandbox bill?</span></h3>
+          <p>Modal Sandboxes pay a 3x non-preemptible rate, region selection adds 1.15–1.75x and the default 60-second keepalive is billable. E2B Pro carries a $150 monthly fee plus add-ons ($300 a month for SSO, $500 a month per 500 additional concurrent sandboxes). Beam Cloud has a $20 monthly floor on Developer, charges $25 per extra seat on Team, and plans to bill storage at $0.0001 per GB-hour with no free allowance.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is there a free trial or credit?</span></h3>
+          <p>E2B Hobby comes with a one-time $100 credit and some accounts must verify a non-refundable $5 card payment. Modal Starter gives $30 of compute credit every month and offers startup and academic credits. Beam Cloud’s Developer plan includes $20 of usage a month; neither Modal nor Beam publishes a separate trial period for the paid plans.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official pricing and documentation pages read on 2027-01-01 23:50 KST. No affiliate links.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>E2B — Pricing</span></h3>
+          <p>https://e2b.dev/pricing — Hobby $0 with a $100 one-time credit, 10 concurrent sandboxes, 1-hour sessions; Pro $150/mo with 24-hour sessions and 100 concurrent; per-second rates vCPU $0.000014/s, memory $0.0000045/GiB/s; SSO $300/mo, concurrency packs $500/mo; Enterprise from $2,000/mo commit.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Modal — Pricing</span></h3>
+          <p>https://modal.com/pricing — Starter $0 + $30/mo compute credits, Team $250 + $100/mo credits; Sandbox CPU $0.00003942/core/s and memory $0.00000667/GiB/s; Functions $0.0000131 and $0.00000222; GPU per-second rates; volumes $0.09/GiB-month; egress $0.04/GiB; billing FAQ (load time, 60-second keepalive, Model API billing since 2026-09-01).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Beam Cloud — Pricing</span></h3>
+          <p>https://www.beam.cloud/pricing — Spot, Shared and Performance CPU tiers; Developer $20/mo including $20 usage; Team $89/mo plus usage; serverless GPU and GPU machine rates; storage not billed yet (planned $0.0001 per GB-hour); egress free; cold start not charged; BYOC management fee; FAQ.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Modal — Documentation (guide)</span></h3>
+          <p>https://modal.com/docs/guide — Sandboxes, Functions and container billing concepts referenced by the pricing FAQ.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices and terms were checked on 2027-01-01 at 23:50 KST (14:50 UTC) in USD before tax and may change. This page is independent research and is not affiliated with E2B, Modal or Beam Cloud; there are no affiliate or sponsored links. The 3-year totals are our own arithmetic for the stated scenario. We did not benchmark performance, cold-start time or reliability. E2B publishes no GPU price on its pricing page; Beam Cloud storage is not billed yet and its planned rate is not a current charge.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

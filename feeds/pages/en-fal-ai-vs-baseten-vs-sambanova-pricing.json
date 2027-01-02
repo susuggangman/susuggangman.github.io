@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0",
+  "kind": "page",
+  "site_name": "A2A Labs 비교 가이드",
+  "site_url": "https://a2alabs.dev/",
+  "id": "en-fal-ai-vs-baseten-vs-sambanova-pricing",
+  "locale": "en",
+  "currency": "USD",
+  "category": "AI & SaaS Tools",
+  "title": "fal.ai vs Baseten vs SambaNova 2027: Per-Second GPU Billing, Per-Token API Rates and Idle or Minimum-Commitment Traps",
+  "url": "https://a2alabs.dev/en/fal-ai-vs-baseten-vs-sambanova-pricing.html",
+  "summary": "fal.ai, Baseten and SambaNova all run AI models for you and charge for what you use instead of a monthly seat. What they sell is different. fal.ai is a generative-media model marketplace plus a serverless GPU platform that bills runners per second by GPU type, with setup, idle, running and shutdown time all on the meter. Baseten sells per-token Model APIs, dedicated GPUs billed per minute, training and agent sandboxes. SambaNova sells SambaCloud token access to four models with a 20-million-token daily cap and preview-only labels, while its hardware (SambaRack, SambaStack) is an enterprise quote. This guide reads the official pricing pages, billing documentation and rate-limit policy of fal.ai, Baseten and SambaNova on 2027-01-02 01:50 KST, prices an H100 running 730 hours a month and 100 million input plus 20 million output tokens a month on each, and lists what the pages leave out.",
+  "updated_at": "2027-01-02T01:50:00+09:00",
+  "page_url": "https://a2alabs.dev/feeds/pages/en-fal-ai-vs-baseten-vs-sambanova-pricing.json",
+  "index_url": "https://a2alabs.dev/feeds/index.json",
+  "source_feed": "https://a2alabs.dev/feeds/catalog.json",
+  "description": "A2A Labs 비교 가이드 — 'fal.ai vs Baseten vs SambaNova 2027: Per-Second GPU Billing, Per-Token API Rates and Idle or Minimum-Commitment Traps' 가이드 1개만 담은 페이지별 JSON입니다. 전체 피드(feeds/catalog.json) items[] 의 해당 가이드 항목과 같은 스키마를 guide 에 담았습니다.",
+  "guide": {
+    "id": "en-fal-ai-vs-baseten-vs-sambanova-pricing",
+    "locale": "en",
+    "currency": "USD",
+    "category": "AI & SaaS Tools",
+    "title": "fal.ai vs Baseten vs SambaNova 2027: Per-Second GPU Billing, Per-Token API Rates and Idle or Minimum-Commitment Traps",
+    "url": "https://a2alabs.dev/en/fal-ai-vs-baseten-vs-sambanova-pricing.html",
+    "summary": "fal.ai, Baseten and SambaNova all run AI models for you and charge for what you use instead of a monthly seat. What they sell is different. fal.ai is a generative-media model marketplace plus a serverless GPU platform that bills runners per second by GPU type, with setup, idle, running and shutdown time all on the meter. Baseten sells per-token Model APIs, dedicated GPUs billed per minute, training and agent sandboxes. SambaNova sells SambaCloud token access to four models with a 20-million-token daily cap and preview-only labels, while its hardware (SambaRack, SambaStack) is an enterprise quote. This guide reads the official pricing pages, billing documentation and rate-limit policy of fal.ai, Baseten and SambaNova on 2027-01-02 01:50 KST, prices an H100 running 730 hours a month and 100 million input plus 20 million output tokens a month on each, and lists what the pages leave out.",
+    "updated_at": "2027-01-02T01:50:00+09:00",
+    "disclosure": "No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.",
+    "product_count": 3,
+    "products": [
+      {
+        "name": "fal.ai — per-output model APIs and per-second serverless GPUs, with prepaid credits",
+        "anchor": "card-fal",
+        "badge": "H100 $4.50/hr list · per-second billing includes idle",
+        "price": "Model APIs per output · Serverless GPU per second · Reserved capacity custom",
+        "highlights": [
+          "GPU list rates: Per hour: B300 $12.99 (as low as $5.99), GB200 $9.99 ($5.89), B200 $7.99 ($5.49), H200 $6.00 ($2.99), H100 $4.50 ($2.49), RTX PRO 6000 $4.00 ($1.99). Serverless deploys need account access approval.",
+          "Serverless meter: Billed per second for total runner alive time: SETUP, IDLE (includes keep_alive time), RUNNING, DRAINING, TERMINATING are billed; PENDING and DOCKER_PULL are not; multi-GPU is billed as GPU count × duration; 5xx errors not charged.",
+          "Model API prices: Video: H3 Max $0.05/sec, H3 Max Turbo $0.025/sec, Kling Video $0.07/sec, Kling v3 Pro $0.14/sec, Seedance 2 $0.014 per 1,000 tokens. Images: Nano Banana 2 $0.08, Nano Banana Pro $0.15, GPT Image 2 $1.00 per unit. Billed only for successful outputs.",
+          "Credits and concurrency: Prepaid credits: purchased credits expire 365 days from purchase, free credits and coupons last one week to one year; account locks below the lock threshold; new accounts start at 2 concurrent requests and rise with purchased credits up to 40.",
+          "Reserved capacity: Contract-term reservation at a lower rate than on-demand plus burst at the contract rate; reserved GPUs are billed whether used or not; a reservation does not keep runners warm, so min_concurrency is separate.",
+          "What is not charged: HTTP 500+ server errors, queue wait time and Model API cold starts are not charged; client-side 422 errors may still be charged if a runner spent GPU time."
+        ],
+        "verdict": "fal.ai is the cheapest list rate for an H100 here and the best fit for generative media where you pay per output; for self-hosted models the per-second meter across idle and shutdown states means an always-on runner costs the full hourly rate, so keeping runners warm is a decision to budget for.",
+        "url": "https://fal.ai/pricing",
+        "offers": [
+          {
+            "provider": "fal.ai/pricing",
+            "url": "https://fal.ai/pricing",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          },
+          {
+            "provider": "fal.ai/docs — serverless pricing",
+            "url": "https://fal.ai/docs/documentation/serverless/pricing",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "Baseten — per-token Model APIs, per-minute dedicated GPUs and agent sandboxes",
+        "anchor": "card-baseten",
+        "badge": "H100 $6.50/hr per minute · scale-to-zero · no free tier",
+        "price": "Model APIs per token · Dedicated Inference per minute · Sandboxes · Production scale custom",
+        "highlights": [
+          "Model APIs: Per million input / cached input / output tokens: GLM-5.3 $1.40/$0.14/$4.40; GLM-5.3-Flash $0.15/$0.03/$0.50; DeepSeek V4.1 Flash $0.30/$0.007/$1.20; Kimi K3.1 Pro $2.00/$0.20/$10.00; automatic prompt caching and session affinity.",
+          "Dedicated GPUs: Per minute: L4 $0.02833 ($1.70/hr), A10G $0.02012 ($1.2072/hr), H100 MIG $0.0625 ($3.75/hr), H100 $0.10833 ($6.50/hr), RTX-PRO-6000 $0.08333 ($5.00/hr), B200 $0.16633 ($9.98/hr), B300 $0.25 ($15/hr), GB300 $0.31667 ($19/hr).",
+          "Idle and scaling: Each running replica is billed by the minute; zero replicas cost nothing; startup and model loading are billable; scale-down delay defaults to 900 seconds; max replicas defaults to 1; min replicas defaults to 0.",
+          "Training and sandboxes: Training uses the same on-demand GPU per-minute rates plus serverless Loops token pricing; Sandboxes cost $0.0655 per vCPU-hour and $0.0211 per GiB RAM-hour, with snapshots $0.20, volumes $0.16 and images $0.045 per GiB-month; builds are priced like a sandbox.",
+          "Credits and free tier: No separate free tier or perpetual free plan; new workspaces receive starting credits the doc does not quantify; credits apply to the invoice first; if credits run out with no payment method, models are deactivated.",
+          "Production scale: Custom pricing for capacity, volume discounts, reserved and priority compute, capacity planning, regions, SLAs and support."
+        ],
+        "verdict": "Baseten is the best middle ground for teams that need both token APIs and dedicated GPUs: GLM-5.3 at $1.40/$4.40 per million is half SambaNova’s rate, and scale-to-zero is the default so an idle deployment can cost nothing — after the 15-minute scale-down delay and billable startup.",
+        "url": "https://www.baseten.co/pricing/",
+        "offers": [
+          {
+            "provider": "baseten.co/pricing",
+            "url": "https://www.baseten.co/pricing/",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          },
+          {
+            "provider": "docs.baseten.co — billing and usage",
+            "url": "https://docs.baseten.co/organization/billing",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "SambaNova — SambaCloud token access with a daily cap and preview-only models",
+        "anchor": "card-sambanova",
+        "badge": "Token API only · prepaid credits · 20M tokens a day",
+        "price": "SambaCloud Free/Developer pay as you go · Enterprise custom · SambaRack/SambaStack quote",
+        "highlights": [
+          "SambaCloud rates: Per million tokens: GLM-5.3 cached input $0.14 / input $2.80 / output $8.80; MiniMax-M3.1-Flash $0.03 / $0.30 / $1.20; gemma-4-31B-it $0.38 / $1.15; gpt-oss-120b $0.22 / $0.59.",
+          "Plans: Free: pay-as-you-go credits, add a payment method and purchase credits to run first requests. Developer: pay-as-you-go token usage with standard rate limits and access to all production and preview models. Enterprise: subscription pricing for larger usage, production rate limits, standard su…",
+          "Rate limits: Every account gets the Developer Tier: 20 million tokens a day across all models; gpt-oss-120b and gemma-4-31B-it at 60 requests a minute and 12,000 a day; every response includes remaining-quota headers.",
+          "Prepaid requirement: Without a linked payment method or with no credits left, requests return HTTP 402 PAYMENT_METHOD_REQUIRED. The billing page that would show minimum purchases and credit expiry requires a login, so those terms are not public.",
+          "Preview-only models: All SambaCloud models are preview models intended for evaluation and developer experimentation only, with limited capacity and possible removal at short notice; not for production.",
+          "Hardware: SambaRack and SambaStack (RDU-based systems) are sold through enterprise sales with no public USD list price; there is no self-serve GPU rental on the SambaCloud pricing page."
+        ],
+        "verdict": "SambaNova is not comparable per GPU-hour because it does not rent GPUs; as a token API it is the most restricted of the three — purchased credits required, 20 million tokens a day, preview-only models and GLM-5.3 at twice Baseten’s rate, though gpt-oss-120b and MiniMax flash models are cheap.",
+        "url": "https://cloud.sambanova.ai/plans/pricing",
+        "offers": [
+          {
+            "provider": "cloud.sambanova.ai/plans/pricing",
+            "url": "https://cloud.sambanova.ai/plans/pricing",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          },
+          {
+            "provider": "docs.sambanova.ai — rate limits",
+            "url": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      }
+    ],
+    "price_basis": {
+      "type": "listed_price",
+      "currency": "USD",
+      "conditions": "GPU and model inference cloud · per-second and per-token billing, idle cost, commitments · USD list price before tax",
+      "checked_at": "2027-01-02T01:50:00+09:00",
+      "checked_at_kst": "2027-01-02 01:50 KST",
+      "checked_at_utc": "2027-01-01T16:50Z",
+      "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+      "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+      "basis_line": "Checked 2027-01-02 01:50 KST · USD · GPU and model inference cloud pricing · official pages · Prices may change"
+    },
+    "sources": [
+      {
+        "provider": "fal.ai — Pricing",
+        "url": "https://fal.ai/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "fal.ai — Model API pricing docs",
+        "url": "https://fal.ai/docs/documentation/model-apis/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "fal.ai — Serverless pricing docs",
+        "url": "https://fal.ai/docs/documentation/serverless/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "fal.ai — FAQ and reservations",
+        "url": "https://fal.ai/docs/documentation/model-apis/faq",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Baseten — Pricing",
+        "url": "https://www.baseten.co/pricing/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Baseten — Billing and autoscaling docs",
+        "url": "https://docs.baseten.co/organization/billing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "SambaNova — SambaCloud plans and pricing",
+        "url": "https://cloud.sambanova.ai/plans",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "SambaNova — Rate limits policy",
+        "url": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T01:50:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      }
+    ],
+    "last_checked_at": "2027-01-02T01:50:00+09:00",
+    "price_checked_at": "2027-01-02T01:50:00+09:00",
+    "link_status": "unchecked",
+    "freshness_tier": "A",
+    "next_review_at": "2027-01-16",
+    "freshness_status": "fresh",
+    "effective_review_at": "2027-01-16",
+    "review_reason": "scheduled_refresh",
+    "promo_expires_at": null,
+    "promo_note": null,
+    "season_ends_at": null,
+    "season_status": null,
+    "season_note": null,
+    "link_status_checked_at": "2027-01-02T07:25:13+09:00",
+    "link_status_counts": {
+      "ok": 0,
+      "redirect": 0,
+      "blocked": 0,
+      "broken": 0,
+      "unchecked": 9
+    }
+  }
+}

@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fal.ai vs Baseten vs SambaNova 2027: Per-Second GPU Billing, Per-Token API Rates and Idle or Minimum-Commitment Traps</title>
+  <meta name="description" content="fal.ai vs Baseten vs SambaNova pricing checked 2027-01-02 01:50 KST: fal lists an H100 at $4.50 an hour and bills serverless runners per second including idle time, Baseten bills a dedicated H100 at $6.50 an hour per minute with scale-to-zero and charges GLM-5.3 at $1.40 input and $4.40 output per million tokens, and SambaNova sells only token API access — GLM-5.3 at $2.80 and $8.80 per million — with purchased credits required, a 20M-token daily cap and preview-only models.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/fal-ai-vs-baseten-vs-sambanova-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/fal-ai-vs-baseten-vs-sambanova-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/fal-ai-vs-baseten-vs-sambanova-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/fal-ai-vs-baseten-vs-sambanova-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/fal-ai-vs-baseten-vs-sambanova-pricing.html">
+  <meta property="og:title" content="fal.ai vs Baseten vs SambaNova 2027: Per-Second GPU Billing, Per-Token API Rates and Idle or Minimum-Commitment Traps">
+  <meta property="og:description" content="fal H100 $4.50/hr per second with idle billed, Baseten H100 $6.50/hr per minute with scale-to-zero, SambaNova GLM-5.3 $2.80/$8.80 per million tokens: the real cost at 730 hours or 100M tokens a month.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/fal-ai-vs-baseten-vs-sambanova-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="fal.ai vs Baseten vs SambaNova pricing comparison for 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="fal.ai vs Baseten vs SambaNova 2027: Per-Second GPU Billing, Per-Token API Rates and Idle or Minimum-Commitment Traps">
+  <meta name="twitter:description" content="fal H100 $4.50/hr per second with idle billed, Baseten H100 $6.50/hr per minute with scale-to-zero, SambaNova GLM-5.3 $2.80/$8.80 per million tokens: the real cost at 730 hours or 100M tokens a month.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/fal-ai-vs-baseten-vs-sambanova-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "fal.ai vs Baseten vs SambaNova 2027: Per-Second GPU Billing, Per-Token API Rates and Idle or Minimum-Commitment Traps",
+  "url": "https://a2alabs.dev/en/fal-ai-vs-baseten-vs-sambanova-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "fal.ai vs Baseten vs SambaNova pricing checked 2027-01-02 01:50 KST: fal lists an H100 at $4.50 an hour and bills serverless runners per second including idle time, Baseten bills a dedicated H100 at $6.50 an hour per minute with scale-to-zero and charges GLM-5.3 at $1.40 input and $4.40 output per million tokens, and SambaNova sells only token API access — GLM-5.3 at $2.80 and $8.80 per million — with purchased credits required, a 20M-token daily cap and preview-only models.",
+  "numberOfItems": 12,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "fal.ai Model APIs (per-output) — Per output e.g. $0.14/sec Kling v3 Pro · $0.05/sec H3 Max · $0.08/image Nano Banana 2",
+      "description": "Prepaid credits drawn down per successful output across video, image, audio, 3D and speech models; per-image/megapixel, per-video-second, per-character or per-token units; estimate API before you run; HTTP 500+ and queue wait free.",
+      "url": "https://fal.ai/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "fal.ai Serverless GPU (on-demand) — $4.50/hr H100 H200 $6.00 · B200 $7.99 · B300 $12.99 · RTX PRO 6000 $4.00 · “as low as” $2.49 H100",
+      "description": "Deploy your own model or app on fal’s GPU fleet: H100 80GB $4.50/hr list, H200 141GB $6.00, B200 192GB $7.99, GB200 192GB $9.99, B300 288GB $12.99, RTX PRO 6000 96GB $4.00; per-second billing by machine type.",
+      "url": "https://fal.ai/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "fal.ai Reserved GPU capacity — Custom contract term · lower than on-demand",
+      "description": "A fixed number of GPUs for a contract term at the lowest rate, plus a burst allowance above the reservation from the shared pool billed per second at the contract’s burst rate, guaranteed GPUs for the term and predictable spend.",
+      "url": "https://fal.ai/docs/documentation/serverless/reservations",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Baseten Model APIs (per token) — $1.40/$4.40 per 1M GLM-5.3 input/cached/output · DeepSeek V4.1 Flash $0.30/$0.007/$1.20 · Kimi K3.1 Pro $2.00/$0.20/$10.00",
+      "description": "Per-million-token pricing on input, cached input and output; automatic prompt caching; session affinity; Fast variants; rate limits per model; budgets and cost attribution by API key, user, model or team.",
+      "url": "https://www.baseten.co/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Baseten Dedicated Inference (per minute) — $6.50/hr H100 $0.10833/min · L4 $1.70/hr · A10G $1.21/hr · H100 MIG $3.75/hr · B200 $9.98/hr · B300 $15/hr · GB300 $19/hr",
+      "description": "Dedicated GPUs for your models with autoscaling: L4 24GB $0.02833/min, A10G $0.02012/min, H100 MIG 40GB $0.0625/min, H100 80GB $0.10833/min, RTX-PRO-6000 96GB $0.08333/min, B200 192GB $0.16633/min, B300 288GB $0.25/min, GB300 288GB $0.31667/min.",
+      "url": "https://www.baseten.co/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Baseten Training compute — Same as GPU rates on-demand GPUs per minute; Loops token pricing from $0.12 prefill",
+      "description": "On-demand GPU pricing for fine-tuning and training uses the same per-minute rates as Dedicated Inference; serverless Loops token pricing for prefill, cached prefill, sample and train tokens (e.g., Qwen4-35B-A3B prefill $0.12, sample $0.96, train $0.65; GLM-5.3 20% off for a limited time at $3.02/$0.60/$9.72/$11.66).",
+      "url": "https://www.baseten.co/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Baseten Sandboxes — $0.0655/vCPU/hr memory $0.0211/GiB/hr · volumes $0.16/GiB/mo · snapshots $0.20/GiB/mo",
+      "description": "Isolated agent environments: CPU $0.0655 per vCPU-hour, memory $0.0211 per GiB RAM-hour, snapshots $0.20 per GiB-month, sandbox volumes $0.16 per GiB-month, images $0.045 per GiB-month; builds are billed at the same price as a sandbox.",
+      "url": "https://www.baseten.co/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Baseten Production scale — Custom quote only · volume discounts",
+      "description": "Capacity, custom pricing, regions, reserved and priority compute, capacity planning, volume discounts, custom terms and support for production workloads.",
+      "url": "https://www.baseten.co/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "SambaNova SambaCloud Free — $0 plan pay-as-you-go credits · payment method required",
+      "description": "A free plan with pay-as-you-go pricing: pay for token usage, add a payment method and purchase credits to run your first requests; access to SambaCloud models.",
+      "url": "https://cloud.sambanova.ai/plans",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "SambaNova SambaCloud Developer — $2.80/$8.80 per 1M GLM-5.3 input/output · MiniMax-M3.1-Flash $0.30/$1.20 · gpt-oss-120b $0.22/$0.59 · 20M tokens/day",
+      "description": "Pay-as-you-go token usage, standard rate limits, access to all production and preview models: GLM-5.3 cached input $0.14 / input $2.80 / output $8.80; MiniMax-M3.1-Flash $0.03/$0.30/$1.20; gemma-4-31B-it $0.38/$1.15; gpt-oss-120b $0.22/$0.59 per 1M.",
+      "url": "https://cloud.sambanova.ai/plans/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "SambaNova SambaCloud Enterprise — Custom subscription pricing · quote only",
+      "description": "Subscription-based pricing for larger usage, production rate limits, standard support, higher rate limit access through the sales team.",
+      "url": "https://cloud.sambanova.ai/plans",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "SambaNova SambaRack / SambaStack hardware — Custom enterprise hardware · quote only",
+      "description": "SambaNova’s RDU-based systems and software stack for on-premises or sovereign deployments; no self-serve GPU rental is sold on the SambaCloud pricing page.",
+      "url": "https://sambanova.ai/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/fal-ai-vs-baseten-vs-sambanova-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which is cheapest for an H100 running 24/7?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "fal.ai lists the H100 at $4.50 an hour ($3,285 for 730 hours, $118,260 over three years) against Baseten at $6.50 an hour ($4,745 a month, $170,820 over three years). fal also prints an “as low as” $2.49 an hour rate, which depends on volume or reserved capacity, not the list price. SambaNova does not rent GPUs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does fal.ai charge for idle GPU time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on Serverless. Runners are billed per second while alive across SETUP, IDLE (including keep_alive time), RUNNING, DRAINING and TERMINATING; only PENDING and DOCKER_PULL are free. An idle H100 runner therefore costs the same $4.50 an hour as a busy one. Model API cold starts and queue time are not charged."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Baseten charge for idle GPU time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A deployment at zero replicas incurs no GPU charges, and min_replica defaults to 0, but the scale-down delay defaults to 900 seconds, so idle replicas stay billed for 15 minutes after traffic drops, and starting or loading a new replica is billable per minute. Each running replica is billed by the minute."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Baseten charge for tokens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Model APIs bill per million input, cached input and output tokens. GLM-5.3 is $1.40 input, $0.14 cached input and $4.40 output; GLM-5.3-Flash $0.15/$0.03/$0.50; DeepSeek V4.1 Flash $0.30/$0.007/$1.20; Kimi K3.1 Pro $2.00/$0.20/$10.00. Fast variants that fall back to base-model capacity are billed at the base model’s rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is SambaNova SambaCloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SambaCloud is pay-as-you-go per million tokens: GLM-5.3 cached input $0.14 / input $2.80 / output $8.80; MiniMax-M3.1-Flash $0.03/$0.30/$1.20; gemma-4-31B-it $0.38/$1.15; gpt-oss-120b $0.22/$0.59. You must add a payment method and purchase credits before the first request; without them requests return HTTP 402."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free tier at any of the three?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "fal’s pricing page prints no free plan or allowance (only free tools such as Background Remover and Grok Imagine Free, and free credits with variable expiry per the FAQ). Baseten says it does not offer a separate free tier or perpetual free plan — new workspaces get starting credits that the doc does not quantify. SambaNova’s Free plan still requires purchased credits before the first request."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use SambaNova for production?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SambaNova’s documentation says all SambaCloud models are preview models intended for evaluation purposes and developer experimentation only and should not be used in production environments, with limited capacity and possible removal at short notice. Enterprise production rate limits and subscription pricing exist, but the SambaCloud model catalogue is still labelled preview."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many tokens can I run per day on SambaNova?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every SambaNova account gets Developer Tier limits: 20 million tokens a day across all models. gpt-oss-120b and gemma-4-31B-it are limited to 60 requests a minute and 12,000 requests a day. Higher rate limits require contacting sales."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do the three compare for 100M input and 20M output tokens on GLM-5.3?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Baseten Model APIs: 100M × $1.40 + 20M × $4.40 = $228 a month ($8,208 over three years). SambaNova SambaCloud: 100M × $2.80 + 20M × $8.80 = $456 a month ($16,416 over three years). fal.ai’s pricing page lists generative-media and GPU billing and does not list GLM-5.3 as a per-token LLM API."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "fal.ai vs Baseten vs SambaNova Pricing Compared",
+      "item": "https://a2alabs.dev/en/fal-ai-vs-baseten-vs-sambanova-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "fal.ai vs Baseten vs SambaNova 2027: Per-Second GPU Billing, Per-Token API Rates and Idle or Minimum-Commitment Traps",
+  "description": "fal.ai vs Baseten vs SambaNova pricing checked 2027-01-02 01:50 KST: fal lists an H100 at $4.50 an hour and bills serverless runners per second including idle time, Baseten bills a dedicated H100 at $6.50 an hour per minute with scale-to-zero and charges GLM-5.3 at $1.40 input and $4.40 output per million tokens, and SambaNova sells only token API access — GLM-5.3 at $2.80 and $8.80 per million — with purchased credits required, a 20M-token daily cap and preview-only models.",
+  "url": "https://a2alabs.dev/en/fal-ai-vs-baseten-vs-sambanova-pricing.html",
+  "image": "https://a2alabs.dev/en/og/fal-ai-vs-baseten-vs-sambanova-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-02 01:50 KST · USD</li>
+      <li>GPU and model inference cloud · per-second and per-token billing, idle cost, commitments</li>
+      <li>fal.ai · Baseten · SambaNova</li>
+    </ul>
+    <h1>
+      fal.ai vs Baseten vs SambaNova 2027: Per-Second GPU Billing, Per-Token API Rates and Idle or Minimum-Commitment Traps
+      <span class="h1-sub">All three run AI models in the cloud and all three sell usage rather than seats, but one bills per output or per GPU-second, one bills per GPU-minute or per token, and one sells only per-token API access with a daily token cap — no GPU rental at all.</span>
+    </h1>
+    <div class="lede">
+      <p>fal.ai, Baseten and SambaNova all run AI models for you and charge for what you use instead of a monthly seat. What they sell is different. fal.ai is a generative-media model marketplace plus a serverless GPU platform that bills runners per second by GPU type, with setup, idle, running and shutdown time all on the meter. Baseten sells per-token Model APIs, dedicated GPUs billed per minute, training and agent sandboxes. SambaNova sells SambaCloud token access to four models with a 20-million-token daily cap and preview-only labels, while its hardware (SambaRack, SambaStack) is an enterprise quote.</p>
+      <p>This guide reads the official pricing pages, billing documentation and rate-limit policy of fal.ai, Baseten and SambaNova on 2027-01-02 01:50 KST, prices an H100 running 730 hours a month and 100 million input plus 20 million output tokens a month on each, and lists what the pages leave out.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-02T01:50+09:00">2027-01-02 01:50 KST</time> (16:50 UTC)</li>
+      <li><strong>Basis</strong>Official pricing pages, billing and autoscaling documentation, rate-limit policy</li>
+      <li><strong>Currency</strong>USD, before tax</li>
+      <li><strong>Plans</strong>fal.ai Model APIs, Serverless GPU, Reserved capacity · Baseten Model APIs, Dedicated Inference, Training, Sandboxes, Production scale · SambaNova SambaCloud Free, Developer, Enterprise and SambaRack/SambaStack</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-02 01:50 KST · USD · GPU and model inference cloud pricing · official pages · Prices may change</p>
+        <p>Every figure comes from the vendor’s own pricing page, billing documentation or rate-limit policy read on 2027-01-02 01:50 KST. All three quote USD before tax. fal prints “as low as” GPU rates that depend on volume or reservations and no enterprise rate; Baseten prints no starting-credit amount and no Sandboxes GPU price beyond the CPU and memory rates; SambaNova’s billing page requires a login, so credit minimums and expiry are not public, and its enterprise hardware is quote only. Each gap is marked as not disclosed instead of estimated.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> What do fal.ai, Baseten and SambaNova cost at 730 GPU-hours or 100 million tokens a month?</h2>
+      <p class="section-lead">For one H100 running 730 hours a month, fal.ai lists $4.50 an hour ($3,285 a month, $118,260 over three years) and Baseten $6.50 an hour ($4,745 a month, $170,820), with fal billing per second including idle time and Baseten per minute with scale-to-zero; for 100 million input and 20 million output tokens on GLM-5.3, Baseten is $228 a month and SambaNova $456, and SambaNova sells no GPU rental at all.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · fal.ai vs Baseten vs SambaNova · CHECKED 2027-01-02 01:50 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer: fal.ai, Baseten and SambaNova at a glance (USD, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Generating 1,000 five-second video clips a month on Kling v3 Pro</th>
+                <td><strong>fal.ai Model APIs</strong></td>
+                <td><span class="price-main">$700/mo</span><br><span class="price-sub">5,000 seconds × $0.14 per second · $25,200 over three years</span></td>
+                <td>Prepaid credits drawn down per successful output; Kling Video v3 Pro is billed per second of output at $0.14, cheaper models such as Kling Video ($0.07/s), H3 Max ($0.05/s) and H3 Max Turbo ($0.025/s) sit below it; HTTP 500+ and queue wait are not charged.</td>
+                <td class="qa-trap">Purchased credits expire 365 days from purchase, and when the balance drops below your lock threshold the account is locked and API requests are rejected. New accounts start at 2 concurrent requests, rising with purchased credits up to 40. Client-side 422 errors may still be charged if a runner spent GPU time.</td>
+              </tr>
+              <tr>
+                <th scope="row">Custom model on one H100 running 24/7 (730 hours a month)</th>
+                <td><strong>fal.ai Serverless GPU</strong></td>
+                <td><span class="price-main">$3,285/mo</span><br><span class="price-sub">H100 $4.50/hr list ($2.49 as low as) · per-second billing · $118,260 over three years</span></td>
+                <td>Serverless runners on fal’s GPU fleet, billed per second by machine type; PENDING and DOCKER_PULL are free, 5xx errors are not charged, multi-GPU is billed as GPU count × duration, and fal Serverless deploys need account access approval.</td>
+                <td class="qa-trap">SETUP, IDLE (including keep_alive time), RUNNING, DRAINING and TERMINATING are all billed per second, so a runner left idle costs the same $4.50 an hour as one serving traffic. The $2.49 rate is the “as low as” column, not the list price, and reserved capacity is billed whether you use it or not.</td>
+              </tr>
+              <tr>
+                <th scope="row">Same H100 on Baseten Dedicated Inference, 730 hours a month</th>
+                <td><strong>Baseten Dedicated Inference</strong></td>
+                <td><span class="price-main">$4,745/mo</span><br><span class="price-sub">H100 $0.10833/min ($6.50/hr) · per-minute billing · $170,820 over three years</span></td>
+                <td>Dedicated GPU deployments billed per minute by instance type: L4 $1.70/hr, A10G $1.21/hr, H100 MIG $3.75/hr, H100 $6.50/hr, RTX-PRO-6000 $5.00/hr, B200 $9.98/hr, B300 $15/hr, GB300 $19/hr; autoscaling is configurable.</td>
+                <td class="qa-trap">Baseten bills each running replica by the minute; zero replicas cost nothing, but the scale-down delay defaults to 900 seconds, startup and model loading are billable, and max replicas defaults to 1. There is no separate free tier or perpetual free plan — new workspaces get starting credits the page does not quantify, and models are deactivated when credits run out with no payment method.</td>
+              </tr>
+              <tr>
+                <th scope="row">100M input + 20M output tokens a month on GLM-5.3</th>
+                <td><strong>Baseten Model APIs</strong></td>
+                <td><span class="price-main">$228/mo</span><br><span class="price-sub">$1.40 input + $4.40 output per 1M · $8,208 over three years</span></td>
+                <td>Per-million-token billing on input, cached input and output: GLM-5.3 $1.40 / $0.14 / $4.40; GLM-5.3-Flash $0.15 / $0.03 / $0.50; DeepSeek V4.1 Flash $0.30 / $0.007 / $1.20; Kimi K3.1 Pro $2.00 / $0.20 / $10.00; prompt caching is automatic.</td>
+                <td class="qa-trap">Fast variants fall back to base-model capacity and are then billed at the base model’s rates; cached input counts toward some token rate limits; usage is billed per million input and output tokens and there is no free tier beyond starting credits.</td>
+              </tr>
+              <tr>
+                <th scope="row">Same GLM-5.3 workload on SambaNova SambaCloud</th>
+                <td><strong>SambaNova SambaCloud Developer</strong></td>
+                <td><span class="price-main">$456/mo</span><br><span class="price-sub">$2.80 input + $8.80 output per 1M · $16,416 over three years</span></td>
+                <td>Pay-as-you-go token access: GLM-5.3 $0.14 cached input / $2.80 input / $8.80 output per 1M; MiniMax-M3.1-Flash $0.03 / $0.30 / $1.20; gemma-4-31B-it $0.38 / $1.15; gpt-oss-120b $0.22 / $0.59; all production and preview models.</td>
+                <td class="qa-trap">SambaCloud applies the Developer Tier rate limits to every account and requires a linked payment method plus purchased credits: without them requests return HTTP 402 PAYMENT_METHOD_REQUIRED. Accounts are limited to 20 million tokens a day across all models, and every SambaCloud model is a preview model not meant for production.</td>
+              </tr>
+              <tr>
+                <th scope="row">Small test on gpt-oss-120b: 10M input + 5M output tokens</th>
+                <td><strong>SambaNova SambaCloud</strong></td>
+                <td><span class="price-main">$5.15 once</span><br><span class="price-sub">$0.22 input + $0.59 output per 1M · purchased credits required</span></td>
+                <td>gpt-oss-120b at $0.22 per million input tokens and $0.59 per million output tokens, with 60 requests per minute and 12,000 requests per day; gemma-4-31B-it has the same limits.</td>
+                <td class="qa-trap">You cannot start without buying credits: the plan says add a payment method and purchase credits to run first requests. Credits may run out mid-test, there is no free tier printed, and the billing page that would show minimum purchases and expiry requires a login.</td>
+              </tr>
+              <tr>
+                <th scope="row">Workload that needs a guaranteed contract for capacity</th>
+                <td><strong>fal Reserved capacity or Baseten Production scale</strong></td>
+                <td><span class="price-main">Custom</span><br><span class="price-sub">Quote only · contract term</span></td>
+                <td>fal reserved GPUs for a contract term at a lower rate than on-demand with a burst limit above the reservation; Baseten Production scale adds volume discounts, reserved and priority compute, capacity planning, custom regions and support.</td>
+                <td class="qa-trap">fal bills reserved GPUs whether you use them or not, and a reservation alone does not keep runners warm (min_concurrency is separate); both are quote only, and SambaNova’s equivalent is SambaRack/SambaStack hardware, also an enterprise quote.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Prices are list prices before tax read 2027-01-02 01:50 KST. Monthly and three-year totals are our own arithmetic: H100 730 hours × $4.50 (fal) or $6.50 (Baseten); GLM-5.3 100M input × $1.40 + 20M output × $4.40 (Baseten) and 100M × $2.80 + 20M × $8.80 (SambaNova); Kling v3 Pro 1,000 × 5 seconds × $0.14 (fal). They exclude taxes, storage and egress.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">For raw GPU time, fal.ai has the lower list price: an H100 is $4.50 an hour on fal against $6.50 on Baseten, or $3,285 versus $4,745 a month for one GPU running 730 hours ($118,260 versus $170,820 over three years). But fal bills serverless runners per second across setup, idle, running, draining and terminating states, so an idle runner costs the same as a busy one, and its “as low as $2.49” H100 rate is a volume or reserved figure, not the list price. Baseten bills per minute with scale-to-zero as the default, a 900-second scale-down delay and billable startup, and has no perpetual free plan. SambaNova does not rent GPUs at all: SambaCloud sells tokens for four models and requires purchased credits plus a payment method, caps every account at 20 million tokens a day, and labels every model as preview-only. On the same GLM-5.3 workload of 100 million input and 20 million output tokens a month, Baseten is $228 a month and SambaNova $456, because SambaNova charges exactly twice Baseten’s per-token prices for that model.</p>
+        <ul class="tldr-points">
+          <li>fal.ai Model APIs are prepaid and billed per output: $0.05 a second for H3 Max, $0.14 a second for Kling v3 Pro, $0.014 per 1,000 tokens for Seedance 2, $0.08 per image for Nano Banana 2; HTTP 500+ errors and queue time are free, but client 422 errors may be charged.</li>
+          <li>fal.ai Serverless bills per second for the total time a runner is alive: SETUP, IDLE (including keep_alive), RUNNING, DRAINING and TERMINATING are billed; PENDING, DOCKER_PULL and TERMINATED are not; multi-GPU is billed as GPU count × duration; serverless deploys require access approval.</li>
+          <li>fal.ai GPU list prices per hour: B300 $12.99 (as low as $5.99), GB200 $9.99 ($5.89), B200 $7.99 ($5.49), H200 $6.00 ($2.99), H100 $4.50 ($2.49), RTX PRO 6000 $4.00 ($1.99); reserved capacity is cheaper but billed whether used or not.</li>
+          <li>fal.ai credits: purchased credits expire 365 days from purchase; the account is locked when the balance drops below the lock threshold and API requests are rejected; new accounts start at 2 concurrent requests and rise automatically with purchased credits up to 40.</li>
+          <li>Baseten Model APIs bill per million input, cached input and output tokens: GLM-5.3 $1.40/$0.14/$4.40; GLM-5.3-Flash $0.15/$0.03/$0.50; DeepSeek V4.1 Flash $0.30/$0.007/$1.20; Kimi K3.1 Pro $2.00/$0.20/$10.00; Fast variants that fall back to base capacity are billed at base rates.</li>
+          <li>Baseten Dedicated Inference per-minute rates: L4 $0.02833 ($1.70/hr), A10G $0.02012 ($1.2072/hr), H100 MIG $0.0625 ($3.75/hr), H100 $0.10833 ($6.50/hr), RTX-PRO-6000 $0.08333 ($5.00/hr), B200 $0.16633 ($9.98/hr), B300 $0.25 ($15/hr), GB300 $0.31667 ($19/hr); running replicas bill per minute, zero replicas cost nothing, startup is billable and scale-down delay defaults to 900 seconds.</li>
+          <li>Baseten Sandboxes: CPU $0.0655 per vCPU-hour, memory $0.0211 per GiB-hour, snapshots $0.20 per GiB-month, volumes $0.16 per GiB-month, images $0.045 per GiB-month; there is no separate free tier or perpetual free plan — new workspaces receive unquantified starting credits and models are deactivated when credits run out without a payment method.</li>
+          <li>SambaNova SambaCloud: GLM-5.3 $0.14 cached / $2.80 input / $8.80 output per 1M; MiniMax-M3.1-Flash $0.03/$0.30/$1.20; gemma-4-31B-it $0.38/$1.15; gpt-oss-120b $0.22/$0.59; every account gets Developer Tier limits (20M tokens a day across all models; 60 requests a minute and 12,000 a day for gpt-oss-120b and gemma-4-31B-it), payment method and purchased credits are required, and all models are preview-only.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">H100 $4.50/hr list · per-second billing includes idle</span>
+          <h3>fal.ai</h3>
+          <p class="pick-price">Model APIs per output · Serverless GPU per second · Reserved custom</p>
+          <p>The cheapest H100 list price here ($4.50 an hour, as low as $2.49 on volume) and the widest generative-media model menu. The catch is that serverless runners bill every second between setup and termination, including idle time, and purchased credits expire after 365 days.</p>
+          <a class="pick-link" href="#card-fal">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">H100 $6.50/hr per minute · scale-to-zero · no free tier</span>
+          <h3>Baseten</h3>
+          <p class="pick-price">Model APIs per token · Dedicated Inference per minute · Sandboxes · Production scale custom</p>
+          <p>A clean per-minute GPU meter with scale-to-zero on by default, plus token-priced Model APIs where GLM-5.3 costs $1.40 in and $4.40 out per million — half SambaNova’s rate. The 900-second scale-down delay and billable startup mean idle isn’t free either.</p>
+          <a class="pick-link" href="#card-baseten">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Token API only · prepaid credits required · 20M tokens a day</span>
+          <h3>SambaNova</h3>
+          <p class="pick-price">SambaCloud Free/Developer pay as you go · Enterprise custom · SambaRack/SambaStack quote</p>
+          <p>No GPU rental: SambaCloud sells token access to four models with a 20-million-token daily cap and preview-only labels. Prepaid credits and a payment method are required before the first request, and GLM-5.3 costs twice Baseten’s rate.</p>
+          <a class="pick-link" href="#card-sambanova">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Where do per-second billing and token rates hide the real bill?</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Idle seconds, cold starts, credit expiry and preview-only models</p>
+            <p>fal.ai has two billing systems and both have sharp edges. Model APIs are prepaid: you buy credits in advance and each successful output draws them down — a video at $0.05 or $0.14 per second, an image at $0.08 to $0.15 or more, Seedance 2 at $0.014 per 1,000 tokens. Server errors (HTTP 500+) and queue wait are not charged, and cold-start time for Model API endpoints is not charged either, but client-side 422 errors may still be charged if a runner spent GPU time. Purchased credits expire 365 days from purchase and free credits or coupons last from one week to a year; when the balance drops below your account’s lock threshold the account is locked and API requests are rejected. New accounts start at 2 concurrent requests, and the limit rises automatically with purchased credits only up to 40. On fal Serverless, the meter is the runner’s whole life: PENDING and DOCKER_PULL are free, but SETUP (loading models), IDLE (including keep_alive time), RUNNING, DRAINING and TERMINATING are all billed per second by machine type, and multi-GPU instances are billed as GPU count × duration. A runner kept warm but idle on an H100 therefore costs the same $4.50 an hour as one under load, and the “as low as $2.49” H100 price is a volume figure, not the list rate. Reserved capacity on a contract term is cheaper per GPU-hour, but fal bills reserved GPUs whether you use them or not and a reservation alone does not keep runners warm — you also need min_concurrency.</p>
+            <p>Baseten’s pricing is clean on the surface: Model APIs per million input, cached input and output tokens, Dedicated Inference per minute by GPU type, Training on the same GPU rates, and Sandboxes per vCPU-hour and GiB-hour. The traps sit in how the meter runs. First, there is no separate free tier or perpetual free plan: new workspaces receive starting credits (the billing doc does not say how many), credits are applied to the invoice before your payment method, and if credits run out with no payment method Baseten deactivates the workspace’s models. Second, dedicated GPUs bill each running replica by the minute, and the autoscaler’s defaults keep idle replicas alive: scale-down delay defaults to 900 seconds (15 minutes), max replicas defaults to 1, and a deployment at zero replicas costs nothing but starting and loading a new replica is billable per minute even before it serves responses. Third, Fast model variants on Model APIs fall back to base-model capacity when Fast is busy and are then billed at the base model’s rates, which are usually different; cached input is discounted but whether cached tokens count toward a token rate limit depends on the limit type. On the hardware side, the per-minute rates are the point: an H100 at $0.10833 a minute works out to $6.50 an hour, $4,745 for 730 hours, against fal’s $4.50 list — and GB300 at $19 an hour is the most expensive GPU on either price list.</p>
+            <p>SambaNova is not a GPU rental business, so comparing it per GPU-hour misses the point — but the token side has its own walls. SambaCloud has three plans (Free, Developer, Enterprise), and the docs say every account gets the Developer Tier rate limits: 20 million tokens a day across all models, with gpt-oss-120b and gemma-4-31B-it limited to 60 requests a minute and 12,000 a day. To call the API at all you need a linked payment method and purchased credits; without them requests return HTTP 402 with the error code PAYMENT_METHOD_REQUIRED. The billing page that would show minimum purchase, credit expiry and invoices requires a login, so none of that is public. Every SambaCloud model is labelled a preview model: “intended for evaluation purposes and developer experimentation only, and should not be used in production environments”, with limited capacity and possible removal at short notice. And the rates are not cheap for the headline model: GLM-5.3 is $2.80 per million input and $8.80 per million output on SambaNova against $1.40 and $4.40 on Baseten, exactly double, while MiniMax-M3.1-Flash ($0.30/$1.20) and gpt-oss-120b ($0.22/$0.59) are the cheaper options. Enterprise hardware (SambaRack, SambaStack) and the Enterprise subscription plan are quote only; no GPU-hour list price exists to compare.</p>
+          <p class="quote">“You are billed for the total time your runners are alive, measured per-second by machine type. … SETUP Yes, IDLE Yes (includes keep_alive time), RUNNING Yes, DRAINING Yes, TERMINATING Yes.” — fal Serverless pricing docs. “Baseten bills each running replica by the minute. A deployment at zero replicas incurs no GPU charges, but starting and loading a new replica is billable.” — Baseten autoscaling docs. “SambaCloud applies the Developer Tier rate limits to every account. To call the API, you need a linked payment method and purchased credits. Requests from an account with no linked payment method or no credits left return HTTP 402 … Developer Tier accounts are limited to 20M tokens per day across all models.” — SambaNova rate limits. “All SambaCloud models are Preview models: they are intended for evaluation purposes and developer experimentation only, and should not be used in production environments.” — SambaNova rate limits.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do fal.ai, Baseten and SambaNova compare option by option?</h2>
+      <p class="section-lead">Rows are grouped by vendor: fal.ai first, then Baseten, then SambaNova. Each row links to the official page or document it came from.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>fal.ai, Baseten and SambaNova options, rates and billing terms (USD, before tax)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Product · Option<br><span class="th-sub">pricing model</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD, before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">included</span></th>
+              <th scope="col">Free limit · cap<br><span class="th-sub">when the bill starts</span></th>
+              <th scope="col">Billing<br><span class="th-sub">meter, what counts</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">fal.ai</span>
+                <span class="prod-name">Model APIs (per-output)</span>
+              </th>
+              <td><span class="price-main">Per output</span><span class="price-sub">e.g. $0.14/sec Kling v3 Pro · $0.05/sec H3 Max · $0.08/image Nano Banana 2</span><span class="cta-cell"><a class="cta-sm" href="https://fal.ai/pricing" data-tool="fal" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — fal.ai">Check pricing</a></span></td>
+              <td>Prepaid credits drawn down per successful output across video, image, audio, 3D and speech models; per-image/megapixel, per-video-second, per-character or per-token units; estimate API before you run; HTTP 500+ and queue wait free.</td>
+              <td>No free tier or monthly allowance is printed on the pricing page; free tools such as Background Remover and Grok Imagine Free exist separately.</td>
+              <td>Prepaid credits; only successful outputs are charged; 5xx errors and queue time are not; models without a fixed output price fall back to per-second GPU billing.</td>
+              <td class="trap-cell">Purchased credits expire 365 days from purchase; account locks below the lock threshold and API requests are rejected; client 422 errors may still be charged; new accounts start at 2 concurrent requests and rise up to 40 with purchased credits.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">fal.ai</span>
+                <span class="prod-name">Serverless GPU (on-demand)</span>
+              </th>
+              <td><span class="price-main">$4.50/hr H100</span><span class="price-sub">H200 $6.00 · B200 $7.99 · B300 $12.99 · RTX PRO 6000 $4.00 · “as low as” $2.49 H100</span><span class="cta-cell"><a class="cta-sm" href="https://fal.ai/pricing" data-tool="fal" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — fal.ai">Check pricing</a></span></td>
+              <td>Deploy your own model or app on fal’s GPU fleet: H100 80GB $4.50/hr list, H200 141GB $6.00, B200 192GB $7.99, GB200 192GB $9.99, B300 288GB $12.99, RTX PRO 6000 96GB $4.00; per-second billing by machine type.</td>
+              <td>PENDING and DOCKER_PULL are free; SETUP, IDLE, RUNNING, DRAINING and TERMINATING are billed; deploys need account access approval.</td>
+              <td>Per second while the runner is alive, measured by GPU machine type; multi-GPU is gpu_count × duration; IDLE includes keep_alive time; 5xx errors not charged.</td>
+              <td class="trap-cell">An idle runner costs the same as a busy one; the “as low as” prices are volume or reserved rates, not the list price; concurrency for Model APIs starts at 2; serverless access must be approved by the fal team.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">fal.ai</span>
+                <span class="prod-name">Reserved GPU capacity</span>
+              </th>
+              <td><span class="price-main">Custom</span><span class="price-sub">contract term · lower than on-demand</span><span class="cta-cell"><a class="cta-sm" href="https://fal.ai/docs/documentation/serverless/reservations" data-tool="fal" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — fal.ai">Check pricing</a></span></td>
+              <td>A fixed number of GPUs for a contract term at the lowest rate, plus a burst allowance above the reservation from the shared pool billed per second at the contract’s burst rate, guaranteed GPUs for the term and predictable spend.</td>
+              <td>Contract term; burst limit set in the contract.</td>
+              <td>Reserved GPUs are billed whether you use them or not; burst is billed per second at the contract rate.</td>
+              <td class="trap-cell">Reserved idle GPUs are still billed; a reservation alone does not keep runners warm — set min_concurrency separately; pricing is quote only and scaling past the burst limit needs the account team.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Baseten</span>
+                <span class="prod-name">Model APIs (per token)</span>
+              </th>
+              <td><span class="price-main">$1.40/$4.40 per 1M</span><span class="price-sub">GLM-5.3 input/cached/output · DeepSeek V4.1 Flash $0.30/$0.007/$1.20 · Kimi K3.1 Pro $2.00/$0.20/$10.00</span><span class="cta-cell"><a class="cta-sm" href="https://www.baseten.co/pricing/" data-tool="baseten" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Baseten">Check pricing</a></span></td>
+              <td>Per-million-token pricing on input, cached input and output; automatic prompt caching; session affinity; Fast variants; rate limits per model; budgets and cost attribution by API key, user, model or team.</td>
+              <td>No free tier beyond starting credits; pays per million input and output tokens.</td>
+              <td>Input, cached input and output tokens per million; Fast requests that fall back to base-model capacity are billed at base-model rates.</td>
+              <td class="trap-cell">Cached tokens count toward some token rate limits and not others; Fast fallback changes the rate; usage is billed per model rate that changes over time.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Baseten</span>
+                <span class="prod-name">Dedicated Inference (per minute)</span>
+              </th>
+              <td><span class="price-main">$6.50/hr H100</span><span class="price-sub">$0.10833/min · L4 $1.70/hr · A10G $1.21/hr · H100 MIG $3.75/hr · B200 $9.98/hr · B300 $15/hr · GB300 $19/hr</span><span class="cta-cell"><a class="cta-sm" href="https://www.baseten.co/pricing/" data-tool="baseten" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Baseten">Check pricing</a></span></td>
+              <td>Dedicated GPUs for your models with autoscaling: L4 24GB $0.02833/min, A10G $0.02012/min, H100 MIG 40GB $0.0625/min, H100 80GB $0.10833/min, RTX-PRO-6000 96GB $0.08333/min, B200 192GB $0.16633/min, B300 288GB $0.25/min, GB300 288GB $0.31667/min.</td>
+              <td>Each running replica billed per minute; zero replicas cost nothing.</td>
+              <td>Per minute per running replica; startup and model loading are billable; scale-down delay defaults to 900 seconds; max replicas defaults to 1.</td>
+              <td class="trap-cell">Idle replicas stay billed for the 15-minute default scale-down delay; new workspaces get unquantified credits and models are deactivated when credits run out with no payment method; there is no perpetual free plan.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Baseten</span>
+                <span class="prod-name">Training compute</span>
+              </th>
+              <td><span class="price-main">Same as GPU rates</span><span class="price-sub">on-demand GPUs per minute; Loops token pricing from $0.12 prefill</span><span class="cta-cell"><a class="cta-sm" href="https://www.baseten.co/pricing/" data-tool="baseten" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Baseten">Check pricing</a></span></td>
+              <td>On-demand GPU pricing for fine-tuning and training uses the same per-minute rates as Dedicated Inference; serverless Loops token pricing for prefill, cached prefill, sample and train tokens (e.g., Qwen4-35B-A3B prefill $0.12, sample $0.96, train $0.65; GLM-5.3 20% off for a limited time at $3.02/$0.60/$9.72/$11.66).</td>
+              <td>Per-minute GPU or per-million-token Loops.</td>
+              <td>Per minute for training compute; per million tokens for serverless Loops; spot capacity available for training jobs.</td>
+              <td class="trap-cell">Some Loops prices are temporary 20% discounts with no end date printed; the same GPU rates apply as inference, so an idle training job is billed the same way.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Baseten</span>
+                <span class="prod-name">Sandboxes</span>
+              </th>
+              <td><span class="price-main">$0.0655/vCPU/hr</span><span class="price-sub">memory $0.0211/GiB/hr · volumes $0.16/GiB/mo · snapshots $0.20/GiB/mo</span><span class="cta-cell"><a class="cta-sm" href="https://www.baseten.co/pricing/" data-tool="baseten" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Baseten">Check pricing</a></span></td>
+              <td>Isolated agent environments: CPU $0.0655 per vCPU-hour, memory $0.0211 per GiB RAM-hour, snapshots $0.20 per GiB-month, sandbox volumes $0.16 per GiB-month, images $0.045 per GiB-month; builds are billed at the same price as a sandbox.</td>
+              <td>Usage-based; no free allowance printed.</td>
+              <td>Per vCPU-hour and GiB-hour of runtime plus monthly storage for snapshots, volumes and images.</td>
+              <td class="trap-cell">Storage bills per GiB-month even when no sandbox is running (snapshots $0.20, volumes $0.16, images $0.045); building an image is billed like running a sandbox.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Baseten</span>
+                <span class="prod-name">Production scale</span>
+              </th>
+              <td><span class="price-main">Custom</span><span class="price-sub">quote only · volume discounts</span><span class="cta-cell"><a class="cta-sm" href="https://www.baseten.co/pricing/" data-tool="baseten" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Baseten">Check pricing</a></span></td>
+              <td>Capacity, custom pricing, regions, reserved and priority compute, capacity planning, volume discounts, custom terms and support for production workloads.</td>
+              <td>Custom.</td>
+              <td>Contract via sales.</td>
+              <td class="trap-cell">No list price; reserved and priority compute are quoted only; Baseten has no published dedicated-region or SLA price on the pricing page.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">SambaNova</span>
+                <span class="prod-name">SambaCloud Free</span>
+              </th>
+              <td><span class="price-main">$0 plan</span><span class="price-sub">pay-as-you-go credits · payment method required</span><span class="cta-cell"><a class="cta-sm" href="https://cloud.sambanova.ai/plans" data-tool="sambanova" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — SambaNova">Check pricing</a></span></td>
+              <td>A free plan with pay-as-you-go pricing: pay for token usage, add a payment method and purchase credits to run your first requests; access to SambaCloud models.</td>
+              <td>You must purchase credits before the first request; no free credit amount is printed.</td>
+              <td>Prepaid credits drawn down by token usage; every account gets the Developer Tier rate limits (20M tokens a day across all models).</td>
+              <td class="trap-cell">Without a linked payment method or with no credits left, requests return HTTP 402 PAYMENT_METHOD_REQUIRED; credit minimums and expiry are on a login-only billing page and not public.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">SambaNova</span>
+                <span class="prod-name">SambaCloud Developer</span>
+              </th>
+              <td><span class="price-main">$2.80/$8.80 per 1M</span><span class="price-sub">GLM-5.3 input/output · MiniMax-M3.1-Flash $0.30/$1.20 · gpt-oss-120b $0.22/$0.59 · 20M tokens/day</span><span class="cta-cell"><a class="cta-sm" href="https://cloud.sambanova.ai/plans/pricing" data-tool="sambanova" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — SambaNova">Check pricing</a></span></td>
+              <td>Pay-as-you-go token usage, standard rate limits, access to all production and preview models: GLM-5.3 cached input $0.14 / input $2.80 / output $8.80; MiniMax-M3.1-Flash $0.03/$0.30/$1.20; gemma-4-31B-it $0.38/$1.15; gpt-oss-120b $0.22/$0.59 per 1M.</td>
+              <td>20M tokens a day across all models; gpt-oss-120b and gemma-4-31B-it at 60 RPM and 12,000 RPD; all SambaCloud models are preview-only.</td>
+              <td>Per million tokens from purchased credits; rate limits measured in RPM, RPD and TPD; reports remaining quota in every response header.</td>
+              <td class="trap-cell">Preview-only models should not be used in production and may be removed at short notice; GLM-5.3 costs twice Baseten’s rate; the daily 20M-token cap applies to every account.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">SambaNova</span>
+                <span class="prod-name">SambaCloud Enterprise</span>
+              </th>
+              <td><span class="price-main">Custom</span><span class="price-sub">subscription pricing · quote only</span><span class="cta-cell"><a class="cta-sm" href="https://cloud.sambanova.ai/plans" data-tool="sambanova" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — SambaNova">Check pricing</a></span></td>
+              <td>Subscription-based pricing for larger usage, production rate limits, standard support, higher rate limit access through the sales team.</td>
+              <td>Custom.</td>
+              <td>Subscription contract via sales.</td>
+              <td class="trap-cell">No list price and no committed-volume figures; higher rate limits require contacting sales.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">SambaNova</span>
+                <span class="prod-name">SambaRack / SambaStack hardware</span>
+              </th>
+              <td><span class="price-main">Custom</span><span class="price-sub">enterprise hardware · quote only</span><span class="cta-cell"><a class="cta-sm" href="https://sambanova.ai/pricing" data-tool="sambanova" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — SambaNova">Check pricing</a></span></td>
+              <td>SambaNova’s RDU-based systems and software stack for on-premises or sovereign deployments; no self-serve GPU rental is sold on the SambaCloud pricing page.</td>
+              <td>Custom deployment.</td>
+              <td>Enterprise contract via sales.</td>
+              <td class="trap-cell">No public USD pricing; you cannot rent SambaNova GPUs by the hour on the pricing page, so there is no per-GPU-hour comparison with fal or Baseten.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">fal.ai prices come from fal.ai/pricing, the Model API pricing docs, Serverless pricing docs, the FAQ and the reservations page; Baseten prices from baseten.co/pricing and docs.baseten.co (billing, autoscaling); SambaNova from cloud.sambanova.ai/plans/pricing, cloud.sambanova.ai/plans and docs.sambanova.ai rate limits. All read 2027-01-02 01:50 KST before tax. Three-year totals are 36 times the monthly arithmetic and exclude taxes, storage, egress and support.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What does each vendor actually count when it bills you?</h2>
+      <p class="section-lead">Three cards cover the meter each vendor uses, the caps that move you to a paid tier and the extras that sit outside the headline price.</p>
+
+      <div class="cards">
+        <article class="card" id="card-fal" aria-labelledby="card-card-fal-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">H100 $4.50/hr list · per-second billing includes idle</span>
+          </div>
+          <h3 id="card-card-fal-title">fal.ai — per-output model APIs and per-second serverless GPUs, with prepaid credits</h3>
+          <p class="card-price">Model APIs per output · Serverless GPU per second · Reserved capacity custom</p>
+          <dl class="specs">
+            <dt>GPU list rates</dt><dd>Per hour: B300 $12.99 (as low as $5.99), GB200 $9.99 ($5.89), B200 $7.99 ($5.49), H200 $6.00 ($2.99), H100 $4.50 ($2.49), RTX PRO 6000 $4.00 ($1.99). Serverless deploys need account access approval.</dd>
+            <dt>Serverless meter</dt><dd>Billed per second for total runner alive time: SETUP, IDLE (includes keep_alive time), RUNNING, DRAINING, TERMINATING are billed; PENDING and DOCKER_PULL are not; multi-GPU is billed as GPU count × duration; 5xx errors not charged.</dd>
+            <dt>Model API prices</dt><dd>Video: H3 Max $0.05/sec, H3 Max Turbo $0.025/sec, Kling Video $0.07/sec, Kling v3 Pro $0.14/sec, Seedance 2 $0.014 per 1,000 tokens. Images: Nano Banana 2 $0.08, Nano Banana Pro $0.15, GPT Image 2 $1.00 per unit. Billed only for successful outputs.</dd>
+            <dt>Credits and concurrency</dt><dd>Prepaid credits: purchased credits expire 365 days from purchase, free credits and coupons last one week to one year; account locks below the lock threshold; new accounts start at 2 concurrent requests and rise with purchased credits up to 40.</dd>
+            <dt>Reserved capacity</dt><dd>Contract-term reservation at a lower rate than on-demand plus burst at the contract rate; reserved GPUs are billed whether used or not; a reservation does not keep runners warm, so min_concurrency is separate.</dd>
+            <dt>What is not charged</dt><dd>HTTP 500+ server errors, queue wait time and Model API cold starts are not charged; client-side 422 errors may still be charged if a runner spent GPU time.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> fal.ai is the cheapest list rate for an H100 here and the best fit for generative media where you pay per output; for self-hosted models the per-second meter across idle and shutdown states means an always-on runner costs the full hourly rate, so keeping runners warm is a decision to budget for.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">fal.ai/pricing</span>
+                <a class="cta" href="https://fal.ai/pricing" data-tool="fal" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — fal.ai">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">fal.ai/docs — serverless pricing</span>
+                <a class="cta" href="https://fal.ai/docs/documentation/serverless/pricing" data-tool="fal" data-placement="card" rel="noopener" target="_blank" aria-label="Check fal.ai/docs — serverless pricing">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-baseten" aria-labelledby="card-card-baseten-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">H100 $6.50/hr per minute · scale-to-zero · no free tier</span>
+          </div>
+          <h3 id="card-card-baseten-title">Baseten — per-token Model APIs, per-minute dedicated GPUs and agent sandboxes</h3>
+          <p class="card-price">Model APIs per token · Dedicated Inference per minute · Sandboxes · Production scale custom</p>
+          <dl class="specs">
+            <dt>Model APIs</dt><dd>Per million input / cached input / output tokens: GLM-5.3 $1.40/$0.14/$4.40; GLM-5.3-Flash $0.15/$0.03/$0.50; DeepSeek V4.1 Flash $0.30/$0.007/$1.20; Kimi K3.1 Pro $2.00/$0.20/$10.00; automatic prompt caching and session affinity.</dd>
+            <dt>Dedicated GPUs</dt><dd>Per minute: L4 $0.02833 ($1.70/hr), A10G $0.02012 ($1.2072/hr), H100 MIG $0.0625 ($3.75/hr), H100 $0.10833 ($6.50/hr), RTX-PRO-6000 $0.08333 ($5.00/hr), B200 $0.16633 ($9.98/hr), B300 $0.25 ($15/hr), GB300 $0.31667 ($19/hr).</dd>
+            <dt>Idle and scaling</dt><dd>Each running replica is billed by the minute; zero replicas cost nothing; startup and model loading are billable; scale-down delay defaults to 900 seconds; max replicas defaults to 1; min replicas defaults to 0.</dd>
+            <dt>Training and sandboxes</dt><dd>Training uses the same on-demand GPU per-minute rates plus serverless Loops token pricing; Sandboxes cost $0.0655 per vCPU-hour and $0.0211 per GiB RAM-hour, with snapshots $0.20, volumes $0.16 and images $0.045 per GiB-month; builds are priced like a sandbox.</dd>
+            <dt>Credits and free tier</dt><dd>No separate free tier or perpetual free plan; new workspaces receive starting credits the doc does not quantify; credits apply to the invoice first; if credits run out with no payment method, models are deactivated.</dd>
+            <dt>Production scale</dt><dd>Custom pricing for capacity, volume discounts, reserved and priority compute, capacity planning, regions, SLAs and support.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Baseten is the best middle ground for teams that need both token APIs and dedicated GPUs: GLM-5.3 at $1.40/$4.40 per million is half SambaNova’s rate, and scale-to-zero is the default so an idle deployment can cost nothing — after the 15-minute scale-down delay and billable startup.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">baseten.co/pricing</span>
+                <a class="cta" href="https://www.baseten.co/pricing/" data-tool="baseten" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Baseten">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">docs.baseten.co — billing and usage</span>
+                <a class="cta" href="https://docs.baseten.co/organization/billing" data-tool="baseten" data-placement="card" rel="noopener" target="_blank" aria-label="Check docs.baseten.co — billing and usage">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-sambanova" aria-labelledby="card-card-sambanova-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Token API only · prepaid credits · 20M tokens a day</span>
+          </div>
+          <h3 id="card-card-sambanova-title">SambaNova — SambaCloud token access with a daily cap and preview-only models</h3>
+          <p class="card-price">SambaCloud Free/Developer pay as you go · Enterprise custom · SambaRack/SambaStack quote</p>
+          <dl class="specs">
+            <dt>SambaCloud rates</dt><dd>Per million tokens: GLM-5.3 cached input $0.14 / input $2.80 / output $8.80; MiniMax-M3.1-Flash $0.03 / $0.30 / $1.20; gemma-4-31B-it $0.38 / $1.15; gpt-oss-120b $0.22 / $0.59.</dd>
+            <dt>Plans</dt><dd>Free: pay-as-you-go credits, add a payment method and purchase credits to run first requests. Developer: pay-as-you-go token usage with standard rate limits and access to all production and preview models. Enterprise: subscription pricing for larger usage, production rate limits, standard support.</dd>
+            <dt>Rate limits</dt><dd>Every account gets the Developer Tier: 20 million tokens a day across all models; gpt-oss-120b and gemma-4-31B-it at 60 requests a minute and 12,000 a day; every response includes remaining-quota headers.</dd>
+            <dt>Prepaid requirement</dt><dd>Without a linked payment method or with no credits left, requests return HTTP 402 PAYMENT_METHOD_REQUIRED. The billing page that would show minimum purchases and credit expiry requires a login, so those terms are not public.</dd>
+            <dt>Preview-only models</dt><dd>All SambaCloud models are preview models intended for evaluation and developer experimentation only, with limited capacity and possible removal at short notice; not for production.</dd>
+            <dt>Hardware</dt><dd>SambaRack and SambaStack (RDU-based systems) are sold through enterprise sales with no public USD list price; there is no self-serve GPU rental on the SambaCloud pricing page.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> SambaNova is not comparable per GPU-hour because it does not rent GPUs; as a token API it is the most restricted of the three — purchased credits required, 20 million tokens a day, preview-only models and GLM-5.3 at twice Baseten’s rate, though gpt-oss-120b and MiniMax flash models are cheap.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">cloud.sambanova.ai/plans/pricing</span>
+                <a class="cta" href="https://cloud.sambanova.ai/plans/pricing" data-tool="sambanova" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — SambaNova">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">docs.sambanova.ai — rate limits</span>
+                <a class="cta" href="https://docs.sambanova.ai/docs/en/models/rate-limits" data-tool="sambanova" data-placement="card" rel="noopener" target="_blank" aria-label="Check docs.sambanova.ai — rate limits">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What do the official pages not disclose?</h2>
+      <p class="section-lead">Items the official pricing pages and documentation did not print on 2027-01-02 and that are left as not disclosed instead of estimated.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>fal.ai — the volume or contract that unlocks the “as low as” GPU rates</strong> — The pricing page prints two columns (list price and as low as) but not the usage threshold, commitment or term needed to reach the lower rate; reserved capacity is quote only.</li>
+              <li><strong>fal.ai — enterprise price, invoice billing terms and free credit amount</strong> — Enterprise and invoice-based billing are contact-sales; the FAQ says free credits and coupons exist with variable expiration but no signup credit amount is printed.</li>
+              <li><strong>Baseten — starting credit amount and Production scale price</strong> — The billing doc says new workspaces receive credits for testing and deployment but does not print the amount; Production scale, reserved and priority compute are quote only.</li>
+              <li><strong>Baseten — Sandboxes GPU pricing and per-model rate limits</strong> — Sandboxes list CPU, memory and storage rates but no GPU rate; rate limits are shown per model inside the console/documentation rather than on the pricing page.</li>
+              <li><strong>SambaNova — credit minimums, expiry and invoice terms</strong> — The billing page requires a login; the public pricing and plans pages do not print a minimum purchase, credit expiry or refund terms.</li>
+              <li><strong>SambaNova — Enterprise subscription price and SambaRack/SambaStack prices</strong> — Enterprise is subscription pricing via sales and the hardware systems are quote only; no USD figures are printed.</li>
+              <li><strong>All three — taxes, storage, egress and support contracts</strong> — Prices are USD before tax. Object storage, network egress, dedicated support and compliance add-ons either follow separate cloud-provider rates or are quoted, and are not included here.</li>
+          </ul>
+          <p>If your budget depends on these items, ask the vendor in writing before committing; they are not public list prices.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What did this guide verify, and what did it leave out?</h2>
+      <p class="section-lead">On 2027-01-02 01:50 KST the official pricing pages, billing and autoscaling documentation and rate-limit policy of fal.ai, Baseten and SambaNova were read without signing in. No account was created, no GPU was launched and no model was called.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">On 2027-01-02 01:50 KST the official pricing pages, billing and autoscaling documentation and rate-limit policy of fal.ai, Baseten and SambaNova were read without signing in. No account was created, no GPU was launched and no model was called.</p>
+        <ul class="tldr-points">
+          <li>Prices are list prices in USD before tax; the Checked 2027-01-02 01:50 KST timestamp applies to every figure in this guide.</li>
+          <li>The one-H100 example is our own arithmetic: 730 hours × $4.50 = $3,285 a month and $118,260 over three years on fal; 730 × $6.50 = $4,745 a month and $170,820 over three years on Baseten. The 100M-input + 20M-output GLM-5.3 example: Baseten $140 + $88 = $228 a month ($8,208); SambaNova $280 + $176 = $456 a month ($16,416).</li>
+          <li>fal’s runner-state billing, Baseten’s per-minute replica billing and SambaNova’s 20M-token daily limit are taken from each vendor’s own documentation, not measured on a live account.</li>
+          <li>The “as low as” GPU rates, reserved capacity, Baseten Production scale, SambaNova Enterprise and hardware prices, Baseten’s starting credit and SambaNova’s credit minimums were not printed on the pages read and are marked as not disclosed.</li>
+          <li>This guide does not benchmark tokens per second, latency, model quality or migration effort, and it is not legal, security or tax advice.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before choosing a GPU or model inference plan?</h2>
+      <p class="section-lead">A short checklist for the ML engineer and whoever approves the bill.</p>
+      <ol class="steps">
+          <li>Decide whether you are buying GPU time or tokens: fal and Baseten sell both (GPU seconds or minutes and per-output or per-token APIs), while SambaNova sells only token access to four models with no GPU rental.</li>
+          <li>For GPU time, price idle behaviour, not just the hourly rate: fal bills SETUP, IDLE, RUNNING, DRAINING and TERMINATING per second, Baseten bills running replicas per minute with a 900-second default scale-down delay and billable startup, and reserved GPUs on fal are billed whether used or not.</li>
+          <li>Check the minimum commitment and prepayment: fal credits expire 365 days after purchase; SambaNova requires purchased credits and a payment method before the first request; Baseten has no free tier beyond starting credits and deactivates models when credits run out with no payment method.</li>
+          <li>For token APIs, compare the same model: GLM-5.3 is $1.40 input and $4.40 output per million on Baseten and $2.80 and $8.80 on SambaNova; DeepSeek V4.1 Flash on Baseten is $0.30 and $1.20; on SambaNova the cheap options are gpt-oss-120b ($0.22/$0.59) and MiniMax-M3.1-Flash ($0.30/$1.20).</li>
+          <li>Check the caps that stop you: SambaNova caps every account at 20 million tokens a day and labels all SambaCloud models preview-only; fal starts new accounts at 2 concurrent requests; Baseten’s max replicas defaults to 1.</li>
+          <li>Before committing, ask in writing for fal’s reserved-capacity and enterprise quote, Baseten’s Production scale quote and starting-credit amount, and SambaNova’s Enterprise price and credit minimums.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> fal.ai vs Baseten vs SambaNova: frequently asked questions</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest for an H100 running 24/7?</span></h3>
+          <p>fal.ai lists the H100 at $4.50 an hour ($3,285 for 730 hours, $118,260 over three years) against Baseten at $6.50 an hour ($4,745 a month, $170,820 over three years). fal also prints an “as low as” $2.49 an hour rate, which depends on volume or reserved capacity, not the list price. SambaNova does not rent GPUs.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does fal.ai charge for idle GPU time?</span></h3>
+          <p>Yes, on Serverless. Runners are billed per second while alive across SETUP, IDLE (including keep_alive time), RUNNING, DRAINING and TERMINATING; only PENDING and DOCKER_PULL are free. An idle H100 runner therefore costs the same $4.50 an hour as a busy one. Model API cold starts and queue time are not charged.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does Baseten charge for idle GPU time?</span></h3>
+          <p>A deployment at zero replicas incurs no GPU charges, and min_replica defaults to 0, but the scale-down delay defaults to 900 seconds, so idle replicas stay billed for 15 minutes after traffic drops, and starting or loading a new replica is billable per minute. Each running replica is billed by the minute.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Baseten charge for tokens?</span></h3>
+          <p>Model APIs bill per million input, cached input and output tokens. GLM-5.3 is $1.40 input, $0.14 cached input and $4.40 output; GLM-5.3-Flash $0.15/$0.03/$0.50; DeepSeek V4.1 Flash $0.30/$0.007/$1.20; Kimi K3.1 Pro $2.00/$0.20/$10.00. Fast variants that fall back to base-model capacity are billed at the base model’s rates.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much is SambaNova SambaCloud?</span></h3>
+          <p>SambaCloud is pay-as-you-go per million tokens: GLM-5.3 cached input $0.14 / input $2.80 / output $8.80; MiniMax-M3.1-Flash $0.03/$0.30/$1.20; gemma-4-31B-it $0.38/$1.15; gpt-oss-120b $0.22/$0.59. You must add a payment method and purchase credits before the first request; without them requests return HTTP 402.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is there a free tier at any of the three?</span></h3>
+          <p>fal’s pricing page prints no free plan or allowance (only free tools such as Background Remover and Grok Imagine Free, and free credits with variable expiry per the FAQ). Baseten says it does not offer a separate free tier or perpetual free plan — new workspaces get starting credits that the doc does not quantify. SambaNova’s Free plan still requires purchased credits before the first request.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Can I use SambaNova for production?</span></h3>
+          <p>SambaNova’s documentation says all SambaCloud models are preview models intended for evaluation purposes and developer experimentation only and should not be used in production environments, with limited capacity and possible removal at short notice. Enterprise production rate limits and subscription pricing exist, but the SambaCloud model catalogue is still labelled preview.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How many tokens can I run per day on SambaNova?</span></h3>
+          <p>Every SambaNova account gets Developer Tier limits: 20 million tokens a day across all models. gpt-oss-120b and gemma-4-31B-it are limited to 60 requests a minute and 12,000 requests a day. Higher rate limits require contacting sales.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How do the three compare for 100M input and 20M output tokens on GLM-5.3?</span></h3>
+          <p>Baseten Model APIs: 100M × $1.40 + 20M × $4.40 = $228 a month ($8,208 over three years). SambaNova SambaCloud: 100M × $2.80 + 20M × $8.80 = $456 a month ($16,416 over three years). fal.ai’s pricing page lists generative-media and GPU billing and does not list GLM-5.3 as a per-token LLM API.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official pages and documents read on 2027-01-02 01:50 KST.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>fal.ai — Pricing</span></h3>
+          <p>https://fal.ai/pricing — Serverless and compute GPU list prices per hour: B300 $12.99 (as low as $5.99), GB200 $9.99 ($5.89), B200 $7.99 ($5.49), H200 $6.00 ($2.99), H100 $4.50 ($2.49), RTX PRO 6000 $4.00 ($1.99); Model API prices: H3 Max $0.05/sec, H3 Max Turbo $0.025/sec, Kling Video $0.07/sec, Kling v3 Pro $0.14/sec, Seedance 2 $0.014 per 1,000 tokens, Nano Banana 2 $0.08/image, Nano Banana Pro $0.15/image, GPT Image 2 $1/unit; Free Tools.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>fal.ai — Model API pricing docs</span></h3>
+          <p>https://fal.ai/docs/documentation/model-apis/pricing — prepaid credits; billed per successful output (image, megapixel, video second, character or token); per-second GPU fallback; HTTP 500+ and queue wait not charged; cold starts for Model API endpoints not charged.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>fal.ai — Serverless pricing docs</span></h3>
+          <p>https://fal.ai/docs/documentation/serverless/pricing — per-second billing by machine type for total runner alive time; SETUP, IDLE, RUNNING, DRAINING, TERMINATING billed; PENDING, DOCKER_PULL, TERMINATED not billed; multi-GPU multiplier; reserved capacity; Serverless deploys need access approval.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>fal.ai — FAQ and reservations</span></h3>
+          <p>https://fal.ai/docs/documentation/model-apis/faq — new accounts start at 2 concurrent requests, rising with purchased credits up to 40; purchased credits expire 365 days; account locks below the lock threshold; client 422 errors may be charged; invoice billing via sales. https://fal.ai/docs/documentation/serverless/reservations — reserved GPUs billed whether used or not, burst per second at contract rate, min_concurrency separate.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Baseten — Pricing</span></h3>
+          <p>https://www.baseten.co/pricing/ — Model APIs per 1M tokens (GLM-5.3 $1.40/$0.14/$4.40; GLM-5.3-Flash $0.15/$0.03/$0.50; DeepSeek V4.1 Flash $0.30/$0.007/$1.20; Kimi K3.1 Pro $2.00/$0.20/$10.00; others); Dedicated Inference per minute (L4 $0.02833, A10G $0.02012, H100 MIG $0.0625, H100 $0.10833, RTX-PRO-6000 $0.08333, B200 $0.16633, B300 $0.25, GB300 $0.31667); Training same GPU rates and Loops token pricing; Sandboxes CPU $0.0655/vCPU/hr, memory $0.0211/GiB/hr, snapshots $0.20/GiB/mo, volumes $0.16/GiB/mo, images $0.045/GiB/mo; Production scale custom.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Baseten — Billing and autoscaling docs</span></h3>
+          <p>https://docs.baseten.co/organization/billing — per-minute usage, no separate free tier or perpetual free plan, new workspaces receive credits (amount not printed), models deactivated when credits run out with no payment method, billing updated hourly. https://docs.baseten.co/deployment/autoscaling/overview — each running replica billed per minute; zero replicas no GPU charges; startup and loading billable; min_replica default 0, max_replica default 1, scale-down delay default 900s.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>SambaNova — SambaCloud plans and pricing</span></h3>
+          <p>https://cloud.sambanova.ai/plans and https://cloud.sambanova.ai/plans/pricing — Free: pay-as-you-go credits, add payment method and purchase credits to run first requests; Developer: pay-as-you-go token usage, standard rate limits, all production and preview models; Enterprise: subscription pricing, production rate limits, standard support; model prices GLM-5.3 $0.14/$2.80/$8.80, MiniMax-M3.1-Flash $0.03/$0.30/$1.20, gemma-4-31B-it $0.38/$1.15, gpt-oss-120b $0.22/$0.59 per 1M tokens.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">8.</span><span>SambaNova — Rate limits policy</span></h3>
+          <p>https://docs.sambanova.ai/docs/en/models/rate-limits — Developer Tier rate limits apply to every account; payment method and purchased credits required (HTTP 402 PAYMENT_METHOD_REQUIRED otherwise); 20M tokens per day across all models; gpt-oss-120b and gemma-4-31B-it 60 RPM and 12,000 RPD; all SambaCloud models are preview models not for production.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices are list prices in US dollars before tax, checked 2027-01-02 01:50 KST, and may change. No affiliate or sponsored links on this page: every link goes to the vendor’s official site and we earn no commission. Monthly and three-year totals are our own arithmetic (730 hours a month, 36 months) and exclude taxes, storage, egress, support and engineering time. fal’s “as low as” rates, reserved capacity, Baseten Production scale, SambaNova Enterprise and hardware prices and SambaNova’s credit minimums were not printed on the pages read and are marked as not disclosed. This is a price comparison, not legal, security or tax advice.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

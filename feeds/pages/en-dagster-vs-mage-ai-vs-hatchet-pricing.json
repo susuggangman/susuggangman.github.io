@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0",
+  "kind": "page",
+  "site_name": "A2A Labs 비교 가이드",
+  "site_url": "https://a2alabs.dev/",
+  "id": "en-dagster-vs-mage-ai-vs-hatchet-pricing",
+  "locale": "en",
+  "currency": "USD",
+  "category": "AI & SaaS Tools",
+  "title": "Dagster vs Mage AI vs Hatchet 2027: Free Tier Limits, Per-Credit and Per-Minute Pricing, and Self-Hosting Traps",
+  "url": "https://a2alabs.dev/en/dagster-vs-mage-ai-vs-hatchet-pricing.html",
+  "summary": "All three platforms show a free way to start, but each meter is different: Dagster charges a monthly plan fee plus a per-credit price for every asset materialization and op, Mage AI charges a monthly seat plan plus a per-execution-minute price with larger machines consuming more minutes, and Hatchet gives away one million runs and one million events a month before charging per run and per event. This guide reads the official pricing pages on 2027-01-01, compares the hard limits that appear only in the comparison tables, calculates 3-year totals under stated assumptions, and lists where each vendor falls back on an open-source licence and you pay for the servers instead.",
+  "updated_at": "2027-01-01T23:59:00+09:00",
+  "page_url": "https://a2alabs.dev/feeds/pages/en-dagster-vs-mage-ai-vs-hatchet-pricing.json",
+  "index_url": "https://a2alabs.dev/feeds/index.json",
+  "source_feed": "https://a2alabs.dev/feeds/catalog.json",
+  "description": "A2A Labs 비교 가이드 — 'Dagster vs Mage AI vs Hatchet 2027: Free Tier Limits, Per-Credit and Per-Minute Pricing, and Self-Hosting Traps' 가이드 1개만 담은 페이지별 JSON입니다. 전체 피드(feeds/catalog.json) items[] 의 해당 가이드 항목과 같은 스키마를 guide 에 담았습니다.",
+  "guide": {
+    "id": "en-dagster-vs-mage-ai-vs-hatchet-pricing",
+    "locale": "en",
+    "currency": "USD",
+    "category": "AI & SaaS Tools",
+    "title": "Dagster vs Mage AI vs Hatchet 2027: Free Tier Limits, Per-Credit and Per-Minute Pricing, and Self-Hosting Traps",
+    "url": "https://a2alabs.dev/en/dagster-vs-mage-ai-vs-hatchet-pricing.html",
+    "summary": "All three platforms show a free way to start, but each meter is different: Dagster charges a monthly plan fee plus a per-credit price for every asset materialization and op, Mage AI charges a monthly seat plan plus a per-execution-minute price with larger machines consuming more minutes, and Hatchet gives away one million runs and one million events a month before charging per run and per event. This guide reads the official pricing pages on 2027-01-01, compares the hard limits that appear only in the comparison tables, calculates 3-year totals under stated assumptions, and lists where each vendor falls back on an open-source licence and you pay for the servers instead.",
+    "updated_at": "2027-01-01T23:59:00+09:00",
+    "disclosure": "No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.",
+    "product_count": 3,
+    "products": [
+      {
+        "name": "Hatchet — run and event billing",
+        "anchor": "card-hatchet",
+        "badge": "Cheapest at volume · 1M runs free",
+        "price": "$0 to start · 1M runs and 1M events free monthly (card on file) · then $30/M runs and $5/M events",
+        "highlights": [
+          "Free with card: 1M task runs and 1M events a month included, then $30 per million runs and $5 per million events; 7-day retention; 10 tenants; 50 users included, then $10 each.",
+          "Free without card: 2,000 task runs and 2,000 events a day, 1-day retention, 1 tenant, 3 users, 10 webhooks, 10 cron jobs, 10 workers, 2,000 worker slots; no SSO, RBAC or audit logs.",
+          "What counts: One execution of a task is one run; a task that spawns another task counts twice. Failed runs count and every retry attempt counts as another run. An event counts once however many runs it triggers, and even if it triggers nothing.",
+          "Overage and limits: Exceeding a free limit drops tasks and returns errors rather than billing overage. Storage above 10 GB is $0.03 per GB-hour; logs above 10 GB are $0.0004 per GB-hour; durable streams $0.10 per GB published and delivered.",
+          "Volume plans: Start at $425 a month for 20M runs; 100M runs is $2,000/mo on a 12-month term billed monthly or $1,700/mo prepaid annually; overage $12 per million runs and $3 per million events; unused runs do not roll over.",
+          "Compliance and self-hosting: SOC 2 Type II on every plan; HIPAA BAA $500 a month with a volume plan or included in custom; open source under MIT and self-hostable."
+        ],
+        "verdict": "Hatchet wins on event-driven and background-task volume: a million runs and events are free, and self-hosting is MIT. Read the two free columns carefully, because the cardless tier is capped at 2,000 runs a day with one-day history.",
+        "url": "https://hatchet.run/pricing",
+        "offers": [
+          {
+            "provider": "hatchet.run/pricing",
+            "url": "https://hatchet.run/pricing",
+            "price": 0.0,
+            "currency": "USD",
+            "is_lowest": true
+          }
+        ]
+      },
+      {
+        "name": "Dagster — credit-based pricing",
+        "anchor": "card-dagster",
+        "badge": "Asset-based orchestration · $100/mo",
+        "price": "$10 Solo or $100 Starter a month plus $0.040 or $0.035 per credit · serverless compute $0.010 per minute",
+        "highlights": [
+          "Solo $10/mo: 1 user, 1 code location, 1 deployment, credits at $0.040 each, serverless compute at $0.010 per minute, 30-day free trial.",
+          "Starter $100/mo: Up to 3 users, 5 code locations, 1 deployment, catalog search, credits at $0.035 each, serverless compute at $0.010 per minute, 30-day free trial.",
+          "What a credit is: The sum of asset materializations and ops executed: every asset materialized is 1 credit, including materialization events logged from an op, and each op that executes is 1 credit.",
+          "Compute: Serverless compute is billed at $0.010 per minute; a hybrid deployment has no compute charge.",
+          "Pro: Contact sales: unlimited code locations and deployments, cost tracking, SSO and SCIM, audit logs, HIPAA, EU residency, uptime SLA and private Slack. Prices are not published.",
+          "Open source: The Dagster engine is Apache-2.0 licensed and self-hostable with no licence fee; you pay for servers and operations."
+        ],
+        "verdict": "Dagster fits asset-heavy data platforms with schedules, sensors and dbt tests. The credit meter rewards a few large assets and punishes hundreds of tiny ones, and the $100 Starter fee does not state any included credits.",
+        "url": "https://dagster.io/pricing",
+        "offers": [
+          {
+            "provider": "dagster.io/pricing",
+            "url": "https://dagster.io/pricing",
+            "price": 10.0,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "github.com/dagster-io/dagster",
+            "url": "https://github.com/dagster-io/dagster",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "Mage AI — execution-minute billing",
+        "anchor": "card-mage",
+        "badge": "Lowest plan fee · $29/mo",
+        "price": "$29 Starter or $100 Team a month plus $0.0167 per execution minute · 50 or 250 AI credits",
+        "highlights": [
+          "Starter $29/mo: 1 developer seat, 1 development environment, managed orchestration, alerts and monitoring, 50 AI credits a month, 7-day free trial with no card.",
+          "Team $100/mo: Up to 10 developer seats, 1 environment included with extras available, advanced controls, lineage and deployment workflows, 250 shared AI credits a month.",
+          "What a minute is: A standard execution minute includes 1 CPU and 4 GB RAM while work is running; larger sizes use proportionally more minutes.",
+          "Enterprise: Private, hybrid or on-prem deployment, custom governance and security, dedicated onboarding, support and SLAs, contracted execution-minute rates; quote only.",
+          "Open source: The Mage pipeline tool is Apache-2.0 licensed and self-hostable at no licence fee; you pay for servers and operations.",
+          "Not printed: The page’s annual toggle produces no discounted figures in the page text, so annual savings and Enterprise prices are not disclosed."
+        ],
+        "verdict": "Mage AI is the cheapest managed plan to start and easy to read at a glance. The trap is machine size: a larger block consumes proportionally more billed minutes, and the 50 AI credits on Starter run out quickly.",
+        "url": "https://www.mage.ai/pricing",
+        "offers": [
+          {
+            "provider": "mage.ai/pricing",
+            "url": "https://www.mage.ai/pricing",
+            "price": 29.0,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "github.com/mage-ai/mage-ai",
+            "url": "https://github.com/mage-ai/mage-ai",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      }
+    ],
+    "price_basis": {
+      "type": "listed_price",
+      "currency": "USD",
+      "conditions": "Data and task pipelines · free run limits, per-credit and per-minute billing, self-hosting · USD list price before tax",
+      "checked_at": "2027-01-01T23:59:00+09:00",
+      "checked_at_kst": "2027-01-01 23:59 KST",
+      "checked_at_utc": "2027-01-01T14:59Z",
+      "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+      "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+      "basis_line": "Checked 2027-01-01 23:59 KST · USD · Data and task pipeline pricing · official pages · Prices may change"
+    },
+    "sources": [
+      {
+        "provider": "Dagster — Pricing",
+        "url": "https://dagster.io/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-01T23:59:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Dagster — GitHub repository",
+        "url": "https://github.com/dagster-io/dagster",
+        "type": "official_pricing",
+        "checked_at": "2027-01-01T23:59:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Mage AI — Pricing",
+        "url": "https://www.mage.ai/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-01T23:59:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Mage AI — GitHub repository",
+        "url": "https://github.com/mage-ai/mage-ai",
+        "type": "official_pricing",
+        "checked_at": "2027-01-01T23:59:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Hatchet — Pricing",
+        "url": "https://hatchet.run/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-01T23:59:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      }
+    ],
+    "last_checked_at": "2027-01-01T23:59:00+09:00",
+    "price_checked_at": "2027-01-01T23:59:00+09:00",
+    "link_status": "unchecked",
+    "freshness_tier": "A",
+    "next_review_at": "2027-01-15",
+    "freshness_status": "fresh",
+    "effective_review_at": "2027-01-15",
+    "review_reason": "scheduled_refresh",
+    "promo_expires_at": null,
+    "promo_note": null,
+    "season_ends_at": null,
+    "season_status": null,
+    "season_note": null,
+    "link_status_checked_at": "2027-01-02T07:25:13+09:00",
+    "link_status_counts": {
+      "ok": 0,
+      "redirect": 0,
+      "blocked": 0,
+      "broken": 0,
+      "unchecked": 5
+    }
+  }
+}
