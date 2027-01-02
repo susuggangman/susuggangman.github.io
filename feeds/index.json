@@ -2814,14 +2814,14 @@
     },
     "search": {
       "dir": "lite/search/",
-      "bucket_count": 4096,
-      "bucket_files": 4096,
+      "bucket_count": 8192,
+      "bucket_files": 8192,
       "bucket_pattern": "b-{bucket:04d}.json",
       "bucket_url_pattern": "https://a2alabs.dev/feeds/lite/search/b-{bucket:04d}.json",
-      "guide_chunk_size": 512,
-      "guide_chunks": 4,
+      "guide_chunk_size": 128,
+      "guide_chunks": 15,
       "guide_pattern": "g-{chunk:04d}.json",
-      "total_bytes": 72283185,
+      "total_bytes": 49414788,
       "pid_encoding": "pid = guide_index*16 + product_index (guide_index = feeds/catalog.json items[] 순서)",
       "field_bits": {
         "name": 1,
@@ -2845,11 +2845,12 @@
         "meta": 1.0
       },
       "postings": {
-        "T": "key → \"pid36:maskhex,...\" — 바운드(단어 경계) 일치 토큰·복합어. 필드 비트마스크(1 name·2 badge·4 slug·8 highlights·16 verdict·32 price·64 title·128 summary·256 category)",
-        "H": "key → \"pid36:maskhex,...\" — 한글 부분문자열(3자 이상, 가중치 0.6)",
-        "R": "key → \"pid36,...,~guide36,...\" — 원문 부분문자열 존재(productBlob=pid, guide summary=~guide). wholeQuery +5 보정 판정용"
+        "T": "base64(varint pid delta + varint mask ...) — 바운드(단어 경계) 일치 토큰·복합어. 필드 비트마스크(1 name·2 badge·4 slug·8 highlights·16 verdict·32 price·64 title·128 summary·256 category)",
+        "H": "base64(varint pid delta + varint mask ...) — 한글 부분문자열(3자 이상, 가중치 0.6)",
+        "R": "base64(varint nBlob + blob pid 델타... + guide_idx 델타...) — 원문 부분문자열 존재(blob=pid, summary=guide_idx). wholeQuery +5 보정 판정용"
       },
       "hash": "FNV-1a 32bit over UTF-16 code units; bucket = hash % bucket_count",
+      "encoding": "postings are base64 of unsigned LEB128 varints",
       "r_max_sub_len": 24,
       "complex_alts": [
         "2short.ai",

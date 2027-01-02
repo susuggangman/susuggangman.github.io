@@ -17,6 +17,7 @@ feeds/catalog.json·sitemap.xml·openapi.json 이 최신 페이지 기준으로 
 
 from __future__ import annotations
 
+import base64
 import html as html_lib
 import json
 import re
@@ -7214,8 +7215,8 @@ def _attach_parts(catalog, entry, items, written_parts):
 # ---------------------------------------------------------------------------
 LITE_DIR_NAME = "lite"
 LITE_LIST_SHARD_SIZE = 50
-LITE_SEARCH_BUCKET_COUNT = 4096
-LITE_SEARCH_GUIDE_CHUNK = 512
+LITE_SEARCH_BUCKET_COUNT = 8192
+LITE_SEARCH_GUIDE_CHUNK = 128
 LITE_R_MAX_SUB_LEN = 24
 LITE_FIELD_BITS = {
     "name": 1, "badge": 2, "slug": 4, "highlights": 8, "verdict": 16,
@@ -7256,6 +7257,57 @@ def _lite_b36(n):
         out.append(digs[n % 36])
         n //= 36
     return "".join(reversed(out))
+
+
+def _lite_varint(n):
+    out = bytearray()
+    while True:
+        b = n & 0x7F
+        n >>= 7
+        if n:
+            out.append(b | 0x80)
+        else:
+            out.append(b)
+            break
+    return out
+
+
+def _lite_b64(data):
+    return base64.b64encode(bytes(data)).decode("ascii")
+
+
+def _lite_encode_mask_posting(d):
+    """T/H 포스팅: pid 델타 varint + mask varint → base64."""
+    buf = bytearray()
+    prev = 0
+    for pid, mask in sorted(d.items()):
+        buf += _lite_varint(pid - prev)
+        prev = pid
+        buf += _lite_varint(mask)
+    return _lite_b64(buf)
+
+
+def _lite_encode_raw_posting(entries):
+    """R 포스팅: [nBlob varint][blob pid 델타...][guide_idx 델타...] → base64."""
+    pos = []
+    neg = []
+    for x in sorted(set(entries)):
+        if x >= 0:
+            pos.append(x)
+        else:
+            neg.append(-x - 1)
+    neg.sort()
+    buf = bytearray()
+    buf += _lite_varint(len(pos))
+    prev = 0
+    for pid in pos:
+        buf += _lite_varint(pid - prev)
+        prev = pid
+    prev = 0
+    for gi in neg:
+        buf += _lite_varint(gi - prev)
+        prev = gi
+    return _lite_b64(buf)
 
 
 def _lite_is_word_char(ch):
@@ -7546,22 +7598,13 @@ def build_lite_feeds(catalog):
         return b
 
     for key, d in token_acc.items():
-        post = ",".join(f"{_lite_b36(pid)}:{mask:x}" for pid, mask in sorted(d.items()))
-        bucket_for(key)["T:" + key] = post
+        bucket_for(key)["T:" + key] = _lite_encode_mask_posting(d)
     token_acc = None
     for key, d in hangul_acc.items():
-        post = ",".join(f"{_lite_b36(pid)}:{mask:x}" for pid, mask in sorted(d.items()))
-        bucket_for(key)["H:" + key] = post
+        bucket_for(key)["H:" + key] = _lite_encode_mask_posting(d)
     hangul_acc = None
     for key, lst in raw_acc.items():
-        entries = sorted(set(lst))
-        parts = []
-        for x in entries:
-            if x >= 0:
-                parts.append(_lite_b36(x))
-            else:
-                parts.append("~" + _lite_b36(-x - 1))
-        bucket_for(key)["R:" + key] = ",".join(parts)
+        bucket_for(key)["R:" + key] = _lite_encode_raw_posting(lst)
     raw_acc = None
 
     search_files = 0
@@ -7633,16 +7676,56 @@ def build_lite_feeds(catalog):
             "field_bits": LITE_FIELD_BITS,
             "weights": LITE_WEIGHTS,
             "postings": {
-                "T": "key → \"pid36:maskhex,...\" — 바운드(단어 경계) 일치 토큰·복합어. 필드 비트마스크(1 name·2 badge·4 slug·8 highlights·16 verdict·32 price·64 title·128 summary·256 category)",
-                "H": "key → \"pid36:maskhex,...\" — 한글 부분문자열(3자 이상, 가중치 0.6)",
-                "R": "key → \"pid36,...,~guide36,...\" — 원문 부분문자열 존재(productBlob=pid, guide summary=~guide). wholeQuery +5 보정 판정용",
+                "T": "base64(varint pid delta + varint mask ...) — 바운드(단어 경계) 일치 토큰·복합어. 필드 비트마스크(1 name·2 badge·4 slug·8 highlights·16 verdict·32 price·64 title·128 summary·256 category)",
+                "H": "base64(varint pid delta + varint mask ...) — 한글 부분문자열(3자 이상, 가중치 0.6)",
+                "R": "base64(varint nBlob + blob pid 델타... + guide_idx 델타...) — 원문 부분문자열 존재(blob=pid, summary=guide_idx). wholeQuery +5 보정 판정용",
             },
             "hash": "FNV-1a 32bit over UTF-16 code units; bucket = hash % bucket_count",
+            "encoding": "postings are base64 of unsigned LEB128 varints",
             "r_max_sub_len": LITE_R_MAX_SUB_LEN,
             "complex_alts": LITE_COMPLEX_ALTS,
         },
     }
+    # 3) Worker 런타임용 초경량 메타(feeds/lite/meta.json) — index.json(115KB) 대신 ~15KB 만 파싱
+    def _rel_lite(file_path):
+        pre = f"{LITE_DIR_NAME}/"
+        return file_path[len(pre):] if file_path.startswith(pre) else file_path
+
+    def _conv_desc(e):
+        return {
+            "s": [[_rel_lite(sh["file"]), sh["count"]] for sh in e.get("shards", [])],
+            "f": [[_rel_lite(sh["file"]), sh["count"]] for sh in e.get("full_shards", [])],
+        }
+
+    runtime_meta = {
+        "schema_version": "1.0",
+        "site_name": catalog["site_name"],
+        "site_url": catalog["site_url"],
+        "updated_at": catalog["updated_at"],
+        "count": catalog["count"],
+        "product_count": sum(it.get("product_count", 0) for it in items),
+        "locale_counts": catalog.get("locale_counts", {}),
+        "categories": [
+            [c.get("id"), c.get("name"), c.get("locale") or "ko", c.get("count") or 0, c.get("description") or ""]
+            for c in (catalog.get("categories") or [])
+        ],
+        "list": {
+            "shard_size": LITE_LIST_SHARD_SIZE,
+            "categories": {name: _conv_desc(e) for name, e in list_categories.items()},
+            "locales": {loc: _conv_desc(e) for loc, e in locale_lists.items()},
+        },
+        "search": {
+            "bucket_count": B,
+            "bucket_dir": f"{LITE_DIR_NAME}/search/",
+            "guide_chunk_size": LITE_SEARCH_GUIDE_CHUNK,
+        },
+        "detail_dir": f"{LITE_DIR_NAME}/detail/",
+        "note": "bigyo-guide-mcp v1.3.0 런타임용 초경량 메타(축약 키). 사람용 안내·전체 목록은 feeds/index.json.",
+    }
+    runtime_meta_bytes = _lite_write_json(base_dir / "meta.json", runtime_meta)
+
     stats = {
+        "runtime_meta_bytes": runtime_meta_bytes,
         "list_shards": list_files, "list_bytes": list_bytes,
         "full_shards": full_files, "full_bytes": full_bytes,
         "search_files": search_files, "search_bytes": search_bytes,
