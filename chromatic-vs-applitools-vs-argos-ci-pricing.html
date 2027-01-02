@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>크로마틱 vs 애플리툴즈 vs 아르고스 CI 2027: 스냅샷 한도, 체크포인트, 한도를 넘으면 어떻게 되나</title>
+  <meta name="description" content="크로마틱·애플리툴즈·아르고스 CI 요금을 2027-01-02에 확인했습니다. 크로마틱은 월 청구 스냅샷 5,000장까지 무료이고 35,000장 월 $179, 85,000장 월 $399, 초과분은 장당 $0.008이며 무료 요금제만 5,000장에서 멈춥니다. 애플리툴즈 스타터는 연 결제 월 $667로 컴포넌트 체크포인트 10만 개 또는 페이지 체크포인트 1,000개입니다. 아르고스 CI는 5,000장까지 무료이고 월 $100에 35,000장이 포함되며 초과분은 장당 $0.003입니다. 같은 10만 회 점검은 월 $519, $667, $295입니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/chromatic-vs-applitools-vs-argos-ci-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/chromatic-vs-applitools-vs-argos-ci-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/chromatic-vs-applitools-vs-argos-ci-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/chromatic-vs-applitools-vs-argos-ci-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/chromatic-vs-applitools-vs-argos-ci-pricing.html">
+  <meta property="og:title" content="크로마틱 vs 애플리툴즈 vs 아르고스 CI 2027: 스냅샷 한도, 체크포인트, 한도를 넘으면 어떻게 되나">
+  <meta property="og:description" content="시각 회귀 테스트 요금은 테스트 × 빌드 × 브라우저의 곱셈입니다. 크로마틱은 스냅샷, 애플리툴즈는 체크포인트, 아르고스는 스크린샷을 세고, 한도가 넘을 때의 규칙도 각각 다릅니다.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/chromatic-vs-applitools-vs-argos-ci-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="크로마틱 vs 애플리툴즈 vs 아르고스 CI 2027 요금 비교">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="크로마틱 vs 애플리툴즈 vs 아르고스 CI 2027: 스냅샷 한도, 체크포인트, 한도를 넘으면 어떻게 되나">
+  <meta name="twitter:description" content="시각 회귀 테스트 요금은 테스트 × 빌드 × 브라우저의 곱셈입니다. 크로마틱은 스냅샷, 애플리툴즈는 체크포인트, 아르고스는 스크린샷을 세고, 한도가 넘을 때의 규칙도 각각 다릅니다.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/chromatic-vs-applitools-vs-argos-ci-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "크로마틱 vs 애플리툴즈 vs 아르고스 CI 2027: 스냅샷 한도, 체크포인트, 한도를 넘으면 어떻게 되나",
+  "url": "https://a2alabs.dev/chromatic-vs-applitools-vs-argos-ci-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "크로마틱·애플리툴즈·아르고스 CI 요금을 2027-01-02에 확인했습니다. 크로마틱은 월 청구 스냅샷 5,000장까지 무료이고 35,000장 월 $179, 85,000장 월 $399, 초과분은 장당 $0.008이며 무료 요금제만 5,000장에서 멈춥니다. 애플리툴즈 스타터는 연 결제 월 $667로 컴포넌트 체크포인트 10만 개 또는 페이지 체크포인트 1,000개입니다. 아르고스 CI는 5,000장까지 무료이고 월 $100에 35,000장이 포함되며 초과분은 장당 $0.003입니다. 같은 10만 회 점검은 월 $519, $667, $295입니다.",
+  "numberOfItems": 12,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "크로마틱 무료 — $0 청구 스냅샷 5,000장 · 터보스냅 시 실효 9,000장",
+      "description": "크롬 시각 테스트, 프로젝트·사용자 무제한, 협업자 무제한, 깃·CI 연동, UI 버전 추적, 최신 CLI의 스토리북 빌드에서 터보스냅 자동.",
+      "url": "https://www.chromatic.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "크로마틱 스타터 — 월 $179 청구 35,000장 · 실효 69,000장 · 초과 $0.008",
+      "description": "무료 포함에 크롬·파이어폭스·사파리·엣지 추가, 터보스냅 예상 초과 단가 $0.004, 터보스냅·스테디스냅 자동, 에이전트 기능과 MCP, 프로젝트·협업자 무제한.",
+      "url": "https://www.chromatic.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "크로마틱 프로 — 월 $399 청구 85,000장 · 실효 168,000장 · 초과 $0.008",
+      "description": "스타터 포함에 사용자 도메인, 청구 85,000장, 프로젝트·협업자·병렬 테스트 무제한, 관리형 브라우저 기반.",
+      "url": "https://www.chromatic.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "크로마틱 엔터프라이즈 — 영업 문의 맞춤 스냅샷 · 통합 로그인·맞춤 깃 · 가동 보장",
+      "description": "맞춤 스냅샷 수량, 접근성 무제한, 통합 로그인과 맞춤 깃 연동, 우선 지원과 가동 보장, 데이터 보관. 신청 시 오픈소스 무료.",
+      "url": "https://www.chromatic.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "애플리툴즈 스타터 — 월 $667 연 결제 · 컴포넌트 10만 또는 페이지 1,000 체크포인트",
+      "description": "사용자 무제한, 컴포넌트 체크포인트 10만 또는 페이지 체크포인트 1,000, 비주얼 AI, 비주얼 AI MCP 서버, 피그마 연동, 스토리북 컴포넌트 테스트, 크로스 브라우저·기기 테스트, CI/CD 연동, 자동 유지 관리·원인 분석, 접근성 테스트, 표준 지원.",
+      "url": "https://applitools.com/platform-pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "애플리툴즈 프로 — 견적 활성 페이지 150개 / 컴포넌트 1,500개부터",
+      "description": "사용자 무제한, 실행 무제한, 점검당 브라우저·기기 무제한, 인공지능 기능 테스트, 자연어 테스트 작성, 코드 없는 API 테스트, 테스트 데이터 생성, 우선 지원과 공유 슬랙, 교육 2회.",
+      "url": "https://applitools.com/platform-pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "애플리툴즈 엔터프라이즈 — 견적 활성 페이지 350개 / 컴포넌트 1,500개부터",
+      "description": "프로 포함에 전용 클라우드, 통합 로그인(SAML), 99.99% 가동 보장 맞춤 약정, 프리미어 지원과 주간 전담 기술 담당, 경영 대시보드 최대 5개, 온보딩 교육 무제한.",
+      "url": "https://applitools.com/platform-pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "애플리툴즈 무료 체험과 약관 기본값 — 체험 $0 사용자당 월 100개 체크포인트 · 기본 동시 실행 1개",
+      "description": "평가용 무료 체험. 약관은 체크포인트를 시각 점검 실행 하나로 정의.",
+      "url": "https://applitools.com/legal/terms-of-service/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "아르고스 CI 하비 — $0 영구 월 스크린샷 5,000장까지 · 한 사람",
+      "description": "어떤 파일이든 시각·스냅샷 테스트, 스토리북·정적 배포, 에이전트용 CLI·REST API, 공개 링크 30일 보관, 불안정 감지·디버깅, 깃허브·깃랩 연동, 커뮤니티 지원. 상업적 사용·비공개 저장소 허용.",
+      "url": "https://argos-ci.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "아르고스 CI 프로 — 최소 월 $100 스크린샷 35,000장 포함 · 초과 $0.003(스토리북 $0.0015)",
+      "description": "하비 포함에 팀 협업·검토, 팀 감사 기록, 팀 링크 1년 보관, 비공개 배포 보호, 사용자 도메인, 슬랙·팀즈·디스코드·이메일 자동화, 프로 지원.",
+      "url": "https://argos-ci.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "아르고스 CI 프로 — 로그인 추가 — 월 $50 / $200 깃허브 로그인 $50 · SAML 로그인·자동 계정 연동 $200",
+      "description": "선택형 깃허브 로그인 월 $50, 선택형 SAML 로그인과 자동 계정 연동 월 $200.",
+      "url": "https://argos-ci.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "아르고스 CI 엔터프라이즈 — 영업 문의 맞춤 스크린샷 · SAML 로그인·자동 계정 연동 포함 · 99.99% 가동 보장",
+      "description": "프로 포함에 맞춤 스크린샷 수량, SAML 로그인·자동 계정 연동 포함, 세밀한 접근 제어, 전담 지원, 99.99% 가동 보장, 오픈소스 후원.",
+      "url": "https://argos-ci.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/chromatic-vs-applitools-vs-argos-ci-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "크로마틱에 무료 요금제가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예. 크로마틱 무료는 $0이고 월 청구 스냅샷 5,000장(터보스냅 시 실효 9,000장), 크롬만, 프로젝트·사용자 무제한입니다. 청구 스냅샷 5,000장을 다 쓰면 주기가 새로 시작될 때까지 검토와 테스트가 멈춥니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "크로마틱의 청구 스냅샷은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "새로 캡처한 스냅샷은 1장, 터보스냅이 복사한 스냅샷은 0.2장, 건너뛴 스냅샷은 0장입니다. 시각 스냅샷은 테스트 × 빌드 × 브라우저 × 모드, 접근성 스냅샷은 테스트 × 빌드 × 모드이고 상호작용 테스트는 청구 스냅샷이 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "크로마틱 유료 요금제가 한도를 넘으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "테스트는 계속되고 추가 청구 스냅샷을 결제 기간 말에 장당 $0.008로 청구합니다. 무료 요금제는 대신 멈춥니다. 100%에서 사용 알림 메일이 가고 더 낮은 기준의 알림을 추가할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "애플리툴즈 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "애플리툴즈 스타터는 연 결제 월 $667에 사용자 무제한과 컴포넌트 체크포인트 10만 개 또는 페이지 체크포인트 1,000개입니다. 프로·엔터프라이즈는 견적이며 프로는 활성 페이지 150개 또는 컴포넌트 1,500개, 엔터프라이즈는 활성 페이지 350개 또는 컴포넌트 1,500개부터입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "애플리툴즈 체크포인트는 무엇을 세나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "시각 점검 실행 하나가 체크포인트 하나입니다. 페이지 검증은 셀레니움·사이프러스·플레이라이트·에스프레소·엑스쿠아이 SDK, 컴포넌트 검증은 스토리북형 SDK에서 나옵니다. 같은 점검을 다시 돌리면 또 세고 브라우저 설정이 늘면 배로 늘 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "애플리툴즈 기본 사용 한도는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "약관상 주문서가 없으면 유료 사용자당 월 시각 체크포인트 1,000개, 동시 실행 1개입니다. 무료 체험은 사용자당 월 100개입니다. 한도를 넘으면 기능을 줄일 수 있고 세 번 넘게 위반하면 계약을 해지할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아르고스 CI 요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "하비는 한 사람이 월 스크린샷 5,000장까지 $0입니다. 프로는 사용량 기반 월 요금 최소 $100에 35,000장이 포함되고 초과분은 장당 $0.003(스토리북 $0.0015)입니다. 깃허브 로그인은 월 $50, SAML 로그인·자동 계정 연동은 월 $200입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아르고스 CI가 스크린샷 한도에 닿으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "하비 등 일반 요금제는 결제 기간이 새로 시작될 때까지 업로드가 거부되고 90%와 거부 시점에 메일이 갑니다. 프로 같은 사용량 기반 요금제는 추가 스크린샷마다 장당 $0.003(스토리북 $0.0015)을 청구합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아르고스 CI는 스크린샷을 어떻게 세나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "캡처한 스냅샷 파일은 이미지든 마크다운·제이슨·에이치티엠엘 스냅샷이든 1장입니다. 스크린샷과 함께 찍은 ARIA 스냅샷은 무료이고 따로 찍은 ARIA는 1장입니다. 따로 올린 이미지는 1장, 영상은 25장입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월 시각 점검 10만 회에는 어디가 가장 싼가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아르고스 CI 프로 월 $295(모두 스토리북 스크린샷이면 $197.50)입니다. 크로마틱 프로는 터보스냅 없이 월 $519, 애플리툴즈 스타터는 연 결제 월 $667에 컴포넌트 체크포인트 10만 개 또는 페이지 체크포인트 1,000개입니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "크로마틱 vs 애플리툴즈 vs 아르고스 CI 요금 비교",
+      "item": "https://a2alabs.dev/chromatic-vs-applitools-vs-argos-ci-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "크로마틱 vs 애플리툴즈 vs 아르고스 CI 2027: 스냅샷 한도, 체크포인트, 한도를 넘으면 어떻게 되나",
+  "description": "크로마틱·애플리툴즈·아르고스 CI 요금을 2027-01-02에 확인했습니다. 크로마틱은 월 청구 스냅샷 5,000장까지 무료이고 35,000장 월 $179, 85,000장 월 $399, 초과분은 장당 $0.008이며 무료 요금제만 5,000장에서 멈춥니다. 애플리툴즈 스타터는 연 결제 월 $667로 컴포넌트 체크포인트 10만 개 또는 페이지 체크포인트 1,000개입니다. 아르고스 CI는 5,000장까지 무료이고 월 $100에 35,000장이 포함되며 초과분은 장당 $0.003입니다. 같은 10만 회 점검은 월 $519, $667, $295입니다.",
+  "url": "https://a2alabs.dev/chromatic-vs-applitools-vs-argos-ci-pricing.html",
+  "image": "https://a2alabs.dev/en/og/chromatic-vs-applitools-vs-argos-ci-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">크로마틱 vs 애플리툴즈 vs 아르고스 CI 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2027-01-02 03:30 KST 확인 · USD</li>
+      <li>시각 회귀·스크린샷 테스트 · 스냅샷 한도, 초과 요금, 무료 한도</li>
+      <li>크로마틱 · 애플리툴즈 · 아르고스 CI</li>
+    </ul>
+    <h1>
+      크로마틱 vs 애플리툴즈 vs 아르고스 CI 2027: 스냅샷 한도, 체크포인트, 한도를 넘으면 어떻게 되나
+      <span class="h1-sub">한 곳은 테스트·빌드·브라우저·모드를 곱해 청구 스냅샷을 만들고, 한 곳은 시각 점검 실행 하나하나를 페이지 또는 컴포넌트 체크포인트로 세며, 한 곳은 업로드한 캡처 하나하나를 스크린샷으로 셉니다. 같은 10만 회 점검이 월 $519, $667, $295로 갈립니다.</span>
+    </h1>
+    <div class="lede">
+      <p>크로마틱, 애플리툴즈, 아르고스 CI는 모두 웹 화면의 시각적 변화를 잡아내는 도구이지만 세는 단위가 다릅니다. 크로마틱은 테스트·빌드·브라우저·모드의 곱으로 계산한 “청구 스냅샷”을 세고 요금제마다 매달 한도를 줍니다. 애플리툴즈는 페이지 체크포인트 또는 컴포넌트 체크포인트를 정해진 묶음으로 팔고, 큰 요금제는 견적으로 안내합니다. 아르고스 CI는 오픈소스 중심 도구로 매달 한도를 넘는 업로드 스크린샷마다 요금을 받고, 무료 요금제는 5,000장에서 업로드를 멈춥니다.</p>
+      <p>이 글은 2027-01-02에 세 곳의 공식 요금 페이지, 결제 안내, 약관을 읽고, 같은 월 10만 회 점검 조건을 세 곳에 각각 넣어 계산했습니다. 한도에 닿으면 어떻게 되는지, 어떤 변경이 무료로 계산되는지, 어떤 기능이 상위 요금제나 추가 요금인지도 함께 정리했습니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-02T03:30+09:00">2027-01-02 03:30 KST</time> (18:30 UTC)</li>
+      <li><strong>기준</strong>공식 요금 페이지, 결제 안내, 약관과 자주 묻는 질문</li>
+      <li><strong>통화</strong>USD, 세금 전</li>
+      <li><strong>플랜</strong>크로마틱 무료·스타터·프로·엔터프라이즈 청구 스냅샷 단위 · 애플리툴즈 스타터 연 결제 + 프로·엔터프라이즈 견적 · 아르고스 CI 하비 무료 + 사용량 기반 프로</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-02 03:30 KST · USD · 시각 테스트 요금 · official pages · Prices may change</p>
+        <p>모든 숫자는 2027-01-02 03:30 KST에 읽은 각 사 공식 요금 페이지와 문서, 약관에서 나왔습니다. 크로마틱은 결제 안내에서 스냅샷 계산식과 초과 규칙을 공개하고, 애플리툴즈는 문서와 약관에서 체크포인트를 정의하며, 아르고스 CI는 요금 페이지와 자주 묻는 질문에서 장당 요율과 규칙을 적습니다. 여러 업체의 한도를 조합한 예시는 저희 계산이며 그렇다고 표시했습니다. 모든 가격은 세금 전 미국 달러입니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한 달에 시각 점검 10만 회를 돌리면 크로마틱·애플리툴즈·아르고스 CI는 각각 얼마인가?</h2>
+      <p class="section-lead">제외 조건 없이 월 10만 회 점검 기준이면, 크로마틱은 프로 요금제에 청구 스냅샷 15,000장을 더해 터보스냅 없이 월 $519, 아르고스 CI는 프로 요금제에 스크린샷 65,000장을 더해 월 $295, 애플리툴즈 스타터는 연 결제 월 $667로 컴포넌트 체크포인트 10만 개 또는 페이지 체크포인트 1,000개입니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · 크로마틱 vs 애플리툴즈 vs 아르고스 CI · 확인 2027-01-02 03:30 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">한눈에 보기: 크로마틱·애플리툴즈·아르고스 CI 요금 (USD, 세금 전)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">스토리북 컴포넌트 테스트로 한 달에 스냅샷 10만 장쯤 올리는 팀</th>
+                <td><strong>아르고스 CI 프로</strong></td>
+                <td><span class="price-main">월 $295</span><br><span class="price-sub">크로마틱 $519 · 애플리툴즈 스타터 $667(컴포넌트 체크포인트) · 아르고스 $295</span></td>
+                <td>아르고스 CI 프로는 월 $100에 스크린샷 35,000장이 포함되고 초과분은 장당 $0.003이라 65,000장에 $195, 합계 월 $295입니다(스토리북 스크린샷 $0.0015면 $197.50). 크로마틱 프로는 월 $399에 청구 스냅샷 85,000장이 포함되고 초과분 장당 $0.008이라 15,000장에 $120, 합계 월 $519입니다. 애플리툴즈 스타터는 연 결제 월 $667에 컴포넌트 체크포인트 10만 개 또는 페이지 체크포인트 1,000개입니다.</td>
+                <td class="qa-trap">크로마틱 프로의 “실효 168,000장”은 한도가 아니라 터보스냅 재사용을 가정한 값입니다. 복사 스냅샷은 0.2장, 건너뛴 빌드는 0장으로 계산하므로 원래 한도는 85,000장입니다. 아르고스는 이미지가 아닌 스냅샷 파일도 1장으로 세고, 따로 올린 영상은 25장으로 셉니다. 무료 5,000장은 한도에서 멈춥니다. 애플리툴즈 페이지 체크포인트는 컴포넌트보다 100배 적습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">컴포넌트보다 페이지를 시험하는 작은 팀, 아직 예산 없음</th>
+                <td><strong>크로마틱 무료 또는 아르고스 CI 하비</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">크로마틱 청구 5,000장 · 아르고스 5,000장 · 애플리툴즈는 체험만(체크포인트 100개)</span></td>
+                <td>크로마틱 무료는 월 청구 스냅샷 5,000장(터보스냅 시 실효 9,000장), 크롬만, 프로젝트·사용자 무제한입니다. 아르고스 CI 하비는 한 사람이 월 5,000장까지, 상업적 사용과 비공개 저장소 허용, 공개 링크 30일 보관, 깃허브·깃랩 연동입니다. 애플리툴즈는 무료 체험이 있고 약관상 체험 사용자는 월 100개 체크포인트로 제한됩니다.</td>
+                <td class="qa-trap">크로마틱 무료는 청구 스냅샷 5,000장을 다 쓰면 주기가 새로 시작될 때까지 검토와 테스트가 멈춥니다. 아르고스 하비는 5,000장에서 업로드가 거부되고(90%에서 메일) 팀원이 함께 검토할 수 없습니다. 애플리툴즈 체험은 사용자당 월 100개 체크포인트, 기본 동시 실행 1개이고 무료 요금제가 아닌 체험입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">테스트 500개를 한 달에 빌드 200번, 브라우저 2개로 돌리는 팀</th>
+                <td><strong>크로마틱 + 터보스냅</strong></td>
+                <td><span class="price-main">월 $187~$1,319</span><br><span class="price-sub">크로마틱 단독 계산 · 아르고스라면 스크린샷 20만 장에 장당 $0.003</span></td>
+                <td>터보스냅이 없으면 500 × 200 × 2 = 청구 스냅샷 20만 장이라 크로마틱 프로 월 $399(85,000장)에 115,000장 × $0.008 = $920, 합계 월 $1,319입니다. 터보스냅을 켜고 빌드마다 스토리의 20%만 코드가 바뀐다고 가정하면 100개는 새로 캡처, 400개는 0.2장씩 복사해 빌드당 100 + 80 = 180장, 200번이면 36,000장이라 스타터 월 $179에 1,000장 × $0.008 = $187입니다.</td>
+                <td class="qa-trap">터보스냅은 시각 변화가 아니라 코드 변화로 판단합니다. 의존 파일이 바뀐 스토리는 똑같아 보여도 정상 단가로 캡처됩니다. 상호작용 테스트는 청구 스냅샷이 없지만 시각·접근성 테스트는 붙고, 접근성 스냅샷은 테스트 × 빌드 × 모드입니다. 건너뛴 빌드는 청구되지 않습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">페이지 단위 시각 점검, 여러 브라우저 검증, 인공지능 비교가 필요한 회사</th>
+                <td><strong>애플리툴즈</strong></td>
+                <td><span class="price-main">월 $667</span><br><span class="price-sub">연 결제 · 컴포넌트 10만 또는 페이지 1,000 체크포인트 · 프로는 활성 페이지 150개부터 견적</span></td>
+                <td>애플리툴즈 스타터: 사용자 무제한, 컴포넌트 체크포인트 10만 개 또는 페이지 체크포인트 1,000개, 비주얼 AI, 피그마 연동, 스토리북 컴포넌트 테스트, 크로스 브라우저·기기 테스트, CI/CD 연동, 자동 유지 관리와 원인 분석, 접근성 테스트, 표준 지원. 프로(견적)는 활성 페이지 150개 또는 컴포넌트 1,500개부터이고 실행 무제한, 점검당 브라우저·기기 무제한을 줍니다. 엔터프라이즈는 활성 페이지 350개부터입니다.</td>
+                <td class="qa-trap">스타터 한도 가운데 페이지 체크포인트는 1,000개뿐이고, 체크포인트는 시각 점검 실행 하나이므로 다시 돌리거나 브라우저 설정을 늘리면 그만큼 더해집니다. 약관상 주문서가 없으면 유료 사용자당 월 1,000개 체크포인트, 동시 실행 1개가 기본이고, 한도 초과가 반복되면 계약을 해지할 수 있다고 적습니다. 동시 실행 추가는 별도 유료입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">스크린샷 사용량을 예측하기 쉽게, 팀 검토까지 원하는 고사용량 팀</th>
+                <td><strong>아르고스 CI 프로 + 팀 기능</strong></td>
+                <td><span class="price-main">월 $100 + 초과 장당 $0.003</span><br><span class="price-sub">35,000장 포함 · 깃허브 로그인 $50 · SAML 로그인·자동 계정 연동 $200 · 엔터프라이즈 견적</span></td>
+                <td>아르고스 CI 프로: 월 스크린샷 35,000장 포함, 초과분 장당 $0.003(스토리북 $0.0015), 팀 협업·검토, 팀 감사 기록, 팀 링크 1년 보관, 비공개 배포 보호, 사용자 도메인, 슬랙·팀즈·디스코드·이메일 자동화, 프로 지원. 엔터프라이즈는 맞춤 스크린샷 수량, SAML 로그인·자동 계정 연동 포함, 세밀한 접근 제어, 전담 지원, 99.99% 가동 보장을 더합니다.</td>
+                <td class="qa-trap">아르고스 프로는 계산기에서 스크린샷이 0장이어도 월 $100이라 최소 요금에 사용량이 붙습니다. 깃허브 로그인($50)을 넘는 팀 로그인 보호는 월 $200짜리 SAML 로그인·자동 계정 연동 추가가 필요합니다. 이미지가 아닌 스냅샷 파일도 1장, 따로 올린 영상은 25장으로 셉니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">월 합계는 표시한 조건에 공개 요율을 곱한 저희 계산값이며 견적이 아닙니다. 크로마틱 10만 회는 터보스냅 재사용이 없는 청구 스냅샷으로 계산했고 프로 한도는 85,000장입니다. 아르고스 10만 장은 일반 스크린샷 장당 $0.003 기준이며 스토리북 스크린샷이면 초과분이 절반이 됩니다. 애플리툴즈 스타터는 컴포넌트 10만 또는 페이지 1,000 체크포인트의 고정 묶음이라 회당 단가로 직접 비교할 수 없습니다. 3년 총액은 월 금액의 36배이고 세금은 뺐습니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">크로마틱은 청구 스냅샷 단위로 받습니다. 무료 $0에 5,000장, 스타터 월 $179에 35,000장, 프로 월 $399에 85,000장, 초과분 장당 $0.008(터보스냅 추정 $0.004)이고, 유료 요금제는 계속 테스트하며 월말에 초과분을 청구하지만 무료 요금제는 멈춥니다. 애플리툴즈 스타터는 연 결제 월 $667에 사용자 무제한과 컴포넌트 체크포인트 10만 개 또는 페이지 체크포인트 1,000개이고, 프로·엔터프라이즈는 활성 페이지 150개·350개부터 견적입니다. 아르고스 CI는 스크린샷 5,000장까지 무료(한도에서 업로드 중지)이고, 프로는 월 $100에 35,000장 포함, 초과분 장당 $0.003(스토리북 $0.0015)입니다.</p>
+        <ul class="tldr-points">
+          <li>크로마틱: 무료 $0(청구 5,000장, 터보스냅 시 실효 9,000장, 크롬만), 스타터 월 $179(청구 35,000장, 실효 69,000장, 초과 장당 $0.008 또는 터보스냅 추정 $0.004, 크롬·파이어폭스·사파리·엣지), 프로 월 $399(청구 85,000장, 실효 168,000장, 사용자 도메인), 엔터프라이즈 견적.</li>
+          <li>크로마틱 계산: 시각 스냅샷 = 테스트 × 빌드 × 브라우저 × 모드, 접근성 스냅샷 = 테스트 × 빌드 × 모드, 상호작용 테스트는 0장. 캡처 1장, 터보스냅 복사 0.2장, 건너뜀 0장. 계정 안 모든 프로젝트를 합산하고, 무시한 요소도 캡처되어 청구됩니다.</li>
+          <li>애플리툴즈: 스타터 연 결제 월 $667, 사용자 무제한, 컴포넌트 체크포인트 10만 개 또는 페이지 체크포인트 1,000개. 프로 견적은 활성 페이지 150개 또는 컴포넌트 1,500개부터, 실행 무제한, 점검당 브라우저·기기 무제한, 전용 클라우드·통합 로그인은 추가. 엔터프라이즈는 활성 페이지 350개부터, 전용 클라우드·통합 로그인·99.99% 가동 보장 포함.</li>
+          <li>애플리툴즈 정의: 체크포인트는 시각 점검 실행 하나. 페이지 검증은 셀레니움·사이프러스·플레이라이트·에스프레소·엑스쿠아이 SDK, 컴포넌트 검증은 스토리북형 SDK에서 발생. 한도에는 월 체크포인트, 점검한 페이지·컴포넌트 수, 동시 실행이 포함. 약관 기본값은 유료 사용자당 월 1,000개 체크포인트와 동시 실행 1개.</li>
+          <li>아르고스 CI: 하비 $0, 월 스크린샷 5,000장까지(한 사람, 상업적 사용·비공개 저장소 허용, 링크 30일, 한도에서 업로드 중지). 프로는 사용량 기반 월 요금 최소 $100에 35,000장 포함, 초과분 장당 $0.003(스토리북 $0.0015). 깃허브 로그인 월 $50, SAML 로그인·자동 계정 연동 월 $200, 엔터프라이즈는 견적에 99.99% 가동 보장.</li>
+          <li>아르고스 계산: 업로드한 캡처 파일 하나가 1장. 스크린샷과 함께 찍은 ARIA 스냅샷은 무료, ARIA만 찍으면 1장. 따로 올린 이미지는 1장, 영상은 25장. 업로드가 끝나면 테스트 실패나 비교 오류가 있어도 빌드가 계산됩니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">무료 5,000장 · 유료는 초과분 청구 · 터보스냅으로 절감</span>
+          <h3>크로마틱</h3>
+          <p class="pick-price">무료 $0 · 스타터 $179 · 프로 $399 · 초과 스냅샷 장당 $0.008</p>
+          <p>크로마틱은 스토리북 팀이 만든 도구로 테스트·빌드·브라우저·모드를 곱해 스냅샷을 셉니다. 무료 요금제는 청구 스냅샷 5,000장에서 검토와 테스트가 멈추고, 유료 요금제는 계속 돌리며 초과분을 월말에 장당 $0.008로 청구합니다. 터보스냅은 바뀌지 않은 스토리를 0.2장으로 복사하고 변화 없는 빌드를 0장으로 건너뛰며, “실효 스냅샷” 숫자는 여기서 나옵니다.</p>
+          <a class="pick-link" href="#card-chromatic">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">연 결제 · 컴포넌트 10만 또는 페이지 1,000 체크포인트 · 비주얼 AI</span>
+          <h3>애플리툴즈</h3>
+          <p class="pick-price">스타터 연 결제 월 $667 · 프로·엔터프라이즈 견적</p>
+          <p>애플리툴즈는 기업용 비주얼 AI 선택지입니다. 스타터 묶음은 사용자 무제한에 컴포넌트 체크포인트 10만 개 또는 페이지 체크포인트 1,000개를 줍니다. 페이지 사용량이 많으면 활성 페이지·컴포넌트 수로 값을 매기는 견적형 프로·엔터프라이즈로 옮겨야 합니다. 전용 클라우드, 통합 로그인, 추가 동시 실행, 실제 기기는 추가 요금이거나 엔터프라이즈 기능입니다.</p>
+          <a class="pick-link" href="#card-applitools">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">하비 5,000장 무료 · 프로 최소 $100 + 장당 $0.003 · 로그인은 추가</span>
+          <h3>아르고스 CI</h3>
+          <p class="pick-price">하비 $0 · 프로 월 $100부터 35,000장 포함 · 초과 장당 $0.003(스토리북 $0.0015)</p>
+          <p>아르고스 CI는 플레이라이트·스토리북·비테스트·사이프러스용 오픈소스 시각·스냅샷 테스트 플랫폼입니다. 하비는 한 사람이 월 5,000장까지 쓰는 단단한 한도이고, 프로는 월 $100부터 사용량 기반에 35,000장이 포함되며 초과 단가가 쌉니다. 팀 로그인 보호와 SAML 로그인·자동 계정 연동은 그 위에 월 요금이 붙습니다.</p>
+          <a class="pick-link" href="#card-argos">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 청구서는 어디서 뛰는가: 스냅샷 곱셈, 무료 요금제 중지, 체크포인트 종류, 스크린샷 한도?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">가격표가 감추는 것들</p>
+            <p>크로마틱의 함정은 곱셈과 “실효 스냅샷”이 한도가 아니라 추정치라는 점입니다. 청구 85,000장·실효 168,000장이라고 적힌 요금제도 캡처한 스냅샷은 장당 1장으로 청구됩니다. 터보스냅으로 복사한 스냅샷만 0.2장, 건너뛴 빌드는 0장입니다. 계산식은 시각 스냅샷이 테스트 × 빌드 × 브라우저 × 모드, 접근성 스냅샷이 테스트 × 빌드 × 모드이고 계정 안 모든 프로젝트를 합산합니다. 터보스냅은 시각 변화가 아니라 코드 변화로 판단하므로 의존 파일이 바뀐 스토리는 똑같아 보여도 정상 단가로 캡처됩니다. 가져온 CSS 파일에 주석만 넣어도 캡처가 시작됩니다. 상호작용 테스트는 청구 스냅샷이 없지만 시각·접근성 테스트는 붙고, 무시한 요소(`.chromatic-ignore`, `ignoreSelectors`)도 캡처되어 청구되며, 불안정·무시·격리된 스토리도 장당 1장입니다. `--skip`과 건너뛴 빌드는 0장입니다. 무료 요금제는 청구 5,000장에 닿으면 주기가 새로 시작될 때까지 검토와 테스트가 멈추고, 유료 요금제는 계속 테스트하며 초과분을 결제 기간 말에 청구합니다. 통합 로그인과 자동 계정 연동은 엔터프라이즈 전용이고 공개 요금 페이지에는 엔터프라이즈 가격과 좌석 단가가 없습니다.</p>
+            <p>애플리툴즈의 함정은 체크포인트가 테스트 케이스가 아니고, 페이지 체크포인트가 컴포넌트보다 100배 귀하다는 점입니다. 스타터는 연 결제 월 $667에 컴포넌트 체크포인트 10만 개 또는 페이지 체크포인트 1,000개를 줍니다. 페이지 체크포인트는 셀레니움·사이프러스·플레이라이트·에스프레소·엑스쿠아이 같은 페이지용 도구가 시각 점검을 실행할 때마다 하나씩 붙고, 같은 점검을 다시 돌리면 또 붙습니다. 애플리툴즈 문서는 “페이지 수”와 “컴포넌트 수”를 다시 돌린 횟수와 무관한 점검 호출 수로 따로 제한하고, 페이지 동시 실행도 별도 한도로 둡니다. 한도는 계정 전체에 적용되지만 팀별로 나눠 줄 수 있습니다. 약관은 주문서가 없으면 유료 사용자당 월 시각 체크포인트 1,000개, 동시 실행 1개가 기본이라고 적고, 한도를 넘으면 기능을 줄이거나 세 번 넘게 위반하면 계약을 바로 해지할 수 있다고 합니다. 무료 체험은 사용자당 월 100개 체크포인트입니다. 프로 요금제는 실행 한도를 없애고 점검당 브라우저·기기 무제한을 주지만 전용 클라우드, 통합 로그인, 추가 동시 실행은 별도 가격이고, 엔터프라이즈는 전용 클라우드와 통합 로그인, 99.99% 가동 보장을 포함합니다.</p>
+            <p>아르고스 CI의 함정은 하비의 단단한 한도와 $100을 더 크게 만드는 추가 요금입니다. 하비는 한 사람이 월 5,000장까지이고, 한도에 닿으면 결제 기간이 새로 시작될 때까지 업로드가 멈추며 90%에서 한 번, 업로드가 거부될 때 한 번 메일이 갑니다. 프로 등 사용량 기반 요금제는 추가 스크린샷마다 장당 $0.003(스토리북 스크린샷 $0.0015)을 받고, 계산기는 스크린샷이 0장이어도 월 $100을 청구하므로 프로는 최소 $100에 사용량이 붙습니다. 계산 범위도 넓습니다. 마크다운·제이슨·에이치티엠엘 스냅샷 파일까지 캡처 하나가 1장이고, ARIA 스냅샷은 따로 찍으면 1장(스크린샷과 함께 찍을 때만 무료), 따로 올린 이미지는 1장, 영상은 25장입니다. 업로드가 끝나면 테스트가 실패했거나 비교가 오류여도 빌드가 계산됩니다. 깃허브 로그인(월 $50)을 넘는 팀 로그인은 월 $200짜리 SAML 로그인·자동 계정 연동 추가가 필요하고, 99.99% 가동 보장은 엔터프라이즈에만 있습니다.</p>
+          <p class="quote">“청구 스냅샷은 테스트·빌드·브라우저·모드의 수로 계산합니다 … 시각 스냅샷 = 테스트 × 빌드 × 브라우저 × 모드 … 복사본은 0.2장, 건너뛴 스냅샷은 0장.” — 크로마틱 결제 안내. “연 결제 월 $667. 사용자 무제한. 컴포넌트 체크포인트 100,000개 또는 페이지 체크포인트 1,000개.” — 애플리툴즈 요금 페이지. “프로 요금제 … 월 $100부터. 사용량 기반 매월 청구. 스크린샷 35,000장 포함. 초과 스크린샷 $0.003, 스토리북 $0.0015.” — 아르고스 CI 요금 페이지.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> 같은 시각 점검을 크로마틱·애플리툴즈·아르고스 CI는 어떻게 값 매기는가?</h2>
+      <p class="section-lead">적힌 요율과 세는 단위, 한도를 늘어놓았습니다. 월 합계는 표시한 조건에 대한 저희 계산입니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>크로마틱 vs 애플리툴즈 vs 아르고스 CI — 단위, 요율, 한도 (USD, 세금 전)</caption>
+          <thead>
+            <tr>
+              <th scope="col">제품 · 요금제<br><span class="th-sub">과금 방식</span></th>
+              <th scope="col">가격<br><span class="th-sub">USD, 세금 전</span></th>
+              <th scope="col">포함 범위<br><span class="th-sub">쓸 수 있는 기능</span></th>
+              <th scope="col">무료 한도 · 제한<br><span class="th-sub">과금이 시작되는 곳</span></th>
+              <th scope="col">청구 방식<br><span class="th-sub">무엇을 세나</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 감추는 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">크로마틱</span>
+                <span class="prod-name">무료</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">청구 스냅샷 5,000장 · 터보스냅 시 실효 9,000장</span><span class="cta-cell"><a class="cta-sm" href="https://www.chromatic.com/pricing" data-tool="chromatic" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 크로마틱">요금 확인</a></span></td>
+              <td>크롬 시각 테스트, 프로젝트·사용자 무제한, 협업자 무제한, 깃·CI 연동, UI 버전 추적, 최신 CLI의 스토리북 빌드에서 터보스냅 자동.</td>
+              <td>청구 스냅샷 5,000장을 다 쓰면 주기 재설정까지 검토·테스트 중지. 크롬만, 사파리·파이어폭스·엣지 없음.</td>
+              <td>청구 스냅샷 단위 월 요금. 캡처 1장, 복사 0.2장, 건너뜀 0장. 계정 전체 프로젝트 합산.</td>
+              <td class="trap-cell">5,000장에서 단단히 멈춤. 크롬만. 무시한 요소와 불안정 스토리도 청구.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">크로마틱</span>
+                <span class="prod-name">스타터</span>
+              </th>
+              <td><span class="price-main">월 $179</span><span class="price-sub">청구 35,000장 · 실효 69,000장 · 초과 $0.008</span><span class="cta-cell"><a class="cta-sm" href="https://www.chromatic.com/pricing" data-tool="chromatic" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 크로마틱">요금 확인</a></span></td>
+              <td>무료 포함에 크롬·파이어폭스·사파리·엣지 추가, 터보스냅 예상 초과 단가 $0.004, 터보스냅·스테디스냅 자동, 에이전트 기능과 MCP, 프로젝트·협업자 무제한.</td>
+              <td>청구 35,000장 포함. 한도가 넘어도 테스트는 계속되고 초과분을 월말에 청구.</td>
+              <td>청구 스냅샷 단위 월 요금. 초과분 장당 $0.008, 결제 기간 말 청구.</td>
+              <td class="trap-cell">실효 69,000장은 터보스냅 재사용 가정. 없으면 35,000장 초과마다 $0.008.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">크로마틱</span>
+                <span class="prod-name">프로</span>
+              </th>
+              <td><span class="price-main">월 $399</span><span class="price-sub">청구 85,000장 · 실효 168,000장 · 초과 $0.008</span><span class="cta-cell"><a class="cta-sm" href="https://www.chromatic.com/pricing" data-tool="chromatic" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 크로마틱">요금 확인</a></span></td>
+              <td>스타터 포함에 사용자 도메인, 청구 85,000장, 프로젝트·협업자·병렬 테스트 무제한, 관리형 브라우저 기반.</td>
+              <td>청구 85,000장 포함. 초과 $0.008. 통합 로그인·자동 계정 연동 미포함.</td>
+              <td>청구 스냅샷 단위 월 요금. 초과분 월말 청구.</td>
+              <td class="trap-cell">통합 로그인·자동 계정 연동은 엔터프라이즈부터. 월 10만 장이면 $519.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">크로마틱</span>
+                <span class="prod-name">엔터프라이즈</span>
+              </th>
+              <td><span class="price-main">영업 문의</span><span class="price-sub">맞춤 스냅샷 · 통합 로그인·맞춤 깃 · 가동 보장</span><span class="cta-cell"><a class="cta-sm" href="https://www.chromatic.com/pricing" data-tool="chromatic" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 크로마틱">요금 확인</a></span></td>
+              <td>맞춤 스냅샷 수량, 접근성 무제한, 통합 로그인과 맞춤 깃 연동, 우선 지원과 가동 보장, 데이터 보관. 신청 시 오픈소스 무료.</td>
+              <td>견적 전용.</td>
+              <td>연 계약, 견적 전용.</td>
+              <td class="trap-cell">가격과 스냅샷 기준이 공개되지 않음. 큰 사용자는 영업 문의.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">애플리툴즈</span>
+                <span class="prod-name">스타터</span>
+              </th>
+              <td><span class="price-main">월 $667</span><span class="price-sub">연 결제 · 컴포넌트 10만 또는 페이지 1,000 체크포인트</span><span class="cta-cell"><a class="cta-sm" href="https://applitools.com/platform-pricing/" data-tool="applitools" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 애플리툴즈">요금 확인</a></span></td>
+              <td>사용자 무제한, 컴포넌트 체크포인트 10만 또는 페이지 체크포인트 1,000, 비주얼 AI, 비주얼 AI MCP 서버, 피그마 연동, 스토리북 컴포넌트 테스트, 크로스 브라우저·기기 테스트, CI/CD 연동, 자동 유지 관리·원인 분석, 접근성 테스트, 표준 지원.</td>
+              <td>고정 묶음 하나. 체크포인트는 시각 점검 실행 하나. 약관 기본은 유료 사용자당 월 1,000개, 동시 실행 1개.</td>
+              <td>연 결제. 페이지 또는 컴포넌트 체크포인트 묶음.</td>
+              <td class="trap-cell">페이지 체크포인트는 1,000개뿐(컴포넌트 10만). 다시 돌리거나 브라우저 설정을 늘리면 더해짐.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">애플리툴즈</span>
+                <span class="prod-name">프로</span>
+              </th>
+              <td><span class="price-main">견적</span><span class="price-sub">활성 페이지 150개 / 컴포넌트 1,500개부터</span><span class="cta-cell"><a class="cta-sm" href="https://applitools.com/platform-pricing/" data-tool="applitools" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 애플리툴즈">요금 확인</a></span></td>
+              <td>사용자 무제한, 실행 무제한, 점검당 브라우저·기기 무제한, 인공지능 기능 테스트, 자연어 테스트 작성, 코드 없는 API 테스트, 테스트 데이터 생성, 우선 지원과 공유 슬랙, 교육 2회.</td>
+              <td>활성 페이지·컴포넌트 수로 가격 결정. 전용 클라우드, 통합 로그인, 추가 동시 실행은 유료 추가.</td>
+              <td>맞춤 견적.</td>
+              <td class="trap-cell">가격을 움직이는 것은 활성 페이지·컴포넌트 수. 통합 로그인과 전용 클라우드 미포함.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">애플리툴즈</span>
+                <span class="prod-name">엔터프라이즈</span>
+              </th>
+              <td><span class="price-main">견적</span><span class="price-sub">활성 페이지 350개 / 컴포넌트 1,500개부터</span><span class="cta-cell"><a class="cta-sm" href="https://applitools.com/platform-pricing/" data-tool="applitools" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 애플리툴즈">요금 확인</a></span></td>
+              <td>프로 포함에 전용 클라우드, 통합 로그인(SAML), 99.99% 가동 보장 맞춤 약정, 프리미어 지원과 주간 전담 기술 담당, 경영 대시보드 최대 5개, 온보딩 교육 무제한.</td>
+              <td>견적 전용. 실제 아이오에스·안드로이드 기기와 사내 설치는 추가.</td>
+              <td>맞춤 견적.</td>
+              <td class="trap-cell">실제 기기 접근과 사내 설치는 엔터프라이즈 위에 또 돈이 듦.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">애플리툴즈</span>
+                <span class="prod-name">무료 체험과 약관 기본값</span>
+              </th>
+              <td><span class="price-main">체험 $0</span><span class="price-sub">사용자당 월 100개 체크포인트 · 기본 동시 실행 1개</span><span class="cta-cell"><a class="cta-sm" href="https://applitools.com/legal/terms-of-service/" data-tool="applitools" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 애플리툴즈">요금 확인</a></span></td>
+              <td>평가용 무료 체험. 약관은 체크포인트를 시각 점검 실행 하나로 정의.</td>
+              <td>체험 사용자 월 100개 체크포인트, 기본 동시 실행 사용자당 1개. 유료 사용자 기본 월 1,000개(주문서 별도).</td>
+              <td>체험 후 연 계약.</td>
+              <td class="trap-cell">체크포인트·동시 실행 한도를 넘으면 기능 축소 또는 세 번 초과 시 계약 해지 가능.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">아르고스 CI</span>
+                <span class="prod-name">하비</span>
+              </th>
+              <td><span class="price-main">$0 영구</span><span class="price-sub">월 스크린샷 5,000장까지 · 한 사람</span><span class="cta-cell"><a class="cta-sm" href="https://argos-ci.com/pricing" data-tool="argos" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 아르고스 CI">요금 확인</a></span></td>
+              <td>어떤 파일이든 시각·스냅샷 테스트, 스토리북·정적 배포, 에이전트용 CLI·REST API, 공개 링크 30일 보관, 불안정 감지·디버깅, 깃허브·깃랩 연동, 커뮤니티 지원. 상업적 사용·비공개 저장소 허용.</td>
+              <td>월 5,000장 단단한 한도, 재설정까지 업로드 중지. 한 사람만 써서 팀원이 빌드를 함께 검토할 수 없음.</td>
+              <td>업로드한 캡처·스냅샷 파일·따로 올린 미디어를 셈. 업로드가 끝나면 빌드 계산.</td>
+              <td class="trap-cell">한도에서 요금이 아니라 거부. 90% 메일. 팀 검토 불가. 따로 올린 영상은 25장.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">아르고스 CI</span>
+                <span class="prod-name">프로</span>
+              </th>
+              <td><span class="price-main">최소 월 $100</span><span class="price-sub">스크린샷 35,000장 포함 · 초과 $0.003(스토리북 $0.0015)</span><span class="cta-cell"><a class="cta-sm" href="https://argos-ci.com/pricing" data-tool="argos" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 아르고스 CI">요금 확인</a></span></td>
+              <td>하비 포함에 팀 협업·검토, 팀 감사 기록, 팀 링크 1년 보관, 비공개 배포 보호, 사용자 도메인, 슬랙·팀즈·디스코드·이메일 자동화, 프로 지원.</td>
+              <td>사용량 기반 매월 청구. 계산기는 0장이어도 $100. 초과 스크린샷은 캡처마다 청구.</td>
+              <td>사용량 기반 월 요금, 35,000장 포함 최소 $100.</td>
+              <td class="trap-cell">사용량이 적어도 최소 $100. 깃허브 로그인 월 $50, SAML 로그인·자동 계정 연동 월 $200 추가.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">아르고스 CI</span>
+                <span class="prod-name">프로 — 로그인 추가</span>
+              </th>
+              <td><span class="price-main">월 $50 / $200</span><span class="price-sub">깃허브 로그인 $50 · SAML 로그인·자동 계정 연동 $200</span><span class="cta-cell"><a class="cta-sm" href="https://argos-ci.com/pricing" data-tool="argos" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 아르고스 CI">요금 확인</a></span></td>
+              <td>선택형 깃허브 로그인 월 $50, 선택형 SAML 로그인과 자동 계정 연동 월 $200.</td>
+              <td>프로 사용량 청구 위에 붙는 추가 요금. 엔터프라이즈에는 포함.</td>
+              <td>사용량 위 월 추가 요금.</td>
+              <td class="trap-cell">SAML 로그인이 필요한 작은 팀은 스크린샷 사용 전에 월 $200이 먼저 붙음.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">아르고스 CI</span>
+                <span class="prod-name">엔터프라이즈</span>
+              </th>
+              <td><span class="price-main">영업 문의</span><span class="price-sub">맞춤 스크린샷 · SAML 로그인·자동 계정 연동 포함 · 99.99% 가동 보장</span><span class="cta-cell"><a class="cta-sm" href="https://argos-ci.com/pricing" data-tool="argos" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 아르고스 CI">요금 확인</a></span></td>
+              <td>프로 포함에 맞춤 스크린샷 수량, SAML 로그인·자동 계정 연동 포함, 세밀한 접근 제어, 전담 지원, 99.99% 가동 보장, 오픈소스 후원.</td>
+              <td>견적 전용.</td>
+              <td>맞춤 계약.</td>
+              <td class="trap-cell">가격 미공개. 스크린샷 수량과 가동 보장은 협상.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">2027-01-02 03:30 KST에 읽은 세금 전 미국 달러 정가입니다. 크로마틱은 월 청구 스냅샷 기준이고 “실효 스냅샷”은 터보스냅 재사용을 가정한 값이라 한도가 아닙니다. 애플리툴즈 스타터는 연 결제이고 컴포넌트 10만 또는 페이지 1,000 체크포인트 묶음입니다. 아르고스 CI 프로는 사용량 기반 월 요금에 35,000장이 포함된 최소 $100입니다. 한눈에 보기의 월 합계는 저희 계산으로 크로마틱 $399 + 15,000 × $0.008 = $519, 아르고스 $100 + 65,000 × $0.003 = $295입니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 요금제에는 무엇이 들어 있고, 요금 기준은 정확히 어디서 바뀌는가?</h2>
+      <p class="section-lead">카드마다 적힌 요율, 세는 단위, 청구액을 바꾸는 한도를 정리했습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-chromatic" aria-labelledby="card-card-chromatic-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">무료 5,000장 · 유료는 초과분 청구 · 터보스냅으로 절감</span>
+          </div>
+          <h3 id="card-card-chromatic-title">크로마틱 — 청구 스냅샷은 테스트 × 빌드 × 브라우저 × 모드이고 터보스냅 재사용만큼 깎임</h3>
+          <p class="card-price">무료 $0(5,000장) · 스타터 $179(35,000장) · 프로 $399(85,000장) · 초과 $0.008 · 엔터프라이즈 견적</p>
+          <dl class="specs">
+            <dt>무료</dt><dd>$0: 청구 스냅샷 5,000장(터보스냅 시 실효 9,000장), 크롬만, 프로젝트·사용자 무제한, 깃·CI 연동, UI 버전 추적. 5,000장을 쓰면 검토·테스트 중지.</dd>
+            <dt>스타터</dt><dd>월 $179: 청구 스냅샷 35,000장(실효 69,000장), 크롬·파이어폭스·사파리·엣지, 초과분 장당 $0.008(터보스냅 추정 $0.004), 터보스냅·스테디스냅 자동, 에이전트 기능과 MCP.</dd>
+            <dt>프로</dt><dd>월 $399: 청구 스냅샷 85,000장(실효 168,000장), 스타터 포함에 사용자 도메인, 병렬 테스트 무제한. 통합 로그인·자동 계정 연동은 여전히 미포함.</dd>
+            <dt>계산 규칙</dt><dd>시각 스냅샷 = 테스트 × 빌드 × 브라우저 × 모드, 접근성 스냅샷 = 테스트 × 빌드 × 모드, 상호작용 테스트는 0장. 캡처 1장, 터보스냅 복사 0.2장, 건너뜀 0장. 계정 전체 프로젝트 합산.</dd>
+            <dt>한도 초과</dt><dd>무료는 주기 재설정까지 검토·테스트 중지. 유료는 테스트를 계속하고 결제 기간 말에 초과분을 청구하며, 100%에서 사용 알림 메일이 가고 원하는 기준의 알림을 추가할 수 있음.</dd>
+            <dt>미공개</dt><dd>엔터프라이즈 가격과 맞춤 스냅샷 수량. 좌석 단가는 없음(프로젝트·협업자 무제한). 데이터 보관 조건은 엔터프라이즈 전용.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 크로마틱은 터보스냅을 켠 스토리북 팀에 가장 예측 가능한 선택입니다. 바뀌지 않은 스토리는 0.2장, 변화 없는 빌드는 0장입니다. 터보스냅이 없으면 곱셈이 아픕니다. 테스트 500개를 빌드 200번, 브라우저 2개로 돌리면 청구 스냅샷 20만 장이라 프로에서 월 $1,319입니다. 무료 요금제는 5,000장에서 멈춥니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">chromatic.com/pricing</span>
+                <a class="cta" href="https://www.chromatic.com/pricing" data-tool="chromatic" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 크로마틱">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">크로마틱 문서: 결제 안내</span>
+                <a class="cta" href="https://www.chromatic.com/docs/billing/" data-tool="chromatic" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 크로마틱 문서: 결제 안내">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-applitools" aria-labelledby="card-card-applitools-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">연 결제 · 컴포넌트 10만 또는 페이지 1,000 체크포인트 · 비주얼 AI</span>
+          </div>
+          <h3 id="card-card-applitools-title">애플리툴즈 — 컴포넌트 또는 페이지 체크포인트 고정 연 묶음, 그다음은 활성 페이지 기준 견적</h3>
+          <p class="card-price">스타터 연 결제 월 $667 · 프로 활성 페이지 150개부터 견적 · 엔터프라이즈 활성 페이지 350개부터 견적</p>
+          <dl class="specs">
+            <dt>스타터</dt><dd>연 결제 월 $667: 사용자 무제한, 컴포넌트 체크포인트 10만 또는 페이지 체크포인트 1,000, 비주얼 AI, 피그마 연동, 스토리북 컴포넌트 테스트, 크로스 브라우저·기기 테스트, CI/CD 연동, 자동 유지 관리·원인 분석, 접근성 테스트, 표준 지원.</dd>
+            <dt>프로</dt><dd>견적. 활성 페이지 150개 또는 컴포넌트 1,500개부터, 사용자·실행 무제한, 점검당 브라우저·기기 무제한, 인공지능 기능 테스트, 자연어 테스트 작성, 코드 없는 API 테스트, 테스트 데이터 생성, 우선 지원과 공유 슬랙, 교육 2회. 전용 클라우드·통합 로그인·추가 동시 실행은 유료 추가.</dd>
+            <dt>엔터프라이즈</dt><dd>견적. 활성 페이지 350개 또는 컴포넌트 1,500개부터, 전용 클라우드·통합 로그인 포함, 99.99% 가동 보장 맞춤 약정, 프리미어 지원과 주간 전담 담당, 경영 대시보드 최대 5개, 온보딩 교육 무제한. 실제 아이오에스·안드로이드 기기와 사내 설치는 추가.</dd>
+            <dt>무엇을 세나</dt><dd>체크포인트는 시각 점검 실행 하나. 페이지 검증은 셀레니움·사이프러스·플레이라이트·에스프레소·엑스쿠아이, 컴포넌트 검증은 스토리북형 SDK에서 발생. 점검한 페이지·컴포넌트 수와 페이지 동시 실행도 한도로 따로 추적.</dd>
+            <dt>약관 기본값</dt><dd>주문서가 없으면 유료 사용자당 월 시각 체크포인트 1,000개, 동시 실행 사용자당 1개. 무료 체험은 사용자당 월 100개. 한도를 넘으면 기능 축소, 세 번 넘게 위반하면 해지 가능.</dd>
+            <dt>미공개</dt><dd>프로·엔터프라이즈 가격, 전용 클라우드·통합 로그인·추가 동시 실행·실제 기기 추가 요금은 적혀 있지 않음.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 페이지 단위 비주얼 AI, 한 번의 점검으로 여러 브라우저 검증, 기업 계약이 필요하면 애플리툴즈입니다. 스타터 $667로 컴포넌트 체크포인트 10만 개를 주지만 페이지 체크포인트는 1,000개뿐이라 페이지가 많은 팀은 견적형 프로 요금제로 갑니다. 동시 실행과 전용 클라우드는 엔터프라이즈 아래에서 따로 값을 매깁니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">applitools.com/platform-pricing</span>
+                <a class="cta" href="https://applitools.com/platform-pricing/" data-tool="applitools" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 애플리툴즈">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">애플리툴즈 문서: 계정 사용 한도</span>
+                <a class="cta" href="https://applitools.com/docs/eyes/concepts/applitools-test-manager/admin/admin-account-view" data-tool="applitools" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 애플리툴즈 문서: 계정 사용 한도">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-argos" aria-labelledby="card-card-argos-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">하비 5,000장 무료 · 프로 최소 $100 + 장당 $0.003 · 로그인은 추가</span>
+          </div>
+          <h3 id="card-card-argos-title">아르고스 CI — 한 사람에게 5,000장 무료, 그다음에는 장당 $0.003 사용량 요금</h3>
+          <p class="card-price">하비 $0(5,000장) · 프로 최소 월 $100에 35,000장 포함 · 초과 $0.003(스토리북 $0.0015) · 깃허브 로그인 $50 · SAML 로그인·자동 계정 연동 $200</p>
+          <dl class="specs">
+            <dt>하비</dt><dd>$0 영구: 한 사람이 월 스크린샷 5,000장까지, 상업적 사용·비공개 저장소 허용, 공개 링크 30일 보관, 불안정 감지, 깃허브·깃랩 연동, 커뮤니티 지원. 한도에서 업로드 중지.</dd>
+            <dt>프로</dt><dd>사용량 기반 월 요금 최소 $100: 스크린샷 35,000장 포함, 초과분 장당 $0.003(스토리북 $0.0015), 팀 협업·검토, 팀 감사 기록, 팀 링크 1년 보관, 비공개 배포 보호, 사용자 도메인, 슬랙·팀즈·디스코드·이메일 자동화, 프로 지원.</dd>
+            <dt>추가와 엔터프라이즈</dt><dd>선택형 깃허브 로그인 월 $50, 선택형 SAML 로그인·자동 계정 연동 월 $200. 엔터프라이즈는 견적에 맞춤 스크린샷 수량, SAML 로그인·자동 계정 연동 포함, 세밀한 접근 제어, 전담 지원, 99.99% 가동 보장.</dd>
+            <dt>무엇을 세나</dt><dd>빌드가 올린 스크린샷 수. 캡처한 스냅샷 파일은 1장, 스크린샷과 함께 찍은 ARIA 스냅샷은 무료지만 따로 찍으면 1장. 따로 올린 이미지는 1장, 영상은 25장. 업로드가 끝나면 테스트 실패·비교 오류와 무관하게 빌드가 계산됨.</dd>
+            <dt>한도 초과</dt><dd>일반 요금제(하비)는 결제 기간이 새로 시작될 때까지 업로드가 거부되고 90%와 거부 시점에 메일이 감. 사용량 기반 요금제(프로)는 추가 스크린샷마다 청구.</dd>
+            <dt>미공개</dt><dd>엔터프라이즈와 맞춤 수량 가격. 프로가 적은 것 이상의 보관 기간이나 사용자 도메인 가격. 좌석 단가는 없음.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 아르고스 CI는 세 곳 중 스크린샷당 가장 싸고, 상업적·비공개 작업에 쓸 수 있는 무료 요금제가 있는 유일한 곳입니다. 대가는 하비의 5,000장 단단한 한도, 사용량이 적어도 프로에서 내는 최소 $100, SAML 로그인·자동 계정 연동이 필요하면 월 $200입니다. 일반 스크린샷 10만 장이면 월 $295로 크로마틱 $519, 애플리툴즈 스타터 $667보다 쌉니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">argos-ci.com/pricing</span>
+                <a class="cta" href="https://argos-ci.com/pricing" data-tool="argos" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 아르고스 CI">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">argos-ci.com/docs</span>
+                <a class="cta" href="https://argos-ci.com/docs" data-tool="argos" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — argos-ci.com/docs">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 요금 페이지에 적히지 않은 것은 무엇인가?</h2>
+      <p class="section-lead">페이지에 이름은 있거나 요금제 구조상 따라오지만 공개 숫자가 없는 항목입니다. 추측하지 않고 미공개로 적었습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>크로마틱 — 엔터프라이즈 가격과 맞춤 스냅샷 수량</strong> — 엔터프라이즈는 영업 문의만 가능하고 가격·좌석 요금·보관 조건이 적혀 있지 않습니다.</li>
+              <li><strong>크로마틱 — 우리 코드에서의 터보스냅 재사용률</strong> — 크로마틱은 터보스냅 고객이 중간값 62%를 재사용한다고 하지만 실제 비율은 코드 변경이 화면에 얼마나 영향을 주는지에 달려 있어 쓰기 전에는 알 수 없습니다.</li>
+              <li><strong>애플리툴즈 — 프로·엔터프라이즈 가격</strong> — 둘 다 “맞춤 옵션”으로 숫자가 없고, 전용 클라우드·통합 로그인·추가 동시 실행·실제 기기 추가도 가격이 없습니다.</li>
+              <li><strong>애플리툴즈 — 스타터 이후 체크포인트 단가</strong> — 체크포인트 초과 단가가 적혀 있지 않고, 큰 사용량은 활성 페이지·컴포넌트 기준 견적으로 넘어갑니다.</li>
+              <li><strong>애플리툴즈 — 체험 기간</strong> — 요금 페이지는 “무료 체험 시작”이라고만 하고 약관은 사용자당 월 100개 체크포인트로 제한하지만 체험 기간은 적혀 있지 않습니다.</li>
+              <li><strong>아르고스 CI — 엔터프라이즈와 맞춤 수량</strong> — 엔터프라이즈는 영업 문의만 가능하고 맞춤 스크린샷 수량, 추가 보관, 전담 지원 가격이 없습니다.</li>
+              <li><strong>세 곳 공통 — 세금·할인·환불</strong> — 가격은 세금 전이고 연 할인과 환불 조건은 확인한 요금 페이지에 없습니다.</li>
+          </ul>
+          <p>예산이 이 항목들에 달려 있다면 계약 전에 업체에 서면으로 받아 두세요. 공개 정가가 아닙니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 이 글이 실제로 확인한 것과 가정한 것은 무엇인가?</h2>
+      <p class="section-lead">모든 내용은 2027-01-02 03:30 KST에 각 사 공식 요금 페이지와 결제 문서, 약관에서 읽었습니다. 10만 회 조건과 터보스냅 예시는 저희 계산입니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">모든 내용은 2027-01-02 03:30 KST에 각 사 공식 요금 페이지와 결제 문서, 약관에서 읽었습니다. 10만 회 조건과 터보스냅 예시는 저희 계산입니다.</p>
+        <ul class="tldr-points">
+          <li>직접 읽음: 크로마틱 요금 페이지와 결제·자주 묻는 질문·터보스냅 문서, 애플리툴즈 요금 페이지와 관리자 사용 한도 문서·이용 약관, 아르고스 CI 요금 페이지와 자주 묻는 질문·구조화 가격 데이터.</li>
+          <li>가정: 월 시각 점검 10만 회를 각 사의 일반 공개 요율로 비교. 크로마틱은 터보스냅 재사용 없이 모두 캡처로 계산했고, 아르고스는 모두 일반 스크린샷으로 계산했습니다. 애플리툴즈 스타터는 컴포넌트 10만 또는 페이지 1,000 체크포인트의 고정 묶음입니다.</li>
+          <li>저희 계산: 크로마틱 프로 $399 + 15,000 × $0.008 = 월 $519, 아르고스 프로 $100 + 65,000 × $0.003 = 월 $295(모두 스토리북 $0.0015면 $197.50), 애플리툴즈 스타터 연 결제 월 $667. 3년 총액은 월 금액의 36배입니다.</li>
+          <li>빼지 않은 것: 세금, 협상·연 할인, 추가 기능(아르고스 로그인, 애플리툴즈 전용 클라우드·동시 실행, 크로마틱 엔터프라이즈), 업체의 별도 서비스.</li>
+          <li>시험하지 않은 것: 세 곳 모두 계정을 만들거나 시각 테스트를 돌려 보지 않았습니다. 계산 규칙, 중지 동작, 체험 조건은 각 사가 자기 페이지에 적은 그대로입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 계약 전에 무엇을 순서대로 확인해야 하는가?</h2>
+      <p class="section-lead">청구액을 가장 크게 바꾸는 순서로 여섯 단계입니다.</p>
+      <ol class="steps">
+          <li>실제 월 단위를 셉니다. 크로마틱은 테스트 × 빌드 × 브라우저 × 모드에 접근성 테스트 × 빌드 × 모드를 더하고, 애플리툴즈는 시각 점검 실행 하나하나를 페이지·컴포넌트로 나누며, 아르고스는 업로드한 캡처 수입니다.</li>
+          <li>터보스냅이 돌지 정합니다. 크로마틱에서 바뀌지 않은 스토리는 0.2장, 변화 없는 빌드는 0장이지만 의존 파일이 바뀐 스토리는 화면이 같아도 정상 단가로 캡처됩니다.</li>
+          <li>페이지 점검이 필요한지 컴포넌트 점검이 필요한지 봅니다. 애플리툴즈 스타터는 컴포넌트 10만 개지만 페이지는 1,000개뿐이라 페이지가 많은 팀은 견적형으로 가야 하고, 크로마틱과 아르고스는 둘을 같은 방식으로 셉니다.</li>
+          <li>한도에 닿을 때를 비교합니다. 크로마틱 무료는 청구 5,000장에서 멈추고 유료는 초과분을 청구하며, 아르고스 하비는 5,000장에서 업로드를 거부하고 프로는 초과분 장당 $0.003, 애플리툴즈는 더 큰 요금제나 견적입니다.</li>
+          <li>꼭 필요한 추가를 더합니다. 아르고스 깃허브 로그인 월 $50, SAML 로그인·자동 계정 연동 월 $200, 애플리툴즈 전용 클라우드·통합 로그인·추가 동시 실행은 엔터프라이즈 아래에서 유료, 크로마틱 통합 로그인·자동 계정 연동은 엔터프라이즈 전용입니다.</li>
+          <li>실제로 세는 단위로 나눠 봅니다. 일반 점검 월 10만 회면 아르고스 $295, 크로마틱은 터보스냅 없이 $519, 애플리툴즈 스타터는 컴포넌트 체크포인트 또는 페이지 1,000개 기준 $667입니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>크로마틱에 무료 요금제가 있나요?</span></h3>
+          <p>예. 크로마틱 무료는 $0이고 월 청구 스냅샷 5,000장(터보스냅 시 실효 9,000장), 크롬만, 프로젝트·사용자 무제한입니다. 청구 스냅샷 5,000장을 다 쓰면 주기가 새로 시작될 때까지 검토와 테스트가 멈춥니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>크로마틱의 청구 스냅샷은 무엇인가요?</span></h3>
+          <p>새로 캡처한 스냅샷은 1장, 터보스냅이 복사한 스냅샷은 0.2장, 건너뛴 스냅샷은 0장입니다. 시각 스냅샷은 테스트 × 빌드 × 브라우저 × 모드, 접근성 스냅샷은 테스트 × 빌드 × 모드이고 상호작용 테스트는 청구 스냅샷이 없습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>크로마틱 유료 요금제가 한도를 넘으면 어떻게 되나요?</span></h3>
+          <p>테스트는 계속되고 추가 청구 스냅샷을 결제 기간 말에 장당 $0.008로 청구합니다. 무료 요금제는 대신 멈춥니다. 100%에서 사용 알림 메일이 가고 더 낮은 기준의 알림을 추가할 수 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>애플리툴즈 요금은 얼마인가요?</span></h3>
+          <p>애플리툴즈 스타터는 연 결제 월 $667에 사용자 무제한과 컴포넌트 체크포인트 10만 개 또는 페이지 체크포인트 1,000개입니다. 프로·엔터프라이즈는 견적이며 프로는 활성 페이지 150개 또는 컴포넌트 1,500개, 엔터프라이즈는 활성 페이지 350개 또는 컴포넌트 1,500개부터입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>애플리툴즈 체크포인트는 무엇을 세나요?</span></h3>
+          <p>시각 점검 실행 하나가 체크포인트 하나입니다. 페이지 검증은 셀레니움·사이프러스·플레이라이트·에스프레소·엑스쿠아이 SDK, 컴포넌트 검증은 스토리북형 SDK에서 나옵니다. 같은 점검을 다시 돌리면 또 세고 브라우저 설정이 늘면 배로 늘 수 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>애플리툴즈 기본 사용 한도는 어떻게 되나요?</span></h3>
+          <p>약관상 주문서가 없으면 유료 사용자당 월 시각 체크포인트 1,000개, 동시 실행 1개입니다. 무료 체험은 사용자당 월 100개입니다. 한도를 넘으면 기능을 줄일 수 있고 세 번 넘게 위반하면 계약을 해지할 수 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>아르고스 CI 요금은 얼마인가요?</span></h3>
+          <p>하비는 한 사람이 월 스크린샷 5,000장까지 $0입니다. 프로는 사용량 기반 월 요금 최소 $100에 35,000장이 포함되고 초과분은 장당 $0.003(스토리북 $0.0015)입니다. 깃허브 로그인은 월 $50, SAML 로그인·자동 계정 연동은 월 $200입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>아르고스 CI가 스크린샷 한도에 닿으면 어떻게 되나요?</span></h3>
+          <p>하비 등 일반 요금제는 결제 기간이 새로 시작될 때까지 업로드가 거부되고 90%와 거부 시점에 메일이 갑니다. 프로 같은 사용량 기반 요금제는 추가 스크린샷마다 장당 $0.003(스토리북 $0.0015)을 청구합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>아르고스 CI는 스크린샷을 어떻게 세나요?</span></h3>
+          <p>캡처한 스냅샷 파일은 이미지든 마크다운·제이슨·에이치티엠엘 스냅샷이든 1장입니다. 스크린샷과 함께 찍은 ARIA 스냅샷은 무료이고 따로 찍은 ARIA는 1장입니다. 따로 올린 이미지는 1장, 영상은 25장입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>월 시각 점검 10만 회에는 어디가 가장 싼가요?</span></h3>
+          <p>아르고스 CI 프로 월 $295(모두 스토리북 스크린샷이면 $197.50)입니다. 크로마틱 프로는 터보스냅 없이 월 $519, 애플리툴즈 스타터는 연 결제 월 $667에 컴포넌트 체크포인트 10만 개 또는 페이지 체크포인트 1,000개입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-02 03:30 KST(18:30 UTC)에 읽은 공식 페이지와 문서입니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>크로마틱 — 요금</span></h3>
+          <p>https://www.chromatic.com/pricing — 무료 $0(청구 5,000장, 실효 9,000장), 스타터 월 $179(청구 35,000장, 실효 69,000장, 초과 $0.008, 터보스냅 추정 $0.004), 프로 월 $399(청구 85,000장, 실효 168,000장, 사용자 도메인), 엔터프라이즈 영업 문의. 무료는 크롬만, 유료는 네 브라우저. 프로젝트·협업자 무제한. 2026년 12월 기준 숫자.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>크로마틱 — 결제 안내</span></h3>
+          <p>https://www.chromatic.com/docs/billing/ — 캡처 1장, 복사 0.2장, 건너뜀 0장. 시각 스냅샷 = 테스트 × 빌드 × 브라우저 × 모드, 접근성 스냅샷 = 테스트 × 빌드 × 모드, 상호작용 테스트 무료, 계정 합산. 무료는 5,000장에서 중지, 유료는 기간 말 초과분 청구, 사용 알림 메일.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>크로마틱 — 터보스냅 문서와 한도 자주 묻는 질문</span></h3>
+          <p>https://www.chromatic.com/docs/turbosnap/, https://www.chromatic.com/docs/faq/hit-snapshot-limit/ — 터보스냅은 시각이 아니라 코드 변화로 판단, 건너뛴 빌드 0장, 최신 CLI 스토리북 빌드에서 기본 켜짐, 유료는 계속 테스트하고 초과분 청구.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>애플리툴즈 — 요금, 관리자 사용 한도 문서, 이용 약관</span></h3>
+          <p>https://applitools.com/platform-pricing/, https://applitools.com/docs/eyes/concepts/applitools-test-manager/admin/admin-account-view, https://applitools.com/legal/terms-of-service/ — 스타터 연 결제 월 $667에 컴포넌트 10만 또는 페이지 1,000 체크포인트. 프로 활성 페이지 150개·컴포넌트 1,500개부터, 엔터프라이즈 350개·1,500개부터. 체크포인트 정의, 유료 사용자당 월 1,000개·동시 실행 1개 기본, 체험 월 100개.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>아르고스 CI — 요금과 자주 묻는 질문</span></h3>
+          <p>https://argos-ci.com/pricing — 하비 $0에 5,000장까지. 프로 사용량 기반 월 요금 $100부터 35,000장 포함, 초과 $0.003(스토리북 $0.0015). 깃허브 로그인 월 $50, SAML 로그인·자동 계정 연동 월 $200, 엔터프라이즈 영업 문의. 계산 규칙과 초과 동작, 구조화 데이터로 프로 설명 확인.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격은 2027-01-02 03:30 KST에 확인한 세금 전 미국 달러 정가이며 바뀔 수 있습니다. 제휴·협찬 링크가 없습니다. 이 페이지의 모든 링크는 업체 공식 사이트나 문서로 바로 연결되며 수수료를 받지 않습니다. 예시 작업의 월 합계는 공개 요율을 곱한 저희 계산값이고, 따로 적지 않으면 크로마틱은 터보스냅 재사용 없이, 아르고스는 일반 스크린샷 단가 $0.003으로 계산했습니다. 크로마틱의 “실효 스냅샷”은 터보스냅 재사용에 기반한 추정치이며 한도가 아닙니다. 애플리툴즈 스타터는 연 결제이고 컴포넌트 10만 또는 페이지 1,000 체크포인트 묶음이라 회당 단가로 직접 비교할 수 없습니다. 엔터프라이즈 요금제, 애플리툴즈 프로·엔터프라이즈, 아르고스 맞춤 수량은 적혀 있지 않아 미공개로 표시했습니다. 이 글은 가격 비교이며 법률·세무 자문이 아닙니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

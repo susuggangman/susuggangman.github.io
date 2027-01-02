@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions Pricing 2027: Free Requests, CPU-Time Overage and Storage Traps</title>
+  <meta name="description" content="Checked 2027-01-02 00:45 KST in USD before tax. Cloudflare Workers is $0 with 100,000 requests a day and 10 ms CPU per request, then $5 a month with 10 million requests and 30 million CPU ms included; Fastly Compute has 10 million free requests and 100 million free vCPU ms a month; Supabase Edge Functions has 500,000 free invocations and $2 per million after 2 million on the $25 Pro plan. Storage and three-year totals compared.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html">
+  <meta property="og:title" content="Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions Pricing 2027: Free Requests, CPU-Time Overage and Storage Traps">
+  <meta property="og:description" content="10M requests/mo at 5 ms CPU: Fastly $0 &lt; Workers $5.40/mo ($194/3 yrs) &lt; Supabase Pro $41/mo ($1,476) — 100M/mo: Workers $41.40 &lt; Fastly $65 &lt; Supabase $221">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cloudflare Workers, Fastly Compute and Supabase Edge Functions pricing compared: free requests, CPU-time overage, storage traps and three-year totals, checked 2027-01-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions Pricing 2027: Free Requests, CPU-Time Overage and Storage Traps">
+  <meta name="twitter:description" content="10M requests/mo at 5 ms CPU: Fastly $0 &lt; Workers $5.40/mo ($194/3 yrs) &lt; Supabase Pro $41/mo ($1,476) — 100M/mo: Workers $41.40 &lt; Fastly $65 &lt; Supabase $221">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions Pricing 2027: Free Requests, CPU-Time Overage and Storage Traps",
+  "url": "https://a2alabs.dev/en/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2027-01-02 00:45 KST in USD before tax. Cloudflare Workers is $0 with 100,000 requests a day and 10 ms CPU per request, then $5 a month with 10 million requests and 30 million CPU ms included; Fastly Compute has 10 million free requests and 100 million free vCPU ms a month; Supabase Edge Functions has 500,000 free invocations and $2 per million after 2 million on the $25 Pro plan. Storage and three-year totals compared.",
+  "numberOfItems": 15,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Cloudflare Workers Workers Free — $0 100,000 requests/day · 10 ms CPU per request · KV 1 GB",
+      "description": "100,000 requests a day across all Worker scripts (UTC+0), 10 ms CPU per request, Workers KV 1 GB with 100,000 reads and 1,000 writes/deletes/lists a day, D1 5 million rows read and 100,000 rows written a day with 5 GB and 10 databases, Queues 10,000 operations a day, Durable Objects 100,000 requests and 13,000 GB-s a day, static asset requests free and unlimited.",
+      "url": "https://www.cloudflare.com/plans/developer-platform/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cloudflare Workers Workers Paid — requests and CPU — $5 per month minimum · 10M requests + 30M CPU ms included",
+      "description": "10 million requests a month included then $0.30 per million; 30 million CPU milliseconds a month included then $0.02 per million CPU ms; no data transfer or throughput charges; static assets free and unlimited; access to KV, D1, Durable Objects, Queues and Hyperdrive on separate usage lines.",
+      "url": "https://www.cloudflare.com/plans/developer-platform/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Cloudflare Workers Workers KV (paid) — $0.50 per million reads · writes $5 per million · 1 GB included",
+      "description": "10 million reads, 1 million writes, 1 million deletes, 1 million lists and 1 GB storage included each month; extra reads $0.50 per million, writes/deletes/lists $5 per million, storage $0.50 per GB-month; first 1,000 namespaces included, $0.10 per extra namespace a month.",
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Cloudflare Workers R2 object storage — $0 10 GB + 1M Class A + 10M Class B free · zero egress",
+      "description": "Forever free: 10 GB storage a month, 1 million Class A operations and 10 million Class B operations a month; beyond that $0.0185 per GB-month, $4.50 per million Class A operations and $0.36 per million Class B operations; zero egress fees.",
+      "url": "https://www.cloudflare.com/plans/developer-platform/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Cloudflare Workers D1 database — $0.75 per GB-month after 5 GB · 25B rows read + 50M rows written included",
+      "description": "Paid: 25 billion rows read a month included then $0.001 per million rows, 50 million rows written a month included then $1 per million rows, 5 GB storage included then $0.75 per GB-month, 100,000 databases included then $0.10 per additional database a month; free: 5 million rows read and 100,000 rows written a day, 5 GB total, 10 databases.",
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Cloudflare Workers Durable Objects, Queues and Workers Logs — $12.50 per million GB-s after 400,000 · Queues $0.40/M ops · Logs $0.05/M",
+      "description": "Durable Objects on Paid: 1 million requests a month then $0.15 per million, 400,000 GB-s a month then $12.50 per million GB-s; Queues: 1 million operations a month then $0.40 per million, 10,000 queues then $0.10 per extra queue; Workers Logs from 1 December 2026: 10 million events a month then $0.05 per million, shared with Cloudflare Observability allowances.",
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Fastly Compute Free allowances — Compute requests and vCPU — $0 10M Compute requests + 100M vCPU ms free a month · no monthly fee printed",
+      "description": "On Fastly’s free plan: 10 million Compute requests a month free, billed per 1 million after; 100 million Compute vCPU milliseconds a month free, billed per 1 million after; code in familiar languages and deploy globally; sign up free.",
+      "url": "https://www.fastly.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Fastly Compute Compute request tiers — $0.50 per 1M requests (10M–500M) · falls to $0.20 beyond 500B",
+      "description": "0–10 million free; 10 million–500 million $0.50 per million; 500 million–5 billion $0.49; 5–20 billion $0.48; 20–50 billion $0.45; 50–125 billion $0.40; 125–500 billion $0.30; beyond 500 billion $0.20.",
+      "url": "https://www.fastly.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Fastly Compute Compute vCPU milliseconds — $0.05 per 1M vCPU ms (100M–5B) · 100M free a month",
+      "description": "0–100 million vCPU ms free; 100 million–5 billion $0.05 per million; 5–50 billion $0.049; 50–200 billion $0.048; 200–500 billion $0.045; 500 billion–1 trillion $0.04; 1–5 trillion $0.03; beyond 5 trillion $0.02.",
+      "url": "https://www.fastly.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Fastly Compute Key Value Store and Object Storage — $0.50 KV per GB after 1 GB free · Class A $0.65 per 100K after 100K",
+      "description": "Key Value Store: 1 GB free then $0.50 per GB; Class A operations 100,000 free then $0.65 per 100,000 (100K–1M), $0.60 per 100,000 (1M–10M), $0.55 beyond; Class B operations 1 million free then $0.55 per million (1M–100M), $0.50 per million (100M–1B), $0.45 beyond. Object Storage: 5 GB free then $0.02 per GB, Class A 1,000 free then $0.0025 per 1,000, Class B 10,000 free then $0.0004 per 1,000; zer",
+      "url": "https://www.fastly.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Fastly Compute CDN requests, bandwidth and other lines — $0.01 per 10,000 CDN requests after 1M free · bandwidth from $0.28/GB after 100 GB",
+      "description": "CDN requests: 1 million free then $0.01 per 10,000 up to 100 million, $0.0095 beyond; bandwidth: 100 GB free a month then $0.28 per GB in the highest-priced region down to $0.12 in others (100 GB–10 TB), lower at higher volumes; Fanout 100 million minutes free then $0.50 per million; WebSockets 100 million minutes free then $0.50 per million.",
+      "url": "https://www.fastly.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Supabase Free plan — Edge Functions — $0 500,000 invocations/mo · no overage · project pauses after 1 week idle",
+      "description": "Supabase Free: 500,000 Edge Function invocations a month, 500 MB database, 1 GB file storage, 5 GB egress, 5 GB cached egress, 50,000 monthly active users, shared CPU with 500 MB RAM, unlimited API requests, community support.",
+      "url": "https://supabase.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Supabase Pro plan — Edge Functions and resources — $25 per month · 2M invocations included · then $2 per million",
+      "description": "Pro from $25 a month (first project included, additional projects from $10 a month): 2 million Edge Function invocations included then $2 per million, 100,000 monthly active users then $0.00325 each, 8 GB disk per project then $0.125 per GB, 250 GB egress then $0.09 per GB, 250 GB cached egress then $0.03 per GB, 100 GB file storage then $0.0213 per GB, daily backups stored 7 days, 7-day log reten",
+      "url": "https://supabase.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Supabase Team and Enterprise plans — $599 per month (Team) · 2M invocations then $2/M · Enterprise custom",
+      "description": "Team from $599 a month: everything in Pro plus SOC 2 and ISO 27001, project-scoped and read-only access, HIPAA add-on, SSO for the dashboard, AWS PrivateLink, priority email support and SLAs, 14-day backups and 28-day log retention, 2,000 functions per project; Enterprise custom with technical account management, uptime SLAs and private Slack channel.",
+      "url": "https://supabase.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "Supabase Edge Function runtime limits — Included 2 s CPU · 256 MB memory · 150 s Free / 400 s Pro+ wall clock",
+      "description": "Runtime limits per worker and request: maximum memory 256 MB; maximum CPU time 2 s per worker (async I/O excluded); wall clock 150 s on Free and 400 s on Pro and above; request idle timeout 150 s; maximum function size 20 MB bundled locally or 5 MB bundled server-side; functions per project 100 Free, 1,000 Pro, 2,000 Team, unlimited Enterprise; 100 secrets per project; recursive calls 30 requests ",
+      "url": "https://supabase.com/docs/guides/functions/limits",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which edge runtime is cheapest for 10 million requests a month at 5 ms of CPU each?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fastly Compute is $0: 10 million requests and 50 million vCPU milliseconds both fall inside its monthly free allowances of 10 million requests and 100 million vCPU ms. Cloudflare Workers Paid is $5.40 a month ($5 plan + $0.40 for 20 million CPU ms above the 30 million included), or $194.40 over three years. Supabase Pro is $41 a month ($25 plan + 8 million invocations at $2 per million), or $1,476 over three years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheapest at 100 million requests a month at 5 ms of CPU each?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cloudflare Workers Paid is $41.40 a month: $5 base + $27 for 90 million requests at $0.30 per million + $9.40 for 470 million CPU ms at $0.02 per million. Fastly Compute is $65 a month: $45 for 90 million requests at $0.50 per million + $20 for 400 million vCPU ms at $0.05 per million. Supabase Pro is $221 a month: $25 + 98 million invocations at $2 per million."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are Val Town and Deno Deploy not in this comparison?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Val Town announced on 10 November 2026 that it is winding down: new signups and plan upgrades ended that day, read-only mode began 10 December 2026, all services end 10 January 2027 and billing was paused. Deno Deploy’s pricing page says “Deno Deploy will be sunset in April 2027” after Deno announced on 9 October 2026 that it is joining Cloudflare. We replaced them with Cloudflare Workers and Supabase Edge Functions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Cloudflare Workers bill CPU time separately from requests?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Workers Free includes 10 ms of CPU per request. Workers Paid includes 10 million requests and 30 million CPU milliseconds a month, then charges $0.30 per million requests and $0.02 per million CPU milliseconds. Cloudflare’s example: 15 million requests at 7 ms CPU = $8 a month ($5 + $1.50 requests + $1.50 CPU)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Cloudflare KV cost for writes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Workers Paid, KV includes 10 million reads, 1 million writes, 1 million deletes, 1 million lists and 1 GB a month. Extra reads cost $0.50 per million; writes, deletes and lists cost $5 per million; storage is $0.50 per GB-month after 1 GB. Workers Free allows 1 GB with 100,000 reads and 1,000 writes a day. R2 object storage has 10 GB free and zero egress, with Class A operations at $4.50 per million after 1 million."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Fastly Compute free, or is there a monthly fee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fastly’s pricing page lists a Free plan with usage-based pricing and no monthly subscription fee: 10 million Compute requests and 100 million Compute vCPU milliseconds are free each month, then $0.50 per million requests and $0.05 per million vCPU ms. CDN requests (1 million free then $0.01 per 10,000), bandwidth (100 GB free then from $0.28 per GB), object storage and key-value storage are billed separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Supabase Edge Functions billed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By invocations only. The Free plan includes 500,000 invocations a month with no overage option; Pro ($25 a month) and Team ($599 a month) include 2 million invocations and charge $2 per million after that; Enterprise is custom. CPU time is not billed, but functions are capped at 2 s of CPU per worker and 256 MB of memory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I exceed a free daily limit on Cloudflare Workers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The free plan does not sell overage on its daily limits: Cloudflare’s documentation says daily limits reset at 00:00 UTC and further operations of that type fail with an error if you exceed any limit. To keep serving traffic you need the $5 a month Workers Paid plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Fastly Key Value Store cost more than Cloudflare KV?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Per write, yes in the first block: Fastly KV Class A operations cost $0.65 per 100,000 after the first 100,000, which is $6.50 per million, then $0.60 per 100,000 from 1 million to 10 million; Cloudflare KV writes cost $5 per million after 1 million. Fastly Object Storage is cheaper per operation ($0.0025 per 1,000 Class A after 1,000) but separate from KV."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Supabase Edge Functions run in a region I choose?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Supabase’s regional invocation documentation says you can specify a region programmatically with the Supabase client library, the x-region header or the forceFunctionRegion query parameter; otherwise the region is chosen automatically. Requests sent to an explicitly chosen region are not automatically re-routed during an outage."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions Pricing",
+      "item": "https://a2alabs.dev/en/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions Pricing 2027: Free Requests, CPU-Time Overage and Storage Traps",
+  "description": "Checked 2027-01-02 00:45 KST in USD before tax. Cloudflare Workers is $0 with 100,000 requests a day and 10 ms CPU per request, then $5 a month with 10 million requests and 30 million CPU ms included; Fastly Compute has 10 million free requests and 100 million free vCPU ms a month; Supabase Edge Functions has 500,000 free invocations and $2 per million after 2 million on the $25 Pro plan. Storage and three-year totals compared.",
+  "url": "https://a2alabs.dev/en/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html",
+  "image": "https://a2alabs.dev/en/og/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-02 00:45 KST · USD</li>
+      <li>Serverless edge runtimes · free requests, CPU-time overage, storage, 3-year total</li>
+      <li>Cloudflare Workers · Fastly Compute · Supabase Edge Functions (replaced Val Town and Deno Deploy)</li>
+    </ul>
+    <h1>
+      Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions Pricing 2027: Free Requests, CPU-Time Overage and Storage Traps
+      <span class="h1-sub">Which serverless edge runtime stays cheapest once free requests run out and CPU time and storage start billing?</span>
+    </h1>
+    <div class="lede">
+      <p>Three serverless edge runtimes with three different billing meters. <strong>Cloudflare Workers</strong> is free with 100,000 requests a day and 10 ms of CPU per request; the paid plan starts at $5 a month with 10 million requests and 30 million CPU milliseconds included, then $0.30 per million requests and $0.02 per million CPU ms. <strong>Fastly Compute</strong> has no monthly fee printed: 10 million Compute requests and 100 million vCPU milliseconds are free each month, then $0.50 per million requests and $0.05 per million vCPU ms. <strong>Supabase Edge Functions</strong> is free with 500,000 invocations a month and $2 per million invocations after 2 million included on the $25 a month Pro plan — it bills requests only, not CPU time.</p>
+      <p>Two services from the original brief are no longer viable in 2027. Val Town announced on 10 November 2026 that it is winding down: new signups and plan upgrades ended that day, read-only mode began 10 December 2026 and all services end 10 January 2027. Deno Deploy’s pricing page carries the banner “Deno Deploy will be sunset in April 2027” after the Deno team announced on 9 October 2026 that it is joining Cloudflare. We replaced both with Cloudflare Workers and Supabase Edge Functions, active serverless edge runtimes with published USD pricing, and kept Fastly Compute. All prices are USD before tax, checked 2027-01-02 00:45 KST.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-02T00:45+09:00">2027-01-02 00:45 KST</time> (15:45 UTC)</li>
+      <li><strong>Basis</strong>1 invocation · USD before tax · CPU and storage metered separately</li>
+      <li><strong>Currency</strong>USD</li>
+      <li><strong>Plans</strong>Cloudflare Workers Free / Paid · Fastly Compute free allowance / usage tiers · Supabase Free / Pro / Team / Enterprise</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-02 00:45 KST · USD · Serverless edge runtimes · free requests, CPU-time overage, storage, 3-year total · official pages · Prices may change</p>
+        <p>No affiliate or sponsored links on this page. Every link goes directly to the provider’s official pricing or documentation page and we earn no commission. We did not deploy functions or benchmark cold starts, latency or CPU time; every allowance, overage rate and limit below is what the official pricing pages printed on 2027-01-02 00:45 KST. Three-year totals are our own arithmetic on the stated assumptions. Val Town and Deno Deploy were checked and found to be winding down, so they were replaced by Cloudflare Workers and Supabase Edge Functions.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which edge runtime is cheapest for 10 million requests a month at 5 ms of CPU each?</h2>
+      <p class="section-lead"><strong>Fastly Compute costs $0 at 10 million requests a month with 5 ms of CPU each</strong>, because 10 million requests and 100 million vCPU milliseconds are free every month. <strong>Cloudflare Workers Paid is next at $5.40 a month ($194.40 over three years)</strong>: the $5 minimum includes 10 million requests and 30 million CPU ms, and the extra 20 million CPU ms add $0.40. <strong>Supabase Pro is $41 a month ($1,476 over three years)</strong> on the $25 plan plus 8 million extra invocations at $2 per million. At 100 million requests a month the order changes: Workers is $41.40, Fastly $65 and Supabase $221.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · CLOUDFLARE WORKERS VS FASTLY COMPUTE VS SUPABASE EDGE FUNCTIONS · CHECKED 2027-01-02 00:45 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by free request volume, CPU-time billing, storage traps and three-year cost (USD, checked 2027-01-02 00:45 KST)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Wants the largest no-card free monthly allowance for requests and CPU time</th>
+                <td><strong>Fastly Compute</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">10M requests + 100M vCPU ms free each month · no monthly fee printed</span></td>
+                <td>Fastly Compute on the free plan with usage-based pricing: 10 million Compute requests and 100 million Compute vCPU milliseconds free per month, then $0.50 per million requests and $0.05 per million vCPU ms; code in familiar languages and deploy globally.</td>
+                <td class="qa-trap">The free plan is usage-based, not a hard free tier: one busy day above 10 million requests or 100 million vCPU ms creates a bill, and CDN request and bandwidth fees sit outside the Compute allowances.</td>
+              </tr>
+              <tr>
+                <th scope="row">Wants the biggest daily free request allowance and a flat $5 paid plan</th>
+                <td><strong>Cloudflare Workers Free / Paid</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">100,000 requests/day + 10 ms CPU per request free · Paid $5/mo includes 10M requests and 30M CPU ms</span></td>
+                <td>Workers Free: 100,000 requests per day across all Worker scripts (resets 00:00 UTC), 10 ms CPU time per request, 1 GB KV storage with 100,000 reads a day and 1,000 writes a day, D1 5 million rows read and 100,000 rows written a day with 5 GB storage and 10 databases, Queues 10,000 operations a day, Durable Objects 100,000 requests and 13,000 GB-s a day, static asset requests free and unlimited. Paid $5 a month: 10 million requests and 30 million CPU ms included, then $0.30 and $0.02 per million.</td>
+                <td class="qa-trap">KV writes cost ten times KV reads ($5 per million vs $0.50), and the free plan fails requests once a daily limit is hit instead of billing the overage.</td>
+              </tr>
+              <tr>
+                <th scope="row">Wants to stay on a free plan at 3 million requests a month and only pay when over 2 million</th>
+                <td><strong>Supabase Edge Functions (Pro $25)</strong></td>
+                <td><span class="price-main">$25</span><br><span class="price-sub">per month · 2M invocations included · then $2 per million</span></td>
+                <td>Supabase Pro includes 2 million Edge Function invocations a month, then $2 per million, plus 100,000 monthly active users, 8 GB disk per project, 250 GB egress, 250 GB cached egress, 100 GB file storage, 7-day backups and 7-day log retention; Edge Functions run on a Deno-based runtime with 256 MB memory and up to 400 s wall clock.</td>
+                <td class="qa-trap">$2 per million invocations is the steepest request rate of the three, and the $25 plan fee is charged whether or not you use the database, storage and bandwidth that come with it.</td>
+              </tr>
+              <tr>
+                <th scope="row">Wants to store objects and key-value data with zero egress fees</th>
+                <td><strong>Cloudflare R2 and Workers KV</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">R2 10 GB free, then $0.0185/GB-mo · zero egress · KV writes $5/M after 1M</span></td>
+                <td>R2: 10 GB storage, 1 million Class A and 10 million Class B operations free each month; then $0.0185 per GB-month, $4.50 per million Class A and $0.36 per million Class B operations, with no egress charge. Workers KV paid: 1 GB storage, 10 million reads and 1 million writes/deletes/lists a month included; extra reads $0.50 per million, writes $5 per million, storage $0.50 per GB-month.</td>
+                <td class="qa-trap">R2’s zero egress looks free, but Class A operations are $4.50 per million and KV writes $5 per million — a write-heavy app can pay more for operations than for storage.</td>
+              </tr>
+              <tr>
+                <th scope="row">Wants to keep CPU-heavy work off the bill and only pay per request</th>
+                <td><strong>Supabase Edge Functions</strong></td>
+                <td><span class="price-main">$2</span><br><span class="price-sub">per million invocations after 2M on Pro · no CPU-time charge</span></td>
+                <td>Edge Functions are billed only by invocations: 2 million included on Pro and Team, then $2 per million; CPU time is not separately metered, with a 2 s CPU limit per worker, 256 MB memory, 150 s wall clock on Free and 400 s on Pro and above, and 400 s on paid plans; regional invocation via x-region header or forceFunctionRegion parameter.</td>
+                <td class="qa-trap">No CPU-time billing is not the same as unlimited CPU: a function is killed at 2 s of CPU per worker, and a request loop that waits on I/O still runs against the 150 s free or 400 s paid wall clock.</td>
+              </tr>
+              <tr>
+                <th scope="row">Wants the cheapest paid bill at 100 million requests a month</th>
+                <td><strong>Cloudflare Workers Paid</strong></td>
+                <td><span class="price-main">$41.40</span><br><span class="price-sub">per month at 100M requests, 5 ms CPU · $1,490.40 over 3 years</span></td>
+                <td>$5 base + 90 million extra requests at $0.30 per million ($27) + 470 million extra CPU ms at $0.02 per million ($9.40); includes Workers KV, D1, Durable Objects, Queues and static asset hosting on the same account.</td>
+                <td class="qa-trap">The $0.02 per million CPU ms looks tiny until CPU per request is high: at 50 ms per request the CPU charge alone is $94 for 100 million requests — more than double the request charge.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Prices are USD before tax, checked 2027-01-02 00:45 KST. Three-year totals are 36 monthly payments at the listed rates for 10 million or 100 million requests a month at 5 ms of CPU per request, with no storage, egress, database or tax added except where stated. Fastly’s free plan is usage-based: the figures use only its published free allowances (10 million Compute requests and 100 million vCPU milliseconds a month). Supabase’s $25 Pro plan also includes database, storage and bandwidth allowances that are not valued separately here. Val Town and Deno Deploy are excluded because they are winding down.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">At 10 million requests a month with 5 ms of CPU each, <strong>Fastly Compute is $0</strong> within its 10 million request and 100 million vCPU ms free allowances, <strong>Cloudflare Workers Paid is $5.40 a month ($194.40 over three years)</strong> and <strong>Supabase Pro is $41 a month ($1,476 over three years)</strong>. At 100 million requests a month, <strong>Workers is $41.40</strong>, <strong>Fastly $65</strong> and <strong>Supabase $221</strong>. Free allowances differ sharply: Workers gives 100,000 requests a day with 10 ms CPU per request, Fastly gives 10 million requests and 100 million vCPU ms a month, and Supabase gives 500,000 invocations a month with no overage. On storage, Workers has the deepest free object tier (R2 10 GB, zero egress) but charges $5 per million KV writes; Fastly’s KV writes are $0.65 per 100,000 for the next 900,000 operations; Supabase’s free project pauses after a week of inactivity.</p>
+        <ul class="tldr-points">
+          <li><strong>Cloudflare Workers Free:</strong> $0, 100,000 requests a day across all Worker scripts (00:00 UTC reset), 10 ms CPU per request, KV 1 GB with 100,000 reads and 1,000 writes a day, D1 5 million rows read and 100,000 rows written a day with 5 GB and 10 databases, Queues 10,000 operations a day, Durable Objects 100,000 requests and 13,000 GB-s a day, static assets free and unlimited; exceeding a daily limit fails the request.</li>
+          <li><strong>Cloudflare Workers Paid:</strong> $5 a month minimum; 10 million requests and 30 million CPU ms included, then $0.30 per million requests and $0.02 per million CPU ms; KV 10 million reads, 1 million writes, 1 GB included, extra reads $0.50 per million, writes $5 per million, storage $0.50 per GB-month; D1 25 billion rows read ($0.001 per million after), 50 million rows written ($1 per million after), 5 GB included then $0.75 per GB-month, 100,000 databases then $0.10 each; Durable Objects 1 million requests ($0.15 per million after) and 400,000 GB-s ($12.50 per million after); Queues 1 million operations then $0.40 per million; Workers Logs 10 million a month then $0.05 per million.</li>
+          <li><strong>Fastly Compute:</strong> 10 million Compute requests free a month, then $0.50 per million (10M–500M), $0.49 (500M–5B), $0.48 (5B–20B), $0.45 (20B–50B), $0.40 (50B–125B), $0.30 (125B–500B), $0.20 beyond 500 billion; 100 million vCPU ms free a month, then $0.05 per million (100M–5B), $0.049 (5B–50B), $0.048 (50B–200B), $0.045 (200B–500B), $0.04 (500B–1T), $0.03 (1T–5T), $0.02 beyond 5 trillion; no monthly subscription fee printed.</li>
+          <li><strong>Fastly storage and delivery:</strong> Object Storage 5 GB free then $0.02 per GB, Class A 1,000 free then $0.0025 per 1,000, Class B 10,000 free then $0.0004 per 1,000; Key Value Store 1 GB free then $0.50 per GB, Class A 100,000 free then $0.65 per 100,000 (100K–1M), $0.60 (1M–10M), $0.55 beyond, Class B 1 million free then $0.55 per million; Secret Store 10 secrets free then $5 per secret a month; CDN requests 1 million free then $0.01 per 10,000; bandwidth 100 GB free then from $0.28 per GB.</li>
+          <li><strong>Supabase Edge Functions:</strong> Free $0 with 500,000 invocations (no overage; project paused after 1 week of inactivity; 2 active projects); Pro $25 a month with 2 million invocations then $2 per million, 100,000 monthly active users, 8 GB disk, 250 GB egress, 100 GB file storage; Team $599 a month with the same 2 million invocations then $2 per million plus SOC 2, ISO 27001, SSO and 28-day log retention; Enterprise custom; $2 per million after the quota on Pro and Team.</li>
+          <li><strong>Supabase function limits:</strong> 256 MB memory; 2 s maximum CPU per worker; wall clock 150 s on Free and 400 s on Pro and above; request idle timeout 150 s; function size 20 MB bundled locally or 5 MB server-side; 100 functions per project on Free, 1,000 on Pro, 2,000 on Team and unlimited on Enterprise; 100 secrets per project; regions are AWS regions selected automatically or specified with x-region.</li>
+          <li><strong>Why Val Town and Deno Deploy are gone:</strong> Val Town announced on 10 November 2026 that it is winding down — new signups and plan upgrades ended that day, read-only mode began 10 December 2026, all services end 10 January 2027 and billing was paused. Deno Deploy’s pricing page says “Deno Deploy will be sunset in April 2027” after Deno announced on 9 October 2026 that it is joining Cloudflare.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Free 100k req/day · $5/mo paid · R2 10 GB free</span>
+          <h3>Cloudflare Workers</h3>
+          <p class="pick-price">Free $0 (100,000 requests/day, 10 ms CPU each) · Paid $5/mo + $0.30/M requests + $0.02/M CPU ms · R2 10 GB free, zero egress</p>
+          <p>The broadest developer platform on one bill: Workers, KV, D1, Durable Objects, Queues and R2. The paid plan starts at $5 with 10 million requests and 30 million CPU ms, which makes it the cheapest of the three at 100 million requests a month.</p>
+          <a class="pick-link" href="#card-workers">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">10M req + 100M vCPU ms free every month · no monthly fee</span>
+          <h3>Fastly Compute</h3>
+          <p class="pick-price">Free 10M Compute requests/mo · 100M vCPU ms/mo free · then $0.50/M requests and $0.05/M vCPU ms · no monthly subscription printed</p>
+          <p>The only one of the three that is $0 at 10 million requests and 5 ms CPU per request, because both the request and CPU allowances are free every month. Beyond the allowances, CPU is billed at $0.05 per million vCPU ms and requests at $0.50 per million.</p>
+          <a class="pick-link" href="#card-fastly">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Free 500k invocations · $2/M after 2M on $25 Pro · no CPU meter</span>
+          <h3>Supabase Edge Functions</h3>
+          <p class="pick-price">Free $0 (500,000 invocations, no overage) · Pro $25/mo (2M invocations then $2/M) · Team $599/mo · Enterprise custom</p>
+          <p>Bills by request only: CPU time is capped at 2 s per worker but not metered. The $25 Pro plan bundles database, 100 GB file storage, 250 GB egress and 2 million invocations, which suits apps already using Supabase.</p>
+          <a class="pick-link" href="#card-supabase">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Where do Cloudflare Workers, Fastly Compute and Supabase Edge Functions hide overage and storage costs?</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Seven catches behind the free request count</p>
+            <p><strong>Workers’ free daily limit fails requests instead of billing them.</strong> Workers Free allows 100,000 requests a day across all Worker scripts and 10 ms of CPU per request; Cloudflare’s documentation says free daily limits reset at 00:00 UTC and “if you exceed any one of these limits, further operations of that type will fail with an error”. A traffic spike is an outage, not an invoice, until you move to the $5 Paid plan.</p>
+            <p><strong>Workers KV writes cost ten times reads.</strong> On Workers Paid, KV includes 10 million reads and 1 million writes, deletes and lists a month; extra reads cost $0.50 per million while writes, deletes and lists cost $5 per million, and storage is $0.50 per GB-month after 1 GB. Ten million writes a month therefore adds $45 in writes alone. R2 has zero egress and 10 GB free, but Class A operations cost $4.50 per million and Class B $0.36 per million.</p>
+            <p><strong>D1, Durable Objects and Queues are separate lines behind the $5 plan.</strong> D1 on Paid includes 25 billion rows read a month ($0.001 per million after), 50 million rows written ($1 per million after), 5 GB storage ($0.75 per GB-month after) and 100,000 databases ($0.10 per extra database, even empty). Durable Objects include 1 million requests and 400,000 GB-s, then $0.15 per million requests and $12.50 per million GB-s. Workers Logs from 1 December 2026 are 10 million a month then $0.05 per million and share the account’s observability allowance.</p>
+            <p><strong>Fastly’s free plan is usage-based, and CDN fees sit outside Compute.</strong> Fastly’s free allowances are per product per month: 10 million Compute requests and 100 million vCPU ms, but also 1 million CDN requests ($0.01 per 10,000 after) and 100 GB bandwidth (then from $0.28 per GB in the highest-priced region, as low as $0.12 in others). Exceeding one allowance creates a bill even on the free plan; there is no subscription fee printed to cap it.</p>
+            <p><strong>Fastly Key Value Store bills per operation in blocks of 100,000.</strong> The first 1 GB and 100,000 Class A operations are free, but then Class A (writes) cost $0.65 per 100,000 up to 1 million, $0.60 per 100,000 from 1 million to 10 million and $0.55 beyond; Class B (reads) are $0.55 per million after the first million. Ten million Class A operations a month cost $59.85 after the free block, while Object Storage is $0.02 per GB with 5 GB free.</p>
+            <p><strong>Supabase’s free plan cannot overage.</strong> The Edge Functions pricing page lists the Free quota at 500,000 invocations with over-usage “-” — nothing sold on top — so 3 million invocations a month forces the $25 Pro plan, which includes only 2 million invocations before $2 per million. The Free plan also pauses projects after 1 week of inactivity and allows 2 active projects. On Pro, 100 million invocations adds $196 to the $25 base.</p>
+            <p><strong>Supabase does not bill CPU time but caps it hard.</strong> Edge Functions are limited to 2 s of CPU time per worker, 256 MB of memory, 150 s of wall clock on Free and 400 s on Pro and above, a 5 MB bundled function size server-side (20 MB locally), 100 secrets and 100 functions on Free (1,000 on Pro, 2,000 on Team). A CPU-heavy loop is not billed — it is terminated.</p>
+          <p class="quote">Cloudflare Workers pricing: “Workers Free $0/mo · 100,000 requests per day (Across all of your Worker scripts, UTC+0) · 10ms CPU time per request … Workers Paid · Starting at $5/mo · 10 million requests/month included + $0.30 per additional million · 30 million CPU milliseconds/month included, $0.02 per additional million CPU milliseconds.” Fastly pricing: “Compute Requests · 10 Million Compute requests free … 10 Million - 500 Million $0.50 … Compute vCPU Milliseconds · 100 Million Compute vCPU milliseconds free … 100 Million - 5 Billion $0.05.” Supabase pricing: “Edge Functions · Invocations · 500,000 included [Free] · 2 Million included, then $2 per 1 Million [Pro].”</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do Cloudflare Workers, Fastly Compute and Supabase Edge Functions compare for requests, CPU time and storage?</h2>
+      <p class="section-lead">Every metered line with a printed price on the three official pricing pages — requests, CPU time, key-value and object storage, databases and add-ons — plus three-year totals for 10 million and 100 million requests a month.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Serverless edge runtime pricing, limits and three-year totals compared — USD before tax, checked 2027-01-02 00:45 KST</caption>
+          <thead>
+            <tr>
+              <th scope="col">Brand · Plan / item<br><span class="th-sub">runtime or storage</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">requests, CPU, storage included</span></th>
+              <th scope="col">Limit<br><span class="th-sub">what is missing or capped</span></th>
+              <th scope="col">Billing<br><span class="th-sub">terms, overage, 3-year total</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Cloudflare Workers</span>
+                <span class="prod-name">Workers Free</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">100,000 requests/day · 10 ms CPU per request · KV 1 GB</span><span class="cta-cell"><a class="cta-sm" href="https://www.cloudflare.com/plans/developer-platform/" data-tool="cloudflare-workers" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Cloudflare Workers">Check pricing</a></span></td>
+              <td>100,000 requests a day across all Worker scripts (UTC+0), 10 ms CPU per request, Workers KV 1 GB with 100,000 reads and 1,000 writes/deletes/lists a day, D1 5 million rows read and 100,000 rows written a day with 5 GB and 10 databases, Queues 10,000 operations a day, Durable Objects 100,000 requests and 13,000 GB-s a day, static asset requests free and unlimited.</td>
+              <td>Requests fail once any daily limit is exceeded; CPU capped at 10 ms per request; free KV writes only 1,000 a day; Hyperdrive and other products have their own daily limits.</td>
+              <td>$0; no overage is sold on the free daily limits; the paid plan is $5 a month minimum.</td>
+              <td class="trap-cell">The 100,000 requests a day is shared across every Worker script in the account, and exceeding it breaks the application instead of adding a charge.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Cloudflare Workers</span>
+                <span class="prod-name">Workers Paid — requests and CPU</span>
+              </th>
+              <td><span class="price-main">$5</span><span class="price-sub">per month minimum · 10M requests + 30M CPU ms included</span><span class="cta-cell"><a class="cta-sm" href="https://www.cloudflare.com/plans/developer-platform/" data-tool="cloudflare-workers" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Cloudflare Workers">Check pricing</a></span></td>
+              <td>10 million requests a month included then $0.30 per million; 30 million CPU milliseconds a month included then $0.02 per million CPU ms; no data transfer or throughput charges; static assets free and unlimited; access to KV, D1, Durable Objects, Queues and Hyperdrive on separate usage lines.</td>
+              <td>CPU above 30 million ms billed at $0.02 per million; the spending cap counts request and CPU charges but excludes the $5 subscription and does not include Durable Objects or other products; accounts can still be interrupted by the cap.</td>
+              <td>$5 a month minimum; 10 million requests at 5 ms CPU = $5.40 a month, $194.40 over 3 years; 100 million = $41.40 a month, $1,490.40 over 3 years.</td>
+              <td class="trap-cell">At 7 ms CPU for 15 million requests Cloudflare’s own example comes to $8 a month, and at 50 ms CPU for 100 million requests the CPU charge is $94 — twice the request charge.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Cloudflare Workers</span>
+                <span class="prod-name">Workers KV (paid)</span>
+              </th>
+              <td><span class="price-main">$0.50</span><span class="price-sub">per million reads · writes $5 per million · 1 GB included</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/workers/platform/pricing/" data-tool="cloudflare-workers" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Cloudflare Workers">Check pricing</a></span></td>
+              <td>10 million reads, 1 million writes, 1 million deletes, 1 million lists and 1 GB storage included each month; extra reads $0.50 per million, writes/deletes/lists $5 per million, storage $0.50 per GB-month; first 1,000 namespaces included, $0.10 per extra namespace a month.</td>
+              <td>Writes, deletes and lists are ten times the read price; free plan has only 1,000 writes a day; KV is per-key billed.</td>
+              <td>10 million reads included; 10 million writes a month = $45 after the 1 million included; read-heavy apps pay little, write-heavy apps pay a lot.</td>
+              <td class="trap-cell">KV is a key-value store with eventual consistency, not a database: every write, delete and list costs $5 per million, so counters and logs in KV can cost more than the Workers plan itself.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Cloudflare Workers</span>
+                <span class="prod-name">R2 object storage</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">10 GB + 1M Class A + 10M Class B free · zero egress</span><span class="cta-cell"><a class="cta-sm" href="https://www.cloudflare.com/plans/developer-platform/" data-tool="cloudflare-workers" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Cloudflare Workers">Check pricing</a></span></td>
+              <td>Forever free: 10 GB storage a month, 1 million Class A operations and 10 million Class B operations a month; beyond that $0.0185 per GB-month, $4.50 per million Class A operations and $0.36 per million Class B operations; zero egress fees.</td>
+              <td>Class A operations (writes, lists) are $4.50 per million, twelve times Class B; there is no included egress allowance because egress is free, but operations are billed.</td>
+              <td>50 GB stored = 40 GB × $0.0185 = $0.74 a month; 10 million Class A operations = $40.50 after the 1 million free.</td>
+              <td class="trap-cell">Zero egress is the headline, but a backup or image pipeline that lists and writes objects can pay more in Class A operations than in storage.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Cloudflare Workers</span>
+                <span class="prod-name">D1 database</span>
+              </th>
+              <td><span class="price-main">$0.75</span><span class="price-sub">per GB-month after 5 GB · 25B rows read + 50M rows written included</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/workers/platform/pricing/" data-tool="cloudflare-workers" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Cloudflare Workers">Check pricing</a></span></td>
+              <td>Paid: 25 billion rows read a month included then $0.001 per million rows, 50 million rows written a month included then $1 per million rows, 5 GB storage included then $0.75 per GB-month, 100,000 databases included then $0.10 per additional database a month; free: 5 million rows read and 100,000 rows written a day, 5 GB total, 10 databases.</td>
+              <td>Each row scanned counts as a row read, so full table scans add up; databases above 100,000 cost $0.10 each even when empty; storage billed separately from rows.</td>
+              <td>Usage billed separately from the $5 plan; storage after 5 GB at $0.75 per GB-month; $0.10 monthly per database above 100,000 even if empty.</td>
+              <td class="trap-cell">A query without an index can scan the whole table and burn the 25 billion included rows quickly; the free plan resets daily at 00:00 UTC and fails over-limit queries.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Cloudflare Workers</span>
+                <span class="prod-name">Durable Objects, Queues and Workers Logs</span>
+              </th>
+              <td><span class="price-main">$12.50</span><span class="price-sub">per million GB-s after 400,000 · Queues $0.40/M ops · Logs $0.05/M</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/workers/platform/pricing/" data-tool="cloudflare-workers" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Cloudflare Workers">Check pricing</a></span></td>
+              <td>Durable Objects on Paid: 1 million requests a month then $0.15 per million, 400,000 GB-s a month then $12.50 per million GB-s; Queues: 1 million operations a month then $0.40 per million, 10,000 queues then $0.10 per extra queue; Workers Logs from 1 December 2026: 10 million events a month then $0.05 per million, shared with Cloudflare Observability allowances.</td>
+              <td>Durable Objects bill wall-clock duration at 128 MB per object, rounded up to the next million GB-s; Queues count about 3 operations per message; Workers Logpush is paid-plan only.</td>
+              <td>Separate lines behind the $5 plan; a Durable Object running 1 million GB-s beyond the included 400,000 costs $7.50.</td>
+              <td class="trap-cell">Durable Objects idle in memory but unable to hibernate are billed for duration, and rounded-up billing turns 500,000 GB-s into a full million GB-s charge.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Fastly Compute</span>
+                <span class="prod-name">Free allowances — Compute requests and vCPU</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">10M Compute requests + 100M vCPU ms free a month · no monthly fee printed</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly-compute" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fastly Compute">Check pricing</a></span></td>
+              <td>On Fastly’s free plan: 10 million Compute requests a month free, billed per 1 million after; 100 million Compute vCPU milliseconds a month free, billed per 1 million after; code in familiar languages and deploy globally; sign up free.</td>
+              <td>The free plan is usage-based, so usage above the free allowances is billed; CDN request (1 million free) and bandwidth (100 GB free) allowances are separate; storage is billed separately (Object Storage 5 GB free, Key Value Store 1 GB free).</td>
+              <td>$0 at 10 million requests and 50 million vCPU ms; below 10 million requests and 100 million vCPU ms the Compute bill is $0.</td>
+              <td class="trap-cell">“Free” is an allowance, not a cap: one month at 20 million requests adds 10 million × $0.50 = $5, and one month at 200 million vCPU ms adds $5 — small, but there is no flat fee to cap it.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Fastly Compute</span>
+                <span class="prod-name">Compute request tiers</span>
+              </th>
+              <td><span class="price-main">$0.50</span><span class="price-sub">per 1M requests (10M–500M) · falls to $0.20 beyond 500B</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly-compute" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fastly Compute">Check pricing</a></span></td>
+              <td>0–10 million free; 10 million–500 million $0.50 per million; 500 million–5 billion $0.49; 5–20 billion $0.48; 20–50 billion $0.45; 50–125 billion $0.40; 125–500 billion $0.30; beyond 500 billion $0.20.</td>
+              <td>Rates are per 1 million requests per month and are not a subscription; the free allowance resets monthly.</td>
+              <td>100 million requests = 90 million × $0.50 = $45 a month; 1 billion = $495 plus CPU.</td>
+              <td class="trap-cell">The volume discounts only start at 500 million requests a month; small and mid-sized workloads all pay the top $0.50 per million rate.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Fastly Compute</span>
+                <span class="prod-name">Compute vCPU milliseconds</span>
+              </th>
+              <td><span class="price-main">$0.05</span><span class="price-sub">per 1M vCPU ms (100M–5B) · 100M free a month</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly-compute" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fastly Compute">Check pricing</a></span></td>
+              <td>0–100 million vCPU ms free; 100 million–5 billion $0.05 per million; 5–50 billion $0.049; 50–200 billion $0.048; 200–500 billion $0.045; 500 billion–1 trillion $0.04; 1–5 trillion $0.03; beyond 5 trillion $0.02.</td>
+              <td>CPU is metered in vCPU milliseconds, so the number depends on how much CPU the function actually uses, not wall-clock time; billed per million.</td>
+              <td>100 million requests at 5 ms CPU = 500 million vCPU ms = 400 million billed after the free 100 million × $0.05 = $20 a month.</td>
+              <td class="trap-cell">Fastly’s CPU rate is $0.05 per million vCPU ms, 2.5 times Workers’ $0.02 per million CPU ms; it only wins while usage stays under the 100 million free vCPU ms.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Fastly Compute</span>
+                <span class="prod-name">Key Value Store and Object Storage</span>
+              </th>
+              <td><span class="price-main">$0.50</span><span class="price-sub">KV per GB after 1 GB free · Class A $0.65 per 100K after 100K</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly-compute" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fastly Compute">Check pricing</a></span></td>
+              <td>Key Value Store: 1 GB free then $0.50 per GB; Class A operations 100,000 free then $0.65 per 100,000 (100K–1M), $0.60 per 100,000 (1M–10M), $0.55 beyond; Class B operations 1 million free then $0.55 per million (1M–100M), $0.50 per million (100M–1B), $0.45 beyond. Object Storage: 5 GB free then $0.02 per GB, Class A 1,000 free then $0.0025 per 1,000, Class B 10,000 free then $0.0004 per 1,000; zero egress fees.</td>
+              <td>KV Class A operations are billed per 100,000, so $0.65 per 100,000 is $6.50 per million — more than Workers’ $5 per million writes; Secret Store is $5 per secret a month after 10 free.</td>
+              <td>10 million KV Class A operations = $5.85 + $54 = $59.85 after the free block; Object Storage 50 GB = 45 GB × $0.02 = $0.90 a month.</td>
+              <td class="trap-cell">KV writes on Fastly cost $6.50 per million in the first block ($0.65 per 100,000), more expensive than Cloudflare’s $5 per million; Object Storage is cheap but operations are metered separately.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Fastly Compute</span>
+                <span class="prod-name">CDN requests, bandwidth and other lines</span>
+              </th>
+              <td><span class="price-main">$0.01</span><span class="price-sub">per 10,000 CDN requests after 1M free · bandwidth from $0.28/GB after 100 GB</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly-compute" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fastly Compute">Check pricing</a></span></td>
+              <td>CDN requests: 1 million free then $0.01 per 10,000 up to 100 million, $0.0095 beyond; bandwidth: 100 GB free a month then $0.28 per GB in the highest-priced region down to $0.12 in others (100 GB–10 TB), lower at higher volumes; Fanout 100 million minutes free then $0.50 per million; WebSockets 100 million minutes free then $0.50 per million.</td>
+              <td>Bandwidth has different rates by region; DDoS protection 500,000 requests free then $1 per 10,000; Image Optimizer and TLS are separate paid lines; growth and enterprise plans are custom quotes.</td>
+              <td>A Compute app serving 1 TB a month after the 100 GB free pays about 924 GB × $0.28 = $258.72 in bandwidth in the highest-priced region, far more than its Compute fees.</td>
+              <td class="trap-cell">Compute pricing is only part of a Fastly bill: bandwidth at $0.28 per GB can dwarf $0.50 per million requests, and rates differ by region.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Supabase</span>
+                <span class="prod-name">Free plan — Edge Functions</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">500,000 invocations/mo · no overage · project pauses after 1 week idle</span><span class="cta-cell"><a class="cta-sm" href="https://supabase.com/pricing" data-tool="supabase" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Supabase">Check pricing</a></span></td>
+              <td>Supabase Free: 500,000 Edge Function invocations a month, 500 MB database, 1 GB file storage, 5 GB egress, 5 GB cached egress, 50,000 monthly active users, shared CPU with 500 MB RAM, unlimited API requests, community support.</td>
+              <td>Free projects are paused after 1 week of inactivity; limit of 2 active projects; Edge Functions over-usage is “-” (not sold) on Free; 100 functions per project; 256 MB memory; 2 s CPU; 150 s wall clock.</td>
+              <td>$0; 500,000 invocations a month included; 3 million invocations forces the $25 Pro plan.</td>
+              <td class="trap-cell">The free plan cannot buy extra invocations and pauses the whole project after a week without activity, so a quiet app goes offline unless someone visits it.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">Supabase</span>
+                <span class="prod-name">Pro plan — Edge Functions and resources</span>
+              </th>
+              <td><span class="price-main">$25</span><span class="price-sub">per month · 2M invocations included · then $2 per million</span><span class="cta-cell"><a class="cta-sm" href="https://supabase.com/pricing" data-tool="supabase" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Supabase">Check pricing</a></span></td>
+              <td>Pro from $25 a month (first project included, additional projects from $10 a month): 2 million Edge Function invocations included then $2 per million, 100,000 monthly active users then $0.00325 each, 8 GB disk per project then $0.125 per GB, 250 GB egress then $0.09 per GB, 250 GB cached egress then $0.03 per GB, 100 GB file storage then $0.0213 per GB, daily backups stored 7 days, 7-day log retention, 1,000 functions per project, 400 s wall clock, 256 MB memory, 2 s CPU per worker; audit and invocation usage tracked in the dashboard.</td>
+              <td>Only 2 million invocations are included before $2 per million — the steepest request rate of the three; Pro does not offer invoiced payment terms; compute add-ons and log drains ($60 per drain per project) are extra.</td>
+              <td>$25 a month base; 10 million invocations = $25 + $16 = $41 a month, $1,476 over 3 years; 100 million = $25 + $196 = $221 a month, $7,956 over 3 years.</td>
+              <td class="trap-cell">The $25 plan is a bundle: an app that only uses Edge Functions still pays for database, storage and bandwidth allowances, and 10 million invocations costs $41 while Workers costs $5.40 and Fastly $0.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">Supabase</span>
+                <span class="prod-name">Team and Enterprise plans</span>
+              </th>
+              <td><span class="price-main">$599</span><span class="price-sub">per month (Team) · 2M invocations then $2/M · Enterprise custom</span><span class="cta-cell"><a class="cta-sm" href="https://supabase.com/pricing" data-tool="supabase" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Supabase">Check pricing</a></span></td>
+              <td>Team from $599 a month: everything in Pro plus SOC 2 and ISO 27001, project-scoped and read-only access, HIPAA add-on, SSO for the dashboard, AWS PrivateLink, priority email support and SLAs, 14-day backups and 28-day log retention, 2,000 functions per project; Enterprise custom with technical account management, uptime SLAs and private Slack channel.</td>
+              <td>Team still includes only 2 million Edge Function invocations before $2 per million and 100,000 monthly active users before usage rates; Enterprise pricing is custom.</td>
+              <td>Team from $599 a month; Enterprise custom; overage at the same Pro rates ($2 per million invocations).</td>
+              <td class="trap-cell">Moving to Team is for compliance and support, not lower usage rates: the $2 per million invocation price stays the same.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">15</span>
+                <span class="prod-brand">Supabase</span>
+                <span class="prod-name">Edge Function runtime limits</span>
+              </th>
+              <td><span class="price-main">Included</span><span class="price-sub">2 s CPU · 256 MB memory · 150 s Free / 400 s Pro+ wall clock</span><span class="cta-cell"><a class="cta-sm" href="https://supabase.com/docs/guides/functions/limits" data-tool="supabase" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Supabase">Check pricing</a></span></td>
+              <td>Runtime limits per worker and request: maximum memory 256 MB; maximum CPU time 2 s per worker (async I/O excluded); wall clock 150 s on Free and 400 s on Pro and above; request idle timeout 150 s; maximum function size 20 MB bundled locally or 5 MB bundled server-side; functions per project 100 Free, 1,000 Pro, 2,000 Team, unlimited Enterprise; 100 secrets per project; recursive calls 30 requests per trace in 60 s.</td>
+              <td>CPU time is a hard cap, not a billing meter; regional invocation via x-region or forceFunctionRegion, and requests sent to an explicitly chosen region are not re-routed during an outage.</td>
+              <td>No CPU-time charge; invocations are the only Edge Functions billing line.</td>
+              <td class="trap-cell">No CPU meter means CPU-heavy functions hit the 2 s wall and fail rather than costing more; moving work into background tasks still counts against the same wall clock and CPU limits.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Prices are USD before tax. Three-year totals use 36 monthly payments at 5 ms of CPU per request and no storage, egress, database or tax unless stated: at 10 million requests a month — Fastly $0, Cloudflare Workers Paid $5.40 a month ($194.40), Supabase Pro $41 a month ($1,476); at 100 million requests a month — Workers $41.40 ($1,490.40), Fastly $65 ($2,340), Supabase Pro $221 ($7,956). Fastly is usage-based with free monthly allowances and no monthly subscription fee printed. Supabase Pro’s $25 base includes database, storage and bandwidth allowances that are not valued separately here. Val Town (ends 10 January 2027) and Deno Deploy (sunset April 2027) are excluded.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What exactly does each edge runtime include at its main price point?</h2>
+      <p class="section-lead">Three cards covering free allowances, CPU and storage meters, runtime limits and the services that replaced Val Town and Deno Deploy.</p>
+
+      <div class="cards">
+        <article class="card" id="workers" aria-labelledby="card-workers-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Free 100,000 requests/day · $5/mo · R2 10 GB free</span>
+          </div>
+          <h3 id="card-workers-title">Cloudflare Workers</h3>
+          <p class="card-price">Free $0 (100,000 requests/day, 10 ms CPU) · Paid $5/mo (10M requests + 30M CPU ms) · R2 10 GB free · KV $5/M writes</p>
+          <dl class="specs">
+            <dt>Free plan</dt><dd>100,000 requests a day across all Worker scripts (UTC+0 reset), 10 ms CPU per request, Workers KV 1 GB with 100,000 reads and 1,000 writes/deletes/lists a day, D1 5 million rows read and 100,000 rows written a day with 5 GB and 10 databases, Queues 10,000 operations a day, Durable Objects 100,000 requests and 13,000 GB-s a day (SQLite backend only), Hyperdrive limited daily, static asset requests free and unlimited. Exceeding a daily limit fails further operations of that type.</dd>
+            <dt>Paid plan</dt><dd>Minimum $5 a month per account: 10 million requests included then $0.30 per million; 30 million CPU milliseconds included then $0.02 per million; no data transfer or throughput charges; static asset requests free and unlimited; a spending cap can block new invocations at a threshold, counting request and CPU charges but not the $5 subscription or Durable Objects.</dd>
+            <dt>Storage lines</dt><dd>Workers KV: 10 million reads, 1 million writes, 1 million deletes, 1 million lists and 1 GB included, extra reads $0.50 per million, writes $5 per million, storage $0.50 per GB-month. R2: 10 GB, 1 million Class A and 10 million Class B free, then $0.0185 per GB-month, $4.50 per million Class A, $0.36 per million Class B, zero egress. D1: 25 billion rows read and 50 million rows written a month included, 5 GB included then $0.75 per GB-month, 100,000 databases then $0.10 each. Durable Objects: 1 million requests and 400,000 GB-s included, then $0.15 per million requests and $12.50 per million GB-s. Queues: 1 million operations then $0.40 per million. Workers Logs from 1 December 2026: 10 million events then $0.05 per million.</dd>
+            <dt>Worked examples</dt><dd>Cloudflare’s own examples: 15 million requests at 7 ms CPU = $5 + $1.50 requests + $1.50 CPU = $8 a month; 100 million requests at 7 ms CPU = $5 + $27 + $13.40 = $45.40 a month. Our 10 million requests at 5 ms CPU = $5 + $0 + $0.40 = $5.40 a month; 100 million at 5 ms = $5 + $27 + $9.40 = $41.40 a month.</dd>
+            <dt>Currency and timestamp</dt><dd>USD before tax, checked 2027-01-02 00:45 KST on cloudflare.com/plans/developer-platform/ and developers.cloudflare.com/workers/platform/pricing/.</dd>
+            <dt>Why it is in this guide</dt><dd>Val Town is winding down (all services end 10 January 2027) and Deno Deploy is sunsetting in April 2027, so Cloudflare Workers replaced them as the active edge runtime with public pricing.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Pick Cloudflare Workers for the deepest storage and database bundle on one bill, the largest daily free request count (100,000 a day) and the cheapest bill at 100 million requests a month. Watch KV writes at $5 per million and the 10 ms CPU cap on the free plan.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Cloudflare Workers & Pages pricing</span>
+                <a class="cta" href="https://www.cloudflare.com/plans/developer-platform/" data-tool="cloudflare-workers" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Cloudflare Workers">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">Cloudflare Workers pricing docs</span>
+                <a class="cta" href="https://developers.cloudflare.com/workers/platform/pricing/" data-tool="cloudflare-workers" data-placement="card" rel="noopener" target="_blank" aria-label="Check Cloudflare Workers pricing docs">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="fastly" aria-labelledby="card-fastly-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">10M requests + 100M vCPU ms free/mo · no monthly fee</span>
+          </div>
+          <h3 id="card-fastly-title">Fastly Compute</h3>
+          <p class="card-price">Free 10M Compute requests and 100M vCPU ms a month · then $0.50/M requests and $0.05/M vCPU ms · KV $0.65 per 100K writes · Object Storage 5 GB free</p>
+          <dl class="specs">
+            <dt>Request and CPU tiers</dt><dd>Compute requests: 10 million free a month; 10–500 million $0.50 per million; 500 million–5 billion $0.49; 5–20 billion $0.48; 20–50 billion $0.45; 50–125 billion $0.40; 125–500 billion $0.30; beyond 500 billion $0.20. Compute vCPU milliseconds: 100 million free a month; 100 million–5 billion $0.05 per million; 5–50 billion $0.049; 50–200 billion $0.048; 200–500 billion $0.045; 500 billion–1 trillion $0.04; 1–5 trillion $0.03; beyond 5 trillion $0.02.</dd>
+            <dt>Plans</dt><dd>Free: start building for free and deploy with usage-based pricing; Growth: usage-based pricing with built-in volume discounts; Enterprise: custom pricing and support. No monthly subscription fee is printed on the pricing page; the free allowances are per product per month.</dd>
+            <dt>Storage</dt><dd>Object Storage: 5 GB free then $0.02 per GB, Class A 1,000 operations free then $0.0025 per 1,000, Class B 10,000 free then $0.0004 per 1,000, zero egress fees. Key Value Store: 1 GB free then $0.50 per GB; Class A 100,000 free then $0.65 per 100,000 (100K–1M), $0.60 (1M–10M), $0.55 beyond; Class B 1 million free then $0.55 per million (1M–100M), $0.50 (100M–1B), $0.45 beyond. Secret Store: 10 secrets free then $5 per secret a month.</dd>
+            <dt>Delivery add-ons around Compute</dt><dd>CDN requests 1 million free then $0.01 per 10,000 (up to 100 million) and $0.0095 beyond; bandwidth 100 GB free a month then $0.28 per GB in the highest-priced region down to $0.12 in others (100 GB–10 TB); Fanout and WebSockets 100 million minutes free then $0.50 per million; DDoS protection 500,000 requests free then $1 per 10,000; TLS beyond free domains $20 per domain, commercial CA $275.</dd>
+            <dt>Worked examples</dt><dd>10 million requests at 5 ms CPU = 50 million vCPU ms, both within the free allowances: $0 a month. 100 million requests at 5 ms CPU = $45 requests + $20 CPU = $65 a month, $2,340 over 3 years. 10 million KV Class A operations = $5.85 + $54 = $59.85 a month after the free block.</dd>
+            <dt>Currency and timestamp</dt><dd>USD before tax, checked 2027-01-02 00:45 KST on fastly.com/pricing.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Pick Fastly Compute when monthly traffic stays inside 10 million requests and 100 million vCPU ms — it is the only one of the three that is $0 at that volume — or when you need compute close to a Fastly CDN estate. Above the free allowances, CPU costs 2.5 times Workers’ rate.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Fastly pricing</span>
+                <a class="cta" href="https://www.fastly.com/pricing" data-tool="fastly-compute" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Fastly Compute">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">Fastly Compute pricing tiers</span>
+                <a class="cta" href="https://www.fastly.com/pricing" data-tool="fastly-compute" data-placement="card" rel="noopener" target="_blank" aria-label="Check Fastly Compute pricing tiers">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="supabase" aria-labelledby="card-supabase-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Free 500k invocations · $2/M after 2M on $25 Pro · no CPU meter</span>
+          </div>
+          <h3 id="card-supabase-title">Supabase Edge Functions</h3>
+          <p class="card-price">Free $0 (500,000 invocations, no overage) · Pro $25/mo (2M invocations then $2/M) · Team $599/mo · Enterprise custom</p>
+          <dl class="specs">
+            <dt>Plan ladder</dt><dd>Free $0: 500,000 Edge Function invocations included with no over-usage option, 500 MB database, 1 GB file storage, 5 GB egress, 5 GB cached egress, 50,000 monthly active users, shared CPU with 500 MB RAM, projects paused after 1 week of inactivity, limit of 2 active projects. Pro from $25 a month (first project included, additional projects from $10 a month): 2 million invocations included then $2 per million, 100,000 monthly active users then $0.00325 each, 8 GB disk per project then $0.125 per GB, 250 GB egress then $0.09 per GB, 250 GB cached egress then $0.03 per GB, 100 GB file storage then $0.0213 per GB, 7-day backups and log retention. Team from $599 a month: Pro plus SOC 2, ISO 27001, SSO, HIPAA add-on, PrivateLink, priority support and SLAs, 14-day backups, 28-day logs, 2,000 functions. Enterprise custom.</dd>
+            <dt>Invocation billing</dt><dd>The Edge Functions pricing documentation (updated 18 March 2025) lists $2 per 1 million invocations above the plan quota: Free quota 500,000 with no overage, Pro and Team 2 million then $2 per million, Enterprise custom. CPU time is not billed.</dd>
+            <dt>Runtime limits</dt><dd>Maximum memory 256 MB; maximum CPU time 2 s per worker (async I/O excluded); wall clock 150 s on Free and 400 s on Pro and above; request idle timeout 150 s; function size 20 MB bundled locally or 5 MB bundled server-side; functions per project 100 Free, 1,000 Pro, 2,000 Team, unlimited Enterprise; 100 secrets per project; 30 recursive requests per trace within 60 s; log message 10,000 characters.</dd>
+            <dt>Regions</dt><dd>Edge Functions run in AWS regions; a region can be requested with the x-region header or the forceFunctionRegion query parameter, otherwise the region is chosen automatically. Requests sent to an explicitly chosen region are not re-routed during an outage.</dd>
+            <dt>Worked examples</dt><dd>10 million invocations = $25 + 8 million × $2 per million = $41 a month, $1,476 over 3 years. 100 million invocations = $25 + 98 million × $2 = $221 a month, $7,956 over 3 years. 3 million invocations on Free is over the 500,000 quota, so the $25 Pro plan is required.</dd>
+            <dt>Currency and timestamp</dt><dd>USD before tax, checked 2027-01-02 00:45 KST on supabase.com/pricing, supabase.com/docs/guides/functions/pricing and the limits page.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Pick Supabase Edge Functions when the app already uses Supabase’s database, auth and storage and traffic stays modest, or when you want a per-request-only bill with no CPU meter. Above 2 million invocations, $2 per million is the steepest request rate here.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Supabase pricing</span>
+                <a class="cta" href="https://supabase.com/pricing" data-tool="supabase" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Supabase Edge Functions">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">Supabase Edge Functions pricing docs</span>
+                <a class="cta" href="https://supabase.com/docs/guides/functions/pricing" data-tool="supabase" data-placement="card" rel="noopener" target="_blank" aria-label="Check Supabase Edge Functions pricing docs">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> Which edge runtime prices and limits are not printed on the official pages?</h2>
+      <p class="section-lead">Figures that appear in comparisons but are missing, withdrawn or quote-only are listed here rather than guessed.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>Val Town pricing</strong> — Val Town’s pricing page carries “Val Town is shutting down on January 10, 2027” and billing was paused on 10 November 2026; its plans are no longer sold, so it was replaced by Cloudflare Workers.</li>
+              <li><strong>Deno Deploy pricing</strong> — Deno Deploy’s pricing page carries “Deno Deploy will be sunset in April 2027” after Deno announced on 9 October 2026 that it is joining Cloudflare; it was replaced by Cloudflare Workers.</li>
+              <li><strong>Fastly monthly subscription price</strong> — Fastly’s pricing page lists free allowances and usage tiers with no monthly platform fee; Growth and Enterprise are “usage-based pricing” and “custom pricing” without a printed number.</li>
+              <li><strong>Fastly bandwidth rate for every region</strong> — Bandwidth is “billed per GB per Region per month” with several region columns ($0.28 down to $0.12 per GB for 100 GB–10 TB); rates for every region are not individually named in the text we read.</li>
+              <li><strong>Supabase Enterprise price</strong> — Listed as custom; no USD amount is published.</li>
+              <li><strong>Cloudflare Workers Enterprise price</strong> — Enterprise accounts are billed based on the usage model in their contract; no public price is printed.</li>
+              <li><strong>Fastly Compute’s included egress</strong> — No egress charge is listed for Compute itself; Fastly bills bandwidth separately per GB after 100 GB free, and Object Storage lists zero egress fees.</li>
+              <li><strong>Supabase Edge Functions CPU-time rate</strong> — There is no CPU-time price line because CPU time is not billed; the limit is 2 s of CPU per worker.</li>
+          </ul>
+          <p>Anything not printed on the providers’ own pages is marked “Not disclosed” rather than estimated. Prices and limits change; confirm the checkout price and plan terms before deploying.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What did we actually verify, and how were the three edge runtimes compared?</h2>
+      <p class="section-lead">On 2027-01-02 00:45 KST we read Cloudflare’s Workers & Pages plans page and the Workers pricing documentation (requests, CPU time, KV, R2, D1, Durable Objects, Queues, Workers Logs), Fastly’s pricing page (Compute requests and vCPU ms tiers, Object Storage, Key Value Store, Secret Store, CDN requests, bandwidth), Supabase’s pricing page, Edge Functions pricing documentation and limits page, and the Val Town pricing page and wind-down announcement plus Deno Deploy’s pricing page and 9 October 2026 announcement.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">On 2027-01-02 00:45 KST we read Cloudflare’s Workers & Pages plans page and the Workers pricing documentation (requests, CPU time, KV, R2, D1, Durable Objects, Queues, Workers Logs), Fastly’s pricing page (Compute requests and vCPU ms tiers, Object Storage, Key Value Store, Secret Store, CDN requests, bandwidth), Supabase’s pricing page, Edge Functions pricing documentation and limits page, and the Val Town pricing page and wind-down announcement plus Deno Deploy’s pricing page and 9 October 2026 announcement.</p>
+        <ul class="tldr-points">
+          <li><strong>Timestamp:</strong> 2027-01-02 00:45 KST (15:45 UTC). Prices, sales and allowances can change at any time.</li>
+          <li><strong>Currency:</strong> USD before tax; all three providers list USD.</li>
+          <li><strong>What we did not test:</strong> We did not deploy functions, measure cold starts, latency, throughput or real CPU time, or run load tests; every free allowance, overage rate and runtime limit is from the official pricing and documentation pages.</li>
+          <li><strong>Three-year assumptions:</strong> 10 million or 100 million requests a month at 5 ms of CPU per request, 36 monthly payments, no storage, egress, database or tax added except where stated; Fastly’s totals use only its free monthly allowances (10 million requests, 100 million vCPU ms).</li>
+          <li><strong>Replacement rationale:</strong> Val Town announced its wind-down on 10 November 2026 (new signups ended that day, read-only 10 December 2026, all services end 10 January 2027) and Deno Deploy’s pricing page states it will be sunset in April 2027; both were replaced by active services in the same serverless edge runtime category — Cloudflare Workers and Supabase Edge Functions — with Fastly Compute kept.</li>
+          <li><strong>Supabase plan scope:</strong> Supabase’s $25 Pro and $599 Team plans include database, storage and bandwidth allowances that are not valued separately; the totals count only the plan fee and Edge Function invocations above 2 million.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before choosing an edge runtime plan?</h2>
+      <p class="section-lead">Seven checks from the free request allowance to storage operations, in the order they change the bill most.</p>
+      <ol class="steps">
+          <li>Convert the free allowance into monthly traffic: Workers Free is 100,000 requests a day (about 3 million a month) with 10 ms CPU each; Fastly Compute is 10 million requests and 100 million vCPU ms a month; Supabase Free is 500,000 invocations a month with no overage and a project pause after a week of inactivity.</li>
+          <li>Calculate CPU time, not just requests: Workers Paid includes 30 million CPU ms and charges $0.02 per million after; Fastly gives 100 million vCPU ms free and charges $0.05 per million after; Supabase caps CPU at 2 s per worker but does not bill it.</li>
+          <li>Price storage on the operations you will actually run: Workers KV writes are $5 per million after 1 million; Fastly KV Class A writes are $0.65 per 100,000 after 100,000 ($6.50 per million), R2 Class A $4.50 per million after 1 million, and Fastly Object Storage Class A $0.0025 per 1,000 after 1,000.</li>
+          <li>Check the database and queue lines behind the compute plan: Workers D1 storage is $0.75 per GB-month after 5 GB and $0.10 per extra database above 100,000; Durable Objects are $12.50 per million GB-s after 400,000; Queues are $0.40 per million operations after 1 million; Workers Logs are $0.05 per million after 10 million from 1 December 2026.</li>
+          <li>For Fastly, add CDN delivery: 1 million CDN requests free then $0.01 per 10,000, and 100 GB bandwidth free then from $0.28 per GB in the highest-priced region — 1 TB of bandwidth can cost far more than the Compute fees.</li>
+          <li>For Supabase, check the whole plan: Free pauses after a week idle and allows 2 active projects; Pro is $25 a month with 2 million invocations and 100 GB file storage; 100 million invocations adds $196 on top of the base at $2 per million.</li>
+          <li>Confirm the runtime limits fit the workload: Workers Free is capped at 10 ms CPU per request; Supabase functions have 256 MB memory, 2 s CPU and 150 s (Free) or 400 s (Pro+) wall clock, 5 MB server-side bundle and 100 functions on Free; Fastly Compute bills vCPU milliseconds so CPU-heavy code costs more.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Cloudflare Workers, Fastly Compute and Supabase Edge Functions pricing: frequently asked questions</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which edge runtime is cheapest for 10 million requests a month at 5 ms of CPU each?</span></h3>
+          <p>Fastly Compute is $0: 10 million requests and 50 million vCPU milliseconds both fall inside its monthly free allowances of 10 million requests and 100 million vCPU ms. Cloudflare Workers Paid is $5.40 a month ($5 plan + $0.40 for 20 million CPU ms above the 30 million included), or $194.40 over three years. Supabase Pro is $41 a month ($25 plan + 8 million invocations at $2 per million), or $1,476 over three years.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest at 100 million requests a month at 5 ms of CPU each?</span></h3>
+          <p>Cloudflare Workers Paid is $41.40 a month: $5 base + $27 for 90 million requests at $0.30 per million + $9.40 for 470 million CPU ms at $0.02 per million. Fastly Compute is $65 a month: $45 for 90 million requests at $0.50 per million + $20 for 400 million vCPU ms at $0.05 per million. Supabase Pro is $221 a month: $25 + 98 million invocations at $2 per million.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Why are Val Town and Deno Deploy not in this comparison?</span></h3>
+          <p>Val Town announced on 10 November 2026 that it is winding down: new signups and plan upgrades ended that day, read-only mode began 10 December 2026, all services end 10 January 2027 and billing was paused. Deno Deploy’s pricing page says “Deno Deploy will be sunset in April 2027” after Deno announced on 9 October 2026 that it is joining Cloudflare. We replaced them with Cloudflare Workers and Supabase Edge Functions.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does Cloudflare Workers bill CPU time separately from requests?</span></h3>
+          <p>Yes. Workers Free includes 10 ms of CPU per request. Workers Paid includes 10 million requests and 30 million CPU milliseconds a month, then charges $0.30 per million requests and $0.02 per million CPU milliseconds. Cloudflare’s example: 15 million requests at 7 ms CPU = $8 a month ($5 + $1.50 requests + $1.50 CPU).</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Cloudflare KV cost for writes?</span></h3>
+          <p>On Workers Paid, KV includes 10 million reads, 1 million writes, 1 million deletes, 1 million lists and 1 GB a month. Extra reads cost $0.50 per million; writes, deletes and lists cost $5 per million; storage is $0.50 per GB-month after 1 GB. Workers Free allows 1 GB with 100,000 reads and 1,000 writes a day. R2 object storage has 10 GB free and zero egress, with Class A operations at $4.50 per million after 1 million.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is Fastly Compute free, or is there a monthly fee?</span></h3>
+          <p>Fastly’s pricing page lists a Free plan with usage-based pricing and no monthly subscription fee: 10 million Compute requests and 100 million Compute vCPU milliseconds are free each month, then $0.50 per million requests and $0.05 per million vCPU ms. CDN requests (1 million free then $0.01 per 10,000), bandwidth (100 GB free then from $0.28 per GB), object storage and key-value storage are billed separately.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How is Supabase Edge Functions billed?</span></h3>
+          <p>By invocations only. The Free plan includes 500,000 invocations a month with no overage option; Pro ($25 a month) and Team ($599 a month) include 2 million invocations and charge $2 per million after that; Enterprise is custom. CPU time is not billed, but functions are capped at 2 s of CPU per worker and 256 MB of memory.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What happens if I exceed a free daily limit on Cloudflare Workers?</span></h3>
+          <p>The free plan does not sell overage on its daily limits: Cloudflare’s documentation says daily limits reset at 00:00 UTC and further operations of that type fail with an error if you exceed any limit. To keep serving traffic you need the $5 a month Workers Paid plan.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does Fastly Key Value Store cost more than Cloudflare KV?</span></h3>
+          <p>Per write, yes in the first block: Fastly KV Class A operations cost $0.65 per 100,000 after the first 100,000, which is $6.50 per million, then $0.60 per 100,000 from 1 million to 10 million; Cloudflare KV writes cost $5 per million after 1 million. Fastly Object Storage is cheaper per operation ($0.0025 per 1,000 Class A after 1,000) but separate from KV.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Can Supabase Edge Functions run in a region I choose?</span></h3>
+          <p>Yes. Supabase’s regional invocation documentation says you can specify a region programmatically with the Supabase client library, the x-region header or the forceFunctionRegion query parameter; otherwise the region is chosen automatically. Requests sent to an explicitly chosen region are not automatically re-routed during an outage.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official pricing, documentation and announcement pages read on 2027-01-02 00:45 KST. No affiliate links.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Cloudflare Workers & Pages pricing</span></h3>
+          <p>Workers Free 100,000 requests a day and 10 ms CPU per request; Workers Paid from $5 a month with 10 million requests and 30 million CPU ms; KV and R2 free allowances and rates: <a href="https://www.cloudflare.com/plans/developer-platform/" rel="noopener">cloudflare.com developer platform pricing</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Cloudflare Workers pricing documentation</span></h3>
+          <p>Request and CPU rates, KV, R2, D1, Queues, Durable Objects and Workers Logs pricing, free daily limits and spending cap, published examples: <a href="https://developers.cloudflare.com/workers/platform/pricing/" rel="noopener">developers.cloudflare.com Workers pricing</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Fastly pricing</span></h3>
+          <p>Compute requests and vCPU ms free allowances and tiers, Object Storage, Key Value Store, Secret Store, CDN requests, bandwidth, Fanout, WebSockets, DDoS protection, TLS: <a href="https://www.fastly.com/pricing" rel="noopener">fastly.com/pricing</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Supabase pricing</span></h3>
+          <p>Free, Pro, Team and Enterprise plan prices and allowances; Edge Functions 500,000 invocations on Free, 2 million then $2 per million on Pro and Team; project pause after 1 week of inactivity: <a href="https://supabase.com/pricing" rel="noopener">supabase.com/pricing</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Supabase Edge Functions pricing docs</span></h3>
+          <p>$2 per 1 million invocations above the plan quota; Free 500,000 with no overage; Pro and Team 2 million; Enterprise custom: <a href="https://supabase.com/docs/guides/functions/pricing" rel="noopener">supabase.com Edge Functions pricing</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Supabase Edge Functions limits</span></h3>
+          <p>256 MB memory, 2 s CPU per worker, 150 s Free / 400 s Pro+ wall clock, 150 s idle timeout, 20 MB local / 5 MB server-side bundle, functions per project 100/1,000/2,000/unlimited, 100 secrets: <a href="https://supabase.com/docs/guides/functions/limits" rel="noopener">supabase.com Edge Functions limits</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>Supabase regional invocation</span></h3>
+          <p>x-region header, forceFunctionRegion parameter, automatic region selection and no re-routing on explicit region during outages: <a href="https://supabase.com/docs/guides/functions/regional-invocation" rel="noopener">supabase.com regional invocation</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">8.</span><span>Val Town pricing and wind-down</span></h3>
+          <p>Pricing page banner “Val Town is shutting down on January 10, 2027”; announcement of 10 November 2026: new signups and upgrades ended that day, read-only 10 December 2026, all services end 10 January 2027, billing paused: <a href="https://blog.val.town/winding-down" rel="noopener">blog.val.town winding down</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">9.</span><span>Deno Deploy pricing and announcement</span></h3>
+          <p>Pricing page banner “Deno Deploy will be sunset in April 2027”; announcement of 9 October 2026 that the Deno team is joining Cloudflare: <a href="https://deno.com/blog/cloudflare" rel="noopener">deno.com/blog/cloudflare</a></p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices and terms were checked on 2027-01-02 00:45 KST (15:45 UTC) in USD before tax and may change. This page is independent research, is not affiliated with Cloudflare, Fastly, Supabase, Val Town or Deno, and has no affiliate or sponsored links. We did not deploy or benchmark the runtimes. Three-year totals are our own arithmetic on the stated assumptions (10 million or 100 million requests a month at 5 ms CPU per request); Supabase’s plan fee covers database, storage and bandwidth allowances not valued separately. Val Town (ends 10 January 2027) and Deno Deploy (sunset April 2027) were replaced by Cloudflare Workers and Supabase Edge Functions.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

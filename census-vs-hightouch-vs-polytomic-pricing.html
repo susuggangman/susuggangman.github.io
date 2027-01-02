@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>센서스(파이브트란 활성화) vs 하이트터치 vs 폴리토믹 2027: 역방향 전송 행 한도·활성화별 요금 곡선 함정</title>
+  <meta name="description" content="2027-01-02 확인한 센서스·하이트터치·폴리토믹 요금: 센서스는 이제 파이브트란 활성화로 팔리고 월 활성화 행 3,500건까지 무료, 1만 행에 월 $199.25부터이며, 하이트터치는 활성 동기화 2개까지 무료이고 유료 단가는 비공개, 폴리토믹은 상담 기준 월 $500부터입니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/census-vs-hightouch-vs-polytomic-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/census-vs-hightouch-vs-polytomic-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/census-vs-hightouch-vs-polytomic-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/census-vs-hightouch-vs-polytomic-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/census-vs-hightouch-vs-polytomic-pricing.html">
+  <meta property="og:title" content="센서스(파이브트란 활성화) vs 하이트터치 vs 폴리토믹 2027: 역방향 전송 행 한도·활성화별 요금 곡선 함정">
+  <meta property="og:description" content="역방향 전송 세 곳의 행 한도와 활성화별 요금 곡선, 3년 총액 비교.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/census-vs-hightouch-vs-polytomic-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="센서스·하이트터치·폴리토믹 역방향 전송 요금 비교">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="센서스(파이브트란 활성화) vs 하이트터치 vs 폴리토믹 2027: 역방향 전송 행 한도·활성화별 요금 곡선 함정">
+  <meta name="twitter:description" content="역방향 전송 세 곳의 행 한도와 활성화별 요금 곡선, 3년 총액 비교.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/census-vs-hightouch-vs-polytomic-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "센서스(파이브트란 활성화) vs 하이트터치 vs 폴리토믹 2027: 역방향 전송 행 한도·활성화별 요금 곡선 함정",
+  "url": "https://a2alabs.dev/census-vs-hightouch-vs-polytomic-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2027-01-02 확인한 센서스·하이트터치·폴리토믹 요금: 센서스는 이제 파이브트란 활성화로 팔리고 월 활성화 행 3,500건까지 무료, 1만 행에 월 $199.25부터이며, 하이트터치는 활성 동기화 2개까지 무료이고 유료 단가는 비공개, 폴리토믹은 상담 기준 월 $500부터입니다.",
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "파이브트란 활성화 무료 요금제 — $0 무료 약관 2026-10-20 발효",
+      "description": "파이브트란 플랫폼의 역방향 전송 활성화와 함께 데이터 적재 50만 행, 모델 실행 5,000회, dbt 스테이트 1,000단위를 월 제공합니다.",
+      "url": "https://www.fivetran.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "파이브트란 활성화 일반 — 5,000행 — 월 $102.13 기본 $5 + 백만 행당 $19,426.94",
+      "description": "일반 요금제 정가, 활성화마다 별도의 곡선으로 계산합니다.",
+      "url": "https://www.fivetran.com/legal/service-consumption-table",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "파이브트란 활성화 일반 — 5만 행 — 월 $259.13 기본 $199.25 + 1만 행 초과분 백만 행당 $1,497.11",
+      "description": "활성화 하나로 한 달에 바뀐 행 5만 개를 보냅니다.",
+      "url": "https://www.fivetran.com/legal/service-consumption-table",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "파이브트란 활성화 일반 — 150만 행 — 월 $647.12 기본 $563.81 + 100만 행 초과분 백만 행당 $166.62",
+      "description": "서비스 소비 표에 실린 공식 계산 예시입니다.",
+      "url": "https://www.fivetran.com/legal/service-consumption-table",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "파이브트란 활성화 엔터프라이즈 — 1만 5,000행 — 월 $479.01 기본 $464.11 + 1만 행 초과분 백만 행당 $2,979.44",
+      "description": "공식 계산 예시로, 엔터프라이즈에서 활성화 행 1만 5,000건을 보낸 경우입니다.",
+      "url": "https://www.fivetran.com/legal/service-consumption-table",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "하이트터치 기본 역방향 전송(무료) — $0 월 활성 동기화 2개",
+      "description": "목적지와 목적지 유형 무제한, 사용자 좌석 무제한, 한도 안에서 동기화 실행 무제한, 1시간 단위 동기화.",
+      "url": "https://hightouch.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "하이트터치 셀프 요금제 — 미공개 문서상 활성 동기화 10개, 단가 없음",
+      "description": "월 활성 동기화 10개까지, 목적지·좌석·동기화 실행 무제한, 작업 공간 1개, 1시간 단위 동기화.",
+      "url": "https://docs.hightouch.com/pricing/ss-pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "하이트터치 비즈니스·고객 데이터 플랫폼 — 맞춤 견적 기본 이용료 + 활성 동기화 사용량 과금",
+      "description": "열 단위 계보, 데이터 시험 자동화, 관측성, 기업 보안, 통합 로그인, 감사 기록, 맞춤 가동 보장. 고객 데이터 플랫폼은 고객 스튜디오, 개인화 인터페이스, 신원 통합을 더합니다.",
+      "url": "https://docs.hightouch.com/pricing/bt-pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "폴리토믹 일반 — 월 $500부터 공개 기준선, 상담으로 결정",
+      "description": "데이터베이스·창고·스프레드시트·앱·인터페이스와 동기화, 여러 동기화 목적지, 실시간 채팅 지원.",
+      "url": "https://www.polytomic.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "폴리토믹 엔터프라이즈 — 맞춤 견적 단가 미공개",
+      "description": "일반의 모든 기능에 사내 설치, 통합 로그인, 전담 엔지니어, 전화 지원.",
+      "url": "https://www.polytomic.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/census-vs-hightouch-vs-polytomic-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "센서스는 아직 살 수 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "센서스는 이제 파이브트란 활성화로 팔립니다. getcensus.com/pricing은 파이브트란 요금 페이지로 넘어가고, 센서스 이전 자주 묻는 질문은 활성화(구 센서스)가 2026-10-15 통합 경험을 출시했고 2027-01-15 작업 공간과 인터페이스 1판이 종료된다고 적습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "파이브트란 활성화 요금은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "무료 요금제는 월 활성화 행 3,500건까지입니다. 일반 정가는 1만 행까지 기본 $5 + 백만 행당 $19,426.94, 1만 행 초과 $199.25 + $1,497.11, 100만 행 초과 $563.81 + $166.62입니다. 활성화 하나에 5만 행이면 월 $259.13입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "파이브트란이 활성화마다 따로 매기는 이유는?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "파이브트란은 활성화에 속한 동기화를 합쳐 활성화별로 월 활성화 행을 세고, 용량 혜택이 활성화 하나하나에 적용되며 활성화를 합쳐 더 싼 단가에 도달할 수 없다고 밝힙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "파이브트란 무료 행이 3,500건을 넘으면 어떻게 되나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "첫 초과 달에는 안내가 오고 다음 달까지 새 연결과 활성화가 막힙니다. 12개월 안에 두 번째 초과 달이 오면 무료 자격이 끝나고 업체가 활성화를 멈추거나 계정을 정지할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "하이트터치 요금은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본 역방향 전송은 월 활성 동기화 2개까지 무료이고 목적지와 좌석이 무제한입니다. 셀프, 비즈니스, 고객 데이터 플랫폼은 달러 단가를 공개하지 않으며 모두 견적입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "하이트터치의 활성 동기화는 무엇인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지난 달력 월에 한 번이라도 실행된 모든 동기화입니다. 나중에 삭제하거나 꺼 둔 동기화와 시험 동기화도 포함되며 매달 달력 월 초에 초기화됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "폴리토믹 요금은 얼마인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "폴리토믹은 요금이 월 $500부터 시작한다고 밝힙니다. 일반과 엔터프라이즈 모두 상담으로 사며 엔터프라이즈는 사내 설치, 통합 로그인, 전담 엔지니어, 전화 지원을 더합니다. 14일 무료 체험이 있고 무료 요금제는 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "한 달 5만 행이면 어디가 싼가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "활성 동기화 2개 안에 들어가면 하이트터치가 $0입니다. 파이브트란 활성화 일반은 활성화 하나에 월 $259.13(연 $3,109.56)이고, 폴리토믹은 상담 기준 월 $500(연 $6,000)부터입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "파이브트란은 삭제한 행도 세나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예. 2026년 1월부터 추가·변경·삭제가 모두 유료 월 활성화 행으로 계산되고 기록 모드의 반복 변경도 과금됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "좌석당 요금을 받는 곳이 있나?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "하이트터치는 무료와 셀프 요금제에서 사용자 좌석을 제한하지 않고 월간 추적 이용자로 과금하지 않는다고 밝힙니다. 파이브트란과 폴리토믹은 요금 페이지에 활성화의 좌석당 가격을 공개하지 않습니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "센서스 vs 하이트터치 vs 폴리토믹 요금 비교",
+      "item": "https://a2alabs.dev/census-vs-hightouch-vs-polytomic-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "센서스(파이브트란 활성화) vs 하이트터치 vs 폴리토믹 2027: 역방향 전송 행 한도·활성화별 요금 곡선 함정",
+  "description": "2027-01-02 확인한 센서스·하이트터치·폴리토믹 요금: 센서스는 이제 파이브트란 활성화로 팔리고 월 활성화 행 3,500건까지 무료, 1만 행에 월 $199.25부터이며, 하이트터치는 활성 동기화 2개까지 무료이고 유료 단가는 비공개, 폴리토믹은 상담 기준 월 $500부터입니다.",
+  "url": "https://a2alabs.dev/census-vs-hightouch-vs-polytomic-pricing.html",
+  "image": "https://a2alabs.dev/en/og/census-vs-hightouch-vs-polytomic-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">센서스 vs 하이트터치 vs 폴리토믹 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">확인 2027-01-02 03:10 KST · 미국 달러</li>
+      <li>역방향 전송 · 월 활성화 행, 활성 동기화, 견적 전용 요금제</li>
+      <li>파이브트란 활성화(센서스) · 하이트터치 · 폴리토믹</li>
+    </ul>
+    <h1>
+      센서스(파이브트란 활성화) vs 하이트터치 vs 폴리토믹 2027: 역방향 전송 행 한도·활성화별 요금 곡선 함정
+      <span class="h1-sub">역방향 전송 셋 중 복사한 행 하나의 값을 보여 주는 곳은 어디이고, 같은 데이터를 여러 목적지로 나누면 청구액은 어떻게 변할까?</span>
+    </h1>
+    <div class="lede">
+      <p>센서스, 하이트터치, 폴리토믹 모두 데이터 창고의 행을 고객 관리 시스템이나 광고 플랫폼, 스프레드시트로 복사하지만, 요금 표를 그대로 보여 주는 곳은 한 곳뿐입니다. 센서스는 이제 파이브트란 활성화라는 이름으로 팔립니다. getcensus.com/pricing은 파이브트란 요금 페이지로 넘어가고, 파이브트란은 활성화별로 세는 월 활성화 행의 정가를 공개합니다. 3,500행까지 무료이고 일반 요금제 기준 1만 행에 월 $199.25부터입니다. 하이트터치는 활성 동기화 2개까지 무료이며 유료 요금제의 달러 단가는 공개하지 않습니다. 폴리토믹은 상담을 거쳐 월 $500부터 시작한다고 안내합니다.</p>
+      <p>이 글은 공개된 무료 한도, 행을 세는 규칙, 같은 데이터를 여러 활성화로 나눌 때 청구액이 어떻게 달라지는지, 그리고 한 달 5만 행을 보내는 경우의 3년 총액을 비교합니다. 모든 링크는 업체 공식 페이지로 바로 연결하며 제휴 링크는 쓰지 않았습니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-02T03:10+09:00">2027-01-02 03:10 KST</time> (18:10 UTC)</li>
+      <li><strong>기준</strong>공식 요금 페이지, 파이브트란 서비스 소비 표와 무료 요금제 약관, 센서스 이전 자주 묻는 질문, 하이트터치 요금 문서</li>
+      <li><strong>통화</strong>미국 달러, 세금 전</li>
+      <li><strong>플랜</strong>파이브트란 활성화 무료·일반·엔터프라이즈·비즈니스 크리티컬 · 하이트터치 기본 역방향 전송(무료)·셀프·비즈니스·고객 데이터 플랫폼 · 폴리토믹 일반·엔터프라이즈</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-02 03:10 KST · USD · 역방향 전송 요금 · official pages · Prices may change</p>
+        <p>모든 수치는 2027-01-02 03:10 KST에 파이브트란 요금 페이지(getcensus.com/pricing이 넘어가는 곳), 2026-11-01 발효 서비스 소비 표 V.11, 2026-10-20 발효 무료 요금제 약관, 센서스 이전 자주 묻는 질문, 하이트터치 요금 페이지와 요금 문서, 폴리토믹 요금 페이지에서 직접 읽었습니다. 업체가 단가를 공개하지 않은 곳은 다른 업체 가격으로 추정하지 않고 미공개로 적었습니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 한 달에 5만 행을 동기화하면 센서스(파이브트란 활성화)·하이트터치·폴리토믹 요금은 얼마일까?</h2>
+      <p class="section-lead">가격은 2027-01-02에 확인한 공식 정가입니다. 기준은 데이터 창고에서 고객 관리 시스템의 객체 하나로 한 달에 바뀐 행 5만 개를 한 활성화로 보내는 경우입니다. 파이브트란은 활성화마다 내려가는 곡선으로 행을 매기고, 하이트터치는 활성 동기화 수로 매기되 유료 단가가 없으며, 폴리토믹의 공개 기준선은 상담 기준 월 $500입니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · 센서스 vs 하이트터치 vs 폴리토믹 · 확인 2027-01-02 03:10 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">빠른 답: 센서스(파이브트란 활성화)·하이트터치·폴리토믹 한눈에 보기 (미국 달러, 세금 전)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">목적지가 두 곳 이하인 첫 프로젝트</th>
+                <td><strong>하이트터치 기본 역방향 전송</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">월 활성 동기화 2개 · 목적지와 좌석 무제한</span></td>
+                <td>목적지 수와 사용자 좌석 무제한, 1시간 단위 동기화, 월 처리 한도 1억 건, 작업 공간 1개.</td>
+                <td class="qa-trap">활성 동기화는 지난 달력 월에 한 번이라도 실행된 동기화를 모두 세므로, 시험 실행이나 중간에 꺼 버린 동기화도 포함돼 시험 두 번이면 무료 한도가 끝납니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">고객 관리 시스템 한 곳으로 한 달 5만 행을 보내는 작은 운영</th>
+                <td><strong>파이브트란 활성화 일반</strong></td>
+                <td><span class="price-main">월 $259.13</span><br><span class="price-sub">활성화 하나에 5만 행 · 기본 $199.25 + 1만 행 초과분 백만 행당 $1,497.11</span></td>
+                <td>역방향 전송도 파이브트란 일반 사용량 모델로 돌아가 데이터 적재와 역방향 전송을 한 청구서로 처리하며, 새 활성화는 14일 무료 체험이 됩니다.</td>
+                <td class="qa-trap">같은 5만 행을 1만 행짜리 활성화 다섯 개로 나누면 각각 $199.25씩 월 $996.25가 되어 거의 네 배가 됩니다. 활성화마다 곡선이 새로 시작하기 때문입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">몇천 행짜리 아주 작은 첫 활성화</th>
+                <td><strong>파이브트란 활성화 일반</strong></td>
+                <td><span class="price-main">월 $102.13</span><br><span class="price-sub">활성화 하나에 5,000행 · 기본 $5 + 첫 구간 백만 행당 $19,426.94</span></td>
+                <td>같은 일반 요금표가 적용되며, 파이브트란 무료 요금제가 월 활성화 행 3,500건까지는 과금 없이 커버합니다.</td>
+                <td class="qa-trap">첫 구간은 백만 행당 $19,426.94로, 5,000행이면 월 $102.13이고 1만 행이면 월 $199.25입니다. 곡선이 싸지는 것은 10만 행을 넘어가야 시작됩니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">활성 동기화 10개 이상이 필요하고 가격이 투명한 곳을 원하는 팀</th>
+                <td><strong>폴리토믹 일반</strong></td>
+                <td><span class="price-main">월 $500부터</span><br><span class="price-sub">공개된 최저가 · 상담을 통해 계약</span></td>
+                <td>데이터베이스·창고·스프레드시트·앱·인터페이스와 양방향 동기화, 여러 동기화 목적지, 실시간 채팅 지원, 14일 무료 체험.</td>
+                <td class="qa-trap">무료 요금제가 없고 일반과 엔터프라이즈 모두 상담을 거치며, 페이지가 언급하는 기본 요금제는 설명도 가격도 없습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">한 달 활성화 행 150만 건과 통합 로그인이 필요한 기업</th>
+                <td><strong>파이브트란 활성화 일반 또는 엔터프라이즈</strong></td>
+                <td><span class="price-main">월 $647.12</span><br><span class="price-sub">활성화 하나에 150만 행 일반 · 엔터프라이즈는 100만 행 기본 $1,018.78 + 백만 행당 $207.75</span></td>
+                <td>일반 요금제 150만 행은 기본 $563.81 + 0.5 × $166.62입니다. 엔터프라이즈는 파이브트란 요금제에 묶인 기능을 더하며 통합 로그인과 사설 연결은 엔터프라이즈 또는 비즈니스 크리티컬 조건에 있습니다.</td>
+                <td class="qa-trap">용량 혜택은 활성화 하나하나에 적용됩니다. 파이브트란은 활성화를 합쳐 더 싼 단가에 도달할 수 없다고 명시합니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">2027-01-02 03:10 KST에 파이브트란 서비스 소비 표 V.11(2026-11-01 발효), 무료 요금제 약관(2026-10-20 발효), 센서스 이전 자주 묻는 질문, 하이트터치 요금 페이지와 요금 문서, 폴리토믹 요금 페이지에서 확인했습니다. 5만 행 시나리오는 활성화 하나가 목적지 객체 하나로 보낸다고 가정했습니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">활성화 하나로 한 달 5만 행을 보내면 파이브트란 활성화 일반은 월 $259.13으로 연 $3,109.56, 3년 $9,328.68입니다. 같은 행을 1만 행짜리 활성화 다섯 개로 나누면 월 $996.25가 됩니다. 하이트터치는 활성 동기화 2개까지 $0이고 그 위 요금은 공개하지 않습니다. 폴리토믹의 공개 기준선은 상담 기준 월 $500(연 $6,000, 3년 $18,000)입니다. 파이브트란 무료 요금제는 월 활성화 행 3,500건까지이고, 첫 구간이 백만 행당 $19,426.94라 5,000행짜리 작은 활성화도 월 $102.13입니다.</p>
+        <ul class="tldr-points">
+          <li>센서스는 이제 파이브트란 활성화입니다. getcensus.com/pricing은 파이브트란 요금 페이지로 넘어가고, 센서스 이전 자주 묻는 질문은 2026-10-15 통합 경험 출시와 2027-01-15 작업 공간·인터페이스 1판 종료를 알립니다.</li>
+          <li>파이브트란 무료 요금제는 데이터 적재 50만 행, 활성화 3,500행, 모델 실행 5,000회를 월 한도로 주며 계정은 하나만 허용합니다. 첫 초과 달에는 다음 달까지 새 연결과 활성화가 막히고, 12개월 안에 두 번째 초과가 오면 무료 자격이 끝납니다.</li>
+          <li>파이브트란 활성화 일반 정가는 1만 행까지 기본 $5 + 백만 행당 $19,426.94, 1만 행 초과는 $199.25 + $1,497.11, 10만 행 초과는 $333.99 + $255.36, 100만 행 초과는 $563.81 + $166.62, 1,600만 행 초과는 $3,063.10 + $35.23입니다.</li>
+          <li>파이브트란은 활성화마다 월 활성화 행을 세고 활성화를 합쳐 단가를 낮출 수 없게 합니다. 공식 예시는 150만 행 월 $647.12, 엔터프라이즈 1만 5,000행 월 $479.01입니다.</li>
+          <li>2026년 1월부터 파이브트란은 추가·변경·삭제를 모두 유료 행으로 세고 기록 모드의 반복 변경도 과금합니다. 새 활성화는 14일 무료 체험이 됩니다.</li>
+          <li>하이트터치 기본 역방향 전송은 활성 동기화 2개까지 무료이며 목적지·좌석·동기화 실행 무제한, 1시간 단위 동기화, 월 처리 한도 1억 건을 줍니다.</li>
+          <li>하이트터치 문서는 활성 동기화 10개를 주는 셀프 요금제를 설명하지만 가격은 없고, 요금 페이지에는 무료 기본, 고객 데이터 플랫폼, 에이전트 마케팅 플랫폼만 있으며 뒤의 둘은 사용량 기준 견적입니다.</li>
+          <li>하이트터치의 활성 동기화는 지난 달력 월에 한 번이라도 실행된 모든 동기화로, 삭제하거나 꺼 둔 동기화와 시험 실행도 포함되며 매달 초에 초기화됩니다.</li>
+          <li>폴리토믹은 상담 기준 월 $500부터라는 기준선만 공개합니다. 일반과 엔터프라이즈 모두 상담으로 계약하고, 사내 설치·통합 로그인·전담 엔지니어·전화 지원은 엔터프라이즈 기능이며 무료 요금제는 없습니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">활성 동기화 2개 무료 · 유료 단가 비공개</span>
+          <h3>하이트터치 기본 역방향 전송</h3>
+          <p class="pick-price">$0 · 월 활성 동기화 2개 · 목적지와 좌석 무제한</p>
+          <p>모델 하나나 둘만 밀어 넣는다면 가장 단순한 무료 선택지입니다. 다만 시험 실행과 꺼 둔 동기화도 활성 동기화에 들어가고, 그 위 유료 요금제는 모두 견적입니다.</p>
+          <a class="pick-link" href="#card-hightouch">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">유일한 공개 요금표 · 5만 행 월 $259.13</span>
+          <h3>파이브트란 활성화(센서스) 일반</h3>
+          <p class="pick-price">$199.25 + 1만 행 초과분 백만 행당 $1,497.11 · 5만 행 월 $259.13</p>
+          <p>셋 중 행당 가격을 공개한 유일한 업체입니다. 큰 활성화 하나에는 유리하고 작은 활성화 여러 개에는 불리하며, 첫 1만 행에는 백만 행당 $19,426.94가 붙습니다.</p>
+          <a class="pick-link" href="#card-fivetran">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">공개 기준선이 가장 높음 · 상담 기준 월 $500</span>
+          <h3>폴리토믹 일반</h3>
+          <p class="pick-price">월 $500부터(연 $6,000) · 14일 무료 체험 · 무료 요금제 없음</p>
+          <p>역방향 전송을 포함해 여러 방향 동기화를 다루는 플랫폼입니다. $500은 상담에서 정하는 기준선이지 셀프 가입 가격이 아니고, 통합 로그인이나 사내 설치가 필요하면 엔터프라이즈로 올라갑니다.</p>
+          <a class="pick-link" href="#card-polytomic">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 어떤 청구 규칙이 역방향 전송 요금을 동기화 하나 기준보다 훨씬 비싸게 만들까?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">활성화마다 새로 시작하는 곡선, 조용히 끝나는 무료 행, 꺼 둬도 세는 동기화</p>
+            <p>파이브트란은 활성화마다 따로 곡선을 그립니다. 월 활성화 행은 그 활성화에 속한 모든 활성화 동기화를 합쳐 세고, 파이브트란은 용량 혜택이 활성화 하나하나에 적용되며 활성화를 합쳐 더 싼 단가에 도달할 수 없다고 분명히 적습니다. 결과가 두 가지입니다. 첫째, 작은 활성화는 비쌉니다. 첫 구간이 백만 행당 $19,426.94라 5,000행이 월 $102.13, 1만 행이 월 $199.25입니다. 둘째, 같은 행을 여러 목적지로 퍼뜨리면 기본요금이 곱해집니다. 활성화 하나에 5만 행은 월 $259.13이지만 1만 행짜리 활성화 다섯 개면 월 $996.25입니다.</p>
+            <p>무료 등급은 크게 예고 없이 끝납니다. 파이브트란 무료 요금제는 월 활성화 행 3,500건만 주고, 한 달이라도 넘기면 다음 달까지 새 연결과 활성화가 막히며, 12개월 안에 두 번째 초과가 오면 무료 자격이 사라지고 업체가 활성화를 멈추거나 계정을 정지할 수 있습니다. 하이트터치 무료 등급은 목적지와 좌석은 넉넉하지만 활성 동기화 2개로 제한되는데, 활성 동기화는 지난 달력 월에 한 번이라도 실행된 모든 동기화라 시험 실행이나 이후에 꺼 버린 것도 포함됩니다.</p>
+            <p>셋 중 둘의 유료 요금은 상담 전까지 보이지 않습니다. 하이트터치 요금 페이지에는 무료 기본 역방향 전송, 고객 데이터 플랫폼, 에이전트 마케팅 플랫폼만 있고, 문서는 비즈니스 요금제가 보통 기본 이용료에 활성 동기화 사용량 과금을 더한 구조이며 고객 스튜디오나 개인화 인터페이스 같은 추가 기능이 붙는다고 설명합니다. 폴리토믹은 월 $500을 시작 기준선으로 적지만 이름이 붙은 두 요금제 모두 예약 양식으로 연결되고, 일반이 기반으로 삼는 기본 요금제는 설명도 가격도 없습니다.</p>
+          <p class="quote">“일반 요금제에서 활성화 행 150만 건의 월 가격은 $563.81 + $166.62 × 0.5 = $647.12입니다.” — 파이브트란 서비스 소비 표 V.11(2026-11-01 발효), 2027-01-02 03:10 KST 확인</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> 요금제·행 한도·청구 규칙은 나란히 어떻게 다른가?</h2>
+      <p class="section-lead">별도 표기가 없으면 미국 달러 기준입니다. 파이브트란은 활성화별 월 활성화 행을, 하이트터치는 활성 동기화를 세고 폴리토믹은 상담 기준 월 이용료를 팔기 때문에 한도 칸에는 각 업체가 세는 단위를 적었습니다. 공개 단가가 없는 곳은 미공개로 적었습니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>역방향 전송 요금제·행 한도·청구 규칙 (2027-01-02 03:10 KST 확인)</caption>
+          <thead>
+            <tr>
+              <th scope="col">요금제<br><span class="th-sub">업체, 모델</span></th>
+              <th scope="col">가격<br><span class="th-sub">미국 달러, 세금 전</span></th>
+              <th scope="col">포함 범위<br><span class="th-sub">기본 제공</span></th>
+              <th scope="col">한도<br><span class="th-sub">용량, 좌석, 원천</span></th>
+              <th scope="col">청구<br><span class="th-sub">약정, 계산 단위</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 숨기는 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">파이브트란 활성화</span>
+                <span class="prod-name">무료 요금제</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">무료 약관 2026-10-20 발효</span><span class="cta-cell"><a class="cta-sm" href="https://www.fivetran.com/pricing" data-tool="fivetran" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 파이브트란 활성화">요금 확인</a></span></td>
+              <td>파이브트란 플랫폼의 역방향 전송 활성화와 함께 데이터 적재 50만 행, 모델 실행 5,000회, dbt 스테이트 1,000단위를 월 제공합니다.</td>
+              <td>월 활성화 행 3,500건, 계정 하나만 허용.</td>
+              <td>월 단위, 첫 초과 달에는 다음 달까지 새 연결과 활성화가 막힘.</td>
+              <td class="trap-cell">12개월 안에 두 번째 초과 달이 오면 무료 자격이 끝나고 업체가 활성화를 멈추거나 계정을 정지할 수 있습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">파이브트란 활성화</span>
+                <span class="prod-name">일반 — 5,000행</span>
+              </th>
+              <td><span class="price-main">월 $102.13</span><span class="price-sub">기본 $5 + 백만 행당 $19,426.94</span><span class="cta-cell"><a class="cta-sm" href="https://www.fivetran.com/legal/service-consumption-table" data-tool="fivetran" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 파이브트란 활성화">요금 확인</a></span></td>
+              <td>일반 요금제 정가, 활성화마다 별도의 곡선으로 계산합니다.</td>
+              <td>월 활성화 행 5,000건, 추가·변경·삭제를 모두 셉니다.</td>
+              <td>월 구매 또는 연 용량 계획, 백만 행 미만 구간도 비례 계산.</td>
+              <td class="trap-cell">첫 구간이 가장 가파릅니다. 1만 행이면 이미 월 $199.25이고, 10만 행을 넘어야 백만 행당 $255.36으로 내려갑니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">파이브트란 활성화</span>
+                <span class="prod-name">일반 — 5만 행</span>
+              </th>
+              <td><span class="price-main">월 $259.13</span><span class="price-sub">기본 $199.25 + 1만 행 초과분 백만 행당 $1,497.11</span><span class="cta-cell"><a class="cta-sm" href="https://www.fivetran.com/legal/service-consumption-table" data-tool="fivetran" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 파이브트란 활성화">요금 확인</a></span></td>
+              <td>활성화 하나로 한 달에 바뀐 행 5만 개를 보냅니다.</td>
+              <td>월 활성화 행 5만 건, 10만 행이면 $333.99, 50만 행이면 $436.13.</td>
+              <td>월 단위, 새 활성화는 14일 무료 체험.</td>
+              <td class="trap-cell">1만 행짜리 활성화 다섯 개면 각각 $199.25로 월 $996.25가 됩니다. 활성화마다 기본요금과 첫 구간 단가를 따로 내기 때문입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">파이브트란 활성화</span>
+                <span class="prod-name">일반 — 150만 행</span>
+              </th>
+              <td><span class="price-main">월 $647.12</span><span class="price-sub">기본 $563.81 + 100만 행 초과분 백만 행당 $166.62</span><span class="cta-cell"><a class="cta-sm" href="https://www.fivetran.com/legal/service-consumption-table" data-tool="fivetran" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 파이브트란 활성화">요금 확인</a></span></td>
+              <td>서비스 소비 표에 실린 공식 계산 예시입니다.</td>
+              <td>활성화 하나에 월 활성화 행 150만 건.</td>
+              <td>월 단위, 한 달에 여러 번 동기화해도 행은 한 번만 셉니다.</td>
+              <td class="trap-cell">100만 행을 넘으면 기본요금만 $563.81이라 활성화를 자주 끄고 다시 만드는 방식은 비쌉니다. 1,600만 행이면 기본요금이 $3,063.10으로 뜁니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">파이브트란 활성화</span>
+                <span class="prod-name">엔터프라이즈 — 1만 5,000행</span>
+              </th>
+              <td><span class="price-main">월 $479.01</span><span class="price-sub">기본 $464.11 + 1만 행 초과분 백만 행당 $2,979.44</span><span class="cta-cell"><a class="cta-sm" href="https://www.fivetran.com/legal/service-consumption-table" data-tool="fivetran" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 파이브트란 활성화">요금 확인</a></span></td>
+              <td>공식 계산 예시로, 엔터프라이즈에서 활성화 행 1만 5,000건을 보낸 경우입니다.</td>
+              <td>같은 용량에서 엔터프라이즈 정가는 일반보다 약 25% 높습니다.</td>
+              <td>보통 연 주문서, 약정 사용 할인이 적용됩니다.</td>
+              <td class="trap-cell">같은 1만 5,000행이 일반 요금제면 월 $206.74로 절반도 안 되므로, 엔터프라이즈 용량 단가는 포함 기능과 할인이 함께 있을 때만 의미가 있습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">하이트터치</span>
+                <span class="prod-name">기본 역방향 전송(무료)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">월 활성 동기화 2개</span><span class="cta-cell"><a class="cta-sm" href="https://hightouch.com/pricing" data-tool="hightouch" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 하이트터치">요금 확인</a></span></td>
+              <td>목적지와 목적지 유형 무제한, 사용자 좌석 무제한, 한도 안에서 동기화 실행 무제한, 1시간 단위 동기화.</td>
+              <td>월 활성 동기화 2개, 조직당 작업 공간 1개, 월 처리 한도 1억 건.</td>
+              <td>월 단위, 활성 동기화 수는 매달 달력 월 초에 초기화.</td>
+              <td class="trap-cell">그 달에 한 번이라도 실행된 동기화는 시험이나 중간에 꺼 버린 것까지 활성 동기화로 셉니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">하이트터치</span>
+                <span class="prod-name">셀프 요금제</span>
+              </th>
+              <td><span class="price-main">미공개</span><span class="price-sub">문서상 활성 동기화 10개, 단가 없음</span><span class="cta-cell"><a class="cta-sm" href="https://docs.hightouch.com/pricing/ss-pricing" data-tool="hightouch" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 하이트터치">요금 확인</a></span></td>
+              <td>월 활성 동기화 10개까지, 목적지·좌석·동기화 실행 무제한, 작업 공간 1개, 1시간 단위 동기화.</td>
+              <td>월 활성 동기화 10개, 월 처리 한도 1억 건.</td>
+              <td>월 단위, 요금 페이지에 이 요금제가 없으므로 견적이 어느 요금제를 쓰는지 확인해야 함.</td>
+              <td class="trap-cell">셀프 요금제는 동기화 주기가 1시간까지라 5분·15분 동기화가 필요하면 견적 전용인 비즈니스로 올라갑니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">하이트터치</span>
+                <span class="prod-name">비즈니스·고객 데이터 플랫폼</span>
+              </th>
+              <td><span class="price-main">맞춤 견적</span><span class="price-sub">기본 이용료 + 활성 동기화 사용량 과금</span><span class="cta-cell"><a class="cta-sm" href="https://docs.hightouch.com/pricing/bt-pricing" data-tool="hightouch" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 하이트터치">요금 확인</a></span></td>
+              <td>열 단위 계보, 데이터 시험 자동화, 관측성, 기업 보안, 통합 로그인, 감사 기록, 맞춤 가동 보장. 고객 데이터 플랫폼은 고객 스튜디오, 개인화 인터페이스, 신원 통합을 더합니다.</td>
+              <td>업체에 따르면 월간 추적 이용자 한도가 없고 원천·목적지·좌석 상한도 없습니다.</td>
+              <td>견적, 보통 기본 이용료에 활성 동기화 사용량 과금이 포함될 수 있고 선택 기능이 더해집니다.</td>
+              <td class="trap-cell">단가표가 없어 단위 가격, 추가 기능 가격, 초과 조건을 모두 서면으로 요청해야 합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">폴리토믹</span>
+                <span class="prod-name">일반</span>
+              </th>
+              <td><span class="price-main">월 $500부터</span><span class="price-sub">공개 기준선, 상담으로 결정</span><span class="cta-cell"><a class="cta-sm" href="https://www.polytomic.com/pricing" data-tool="polytomic" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 폴리토믹">요금 확인</a></span></td>
+              <td>데이터베이스·창고·스프레드시트·앱·인터페이스와 동기화, 여러 동기화 목적지, 실시간 채팅 지원.</td>
+              <td>데이터 양, 동기화 주기, 연결 방식에 따라 상담에서 정합니다.</td>
+              <td>14일 무료 체험, 두 요금제 모두 상담 예약, 무료 요금제 없음.</td>
+              <td class="trap-cell">일반이 기반으로 삼는다는 기본 요금제는 가격도 설명도 없어서 $500은 셀프 가입 가격이 아니라 기준선입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">폴리토믹</span>
+                <span class="prod-name">엔터프라이즈</span>
+              </th>
+              <td><span class="price-main">맞춤 견적</span><span class="price-sub">단가 미공개</span><span class="cta-cell"><a class="cta-sm" href="https://www.polytomic.com/pricing" data-tool="polytomic" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 폴리토믹">요금 확인</a></span></td>
+              <td>일반의 모든 기능에 사내 설치, 통합 로그인, 전담 엔지니어, 전화 지원.</td>
+              <td>맞춤, 사내 설치와 통합 로그인은 엔터프라이즈 전용.</td>
+              <td>상담을 통한 견적.</td>
+              <td class="trap-cell">통합 로그인이나 자체 설치는 엔터프라이즈에만 있어 하나만 필요해도 계정 전체가 월 $500 기준선에서 벗어납니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">2027-01-02 03:10 KST 확인. 파이브트란 수치는 2026-11-01 발효 서비스 소비 표 V.11의 세금 전 정가이며 새 활성화는 14일 무료 체험입니다. 하이트터치는 요금 페이지와 문서 모두 유료 단가를 공개하지 않습니다. 폴리토믹의 $500은 시작 기준선으로만 적혀 있고 두 요금제 모두 상담으로 판매합니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 업체의 청구서는 어떻게 만들어지고 어디에서 뛰는가?</h2>
+      <p class="section-lead">파이브트란은 활성화마다 따로 내려가는 월 활성화 행 곡선을, 하이트터치는 무료 등급만 공개한 활성 동기화 단위를, 폴리토믹은 상담으로 정하는 월 기준선을 팝니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-fivetran" aria-labelledby="card-card-fivetran-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">활성화별 행 곡선 · 3,500행 무료 · 공개 요금표</span>
+          </div>
+          <h3 id="card-card-fivetran-title">파이브트란 활성화(센서스) — 활성화별 행 과금, 3,500행 무료</h3>
+          <p class="card-price">무료 활성화 행 3,500건 · 일반 1만 행 $199.25, 5만 행 $259.13, 150만 행 $647.12 · 엔터프라이즈와 비즈니스 크리티컬은 더 높음</p>
+          <dl class="specs">
+            <dt>이름 변경</dt><dd>센서스는 2025년 파이브트란에 합류했고 getcensus.com/pricing은 이제 파이브트란 요금 페이지로 넘어갑니다. 센서스 이전 자주 묻는 질문은 활성화(구 센서스)가 2026-10-15 통합 경험을 출시했고 2027-01-15 작업 공간과 인터페이스 1판이 종료된다고 적습니다.</dd>
+            <dt>과금 단위</dt><dd>월 활성화 행. 청구 월에 추가·변경·삭제된 고유 기본 키를 한 달에 한 번, 활성화마다 따로 셉니다. 파이브트란은 용량 혜택이 활성화 하나하나에 적용되고 활성화를 합칠 수 없다고 밝힙니다.</dd>
+            <dt>일반 정가</dt><dd>1만 행까지 기본 $5 + 백만 행당 $19,426.94, 1만 행 초과 $199.25 + $1,497.11, 10만 행 초과 $333.99 + $255.36, 100만 행 초과 $563.81 + $166.62, 1,600만 행 초과 $3,063.10 + $35.23, 6,400만 행 초과 $4,754.21 + $7.00.</dd>
+            <dt>무료 한도</dt><dd>월 활성화 행 3,500건, 데이터 적재 행 50만 건, 모델 실행 5,000회를 주며 계정 하나만 허용합니다. 첫 초과 달에는 다음 달까지 새 연결·활성화가 막히고, 12개월 안에 두 번째 초과가 오면 자격이 끝납니다.</dd>
+            <dt>2026년 변경과 체험</dt><dd>2026년 1월부터 추가·변경·삭제가 모두 유료 행으로 계산되고 기록 모드의 반복 변경도 과금됩니다. 새 활성화는 14일 무료 체험을 받습니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 셋 중 유일한 공개 요금표이고, 행을 하나 또는 두 개의 큰 활성화에 모을 수 있다면 가장 좋은 선택입니다. 행을 여러 목적지로 나누거나 작은 활성화를 여러 개 두는 순간 청구액이 급등합니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">공식 요금 페이지</span>
+                <a class="cta" href="https://www.fivetran.com/pricing" data-tool="fivetran" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 파이브트란 활성화(센서스)">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">서비스 소비 표</span>
+                <a class="cta" href="https://www.fivetran.com/legal/service-consumption-table" data-tool="fivetran" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 서비스 소비 표">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-hightouch" aria-labelledby="card-card-hightouch-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">활성 동기화 · 2개 무료 · 유료 단가 비공개</span>
+          </div>
+          <h3 id="card-card-hightouch-title">하이트터치 — 활성 동기화 기준, 2개 무료, 유료는 견적</h3>
+          <p class="card-price">무료 활성 동기화 2개 $0 · 셀프 요금제는 10개로 안내되지만 가격 없음 · 비즈니스 맞춤 견적</p>
+          <dl class="specs">
+            <dt>과금 단위</dt><dd>활성 동기화. 지난 달력 월에 한 번 이상 실행된 모든 동기화로, 나중에 삭제하거나 꺼 둔 동기화와 시험 실행도 포함되며 매달 초에 초기화됩니다.</dd>
+            <dt>무료 요금제</dt><dd>기본 역방향 전송 무료: 월 활성 동기화 2개, 목적지 수와 유형 무제한, 사용자 좌석 무제한, 동기화 실행 무제한, 1시간 단위 동기화, 작업 공간 1개, 월 처리 한도 1억 건.</dd>
+            <dt>셀프 요금제</dt><dd>문서에는 월 활성 동기화 10개와 같은 1시간 제한, 1억 건 처리 한도가 적혀 있지만 가격은 없습니다. 요금 페이지는 무료 기본과 견적 전용 제품 두 개만 보여 줍니다.</dd>
+            <dt>비즈니스와 고객 데이터 플랫폼</dt><dd>비즈니스 요금은 보통 기본 이용료에 활성 동기화 사용량 과금이 포함될 수 있고 고객 스튜디오, 개인화 인터페이스, 인공지능 의사결정 같은 추가 기능이 붙습니다. 단가는 공개되지 않습니다.</dd>
+            <dt>과금하지 않는 것</dt><dd>셀프 요금제에서 목적지, 목적지 유형, 사용자 좌석, 동기화 실행 수에 제한이 없고 업체는 월간 추적 이용자로 요금을 매기지 않는다고 밝힙니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 동기화 두 개면 충분한 팀에는 가장 좋은 무료 요금제입니다. 두 개를 넘는 순간 가격이 견적 뒤로 사라지고, 시험 동기화와 꺼 둔 동기화도 한도에 들어갑니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">공식 요금 페이지</span>
+                <a class="cta" href="https://hightouch.com/pricing" data-tool="hightouch" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 하이트터치">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">셀프 요금 문서</span>
+                <a class="cta" href="https://docs.hightouch.com/pricing/ss-pricing" data-tool="hightouch" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — 셀프 요금 문서">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-polytomic" aria-labelledby="card-card-polytomic-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">상담 판매 · 월 $500부터 · 무료 요금제 없음</span>
+          </div>
+          <h3 id="card-card-polytomic-title">폴리토믹 — 양방향 동기화, 상담 기준 월 $500부터</h3>
+          <p class="card-price">일반 월 $500부터 · 엔터프라이즈 맞춤 · 14일 무료 체험</p>
+          <dl class="specs">
+            <dt>공개 가격</dt><dd>요금 페이지 제목이 ‘가격은 월 $500부터 시작합니다’라고 밝힙니다. 일반과 엔터프라이즈 모두 결제 대신 상담 예약으로 이어져 $500은 상담에서 정하는 기준선입니다.</dd>
+            <dt>일반</dt><dd>기본의 모든 기능에 데이터베이스·창고·스프레드시트·앱·인터페이스와 동기화, 여러 동기화 목적지, 실시간 채팅 지원.</dd>
+            <dt>엔터프라이즈</dt><dd>일반의 모든 기능에 사내 설치, 통합 로그인, 전담 엔지니어, 전화 지원.</dd>
+            <dt>기본 요금제와 체험</dt><dd>페이지가 기본 요금제를 언급하지만 설명도 가격도 없고, 14일 무료 체험만 있습니다. 무료 요금제는 없습니다.</dd>
+            <dt>가격 요소</dt><dd>페이지에 단위 가격이 없으며 데이터 양, 동기화 주기, 연결 방식은 상담에서 정합니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 단순 역방향 전송을 넘어 양방향 동기화가 필요하고 상담 절차에 부담이 없는 팀에 맞습니다. 다만 계획에 쓸 수 있는 숫자는 월 $500 기준선뿐이고 통합 로그인은 엔터프라이즈로 올라갑니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">공식 요금 페이지</span>
+                <a class="cta" href="https://www.polytomic.com/pricing" data-tool="polytomic" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 폴리토믹">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 공식 페이지에 없어서 비교할 수 없는 항목은 무엇인가?</h2>
+      <p class="section-lead">셋 중 둘의 유료 요금은 견적에만 있고, 한 업체 페이지는 이름을 붙인 요금제 하나를 정의하지 않습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>하이트터치 유료 단가</strong> — 요금 페이지와 문서 모두 셀프·비즈니스·고객 데이터 플랫폼의 활성 동기화당 가격, 기본 이용료, 초과 조건, 최소 약정을 공개하지 않습니다.</li>
+              <li><strong>하이트터치 셀프 요금제의 판매 여부</strong> — 문서는 활성 동기화 10개짜리 셀프 요금제를 설명하지만 요금 페이지에는 무료 기본과 견적 전용 제품 두 개만 있어 견적이 어느 요금제를 쓰는지 불분명합니다.</li>
+              <li><strong>폴리토믹 단위 가격</strong> — 월 $500 기준선만 적혀 있고 데이터 양, 동기화 주기, 연결 방식별 가격과 초과 조건, 엔터프라이즈 요금은 공개되지 않습니다.</li>
+              <li><strong>폴리토믹 기본 요금제</strong> — 일반이 ‘기본의 모든 기능에 더한’ 구조라고만 하고 기본 요금제의 설명과 가격은 페이지에 없습니다.</li>
+              <li><strong>파이브트란 요금제별 기능 배치</strong> — 표에는 세 요금제의 정가가 있지만 통합 로그인, 사설 연결, 사용자 권한이 활성화 요금에서 어느 요금제에 들어가는지는 요금 페이지에 적혀 있지 않습니다.</li>
+              <li><strong>센서스 기존 계약 조건</strong> — getcensus.com/pricing이 파이브트란으로 넘어가고, 이전 자주 묻는 질문은 기존 센서스 계약의 요금이나 전환 방식을 공개하지 않습니다.</li>
+              <li><strong>파이브트란 활성화 체험 한도</strong> — 새 활성화가 14일 무료라고만 하고 체험 기간 행 한도는 적지 않습니다.</li>
+              <li><strong>하이트터치 처리 한도 초과 처리</strong> — 월 1억 건 처리 한도를 언급하지만 초과 시 어떻게 되는지와 비용은 공개하지 않습니다.</li>
+          </ul>
+          <p>업체가 단가를 공개하지 않은 곳은 다른 업체 가격으로 추정하지 않고 미공개로 적었습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 이 비교에서 실제로 확인한 가격·용량·가정은 무엇인가?</h2>
+      <p class="section-lead">아래 모든 수치는 2027-01-02 03:10 KST에 업체 공식 요금 페이지, 소비 표, 요금제 약관, 요금 문서에서 직접 읽었습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">아래 모든 수치는 2027-01-02 03:10 KST에 업체 공식 요금 페이지, 소비 표, 요금제 약관, 요금 문서에서 직접 읽었습니다.</p>
+        <ul class="tldr-points">
+          <li>확인 시각은 2027-01-02 03:10 KST(협정 세계시 18:10)이며, 가격은 세금을 뺀 미국 달러 정가이고 바뀔 수 있습니다.</li>
+          <li>파이브트란 수치는 2026-11-01 발효 서비스 소비 표 V.11, 무료 한도는 2026-10-20 발효 무료 약관, 이름 변경은 센서스 이전 자주 묻는 질문에서 확인했습니다.</li>
+          <li>하이트터치 한도는 공식 요금 페이지와 셀프·비즈니스 요금 문서에서 확인했고, 두 곳 모두 유료 달러 단가를 적지 않습니다.</li>
+          <li>폴리토믹 수치는 공식 요금 페이지의 월 $500 기준선, 일반·엔터프라이즈 기능 목록, 14일 체험뿐입니다.</li>
+          <li>5만 행 시나리오는 활성화 하나가 목적지 객체 하나로 바뀐 행을 한 달에 한 번 보낸다고 가정했습니다. 실제 월 활성화 행은 추가·변경·삭제에 따라 달라집니다.</li>
+          <li>계정을 만들거나 요금제를 구매하거나 동기화를 시험하지 않았고, 총액에는 세금과 파이브트란 데이터 적재 비용을 넣지 않았습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 역방향 전송 도구를 가격으로 고르기 전에 무엇을 확인해야 할까?</h2>
+      <p class="section-lead">광고 단가를 비교하기 전에 내 창고 동기화로 아래 여섯 가지를 확인해 보세요.</p>
+      <ol class="steps">
+          <li>동기화 수가 아니라 행 수를 세세요. 파이브트란은 그 달에 추가·변경·삭제된 고유 행을 활성화별로 한 달에 한 번 셉니다.</li>
+          <li>데이터셋이 아니라 활성화 수를 세세요. 파이브트란 일반에서 5만 행을 1만 행짜리 활성화 다섯 개로 나누면 월 $996.25로 활성화 하나($259.13)의 네 배 가까이 됩니다.</li>
+          <li>그 달에 한 번이라도 돌 동기화를 모두 적으세요. 하이트터치에서는 시험이나 꺼 버린 동기화도 활성 동기화로 셉니다.</li>
+          <li>필요한 동기화 주기를 확인하세요. 하이트터치 무료와 셀프 요금제는 1시간 단위까지라 더 짧은 주기는 견적 전용 비즈니스가 필요합니다.</li>
+          <li>폴리토믹에 월 $500 기준선이 무엇을 포함하는지, 통합 로그인과 사내 설치가 엔터프라이즈 전용인지 물어보세요.</li>
+          <li>무료 요금제에 기대기 전에 활성화 행이 파이브트란의 3,500행 한도 안에 들어오는지, 두 번째 초과 때 계정이 정지될 수 있다는 조건을 확인하세요.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>센서스는 아직 살 수 있나?</span></h3>
+          <p>센서스는 이제 파이브트란 활성화로 팔립니다. getcensus.com/pricing은 파이브트란 요금 페이지로 넘어가고, 센서스 이전 자주 묻는 질문은 활성화(구 센서스)가 2026-10-15 통합 경험을 출시했고 2027-01-15 작업 공간과 인터페이스 1판이 종료된다고 적습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>파이브트란 활성화 요금은 얼마인가?</span></h3>
+          <p>무료 요금제는 월 활성화 행 3,500건까지입니다. 일반 정가는 1만 행까지 기본 $5 + 백만 행당 $19,426.94, 1만 행 초과 $199.25 + $1,497.11, 100만 행 초과 $563.81 + $166.62입니다. 활성화 하나에 5만 행이면 월 $259.13입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>파이브트란이 활성화마다 따로 매기는 이유는?</span></h3>
+          <p>파이브트란은 활성화에 속한 동기화를 합쳐 활성화별로 월 활성화 행을 세고, 용량 혜택이 활성화 하나하나에 적용되며 활성화를 합쳐 더 싼 단가에 도달할 수 없다고 밝힙니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>파이브트란 무료 행이 3,500건을 넘으면 어떻게 되나?</span></h3>
+          <p>첫 초과 달에는 안내가 오고 다음 달까지 새 연결과 활성화가 막힙니다. 12개월 안에 두 번째 초과 달이 오면 무료 자격이 끝나고 업체가 활성화를 멈추거나 계정을 정지할 수 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>하이트터치 요금은 얼마인가?</span></h3>
+          <p>기본 역방향 전송은 월 활성 동기화 2개까지 무료이고 목적지와 좌석이 무제한입니다. 셀프, 비즈니스, 고객 데이터 플랫폼은 달러 단가를 공개하지 않으며 모두 견적입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>하이트터치의 활성 동기화는 무엇인가?</span></h3>
+          <p>지난 달력 월에 한 번이라도 실행된 모든 동기화입니다. 나중에 삭제하거나 꺼 둔 동기화와 시험 동기화도 포함되며 매달 달력 월 초에 초기화됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>폴리토믹 요금은 얼마인가?</span></h3>
+          <p>폴리토믹은 요금이 월 $500부터 시작한다고 밝힙니다. 일반과 엔터프라이즈 모두 상담으로 사며 엔터프라이즈는 사내 설치, 통합 로그인, 전담 엔지니어, 전화 지원을 더합니다. 14일 무료 체험이 있고 무료 요금제는 없습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>한 달 5만 행이면 어디가 싼가?</span></h3>
+          <p>활성 동기화 2개 안에 들어가면 하이트터치가 $0입니다. 파이브트란 활성화 일반은 활성화 하나에 월 $259.13(연 $3,109.56)이고, 폴리토믹은 상담 기준 월 $500(연 $6,000)부터입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>파이브트란은 삭제한 행도 세나?</span></h3>
+          <p>예. 2026년 1월부터 추가·변경·삭제가 모두 유료 월 활성화 행으로 계산되고 기록 모드의 반복 변경도 과금됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>좌석당 요금을 받는 곳이 있나?</span></h3>
+          <p>하이트터치는 무료와 셀프 요금제에서 사용자 좌석을 제한하지 않고 월간 추적 이용자로 과금하지 않는다고 밝힙니다. 파이브트란과 폴리토믹은 요금 페이지에 활성화의 좌석당 가격을 공개하지 않습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-02 03:10 KST에 직접 읽은 업체 공식 페이지와 문서입니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>파이브트란 — 요금</span></h3>
+          <p>https://www.fivetran.com/pricing — getcensus.com/pricing이 넘어가는 곳. 무료 요금제에 데이터 적재 50만 행, 활성화 3,500행, 모델 실행 5,000회가 포함.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>파이브트란 — 서비스 소비 표 V.11</span></h3>
+          <p>https://www.fivetran.com/legal/service-consumption-table — 일반·엔터프라이즈·비즈니스 크리티컬 활성화 행 정가 구간, 공식과 계산 예시.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>파이브트란 — 무료 요금제 약관</span></h3>
+          <p>https://www.fivetran.com/legal/free-plan-terms — 활성화 행 3,500건, 첫 번째와 두 번째 초과 달 규칙, 2026-10-20 발효.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>파이브트란 — 센서스 이전 자주 묻는 질문</span></h3>
+          <p>https://fivetran.com/docs/activations/census-migration-faq — 센서스의 2025년 파이브트란 합류, 2026-10-15 통합 경험, 2027-01-15 작업 공간·인터페이스 1판 종료, 활성화 14일 체험.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>파이브트란 — 사용량 기반 요금</span></h3>
+          <p>https://fivetran.com/docs/usage-based-pricing — 월 활성화 행 정의, 추가·변경·삭제 포함, 활성화별 계산.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>하이트터치 — 요금</span></h3>
+          <p>https://hightouch.com/pricing — 기본 역방향 전송 무료(활성 동기화 2개), 고객 데이터 플랫폼과 에이전트 마케팅 플랫폼은 사용량 기준.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>하이트터치 — 셀프·비즈니스 요금 문서</span></h3>
+          <p>https://docs.hightouch.com/pricing/ss-pricing 및 https://docs.hightouch.com/pricing/bt-pricing — 활성 동기화 10개, 1시간 제한, 1억 건 처리 한도, 활성 동기화 정의, 기본 이용료 구조.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">8.</span><span>폴리토믹 — 요금</span></h3>
+          <p>https://www.polytomic.com/pricing — 월 $500부터, 일반·엔터프라이즈 기능 목록, 14일 체험.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격은 2027-01-02 03:10 KST에 확인한 세금 전 정가이며 바뀔 수 있습니다. 제휴·협찬 링크가 없습니다: 이 페이지의 모든 링크는 업체 공식 사이트로 바로 연결되며 수수료를 받지 않습니다. 센서스는 getcensus.com/pricing이 파이브트란으로 넘어가므로 현재 제품명인 파이브트란 활성화로 적었습니다. 계정을 만들거나 요금제를 구매하거나 동기화를 시험하지 않았습니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

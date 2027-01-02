@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Census (Fivetran Activations) vs Hightouch vs Polytomic 2027: Reverse ETL Row Limits and Per-Activation Pricing Traps</title>
+  <meta name="description" content="Census vs Hightouch vs Polytomic pricing checked 2027-01-02: Census is now Fivetran Activations, with 3,500 free activation rows and Standard rates of $199.25 a month at 10,000 rows, Hightouch is free for 2 active syncs and hides paid rates, and Polytomic starts at $500 a month by sales call.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/census-vs-hightouch-vs-polytomic-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/census-vs-hightouch-vs-polytomic-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/census-vs-hightouch-vs-polytomic-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/census-vs-hightouch-vs-polytomic-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/census-vs-hightouch-vs-polytomic-pricing.html">
+  <meta property="og:title" content="Census (Fivetran Activations) vs Hightouch vs Polytomic 2027: Reverse ETL Row Limits and Per-Activation Pricing Traps">
+  <meta property="og:description" content="Reverse ETL row limits and per-activation pricing traps in Fivetran Activations (Census), Hightouch and Polytomic, with 3-year totals.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/census-vs-hightouch-vs-polytomic-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Census vs Hightouch vs Polytomic reverse ETL pricing comparison">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Census (Fivetran Activations) vs Hightouch vs Polytomic 2027: Reverse ETL Row Limits and Per-Activation Pricing Traps">
+  <meta name="twitter:description" content="Reverse ETL row limits and per-activation pricing traps in Fivetran Activations (Census), Hightouch and Polytomic, with 3-year totals.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/census-vs-hightouch-vs-polytomic-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Census (Fivetran Activations) vs Hightouch vs Polytomic 2027: Reverse ETL Row Limits and Per-Activation Pricing Traps",
+  "url": "https://a2alabs.dev/en/census-vs-hightouch-vs-polytomic-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Census vs Hightouch vs Polytomic pricing checked 2027-01-02: Census is now Fivetran Activations, with 3,500 free activation rows and Standard rates of $199.25 a month at 10,000 rows, Hightouch is free for 2 active syncs and hides paid rates, and Polytomic starts at $500 a month by sales call.",
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Fivetran Activations Free Plan — $0 free plan terms effective 2026-10-20",
+      "description": "Reverse ETL activations on the Fivetran platform, with 500,000 connection rows, 5,000 model runs and 1,000 dbt State units a month alongside.",
+      "url": "https://www.fivetran.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Fivetran Activations Standard — 5,000 MAR — $102.13/month $5 base + $19,426.94 per million rows",
+      "description": "List price on the Standard plan; each activation is metered on its own curve.",
+      "url": "https://www.fivetran.com/legal/service-consumption-table",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Fivetran Activations Standard — 50,000 MAR — $259.13/month $199.25 + $1,497.11 per million rows above 10,000",
+      "description": "One activation sending 50,000 updated rows a month.",
+      "url": "https://www.fivetran.com/legal/service-consumption-table",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Fivetran Activations Standard — 1.5M MAR — $647.12/month $563.81 + $166.62 per million rows above 1M",
+      "description": "Official worked example from the service consumption table.",
+      "url": "https://www.fivetran.com/legal/service-consumption-table",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Fivetran Activations Enterprise — 15,000 MAR — $479.01/month $464.11 + $2,979.44 per million rows above 10,000",
+      "description": "Official worked example: 15,000 activation rows on Enterprise.",
+      "url": "https://www.fivetran.com/legal/service-consumption-table",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Hightouch Basic Reverse ETL (Free) — $0 2 active syncs a month",
+      "description": "Unlimited destinations and destination types, unlimited user seats, unlimited sync runs within the cap, hourly sync frequency.",
+      "url": "https://hightouch.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Hightouch Self-serve plan — Not disclosed docs list 10 active syncs; no rate published",
+      "description": "Up to 10 active syncs a month with no limits on destinations, seats or sync runs; one workspace; hourly sync frequency.",
+      "url": "https://docs.hightouch.com/pricing/ss-pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Hightouch Business / Composable CDP — Custom quote platform fee plus consumption on active syncs",
+      "description": "Column-level lineage, data CI/CD, observability, enterprise security, SSO, audit logs, custom SLAs; Composable CDP adds Customer Studio, Personalization API and Identity Resolution.",
+      "url": "https://docs.hightouch.com/pricing/bt-pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Polytomic Standard — From $500/month published floor, agreed on a call",
+      "description": "Sync to and from databases, warehouses, spreadsheets, apps and APIs, multiple sync destinations, live chat support.",
+      "url": "https://www.polytomic.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Polytomic Enterprise — Custom quote price not disclosed",
+      "description": "Everything in Standard plus on-premise deployment, single sign-on, a dedicated engineer and phone support.",
+      "url": "https://www.polytomic.com/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/census-vs-hightouch-vs-polytomic-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Census still sold?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Census is now sold as Fivetran Activations. getcensus.com/pricing redirects to Fivetran's pricing page, and Fivetran's Census Migration FAQ says Activations (previously Census) launched a unified experience on 2026-10-15 and retires workspaces and API V1 on 2027-01-15."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Fivetran Activations cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Free Plan covers 3,500 activation rows a month. Standard list price is $5 plus $19,426.94 per million rows up to 10,000, $199.25 plus $1,497.11 per million above 10,000, and $563.81 plus $166.62 per million above 1M. 50,000 rows in one activation is $259.13 a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are Fivetran activations priced per activation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fivetran meters monthly active rows per activation across its activation syncs and states that volume benefits apply activation by activation; you cannot combine rows across activations to reach a cheaper rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if Fivetran free plan rows go over 3,500?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The first overage month brings a notice and blocks new connections or activations until the next month; a second overage month within 12 months ends Free Plan eligibility and Fivetran may pause activations or suspend the account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Hightouch cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Basic Reverse ETL is free for 2 active syncs a month with unlimited destinations and seats. Hightouch publishes no dollar rate for its Self-serve, Business or Composable CDP plans; all are quote-only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as an active sync in Hightouch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any sync that has run at least once in the previous calendar month. That includes syncs later deleted or disabled and test syncs, and the count resets at the start of each calendar month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Polytomic cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Polytomic says pricing begins at $500 a month. Standard and Enterprise are both bought through a sales call; Enterprise adds on-premise deployment, single sign-on, a dedicated engineer and phone support. There is a 14-day free trial and no free plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheapest for 50,000 rows a month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hightouch is $0 if the work fits in 2 active syncs. Fivetran Activations Standard is $259.13 a month in one activation ($3,109.56 a year). Polytomic starts at $500 a month ($6,000 a year) by sales call."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Fivetran count deletes as rows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Since January 2026 inserts, updates and deletes count toward paid monthly active rows, and history-mode repeated updates are billed as well."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do any of these vendors charge per seat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hightouch says it has no limit on user seats on its free and self-serve plans and does not charge by monthly tracked users. Fivetran and Polytomic publish no seat-based pricing for activations on their pricing pages."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Census vs Hightouch vs Polytomic Pricing Compared",
+      "item": "https://a2alabs.dev/en/census-vs-hightouch-vs-polytomic-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Census (Fivetran Activations) vs Hightouch vs Polytomic 2027: Reverse ETL Row Limits and Per-Activation Pricing Traps",
+  "description": "Census vs Hightouch vs Polytomic pricing checked 2027-01-02: Census is now Fivetran Activations, with 3,500 free activation rows and Standard rates of $199.25 a month at 10,000 rows, Hightouch is free for 2 active syncs and hides paid rates, and Polytomic starts at $500 a month by sales call.",
+  "url": "https://a2alabs.dev/en/census-vs-hightouch-vs-polytomic-pricing.html",
+  "image": "https://a2alabs.dev/en/og/census-vs-hightouch-vs-polytomic-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-02 03:10 KST · USD</li>
+      <li>Reverse ETL · monthly active rows, active syncs, quote-only plans</li>
+      <li>Fivetran Activations (Census) · Hightouch · Polytomic</li>
+    </ul>
+    <h1>
+      Census (Fivetran Activations) vs Hightouch vs Polytomic 2027: Reverse ETL Row Limits and Per-Activation Pricing Traps
+      <span class="h1-sub">Which reverse ETL tool shows what one synced row costs, and what happens when you split rows across more destinations?</span>
+    </h1>
+    <div class="lede">
+      <p>Census, Hightouch and Polytomic all copy rows from a warehouse into a CRM, ad platform or spreadsheet, but only one of them still prints a rate card. Census is now sold as Fivetran Activations: getcensus.com/pricing redirects to Fivetran's pricing page, and Fivetran publishes a list price for activation rows measured per activation — free for 3,500 rows, then $199.25 a month at 10,000 rows on Standard. Hightouch is free for 2 active syncs and publishes no dollar rate for its paid tiers. Polytomic says pricing begins at $500 a month, sold through a sales call.</p>
+      <p>This guide compares the published free limits, the row-counting rules, how splitting one dataset across several activations changes the bill, and three-year totals for a 50,000-row month. Every link goes to the vendor's official page and no affiliate links are used.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-02T03:10+09:00">2027-01-02 03:10 KST</time> (18:10 UTC)</li>
+      <li><strong>Basis</strong>Official pricing pages, Fivetran's service consumption table and free plan terms, Census migration FAQ and Hightouch pricing documentation</li>
+      <li><strong>Currency</strong>USD, before tax</li>
+      <li><strong>Plans</strong>Fivetran Activations Free, Standard, Enterprise, Business Critical · Hightouch Basic Reverse ETL (free), Self-serve, Business, Composable CDP · Polytomic Standard, Enterprise</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-02 03:10 KST · USD · Reverse ETL pricing · official pages · Prices may change</p>
+        <p>Figures were read on 2027-01-02 03:10 KST from fivetran.com/pricing (where getcensus.com/pricing redirects), Fivetran's Service Consumption Table V.11 effective 2026-11-01, Fivetran's Free Plan terms effective 2026-10-20, the Census Migration FAQ, hightouch.com/pricing with docs.hightouch.com pricing pages, and polytomic.com/pricing. Where a vendor publishes no rate, this guide marks it as not disclosed instead of estimating it.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> What do Census (Fivetran Activations), Hightouch and Polytomic cost for 50,000 synced rows a month?</h2>
+      <p class="section-lead">List prices checked 2027-01-02. The scenario is one activation sending 50,000 updated rows a month from a warehouse to one CRM object. Fivetran prices per activation on a falling curve; Hightouch prices by active syncs with no published paid rate; Polytomic's published floor is $500 a month by sales call.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · Census vs Hightouch vs Polytomic · CHECKED 2027-01-02 03:10 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer: Census (Fivetran Activations), Hightouch and Polytomic at a glance (USD, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">A first project with 2 destinations or fewer</th>
+                <td><strong>Hightouch Basic Reverse ETL</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">2 active syncs a month · unlimited destinations and seats</span></td>
+                <td>Unlimited destination count and user seats, hourly sync frequency, 100,000,000 operations a month cap, one workspace.</td>
+                <td class="qa-trap">An active sync is any sync that ran at least once in the previous calendar month — a test run or a sync you disabled mid-month still counts, so two experiments can use up the free tier.</td>
+              </tr>
+              <tr>
+                <th scope="row">A small production sync of 50,000 rows a month to one CRM</th>
+                <td><strong>Fivetran Activations Standard</strong></td>
+                <td><span class="price-main">$259.13/month</span><br><span class="price-sub">50,000 MAR on one activation · $199.25 base + $1,497.11 per million above 10,000</span></td>
+                <td>Reverse ETL runs on Fivetran's standard consumption model with one invoice for ELT and reverse ETL; new activations get a 14-day free trial.</td>
+                <td class="qa-trap">The same 50,000 rows split into 5 activations of 10,000 rows each costs 5 × $199.25 = $996.25 a month, almost four times as much, because each activation starts its own curve.</td>
+              </tr>
+              <tr>
+                <th scope="row">A tiny first activation of a few thousand rows</th>
+                <td><strong>Fivetran Activations Standard</strong></td>
+                <td><span class="price-main">$102.13/month</span><br><span class="price-sub">5,000 MAR on one activation · $5 base + $19,426.94 per million in the first band</span></td>
+                <td>The same Standard rate card; Fivetran's Free Plan covers 3,500 activation rows a month before any charge.</td>
+                <td class="qa-trap">The first band charges $19,426.94 per million rows: 5,000 rows is $102.13 a month, and 10,000 rows is $199.25 — the curve only gets cheap past 100,000 rows.</td>
+              </tr>
+              <tr>
+                <th scope="row">A team that needs 10 or more active syncs with transparent pricing</th>
+                <td><strong>Polytomic Standard</strong></td>
+                <td><span class="price-main">From $500/month</span><br><span class="price-sub">published floor · bought through a sales call</span></td>
+                <td>Bidirectional sync to and from databases, warehouses, spreadsheets, apps and APIs, multiple sync destinations, live chat support; a 14-day free trial.</td>
+                <td class="qa-trap">There is no free plan, Standard and Enterprise both go through a sales call, and the Basic plan named on the page has no description or price.</td>
+              </tr>
+              <tr>
+                <th scope="row">An enterprise with 1.5 million activated rows a month and SSO needs</th>
+                <td><strong>Fivetran Activations Standard or Enterprise</strong></td>
+                <td><span class="price-main">$647.12/month</span><br><span class="price-sub">1.5M MAR Standard on one activation · Enterprise $1,018.78 base at 1M + $207.75 per million</span></td>
+                <td>Standard at 1.5M rows: $563.81 base + 0.5 × $166.62. Enterprise adds features tied to the Fivetran plan; SSO and private links sit in Enterprise or Business Critical terms.</td>
+                <td class="qa-trap">Volume benefits apply activation by activation: Fivetran states you cannot combine MAR across activations to reach a cheaper rate.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Checked 2027-01-02 03:10 KST from Fivetran's Service Consumption Table V.11 (effective 2026-11-01), Fivetran's Free Plan terms (effective 2026-10-20), the Census Migration FAQ, hightouch.com/pricing, docs.hightouch.com pricing pages and polytomic.com/pricing. The 50,000-row scenario assumes one activation to one destination object.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">For 50,000 rows a month in one activation, Fivetran Activations Standard is $259.13 a month, or $3,109.56 a year and $9,328.68 over three years; the same rows split into five 10,000-row activations cost $996.25 a month. Hightouch is $0 for up to 2 active syncs and publishes no paid rates above that. Polytomic's published floor is $500 a month ($6,000 a year, $18,000 over three years) through a sales call. Fivetran's Free Plan covers 3,500 activation rows a month, and a tiny 5,000-row activation already costs $102.13 a month because the first band is priced at $19,426.94 per million rows.</p>
+        <ul class="tldr-points">
+          <li>Census is now Fivetran Activations: getcensus.com/pricing redirects to Fivetran's pricing page, and the Census Migration FAQ says Activations (previously Census) launched a unified experience on 2026-10-15 and retires workspaces and API V1 on 2027-01-15.</li>
+          <li>Fivetran's Free Plan allows 500,000 connection rows, 3,500 activation rows and 5,000 model runs a month; one account only. A first overage month blocks new connections or activations until the next month, and a second within 12 months ends Free Plan eligibility.</li>
+          <li>Fivetran Activation Standard list price: $5 base + $19,426.94 per million rows up to 10,000; $199.25 + $1,497.11 above 10,000; $333.99 + $255.36 above 100,000; $563.81 + $166.62 above 1M; $3,063.10 + $35.23 above 16M.</li>
+          <li>Fivetran counts monthly active rows per activation and does not let you combine rows across activations for a better rate; the official examples are 1.5M rows at $647.12 and 15,000 rows on Enterprise at $479.01 a month.</li>
+          <li>Since January 2026 Fivetran counts inserts, updates and deletes toward paid rows, and history-mode repeated updates are billed; new activations get a 14-day free trial.</li>
+          <li>Hightouch Basic Reverse ETL is free for 2 active syncs a month with unlimited destinations, seats and sync runs, hourly sync frequency and a 100,000,000 operations a month cap.</li>
+          <li>Hightouch docs describe a Self-serve plan with 10 active syncs a month but publish no price, and the pricing page lists only the free Basic plan, Composable CDP and Agentic Marketing Platform, both usage-based and quote-only.</li>
+          <li>A Hightouch active sync is any sync that ran at least once in the previous calendar month, including deleted or disabled syncs and test runs; the count resets at the start of each month.</li>
+          <li>Polytomic publishes only a floor, pricing begins at $500 a month, with Standard and Enterprise both sold through a sales call; on-prem deployment, SSO, a dedicated engineer and phone support are Enterprise features and there is no free plan.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Free for 2 active syncs · no paid rate published</span>
+          <h3>Hightouch Basic Reverse ETL</h3>
+          <p class="pick-price">$0 · 2 active syncs a month · unlimited destinations and seats</p>
+          <p>The simplest free tier if you only push one or two models. The catch is that active syncs include test runs and syncs you switched off, and every paid tier above it is quote-only.</p>
+          <a class="pick-link" href="#card-hightouch">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Only public rate card · $259.13 for 50,000 rows</span>
+          <h3>Fivetran Activations (Census) Standard</h3>
+          <p class="pick-price">$199.25 + $1,497.11 per million rows above 10,000 · 50,000 rows = $259.13/month</p>
+          <p>The only one of the three that publishes a price per row. The curve rewards one large activation and punishes many small ones, and the first 10,000 rows carry a $19,426.94 per-million rate.</p>
+          <a class="pick-link" href="#card-fivetran">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Highest published floor · $500 a month by sales call</span>
+          <h3>Polytomic Standard</h3>
+          <p class="pick-price">From $500/month ($6,000 a year) · 14-day free trial · no free plan</p>
+          <p>A two-way sync platform that covers reverse ETL among other syncs. The $500 is a floor agreed on a call, not a self-serve price, and SSO or on-premise pushes you to Enterprise.</p>
+          <a class="pick-link" href="#card-polytomic">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Which billing rules make reverse ETL cost far more than a single sync suggests?</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">One curve per activation, free rows that end quietly, and syncs that count even when switched off</p>
+            <p>Fivetran prices every activation on its own curve. Monthly active rows are counted per activation across all its activation syncs, and Fivetran states plainly that volume benefits apply activation by activation and that you cannot combine rows across activations to reach a cheaper rate. Two consequences follow. First, a small activation is expensive: the first band charges $19,426.94 per million rows, so 5,000 rows costs $102.13 a month and 10,000 rows $199.25. Second, spreading the same rows across destinations multiplies the base: 50,000 rows in one activation is $259.13 a month, but five activations of 10,000 rows each cost $996.25.</p>
+            <p>The free tiers end without much warning. Fivetran's Free Plan allows only 3,500 activation rows a month, and exceeding it in one month blocks new connections or activations until the following month; a second overage within 12 months makes the account ineligible for the Free Plan and Fivetran may pause activations or suspend the account. Hightouch's free tier is generous on destinations and seats but capped at 2 active syncs, and an active sync is any sync that ran at least once in the previous calendar month — including a test run or one you disabled afterwards.</p>
+            <p>The paid tiers of two of the three vendors are invisible until a sales call. Hightouch's pricing page lists only the free Basic Reverse ETL plan, Composable CDP and Agentic Marketing Platform, and its documentation says the Business tier typically includes a platform fee that could include consumption-based pricing on active syncs plus optional add-ons. Polytomic prints $500 a month as a starting floor, but both named plans open a booking form, and the Basic plan that Standard is said to build on has no description or price.</p>
+          <p class="quote">“The monthly price of a 1.5 million Activation MAR at the Standard Tier is $563.81 + $166.62 x 0.5 = $647.12.” — Fivetran Service Consumption Table V.11, effective 2026-11-01, read 2027-01-02 03:10 KST</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do the plans, row limits and billing rules compare side by side?</h2>
+      <p class="section-lead">List prices in USD unless noted. Fivetran prices monthly active rows per activation, Hightouch prices active syncs and Polytomic sells a monthly floor through sales, so the Limit column states the meter each vendor counts. Cells say not disclosed where no rate is published.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Reverse ETL plans, row limits and billing rules (checked 2027-01-02 03:10 KST)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Plan<br><span class="th-sub">vendor, model</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD, before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">included</span></th>
+              <th scope="col">Limit<br><span class="th-sub">volume, seats, sources</span></th>
+              <th scope="col">Billing<br><span class="th-sub">commitment, increments</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Fivetran Activations</span>
+                <span class="prod-name">Free Plan</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">free plan terms effective 2026-10-20</span><span class="cta-cell"><a class="cta-sm" href="https://www.fivetran.com/pricing" data-tool="fivetran" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fivetran Activations">Check pricing</a></span></td>
+              <td>Reverse ETL activations on the Fivetran platform, with 500,000 connection rows, 5,000 model runs and 1,000 dbt State units a month alongside.</td>
+              <td>Up to 3,500 activation MAR a month; one account only.</td>
+              <td>Monthly; first overage month blocks new connections or activations until next month.</td>
+              <td class="trap-cell">A second overage month within 12 months ends Free Plan eligibility, and Fivetran may pause activations or suspend the account.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Fivetran Activations</span>
+                <span class="prod-name">Standard — 5,000 MAR</span>
+              </th>
+              <td><span class="price-main">$102.13/month</span><span class="price-sub">$5 base + $19,426.94 per million rows</span><span class="cta-cell"><a class="cta-sm" href="https://www.fivetran.com/legal/service-consumption-table" data-tool="fivetran" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fivetran Activations">Check pricing</a></span></td>
+              <td>List price on the Standard plan; each activation is metered on its own curve.</td>
+              <td>5,000 monthly active rows; inserts, updates and deletes count.</td>
+              <td>Monthly purchase or annual capacity plan; incremental portions of a million rows are prorated.</td>
+              <td class="trap-cell">The first band is by far the steepest: 10,000 rows is already $199.25 a month, and only past 100,000 rows does the rate fall to $255.36 per million.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Fivetran Activations</span>
+                <span class="prod-name">Standard — 50,000 MAR</span>
+              </th>
+              <td><span class="price-main">$259.13/month</span><span class="price-sub">$199.25 + $1,497.11 per million rows above 10,000</span><span class="cta-cell"><a class="cta-sm" href="https://www.fivetran.com/legal/service-consumption-table" data-tool="fivetran" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fivetran Activations">Check pricing</a></span></td>
+              <td>One activation sending 50,000 updated rows a month.</td>
+              <td>50,000 MAR; 100,000 MAR would be $333.99 and 500,000 MAR $436.13.</td>
+              <td>Monthly; 14-day free trial for new activations.</td>
+              <td class="trap-cell">Five activations of 10,000 rows each cost 5 × $199.25 = $996.25 a month, because each activation pays its own base and first-band rate.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Fivetran Activations</span>
+                <span class="prod-name">Standard — 1.5M MAR</span>
+              </th>
+              <td><span class="price-main">$647.12/month</span><span class="price-sub">$563.81 + $166.62 per million rows above 1M</span><span class="cta-cell"><a class="cta-sm" href="https://www.fivetran.com/legal/service-consumption-table" data-tool="fivetran" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fivetran Activations">Check pricing</a></span></td>
+              <td>Official worked example from the service consumption table.</td>
+              <td>1.5 million monthly active rows on one activation.</td>
+              <td>Monthly; rows counted once per month however many times they sync.</td>
+              <td class="trap-cell">The base alone is $563.81 past 1M rows, so pausing and restarting many activations is costly; 16M rows jumps the base to $3,063.10.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Fivetran Activations</span>
+                <span class="prod-name">Enterprise — 15,000 MAR</span>
+              </th>
+              <td><span class="price-main">$479.01/month</span><span class="price-sub">$464.11 + $2,979.44 per million rows above 10,000</span><span class="cta-cell"><a class="cta-sm" href="https://www.fivetran.com/legal/service-consumption-table" data-tool="fivetran" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Fivetran Activations">Check pricing</a></span></td>
+              <td>Official worked example: 15,000 activation rows on Enterprise.</td>
+              <td>Enterprise list rates are about 25% higher than Standard at the same volume.</td>
+              <td>Annual order forms typically; committed use discounts apply.</td>
+              <td class="trap-cell">The same 15,000 rows on Standard cost $206.74, less than half, so Enterprise volume rates only make sense with the features and discounts bundled.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Hightouch</span>
+                <span class="prod-name">Basic Reverse ETL (Free)</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">2 active syncs a month</span><span class="cta-cell"><a class="cta-sm" href="https://hightouch.com/pricing" data-tool="hightouch" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Hightouch">Check pricing</a></span></td>
+              <td>Unlimited destinations and destination types, unlimited user seats, unlimited sync runs within the cap, hourly sync frequency.</td>
+              <td>2 active syncs a month, 1 workspace per org, 100,000,000 operations a month.</td>
+              <td>Monthly; active sync count resets at the start of each calendar month.</td>
+              <td class="trap-cell">A sync that ran once in the month — including a test or one you disabled — counts as active for that month.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Hightouch</span>
+                <span class="prod-name">Self-serve plan</span>
+              </th>
+              <td><span class="price-main">Not disclosed</span><span class="price-sub">docs list 10 active syncs; no rate published</span><span class="cta-cell"><a class="cta-sm" href="https://docs.hightouch.com/pricing/ss-pricing" data-tool="hightouch" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Hightouch">Check pricing</a></span></td>
+              <td>Up to 10 active syncs a month with no limits on destinations, seats or sync runs; one workspace; hourly sync frequency.</td>
+              <td>10 active syncs a month, 100,000,000 operations a month cap.</td>
+              <td>Monthly; the pricing page does not list this plan, so ask which plan your quote uses.</td>
+              <td class="trap-cell">Self-serve caps sync frequency at hourly, so a 5- or 15-minute sync requires the Business tier, which is quote-only.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Hightouch</span>
+                <span class="prod-name">Business / Composable CDP</span>
+              </th>
+              <td><span class="price-main">Custom quote</span><span class="price-sub">platform fee plus consumption on active syncs</span><span class="cta-cell"><a class="cta-sm" href="https://docs.hightouch.com/pricing/bt-pricing" data-tool="hightouch" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Hightouch">Check pricing</a></span></td>
+              <td>Column-level lineage, data CI/CD, observability, enterprise security, SSO, audit logs, custom SLAs; Composable CDP adds Customer Studio, Personalization API and Identity Resolution.</td>
+              <td>No MTU limits and no caps on sources, destinations or seats, according to the vendor.</td>
+              <td>Quote; typically a platform fee that may include consumption-based pricing on active syncs, plus optional add-ons.</td>
+              <td class="trap-cell">No rate card is published: unit price, add-on price and overage terms all have to be requested in writing.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Polytomic</span>
+                <span class="prod-name">Standard</span>
+              </th>
+              <td><span class="price-main">From $500/month</span><span class="price-sub">published floor, agreed on a call</span><span class="cta-cell"><a class="cta-sm" href="https://www.polytomic.com/pricing" data-tool="polytomic" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Polytomic">Check pricing</a></span></td>
+              <td>Sync to and from databases, warehouses, spreadsheets, apps and APIs, multiple sync destinations, live chat support.</td>
+              <td>Depends on data volume, sync frequency and connectors agreed on the call.</td>
+              <td>14-day free trial; both plans booked through sales; no free plan.</td>
+              <td class="trap-cell">The Basic plan that Standard is said to build on has no price or description, so the $500 is a floor rather than a self-serve price.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Polytomic</span>
+                <span class="prod-name">Enterprise</span>
+              </th>
+              <td><span class="price-main">Custom quote</span><span class="price-sub">price not disclosed</span><span class="cta-cell"><a class="cta-sm" href="https://www.polytomic.com/pricing" data-tool="polytomic" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Polytomic">Check pricing</a></span></td>
+              <td>Everything in Standard plus on-premise deployment, single sign-on, a dedicated engineer and phone support.</td>
+              <td>Custom; on-premise and SSO are Enterprise-only.</td>
+              <td>Quote through a sales call.</td>
+              <td class="trap-cell">One Enterprise-only need such as SSO or self-hosting moves the whole account off the $500 Standard floor.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Checked 2027-01-02 03:10 KST. Fivetran rates are list prices from the Service Consumption Table V.11 effective 2026-11-01 and exclude tax; a new activation gets a 14-day free trial. Hightouch publishes no paid rate on its pricing page or docs. Polytomic's $500 is printed as a starting floor and both plans are sold through a sales call.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> How is each vendor's bill built, and where does it jump?</h2>
+      <p class="section-lead">Fivetran sells monthly active rows on a separate falling curve for each activation, Hightouch sells active syncs with only its free tier published, and Polytomic sells a monthly floor agreed on a sales call.</p>
+
+      <div class="cards">
+        <article class="card" id="card-fivetran" aria-labelledby="card-card-fivetran-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Per-activation row curve · 3,500 free rows · public rate card</span>
+          </div>
+          <h3 id="card-card-fivetran-title">Fivetran Activations (Census) — rows per activation, 3,500 free</h3>
+          <p class="card-price">Free plan 3,500 activation rows · Standard $199.25 at 10,000 rows, $259.13 at 50,000, $647.12 at 1.5M · Enterprise and Business Critical list rates higher</p>
+          <dl class="specs">
+            <dt>Name change</dt><dd>Census joined Fivetran in 2025 and getcensus.com/pricing now redirects to Fivetran's pricing page. The Census Migration FAQ says Activations (previously Census) launched a unified experience on 2026-10-15, with workspaces and Activations API V1 retiring on 2027-01-15.</dd>
+            <dt>Billing unit</dt><dd>Monthly active rows (MAR): distinct primary keys inserted, updated or deleted in a billing month, counted once a month per activation and counted separately for each activation. Fivetran states volume benefits apply activation by activation, not across activations.</dd>
+            <dt>Standard list price</dt><dd>$5 base + $19,426.94 per million rows to 10,000; $199.25 + $1,497.11 above 10,000; $333.99 + $255.36 above 100,000; $563.81 + $166.62 above 1M; $3,063.10 + $35.23 above 16M; $4,754.21 + $7.00 above 64M.</dd>
+            <dt>Free plan limit</dt><dd>3,500 activation MAR a month, 500,000 connection MAR and 5,000 model runs; one account. A first overage month blocks new connections or activations until next month; a second within 12 months ends eligibility.</dd>
+            <dt>2026 changes and trial</dt><dd>Since January 2026 inserts, updates and deletes all count toward paid rows and history-mode repeated updates are billed; new activations are eligible for a 14-day free trial.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The only public rate card in the group, and the right answer if you can keep rows in one or two large activations. Splitting rows across destinations or keeping many small activations is where the bill explodes.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Official pricing page</span>
+                <a class="cta" href="https://www.fivetran.com/pricing" data-tool="fivetran" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Fivetran Activations (Census)">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">Service Consumption Table</span>
+                <a class="cta" href="https://www.fivetran.com/legal/service-consumption-table" data-tool="fivetran" data-placement="card" rel="noopener" target="_blank" aria-label="Check Service Consumption Table">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-hightouch" aria-labelledby="card-card-hightouch-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Active syncs · 2 free · paid rates not published</span>
+          </div>
+          <h3 id="card-card-hightouch-title">Hightouch — active syncs, 2 free, paid plans by quote</h3>
+          <p class="card-price">Free $0 for 2 active syncs · Self-serve listed at 10 active syncs with no price · Business custom quote</p>
+          <dl class="specs">
+            <dt>Billing unit</dt><dd>Active syncs: any sync that has run at least once in the previous calendar month, including syncs later deleted or disabled and test syncs; the count resets at the start of each calendar month.</dd>
+            <dt>Free plan</dt><dd>Basic Reverse ETL is free: 2 active syncs a month, unlimited destination count, destination types, user seats and sync runs, hourly sync frequency, one workspace, 100,000,000 operations a month cap.</dd>
+            <dt>Self-serve plan</dt><dd>The documentation describes a Self-serve plan with 10 active syncs a month and the same hourly cap and 100 million operations cap, but no price is published; the pricing page lists only the free Basic plan plus two quote-only products.</dd>
+            <dt>Business and CDP</dt><dd>Business pricing typically includes a platform fee that may include consumption-based pricing on active syncs plus add-ons such as Customer Studio, the Personalization API and AI Decisioning; no rates are published.</dd>
+            <dt>What is not metered</dt><dd>No limits on destinations, destination types, user seats or sync runs on self-serve plans, and Hightouch says it does not charge by monthly tracked users.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> The best free tier if two syncs are enough. Once you pass two active syncs the price disappears behind a quote, and test syncs and disabled syncs still count against the limit.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Official pricing page</span>
+                <a class="cta" href="https://hightouch.com/pricing" data-tool="hightouch" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Hightouch">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">Self-serve pricing docs</span>
+                <a class="cta" href="https://docs.hightouch.com/pricing/ss-pricing" data-tool="hightouch" data-placement="card" rel="noopener" target="_blank" aria-label="Check Self-serve pricing docs">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-polytomic" aria-labelledby="card-card-polytomic-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Sales-led · from $500 a month · no free plan</span>
+          </div>
+          <h3 id="card-card-polytomic-title">Polytomic — bidirectional sync, from $500 a month by sales call</h3>
+          <p class="card-price">Standard from $500/month · Enterprise custom · 14-day free trial</p>
+          <dl class="specs">
+            <dt>Published price</dt><dd>The pricing page headline says pricing begins at $500 a month. Standard and Enterprise both show a booking link rather than a checkout, so the $500 is a floor agreed on a call.</dd>
+            <dt>Standard</dt><dd>Everything in Basic plus sync to and from databases, warehouses, spreadsheets, apps and APIs, multiple sync destinations and live chat support.</dd>
+            <dt>Enterprise</dt><dd>Everything in Standard plus on-premise deployment, single sign-on, a dedicated engineer and phone support.</dd>
+            <dt>Basic and trial</dt><dd>The page refers to a Basic plan without describing or pricing it, and offers a 14-day free trial; there is no free plan.</dd>
+            <dt>Pricing factors</dt><dd>The page does not publish unit rates; volume, sync frequency and connectors are settled during the sales conversation.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> A reasonable fit when you need two-way sync beyond simple reverse ETL and are comfortable with a sales process, but the $500 floor is the only number you can plan around and SSO pushes you to Enterprise.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Official pricing page</span>
+                <a class="cta" href="https://www.polytomic.com/pricing" data-tool="polytomic" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Polytomic">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What does not appear on the official pages and cannot be compared?</h2>
+      <p class="section-lead">Paid rates for two of the three vendors exist only in a quote, and one vendor's own page leaves a named plan undefined.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>Hightouch paid rates</strong> — Neither the pricing page nor the documentation publishes a price per active sync, a platform fee amount, overage terms or minimum commitment for Self-serve, Business or Composable CDP.</li>
+              <li><strong>Hightouch Self-serve plan status</strong> — The documentation describes a Self-serve plan with 10 active syncs, but the pricing page lists only the free Basic plan and two quote-only products, so which plan a quote uses is unclear.</li>
+              <li><strong>Polytomic unit rates</strong> — Only the $500 a month floor is printed; volume, sync frequency and connector pricing, overage terms and Enterprise rates are not disclosed.</li>
+              <li><strong>Polytomic Basic plan</strong> — Standard is described as everything in Basic plus, but Basic has no description or price on the page.</li>
+              <li><strong>Fivetran Enterprise and Business Critical features by plan</strong> — The table publishes list rates for all three plan tiers but does not map SSO, private links or user permissions to activation pricing on the pricing page.</li>
+              <li><strong>Census legacy plan terms</strong> — getcensus.com/pricing redirects to Fivetran, and the migration FAQ does not publish what existing Census contracts pay or how they convert.</li>
+              <li><strong>Fivetran activation trial limits</strong> — The page says new activations get a 14-day free trial but does not state a row cap for the trial.</li>
+              <li><strong>Hightouch operations cap consequences</strong> — The 100,000,000 operations a month cap is stated but the page does not say what happens or what it costs above the cap.</li>
+          </ul>
+          <p>Where a vendor publishes no rate, this guide marks it as not disclosed instead of estimating from another vendor's price.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> Which prices, volumes and assumptions were actually verified for this comparison?</h2>
+      <p class="section-lead">Every figure below was read directly from the vendor's own pricing page, consumption table, plan terms or pricing documentation on 2027-01-02 03:10 KST.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">Every figure below was read directly from the vendor's own pricing page, consumption table, plan terms or pricing documentation on 2027-01-02 03:10 KST.</p>
+        <ul class="tldr-points">
+          <li>Checked timestamp is 2027-01-02 03:10 KST (18:10 UTC); prices are list prices in USD before tax and may change.</li>
+          <li>Fivetran rates come from the Service Consumption Table V.11 effective 2026-11-01; free plan limits come from the Free Plan terms effective 2026-10-20; the Census name change comes from the Census Migration FAQ.</li>
+          <li>Hightouch limits come from hightouch.com/pricing and the self-serve and Business tier pricing documentation; no paid dollar rate is published on either.</li>
+          <li>Polytomic figures come from polytomic.com/pricing only: the $500 a month floor, the Standard and Enterprise feature lists and the 14-day trial.</li>
+          <li>The 50,000-row scenario assumes one activation to one destination object and one monthly sync of changed rows; actual monthly active rows depend on inserts, updates and deletes.</li>
+          <li>No account was opened, no plan was purchased and no sync was tested; taxes and Fivetran connection costs are excluded from the totals.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before choosing a reverse ETL tool on price?</h2>
+      <p class="section-lead">Run these six checks against your own warehouse syncs before comparing headline rates.</p>
+      <ol class="steps">
+          <li>Count rows, not syncs: Fivetran charges distinct rows inserted, updated or deleted in the month, counted once per month per activation.</li>
+          <li>Count activations, not datasets: splitting 50,000 rows into five 10,000-row activations costs $996.25 at Fivetran Standard versus $259.13 in one.</li>
+          <li>List every sync that will run at all in the month: at Hightouch each one, including a test or a disabled sync, counts as an active sync.</li>
+          <li>Check the sync frequency you need: Hightouch free and self-serve plans are limited to hourly syncs; sub-hourly syncs need the Business quote.</li>
+          <li>Ask Polytomic what the $500 floor covers and which features are Enterprise-only, especially SSO and on-premise deployment.</li>
+          <li>Confirm the activation row count against Fivetran's 3,500-row free limit and its second-overage suspension rule before relying on the free plan.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is Census still sold?</span></h3>
+          <p>Census is now sold as Fivetran Activations. getcensus.com/pricing redirects to Fivetran's pricing page, and Fivetran's Census Migration FAQ says Activations (previously Census) launched a unified experience on 2026-10-15 and retires workspaces and API V1 on 2027-01-15.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Fivetran Activations cost?</span></h3>
+          <p>Free Plan covers 3,500 activation rows a month. Standard list price is $5 plus $19,426.94 per million rows up to 10,000, $199.25 plus $1,497.11 per million above 10,000, and $563.81 plus $166.62 per million above 1M. 50,000 rows in one activation is $259.13 a month.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Why are Fivetran activations priced per activation?</span></h3>
+          <p>Fivetran meters monthly active rows per activation across its activation syncs and states that volume benefits apply activation by activation; you cannot combine rows across activations to reach a cheaper rate.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What happens if Fivetran free plan rows go over 3,500?</span></h3>
+          <p>The first overage month brings a notice and blocks new connections or activations until the next month; a second overage month within 12 months ends Free Plan eligibility and Fivetran may pause activations or suspend the account.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Hightouch cost?</span></h3>
+          <p>Basic Reverse ETL is free for 2 active syncs a month with unlimited destinations and seats. Hightouch publishes no dollar rate for its Self-serve, Business or Composable CDP plans; all are quote-only.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What counts as an active sync in Hightouch?</span></h3>
+          <p>Any sync that has run at least once in the previous calendar month. That includes syncs later deleted or disabled and test syncs, and the count resets at the start of each calendar month.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Polytomic cost?</span></h3>
+          <p>Polytomic says pricing begins at $500 a month. Standard and Enterprise are both bought through a sales call; Enterprise adds on-premise deployment, single sign-on, a dedicated engineer and phone support. There is a 14-day free trial and no free plan.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest for 50,000 rows a month?</span></h3>
+          <p>Hightouch is $0 if the work fits in 2 active syncs. Fivetran Activations Standard is $259.13 a month in one activation ($3,109.56 a year). Polytomic starts at $500 a month ($6,000 a year) by sales call.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does Fivetran count deletes as rows?</span></h3>
+          <p>Yes. Since January 2026 inserts, updates and deletes count toward paid monthly active rows, and history-mode repeated updates are billed as well.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Do any of these vendors charge per seat?</span></h3>
+          <p>Hightouch says it has no limit on user seats on its free and self-serve plans and does not charge by monthly tracked users. Fivetran and Polytomic publish no seat-based pricing for activations on their pricing pages.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official vendor pages and documentation read on 2027-01-02 03:10 KST.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Fivetran — Pricing</span></h3>
+          <p>https://www.fivetran.com/pricing — where getcensus.com/pricing redirects; Free plan includes 500,000 connection rows, 3,500 activation rows and 5,000 model runs.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Fivetran — Service Consumption Table V.11</span></h3>
+          <p>https://www.fivetran.com/legal/service-consumption-table — activation MAR list price bands for Standard, Enterprise and Business Critical, formula and worked examples.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Fivetran — Free Plan terms</span></h3>
+          <p>https://www.fivetran.com/legal/free-plan-terms — 3,500 activation MAR, first and second overage month rules, effective 2026-10-20.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Fivetran — Census Migration FAQ</span></h3>
+          <p>https://fivetran.com/docs/activations/census-migration-faq — Census joined Fivetran in 2025, unified experience 2026-10-15, workspaces and API V1 retired 2027-01-15, 14-day activation trial.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Fivetran — Usage-Based Pricing</span></h3>
+          <p>https://fivetran.com/docs/usage-based-pricing — MAR definition, inserts, updates and deletes counted, per-activation counting.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Hightouch — Pricing</span></h3>
+          <p>https://hightouch.com/pricing — Basic Reverse ETL free with 2 active syncs, Composable CDP and Agentic Marketing Platform usage-based.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>Hightouch — Self-serve and Business tier pricing</span></h3>
+          <p>https://docs.hightouch.com/pricing/ss-pricing and https://docs.hightouch.com/pricing/bt-pricing — 10 active syncs, hourly cap, 100M operations cap, active sync definition, platform fee structure.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">8.</span><span>Polytomic — Pricing</span></h3>
+          <p>https://www.polytomic.com/pricing — pricing begins at $500 a month, Standard and Enterprise feature lists, 14-day trial.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices are list prices before tax, checked 2027-01-02 03:10 KST, and may change. No affiliate or sponsored links on this page: every link goes to the vendor's official site and we earn no commission. Census is listed under its current product name, Fivetran Activations, because getcensus.com/pricing redirects to Fivetran. No account was opened, no plan was purchased and no sync was tested.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

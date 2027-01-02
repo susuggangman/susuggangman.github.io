@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>100ms vs VideoSDK vs Metered 2027: Per-Minute Video Pricing and the Recording, Storage and Streaming Costs It Hides</title>
+  <meta name="description" content="100ms vs VideoSDK vs Metered pricing checked 2027-01-02: 100ms gives 10,000 conferencing minutes a month free then $0.004 per participant-minute, with recording $0.0135 a minute after 300 free; VideoSDK charges $4 per 1,000 participant-minutes (720p) after a $20 credit with recording $14 per 1,000 recorded minutes plus storage $3 per 1,000 minutes a month; Metered charges $0.003 per participant-minute with composed recording $0.006 per meeting minute, storage $0.015 per GB per day and a $99 monthly fee for live streaming. Daily and LiveKit Cloud are already covered in our Agora comparison, so they are replaced here.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/100ms-vs-daily-co-vs-livekit-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/100ms-vs-daily-co-vs-livekit-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/100ms-vs-daily-co-vs-livekit-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/100ms-vs-daily-co-vs-livekit-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/100ms-vs-daily-co-vs-livekit-pricing.html">
+  <meta property="og:title" content="100ms vs VideoSDK vs Metered 2027: Per-Minute Video Pricing and the Recording, Storage and Streaming Costs It Hides">
+  <meta property="og:description" content="Per-minute WebRTC pricing looks similar until you add recording, storage, RTMP out and live-streaming fees. Three SDKs, three different hidden meters.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/100ms-vs-daily-co-vs-livekit-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="100ms vs VideoSDK vs Metered WebRTC pricing comparison for 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="100ms vs VideoSDK vs Metered 2027: Per-Minute Video Pricing and the Recording, Storage and Streaming Costs It Hides">
+  <meta name="twitter:description" content="Per-minute WebRTC pricing looks similar until you add recording, storage, RTMP out and live-streaming fees. Three SDKs, three different hidden meters.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/100ms-vs-daily-co-vs-livekit-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "100ms vs VideoSDK vs Metered 2027: Per-Minute Video Pricing and the Recording, Storage and Streaming Costs It Hides",
+  "url": "https://a2alabs.dev/en/100ms-vs-daily-co-vs-livekit-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "100ms vs VideoSDK vs Metered pricing checked 2027-01-02: 100ms gives 10,000 conferencing minutes a month free then $0.004 per participant-minute, with recording $0.0135 a minute after 300 free; VideoSDK charges $4 per 1,000 participant-minutes (720p) after a $20 credit with recording $14 per 1,000 recorded minutes plus storage $3 per 1,000 minutes a month; Metered charges $0.003 per participant-minute with composed recording $0.006 per meeting minute, storage $0.015 per GB per day and a $99 monthly fee for live streaming. Daily and LiveKit Cloud are already covered in our Agora comparison, so they are replaced here.",
+  "numberOfItems": 15,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "100ms Free plan — $0 10,000 conferencing min · 10,000 streaming min · 300 recording min a month",
+      "description": "Free every month per meter: 10,000 conferencing minutes, 10,000 live-streaming minutes, 1,000 encoding minutes, 300 live-transcription minutes, 300 recording minutes, 300 RTMP-out minutes, 300 post-call transcription minutes, 300 AI-summary minutes.",
+      "url": "https://www.100ms.live/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "100ms Pay-As-You-Grow — conferencing — $0.004/min per participant after 10,000 free minutes · 20,000 min total = $40/mo",
+      "description": "Video conferencing in SD or HD with one flat rate per participant-minute; no resolution ladder on the call itself; chat free; audio-only use cases advertised 75% off.",
+      "url": "https://www.100ms.live/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "100ms Pay-As-You-Grow — recording, streaming, AI — $0.0012–$0.04/min streaming $0.0012/viewer min · encoding $0.04 · recording $0.0135 · RTMP out $0.04 · transcription $0.017 · post-call $0.004 · summary $0.0035",
+      "description": "Live streaming $0.0012 per viewer-minute after 10,000 free; encoding $0.04 a minute after 1,000 free; recording $0.0135 a minute after 300 free; RTMP out $0.04 a minute after 300 free; live transcription $0.017 a minute; post-call transcription $0.004 a minute; AI summary $0.0035 a minute.",
+      "url": "https://www.100ms.live/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "100ms Noise cancellation — $100–$2,000/mo 0–299 min free · 300–49,999 $100 · 50,000–499,999 $300 · 500,000–4,999,999 $1,000 · 5M–10M+ $2,000",
+      "description": "Noise cancellation billed by minimum-usage tiers rather than per minute.",
+      "url": "https://www.100ms.live/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "100ms Support packages and HIPAA — Free–$2,500 or MRR % Developer free or 5% MRR · Premium $1,500 or 5% MRR · Enterprise $2,500 or 8% MRR · HIPAA BAA $500/mo on Developer",
+      "description": "99.99% uptime on all packages; Premium adds 24×7 support hours, security review and a security questionnaire; Enterprise adds custom dashboard, monitoring, alerting, quarterly business review, named contacts, HIPAA BAA included and security review. Data retention 15 days on Developer, 30 days or custom otherwise.",
+      "url": "https://www.100ms.live/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "100ms Discounts — Up to 50% usage over $5,000/mo · migration from Zoom with 50+ licences",
+      "description": "Discounts for more than $5,000 of usage a month, use-case-based discounts, and up to 50% for teams migrating from Zoom with more than 50 Zoom licences.",
+      "url": "https://www.100ms.live/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "VideoSDK Pay As You Go — video and voice — $4 per 1,000 min (720p) voice $0.80 · SD $2 · HD $4 · FHD $8 · 2K $16 · 4K $36 per 1,000 participant-min",
+      "description": "$20 free credit, no card; usage-based prepaid wallet with auto-reload; no minimums; up to 1,000 hosts per room; 7 days analytics retention; 1,000 API requests a minute; ticketed support; 99.5% SLA. Compliance (HIPAA or BFSI) $500 a month.",
+      "url": "https://www.videosdk.live/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "VideoSDK Growth plan — from $2,000/yr 19% off every rate · billed yearly upfront · HD $3.24 per 1,000 min",
+      "description": "19% off every usage price (HD 720p $3.24, Full HD $6.48, voice $0.648 per 1,000 minutes); up to 5,000 hosts per room; 30 days analytics retention; 3,000 API requests a minute; healthcare and BFSI compliance included; dedicated support channel; 99.5% SLA; credit carries over.",
+      "url": "https://www.videosdk.live/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "VideoSDK Recording, storage and merge — $14 per 1,000 recorded min browser recording audio $5, SD $10, HD $14, FHD $28 · participant $6 · track $1 · merge MP4 $2 in storage or $4 to yours · storage $3 per 1,000 min-month",
+      "description": "Browser recording per 1,000 recorded minutes by quality; participant recording audio or video $6; track recording $1; merge recording audio MP3 $1, merge video MP4 kept in VideoSDK storage $2 or sent to your own storage $4.",
+      "url": "https://www.videosdk.live/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "VideoSDK Transcription, translation, RTMP and HLS — $20–$80 per 1,000 min real-time transcription $20 · translation $15 per language · post-call $24 per 1,000 min · RTMP out $30 · HLS encoding $40 (FHD $80)",
+      "description": "Real-time transcription $20 per 1,000 speaking minutes; real-time translation $15 per 1,000 speaking minutes per target language (transcription billed too); post-call transcription $24 per 1,000 minutes; RTMP out $30 per 1,000 streamed minutes; HLS encoding audio, SD and HD $40 per 1,000 livestream minutes, Full HD $80; viewers pay 25% less than participants ($1.50–$27 per 1,000 viewer minutes); c",
+      "url": "https://www.videosdk.live/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "VideoSDK Enterprise — Contact sales volume above 100,000 min/mo · VPC · 99.95% SLA",
+      "description": "Volume pricing for usage above 100,000 minutes a month, custom concurrency limits, custom data retention, custom API limits, compliance included plus VPC deployment, annual contract with invoicing, premium support, 99.95% SLA, ISO 27001, SOC 2 Type 2, GDPR, CCPA, HIPAA.",
+      "url": "https://www.videosdk.live/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Metered Video calling and voice — $0.003/min/participant voice $0.00072/min/participant · $30 free credit · no subscription",
+      "description": "HD video calling at $0.003 per participant-minute, up to 10,000 participants; voice-only calls $0.00072 per participant-minute; $30 free credit on signup; volume rates from $0.0028 at 100K–500K minutes down to $0.0010 above 20M minutes (table headed “Live Streaming volume discounts”); no subscription required; TURN not required with the Video SDK.",
+      "url": "https://www.metered.ca/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Metered Recording, composition and storage — $0.006/min composed video stream $0.004/min · audio stream $0.002/min · composed $0.006/meeting min · storage $0.015/GB/day",
+      "description": "Video recording $0.004 a minute per video stream; audio stream recording $0.002 a minute; composed recording $0.006 a minute (all participants in one stream); composition $0.10 a minute (record, stream, watermark); recording storage $0.015 per GB per day; secure cloud storage.",
+      "url": "https://www.metered.ca/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Metered Live streaming, HLS and RTMP — $0.003/min + $99/mo live streaming $0.003/min/participant + $99 platform fee · HLS $0.10/GB · RTMP out $0.004/min",
+      "description": "Real-time live streaming $0.003 per participant-minute plus a $99 a month platform fee; HLS streaming $0.10 per GB delivered to unlimited viewers; RTMP out $0.004 a minute.",
+      "url": "https://www.metered.ca/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "Metered TURN server plans — $0–$499/mo Free 500 MB trial · Growth $99 150 GB · Business $199 500 GB · Enterprise $499 2 TB",
+      "description": "TURN plans with realtime messaging bundled: free 500 MB trial (100 connections, 100k messages), Growth $99 a month 150 GB (overage $0.40/GB), Business $199 a month 500 GB (overage $0.20/GB), Enterprise $499 a month 2 TB (overage $0.10/GB) and 50 TB custom ($0.04/GB overage).",
+      "url": "https://www.metered.ca/pricing",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/100ms-vs-daily-co-vs-livekit-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why are Daily and LiveKit Cloud not in this comparison?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Daily and LiveKit Cloud were already covered in our Agora vs Daily vs LiveKit Cloud pricing guide, which compares them per 1,000 participant-minutes. To avoid repeating the same vendors, they were replaced with VideoSDK and Metered, two active WebRTC SDKs with public per-minute USD pricing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does 100ms cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "100ms gives 10,000 conferencing minutes and 10,000 live-streaming minutes free every month, then charges $0.004 per participant-minute for conferencing and $0.0012 per viewer-minute for streaming. Recording is $0.0135 a minute after 300 free, RTMP out $0.04 a minute after 300 free, and live transcription $0.017 a minute after 300 free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does VideoSDK cost per minute?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "VideoSDK charges per 1,000 participant-minutes: voice $0.80, SD 480p $2, HD 720p $4, Full HD $8, 2K $16 and 4K $36, with a $20 free credit and no minimum. Its Growth plan costs from $2,000 a year billed upfront and takes 19% off every rate, making 720p $3.24 per 1,000 minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Metered cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Metered charges $0.003 per participant-minute for HD video calling and $0.00072 for voice, with no subscription and a $30 signup credit. Volume rates run from $0.0028 per minute at 100,000–500,000 minutes a month down to $0.0010 above 20 million."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is recording billed by each vendor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "100ms charges $0.0135 a minute after 300 free minutes. VideoSDK charges $14 per 1,000 recorded minutes for 720p browser recording, plus storage of $3 per 1,000 minutes a month. Metered charges $0.004 a minute per video stream, or $0.006 per meeting minute for a composed recording regardless of how many participants joined."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does recording storage cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "VideoSDK charges $3 per 1,000 stored minutes a month. Metered charges $0.015 per GB per day, about $4.50 per GB a month. 100ms does not print a separate storage rate on its pricing page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheapest for live streaming to viewers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "100ms charges $0.0012 per viewer-minute after 10,000 free and $0.04 a minute for RTMP out after 300 free. VideoSDK charges viewers 25% less than participants and $30 per 1,000 streamed minutes for RTMP out, but HLS encoding at $40–$80 per 1,000 livestream minutes can dwarf that. Metered charges $0.003 per participant-minute plus a $99 monthly platform fee for live streaming and $0.10 a GB for HLS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does VideoSDK Growth include for $2,000 a year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Growth takes 19% off every usage rate, raises hosts per room to 5,000, analytics retention to 30 days and API requests to 3,000 a minute, includes HIPAA or BFSI compliance, adds a dedicated support channel, keeps the 99.5% SLA and carries credit over — but unused credit expires after 12 months and extra usage is capped at 25% of the plan before service pauses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is HIPAA compliance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "100ms includes a signed HIPAA BAA on its Premium and Enterprise support packages and sells it as a $500 a month add-on on Developer. VideoSDK charges $500 a month for its HIPAA or BFSI compliance package on pay-as-you-go and includes it in Growth. Metered lists HIPAA compliance as an enterprise feature without a published price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheapest for 120,000 HD video participant-minutes with 1,200 recorded minutes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Metered, about $367.20 a month ($343.20 at its 100K–500K volume rate). 100ms comes to about $452.15 and VideoSDK $496.80 pay-as-you-go, or $388.80 on its $2,000-a-year Growth plan. Storage, streaming, transcription and tax are excluded."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "100ms vs VideoSDK vs Metered Pricing Compared",
+      "item": "https://a2alabs.dev/en/100ms-vs-daily-co-vs-livekit-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "100ms vs VideoSDK vs Metered 2027: Per-Minute Video Pricing and the Recording, Storage and Streaming Costs It Hides",
+  "description": "100ms vs VideoSDK vs Metered pricing checked 2027-01-02: 100ms gives 10,000 conferencing minutes a month free then $0.004 per participant-minute, with recording $0.0135 a minute after 300 free; VideoSDK charges $4 per 1,000 participant-minutes (720p) after a $20 credit with recording $14 per 1,000 recorded minutes plus storage $3 per 1,000 minutes a month; Metered charges $0.003 per participant-minute with composed recording $0.006 per meeting minute, storage $0.015 per GB per day and a $99 monthly fee for live streaming. Daily and LiveKit Cloud are already covered in our Agora comparison, so they are replaced here.",
+  "url": "https://a2alabs.dev/en/100ms-vs-daily-co-vs-livekit-pricing.html",
+  "image": "https://a2alabs.dev/en/og/100ms-vs-daily-co-vs-livekit-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-02 03:30 KST · USD</li>
+      <li>Real-time video, voice and AI-agent WebRTC APIs · participant minutes, recording, storage, streaming</li>
+      <li>100ms · VideoSDK · Metered</li>
+    </ul>
+    <h1>
+      100ms vs VideoSDK vs Metered 2027: Per-Minute Video Pricing and the Recording, Storage and Streaming Costs It Hides
+      <span class="h1-sub">All three sell real-time video and voice by the participant-minute, but recording, storage, composed video, RTMP output and live streaming are metered separately — and one charges by the minute of the meeting no matter how many people join.</span>
+    </h1>
+    <div class="lede">
+      <p>The brief for this guide named 100ms, Daily.co and LiveKit Cloud, but Daily and LiveKit Cloud were already compared in our Agora vs Daily vs LiveKit Cloud guide. Both were removed as duplicates and replaced with VideoSDK and Metered, two active WebRTC video and voice SDKs that publish per-minute USD pricing. 100ms stays.</p>
+      <p>This guide reads the official pricing pages and FAQ of 100ms, VideoSDK and Metered on 2027-01-02, prices the same 120,000 video participant-minutes a month with recording, and lists the extras that turn a cheap per-minute rate into a bigger bill: recording, storage, composed video, RTMP output, live streaming, noise cancellation and compliance add-ons.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-02T03:30+09:00">2027-01-02 03:30 KST</time> (18:30 UTC)</li>
+      <li><strong>Basis</strong>Official pricing pages, plan comparison tables and FAQ</li>
+      <li><strong>Currency</strong>USD, before tax</li>
+      <li><strong>Plans</strong>100ms free per-meter allowances + pay-as-you-grow · VideoSDK pay-as-you-go and $2,000/year Growth · Metered pay-as-you-go, no subscription</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-02 03:30 KST · USD · WebRTC video API pricing · official pages · Prices may change</p>
+        <p>Every figure comes from the vendors’ own pricing pages and FAQ read on 2027-01-02 03:30 KST. 100ms prints SD rates on its static card and offers an SD/HD toggle; the HD figures for encoding, recording and RTMP out are taken from an independent reading of that toggle and are marked as such. VideoSDK prints rates per 1,000 participant-minutes and Growth prices at 19% off. Metered prints per-minute and per-GB rates. The 120,000-participant-minute and recording scenarios are our own arithmetic. Prices are USD before tax.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> What do 100ms, VideoSDK and Metered charge for 120,000 video participant-minutes a month with recording?</h2>
+      <p class="section-lead">For 120,000 HD video participant-minutes and 1,200 minutes of composed cloud recording: Metered is about $367.20 a month ($343.20 at its 100K–500K volume rate), 100ms about $452.15, and VideoSDK $496.80 pay-as-you-go or $388.80 on its $2,000-a-year Growth plan.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · 100ms vs VideoSDK vs Metered · CHECKED 2027-01-02 03:30 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer: 100ms, VideoSDK and Metered at a glance (USD, before tax)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">A telemedicine app running 120,000 HD video participant-minutes a month and recording every session (1,200 recorded minutes)</th>
+                <td><strong>Metered</strong></td>
+                <td><span class="price-main">$367.20/mo</span><br><span class="price-sub">Metered $367.20 ($343.20 at volume tier) · 100ms $452.15 · VideoSDK $496.80 or $388.80 Growth</span></td>
+                <td>Metered: 120,000 × $0.003 = $360 for video, plus composed recording billed per meeting minute, 1,200 × $0.006 = $7.20. 100ms: (120,000 − 10,000 free) × $0.004 = $440, plus (1,200 − 300 free) × $0.0135 = $12.15. VideoSDK: 120,000 × $4 per 1,000 = $480, plus 1,200 × $14 per 1,000 = $16.80, total $496.80 pay-as-you-go; Growth’s 19% discount makes the usage $388.80, but Growth starts at $2,000 a year paid up front.</td>
+                <td class="qa-trap">Metered’s composed recording is billed per minute of the meeting, not per participant, so it stays cheap only for large calls; its storage is $0.015 per GB per day, which is $4.50 per GB per month, and 100ms and VideoSDK also bill storage separately once recordings exist ($3 per 1,000 stored minutes a month on VideoSDK). 100ms’s $0.0135 recording rate is the SD rate; its HD toggle doubles processing meters. VideoSDK’s Growth plan charges $2,000 a year upfront and its unused credit expires after 12 months.</td>
+              </tr>
+              <tr>
+                <th scope="row">A small app with 20,000 video participant-minutes a month (1,000 ten-minute one-to-one calls)</th>
+                <td><strong>100ms</strong></td>
+                <td><span class="price-main">$40/mo</span><br><span class="price-sub">100ms $40 · Metered $60 · VideoSDK $80 pay-as-you-go</span></td>
+                <td>100ms: 20,000 participant-minutes minus the 10,000 free conferencing minutes = 10,000 × $0.004 = $40. Metered: 20,000 × $0.003 = $60 (volume discounts start at 100,000 minutes). VideoSDK: 20,000 × $4 per 1,000 = $80 after the $20 free credit; Growth would cost at least $2,000 a year, or $166.67 a month.</td>
+                <td class="qa-trap">100ms’s free minutes apply per meter, not to everything: recording has only 300 free minutes, live streaming 10,000 and encoding 1,000. VideoSDK’s $20 credit is non-refundable and its Growth plan is an annual prepayment, so at 20,000 minutes a month Growth costs more than pay-as-you-go.</td>
+              </tr>
+              <tr>
+                <th scope="row">An audio-only calling app with 120,000 participant-minutes a month</th>
+                <td><strong>Metered voice rate</strong></td>
+                <td><span class="price-main">$86.40/mo</span><br><span class="price-sub">Metered $86.40 · VideoSDK $96 ($77.76 Growth) · 100ms $110 (75% audio discount)</span></td>
+                <td>Metered: 120,000 × $0.00072 = $86.40. VideoSDK: 120,000 × $0.80 per 1,000 = $96 pay-as-you-go, $77.76 with Growth’s 19% off. 100ms: the page says “75% off for audio only use-cases”, which takes the $0.004 video rate to $0.001: 120,000 minus 10,000 free = 110,000 × $0.001 = $110.</td>
+                <td class="qa-trap">100ms’s 75% discount is not a printed separate rate card, so confirm it in your quote; its page also asks whether participants who turn their video off are charged audio-only. VideoSDK’s Growth price is cheaper only if you reach the $2,000 annual minimum. Metered’s voice rate is its cheapest published meter and has no free tier printed, only the $30 signup credit.</td>
+              </tr>
+              <tr>
+                <th scope="row">A team that needs compliance, a 99.99% uptime commitment and data residency from day one</th>
+                <td><strong>100ms Enterprise support</strong></td>
+                <td><span class="price-main">$2,500/mo or 8% MRR</span><br><span class="price-sub">100ms Enterprise support package · HIPAA BAA $500/mo on Developer · VideoSDK compliance $500/mo</span></td>
+                <td>100ms support packages: Developer free or 5% of monthly recurring revenue, whichever is greater; Premium $1,500 or 5% MRR; Enterprise $2,500 or 8% MRR, with 99.99% uptime, 24×7 support hours, included HIPAA BAA, security reviews and a security questionnaire. VideoSDK offers a HIPAA or BFSI compliance package at $500 a month on pay-as-you-go (included in Growth) and a 99.95% SLA with VPC deployment on Enterprise. Metered lists HIPAA compliance for enterprise and invoicing.</td>
+                <td class="qa-trap">100ms’s HIPAA add-on is $500 a month on the Developer support package but included in Premium and Enterprise, where the price is the greater of $1,500 or 5% MRR and $2,500 or 8% MRR — a percentage of revenue can exceed the list minimum. VideoSDK’s 99.95% SLA and VPC deployment require Enterprise; Growth is 99.5%. Metered does not publish compliance pricing.</td>
+              </tr>
+              <tr>
+                <th scope="row">A product that also streams to thousands of viewers or pushes to YouTube and HLS</th>
+                <td><strong>Compare viewer and HLS encoding meters first</strong></td>
+                <td><span class="price-main">$99/mo + usage</span><br><span class="price-sub">Metered live streaming $99/mo platform fee · VideoSDK RTMP out $30/1,000 min · HLS encoding $40–$80/1,000 min</span></td>
+                <td>100ms live streaming: $0.0012 per viewer minute after 10,000 free, encoding $0.04 a minute after 1,000 free and RTMP out $0.04 a minute after 300 free. VideoSDK viewers pay 25% less than participants ($1.50–$27 per 1,000 viewer minutes), RTMP out is $30 per 1,000 streamed minutes and HLS encoding costs $40 per 1,000 livestream minutes ($80 for Full HD). Metered real-time live streaming is $0.003 per participant-minute plus a $99 monthly platform fee, composition $0.10 a minute, HLS $0.10 per GB and RTMP out $0.004 a minute.</td>
+                <td class="qa-trap">VideoSDK’s HLS encoding at $40–$80 per 1,000 livestream minutes can dwarf viewer fees: 50,000 streamed minutes adds $2,000–$4,000. Metered’s live streaming carries a $99 monthly platform fee even at low volume. 100ms’s RTMP out and encoding meters have small free allowances (300 and 1,000 minutes) and double for HD streaming.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Monthly totals are our own multiplication of each vendor’s printed rates for the stated scenario and are not quotes. The 120,000-participant-minute scenario assumes 720p HD video, 1,200 recorded minutes of one composed recording job and no storage or streaming unless stated. 100ms totals use the printed SD recording rate of $0.0135 a minute and the $0.004 conferencing rate; its HD toggle may change recording and encoding rates. VideoSDK totals use pay-as-you-go rates per 1,000 minutes and show Growth (19% off every usage price) separately; Growth requires $2,000 a year paid up front. Metered totals use $0.003 per participant-minute and $0.006 per meeting minute for composed recording. Three-year totals are monthly totals times 36 and exclude tax.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">100ms gives 10,000 free conferencing minutes a month, then charges $0.004 per participant-minute, $0.0012 per viewer-minute for live streaming, $0.0135 a minute for recording after 300 free and $0.04 a minute for RTMP out after 300 free; noise cancellation and support packages are separate. VideoSDK charges $0.80 per 1,000 voice minutes, $2–$36 per 1,000 video participant-minutes by resolution ($4 for 720p) with a $20 credit, or $2,000 a year prepaid for 19% off, and bills recording ($14 per 1,000 minutes at 720p), storage ($3 per 1,000 minutes a month), transcription and RTMP out separately. Metered charges $0.003 per participant-minute, $0.00072 for voice, $0.004 per video-stream minute for recording, $0.006 per meeting minute for composed recording, $0.015 per GB per day for storage, $0.10 a minute for composition and a $99 monthly fee plus $0.003 per participant-minute for live streaming.</p>
+        <ul class="tldr-points">
+          <li>100ms free every month, per meter: 10,000 conferencing minutes, 10,000 live-streaming minutes, 1,000 encoding minutes, 300 live-transcription minutes, 300 recording minutes, 300 RTMP-out minutes, 300 post-call transcription minutes, 300 AI-summary minutes.</li>
+          <li>100ms pay-as-you-grow after the free minutes: conferencing $0.004 per participant-minute, live streaming $0.0012 per viewer-minute, encoding $0.04 a minute, live transcription $0.017 a minute, recording $0.0135 a minute, RTMP out $0.04 a minute, post-call transcription $0.004 a minute, AI summary $0.0035 a minute, chat free, 75% off audio-only use cases.</li>
+          <li>100ms extras: noise cancellation tiers $0 up to 299 minutes, $100 to 49,999, $300 to 499,999, $1,000 to 4,999,999, $2,000 to 10,000,000+; support packages Developer free or 5% MRR, Premium $1,500 or 5% MRR, Enterprise $2,500 or 8% MRR; HIPAA BAA $500 a month on Developer; 99.99% uptime; data retention 15 days on Developer, 30 days or custom otherwise; discounts above $5,000 monthly usage and up to 50% when migrating from Zoom with 50+ Zoom licences.</li>
+          <li>VideoSDK pay-as-you-go per 1,000 participant-minutes: voice $0.80, SD 480p $2.00, HD 720p $4.00, Full HD $8.00, 2K $16.00, 4K $36.00; viewers 25% less ($1.50–$27); RTMP out $30 per 1,000 streamed minutes; HLS encoding $40 per 1,000 livestream minutes (Full HD $80). Growth takes 19% off every rate for a minimum $2,000 a year billed upfront.</li>
+          <li>VideoSDK recording and AI add-ons per 1,000 minutes: browser recording audio $5, SD $10, HD $14, Full HD $28; participant recording $6; track recording $1; merge MP3 $1, MP4 in VideoSDK storage $2, MP4 to your own storage $4; storage $3 per 1,000 minutes a month; real-time transcription $20 per 1,000 speaking minutes; translation $15 per 1,000 speaking minutes per target language; post-call transcription $24 per 1,000 minutes; chat free.</li>
+          <li>Metered per-minute rates: video calling $0.003 per participant-minute (HD, up to 10,000 participants), voice only $0.00072, video recording $0.004 per video-stream minute, audio recording $0.002, composed recording $0.006 per meeting minute, storage $0.015 per GB per day, real-time live streaming $0.003 per participant-minute plus $99 a month, composition $0.10 a minute, HLS $0.10 per GB, RTMP out $0.004 a minute; volume rate $0.0028 at 100K–500K minutes down to $0.0010 above 20M; $30 free credit on signup.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">10,000 free minutes a month · per-meter free tiers · flat $0.004</span>
+          <h3>100ms</h3>
+          <p class="pick-price">$0.004 per participant-minute after 10,000 free · recording $0.0135/min after 300 free</p>
+          <p>100ms gives the most generous free tier of the three — 10,000 conferencing minutes and 10,000 streaming minutes every month — and then charges one flat $0.004 per participant-minute with no resolution ladder. Recording, RTMP out, encoding, transcription and AI summaries have their own small free allowances and per-minute rates. Support packages are priced as a percentage of revenue with a minimum, and HD processing doubles some meters.</p>
+          <a class="pick-link" href="#card-100ms">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">$20 credit · resolution ladder $2–$36 · Growth $2,000/year for 19% off</span>
+          <h3>VideoSDK</h3>
+          <p class="pick-price">720p $4 per 1,000 participant-minutes · recording $14 per 1,000 · storage $3 per 1,000 minutes a month</p>
+          <p>VideoSDK publishes a detailed rate card per resolution from SD 480p ($2 per 1,000 minutes) to 4K ($36), with a $20 credit and no minimum on pay-as-you-go. Recording, merged video, storage, transcription, translation, RTMP out and HLS encoding are each priced per 1,000 minutes. Growth costs $2,000 a year upfront and takes 19% off every rate; Enterprise adds VPC, custom concurrency and a 99.95% SLA.</p>
+          <a class="pick-link" href="#card-videosdk">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">$0.003 per participant-minute · $30 credit · meeting-minute recording</span>
+          <h3>Metered</h3>
+          <p class="pick-price">Video $0.003/min/participant · composed recording $0.006/meeting min · storage $0.015/GB/day</p>
+          <p>Metered charges $0.003 per participant-minute for HD video with no subscription, and its recording is split into per-stream recording ($0.004 per video stream) or composed recording billed per meeting minute ($0.006) regardless of headcount. Storage is billed per GB per day and live streaming adds a $99 monthly platform fee. TURN is optional with the Video SDK; the free TURN tier is hard-capped at 500 MB.</p>
+          <a class="pick-link" href="#card-metered">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Where does the bill jump: recording minutes, storage by the day, composed video or streaming fees?</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">What the price tags skip</p>
+            <p>100ms’s trap is that the free tier and the rate card are per meter, and support is priced on revenue. The 10,000 free minutes apply to conferencing and live streaming; recording has only 300 free minutes, encoding 1,000, and live transcription, RTMP out, post-call transcription and AI summaries 300 each. After that, everything is metered separately: $0.0135 a minute for recording, $0.04 a minute for RTMP out and encoding, $0.017 a minute for live transcription, $0.004 for post-call transcription and $0.0035 for AI summaries. The static card prints SD rates and offers an SD/HD toggle; HD is defined for streaming and recording as above 720p, and an independent reading of the toggle reports that HD doubles encoding ($0.08), recording ($0.027) and RTMP out ($0.08) while conferencing stays at $0.004 — confirm HD rates in writing. Noise cancellation is billed in minimum-usage tiers: free up to 299 minutes, $100 for 300–49,999, $300 for 50,000–499,999, $1,000 for 500,000–4,999,999 and $2,000 up to 10,000,000+. Support is Developer free or 5% of MRR, Premium $1,500 or 5% of MRR, Enterprise $2,500 or 8% of MRR; HIPAA with a signed BAA is a $500 a month add-on on Developer and included above. Audio-only use cases get 75% off, but that is printed as a note rather than a separate rate card.</p>
+            <p>VideoSDK’s trap is that the headline per-minute rate is only the call, and the annual plan is a prepayment with an expiry. The pay-as-you-go wallet has $20 in free credit, auto-reload and no minimum, but credit is non-refundable. Growth costs from $2,000 a year billed upfront for 19% off every usage price; on Growth unused credit expires after 12 months and the account closes when the plan expires, and extra usage is allowed only up to 25% of the plan ($500 on $2,000) before service pauses. At low volume Growth costs more than pay-as-you-go. Every other meter is separate and priced per 1,000 minutes: browser recording $10 (SD), $14 (HD) or $28 (Full HD); participant recording $6; track recording $1; merging an MP4 into VideoSDK storage $2 or to your own storage $4; storage $3 per 1,000 minutes a month, and storage and post-call transcription only exist if you record. Real-time transcription is $20 per 1,000 speaking minutes and translation $15 per target language on top; RTMP out is $30 per 1,000 streamed minutes; HLS encoding is $40 per 1,000 livestream minutes and $80 for Full HD, which can easily exceed what viewers pay. Compliance (HIPAA or BFSI) is $500 a month on pay-as-you-go and included in Growth; a 99.95% SLA and VPC are Enterprise only.</p>
+            <p>Metered’s trap is that “per minute” means different things on different lines and storage is charged per day. Video calling and voice are per participant-minute, but composition ($0.10 a minute), composed recording ($0.006 a minute) and RTMP out ($0.004 a minute) are billed per minute of the meeting regardless of how many people joined — cheap for a large class, expensive for a long one-to-one call with no participants to spread it over. Recording storage is $0.015 per GB per day, which is about $4.50 per GB per month, and HLS streaming is $0.10 per GB delivered. Real-time live streaming is $0.003 per participant-minute plus a $99 a month platform fee, which lands even when usage is tiny. The volume table (down to $0.0010 per participant-minute above 20 million minutes) is headed “Live Streaming volume discounts”, so confirm it applies to your video calling usage. TURN is not required with the Video SDK, but if you buy a TURN plan its overage is drawn from your balance by default and connection overage is charged once per billing period at your peak concurrency; the free TURN tier is a hard cap of 500 MB and 100 connections. Only a $30 signup credit is printed — there is no free monthly video allowance.</p>
+          <p class="quote">“Conferencing — After included 10,000 minutes — $0.004/min Per Participant … Recording — After included 300 minutes — $0.0135/min … 75% off for audio only use-cases.” — 100ms pricing page. “Video HD (720p) 720p video participant minutes — $4.00 per 1,000 participant min … Browser recording, HD 720p — $14.00 per 1,000 recorded min … Storage — $3.00 per 1,000 min per month.” — VideoSDK pricing page. “Video Calling $0.003 /min/participant … Composed Recording $0.006 /min All participants in one stream, billed per minute … Recording Storage $0.015 /GB/day … Composition, composed recording and RTMP out are billed per minute of the meeting, whatever the number of participants.” — Metered pricing page and FAQ.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do 100ms, VideoSDK and Metered price the same 120,000 video minutes and recording?</h2>
+      <p class="section-lead">Rows list the printed rates, the unit each vendor counts and the limits. Monthly totals are our arithmetic for our stated scenario.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>100ms vs VideoSDK vs Metered — units, rates and limits (USD, before tax)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Product · Plan<br><span class="th-sub">pricing model</span></th>
+              <th scope="col">Price<br><span class="th-sub">USD, before tax</span></th>
+              <th scope="col">What you get<br><span class="th-sub">included</span></th>
+              <th scope="col">Free allowance · limit<br><span class="th-sub">when billing starts</span></th>
+              <th scope="col">Billing<br><span class="th-sub">meter, what counts</span></th>
+              <th scope="col">Trap / Catch<br><span class="th-sub">what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">100ms</span>
+                <span class="prod-name">Free plan</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">10,000 conferencing min · 10,000 streaming min · 300 recording min a month</span><span class="cta-cell"><a class="cta-sm" href="https://www.100ms.live/pricing" data-tool="100ms" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — 100ms">Check pricing</a></span></td>
+              <td>Free every month per meter: 10,000 conferencing minutes, 10,000 live-streaming minutes, 1,000 encoding minutes, 300 live-transcription minutes, 300 recording minutes, 300 RTMP-out minutes, 300 post-call transcription minutes, 300 AI-summary minutes.</td>
+              <td>Each meter has its own allowance; exceeding one does not use another’s; video and audio share the conferencing meter.</td>
+              <td>Monthly per meter; free allowances reset monthly.</td>
+              <td class="trap-cell">Recording has only 300 free minutes and RTMP out 300, so a recorded 120,000-minute app exceeds the free tier immediately.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">100ms</span>
+                <span class="prod-name">Pay-As-You-Grow — conferencing</span>
+              </th>
+              <td><span class="price-main">$0.004/min per participant</span><span class="price-sub">after 10,000 free minutes · 20,000 min total = $40/mo</span><span class="cta-cell"><a class="cta-sm" href="https://www.100ms.live/pricing" data-tool="100ms" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — 100ms">Check pricing</a></span></td>
+              <td>Video conferencing in SD or HD with one flat rate per participant-minute; no resolution ladder on the call itself; chat free; audio-only use cases advertised 75% off.</td>
+              <td>After 10,000 free conferencing minutes a month; no seats or platform fee.</td>
+              <td>Per participant per minute; every participant in the room counts.</td>
+              <td class="trap-cell">Audio-only discount is printed as a note, not a rate card; HD toggle and recording meters change separately.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">100ms</span>
+                <span class="prod-name">Pay-As-You-Grow — recording, streaming, AI</span>
+              </th>
+              <td><span class="price-main">$0.0012–$0.04/min</span><span class="price-sub">streaming $0.0012/viewer min · encoding $0.04 · recording $0.0135 · RTMP out $0.04 · transcription $0.017 · post-call $0.004 · summary $0.0035</span><span class="cta-cell"><a class="cta-sm" href="https://www.100ms.live/pricing" data-tool="100ms" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — 100ms">Check pricing</a></span></td>
+              <td>Live streaming $0.0012 per viewer-minute after 10,000 free; encoding $0.04 a minute after 1,000 free; recording $0.0135 a minute after 300 free; RTMP out $0.04 a minute after 300 free; live transcription $0.017 a minute; post-call transcription $0.004 a minute; AI summary $0.0035 a minute.</td>
+              <td>Each meter has its own small free allowance (300–10,000 minutes); SD/HD toggle: HD defined for recording and streaming as above 720p.</td>
+              <td>Per minute of the specific action; streaming per viewer minute.</td>
+              <td class="trap-cell">Independent readings of the HD toggle say HD doubles encoding ($0.08), recording ($0.027) and RTMP out ($0.08); confirm in writing.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">100ms</span>
+                <span class="prod-name">Noise cancellation</span>
+              </th>
+              <td><span class="price-main">$100–$2,000/mo</span><span class="price-sub">0–299 min free · 300–49,999 $100 · 50,000–499,999 $300 · 500,000–4,999,999 $1,000 · 5M–10M+ $2,000</span><span class="cta-cell"><a class="cta-sm" href="https://www.100ms.live/pricing" data-tool="100ms" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — 100ms">Check pricing</a></span></td>
+              <td>Noise cancellation billed by minimum-usage tiers rather than per minute.</td>
+              <td>Tier price is charged based on usage band; first tier free to 299 minutes.</td>
+              <td>Monthly tier price by usage band.</td>
+              <td class="trap-cell">Crossing 300 minutes jumps to $100 a month and crossing 50,000 to $300.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">100ms</span>
+                <span class="prod-name">Support packages and HIPAA</span>
+              </th>
+              <td><span class="price-main">Free–$2,500 or MRR %</span><span class="price-sub">Developer free or 5% MRR · Premium $1,500 or 5% MRR · Enterprise $2,500 or 8% MRR · HIPAA BAA $500/mo on Developer</span><span class="cta-cell"><a class="cta-sm" href="https://www.100ms.live/pricing" data-tool="100ms" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — 100ms">Check pricing</a></span></td>
+              <td>99.99% uptime on all packages; Premium adds 24×7 support hours, security review and a security questionnaire; Enterprise adds custom dashboard, monitoring, alerting, quarterly business review, named contacts, HIPAA BAA included and security review. Data retention 15 days on Developer, 30 days or custom otherwise.</td>
+              <td>Price is the greater of the listed amount or the percentage of monthly recurring revenue; HIPAA BAA $500 a month add-on on Developer and included in Premium and Enterprise.</td>
+              <td>Monthly support package.</td>
+              <td class="trap-cell">A percentage of revenue can exceed the listed minimum; HIPAA is only free on Premium and Enterprise.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">100ms</span>
+                <span class="prod-name">Discounts</span>
+              </th>
+              <td><span class="price-main">Up to 50%</span><span class="price-sub">usage over $5,000/mo · migration from Zoom with 50+ licences</span><span class="cta-cell"><a class="cta-sm" href="https://www.100ms.live/pricing" data-tool="100ms" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — 100ms">Check pricing</a></span></td>
+              <td>Discounts for more than $5,000 of usage a month, use-case-based discounts, and up to 50% for teams migrating from Zoom with more than 50 Zoom licences.</td>
+              <td>Negotiated; not printed.</td>
+              <td>Negotiated contract.</td>
+              <td class="trap-cell">Discounts are sales-negotiated; list rates apply to everyone else.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">VideoSDK</span>
+                <span class="prod-name">Pay As You Go — video and voice</span>
+              </th>
+              <td><span class="price-main">$4 per 1,000 min (720p)</span><span class="price-sub">voice $0.80 · SD $2 · HD $4 · FHD $8 · 2K $16 · 4K $36 per 1,000 participant-min</span><span class="cta-cell"><a class="cta-sm" href="https://www.videosdk.live/pricing" data-tool="videosdk" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — VideoSDK">Check pricing</a></span></td>
+              <td>$20 free credit, no card; usage-based prepaid wallet with auto-reload; no minimums; up to 1,000 hosts per room; 7 days analytics retention; 1,000 API requests a minute; ticketed support; 99.5% SLA. Compliance (HIPAA or BFSI) $500 a month.</td>
+              <td>Billed per 1,000 participant-minutes; credit never expires but is non-refundable; Growth’s 19% discount needs $2,000 a year.</td>
+              <td>Per participant minute by resolution; prepaid wallet.</td>
+              <td class="trap-cell">720p is $4 per 1,000; 1080p doubles it and 4K is nine times. Compliance is an extra $500 a month until Growth.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">VideoSDK</span>
+                <span class="prod-name">Growth plan</span>
+              </th>
+              <td><span class="price-main">from $2,000/yr</span><span class="price-sub">19% off every rate · billed yearly upfront · HD $3.24 per 1,000 min</span><span class="cta-cell"><a class="cta-sm" href="https://www.videosdk.live/pricing" data-tool="videosdk" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — VideoSDK">Check pricing</a></span></td>
+              <td>19% off every usage price (HD 720p $3.24, Full HD $6.48, voice $0.648 per 1,000 minutes); up to 5,000 hosts per room; 30 days analytics retention; 3,000 API requests a minute; healthcare and BFSI compliance included; dedicated support channel; 99.5% SLA; credit carries over.</td>
+              <td>$2,000 a year minimum billed upfront; unused credit expires after 12 months and the account closes when the plan expires; extra usage allowed up to 25% of the plan ($500 on $2,000) before service pauses.</td>
+              <td>Annual prepayment plus usage.</td>
+              <td class="trap-cell">At 20,000 participant-minutes a month, Growth’s $166.67 a month minimum costs more than $80 pay-as-you-go.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">VideoSDK</span>
+                <span class="prod-name">Recording, storage and merge</span>
+              </th>
+              <td><span class="price-main">$14 per 1,000 recorded min</span><span class="price-sub">browser recording audio $5, SD $10, HD $14, FHD $28 · participant $6 · track $1 · merge MP4 $2 in storage or $4 to yours · storage $3 per 1,000 min-month</span><span class="cta-cell"><a class="cta-sm" href="https://www.videosdk.live/pricing" data-tool="videosdk" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — VideoSDK">Check pricing</a></span></td>
+              <td>Browser recording per 1,000 recorded minutes by quality; participant recording audio or video $6; track recording $1; merge recording audio MP3 $1, merge video MP4 kept in VideoSDK storage $2 or sent to your own storage $4.</td>
+              <td>Storage and post-call transcription need recording; storage $3 per 1,000 stored minutes a month.</td>
+              <td>Per 1,000 recorded, merged or stored minutes.</td>
+              <td class="trap-cell">Recording is only the first line: storage, merge and transcription are separate lines on top.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">VideoSDK</span>
+                <span class="prod-name">Transcription, translation, RTMP and HLS</span>
+              </th>
+              <td><span class="price-main">$20–$80 per 1,000 min</span><span class="price-sub">real-time transcription $20 · translation $15 per language · post-call $24 per 1,000 min · RTMP out $30 · HLS encoding $40 (FHD $80)</span><span class="cta-cell"><a class="cta-sm" href="https://www.videosdk.live/pricing" data-tool="videosdk" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — VideoSDK">Check pricing</a></span></td>
+              <td>Real-time transcription $20 per 1,000 speaking minutes; real-time translation $15 per 1,000 speaking minutes per target language (transcription billed too); post-call transcription $24 per 1,000 minutes; RTMP out $30 per 1,000 streamed minutes; HLS encoding audio, SD and HD $40 per 1,000 livestream minutes, Full HD $80; viewers pay 25% less than participants ($1.50–$27 per 1,000 viewer minutes); chat free.</td>
+              <td>Per 1,000 minutes of the specific activity; HLS encoding applies to every streamed minute.</td>
+              <td>Per 1,000 speaking, streamed or livestream minutes.</td>
+              <td class="trap-cell">HLS encoding at $40–$80 per 1,000 livestream minutes can dwarf viewer fees: 50,000 minutes adds $2,000–$4,000.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">VideoSDK</span>
+                <span class="prod-name">Enterprise</span>
+              </th>
+              <td><span class="price-main">Contact sales</span><span class="price-sub">volume above 100,000 min/mo · VPC · 99.95% SLA</span><span class="cta-cell"><a class="cta-sm" href="https://www.videosdk.live/pricing" data-tool="videosdk" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — VideoSDK">Check pricing</a></span></td>
+              <td>Volume pricing for usage above 100,000 minutes a month, custom concurrency limits, custom data retention, custom API limits, compliance included plus VPC deployment, annual contract with invoicing, premium support, 99.95% SLA, ISO 27001, SOC 2 Type 2, GDPR, CCPA, HIPAA.</td>
+              <td>Quote only.</td>
+              <td>Annual contract, invoiced.</td>
+              <td class="trap-cell">VPC, custom concurrency and 99.95% SLA are not available on Growth.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Metered</span>
+                <span class="prod-name">Video calling and voice</span>
+              </th>
+              <td><span class="price-main">$0.003/min/participant</span><span class="price-sub">voice $0.00072/min/participant · $30 free credit · no subscription</span><span class="cta-cell"><a class="cta-sm" href="https://www.metered.ca/pricing" data-tool="metered" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Metered">Check pricing</a></span></td>
+              <td>HD video calling at $0.003 per participant-minute, up to 10,000 participants; voice-only calls $0.00072 per participant-minute; $30 free credit on signup; volume rates from $0.0028 at 100K–500K minutes down to $0.0010 above 20M minutes (table headed “Live Streaming volume discounts”); no subscription required; TURN not required with the Video SDK.</td>
+              <td>Pay-as-you-go; no monthly free video minutes printed; free TURN tier is a hard cap of 500 MB and 100 connections.</td>
+              <td>Per participant per minute for calls; credit cards, invoicing for enterprise.</td>
+              <td class="trap-cell">Only a $30 credit is free; volume tiers start at 100,000 minutes and the table is labelled for live streaming.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">Metered</span>
+                <span class="prod-name">Recording, composition and storage</span>
+              </th>
+              <td><span class="price-main">$0.006/min composed</span><span class="price-sub">video stream $0.004/min · audio stream $0.002/min · composed $0.006/meeting min · storage $0.015/GB/day</span><span class="cta-cell"><a class="cta-sm" href="https://www.metered.ca/pricing" data-tool="metered" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Metered">Check pricing</a></span></td>
+              <td>Video recording $0.004 a minute per video stream; audio stream recording $0.002 a minute; composed recording $0.006 a minute (all participants in one stream); composition $0.10 a minute (record, stream, watermark); recording storage $0.015 per GB per day; secure cloud storage.</td>
+              <td>Composition, composed recording and RTMP out are billed per minute of the meeting regardless of participant count; storage billed per GB per day.</td>
+              <td>Per stream or meeting minute; storage per GB per day.</td>
+              <td class="trap-cell">Storage at $0.015 a GB a day is about $4.50 a GB a month; composed recording is a flat per-meeting charge.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">Metered</span>
+                <span class="prod-name">Live streaming, HLS and RTMP</span>
+              </th>
+              <td><span class="price-main">$0.003/min + $99/mo</span><span class="price-sub">live streaming $0.003/min/participant + $99 platform fee · HLS $0.10/GB · RTMP out $0.004/min</span><span class="cta-cell"><a class="cta-sm" href="https://www.metered.ca/pricing" data-tool="metered" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Metered">Check pricing</a></span></td>
+              <td>Real-time live streaming $0.003 per participant-minute plus a $99 a month platform fee; HLS streaming $0.10 per GB delivered to unlimited viewers; RTMP out $0.004 a minute.</td>
+              <td>Platform fee applies monthly while live streaming is used; HLS billed per GB delivered (1 GB = 1,000 MB).</td>
+              <td>Per participant minute plus monthly platform fee; HLS per GB.</td>
+              <td class="trap-cell">The $99 monthly fee lands even for tiny streams; HLS is billed by data, which depends on bitrate.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">15</span>
+                <span class="prod-brand">Metered</span>
+                <span class="prod-name">TURN server plans</span>
+              </th>
+              <td><span class="price-main">$0–$499/mo</span><span class="price-sub">Free 500 MB trial · Growth $99 150 GB · Business $199 500 GB · Enterprise $499 2 TB</span><span class="cta-cell"><a class="cta-sm" href="https://www.metered.ca/pricing" data-tool="metered" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Metered">Check pricing</a></span></td>
+              <td>TURN plans with realtime messaging bundled: free 500 MB trial (100 connections, 100k messages), Growth $99 a month 150 GB (overage $0.40/GB), Business $199 a month 500 GB (overage $0.20/GB), Enterprise $499 a month 2 TB (overage $0.10/GB) and 50 TB custom ($0.04/GB overage).</td>
+              <td>Not required with the Video SDK; paid-plan overage is drawn from your account balance and on by default; connection overage charged once per billing period at peak concurrency; free tier hard-capped.</td>
+              <td>Monthly plan plus overage on ingress and egress data transfer.</td>
+              <td class="trap-cell">Turning overage off or running out of balance turns the allowance into a hard cap; TURN counts both ingress and egress.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">List prices in USD before tax read 2027-01-02 03:30 KST. 100ms figures are per meter after monthly free allowances and use its printed SD rates; its HD toggle changes processing meters. VideoSDK figures are per 1,000 participant-minutes, recorded minutes or streamed minutes; Growth rates are 19% lower with a $2,000 a year minimum. Metered figures are per participant-minute or per meeting minute as stated; composed recording and composition bill per meeting minute regardless of participant count. Monthly totals in the quick answer: Metered $360 + $7.20 = $367.20; 100ms $440 + $12.15 = $452.15; VideoSDK $480 + $16.80 = $496.80 ($388.80 with Growth’s 19% off).</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What does each plan include, and where does the meter actually turn?</h2>
+      <p class="section-lead">Each card lists the printed rates, the unit counted and the limits that change the bill.</p>
+
+      <div class="cards">
+        <article class="card" id="card-100ms" aria-labelledby="card-card-100ms-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">10,000 free minutes a month · per-meter free tiers · flat $0.004</span>
+          </div>
+          <h3 id="card-card-100ms-title">100ms — 10,000 free conferencing minutes a month, then a flat $0.004 per participant-minute with every extra metered separately</h3>
+          <p class="card-price">Free per meter · Conferencing $0.004/min/participant · Recording $0.0135/min · RTMP out $0.04/min · Support from free to $2,500 or 8% MRR</p>
+          <dl class="specs">
+            <dt>Free monthly</dt><dd>10,000 conferencing minutes, 10,000 live-streaming minutes, 1,000 encoding minutes, 300 live-transcription minutes, 300 recording minutes, 300 RTMP-out minutes, 300 post-call transcription minutes, 300 AI-summary minutes.</dd>
+            <dt>Pay-as-you-grow</dt><dd>Conferencing $0.004 per participant-minute; live streaming $0.0012 per viewer-minute; encoding $0.04 a minute; live transcription $0.017; recording $0.0135; RTMP out $0.04; post-call transcription $0.004; AI summary $0.0035; chat free; 75% off audio-only use cases.</dd>
+            <dt>HD toggle</dt><dd>The card prints SD rates and offers SD/HD; HD is defined for streaming and recording as above 720p. Independent readings of the toggle report HD doubles encoding ($0.08), recording ($0.027) and RTMP out ($0.08) while conferencing stays at $0.004.</dd>
+            <dt>Extras</dt><dd>Noise cancellation tiers: $0 to 299 minutes, $100 to 49,999, $300 to 499,999, $1,000 to 4,999,999, $2,000 to 10,000,000+. Support: Developer free or 5% MRR, Premium $1,500 or 5% MRR, Enterprise $2,500 or 8% MRR; HIPAA BAA $500 a month on Developer, included above; 99.99% uptime; 15-day data retention on Developer.</dd>
+            <dt>Discounts</dt><dd>Discounts for usage above $5,000 a month, use-case discounts, and up to 50% for teams migrating from Zoom with more than 50 Zoom licences.</dd>
+            <dt>Not disclosed</dt><dd>The HD rates are not printed on the static SD card; negotiated discounts, custom plans and the exact audio-only rate card are not printed.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> 100ms is the most generous at low volume: 10,000 free conferencing minutes a month makes a 20,000-minute app $40. Above that its flat $0.004 per participant-minute is competitive, but recording ($0.0135 a minute after 300 free), RTMP out, transcription, noise cancellation tiers and revenue-based support packages stack quickly. Confirm the HD rates in writing.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">100ms.live/pricing</span>
+                <a class="cta" href="https://www.100ms.live/pricing" data-tool="100ms" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — 100ms">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">100ms.live/docs</span>
+                <a class="cta" href="https://www.100ms.live/docs" data-tool="100ms" data-placement="card" rel="noopener" target="_blank" aria-label="Check 100ms.live/docs">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-videosdk" aria-labelledby="card-card-videosdk-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">$20 credit · resolution ladder $2–$36 · Growth $2,000/year for 19% off</span>
+          </div>
+          <h3 id="card-card-videosdk-title">VideoSDK — a detailed rate card per resolution with recording, storage, transcription and HLS priced per 1,000 minutes</h3>
+          <p class="card-price">Voice $0.80 · SD $2 · HD $4 · Full HD $8 · 2K $16 · 4K $36 per 1,000 participant-minutes · Growth $2,000/yr for 19% off</p>
+          <dl class="specs">
+            <dt>Pay As You Go</dt><dd>$20 free credit, no card; usage-based prepaid wallet with auto-reload; no minimums; up to 1,000 hosts per room; 7 days analytics retention; 1,000 API requests a minute; ticketed support; 99.5% SLA; HIPAA or BFSI compliance $500 a month.</dd>
+            <dt>Rates per 1,000 participant-minutes</dt><dd>Voice $0.80; SD 480p $2.00; HD 720p $4.00; Full HD 1080p $8.00; 2K 1440p $16.00; 4K 2160p $36.00. Growth prices at 19% off: $0.648, $1.62, $3.24, $6.48, $12.96, $29.16.</dd>
+            <dt>Growth</dt><dd>From $2,000 a year billed yearly upfront: 19% off every usage price (HD $3.24, Full HD $6.48, voice $0.648 per 1,000 minutes); up to 5,000 hosts; 30 days analytics; 3,000 API requests a minute; compliance included; dedicated support; unused credit expires after 12 months and the account closes when the plan expires; extra usage allowed up to 25% of the plan ($500 on $2,000) before service pauses.</dd>
+            <dt>Recording and storage</dt><dd>Browser recording per 1,000 recorded minutes: audio $5, SD $10, HD $14, Full HD $28; participant recording $6; track recording $1; merge audio MP3 $1; merge video MP4 kept in VideoSDK storage $2, sent to your own storage $4; storage $3 per 1,000 stored minutes a month; storage and post-call transcription need recording; post-call transcription $24 per 1,000 minutes.</dd>
+            <dt>Streaming and AI</dt><dd>Viewers pay 25% less than participants ($1.50–$27 per 1,000 viewer minutes); RTMP out $30 per 1,000 streamed minutes; HLS encoding $40 per 1,000 livestream minutes ($80 Full HD); real-time transcription $20 per 1,000 speaking minutes; real-time translation $15 per target language on top; chat free.</dd>
+            <dt>Enterprise and not disclosed</dt><dd>Enterprise: volume pricing above 100,000 minutes a month, custom concurrency, retention and API limits, VPC deployment, 99.95% SLA, annual invoicing. Volume tiers and enterprise prices are not printed.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> VideoSDK has the most transparent rate card of the three and the sharpest resolution ladder: 720p at $4 per 1,000 minutes is close to Metered, but 1080p doubles and 4K is nine times. Recording, storage, merge, transcription and HLS encoding are all separate and quickly exceed the call cost. Growth’s 19% saving only pays off past roughly $2,000 a year of usage.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">videosdk.live/pricing</span>
+                <a class="cta" href="https://www.videosdk.live/pricing" data-tool="videosdk" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — VideoSDK">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">videosdk.live/docs</span>
+                <a class="cta" href="https://www.videosdk.live/docs" data-tool="videosdk" data-placement="card" rel="noopener" target="_blank" aria-label="Check videosdk.live/docs">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-metered" aria-labelledby="card-card-metered-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">$0.003 per participant-minute · $30 credit · meeting-minute recording</span>
+          </div>
+          <h3 id="card-card-metered-title">Metered — $0.003 per participant-minute with no subscription, composed recording per meeting minute and storage per GB per day</h3>
+          <p class="card-price">Video $0.003/min/participant · Voice $0.00072 · Video recording $0.004/min per stream · Composed $0.006/meeting min · Storage $0.015/GB/day · Live streaming $0.003 + $99/mo</p>
+          <dl class="specs">
+            <dt>Calling rates</dt><dd>Video calling $0.003 per participant-minute (HD, up to 10,000 participants); voice only $0.00072 per participant-minute; $30 free credit on signup; no subscription; volume rates from $0.0028 at 100K–500K minutes down to $0.0010 above 20M minutes (table headed “Live Streaming volume discounts”).</dd>
+            <dt>Recording</dt><dd>Video recording $0.004 a minute per video stream; audio-only stream recording $0.002 a minute; composed recording $0.006 a minute for all participants in one stream; composition (record, stream, watermark) $0.10 a minute; recording storage $0.015 per GB per day.</dd>
+            <dt>Streaming</dt><dd>Real-time live streaming $0.003 per participant-minute plus a $99 a month platform fee; HLS streaming $0.10 per GB delivered; RTMP out $0.004 a minute.</dd>
+            <dt>TURN and messaging</dt><dd>TURN not required with the Video SDK. TURN plans: free 500 MB trial (100 connections, 100k messages), Growth $99 a month 150 GB (overage $0.40/GB), Business $199 a month 500 GB ($0.20/GB), Enterprise $499 a month 2 TB ($0.10/GB) and 50 TB custom ($0.04/GB). Paid-plan overage is drawn from your balance and on by default; connection overage charged once per billing period at peak concurrency.</dd>
+            <dt>Rules</dt><dd>Usage is per participant per minute (a 10-minute four-person meeting is 40 participant-minutes); composition, composed recording and RTMP out are billed per minute of the meeting regardless of participant count; HLS is per GB delivered; TURN counts ingress and egress; free TURN tier is hard-capped.</dd>
+            <dt>Not disclosed</dt><dd>No monthly free video allowance is printed (only $30 credit); compliance pricing, custom volume terms and committed-use discounts are through sales.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Metered is the cheapest of the three for plain HD video at $0.003 per participant-minute and for composed recording at $0.006 per meeting minute. Watch the day-based storage ($4.50 a GB a month), the $99 monthly fee on live streaming, and composition and RTMP out, which are billed per meeting minute regardless of how many people join.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">metered.ca/pricing</span>
+                <a class="cta" href="https://www.metered.ca/pricing" data-tool="metered" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Metered">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">metered.ca/docs</span>
+                <a class="cta" href="https://www.metered.ca/docs" data-tool="metered" data-placement="card" rel="noopener" target="_blank" aria-label="Check metered.ca/docs">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> What is not printed on the pricing pages?</h2>
+      <p class="section-lead">These items are named on the pages or implied by the plans but carry no public number, so they are marked as not disclosed instead of being guessed.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>100ms — HD rates on the static card</strong> — The card prints SD rates and an SD/HD toggle; HD rates for encoding, recording and RTMP out are not printed in the static SD view and are quoted here from an independent reading.</li>
+              <li><strong>100ms — audio-only rate card and negotiated discounts</strong> — “75% off for audio only use-cases” is a note, not a printed rate card; discounts above $5,000 monthly usage and Zoom-migration discounts are negotiated.</li>
+              <li><strong>VideoSDK — volume tiers and Enterprise price</strong> — Volume pricing above 100,000 minutes a month, custom concurrency, retention and VPC terms are contact-sales only.</li>
+              <li><strong>VideoSDK — Growth expiry and pause rules in detail</strong> — The page says unused credit expires after 12 months and extra usage is allowed up to 25% of the plan before service pauses; how remaining credit is handled on downgrade or cancellation is not printed.</li>
+              <li><strong>Metered — free monthly video minutes</strong> — No free monthly video allowance is printed; only a $30 signup credit and a 500 MB free TURN trial exist.</li>
+              <li><strong>Metered — compliance and committed-use pricing</strong> — HIPAA compliance is listed as an enterprise feature and committed-use discounts are via sales; no price is printed.</li>
+              <li><strong>All three — tax and negotiated discounts</strong> — Prices exclude tax; negotiated discounts are not printed.</li>
+          </ul>
+          <p>If your budget depends on one of these items, ask the vendor for it in writing before you commit; none of them is a public list price.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What did this guide actually verify, and what did it assume?</h2>
+      <p class="section-lead">Everything here was read on the vendors’ own pricing pages and FAQ on 2027-01-02 03:30 KST. The 120,000-minute scenario and the monthly totals are our own arithmetic.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">Everything here was read on the vendors’ own pricing pages and FAQ on 2027-01-02 03:30 KST. The 120,000-minute scenario and the monthly totals are our own arithmetic.</p>
+        <ul class="tldr-points">
+          <li>Read directly: 100ms pricing page and calculator; VideoSDK pricing page and plan comparison; Metered pricing page and FAQ.</li>
+          <li>Assumed: 120,000 HD (720p) video participant-minutes a month, 1,200 minutes of one composed cloud recording job, no storage, streaming or TURN unless stated. A second scenario uses 20,000 participant-minutes and a third 120,000 audio-only minutes.</li>
+          <li>Our arithmetic: 100ms $440 conferencing + $12.15 recording = $452.15; VideoSDK $480 + $16.80 = $496.80 ($388.80 with Growth’s 19% off); Metered $360 + $7.20 = $367.20 ($343.20 at $0.0028 volume rate). Three-year totals are 36 times the monthly figure.</li>
+          <li>Not included: tax, negotiated discounts, storage of the recordings, live streaming, RTMP out, transcription and noise cancellation unless stated.</li>
+          <li>Not tested: we did not create accounts or run calls on any of the three; rates, free allowances and add-ons are as the vendors describe them on their own pages.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> How do you pick the right one before you commit?</h2>
+      <p class="section-lead">Six steps in the order that changes the bill most.</p>
+      <ol class="steps">
+          <li>Count participant-minutes per month (participants × minutes) and split them by resolution. 720p is $4 per 1,000 on VideoSDK and $0.003 a minute on Metered; 100ms charges one $0.004 rate per participant-minute regardless of resolution.</li>
+          <li>Add the free allowances: 100ms gives 10,000 conferencing minutes every month, VideoSDK a one-time $20 credit, Metered a one-time $30 credit. Only 100ms reduces the monthly bill at low volume.</li>
+          <li>Price recording as a separate line: 100ms $0.0135 a minute after 300 free (SD); VideoSDK $14 per 1,000 recorded minutes at 720p plus storage $3 per 1,000 minutes a month; Metered $0.006 per meeting minute for composed recording or $0.004 per stream minute, plus storage at $0.015 per GB per day.</li>
+          <li>If you stream or push to RTMP/HLS, price that too: VideoSDK HLS encoding is $40–$80 per 1,000 livestream minutes and RTMP out $30 per 1,000 streamed minutes; Metered live streaming adds $99 a month plus $0.003 per participant-minute, RTMP out $0.004 a minute and HLS $0.10 a GB; 100ms RTMP out is $0.04 a minute after 300 free.</li>
+          <li>Check the commitment: VideoSDK Growth starts at $2,000 a year billed upfront for 19% off and its unused credit expires after 12 months; 100ms support packages are the greater of a minimum ($1,500 Premium, $2,500 Enterprise) or a percentage of revenue; Metered requires no subscription.</li>
+          <li>Check compliance and SLA needs: 100ms includes a HIPAA BAA from Premium and 99.99% uptime on every support package; VideoSDK sells HIPAA or BFSI compliance at $500 a month on pay-as-you-go and keeps 99.95% and VPC for Enterprise; Metered lists HIPAA for enterprise.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Why are Daily and LiveKit Cloud not in this comparison?</span></h3>
+          <p>Daily and LiveKit Cloud were already covered in our Agora vs Daily vs LiveKit Cloud pricing guide, which compares them per 1,000 participant-minutes. To avoid repeating the same vendors, they were replaced with VideoSDK and Metered, two active WebRTC SDKs with public per-minute USD pricing.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does 100ms cost?</span></h3>
+          <p>100ms gives 10,000 conferencing minutes and 10,000 live-streaming minutes free every month, then charges $0.004 per participant-minute for conferencing and $0.0012 per viewer-minute for streaming. Recording is $0.0135 a minute after 300 free, RTMP out $0.04 a minute after 300 free, and live transcription $0.017 a minute after 300 free.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does VideoSDK cost per minute?</span></h3>
+          <p>VideoSDK charges per 1,000 participant-minutes: voice $0.80, SD 480p $2, HD 720p $4, Full HD $8, 2K $16 and 4K $36, with a $20 free credit and no minimum. Its Growth plan costs from $2,000 a year billed upfront and takes 19% off every rate, making 720p $3.24 per 1,000 minutes.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does Metered cost?</span></h3>
+          <p>Metered charges $0.003 per participant-minute for HD video calling and $0.00072 for voice, with no subscription and a $30 signup credit. Volume rates run from $0.0028 per minute at 100,000–500,000 minutes a month down to $0.0010 above 20 million.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How is recording billed by each vendor?</span></h3>
+          <p>100ms charges $0.0135 a minute after 300 free minutes. VideoSDK charges $14 per 1,000 recorded minutes for 720p browser recording, plus storage of $3 per 1,000 minutes a month. Metered charges $0.004 a minute per video stream, or $0.006 per meeting minute for a composed recording regardless of how many participants joined.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does recording storage cost?</span></h3>
+          <p>VideoSDK charges $3 per 1,000 stored minutes a month. Metered charges $0.015 per GB per day, about $4.50 per GB a month. 100ms does not print a separate storage rate on its pricing page.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest for live streaming to viewers?</span></h3>
+          <p>100ms charges $0.0012 per viewer-minute after 10,000 free and $0.04 a minute for RTMP out after 300 free. VideoSDK charges viewers 25% less than participants and $30 per 1,000 streamed minutes for RTMP out, but HLS encoding at $40–$80 per 1,000 livestream minutes can dwarf that. Metered charges $0.003 per participant-minute plus a $99 monthly platform fee for live streaming and $0.10 a GB for HLS.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What does VideoSDK Growth include for $2,000 a year?</span></h3>
+          <p>Growth takes 19% off every usage rate, raises hosts per room to 5,000, analytics retention to 30 days and API requests to 3,000 a minute, includes HIPAA or BFSI compliance, adds a dedicated support channel, keeps the 99.5% SLA and carries credit over — but unused credit expires after 12 months and extra usage is capped at 25% of the plan before service pauses.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much is HIPAA compliance?</span></h3>
+          <p>100ms includes a signed HIPAA BAA on its Premium and Enterprise support packages and sells it as a $500 a month add-on on Developer. VideoSDK charges $500 a month for its HIPAA or BFSI compliance package on pay-as-you-go and includes it in Growth. Metered lists HIPAA compliance as an enterprise feature without a published price.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest for 120,000 HD video participant-minutes with 1,200 recorded minutes?</span></h3>
+          <p>Metered, about $367.20 a month ($343.20 at its 100K–500K volume rate). 100ms comes to about $452.15 and VideoSDK $496.80 pay-as-you-go, or $388.80 on its $2,000-a-year Growth plan. Storage, streaming, transcription and tax are excluded.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official pages and documentation read 2027-01-02 03:30 KST (18:30 UTC).</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>100ms — Pricing</span></h3>
+          <p>https://www.100ms.live/pricing — free monthly allowances (10,000 conferencing, 10,000 streaming, 1,000 encoding, 300 each for live transcription, recording, RTMP out, post-call transcription, AI summary); pay-as-you-grow rates $0.004 conferencing, $0.0012 streaming, $0.04 encoding, $0.017 live transcription, $0.0135 recording, $0.04 RTMP out, $0.004 post-call transcription, $0.0035 AI summary; 75% off audio-only; SD/HD toggle; noise cancellation tiers $0–$2,000; support packages Developer free or 5% MRR, Premium $1,500 or 5% MRR, Enterprise $2,500 or 8% MRR; HIPAA BAA $500 a month on Developer; 99.99% uptime; discounts above $5,000 usage and up to 50% for Zoom migrations; calculator example 8,000 billable minutes = $32.00.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>VideoSDK — Pricing</span></h3>
+          <p>https://www.videosdk.live/pricing — Pay As You Go with $20 credit, no minimum, no expiration, prepaid wallet auto-reload, up to 1,000 hosts, 7-day analytics, 1,000 API requests a minute, 99.5% SLA, compliance $500 a month; Growth from $2,000 a year billed upfront for 19% off, up to 5,000 hosts, 30-day analytics, 3,000 API requests, compliance included, unused credit expires after 12 months, 25% credit limit; Enterprise volume above 100,000 minutes, VPC, 99.95% SLA; rates per 1,000 participant-minutes voice $0.80, SD $2, HD $4, FHD $8, 2K $16, 4K $36; viewers 25% less; recording, merge, storage, transcription, translation, RTMP out $30 and HLS encoding $40/$80 per 1,000 minutes.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Metered — Pricing and FAQ</span></h3>
+          <p>https://www.metered.ca/pricing — $30 free credit; video calling $0.003 per participant-minute; voice $0.00072; video recording $0.004 per stream minute; audio recording $0.002; composed recording $0.006 per meeting minute; storage $0.015 per GB per day; live streaming $0.003 per participant-minute plus $99 a month; composition $0.10 a minute; HLS $0.10 per GB; RTMP out $0.004 a minute; volume table $0.0028 down to $0.0010; TURN plans free 500 MB to $499 for 2 TB; usage rules and overage behaviour.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices are list prices in US dollars before tax, checked 2027-01-02 03:30 KST, and may change. No affiliate or sponsored links on this page: every link goes to the vendor’s official site or documentation and we earn no commission. Monthly totals on sample workloads are our own multiplication of the published rates; 100ms figures use its printed SD rates and free monthly allowances, VideoSDK figures use pay-as-you-go rates per 1,000 minutes, and Metered figures use per-participant and per-meeting-minute rates. 100ms HD rates for encoding, recording and RTMP out come from an independent reading of its SD/HD toggle and are marked as such. Daily and LiveKit Cloud were replaced with VideoSDK and Metered because they are already compared in our Agora vs Daily vs LiveKit Cloud guide on the same per-minute basis. Negotiated discounts, committed-use pricing and Enterprise contracts are marked as not disclosed. This is a price comparison, not legal or tax advice.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

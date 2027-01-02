@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0",
+  "kind": "page",
+  "site_name": "A2A Labs 비교 가이드",
+  "site_url": "https://a2alabs.dev/",
+  "id": "en-cloudflare-stream-vs-api-video-vs-bunny-stream-pricing",
+  "locale": "en",
+  "currency": "USD",
+  "category": "AI & SaaS Tools",
+  "title": "Cloudflare Stream vs api.video vs bunny.net Stream 2027: Per-Minute Bills vs Per-GB Bills and What 50,000 Views Cost",
+  "url": "https://a2alabs.dev/en/cloudflare-stream-vs-api-video-vs-bunny-stream-pricing.html",
+  "summary": "Cloudflare Stream, api.video and bunny.net Stream all encode, host and deliver video through an API, but the meter each one reads is different. Cloudflare Stream counts minutes of video stored and minutes of video delivered, with encoding and bandwidth folded into those two numbers. api.video also counts minutes, but its published prices are advertised as “as low as” floors and its standard storage rate only appears in an add-on description. bunny.net Stream counts gigabytes of storage and bandwidth, and its storage meter includes every resolution and file its encoder generates, not just the file you uploaded. This guide reads the official pricing pages, billing documentation and limits of the three vendors on 2027-01-02, prices the same 1,000 stored minutes and 50,000 delivered minutes on each, and lists the fees and limits the headline prices do not show.",
+  "updated_at": "2027-01-02T02:30:00+09:00",
+  "page_url": "https://a2alabs.dev/feeds/pages/en-cloudflare-stream-vs-api-video-vs-bunny-stream-pricing.json",
+  "index_url": "https://a2alabs.dev/feeds/index.json",
+  "source_feed": "https://a2alabs.dev/feeds/catalog.json",
+  "description": "A2A Labs 비교 가이드 — 'Cloudflare Stream vs api.video vs bunny.net Stream 2027: Per-Minute Bills vs Per-GB Bills and What 50,000 Views Cost' 가이드 1개만 담은 페이지별 JSON입니다. 전체 피드(feeds/catalog.json) items[] 의 해당 가이드 항목과 같은 스키마를 guide 에 담았습니다.",
+  "guide": {
+    "id": "en-cloudflare-stream-vs-api-video-vs-bunny-stream-pricing",
+    "locale": "en",
+    "currency": "USD",
+    "category": "AI & SaaS Tools",
+    "title": "Cloudflare Stream vs api.video vs bunny.net Stream 2027: Per-Minute Bills vs Per-GB Bills and What 50,000 Views Cost",
+    "url": "https://a2alabs.dev/en/cloudflare-stream-vs-api-video-vs-bunny-stream-pricing.html",
+    "summary": "Cloudflare Stream, api.video and bunny.net Stream all encode, host and deliver video through an API, but the meter each one reads is different. Cloudflare Stream counts minutes of video stored and minutes of video delivered, with encoding and bandwidth folded into those two numbers. api.video also counts minutes, but its published prices are advertised as “as low as” floors and its standard storage rate only appears in an add-on description. bunny.net Stream counts gigabytes of storage and bandwidth, and its storage meter includes every resolution and file its encoder generates, not just the file you uploaded. This guide reads the official pricing pages, billing documentation and limits of the three vendors on 2027-01-02, prices the same 1,000 stored minutes and 50,000 delivered minutes on each, and lists the fees and limits the headline prices do not show.",
+    "updated_at": "2027-01-02T02:30:00+09:00",
+    "disclosure": "No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.",
+    "product_count": 3,
+    "products": [
+      {
+        "name": "Cloudflare Stream — one price for stored minutes and one for delivered minutes, with encoding and bandwidth included",
+        "anchor": "card-cloudflare-stream",
+        "badge": "Flat per-minute pricing · no free tier · starts at $5",
+        "price": "$5 per 1,000 min stored/mo · $1 per 1,000 min delivered · Media Transformations $0.50 per 1,000 ops",
+        "highlights": [
+          "Storage: $5 a month per 1,000 minutes of capacity, bought in $5 increments and paid in advance; rounded to the second of duration regardless of file size; when it runs out uploads and new live streams are blocked.",
+          "Delivery: $1 per 1,000 minutes delivered, post-paid; covers the Stream player, HLS/DASH playback, WebRTC (WHEP), MP4 downloads and SRT/RTMP simulcast outputs; WebRTC delivery billed since 2026-10-15.",
+          "What counts: Storage counts originals, RTMP/SRT live recordings and reserved upload durations; not errored or deleted videos, generated MP4 files, or the extra quality levels Stream encodes. Delivery counts segment requests, including preloading and buffering.",
+          "Rounding: Web playback minutes are rounded to the segment length: 4 seconds for uploaded content and the broadcast keyframe interval for live; MP4 downloads are billed by percentage delivered.",
+          "Limits: 30 GB maximum per uploaded video; up to 120 videos queued or encoding at once; HDR is re-encoded to SDR; Stream players can be embedded on any domain.",
+          "Not disclosed: Volume pricing for millions of minutes a month is contact-sales only; Enterprise contracted quota pricing and Media Transformations pricing after the Workers binding beta are not printed."
+        ],
+        "verdict": "Cloudflare Stream is the easiest bill to predict: if your video is watched for 50,000 minutes and you keep 1,000 minutes, the bill is $55 before tax. The trade-off is that there is no free tier, prepaid storage blocks uploads when exhausted, and every delivered minute is counted the same whether it is 360p or 4K.",
+        "url": "https://developers.cloudflare.com/stream/pricing/",
+        "offers": [
+          {
+            "provider": "developers.cloudflare.com/stream/pricing",
+            "url": "https://developers.cloudflare.com/stream/pricing/",
+            "price": 5.0,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "developers.cloudflare.com/stream/stream-live",
+            "url": "https://developers.cloudflare.com/stream/stream-live/",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "api.video — free encoding and per-minute hosting and delivery, with paid add-ons around the edges",
+        "anchor": "card-apivideo",
+        "badge": "Watermarked sandbox · per-minute list rates · add-ons stack",
+        "price": "Sandbox $0 · storage from $0.00285/min (list $0.003) · delivery from $0.0017/min · Enterprise quote",
+        "highlights": [
+          "Sandbox: Free unlimited testing, but videos are limited to 30 seconds, carry the api.video logo and are deleted after 24 hours; production requires upgrading.",
+          "Hosting: Advertised from $0.00285 per minute stored; the Video Restore row states $0.003 per minute normally and $0.005 with restore. Daily seconds are rounded up to the next whole minute and deletion shows up the following month.",
+          "Delivery: Advertised from $0.0017 per minute delivered. VOD uses 4-second segments and live 2-second segments; every loaded segment counts, including preload. Live recordings also count as hosting.",
+          "Add-ons: Custom domain from $60/mo, domain referrer restriction $20/mo, 3-month analytics retention $12/$49/$99 or 12-month $36/$149/$299 by plays, transcription $0.10/min, summary $0.10 + $0.05/min.",
+          "Enterprise: 99.9% service level with credits, isolated storage, security review, 60-day audit logs, API limits of 200 uploads, 1,000 writes and 2,500 reads per minute, wire and annual billing; price is quote-only.",
+          "Not disclosed: The breakpoints where the “as low as” floors begin are not printed; the custom domain price appears as $60/month in the feature table and 60€/month per additional domain in the add-on box; EU accounts are billed in EUR."
+        ],
+        "verdict": "api.video is a good fit when you want free encoding at every quality from 240p to 4K and a pay-as-you-go meter. Budget for the add-ons and the rounding: a custom domain ($60/mo) or domain restriction ($20/mo) can cost more than hosting and delivery on a small library.",
+        "url": "https://api.video/pricing",
+        "offers": [
+          {
+            "provider": "api.video/pricing",
+            "url": "https://api.video/pricing",
+            "price": 0.0,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "chat.api.video billing per minute",
+            "url": "https://chat.api.video/hc/help-center/articles/1785934270-how-does-billing-per-minute-work",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      },
+      {
+        "name": "bunny.net Stream — pay per gigabyte stored and delivered, with every rendition adding to storage",
+        "anchor": "card-bunny-stream",
+        "badge": "Per-GB billing · free standard encoding · $1 monthly minimum",
+        "price": "$0.01/GB stored · $0.005/GB delivered (Volume) · $0.010–$0.060/GB by region (Standard) · $1 monthly minimum",
+        "highlights": [
+          "Encoding: Standard encoding is free; Premium Encoding is billed per output minute per codec: 2160p and 1440p $0.150, 1080p and 720p $0.050, 480p and below $0.025.",
+          "Storage: $0.01 per GB per month in Frankfurt; a second replication region adds $0.01 per GB and each further region $0.005. It counts every enabled resolution plus MP4 fallback, originals, previews, thumbnails and captions.",
+          "Delivery: Standard network: EU and North America $0.010/GB, Asia and Oceania $0.030, South America $0.045, Middle East and Africa $0.060. Volume network: $0.005/GB to 500 TB, $0.004 to 1 PB, $0.002 to 2 PB.",
+          "Extras: Transcribing $0.10 per language-minute; MediaCage Enterprise DRM $99 a month per video library plus $0.005 to $0.003 per license; $1 monthly minimum across the account.",
+          "Trial: 14 days with $20 in credits without a card, or $50 with a card; all services charge standard rates against the credits; unused credits expire and data is deleted 15 days after the trial without funds.",
+          "Not disclosed: Volume prices above 2 PB, DRM license prices above 500,000 and pricing for BYOK or custom enterprise support are contact-sales only; the rate for non-production workloads is not printed."
+        ],
+        "verdict": "bunny.net Stream is by far the cheapest of the three on our 50,000-delivered-minute scenario, and the gap grows with lower bitrates. The risk is that the bill is driven by how many renditions you enable and where viewers are: a 4K library delivered to Asia on the Standard network costs several times our example.",
+        "url": "https://bunny.net/pricing/stream/",
+        "offers": [
+          {
+            "provider": "bunny.net/pricing/stream",
+            "url": "https://bunny.net/pricing/stream/",
+            "price": 0.01,
+            "currency": "USD",
+            "is_lowest": true
+          },
+          {
+            "provider": "bunny.net/docs/stream/pricing",
+            "url": "https://bunny.net/docs/stream/pricing",
+            "price": null,
+            "currency": "USD",
+            "is_lowest": null
+          }
+        ]
+      }
+    ],
+    "price_basis": {
+      "type": "listed_price",
+      "currency": "USD",
+      "conditions": "Video hosting, encoding and delivery APIs · storage, delivery, add-ons · USD list price before tax",
+      "checked_at": "2027-01-02T02:30:00+09:00",
+      "checked_at_kst": "2027-01-02 02:30 KST",
+      "checked_at_utc": "2027-01-01T17:30Z",
+      "tax": "USD list price before tax; whether tax is added at checkout is not confirmed for every market",
+      "price_definition": "Official pricing page USD list price for the plans compared on this page (free plan/allowance and paid tiers), before tax",
+      "basis_line": "Checked 2027-01-02 02:30 KST · USD · Video API pricing · official pages · Prices may change"
+    },
+    "sources": [
+      {
+        "provider": "Cloudflare — Stream pricing",
+        "url": "https://developers.cloudflare.com/stream/pricing/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "Cloudflare — Stream Live docs and FAQ",
+        "url": "https://developers.cloudflare.com/stream/stream-live/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "api.video — Pricing",
+        "url": "https://api.video/pricing",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "api.video — Billing per minute help article",
+        "url": "https://chat.api.video/hc/help-center/articles/1785934270-how-does-billing-per-minute-work",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "bunny.net — Bunny Stream pricing and Stream pricing docs",
+        "url": "https://bunny.net/pricing/stream/",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      },
+      {
+        "provider": "bunny.net — Quickstart and free trial docs",
+        "url": "https://bunny.net/docs/quickstart",
+        "type": "official_pricing",
+        "checked_at": "2027-01-02T02:30:00+09:00",
+        "note": "Official pricing, FAQ and help pages, USD"
+      }
+    ],
+    "last_checked_at": "2027-01-02T02:30:00+09:00",
+    "price_checked_at": "2027-01-02T02:30:00+09:00",
+    "link_status": "unchecked",
+    "freshness_tier": "A",
+    "next_review_at": "2027-01-16",
+    "freshness_status": "fresh",
+    "effective_review_at": "2027-01-16",
+    "review_reason": "scheduled_refresh",
+    "promo_expires_at": null,
+    "promo_note": null,
+    "season_ends_at": null,
+    "season_status": null,
+    "season_note": null,
+    "link_status_checked_at": "2027-01-02T07:25:13+09:00",
+    "link_status_counts": {
+      "ok": 0,
+      "redirect": 0,
+      "blocked": 0,
+      "broken": 0,
+      "unchecked": 7
+    }
+  }
+}

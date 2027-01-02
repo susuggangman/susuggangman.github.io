@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>아마존 SES vs 젭토메일 vs SMTP2GO 2027: 트랜잭션 이메일 1만 통 값이 500배 차이 나는 이유</title>
+  <meta name="description" content="아마존 SES vs 젭토메일(현재 조호 CPaaS) vs SMTP2GO 요금을 2027-01-02에 확인했습니다. SES는 기본 요금제가 1,000통당 $0.16이고 종량제 목록은 $0.10, 젭토메일은 1만 통 크레딧 $2.50에 6개월 만료, SMTP2GO는 월 $15부터에 30일 전액 환불입니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/amazon-ses-vs-zeptomail-vs-smtp2go-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/amazon-ses-vs-zeptomail-vs-smtp2go-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/amazon-ses-vs-zeptomail-vs-smtp2go-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/amazon-ses-vs-zeptomail-vs-smtp2go-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/amazon-ses-vs-zeptomail-vs-smtp2go-pricing.html">
+  <meta property="og:title" content="아마존 SES vs 젭토메일 vs SMTP2GO 2027: 트랜잭션 이메일 1만 통 값이 500배 차이 나는 이유">
+  <meta property="og:description" content="트랜잭션 이메일 세 가지 과금 방식: SES는 1,000통당 $0.10~$0.16에 발송 데이터 GB당 $0.12, 젭토메일은 1,000통당 $0.25의 6개월 크레딧, SMTP2GO는 월 $15 정액에 연 할인.">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/amazon-ses-vs-zeptomail-vs-smtp2go-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="아마존 SES vs 젭토메일 vs SMTP2GO 2027 요금 비교">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="아마존 SES vs 젭토메일 vs SMTP2GO 2027: 트랜잭션 이메일 1만 통 값이 500배 차이 나는 이유">
+  <meta name="twitter:description" content="트랜잭션 이메일 세 가지 과금 방식: SES는 1,000통당 $0.10~$0.16에 발송 데이터 GB당 $0.12, 젭토메일은 1,000통당 $0.25의 6개월 크레딧, SMTP2GO는 월 $15 정액에 연 할인.">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/amazon-ses-vs-zeptomail-vs-smtp2go-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "아마존 SES vs 젭토메일 vs SMTP2GO 2027: 트랜잭션 이메일 1만 통 값이 500배 차이 나는 이유",
+  "url": "https://a2alabs.dev/amazon-ses-vs-zeptomail-vs-smtp2go-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "아마존 SES vs 젭토메일(현재 조호 CPaaS) vs SMTP2GO 요금을 2027-01-02에 확인했습니다. SES는 기본 요금제가 1,000통당 $0.16이고 종량제 목록은 $0.10, 젭토메일은 1만 통 크레딧 $2.50에 6개월 만료, SMTP2GO는 월 $15부터에 30일 전액 환불입니다.",
+  "numberOfItems": 11,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "아마존 SES 종량제 아웃바운드 — 1,000통당 $0.10 + 메일 데이터 GB당 $0.12",
+      "description": "연결 방식·간이 메일 전송·개발 도구로 보내는 발송. 수신은 1,000통당 $0.10이고 전용 주소·주소 검증·도달률 모니터링은 모두 별도입니다.",
+      "url": "https://aws.amazon.com/ses/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "아마존 SES 에센셜 요금제 — 1,000통당 $0.16 0~1,000만 통 구간, 1,000만~1억 $0.14, 1억 초과 $0.11",
+      "description": "발송에 더해 모든 발송의 도달률 정보(가상 도달률 관리자 – SES 도달률)를 줍니다.",
+      "url": "https://aws.amazon.com/ses/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "아마존 SES 프로 요금제 — 1,000통당 $0.22 + 계정·지역당 월 $105, 1,000만~1억 $0.17, 1억 초과 $0.12",
+      "description": "매니지드 전용 주소, 주소 검증(월 2,500회), 다지역 도달률 관리, 테넌트 격리.",
+      "url": "https://aws.amazon.com/ses/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "아마존 SES 엔터프라이즈 요금제 — 1,000통당 $0.23 + 계정·지역당 월 $500, 1,000만~1억 $0.18, 1억 초과 $0.13",
+      "description": "다지역 엔드포인트, 테넌트, 개방 수신 엔드포인트, 도메인 5개, 전용 주소 12개, 시드리스트 시험 25회 포함.",
+      "url": "https://aws.amazon.com/ses/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "아마존 SES 전용 주소와 추가 상품 — 주소당 월 $24.95 매니지드: 월 $15 + 1,000통당 $0.08",
+      "description": "직접 워밍업·관리하는 스탠더드 전용 주소, SES가 워밍업과 확장을 맡는 매니지드 주소, 내 주소 가져오기, 주소 검증, 도달률 모니터링.",
+      "url": "https://aws.amazon.com/ses/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "젭토메일 이메일 크레딧 — 크레딧당 $2.50 크레딧 1개 = 1만 통 · 1,000통당 $0.25",
+      "description": "연결 방식이나 간이 메일 전송으로 발송, 분석·서식·웹훅·연결 기능 포함, 사용량과 관계없이 지원 포함.",
+      "url": "https://www.zoho.com/zeptomail/pricing.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "젭토메일 전용 주소 — 월 $30 연 결제",
+      "description": "공용 주소와 발송 평판을 분리하는 전용 주소.",
+      "url": "https://www.zoho.com/zeptomail/pricing.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "SMTP2GO 무료 요금제 — $0 월 1,000통, 하루 200통",
+      "description": "실시간 분석, 반송·스팸 추적, 발신 인증, 블랙리스트 감시, 스팸 트랩 감지, 카드 불필요.",
+      "url": "https://www.smtp2go.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "SMTP2GO 스타터 1만 통 — 월 $15 연 $150(두 달 무료) · 추가 1,000통당 $1.20",
+      "description": "월 1만 통, 보고서 30일, 티켓·채팅·전화 지원, 하위 계정 관리, 문자 메시지, 예약 보고서.",
+      "url": "https://www.smtp2go.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "SMTP2GO 프로페셔널 10만 통 — 월 $75 연 $750 · 추가 1,000통당 $0.85",
+      "description": "월 10만 통, 전용 주소, 이메일 시험 도구, 보고서 30일, 지원.",
+      "url": "https://www.smtp2go.com/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "SMTP2GO 환불과 약관 — 30일 환불 30일 안에 해지하면 전액 환불",
+      "description": "모든 요금제에 세계 서버, 최적 경로 라우팅, 보안 연결, 피드백 루프, 주간 요약.",
+      "url": "https://www.smtp2go.com/pricing/",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/amazon-ses-vs-zeptomail-vs-smtp2go-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "아마존 SES는 1,000통당 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "종량제 목록에서는 아웃바운드 이메일이 1,000통당 $0.10이고 메일 데이터가 GB당 $0.12입니다. 새 요금제는 에센셜이 월 0~1,000만 통 1,000통당 $0.16(1,000만~1억 $0.14, 1억 초과 $0.11), 프로가 $0.22에 계정·지역당 월 $105, 엔터프라이즈가 $0.23에 월 $500입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "새 아마존 SES 계정은 어떤 요금제로 시작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2025년 6월 1일 이후 계측 실적이 없는 계정과 계정·지역 조합은 2026년 7월 21일부터 에센셜 요금제로 시작했습니다. 업그레이드나 종량제 전환은 언제든 할 수 있고, 기본 배치에서 종량제로 바꾸는 것은 즉시 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아마존 SES에 아직 무료 한도가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SES 요금 페이지는 이제 월 무료 발송 한도를 적지 않습니다. 새 AWS 고객은 SES에 쓸 수 있는 무료 크레딧을 최대 $200 받고, 무료 요금제는 계정 생성 후 6개월, 크레딧은 생성 후 12개월 안에 써야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아마존 SES 전용 주소는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "스탠더드 전용 주소는 주소당 월 $24.95이고 직접 워밍업하고 관리합니다. 매니지드 전용 주소는 계정당 월 $15에 1,000통당 $0.08(0~1,000만 통), $0.04(1,000만~5,000만), $0.02(5,000만~1억)입니다. 내 주소 가져오기는 최소 256개라 주소당 $24.95로 월 $6,387.20입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "젭토메일 요금은 지금 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "젭토메일 요금 페이지가 조호 CPaaS로 넘어가 이메일을 크레딧으로 팝니다. 크레딧 하나가 $2.50이고 1만 통을 보내 1,000통당 $0.25입니다. 첫 크레딧은 무료이고 크레딧은 산 날부터 6개월 유효하며 받는 사람마다 한 통으로 셉니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "젭토메일 크레딧은 만료되나요? 환불은 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이메일 크레딧은 산 날부터 6개월 동안 유효합니다. 페이지 예시는 3개 크레딧을 $7.50에 사 만료 전 최대 3만 통을 보내라고 합니다. 환불·이월·연장 규정은 요금 페이지에 적혀 있지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SMTP2GO는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "무료 요금제는 월 1,000통(하루 200통)입니다. 유료 구간은 1만 통 월 $15 또는 연 $150, 5만 통 $30 또는 $300, 10만 통 $75 또는 $750(전용 주소 포함), 25만 통 $170, 50만 통 $280, 100만 통 $520 또는 $5,200, 300만 통 $900, 500만 통 $1,300입니다. 300만 통을 넘으면 맞춤 요금입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SMTP2GO 한도를 넘기면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "추가 발송은 구간 요율로 1,000통당 청구됩니다. 스타터 $1.20, 프로페셔널 $0.85이고 500만 통 구간은 $0.35까지 내려갑니다. 무료 요금제는 추가 발송이 아예 안 됩니다. 연 결제는 두 달 무료이고 30일 안에 해지하면 전액 환불합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SMTP2GO에 전용 주소가 포함되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 월 10만 통 프로페셔널(월 $75 또는 연 $750)부터 포함됩니다. 요금표는 프로페셔널 이상에만 전용 주소를 표시하고 그 아래에서 따로 사는 가격은 적지 않았습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월 10만 통을 보낼 때 가장 싼 곳은 어디인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아마존 SES 종량제입니다. 이메일 $10.00에 32KB 메시지 기준 메일 데이터 $0.38을 더해 월 약 $10.38, 3년 $373.82입니다. SES 에센셜은 월 $16.38, 젭토메일은 월 $25 크레딧, SMTP2GO 프로페셔널은 월 $75 또는 연 $750에 전용 주소가 포함됩니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "아마존 SES vs 젭토메일 vs SMTP2GO 요금 비교",
+      "item": "https://a2alabs.dev/amazon-ses-vs-zeptomail-vs-smtp2go-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "아마존 SES vs 젭토메일 vs SMTP2GO 2027: 트랜잭션 이메일 1만 통 값이 500배 차이 나는 이유",
+  "description": "아마존 SES vs 젭토메일(현재 조호 CPaaS) vs SMTP2GO 요금을 2027-01-02에 확인했습니다. SES는 기본 요금제가 1,000통당 $0.16이고 종량제 목록은 $0.10, 젭토메일은 1만 통 크레딧 $2.50에 6개월 만료, SMTP2GO는 월 $15부터에 30일 전액 환불입니다.",
+  "url": "https://a2alabs.dev/amazon-ses-vs-zeptomail-vs-smtp2go-pricing.html",
+  "image": "https://a2alabs.dev/en/og/amazon-ses-vs-zeptomail-vs-smtp2go-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">아마존 SES vs 젭토메일 vs SMTP2GO 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">2027-01-02 01:30 KST 확인 · USD</li>
+      <li>트랜잭션 이메일 발송 · 1,000통당 요금, 전용 주소, 데이터·초과 과금</li>
+      <li>아마존 SES · 젭토메일(조호 CPaaS) · SMTP2GO</li>
+    </ul>
+    <h1>
+      아마존 SES vs 젭토메일 vs SMTP2GO 2027: 트랜잭션 이메일 1만 통 값이 500배 차이 나는 이유
+      <span class="h1-sub">이메일 1만 통을 보낼 때 아마존 SES는 $1.00, 젭토메일은 $2.50, SMTP2GO는 $15입니다. 기본 요금제, 만료되는 크레딧, 받는 사람별 계산, 데이터 요금이 붙기 전 값입니다.</span>
+    </h1>
+    <div class="lede">
+      <p>트랜잭션 이메일 서비스 셋인데 요금표가 완전히 다릅니다. 아마존 SES는 종량제 목록으로 1,000통당 $0.10을 받지만 새 계정은 요청하지 않으면 1,000통당 $0.16인 에센셜 요금제에 배치되고, 나가는 메일 데이터는 GB당 $0.12로 따로 받습니다. 젭토메일은 월 요금제를 더 이상 팔지 않습니다. 요금 페이지가 조호 CPaaS로 넘어가고 1만 통 크레딧을 $2.50에 파는데, 크레딧은 6개월 뒤 만료됩니다. SMTP2GO는 1만 통에 월 $15인 월 단위 요금제이고, 월 1,000통 무료 요금제와 30일 전액 환불 약속이 있습니다.</p>
+      <p>이 글은 2027-01-02에 아마존 SES, 젭토메일(조호 CPaaS), SMTP2GO의 공식 요금 페이지를 읽고, 월 1만·10만·100만 통을 전용 주소 유무에 따라 계산했으며, 페이지에 적힌 것과 요금표가 감춘 것을 나눠 정리했습니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-02T01:30+09:00">2027-01-02 01:30 KST</time> (16:30 UTC)</li>
+      <li><strong>기준</strong>공식 요금 페이지와 요금 각주·질문·답변</li>
+      <li><strong>통화</strong>USD, 세금 전</li>
+      <li><strong>플랜</strong>아마존 SES 에센셜·프로·엔터프라이즈·종량제 · 젭토메일(조호 CPaaS) 이메일 크레딧 · SMTP2GO 무료~프리미어</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-02 01:30 KST · USD · 트랜잭션 이메일 요금 · official pages · Prices may change</p>
+        <p>모든 숫자는 2027-01-02 01:30 KST에 읽은 각 사 공식 요금 페이지에서 나왔습니다. AWS는 세금 전 미국 달러로 적고 판매세가 청구서에 따로 붙는다고 합니다. 조호는 부가세 등 지역 세금이 추가되고, SMTP2GO는 모든 가격이 미국 달러 기준이며 유로·파운드 금액은 대략치라고 밝힙니다. 젭토메일 요금 주소는 이제 조호 CPaaS로 넘어가는데 저희 접속에서는 유로와 파운드로 표시되었고, 미국 달러 $2.50은 그 페이지 자체의 미국 달러 가격 데이터에서 가져왔습니다. SMTP2GO 가격은 슬라이더를 1만 통에 둔 화면 기준이며 같은 페이지의 자바스크립트 없는 예전 문구에는 아직 $10이 남아 있습니다. 적히지 않은 숫자는 미공개로 표시했습니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 월 1만 통, 10만 통, 100만 통 트랜잭션 이메일을 보내면 각 서비스는 얼마인가?</h2>
+      <p class="section-lead">아마존 SES가 통당 값으로는 압도적으로 쌉니다(자체 목록 1,000통당 $0.10~$0.16에 메일 데이터 GB당 $0.12). 젭토메일은 1,000통당 $0.25의 6개월 만료 크레딧으로 중간이고, SMTP2GO는 1만 통에 월 $15인 정액제이며 셋 중 유일하게 월 10만 통부터 전용 주소를 포함합니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · 아마존 SES vs 젭토메일 vs SMTP2GO · 확인 2027-01-02 01:30 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">한눈에 보기: 아마존 SES·젭토메일·SMTP2GO 요금 (USD, 세금 전)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">월 1만 통 보내기</th>
+                <td><strong>아마존 SES (종량제)</strong></td>
+                <td><span class="price-main">월 $1.00</span><br><span class="price-sub">1,000통당 $0.10 + 메일 데이터 약 $0.04 · 3년 $37.38</span></td>
+                <td>월 기본료도 약정도 최소 사용도 없는 종량제 발송입니다.</td>
+                <td class="qa-trap">새 SES 계정은 1,000통당 $0.16인 에센셜 요금제가 기본이라 여기서 월 $1.60, 3년 $59.04가 되고, 종량제로 직접 바꿔야 합니다. 젭토메일은 1만 통 크레딧 $2.50이 6개월 뒤 만료되고, SMTP2GO의 가장 작은 유료 요금제는 월 $15(연 $150)입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 10만 통 보내기</th>
+                <td><strong>아마존 SES (종량제)</strong></td>
+                <td><span class="price-main">월 $10.38</span><br><span class="price-sub">이메일 $10.00 + 데이터 $0.38 · 3년 $373.82</span></td>
+                <td>SES 종량제는 1,000통당 $0.10이고, 전용 주소는 스탠더드가 주소당 월 $24.95, 매니지드는 월 $15에 1,000통당 $0.08입니다.</td>
+                <td class="qa-trap">에센셜이면 같은 10만 통이 월 $16.38입니다. 젭토메일은 월 $25 크레딧(3년 $900), SMTP2GO 프로페셔널은 월 $75(연 $750, 전용 주소 포함)라 전용 주소와 지원을 값으로 쳐야 앞섭니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 100만 통 보내기</th>
+                <td><strong>아마존 SES (종량제)</strong></td>
+                <td><span class="price-main">월 $103.84</span><br><span class="price-sub">이메일 $100.00 + 데이터 $3.84 · 3년 $3,738.24</span></td>
+                <td>종량제 목록으로 1,000통당 $0.10, 32GB 메일 데이터 GB당 $0.12입니다.</td>
+                <td class="qa-trap">스탠더드 전용 주소를 붙이면 월 $24.95가 더해질 뿐 통당 요금은 늘지 않습니다. SMTP2GO는 월 100만 통이 월 $520 또는 연 $5,200(전용 주소 포함, 3년 $15,600), 젭토메일은 월 $250 크레딧(3년 $9,000)입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 1만 통을 전용 주소로 보내기</th>
+                <td><strong>아마존 SES 종량제 + 스탠더드 전용 주소</strong></td>
+                <td><span class="price-main">월 $26.00</span><br><span class="price-sub">이메일 $1.00 + 주소 $24.95 + 데이터 $0.04 · 3년 $937.38</span></td>
+                <td>전용 주소를 직접 설정하고 워밍업·관리하는 방식입니다. 매니지드 주소는 월 $15에 통당 요금을 따로 냅니다.</td>
+                <td class="qa-trap">젭토메일 전용 주소는 연 결제 월 $30(연 $360, 3년 $1,080 추가)이고 미국·유럽·인도 데이터 센터에서만 됩니다. SMTP2GO는 월 10만 통 프로페셔널 아래에서는 전용 주소가 없습니다. SES 매니지드는 1만 통이면 $15 + $0.80 = 월 $15.80이라 소량에서는 스탠더드보다 쌉니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 1,000통 이하로 보내기</th>
+                <td><strong>SMTP2GO 무료</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">월 1,000통, 하루 200통 제한</span></td>
+                <td>실시간 분석, 발신 인증(DKIM/SPF), 블랙리스트 감시, 티켓 지원을 주고 카드가 필요 없습니다.</td>
+                <td class="qa-trap">무료 요금제는 하루 200통으로 막히고 보고서 5일치, 지원은 티켓만이며 추가 발송이 아예 막힙니다. SES는 이제 월 무료 한도를 적지 않고 새 AWS 고객에게 최대 $200 무료 크레딧만 줍니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">월 청구액은 적힌 요율에 표시된 사용량을 곱한 저희 계산값입니다. 아마존 SES는 AWS 자체 계산 예시처럼 메일 데이터 요금을 더했습니다(메시지 32KB × 발송 수 × GB당 $0.12). 젭토메일은 1만 통 크레딧을 $2.50에 팔고 첫 크레딧은 무료이며 크레딧은 6개월 뒤 만료됩니다. 3년 총액은 월 청구액의 36배입니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">값만 보면 아마존 SES의 상대가 없습니다. 종량제 목록 1,000통당 $0.10이면 월 1만 통이 약 $1.04이고, 젭토메일은 $2.50, SMTP2GO는 $15입니다. 함정은 기본 요금제입니다. 2026년 7월 21일부터 최근 계측 실적이 없는 새 SES 계정은 요청하기 전까지 1,000통당 $0.16인 에센셜로 시작합니다. 젭토메일의 새 크레딧 방식은 단순하지만 크레딧이 6개월 뒤 만료되고 받는 사람마다 한 통으로 셉니다. SMTP2GO는 소량에서 통당 가장 비싸지만 사람이 하는 지원, 월 10만 통부터 전용 주소, 30일 전액 환불을 묶어 줍니다.</p>
+        <ul class="tldr-points">
+          <li>아마존 SES 종량제: 1,000통당 $0.10에 메일 데이터 GB당 $0.12, 월 기본료 없음. 새 요금제 구간은 에센셜 $0.16/$0.14/$0.11(월 0~1,000만·1,000만~1억·1억 초과), 프로 $0.22/$0.17/$0.12에 계정·지역당 월 $105, 엔터프라이즈 $0.23/$0.18/$0.13에 월 $500입니다.</li>
+          <li>2025년 6월 1일 이후 계측 실적이 없는 새 SES 계정은 2026년 7월 21일부터 에센셜(1,000통당 $0.16)로 시작하고, 종량제로는 직접 바꿔야 하며 바꾸면 바로 적용됩니다.</li>
+          <li>SES 전용 주소: 스탠더드 주소당 월 $24.95, 매니지드는 계정당 월 $15에 1,000통당 $0.08(0~1,000만 통), 내 주소 가져오기는 최소 256개라 월 $6,387.20입니다.</li>
+          <li>젭토메일은 이제 조호 CPaaS 크레딧 요금입니다. 1만 통 크레딧 $2.50(1,000통당 $0.25), 첫 크레딧 무료, 크레딧 6개월 유효, 받는 사람마다 한 통, 전용 주소는 연 결제 월 $30(미국·유럽·인도 데이터 센터만).</li>
+          <li>SMTP2GO: 무료 월 1,000통(하루 200통), 스타터 월 $15(1만 통, 연 $150), 프로페셔널 월 $75(10만 통, 연 $750, 전용 주소 포함), 초과 요금 1,000통당 $1.20에서 500만 통 구간 $0.35까지, 연 결제 두 달 무료, 30일 전액 환불.</li>
+          <li>SES는 월 무료 발송 한도를 더 이상 적지 않습니다. 새 AWS 고객에게 최대 $200 무료 크레딧이 12개월 안에 쓰도록 주어집니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">통당 가장 싸다 · 1,000통당 $0.10~$0.16</span>
+          <h3>아마존 SES</h3>
+          <p class="pick-price">종량제 1,000통당 $0.10 + 데이터 GB당 $0.12 · 에센셜 $0.16 · 프로 $0.22 + 월 $105 · 엔터프라이즈 $0.23 + 월 $500</p>
+          <p>SES는 사용량 과금 AWS 서비스입니다. 종량제 목록에는 월 기본료가 없고 1,000통당 $0.10, 메일 데이터 GB당 $0.12입니다. 도달률 도구, 전용 주소, 주소 검증, 수신 기능은 모두 별도 추가 상품이고, 새 계정은 직접 바꾸지 않으면 1,000통당 $0.16인 에센셜로 시작합니다.</p>
+          <a class="pick-link" href="#card-ses">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">1만 통 크레딧 · 6개월 만료</span>
+          <h3>젭토메일 (조호 CPaaS)</h3>
+          <p class="pick-price">1만 통 크레딧 $2.50 · 첫 크레딧 무료 · 전용 주소 연 결제 월 $30</p>
+          <p>젭토메일 요금 페이지가 조호 CPaaS로 넘어가 이메일을 1만 통 크레딧 $2.50 단위로 팝니다. 구독은 없지만 크레딧이 산 날부터 6개월 뒤 만료되고 받는 사람마다 한 통으로 셉니다. 구독자 5,000명에게 뉴스레터 한 통을 보내면 5,000통을 쓰는 셈입니다.</p>
+          <a class="pick-link" href="#card-zeptomail">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">월 요금제 · 30일 환불</span>
+          <h3>SMTP2GO</h3>
+          <p class="pick-price">무료 월 1,000통 · 스타터 월 $15(1만 통) · 프로페셔널 월 $75(10만 통, 전용 주소 포함) · 300만 통 초과는 맞춤</p>
+          <p>SMTP2GO는 휴대폰 요금제처럼 월 발송량 구간에 정해진 통당 초과 요율과 지원·도달률 기능을 묶어 파는 방식입니다. 월 10만 통부터 전용 주소가 포함되고 30일 안에 해지하면 전액 환불합니다.</p>
+          <a class="pick-link" href="#card-smtp2go">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> 무엇이 더 비싸게 만드는가: 기본 요금제, 만료되는 크레딧, 아니면 받는 사람별 계산인가?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">가격표가 감추는 것들</p>
+            <p>아마존 SES는 요금표가 두 개입니다. 종량제 목록은 1,000통당 $0.10이고 월 기본료가 없는데, AWS 자체 계산 예시는 모든 메시지에 데이터 요금을 붙입니다. 32KB짜리 25만 통 × GB당 $0.12 = $0.96이라는 계산인데, 각주에는 “첨부 데이터 GB당 $0.12”라고 적어 놓고 실제 계산은 나가는 메시지 전체 크기에 매깁니다. 그 옆에 새 요금제 표가 있습니다. 에센셜은 월 0~1,000만·1,000만~1억·1억 초과 구간에 1,000통당 $0.16·$0.14·$0.11, 프로는 $0.22·$0.17·$0.12에 계정·지역당 월 $105, 엔터프라이즈는 $0.23·$0.18·$0.13에 월 $500입니다. 2026년 7월 21일부터 2025년 6월 1일 이후 계측 실적이 없는 계정과 계정·지역 조합은 에센셜로 시작하므로, 종량제로 바꾸지 않으면 기본 단가가 $0.10보다 60% 비쌉니다. 추가 상품은 계속 따로 값이 붙습니다. 스탠더드 전용 주소는 주소당 월 $24.95, 매니지드 전용 주소는 월 $15에 1,000통당 $0.08, 도달률 모니터링 $0.07, 다지역 엔드포인트 $0.03, 수신은 1,000통당 $0.10에 256KB 덩어리 1,000개당 $0.09입니다. 내 주소 가져오기는 최소 256개라 월 $6,387.20입니다. 월 무료 발송 한도는 더 이상 적혀 있지 않고, 새 AWS 고객에게 최대 $200 무료 크레딧을 주며 무료 요금제는 계정 생성 후 6개월, 크레딧은 생성 후 12개월 안에 써야 합니다.</p>
+            <p>젭토메일의 예전 월 요금제는 사라졌습니다. 요금 주소는 조호 CPaaS로 넘어가는데, 이메일은 문자·왓츠앱·음성과 함께 네 채널 중 하나이고 채널마다 크레딧 잔액이 따로 있습니다. 이메일 크레딧 하나가 $2.50이고 1만 통을 덮어 1,000통당 $0.25입니다. 첫 크레딧은 무료이고 페이지 예시는 3개 크레딧($7.50)을 사 6개월 안에 최대 3만 통을 보내는 방식입니다. 함정은 시간과 세는 법입니다. 이메일 크레딧은 산 날부터 6개월 동안만 유효하고, 받는 사람마다 한 통으로 셉니다. 한 메시지를 세 사람에게 보내면 세 통을 쓰는 것입니다. 남은 크레딧은 그냥 사라지고 이월이나 환불 규정은 적혀 있지 않습니다. 전용 주소는 연 결제 월 $30이고 미국·유럽·인도 데이터 센터에서만 됩니다. 분석, 서식, 웹훅, 연결 기능은 얼마를 사든 포함되고 지원도 사용량과 상관없이 같으며 지역 세금은 따로 붙습니다.</p>
+            <p>SMTP2GO의 월 요금은 슬라이더 위치에 따라 달라지고, 초과 요율이 다음 구간으로 올라가는 것보다 비쌀 수 있습니다. 스타터(1만 통 월 $15)의 추가 발송은 1,000통당 $1.20이라 5만 통을 보내면 월 $15 + 40×$1.20 = $63이 되는데, 5만 통 구간 자체는 월 $30입니다. 무료 요금제는 진짜 무료지만 빡빡합니다. 월 1,000통, 하루 200통 제한, 보고서 5일치, 티켓 지원만, 추가 발송 불가입니다. 전용 주소는 월 10만 통 프로페셔널(월 $75 또는 연 $750)부터 보이고 그 아래 요금표에는 전용 주소가 없습니다. 연 결제는 두 달 무료(10개월 값)이고 30일 안에 마음에 들지 않으면 전액 환불한다고 페이지에 적혀 있습니다. 300만 통을 넘으면 “프리미어” 맞춤 요금으로 바뀌며 300만·500만 통 구간에는 분기 결제와 연 결제가 함께 적혀 있습니다.</p>
+          <p class="quote">“종량제 요금: 아웃바운드 이메일 1,000통당 $0.10. 보낸 첨부 데이터 GB당 $0.12.” — 아마존 SES 요금. “3개 크레딧($7.50)을 구매합니다. 크레딧 하나로 1만 통을 보낼 수 있습니다. 크레딧이 6개월 뒤 만료되기 전에 최대 3만 통을 보낼 수 있습니다.” — 조호 CPaaS(젭토메일) 요금. “30일 안에 저희가 마음에 들지 않으시면 전액 환불해 드립니다.” — SMTP2GO 요금.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> 월 1만·10만·100만 통에서 세 요금표는 어떻게 비교되나?</h2>
+      <p class="section-lead">각 서비스의 적힌 구간을 모두 늘어놓았습니다. 월 청구액은 SES 데이터 요금 때문에 메시지 32KB를 가정했고, 젭토메일과 SMTP2GO는 메시지 데이터 요금이 없습니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>아마존 SES vs 젭토메일 vs SMTP2GO — 요금제, 단가, 추가 비용 (USD, 세금 전)</caption>
+          <thead>
+            <tr>
+              <th scope="col">제품 · 요금제<br><span class="th-sub">과금 방식</span></th>
+              <th scope="col">가격<br><span class="th-sub">USD, 세금 전</span></th>
+              <th scope="col">포함 범위<br><span class="th-sub">쓸 수 있는 기능</span></th>
+              <th scope="col">무료 한도 · 제한<br><span class="th-sub">과금이 시작되는 곳</span></th>
+              <th scope="col">청구 방식<br><span class="th-sub">무엇을 세나</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 감추는 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">아마존 SES</span>
+                <span class="prod-name">종량제 아웃바운드</span>
+              </th>
+              <td><span class="price-main">1,000통당 $0.10</span><span class="price-sub">+ 메일 데이터 GB당 $0.12</span><span class="cta-cell"><a class="cta-sm" href="https://aws.amazon.com/ses/pricing/" data-tool="amazon-ses" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 아마존 SES">요금 확인</a></span></td>
+              <td>연결 방식·간이 메일 전송·개발 도구로 보내는 발송. 수신은 1,000통당 $0.10이고 전용 주소·주소 검증·도달률 모니터링은 모두 별도입니다.</td>
+              <td>월 기본료와 최소 사용 없음, 이 목록에서는 사용량에 따른 구간 할인 없음.</td>
+              <td>받는 사람 수 기준 1,000통 단위. 자체 계산 예시는 메시지 전체 크기에 GB당 $0.12를 매깁니다.</td>
+              <td class="trap-cell">새 계정은 기본이 이 목록이 아닙니다. 에센셜(1,000통당 $0.16)로 시작해 종량제로 직접 바꿔야 합니다. 컴퓨팅에서 보내면 데이터 전송비가 붙습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">아마존 SES</span>
+                <span class="prod-name">에센셜 요금제</span>
+              </th>
+              <td><span class="price-main">1,000통당 $0.16</span><span class="price-sub">0~1,000만 통 구간, 1,000만~1억 $0.14, 1억 초과 $0.11</span><span class="cta-cell"><a class="cta-sm" href="https://aws.amazon.com/ses/pricing/" data-tool="amazon-ses" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 아마존 SES">요금 확인</a></span></td>
+              <td>발송에 더해 모든 발송의 도달률 정보(가상 도달률 관리자 – SES 도달률)를 줍니다.</td>
+              <td>구간별로 나눠 적용되어 각 구간 안의 통에만 그 단가가 붙습니다.</td>
+              <td>보내거나 처리한 1,000통 단위, 월 요금제 기본료 없음.</td>
+              <td class="trap-cell">2025년 6월 1일 이후 계측 실적이 없는 계정이 2026년 7월 21일부터 배치되는 곳이라 종량제 $0.10보다 60% 비쌉니다. 업그레이드나 종량제 전환은 언제든 됩니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">아마존 SES</span>
+                <span class="prod-name">프로 요금제</span>
+              </th>
+              <td><span class="price-main">1,000통당 $0.22</span><span class="price-sub">+ 계정·지역당 월 $105, 1,000만~1억 $0.17, 1억 초과 $0.12</span><span class="cta-cell"><a class="cta-sm" href="https://aws.amazon.com/ses/pricing/" data-tool="amazon-ses" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 아마존 SES">요금 확인</a></span></td>
+              <td>매니지드 전용 주소, 주소 검증(월 2,500회), 다지역 도달률 관리, 테넌트 격리.</td>
+              <td>0~1,000만 통 $0.22, 1,000만~1억 $0.17, 1억 초과 $0.12, 구간별 분할 적용.</td>
+              <td>통당 요금에 계정·지역당 월 $105 정액이 붙습니다.</td>
+              <td class="trap-cell">한가한 달에도 월 $105가 붙습니다. 프로에서 종량제로 내리는 것은 기본 배치를 받은 경우에만 즉시, 다른 강등은 다음 결제 주기부터입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">아마존 SES</span>
+                <span class="prod-name">엔터프라이즈 요금제</span>
+              </th>
+              <td><span class="price-main">1,000통당 $0.23</span><span class="price-sub">+ 계정·지역당 월 $500, 1,000만~1억 $0.18, 1억 초과 $0.13</span><span class="cta-cell"><a class="cta-sm" href="https://aws.amazon.com/ses/pricing/" data-tool="amazon-ses" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 아마존 SES">요금 확인</a></span></td>
+              <td>다지역 엔드포인트, 테넌트, 개방 수신 엔드포인트, 도메인 5개, 전용 주소 12개, 시드리스트 시험 25회 포함.</td>
+              <td>0~1,000만 통 $0.23, 1,000만~1억 $0.18, 1억 초과 $0.13.</td>
+              <td>통당 요금에 계정·지역당 월 $500.</td>
+              <td class="trap-cell">포함 품목 초과 요금은 적혀 있습니다. 도메인당 $25, 주소당 $12.50, 시드리스트 시험당 $10. 메일 관리자 처리는 1,000통당 $0.15로 따로입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">아마존 SES</span>
+                <span class="prod-name">전용 주소와 추가 상품</span>
+              </th>
+              <td><span class="price-main">주소당 월 $24.95</span><span class="price-sub">매니지드: 월 $15 + 1,000통당 $0.08</span><span class="cta-cell"><a class="cta-sm" href="https://aws.amazon.com/ses/pricing/" data-tool="amazon-ses" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 아마존 SES">요금 확인</a></span></td>
+              <td>직접 워밍업·관리하는 스탠더드 전용 주소, SES가 워밍업과 확장을 맡는 매니지드 주소, 내 주소 가져오기, 주소 검증, 도달률 모니터링.</td>
+              <td>매니지드는 0~1,000만 통 $0.08, 1,000만~5,000만 $0.04, 5,000만~1억 $0.02. 내 주소 가져오기는 최소 256개.</td>
+              <td>주소당 또는 계정당 월 요금에 통당 요금, 검증은 개당 $0.01.</td>
+              <td class="trap-cell">내 주소 가져오기는 최소 256개라 $24.95 × 256 = 월 $6,387.20입니다. 매니지드를 100만 통에 쓰면 월 $95로 스탠더드 주소의 약 여섯 배가 됩니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">젭토메일</span>
+                <span class="prod-name">이메일 크레딧</span>
+              </th>
+              <td><span class="price-main">크레딧당 $2.50</span><span class="price-sub">크레딧 1개 = 1만 통 · 1,000통당 $0.25</span><span class="cta-cell"><a class="cta-sm" href="https://www.zoho.com/zeptomail/pricing.html" data-tool="zeptomail" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 젭토메일">요금 확인</a></span></td>
+              <td>연결 방식이나 간이 메일 전송으로 발송, 분석·서식·웹훅·연결 기능 포함, 사용량과 관계없이 지원 포함.</td>
+              <td>무료 요금제는 없고 첫 크레딧(1만 통)만 무료. 크레딧 6개월 유효, 받는 사람마다 한 통.</td>
+              <td>선불 크레딧을 미국 달러로 구매, 부가세 등 지역 세금 추가, 월 최소 사용·구독 없음.</td>
+              <td class="trap-cell">크레딧은 산 날부터 6개월 뒤 사라지고 이월·환불 규정이 없습니다. 세 사람에게 보낸 한 통은 세 통입니다. 저희 접속 화면은 유로·파운드였고 $2.50은 페이지 자체의 미국 달러 가격 데이터입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">젭토메일</span>
+                <span class="prod-name">전용 주소</span>
+              </th>
+              <td><span class="price-main">월 $30</span><span class="price-sub">연 결제</span><span class="cta-cell"><a class="cta-sm" href="https://www.zoho.com/zeptomail/pricing.html" data-tool="zeptomail" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — 젭토메일">요금 확인</a></span></td>
+              <td>공용 주소와 발송 평판을 분리하는 전용 주소.</td>
+              <td>미국·유럽·인도 데이터 센터에서만 제공.</td>
+              <td>이메일 크레딧과 별도로 연 결제 월 $30.</td>
+              <td class="trap-cell">데이터 센터 세 곳만 되고 연 결제라 1년 약정이며, 6개월 만료 크레딧과는 따로 움직입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">SMTP2GO</span>
+                <span class="prod-name">무료 요금제</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">월 1,000통, 하루 200통</span><span class="cta-cell"><a class="cta-sm" href="https://www.smtp2go.com/pricing/" data-tool="smtp2go" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — SMTP2GO">요금 확인</a></span></td>
+              <td>실시간 분석, 반송·스팸 추적, 발신 인증, 블랙리스트 감시, 스팸 트랩 감지, 카드 불필요.</td>
+              <td>월 1,000통·하루 200통, 보고서 5일치, 티켓 지원만.</td>
+              <td>과금 없음, 추가 발송 불가.</td>
+              <td class="trap-cell">하루나 월 한도를 넘으면 과금이 아니라 차단됩니다. 채팅·수신자 부담 전화 지원은 무료 요금제에서 14일까지만입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">SMTP2GO</span>
+                <span class="prod-name">스타터 1만 통</span>
+              </th>
+              <td><span class="price-main">월 $15</span><span class="price-sub">연 $150(두 달 무료) · 추가 1,000통당 $1.20</span><span class="cta-cell"><a class="cta-sm" href="https://www.smtp2go.com/pricing/" data-tool="smtp2go" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — SMTP2GO">요금 확인</a></span></td>
+              <td>월 1만 통, 보고서 30일, 티켓·채팅·전화 지원, 하위 계정 관리, 문자 메시지, 예약 보고서.</td>
+              <td>월 1만 통 포함, 5만 통 구간은 월 $30 또는 연 $300.</td>
+              <td>월 또는 연 결제, 추가 발송 1,000통당 $1.20.</td>
+              <td class="trap-cell">초과 요율이 1,000통당 $1.20이라 스타터로 5만 통을 보내면 월 $63이고, 5만 통을 포함한 구간 월 $30의 두 배가 넘습니다. 월 10만 통 아래에는 전용 주소가 없습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">SMTP2GO</span>
+                <span class="prod-name">프로페셔널 10만 통</span>
+              </th>
+              <td><span class="price-main">월 $75</span><span class="price-sub">연 $750 · 추가 1,000통당 $0.85</span><span class="cta-cell"><a class="cta-sm" href="https://www.smtp2go.com/pricing/" data-tool="smtp2go" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — SMTP2GO">요금 확인</a></span></td>
+              <td>월 10만 통, 전용 주소, 이메일 시험 도구, 보고서 30일, 지원.</td>
+              <td>10만 통 포함, 25만 통 월 $170, 50만 통 월 $280, 100만 통 월 $520.</td>
+              <td>월 또는 연 결제, 추가 발송 1,000통당 $0.85, 100만 통 구간은 연 $5,200에 추가 1,000통당 $0.50.</td>
+              <td class="trap-cell">300만 통에서 “프리미어” 맞춤 요금으로 바뀌고 분기 결제($2,250)와 연 결제($9,000)가 있으며 300만 통 초과는 견적뿐입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">SMTP2GO</span>
+                <span class="prod-name">환불과 약관</span>
+              </th>
+              <td><span class="price-main">30일 환불</span><span class="price-sub">30일 안에 해지하면 전액 환불</span><span class="cta-cell"><a class="cta-sm" href="https://www.smtp2go.com/pricing/" data-tool="smtp2go" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — SMTP2GO">요금 확인</a></span></td>
+              <td>모든 요금제에 세계 서버, 최적 경로 라우팅, 보안 연결, 피드백 루프, 주간 요약.</td>
+              <td>가격은 미국 달러, 유로·파운드는 대략치이고 청구서는 미국 달러.</td>
+              <td>연 결제 두 달 무료, 300만 통 구간은 분기 결제도 가능.</td>
+              <td class="trap-cell">30일 약속은 불만족 환불이지 무료 체험이 아니고, 환불 절차는 요금 페이지에 적혀 있지 않습니다. 같은 페이지의 예전 문구에는 스타터가 아직 $10으로 남아 있습니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">2027-01-02 01:30 KST에 읽은 세금 전 미국 달러 정가입니다. SES 금액은 AWS 자체 예시처럼 32KB 메시지의 메일 데이터 요금(GB당 $0.12)을 포함했고, 젭토메일과 SMTP2GO는 데이터 요금이 적혀 있지 않습니다. 젭토메일의 월 1만 통 3년 총액은 $90에서 첫 무료 크레딧을 뺀 $87.50입니다. SMTP2GO 연 가격은 월 가격의 10개월 값입니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 서비스에는 무엇이 들어 있고, 더 싼 가격은 어디서 끝나는가?</h2>
+      <p class="section-lead">카드마다 적힌 요율, 추가 요금이 붙는 조건, 3년 총액을 바꾸는 약관을 정리했습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="card-ses" aria-labelledby="card-card-ses-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">사용량 과금 AWS · 1,000통당 $0.10~$0.16</span>
+          </div>
+          <h3 id="card-card-ses-title">아마존 SES — 통당 가장 싼 요금, 고를 것이 두 개인 가격표</h3>
+          <p class="card-price">종량제 $0.10/1,000 + GB당 $0.12 · 에센셜 $0.16/1,000 · 프로 $0.22 + 월 $105 · 엔터프라이즈 $0.23 + 월 $500</p>
+          <dl class="specs">
+            <dt>종량제 요율</dt><dd>아웃바운드 1,000통당 $0.10, 수신 1,000통당 $0.10, 메일 데이터 GB당 $0.12를 AWS 자체 예시는 모든 메시지에 매깁니다.</dd>
+            <dt>새 요금제 표</dt><dd>에센셜 1,000통당 $0.16·$0.14·$0.11(0~1,000만·1,000만~1억·1억 초과), 프로 $0.22·$0.17·$0.12에 월 $105, 엔터프라이즈 $0.23·$0.18·$0.13에 월 $500.</dd>
+            <dt>기본 요금제</dt><dd>2025년 6월 1일 이후 계측 실적이 없는 계정과 계정·지역 조합은 2026년 7월 21일부터 에센셜로 시작. 종량제 전환은 언제든 허용.</dd>
+            <dt>전용 주소</dt><dd>스탠더드 주소당 월 $24.95, 매니지드 계정당 월 $15에 1,000통당 $0.08(0~1,000만), 내 주소 가져오기는 256개부터 주소당 $24.95.</dd>
+            <dt>무료 한도</dt><dd>새 AWS 고객에게 최대 $200 무료 크레딧, 무료 요금제는 계정 생성 후 6개월, 크레딧은 생성 후 12개월 안에 사용.</dd>
+            <dt>다른 요금</dt><dd>컴퓨팅에서 보내면 데이터 전송비, 저장소·알림·대시보드도 따로 청구되고 판매세가 청구서에 붙습니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> SES는 이메일을 대량으로 보내는 가장 싼 방법입니다. 에센셜로 배치되면 종량제로 바꾸고, 메일 데이터 GB당 $0.12를 예산에 넣고, 소량에서는 매니지드 주소를, 월 100만 통 이상에서는 스탠더드 주소를 고르세요.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">aws.amazon.com/ses/pricing</span>
+                <a class="cta" href="https://aws.amazon.com/ses/pricing/" data-tool="amazon-ses" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 아마존 SES">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">docs.aws.amazon.com/ses</span>
+                <a class="cta" href="https://docs.aws.amazon.com/ses/" data-tool="amazon-ses" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — docs.aws.amazon.com/ses">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-zeptomail" aria-labelledby="card-card-zeptomail-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">1만 통에 $2.50 · 6개월 만료</span>
+          </div>
+          <h3 id="card-card-zeptomail-title">젭토메일 — 1만 통 선불 크레딧을 $2.50에</h3>
+          <p class="card-price">크레딧당 $2.50(1만 통) · 첫 크레딧 무료 · 전용 주소 연 결제 월 $30</p>
+          <dl class="specs">
+            <dt>크레딧 가격</dt><dd>이메일 크레딧 하나 $2.50, 크레딧 하나로 1만 통을 보내 1,000통당 $0.25입니다. 첫 크레딧은 무료입니다.</dd>
+            <dt>만료와 세는 법</dt><dd>크레딧은 산 날부터 6개월 유효하고 받는 사람마다 한 통. 페이지 예시는 3개 크레딧($7.50)으로 최대 3만 통을 보내는 방식입니다.</dd>
+            <dt>포함 범위</dt><dd>분석, 서식, 서식 편집기, 웹훅, 연결 기능이 구매량과 관계없이 포함되고 기술 지원도 사용량과 상관없이 같습니다.</dd>
+            <dt>전용 주소</dt><dd>연 결제 월 $30, 현재 미국·유럽·인도 데이터 센터에서만 제공합니다.</dd>
+            <dt>구독 없음</dt><dd>월 최소 사용, 자리 요금, 보내지 않은 달의 요금이 없고 이메일·문자·왓츠앱·음성 크레딧 잔액이 따로입니다.</dd>
+            <dt>세금과 대량 할인</dt><dd>부가세 등 지역 세금이 추가되고 대량 발송자는 영업에 문의해 맞춤 가격을 받아야 합니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 보낼 때마다 예산을 잡기에는 단순하지만, 6개월 만료와 받는 사람별 계산 때문에 몰아서 보내는 발송자에게는 생각보다 비쌉니다. 월 100만 통이면 SES 종량제의 두 배 반입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">zoho.com/zeptomail/pricing</span>
+                <a class="cta" href="https://www.zoho.com/zeptomail/pricing.html" data-tool="zeptomail" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — 젭토메일 (조호 CPaaS)">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">zoho.com/cpaas</span>
+                <a class="cta" href="https://www.zoho.com/cpaas/" data-tool="zeptomail" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — zoho.com/cpaas">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-smtp2go" aria-labelledby="card-card-smtp2go-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">월 구간제 · 30일 환불 · 10만 통부터 전용 주소</span>
+          </div>
+          <h3 id="card-card-smtp2go-title">SMTP2GO — 진짜 무료 요금제와 사람 지원이 붙은 월 정액 구간</h3>
+          <p class="card-price">무료 월 1,000통 · 월 $15(1만 통) · 월 $75(10만 통, 전용 주소 포함) · 월 $520(100만 통) · 300만 통 초과는 맞춤</p>
+          <dl class="specs">
+            <dt>무료 요금제</dt><dd>월 1,000통, 하루 200통 제한, 보고서 5일치, 티켓 지원만, 추가 발송 불가, 카드 불필요.</dd>
+            <dt>월 구간</dt><dd>1만 통 $15(연 $150), 5만 통 $30(연 $300), 10만 통 $75(연 $750), 25만 통 $170, 50만 통 $280, 100만 통 $520(연 $5,200), 300만 통 $900(연 $9,000), 500만 통 $1,300(연 $13,000).</dd>
+            <dt>초과 요율</dt><dd>스타터 1,000통당 $1.20, 5만 통 구간 $1.00, 10만 통 $0.85, 25만 통 $0.70, 50만 통 $0.60, 100만 통 $0.50, 300만 통 $0.40, 500만 통 $0.35.</dd>
+            <dt>전용 주소</dt><dd>월 10만 통 프로페셔널(월 $75)부터 포함, 그 아래 요금표에는 전용 주소가 없습니다.</dd>
+            <dt>지원과 도구</dt><dd>티켓·채팅·전화 지원, 하위 계정, 문자 메시지, 예약 보고서, 이메일 시험 도구(프로페셔널 이상), 발신 인증, 블랙리스트 감시, 스팸 트랩 감지.</dd>
+            <dt>할인과 환불</dt><dd>연 결제 두 달 무료, 30일 안에 불만족하면 전액 환불, 300만·500만 통 구간은 분기 결제도 가능.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> SMTP2GO는 이해하기 가장 쉽고 공개 가격으로 전용 주소와 전화 지원을 함께 주는 유일한 곳입니다. 다만 통당 값만 보면 SES에 전용 주소를 더한 것보다 비쌉니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">smtp2go.com/pricing</span>
+                <a class="cta" href="https://www.smtp2go.com/pricing/" data-tool="smtp2go" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — SMTP2GO">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">smtp2go.com/pricing</span>
+                <a class="cta" href="https://www.smtp2go.com/pricing/" data-tool="smtp2go" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — smtp2go.com/pricing">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 요금 페이지에 적히지 않은 것은 무엇인가?</h2>
+      <p class="section-lead">페이지에 이름은 있지만 공개 숫자가 없는 항목입니다. 추측하지 않고 미공개로 적었습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>젭토메일 — 대량 발송 맞춤 가격</strong> — 페이지는 대량 발송자가 전화나 메일로 맞춤 가격을 문의하라고만 하고 기준 사용량이나 요율을 적지 않았습니다.</li>
+              <li><strong>젭토메일 — 남은 크레딧 환불</strong> — 크레딧은 6개월 유효하다고만 하고 만료된 크레딧의 환불·이월·연장 규정은 적혀 있지 않습니다.</li>
+              <li><strong>아마존 SES — 첨부 각주와 계산 예시의 차이</strong> — 각주는 첨부 데이터 GB당 $0.12라고 하고 계산 예시는 모든 메시지 전체 크기에 $0.12를 매기는데, 페이지는 그 차이를 설명하지 않습니다.</li>
+              <li><strong>아마존 SES — 서비스별 무료 크레딧 한도</strong> — 새 AWS 고객이 최대 $200 크레딧을 받지만 그중 SES에 쓸 수 있는 금액은 적혀 있지 않습니다.</li>
+              <li><strong>SMTP2GO — 월 10만 통 아래 전용 주소</strong> — 요금표는 프로페셔널부터 전용 주소를 표시하고 그 아래에서 따로 사는 가격을 적지 않았습니다.</li>
+              <li><strong>SMTP2GO — 환불 절차와 세금</strong> — 30일 전액 환불 약속만 있고 절차가 없으며, 유로·파운드 가격은 대략치이고 청구서는 미국 달러라고만 적습니다.</li>
+          </ul>
+          <p>예산이 이 항목들에 달려 있다면 계약 전에 사업자에게 서면으로 받아 두세요. 공개 정가가 아닙니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 이 글이 실제로 확인한 것과 가정한 것은 무엇인가?</h2>
+      <p class="section-lead">모든 내용은 2027-01-02 01:30 KST에 각 사 공식 페이지에서 읽었습니다. 세 가지 사용량 시나리오는 적힌 요율에 대한 저희 계산입니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">모든 내용은 2027-01-02 01:30 KST에 각 사 공식 페이지에서 읽었습니다. 세 가지 사용량 시나리오는 적힌 요율에 대한 저희 계산입니다.</p>
+        <ul class="tldr-points">
+          <li>직접 읽음: 아마존 SES 요금 페이지의 요금제 표·종량제 표·계산 예시·무료 한도 문단, 젭토메일 주소가 넘어가는 조호 CPaaS 요금 페이지의 크레딧 질문·답변과 미국 달러 가격 데이터, 브라우저에서 슬라이더를 1만 통에 둔 SMTP2GO 요금 페이지와 내장 가격표.</li>
+          <li>가정: SES 메일 데이터 요금은 AWS 자체 계산 예시처럼 메시지당 32KB. 그 밖의 대용량 첨부는 없다고 봤습니다.</li>
+          <li>저희 계산: 월 청구액은 적힌 요율에 사용량을 곱한 값, SES는 발송 수 × 32KB × GB당 $0.12를 더한 값, 3년 총액은 월 청구액의 36배이고 젭토메일은 무료 크레딧 한 개를 뺐습니다.</li>
+          <li>빼지 않은 것: 판매세·부가세, 인력 시간, 컴퓨팅 데이터 전송과 다른 AWS 서비스 요금, 협상한 할인.</li>
+          <li>시험하지 않은 것: 세 곳 모두 메일을 보내거나 계정을 만들거나 시험 기간을 돌려 보지 않았습니다. 한도와 동작은 각 사가 자기 페이지에 적은 그대로입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 계약 전에 무엇을 순서대로 확인해야 하는가?</h2>
+      <p class="section-lead">청구액을 가장 크게 바꾸는 순서로 여섯 단계입니다.</p>
+      <ol class="steps">
+          <li>SES 계정이 어느 가격표에 있는지 확인합니다. 2025년 6월 1일 이후 계측 실적이 없는 계정은 1,000통당 $0.16인 에센셜로 시작하니, 포함된 도달률 정보가 필요 없다면 종량제 $0.10으로 바꿉니다.</li>
+          <li>SES 메일 데이터 요금을 더합니다. 발송 수 × 메시지 크기 × GB당 $0.12이고, 32KB 메시지 100만 통이면 월 $3.84지만 첨부가 크면 훨씬 많아집니다.</li>
+          <li>전용 주소가 필요한지 정합니다. SES 스탠더드는 주소당 월 $24.95, 매니지드는 월 $15에 1,000통당 $0.08, 젭토메일은 연 결제 월 $30, SMTP2GO는 월 10만 통($75)부터 포함입니다.</li>
+          <li>젭토메일은 살 때마다 6개월 안에 정말 1만 통을 다 쓸지 따져 봅니다. 남은 크레딧은 사라지고 받는 사람마다 한 통으로 셉니다.</li>
+          <li>SMTP2GO는 한도를 넘기 전에 다음 구간과 초과 요율을 비교합니다. 5만 통은 스타터로 보내면 월 $63이지만 5만 통 구간은 월 $30입니다.</li>
+          <li>무료 옵션을 마지막에 확인합니다. SMTP2GO 무료는 월 1,000통(하루 200통)이고, SES는 이제 월 무료 한도 대신 AWS 무료 크레딧 $200을 줍니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>아마존 SES는 1,000통당 얼마인가요?</span></h3>
+          <p>종량제 목록에서는 아웃바운드 이메일이 1,000통당 $0.10이고 메일 데이터가 GB당 $0.12입니다. 새 요금제는 에센셜이 월 0~1,000만 통 1,000통당 $0.16(1,000만~1억 $0.14, 1억 초과 $0.11), 프로가 $0.22에 계정·지역당 월 $105, 엔터프라이즈가 $0.23에 월 $500입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>새 아마존 SES 계정은 어떤 요금제로 시작하나요?</span></h3>
+          <p>2025년 6월 1일 이후 계측 실적이 없는 계정과 계정·지역 조합은 2026년 7월 21일부터 에센셜 요금제로 시작했습니다. 업그레이드나 종량제 전환은 언제든 할 수 있고, 기본 배치에서 종량제로 바꾸는 것은 즉시 적용됩니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>아마존 SES에 아직 무료 한도가 있나요?</span></h3>
+          <p>SES 요금 페이지는 이제 월 무료 발송 한도를 적지 않습니다. 새 AWS 고객은 SES에 쓸 수 있는 무료 크레딧을 최대 $200 받고, 무료 요금제는 계정 생성 후 6개월, 크레딧은 생성 후 12개월 안에 써야 합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>아마존 SES 전용 주소는 얼마인가요?</span></h3>
+          <p>스탠더드 전용 주소는 주소당 월 $24.95이고 직접 워밍업하고 관리합니다. 매니지드 전용 주소는 계정당 월 $15에 1,000통당 $0.08(0~1,000만 통), $0.04(1,000만~5,000만), $0.02(5,000만~1억)입니다. 내 주소 가져오기는 최소 256개라 주소당 $24.95로 월 $6,387.20입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>젭토메일 요금은 지금 어떻게 되나요?</span></h3>
+          <p>젭토메일 요금 페이지가 조호 CPaaS로 넘어가 이메일을 크레딧으로 팝니다. 크레딧 하나가 $2.50이고 1만 통을 보내 1,000통당 $0.25입니다. 첫 크레딧은 무료이고 크레딧은 산 날부터 6개월 유효하며 받는 사람마다 한 통으로 셉니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>젭토메일 크레딧은 만료되나요? 환불은 되나요?</span></h3>
+          <p>이메일 크레딧은 산 날부터 6개월 동안 유효합니다. 페이지 예시는 3개 크레딧을 $7.50에 사 만료 전 최대 3만 통을 보내라고 합니다. 환불·이월·연장 규정은 요금 페이지에 적혀 있지 않습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>SMTP2GO는 얼마인가요?</span></h3>
+          <p>무료 요금제는 월 1,000통(하루 200통)입니다. 유료 구간은 1만 통 월 $15 또는 연 $150, 5만 통 $30 또는 $300, 10만 통 $75 또는 $750(전용 주소 포함), 25만 통 $170, 50만 통 $280, 100만 통 $520 또는 $5,200, 300만 통 $900, 500만 통 $1,300입니다. 300만 통을 넘으면 맞춤 요금입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>SMTP2GO 한도를 넘기면 어떻게 되나요?</span></h3>
+          <p>추가 발송은 구간 요율로 1,000통당 청구됩니다. 스타터 $1.20, 프로페셔널 $0.85이고 500만 통 구간은 $0.35까지 내려갑니다. 무료 요금제는 추가 발송이 아예 안 됩니다. 연 결제는 두 달 무료이고 30일 안에 해지하면 전액 환불합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>SMTP2GO에 전용 주소가 포함되나요?</span></h3>
+          <p>네, 월 10만 통 프로페셔널(월 $75 또는 연 $750)부터 포함됩니다. 요금표는 프로페셔널 이상에만 전용 주소를 표시하고 그 아래에서 따로 사는 가격은 적지 않았습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>월 10만 통을 보낼 때 가장 싼 곳은 어디인가요?</span></h3>
+          <p>아마존 SES 종량제입니다. 이메일 $10.00에 32KB 메시지 기준 메일 데이터 $0.38을 더해 월 약 $10.38, 3년 $373.82입니다. SES 에센셜은 월 $16.38, 젭토메일은 월 $25 크레딧, SMTP2GO 프로페셔널은 월 $75 또는 연 $750에 전용 주소가 포함됩니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-02 01:30 KST(16:30 UTC)에 읽은 공식 페이지입니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>아마존 SES — 요금</span></h3>
+          <p>https://aws.amazon.com/ses/pricing/ — 요금제 표 에센셜 $0.16/$0.14/$0.11, 프로 $0.22/$0.17/$0.12에 월 $105, 엔터프라이즈 $0.23/$0.18/$0.13에 월 $500, 종량제 아웃바운드 1,000통당 $0.10과 메일 데이터 GB당 $0.12, 전용 주소 스탠더드 $24.95·매니지드 월 $15에 1,000통당 $0.08, 수신 1,000통당 $0.10, 무료 크레딧 $200.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>아마존 SES — 요금 각주와 예시</span></h3>
+          <p>https://aws.amazon.com/ses/pricing/ — 구간별 분할 적용, 2025년 6월 1일 이후 계측 실적 없는 계정은 2026년 7월 21일부터 에센셜로 시작, 계산 예시는 32KB 메시지 전체에 GB당 $0.12를 매김, 프로 월 $105·엔터프라이즈 월 $500은 계정·지역당, 내 주소 가져오기 최소 256개, 도달률 모니터링 1,000통당 $0.07, 다지역 엔드포인트 1,000통당 $0.03.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>조호 CPaaS(젭토메일) — 요금</span></h3>
+          <p>https://www.zoho.com/zeptomail/pricing.html — 크레딧 기반 이메일: 크레딧당 1만 통, 크레딧 6개월 유효, 받는 사람마다 한 통, 첫 크레딧 무료, 3개 크레딧($7.50)으로 최대 3만 통, 전용 주소는 연 결제 월 $30에 미국·유럽·인도 데이터 센터만, 지역 세금 추가.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>조호 CPaaS — 요금 질문·답변</span></h3>
+          <p>https://www.zoho.com/zeptomail/pricing.html — 이메일·문자·왓츠앱·음성 크레딧은 잔액이 따로, 이메일 크레딧 6개월 유효, 분석·서식·웹훅·연결 기능은 구매량과 관계없이 포함, 지원 추가 비용 없음, 대량 발송자는 맞춤 가격 문의.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>SMTP2GO — 요금</span></h3>
+          <p>https://www.smtp2go.com/pricing/ — 무료 월 1,000통(하루 200통, 보고서 5일, 티켓 지원만, 추가 발송 불가), 스타터 월 $15 또는 연 $150에 1만 통과 추가 1,000통당 $1.20, 프로페셔널 월 $75 또는 연 $750에 10만 통과 전용 주소, 500만 통까지 구간과 300만 통 초과 프리미어, 연 결제 두 달 무료, 30일 전액 환불.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>SMTP2GO — 요금표 데이터(화면 기준)</span></h3>
+          <p>https://www.smtp2go.com/pricing/ — 5만 통 $30/$300 추가 $1.00, 25만 통 $170/$1,700 추가 $0.70, 50만 통 $280/$2,800 추가 $0.60, 100만 통 $520/$5,200 추가 $0.50, 300만 통 월 $900·분기 $2,250·연 $9,000 추가 $0.40, 500만 통 월 $1,300·분기 $3,250·연 $13,000 추가 $0.35, 가격은 미국 달러이며 유로·파운드는 대략치.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격은 2027-01-02 01:30 KST에 확인한 세금 전 미국 달러 정가이며 바뀔 수 있습니다. 제휴·협찬 링크가 없습니다. 이 페이지의 모든 링크는 업체 공식 사이트로 바로 연결되며 수수료를 받지 않습니다. 예시 사용량의 월 청구액은 공개 요율에 곱한 저희 계산값이고, SES는 AWS 자체 예시처럼 32KB 메시지의 메일 데이터 요금 GB당 $0.12를 더했으며, 3년 총액은 그 36배에서 세금과 인력 시간을 뺀 값입니다. 젭토메일의 대량 발송 맞춤 가격, 남은 크레딧 환불, SMTP2GO의 월 10만 통 아래 전용 주소 가격은 읽은 페이지에 없어 미공개로 적었습니다. 이 글은 가격 비교이며 법률·세무 자문이 아닙니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

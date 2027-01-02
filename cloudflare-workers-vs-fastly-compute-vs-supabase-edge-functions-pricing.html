@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions 요금 비교 2027: 무료 요청·CPU 시간 초과 과금·저장소 함정</title>
+  <meta name="description" content="2027-01-02 00:45 KST 미국 달러, 세금 전 기준. Cloudflare Workers는 하루 10만 요청과 요청당 10ms CPU까지 무료이고, 유료는 월 $5에 1,000만 요청과 3,000만 CPU 밀리초가 포함됩니다. Fastly Compute는 매달 1,000만 요청과 1억 vCPU 밀리초가 무료이고, Supabase Edge Functions는 무료에 50만 회 호출, Pro 월 $25에 200만 회까지 포함 뒤 100만 회당 $2입니다. 저장소 비용과 3년 총액을 비교했습니다.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="A2A Labs 비교 가이드">
+  <meta property="og:url" content="https://a2alabs.dev/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html">
+  <meta property="og:title" content="Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions 요금 비교 2027: 무료 요청·CPU 시간 초과 과금·저장소 함정">
+  <meta property="og:description" content="월 1,000만 요청·5ms CPU: Fastly $0 &lt; Workers $5.40/월(3년 $194) &lt; Supabase Pro $41/월(3년 $1,476) — 월 1억 요청: Workers $41.40 &lt; Fastly $65 &lt; Supabase $221">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cloudflare Workers, Fastly Compute, Supabase Edge Functions 요금 비교: 무료 요청, CPU 시간 초과 과금, 저장소 함정, 3년 총액, 2027-01-02 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions 요금 비교 2027: 무료 요청·CPU 시간 초과 과금·저장소 함정">
+  <meta name="twitter:description" content="월 1,000만 요청·5ms CPU: Fastly $0 &lt; Workers $5.40/월(3년 $194) &lt; Supabase Pro $41/월(3년 $1,476) — 월 1억 요청: Workers $41.40 &lt; Fastly $65 &lt; Supabase $221">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions 요금 비교 2027: 무료 요청·CPU 시간 초과 과금·저장소 함정",
+  "url": "https://a2alabs.dev/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "description": "2027-01-02 00:45 KST 미국 달러, 세금 전 기준. Cloudflare Workers는 하루 10만 요청과 요청당 10ms CPU까지 무료이고, 유료는 월 $5에 1,000만 요청과 3,000만 CPU 밀리초가 포함됩니다. Fastly Compute는 매달 1,000만 요청과 1억 vCPU 밀리초가 무료이고, Supabase Edge Functions는 무료에 50만 회 호출, Pro 월 $25에 200만 회까지 포함 뒤 100만 회당 $2입니다. 저장소 비용과 3년 총액을 비교했습니다.",
+  "numberOfItems": 15,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Cloudflare Workers Workers 무료 — $0 하루 10만 요청 · 요청당 10ms CPU · 키값 1GB",
+      "description": "모든 Worker 스크립트 합쳐 하루 10만 요청(UTC+0), 요청당 10ms CPU, Workers 키값 저장소 1GB에 하루 읽기 10만·쓰기·삭제·목록 각 1,000회, D1 하루 읽기 500만 행·쓰기 10만 행에 5GB·데이터베이스 10개, 대기열 하루 1만 작업, Durable Objects 하루 요청 10만·13,000 GB초, 정적 자산 요청 무료·무제한.",
+      "url": "https://www.cloudflare.com/plans/developer-platform/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cloudflare Workers Workers 유료 — 요청·CPU — $5 월 최소 · 요청 1,000만+CPU 3,000만 밀리초 포함",
+      "description": "월 요청 1,000만 회 포함 뒤 100만 회당 $0.30, 월 CPU 밀리초 3,000만 포함 뒤 100만 밀리초당 $0.02, 데이터 전송·처리량 요금 없음, 정적 자산 무료·무제한, 키값 저장소·D1·Durable Objects·대기열을 별도 사용 항목으로 이용.",
+      "url": "https://www.cloudflare.com/plans/developer-platform/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Cloudflare Workers Workers 키값 저장소 (유료) — $0.50 읽기 100만 회당 · 쓰기 100만 회당 $5 · 1GB 포함",
+      "description": "매달 읽기 1,000만 회, 쓰기·삭제·목록 각 100만 회, 저장소 1GB 포함. 추가 읽기 100만 회당 $0.50, 쓰기·삭제·목록 100만 회당 $5, 저장소 GB·월 $0.50. 이름 공간 1,000개 포함, 추가 이름 공간당 월 $0.10.",
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Cloudflare Workers R2 객체 저장소 — $0 10GB+Class A 100만+Class B 1,000만 무료 · 전송 무료",
+      "description": "매달 저장소 10GB, Class A 작업 100만 회, Class B 작업 1,000만 회 평생 무료. 이후 저장소 GB·월 $0.0185, Class A 100만 회당 $4.50, Class B 100만 회당 $0.36, 전송 요금 없음.",
+      "url": "https://www.cloudflare.com/plans/developer-platform/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Cloudflare Workers D1 데이터베이스 — $0.75 5GB 뒤 GB·월 · 읽기 250억 행+쓰기 5,000만 행 포함",
+      "description": "유료: 월 읽기 250억 행 포함 뒤 100만 행당 $0.001, 월 쓰기 5,000만 행 포함 뒤 100만 행당 $1, 저장소 5GB 포함 뒤 GB·월 $0.75, 데이터베이스 10만 개 포함 뒤 개당 월 $0.10. 무료: 하루 읽기 500만 행·쓰기 10만 행, 5GB, 데이터베이스 10개.",
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Cloudflare Workers Durable Objects·대기열·Workers Logs — $12.50 40만 GB초 뒤 100만 GB초당 · 대기열 100만 작업당 $0.40 · Logs 100만 건당 $0.05",
+      "description": "유료 Durable Objects: 월 요청 100만 회 포함 뒤 100만 회당 $0.15, 월 40만 GB초 포함 뒤 100만 GB초당 $12.50. 대기열: 월 100만 작업 포함 뒤 100만 회당 $0.40, 대기열 1만 개 포함 뒤 개당 월 $0.10. Workers Logs는 2026년 12월 1일부터 월 1,000만 건 포함 뒤 100만 건당 $0.05이고 Cloudflare 관측 허용량과 함께 씁니다.",
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Fastly Compute 무료 허용량 — Compute 요청·vCPU — $0 매달 요청 1,000만+vCPU 100만 밀리초 무료 · 월 정액료 표기 없음",
+      "description": "Fastly 무료 요금제에서 매달 Compute 요청 1,000만 회가 무료이고 이후 100만 회당 과금, 매달 Compute vCPU 밀리초 1억이 무료이고 이후 100만 밀리초당 과금. 익숙한 언어로 코드를 쓰고 전 세계에 배포하며 무료로 가입합니다.",
+      "url": "https://www.fastly.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Fastly Compute Compute 요청 구간 — $0.50 요청 100만 회당(1,000만~5억) · 5,000억 초과 $0.20",
+      "description": "0~1,000만 회 무료, 1,000만~5억 회 100만 회당 $0.50, 5억~50억 $0.49, 50억~200억 $0.48, 200억~500억 $0.45, 500억~1,250억 $0.40, 1,250억~5,000억 $0.30, 5,000억 초과 $0.20.",
+      "url": "https://www.fastly.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Fastly Compute Compute vCPU 밀리초 — $0.05 100만 vCPU 밀리초당(1억~50억) · 매달 1억 무료",
+      "description": "0~1억 vCPU 밀리초 무료, 1억~50억 밀리초 100만 밀리초당 $0.05, 50억~500억 $0.049, 500억~2,000억 $0.048, 2,000억~5,000억 $0.045, 5,000억~1조 $0.04, 1조~5조 $0.03, 5조 초과 $0.02.",
+      "url": "https://www.fastly.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Fastly Compute 키값 저장소·객체 저장소 — $0.50 키값 1GB 무료 뒤 GB당 · Class A 10만 회 무료 뒤 10만 회당 $0.65",
+      "description": "키값 저장소: 1GB 무료 뒤 GB당 $0.50, Class A 작업 10만 회 무료 뒤 10만 회당 $0.65(10만~100만), $0.60(100만~1,000만), $0.55(그 이상), Class B 작업 100만 회 무료 뒤 100만 회당 $0.55(100만~1억), $0.50(1억~10억), $0.45(그 이상). 객체 저장소: 5GB 무료 뒤 GB당 $0.02, Class A 1,000회 무료 뒤 1,000회당 $0.0025, Class B 1만 회 무료 뒤 1,000회당 $0.0004, 전송 요금 없음.",
+      "url": "https://www.fastly.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Fastly Compute 콘텐츠 전송 요청·대역폭·기타 — $0.01 콘텐츠 전송 1만 요청당(100만 회 무료 뒤) · 대역폭 100GB 뒤 GB당 최대 $0.28",
+      "description": "콘텐츠 전송 요청: 100만 회 무료 뒤 1만 회당 $0.01(1억 회까지), 그 이상 $0.0095. 대역폭: 매달 100GB 무료 뒤 100GB~10TB에서 가장 비싼 지역 GB당 $0.28, 다른 지역 최저 $0.12(볼륨이 크면 더 낮음). Fanout 1억 분 무료 뒤 100만 분당 $0.50, 웹소켓 1억 분 무료 뒤 100만 분당 $0.50.",
+      "url": "https://www.fastly.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Supabase 무료 요금제 — Edge Functions — $0 월 호출 50만 회 · 초과 판매 없음 · 일주일 미사용 시 일시정지",
+      "description": "Supabase 무료: 월 Edge Function 호출 50만 회, 데이터베이스 500MB, 파일 저장소 1GB, 외부 전송 5GB, 캐시 외부 전송 5GB, 월간 활성 사용자 5만 명, 공유 CPU 500MB 메모리, 애플리케이션 인터페이스 요청 무제한, 커뮤니티 지원.",
+      "url": "https://supabase.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Supabase Pro 요금제 — Edge Functions와 자원 — $25 월 · 호출 200만 회 포함 · 이후 100만 회당 $2",
+      "description": "Pro 월 $25부터(첫 프로젝트 포함, 추가 프로젝트 월 $10부터): Edge Function 호출 200만 회 포함 뒤 100만 회당 $2, 월간 활성 사용자 10만 명 뒤 명당 $0.00325, 프로젝트당 디스크 8GB 뒤 GB당 $0.125, 외부 전송 250GB 뒤 GB당 $0.09, 캐시 외부 전송 250GB 뒤 GB당 $0.03, 파일 저장소 100GB 뒤 GB당 $0.0213, 7일 백업, 7일 로그 보관, 프로젝트당 함수 1,000개, 실행 시간 400초, 메모리 256MB, 작업자당 CPU 2초.",
+      "url": "https://supabase.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Supabase Team·Enterprise 요금제 — $599 월(Team) · 호출 200만 회 뒤 100만 회당 $2 · Enterprise 맞춤",
+      "description": "Team 월 $599부터: Pro의 모든 기능에 SOC 2와 ISO 27001, 프로젝트 범위·읽기 전용 접근, HIPAA 추가 상품, 대시보드 싱글 사인온, AWS PrivateLink, 우선 이메일 지원과 서비스 수준 보장, 14일 백업, 28일 로그 보관, 프로젝트당 함수 2,000개. Enterprise는 맞춤으로 기술 담당자, 가동 시간 보장, 전용 Slack 채널을 줍니다.",
+      "url": "https://supabase.com/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "Supabase Edge Function 실행 한도 — 포함 CPU 2초 · 메모리 256MB · 실행 시간 무료 150초·Pro 이상 400초",
+      "description": "작업자와 요청당 한도: 메모리 최대 256MB, 작업자당 CPU 최대 2초(비동기 입출력 제외), 실행 시간 무료 150초·Pro 이상 400초, 요청 유휴 제한 150초, 함수 크기 로컬 묶음 20MB 또는 서버 측 5MB, 프로젝트당 함수 무료 100개·Pro 1,000개·Team 2,000개·Enterprise 무제한, 비밀값 100개, 재귀 호출은 추적당 60초 안에 30회.",
+      "url": "https://supabase.com/docs/guides/functions/limits",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/#website",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "월 1,000만 요청을 요청당 5ms CPU로 처리하면 어느 에지 실행 환경이 가장 싼가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fastly Compute가 $0입니다. 요청 1,000만 회와 vCPU 밀리초 5,000만이 모두 매달 무료 허용량(요청 1,000만 회, vCPU 밀리초 1억) 안에 듭니다. Cloudflare Workers 유료는 월 $5.40($5 요금제 + 포함 3,000만 CPU 밀리초를 넘는 2,000만 밀리초 $0.40), 3년 $194.40이고, Supabase Pro는 월 $41($25 요금제 + 800만 회 × 100만 회당 $2), 3년 $1,476입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월 1억 요청을 요청당 5ms CPU로 처리하면 가장 싼 곳은 어디인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cloudflare Workers 유료가 월 $41.40입니다. $5 기본 + 9,000만 요청 × 100만 회당 $0.30($27) + 4억 7,000만 CPU 밀리초 × 100만 밀리초당 $0.02($9.40)입니다. Fastly Compute는 월 $65(요청 $45 + CPU $20), Supabase Pro는 월 $221($25 + 9,800만 회 × 100만 회당 $2)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Val Town과 Deno Deploy는 왜 이 비교에 없나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Val Town은 2026년 11월 10일 서비스 종료를 발표해 그날 신규 가입과 요금제 변경이 끝났고, 2026년 12월 10일 읽기 전용을 거쳐 2027년 1월 10일 모든 서비스를 끝내며 결제를 멈췄습니다. Deno Deploy는 2026년 10월 9일 Deno의 Cloudflare 합류 발표 뒤 요금 페이지에 “Deno Deploy will be sunset in April 2027”이라고 적습니다. 그래서 Cloudflare Workers와 Supabase Edge Functions로 대체했습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cloudflare Workers는 CPU 시간을 요청과 따로 과금하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. Workers 무료는 요청당 10ms CPU입니다. Workers 유료는 월 요청 1,000만 회와 CPU 밀리초 3,000만이 포함되고 이후 100만 요청당 $0.30, 100만 CPU 밀리초당 $0.02입니다. Cloudflare 예시로 1,500만 요청을 7ms CPU로 처리하면 $5 + $1.50 + $1.50 = 월 $8입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cloudflare 키값 저장소 쓰기는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Workers 유료의 키값 저장소는 월 읽기 1,000만 회, 쓰기·삭제·목록 각 100만 회, 1GB가 포함됩니다. 추가 읽기는 100만 회당 $0.50, 쓰기·삭제·목록은 100만 회당 $5, 저장소는 1GB 뒤 GB·월 $0.50입니다. Workers 무료는 1GB에 하루 읽기 10만·쓰기 1,000회까지입니다. R2 객체 저장소는 10GB 무료에 전송 무료이고 Class A 작업은 100만 회째부터 100만 회당 $4.50입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Fastly Compute는 무료인가요, 월 요금이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fastly 요금 페이지에는 월 구독료가 적힌 무료 요금제가 있고 사용량 기반입니다. 매달 Compute 요청 1,000만 회와 Compute vCPU 밀리초 1억이 무료이고 이후 100만 회당 $0.50, 100만 vCPU 밀리초당 $0.05입니다. 콘텐츠 전송 요청(100만 회 무료 뒤 1만 회당 $0.01), 대역폭(100GB 무료 뒤 GB당 최대 $0.28), 객체·키값 저장소는 따로 과금합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Supabase Edge Functions는 어떻게 과금하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "호출 횟수로만 과금합니다. 무료 요금제는 월 호출 50만 회에 초과 판매가 없고, Pro(월 $25)와 Team(월 $599)은 호출 200만 회가 포함되며 이후 100만 회당 $2, Enterprise는 맞춤입니다. CPU 시간은 과금하지 않지만 함수는 작업자당 CPU 2초, 메모리 256MB 상한이 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cloudflare Workers 무료 하루 한도를 넘으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "무료 요금제는 하루 한도의 초과 판매를 하지 않습니다. Cloudflare 문서에 따르면 하루 한도는 00:00 UTC에 초기화되고 하나라도 넘으면 그 종류의 추가 작업이 오류로 실패합니다. 계속 트래픽을 받으려면 월 $5 Workers 유료 요금제가 필요합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Fastly 키값 저장소가 Cloudflare 키값 저장소보다 비싼가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "첫 구간 쓰기는 더 비쌉니다. Fastly 키값 Class A 작업은 10만 회 무료 뒤 10만 회당 $0.65로 100만 회당 $6.50이고 100만~1,000만 회는 10만 회당 $0.60입니다. Cloudflare 키값 쓰기는 100만 회 포함 뒤 100만 회당 $5입니다. Fastly 객체 저장소는 작업당 더 싸지만(1,000회 무료 뒤 1,000회당 $0.0025 Class A) 키값 저장소와는 다른 상품입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Supabase Edge Functions를 원하는 지역에서 돌릴 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. Supabase 지역 호출 문서에 따르면 Supabase 클라이언트 라이브러리, x-region 헤더, forceFunctionRegion 쿼리 매개변수로 지역을 지정할 수 있고 아니면 자동으로 선택됩니다. 명시한 지역으로 보낸 요청은 장애 때 다른 지역으로 자동 우회되지 않습니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://a2alabs.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·SaaS 툴",
+      "item": "https://a2alabs.dev/category/ai-tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions 요금 비교",
+      "item": "https://a2alabs.dev/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions 요금 비교 2027: 무료 요청·CPU 시간 초과 과금·저장소 함정",
+  "description": "2027-01-02 00:45 KST 미국 달러, 세금 전 기준. Cloudflare Workers는 하루 10만 요청과 요청당 10ms CPU까지 무료이고, 유료는 월 $5에 1,000만 요청과 3,000만 CPU 밀리초가 포함됩니다. Fastly Compute는 매달 1,000만 요청과 1억 vCPU 밀리초가 무료이고, Supabase Edge Functions는 무료에 50만 회 호출, Pro 월 $25에 200만 회까지 포함 뒤 100만 회당 $2입니다. 저장소 비용과 3년 총액을 비교했습니다.",
+  "url": "https://a2alabs.dev/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.html",
+  "image": "https://a2alabs.dev/en/og/cloudflare-workers-vs-fastly-compute-vs-supabase-edge-functions-pricing.png",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs 비교 가이드",
+    "url": "https://a2alabs.dev/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+  <style id="crumbs-css">
+    /* Breadcrumb (홈 → 카테고리 허브 → 가이드) — scripts/apply_standard.py 자동 주입 */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <nav class="site-nav" aria-label="이 페이지 목차">
+    <ul>
+      <li><a href="../">← 전체 가이드</a></li>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#trap">결제 전 주의</a></li>
+      <li><a href="#compare">비교표</a></li>
+      <li><a href="#details">플랜 상세</a></li>
+      <li><a href="#excluded">미공개 항목</a></li>
+      <li><a href="#scope">확인 범위</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <nav class="crumbs" aria-label="위치">
+      <a href="./">홈</a><span class="sep" aria-hidden="true">›</span><a href="category/ai-tools.html">AI·SaaS 툴</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions 요금 비교</span>
+    </nav>
+    <ul class="chips" aria-label="페이지 기준">
+      <li class="hot">확인 2027-01-02 00:45 KST · USD</li>
+      <li>서버리스 에지 실행 환경 · 무료 요청, CPU 시간 초과 과금, 저장소, 3년 총액</li>
+      <li>Cloudflare Workers · Fastly Compute · Supabase Edge Functions (Val Town·Deno Deploy 대체)</li>
+    </ul>
+    <h1>
+      Cloudflare Workers vs Fastly Compute vs Supabase Edge Functions 요금 비교 2027: 무료 요청·CPU 시간 초과 과금·저장소 함정
+      <span class="h1-sub">무료 요청이 끝나고 CPU 시간과 저장소가 과금되기 시작하면 어느 서버리스 에지 실행 환경이 가장 저렴할까요?</span>
+    </h1>
+    <div class="lede">
+      <p>과금 기준이 서로 다른 서버리스 에지 실행 환경 세 가지입니다. <strong>Cloudflare Workers</strong>는 하루 10만 요청과 요청당 10ms CPU까지 무료이고, 유료는 월 $5부터 1,000만 요청과 3,000만 CPU 밀리초가 포함되며 이후 100만 요청당 $0.30, 100만 CPU 밀리초당 $0.02입니다. <strong>Fastly Compute</strong>는 월 정액료가 적혀 있지 않고 매달 1,000만 Compute 요청과 1억 vCPU 밀리초가 무료이며 이후 100만 요청당 $0.50, 100만 vCPU 밀리초당 $0.05입니다. <strong>Supabase Edge Functions</strong>는 무료에 월 50만 회 호출이 포함되고, 월 $25 Pro 요금제에서 200만 회까지 포함 뒤 100만 회당 $2입니다. 호출만 과금하고 CPU 시간은 따로 받지 않습니다.</p>
+      <p>처음 계획에 있던 서비스 두 곳은 2027년에는 쓸 수 없게 됐습니다. Val Town은 2026년 11월 10일 서비스를 접겠다고 발표해 그날 신규 가입과 요금제 변경이 끝났고, 2026년 12월 10일 읽기 전용으로 바뀐 뒤 2027년 1월 10일 모든 서비스를 종료합니다. Deno Deploy는 2026년 10월 9일 Deno 팀이 Cloudflare에 합류한다고 발표한 뒤 요금 페이지에 “Deno Deploy will be sunset in April 2027”이라는 안내가 걸려 있습니다. 그래서 두 곳을 미국 달러 가격을 공개한 현역 서버리스 에지 실행 환경인 Cloudflare Workers와 Supabase Edge Functions로 바꾸고 Fastly Compute는 그대로 두었습니다. 가격은 모두 2027-01-02 00:45 KST에 확인한 세금 전 미국 달러입니다.</p>
+    </div>
+    <ul class="meta-row" aria-label="확인">
+      <li><strong>확인</strong><time datetime="2027-01-02T00:45+09:00">2027-01-02 00:45 KST</time> (15:45 UTC)</li>
+      <li><strong>기준</strong>호출 1회 · 세금 전 USD · CPU·저장소 별도 과금</li>
+      <li><strong>통화</strong>USD</li>
+      <li><strong>플랜</strong>Cloudflare Workers 무료·유료 · Fastly Compute 무료 허용량·사용량 구간 · Supabase 무료·Pro·Team·Enterprise</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="기준 및 고지" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">확인 2027-01-02 00:45 KST · USD · 서버리스 에지 실행 환경 · 무료 요청, CPU 시간 초과 과금, 저장소, 3년 총액 · official pages · Prices may change</p>
+        <p>이 페이지에는 제휴·협찬 링크가 없습니다. 모든 링크는 사업자 공식 요금·문서 페이지로 바로 연결되고 수수료를 받지 않습니다. 함수를 직접 배포하거나 콜드 스타트, 지연, CPU 시간을 측정하지 않았고, 아래 허용량과 초과 요금, 한도는 2027-01-02 00:45 KST에 공식 요금·문서 페이지에 적힌 값입니다. 3년 총액은 명시한 가정으로 직접 계산했습니다. Val Town과 Deno Deploy는 서비스 종료를 확인해 Cloudflare Workers와 Supabase Edge Functions로 대체했습니다.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> 월 1,000만 요청을 요청당 5ms CPU로 처리하면 어느 에지 실행 환경이 가장 저렴할까요?</h2>
+      <p class="section-lead">월 1,000만 요청을 요청당 5ms CPU로 처리하면 <strong>Fastly Compute는 $0</strong>입니다. 매달 1,000만 요청과 1억 vCPU 밀리초가 무료이기 때문입니다. 다음은 <strong>Cloudflare Workers 유료로 월 $5.40(3년 $194.40)</strong>입니다. 월 $5 기본 요금에 1,000만 요청과 3,000만 CPU 밀리초가 포함되고, 남은 2,000만 CPU 밀리초에 $0.40이 붙습니다. <strong>Supabase Pro는 월 $41(3년 $1,476)</strong>로 월 $25 요금제에 800만 회 초과 호출 100만 회당 $2를 더한 값입니다. 월 1억 요청이면 순서가 바뀝니다. Workers $41.40, Fastly $65, Supabase $221입니다.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · CLOUDFLARE WORKERS VS FASTLY COMPUTE VS SUPABASE EDGE FUNCTIONS · 확인 2027-01-02 00:45 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">빠른 답 — 무료 요청량, CPU 시간 과금, 저장소 함정, 3년 비용으로 고르기 (USD, 2027-01-02 00:45 KST 확인)</caption>
+            <thead>
+              <tr>
+                <th scope="col">이런 경우</th>
+                <th scope="col">추천</th>
+                <th scope="col">가격(USD)</th>
+                <th scope="col">포함 범위·한도</th>
+                <th scope="col">결제 전 함정·주의</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">카드 없이 매달 무료로 쓸 수 있는 요청과 CPU 시간이 가장 크면 좋겠다</th>
+                <td><strong>Fastly Compute</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">매달 요청 1,000만·vCPU 밀리초 1억 무료 · 월 정액료 표기 없음</span></td>
+                <td>Fastly Compute 무료 요금제에서 매달 Compute 요청 1,000만 회와 Compute vCPU 밀리초 1억이 무료이고, 이후 100만 요청당 $0.50, 100만 vCPU 밀리초당 $0.05입니다. 익숙한 언어로 코드를 쓰고 전 세계에 배포합니다.</td>
+                <td class="qa-trap">무료 요금제는 한도가 아니라 허용량입니다. 하루 바쁠 때 월 1,000만 요청이나 1억 vCPU 밀리초를 넘기면 청구서가 생기고, 콘텐츠 전송 요청과 대역폭 요금은 Compute 허용량 밖에 있습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">하루 무료 요청 한도가 가장 크고 유료 요금제가 월 $5 정액이면 좋겠다</th>
+                <td><strong>Cloudflare Workers 무료·유료</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">하루 10만 요청+요청당 10ms CPU 무료 · 유료 월 $5에 1,000만 요청·3,000만 CPU 밀리초 포함</span></td>
+                <td>Workers 무료: 모든 Worker 스크립트 합쳐 하루 10만 요청(매일 00:00 UTC 초기화), 요청당 10ms CPU, 키값 저장소 1GB에 하루 읽기 10만·쓰기 1,000회, D1 하루 읽기 500만 행·쓰기 10만 행에 5GB·데이터베이스 10개, 대기열 하루 1만 작업, Durable Objects 하루 요청 10만·13,000 GB초, 정적 자산 요청 무료·무제한. 유료 월 $5: 1,000만 요청과 3,000만 CPU 밀리초 포함, 이후 100만 회당 $0.30과 $0.02.</td>
+                <td class="qa-trap">키값 저장소 쓰기는 읽기의 열 배($5 대 $0.50/100만)이고, 무료 요금제는 하루 한도를 넘으면 과금이 아니라 요청 실패로 끝납니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 300만 회 호출까지는 무료로 쓰다가 200만 회를 넘을 때만 돈을 내고 싶다</th>
+                <td><strong>Supabase Edge Functions (Pro $25)</strong></td>
+                <td><span class="price-main">$25</span><br><span class="price-sub">월 · 호출 200만 회 포함 · 이후 100만 회당 $2</span></td>
+                <td>Supabase Pro는 월 Edge Function 호출 200만 회가 포함되고 이후 100만 회당 $2이며, 월간 활성 사용자 10만 명, 프로젝트당 디스크 8GB, 외부 전송 250GB, 캐시 외부 전송 250GB, 파일 저장소 100GB, 7일 백업, 7일 로그 보관이 함께 옵니다. Edge Functions는 Deno 기반 실행 환경에서 메모리 256MB, 최대 400초 실행 시간으로 돌아갑니다.</td>
+                <td class="qa-trap">100만 회당 $2는 셋 중 가장 비싼 호출 단가이고, 월 $25 요금제는 데이터베이스와 저장소, 대역폭을 쓰든 안 쓰든 함께 내는 돈입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">전송 요금 없이 객체와 키값 저장소를 쓰고 싶다</th>
+                <td><strong>Cloudflare R2와 Workers 키값 저장소</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">R2 10GB 무료, 이후 GB·월 $0.0185 · 전송 무료 · 키값 쓰기 100만 회당 $5</span></td>
+                <td>R2: 매달 저장소 10GB, Class A 작업 100만 회, Class B 작업 1,000만 회 무료. 이후 저장소 GB·월 $0.0185, Class A 100만 회당 $4.50, Class B 100만 회당 $0.36이고 전송 요금이 없습니다. Workers 키값 저장소 유료: 1GB 저장소, 월 읽기 1,000만 회, 쓰기·삭제·목록 각 100만 회 포함. 추가 읽기 100만 회당 $0.50, 쓰기 100만 회당 $5, 저장소 GB·월 $0.50.</td>
+                <td class="qa-trap">R2의 전송 무료가 눈에 띄지만 Class A 작업은 100만 회당 $4.50, 키값 쓰기는 100만 회당 $5라서 쓰기가 많은 앱은 저장소보다 작업 요금을 더 냅니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">CPU를 많이 쓰는 작업은 요금에서 빼고 호출 횟수만 내고 싶다</th>
+                <td><strong>Supabase Edge Functions</strong></td>
+                <td><span class="price-main">$2</span><br><span class="price-sub">Pro 200만 회 포함 뒤 100만 회당 · CPU 시간 과금 없음</span></td>
+                <td>Edge Functions는 호출 횟수로만 과금합니다. Pro와 Team에 200만 회가 포함되고 이후 100만 회당 $2입니다. CPU 시간은 따로 받지 않으며 작업자당 CPU 2초, 메모리 256MB, 실행 시간 무료 150초·유료 400초 상한이 있습니다. x-region 헤더나 forceFunctionRegion 매개변수로 지역을 지정할 수 있습니다.</td>
+                <td class="qa-trap">CPU 시간을 안 받는 것과 CPU가 무한한 것은 다릅니다. 함수는 작업자당 CPU 2초에서 종료되고, 입출력을 기다리며 도는 함수도 무료 150초·유료 400초 실행 시간 상한과 씨름합니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">월 1억 요청일 때 유료 청구서가 가장 작으면 좋겠다</th>
+                <td><strong>Cloudflare Workers 유료</strong></td>
+                <td><span class="price-main">$41.40</span><br><span class="price-sub">월 1억 요청·5ms CPU 기준 · 3년 $1,490.40</span></td>
+                <td>$5 기본 + 9,000만 요청 × 100만 회당 $0.30($27) + 4억 7,000만 CPU 밀리초 × 100만 밀리초당 $0.02($9.40). 같은 계정에 Workers 키값 저장소, D1, Durable Objects, 대기열, 정적 자산 호스팅이 포함됩니다.</td>
+                <td class="qa-trap">100만 CPU 밀리초당 $0.02는 작아 보이지만 요청당 CPU가 크면 커집니다. 요청당 50ms면 1억 요청의 CPU 요금만 $94로 요청 요금의 두 배가 넘습니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">가격은 2027-01-02 00:45 KST에 확인한 세금 전 미국 달러입니다. 3년 총액은 월 1,000만 회 또는 1억 회 요청을 요청당 5ms CPU로 처리할 때 36개월 결제를 가정했고, 따로 적지 않은 저장소·외부 전송·데이터베이스·세금은 넣지 않았습니다. Fastly 무료 요금제는 사용량 기반이라 공개된 무료 허용량(월 Compute 요청 1,000만 회, vCPU 밀리초 1억)만 사용한 값입니다. Supabase 월 $25 Pro 요금제에는 데이터베이스·저장소·대역폭 허용량이 함께 있지만 따로 값을 매기지 않았습니다. Val Town과 Deno Deploy는 서비스 종료로 제외했습니다.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">핵심 요약</p>
+        <p class="tldr-answer">월 1,000만 요청을 요청당 5ms CPU로 처리하면 <strong>Fastly Compute는 $0</strong>으로 요청 1,000만 회와 vCPU 밀리초 1억 무료 허용량 안에 들고, <strong>Cloudflare Workers 유료는 월 $5.40(3년 $194.40)</strong>, <strong>Supabase Pro는 월 $41(3년 $1,476)</strong>입니다. 월 1억 요청이면 <strong>Workers $41.40</strong>, <strong>Fastly $65</strong>, <strong>Supabase $221</strong>입니다. 무료 허용량은 크게 다릅니다. Workers는 하루 10만 요청에 요청당 10ms CPU, Fastly는 매달 1,000만 요청과 1억 vCPU 밀리초, Supabase는 매달 50만 회 호출에 초과 판매가 없습니다. 저장소는 Workers의 무료 객체 저장소가 R2 10GB·전송 무료로 가장 넉넉하지만 키값 쓰기가 100만 회당 $5이고, Fastly 키값 쓰기는 다음 90만 회까지 10만 회당 $0.65이며, Supabase 무료 프로젝트는 일주일 미사용 시 일시정지됩니다.</p>
+        <ul class="tldr-points">
+          <li><strong>Cloudflare Workers 무료:</strong> $0, 모든 Worker 스크립트 합쳐 하루 10만 요청(00:00 UTC 초기화), 요청당 10ms CPU, 키값 저장소 1GB에 하루 읽기 10만·쓰기 1,000회, D1 하루 읽기 500만 행·쓰기 10만 행에 5GB·데이터베이스 10개, 대기열 하루 1만 작업, Durable Objects 하루 요청 10만·13,000 GB초, 정적 자산 무료·무제한. 하루 한도를 넘으면 요청이 실패합니다.</li>
+          <li><strong>Cloudflare Workers 유료:</strong> 월 최소 $5, 1,000만 요청과 3,000만 CPU 밀리초 포함 뒤 100만 회당 $0.30·100만 CPU 밀리초당 $0.02. 키값 저장소는 읽기 1,000만 회, 쓰기 100만 회, 1GB 포함에 추가 읽기 100만 회당 $0.50, 쓰기 100만 회당 $5, 저장소 GB·월 $0.50. D1은 읽기 250억 행($0.001/100만 행), 쓰기 5,000만 행($1/100만 행), 5GB 포함 뒤 GB·월 $0.75, 데이터베이스 10만 개 뒤 개당 월 $0.10. Durable Objects는 요청 100만 회($0.15/100만 회)와 40만 GB초($12.50/100만 GB초) 포함, 대기열은 100만 작업 뒤 100만 회당 $0.40, Workers Logs는 월 1,000만 건 뒤 100만 건당 $0.05.</li>
+          <li><strong>Fastly Compute:</strong> 매달 Compute 요청 1,000만 회 무료, 이후 100만 회당 $0.50(1,000만~5억), $0.49(5억~50억), $0.48(50억~200억), $0.45(200억~500억), $0.40(500억~1,250억), $0.30(1,250억~5,000억), 5,000억 초과 $0.20. 매달 vCPU 밀리초 1억 무료, 이후 100만 밀리초당 $0.05(1억~50억), $0.049(50억~500억), $0.048(500억~2,000억), $0.045(2,000억~5,000억), $0.04(5,000억~1조), $0.03(1조~5조), 5조 초과 $0.02. 월 정액료 표기 없음.</li>
+          <li><strong>Fastly 저장소·전송:</strong> 객체 저장소 5GB 무료 뒤 GB당 $0.02, Class A 1,000회 무료 뒤 1,000회당 $0.0025, Class B 1만 회 무료 뒤 1,000회당 $0.0004. 키값 저장소 1GB 무료 뒤 GB당 $0.50, Class A 10만 회 무료 뒤 10만 회당 $0.65(10만~100만), $0.60(100만~1,000만), $0.55(그 이상), Class B 100만 회 무료 뒤 100만 회당 $0.55. 비밀값 저장소 10개 무료 뒤 비밀값당 월 $5. 콘텐츠 전송 요청 100만 회 무료 뒤 1만 회당 $0.01, 대역폭 100GB 무료 뒤 GB당 최대 $0.28.</li>
+          <li><strong>Supabase Edge Functions:</strong> 무료 $0에 호출 50만 회(초과 판매 없음, 일주일 미사용 시 프로젝트 일시정지, 활성 프로젝트 2개), Pro 월 $25에 호출 200만 회 포함 뒤 100만 회당 $2, 월간 활성 사용자 10만 명, 디스크 8GB, 외부 전송 250GB, 파일 저장소 100GB, Team 월 $599에 같은 호출 조건과 SOC 2, ISO 27001, 싱글 사인온, 28일 로그 보관, Enterprise 맞춤.</li>
+          <li><strong>Supabase 함수 한도:</strong> 메모리 256MB, 작업자당 CPU 최대 2초, 실행 시간 무료 150초·Pro 이상 400초, 요청 유휴 제한 150초, 함수 크기 로컬 묶음 20MB 또는 서버 측 5MB, 프로젝트당 함수 무료 100개·Pro 1,000개·Team 2,000개·Enterprise 무제한, 비밀값 100개, 지역은 자동 선택 또는 x-region으로 지정.</li>
+          <li><strong>Val Town·Deno Deploy가 빠진 이유:</strong> Val Town은 2026년 11월 10일 서비스 종료를 발표해 그날 신규 가입과 요금제 변경이 끝났고, 2026년 12월 10일 읽기 전용을 거쳐 2027년 1월 10일 모든 서비스를 끝내며 결제를 멈췄습니다. Deno Deploy는 2026년 10월 9일 Deno의 Cloudflare 합류 발표 뒤 요금 페이지에 “Deno Deploy will be sunset in April 2027” 안내가 걸려 있습니다.</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">무료 하루 10만 요청 · 유료 월 $5 · R2 10GB 무료</span>
+          <h3>Cloudflare Workers</h3>
+          <p class="pick-price">무료 $0(하루 10만 요청, 요청당 10ms CPU) · 유료 월 $5 + 요청 100만 회당 $0.30 + CPU 100만 밀리초당 $0.02 · R2 10GB 무료·전송 무료</p>
+          <p>Workers, 키값 저장소, D1, Durable Objects, 대기열, R2를 한 청구서로 쓰는 가장 넓은 개발 플랫폼입니다. 유료는 월 $5에 요청 1,000만 회와 CPU 3,000만 밀리초가 포함되어 월 1억 요청에서는 셋 중 가장 쌉니다.</p>
+          <a class="pick-link" href="#card-workers">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">매달 요청 1,000만·vCPU 100만 밀리초 무료 · 월 정액료 없음</span>
+          <h3>Fastly Compute</h3>
+          <p class="pick-price">무료 월 요청 1,000만·vCPU 밀리초 1억 · 이후 요청 100만 회당 $0.50, vCPU 100만 밀리초당 $0.05 · 월 구독료 표기 없음</p>
+          <p>월 1,000만 요청을 5ms CPU로 처리할 때 셋 중 유일하게 $0입니다. 요청과 CPU 허용량이 매달 무료로 주어지기 때문입니다. 허용량을 넘으면 CPU는 100만 vCPU 밀리초당 $0.05, 요청은 100만 회당 $0.50입니다.</p>
+          <a class="pick-link" href="#card-fastly">자세히 보기 →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">무료 50만 회 호출 · Pro 월 $25에 200만 회 뒤 100만 회당 $2 · CPU 과금 없음</span>
+          <h3>Supabase Edge Functions</h3>
+          <p class="pick-price">무료 $0(호출 50만 회, 초과 판매 없음) · Pro 월 $25(호출 200만 회 뒤 100만 회당 $2) · Team 월 $599 · Enterprise 맞춤</p>
+          <p>호출로만 과금합니다. CPU 시간은 작업자당 2초 상한일 뿐 따로 받지 않습니다. 월 $25 Pro에 데이터베이스, 파일 저장소 100GB, 외부 전송 250GB, 호출 200만 회가 묶여 있어 이미 Supabase를 쓰는 앱에 맞습니다.</p>
+          <a class="pick-link" href="#card-supabase">자세히 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Cloudflare Workers, Fastly Compute, Supabase Edge Functions은 무료 요청 수 뒤에 초과 요금과 저장소 비용을 어디에 숨길까요?</h2>
+      <div class="callout" role="note" aria-label="결제 전 주의">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">무료 요청 수 뒤에 숨은 일곱 가지 함정</p>
+            <p><strong>Workers 무료 하루 한도는 과금이 아니라 요청 실패로 끝납니다.</strong> Workers 무료는 모든 Worker 스크립트 합쳐 하루 10만 요청과 요청당 10ms CPU를 주고, Cloudflare 문서는 무료 하루 한도가 00:00 UTC에 초기화되며 “이 한도 중 하나를 넘으면 그 종류의 추가 작업은 오류로 실패한다”고 적습니다. 유료 월 $5로 올리기 전까지 트래픽 급증은 청구서가 아니라 장애입니다.</p>
+            <p><strong>Workers 키값 저장소 쓰기는 읽기의 열 배입니다.</strong> Workers 유료의 키값 저장소는 월 읽기 1,000만 회와 쓰기·삭제·목록 각 100만 회, 저장소 1GB를 포함하고 추가 읽기는 100만 회당 $0.50, 쓰기·삭제·목록은 100만 회당 $5, 저장소는 1GB 뒤 GB·월 $0.50입니다. 월 1,000만 회 쓰기면 쓰기만 $45가 붙습니다. R2는 전송 무료에 10GB 무료지만 Class A 작업 100만 회당 $4.50, Class B 100만 회당 $0.36입니다.</p>
+            <p><strong>D1, Durable Objects, 대기열은 월 $5 뒤의 별도 항목입니다.</strong> 유료 D1은 월 읽기 250억 행(초과 100만 행당 $0.001), 쓰기 5,000만 행(초과 100만 행당 $1), 저장소 5GB(초과 GB·월 $0.75), 데이터베이스 10만 개(초과 개당 월 $0.10, 비어 있어도)가 포함됩니다. Durable Objects는 요청 100만 회와 40만 GB초 포함 뒤 요청 100만 회당 $0.15, 100만 GB초당 $12.50입니다. Workers Logs는 2026년 12월 1일부터 월 1,000만 건 뒤 100만 건당 $0.05이고 계정의 관측 허용량을 함께 씁니다.</p>
+            <p><strong>Fastly 무료 요금제는 사용량 기반이고 콘텐츠 전송 요금은 Compute 밖에 있습니다.</strong> Fastly 무료 허용량은 상품별 월 기준으로 Compute 요청 1,000만 회와 vCPU 밀리초 1억 외에 콘텐츠 전송 요청 100만 회(초과 1만 회당 $0.01)와 대역폭 100GB(초과 시 가장 비싼 지역 GB당 $0.28, 다른 지역 최저 $0.12)입니다. 한 허용량만 넘어도 무료 요금제에서 청구서가 생기고, 이를 막아 줄 정액료가 적혀 있지 않습니다.</p>
+            <p><strong>Fastly 키값 저장소는 10만 회 단위로 작업을 과금합니다.</strong> 1GB와 Class A 작업 10만 회까지 무료이고, 이후 Class A(쓰기)는 10만 회당 $0.65(100만 회까지), 100만~1,000만 회 10만 회당 $0.60, 그 이상 $0.55입니다. Class B(읽기)는 첫 100만 회 뒤 100만 회당 $0.55입니다. 월 Class A 작업 1,000만 회면 무료 몫 뒤 $59.85이고, 객체 저장소는 5GB 무료에 GB당 $0.02입니다.</p>
+            <p><strong>Supabase 무료 요금제는 초과 판매가 없습니다.</strong> Edge Functions 요금 문서는 무료 쿼터를 50만 회, 초과 사용을 “-”로 적어 추가로 살 수 없게 했습니다. 그래서 월 300만 회 호출이면 월 $25 Pro로 올라가야 하고 Pro에 포함된 것은 200만 회뿐이라 이후 100만 회당 $2입니다. 무료 요금제는 일주일 미사용 시 프로젝트가 일시정지되고 활성 프로젝트가 2개까지입니다. Pro에서 1억 회 호출은 월 $25에 $196이 더해집니다.</p>
+            <p><strong>Supabase는 CPU 시간을 과금하지 않지만 단단히 제한합니다.</strong> Edge Functions는 작업자당 CPU 2초, 메모리 256MB, 실행 시간 무료 150초·Pro 이상 400초, 서버 측 함수 크기 5MB(로컬 20MB), 비밀값 100개, 프로젝트당 함수 무료 100개(Pro 1,000개, Team 2,000개) 제한이 있습니다. CPU를 많이 쓰는 반복문은 요금이 붙는 대신 종료됩니다.</p>
+          <p class="quote">Cloudflare Workers 요금: “Workers 무료 $0/월 · 하루 10만 요청(모든 Worker 스크립트 합산, UTC+0) · 요청당 10ms CPU … Workers 유료 · 월 $5부터 · 월 1,000만 요청 포함 + 추가 100만 회당 $0.30 · 월 3,000만 CPU 밀리초 포함, 추가 100만 CPU 밀리초당 $0.02.” Fastly 요금: “Compute 요청 · Compute 요청 1,000만 회 무료 … 1,000만~5억 회 $0.50 … Compute vCPU 밀리초 · Compute vCPU 밀리초 1억 무료 … 1억~50억 밀리초 $0.05.” Supabase 요금: “Edge Functions · 호출 · 50만 회 포함 [무료] · 200만 회 포함, 이후 100만 회당 $2 [Pro].”</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> Cloudflare Workers, Fastly Compute, Supabase Edge Functions은 요청·CPU 시간·저장소에서 어떻게 다를까요?</h2>
+      <p class="section-lead">세 공식 요금 페이지에 가격이 적힌 모든 과금 항목 — 요청, CPU 시간, 키값·객체 저장소, 데이터베이스, 추가 상품 — 과 월 1,000만 회·1억 회 요청의 3년 총액을 담았습니다.</p>
+      <p class="scroll-hint" aria-hidden="true">← 표를 옆으로 넘기면 모든 열을 볼 수 있습니다.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>서버리스 에지 실행 환경 요금·한도·3년 총액 비교 — 세금 전 USD, 2027-01-02 00:45 KST 확인</caption>
+          <thead>
+            <tr>
+              <th scope="col">브랜드 · 요금제/항목<br><span class="th-sub">실행 환경 또는 저장소</span></th>
+              <th scope="col">가격<br><span class="th-sub">세금 전 USD</span></th>
+              <th scope="col">포함 범위<br><span class="th-sub">요청, CPU, 저장소 포함량</span></th>
+              <th scope="col">한도<br><span class="th-sub">빠진 것·상한</span></th>
+              <th scope="col">결제·보증<br><span class="th-sub">조건, 초과 요금, 3년 총액</span></th>
+              <th scope="col">결제 전 함정·주의<br><span class="th-sub">가격표가 빠뜨린 것</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">Cloudflare Workers</span>
+                <span class="prod-name">Workers 무료</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">하루 10만 요청 · 요청당 10ms CPU · 키값 1GB</span><span class="cta-cell"><a class="cta-sm" href="https://www.cloudflare.com/plans/developer-platform/" data-tool="cloudflare-workers" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Cloudflare Workers">요금 확인</a></span></td>
+              <td>모든 Worker 스크립트 합쳐 하루 10만 요청(UTC+0), 요청당 10ms CPU, Workers 키값 저장소 1GB에 하루 읽기 10만·쓰기·삭제·목록 각 1,000회, D1 하루 읽기 500만 행·쓰기 10만 행에 5GB·데이터베이스 10개, 대기열 하루 1만 작업, Durable Objects 하루 요청 10만·13,000 GB초, 정적 자산 요청 무료·무제한.</td>
+              <td>하루 한도 중 하나라도 넘으면 요청이 실패하고, CPU는 요청당 10ms 상한, 무료 키값 쓰기는 하루 1,000회뿐, Hyperdrive 등 다른 상품은 별도 하루 한도가 있습니다.</td>
+              <td>$0, 무료 하루 한도의 초과 판매는 없고 유료 요금제는 월 최소 $5.</td>
+              <td class="trap-cell">하루 10만 요청은 계정의 모든 Worker 스크립트가 나눠 쓰고, 넘으면 요금이 붙는 대신 앱이 멈춥니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">Cloudflare Workers</span>
+                <span class="prod-name">Workers 유료 — 요청·CPU</span>
+              </th>
+              <td><span class="price-main">$5</span><span class="price-sub">월 최소 · 요청 1,000만+CPU 3,000만 밀리초 포함</span><span class="cta-cell"><a class="cta-sm" href="https://www.cloudflare.com/plans/developer-platform/" data-tool="cloudflare-workers" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Cloudflare Workers">요금 확인</a></span></td>
+              <td>월 요청 1,000만 회 포함 뒤 100만 회당 $0.30, 월 CPU 밀리초 3,000만 포함 뒤 100만 밀리초당 $0.02, 데이터 전송·처리량 요금 없음, 정적 자산 무료·무제한, 키값 저장소·D1·Durable Objects·대기열을 별도 사용 항목으로 이용.</td>
+              <td>CPU 3,000만 밀리초 초과는 100만 밀리초당 $0.02, 지출 상한은 요청과 CPU 요금만 세고 월 $5 구독료와 Durable Objects 등은 빠지며, 상한에 걸리면 계정의 Worker 호출이 끊길 수 있습니다.</td>
+              <td>월 최소 $5. 월 1,000만 요청·5ms CPU = 월 $5.40로 3년 $194.40, 월 1억 요청·5ms CPU = 월 $41.40으로 3년 $1,490.40.</td>
+              <td class="trap-cell">Cloudflare 예시로 1,500만 요청을 7ms CPU로 처리하면 월 $8이고, 1억 요청을 50ms CPU로 처리하면 CPU 요금만 $94로 요청 요금의 두 배가 넘습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">Cloudflare Workers</span>
+                <span class="prod-name">Workers 키값 저장소 (유료)</span>
+              </th>
+              <td><span class="price-main">$0.50</span><span class="price-sub">읽기 100만 회당 · 쓰기 100만 회당 $5 · 1GB 포함</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/workers/platform/pricing/" data-tool="cloudflare-workers" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Cloudflare Workers">요금 확인</a></span></td>
+              <td>매달 읽기 1,000만 회, 쓰기·삭제·목록 각 100만 회, 저장소 1GB 포함. 추가 읽기 100만 회당 $0.50, 쓰기·삭제·목록 100만 회당 $5, 저장소 GB·월 $0.50. 이름 공간 1,000개 포함, 추가 이름 공간당 월 $0.10.</td>
+              <td>쓰기·삭제·목록이 읽기의 열 배이고 무료 요금제는 하루 쓰기 1,000회, 키 단위로 과금됩니다.</td>
+              <td>읽기 1,000만 회 포함, 월 쓰기 1,000만 회면 100만 회 포함 뒤 $45. 읽기 많은 앱은 조금 내고 쓰기 많은 앱은 많이 냅니다.</td>
+              <td class="trap-cell">키값 저장소는 최종 일관성을 쓰는 저장소로 데이터베이스가 아닙니다. 쓰기·삭제·목록이 100만 회당 $5라서 카운터나 로그를 두면 Workers 요금제보다 저장소 요금이 커질 수 있습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">Cloudflare Workers</span>
+                <span class="prod-name">R2 객체 저장소</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">10GB+Class A 100만+Class B 1,000만 무료 · 전송 무료</span><span class="cta-cell"><a class="cta-sm" href="https://www.cloudflare.com/plans/developer-platform/" data-tool="cloudflare-workers" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Cloudflare Workers">요금 확인</a></span></td>
+              <td>매달 저장소 10GB, Class A 작업 100만 회, Class B 작업 1,000만 회 평생 무료. 이후 저장소 GB·월 $0.0185, Class A 100만 회당 $4.50, Class B 100만 회당 $0.36, 전송 요금 없음.</td>
+              <td>Class A 작업(쓰기·목록)은 100만 회당 $4.50으로 Class B의 열두 배이고, 전송 허용량이 없는 대신 전송은 무료입니다. 작업은 따로 청구됩니다.</td>
+              <td>50GB 저장이면 40GB × $0.0185 = 월 $0.74, Class A 1,000만 회면 100만 회 무료 뒤 $40.50.</td>
+              <td class="trap-cell">전송 무료가 제목이지만 백업이나 이미지 처리처럼 객체를 쓰고 목록을 만드는 작업이 많으면 저장소보다 Class A 요금을 더 냅니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">Cloudflare Workers</span>
+                <span class="prod-name">D1 데이터베이스</span>
+              </th>
+              <td><span class="price-main">$0.75</span><span class="price-sub">5GB 뒤 GB·월 · 읽기 250억 행+쓰기 5,000만 행 포함</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/workers/platform/pricing/" data-tool="cloudflare-workers" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Cloudflare Workers">요금 확인</a></span></td>
+              <td>유료: 월 읽기 250억 행 포함 뒤 100만 행당 $0.001, 월 쓰기 5,000만 행 포함 뒤 100만 행당 $1, 저장소 5GB 포함 뒤 GB·월 $0.75, 데이터베이스 10만 개 포함 뒤 개당 월 $0.10. 무료: 하루 읽기 500만 행·쓰기 10만 행, 5GB, 데이터베이스 10개.</td>
+              <td>읽는 모든 행이 계산되어 전체 표 검색은 빠르게 쌓이고, 데이터베이스 10만 개를 넘으면 비어 있어도 개당 월 $0.10이며 저장소와 행이 따로 청구됩니다.</td>
+              <td>월 $5 요금제와 별도로 사용한 만큼 과금, 5GB 뒤 GB·월 $0.75, 데이터베이스 10만 개 초과분은 비어 있어도 개당 월 $0.10.</td>
+              <td class="trap-cell">인덱스 없는 검색은 표 전체를 읽어 포함된 250억 행을 금방 쓸 수 있고, 무료 요금제는 00:00 UTC에 초기화되며 한도를 넘은 쿼리는 실패합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">Cloudflare Workers</span>
+                <span class="prod-name">Durable Objects·대기열·Workers Logs</span>
+              </th>
+              <td><span class="price-main">$12.50</span><span class="price-sub">40만 GB초 뒤 100만 GB초당 · 대기열 100만 작업당 $0.40 · Logs 100만 건당 $0.05</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/workers/platform/pricing/" data-tool="cloudflare-workers" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Cloudflare Workers">요금 확인</a></span></td>
+              <td>유료 Durable Objects: 월 요청 100만 회 포함 뒤 100만 회당 $0.15, 월 40만 GB초 포함 뒤 100만 GB초당 $12.50. 대기열: 월 100만 작업 포함 뒤 100만 회당 $0.40, 대기열 1만 개 포함 뒤 개당 월 $0.10. Workers Logs는 2026년 12월 1일부터 월 1,000만 건 포함 뒤 100만 건당 $0.05이고 Cloudflare 관측 허용량과 함께 씁니다.</td>
+              <td>Durable Objects는 개체당 128MB로 실행 시간을 과금하고 다음 100만 GB초 단위로 올림하며, 대기열은 메시지당 약 3작업이 계산됩니다. Logpush는 유료 요금제만 됩니다.</td>
+              <td>월 $5 뒤 별도 항목, Durable Objects가 포함 40만 GB초를 넘어 100만 GB초를 쓰면 $7.50.</td>
+              <td class="trap-cell">메모리에 있으면서 잠들지 못하는 Durable Objects는 실행 시간이 과금되고, 올림 계산으로 50만 GB초가 100만 GB초 요금이 됩니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">Fastly Compute</span>
+                <span class="prod-name">무료 허용량 — Compute 요청·vCPU</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">매달 요청 1,000만+vCPU 100만 밀리초 무료 · 월 정액료 표기 없음</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly-compute" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Fastly Compute">요금 확인</a></span></td>
+              <td>Fastly 무료 요금제에서 매달 Compute 요청 1,000만 회가 무료이고 이후 100만 회당 과금, 매달 Compute vCPU 밀리초 1억이 무료이고 이후 100만 밀리초당 과금. 익숙한 언어로 코드를 쓰고 전 세계에 배포하며 무료로 가입합니다.</td>
+              <td>무료 요금제는 사용량 기반이라 허용량을 넘으면 요금이 붙습니다. 콘텐츠 전송 요청(100만 회 무료)과 대역폭(100GB 무료)은 별도 허용량이고 저장소도 별도(객체 저장소 5GB, 키값 저장소 1GB 무료)입니다.</td>
+              <td>월 1,000만 요청·5,000만 vCPU 밀리초면 $0. 요청 1,000만 회와 vCPU 1억 밀리초 아래에서는 Compute 청구서가 $0.</td>
+              <td class="trap-cell">“무료”는 상한이 아니라 허용량입니다. 한 달에 요청 2,000만 회면 1,000만 회 × $0.50 = $5, vCPU 밀리초 2억이면 $5가 붙습니다. 작지만 이를 막아 줄 정액 요금이 없습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">Fastly Compute</span>
+                <span class="prod-name">Compute 요청 구간</span>
+              </th>
+              <td><span class="price-main">$0.50</span><span class="price-sub">요청 100만 회당(1,000만~5억) · 5,000억 초과 $0.20</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly-compute" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Fastly Compute">요금 확인</a></span></td>
+              <td>0~1,000만 회 무료, 1,000만~5억 회 100만 회당 $0.50, 5억~50억 $0.49, 50억~200억 $0.48, 200억~500억 $0.45, 500억~1,250억 $0.40, 1,250억~5,000억 $0.30, 5,000억 초과 $0.20.</td>
+              <td>요금은 월 100만 요청당이고 구독이 아니며 무료 허용량은 매달 초기화됩니다.</td>
+              <td>요청 1억 회면 9,000만 회 × $0.50 = 월 $45, 10억 회면 $495에 CPU 별도.</td>
+              <td class="trap-cell">볼륨 할인은 월 5억 회부터 시작해 중소 규모는 모두 최고 단가인 100만 회당 $0.50을 냅니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">Fastly Compute</span>
+                <span class="prod-name">Compute vCPU 밀리초</span>
+              </th>
+              <td><span class="price-main">$0.05</span><span class="price-sub">100만 vCPU 밀리초당(1억~50억) · 매달 1억 무료</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly-compute" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Fastly Compute">요금 확인</a></span></td>
+              <td>0~1억 vCPU 밀리초 무료, 1억~50억 밀리초 100만 밀리초당 $0.05, 50억~500억 $0.049, 500억~2,000억 $0.048, 2,000억~5,000억 $0.045, 5,000억~1조 $0.04, 1조~5조 $0.03, 5조 초과 $0.02.</td>
+              <td>CPU는 vCPU 밀리초로 과금되어 함수가 실제로 쓴 CPU에 따라 달라지고 실행 시간 전체가 아닙니다. 100만 밀리초 단위로 계산합니다.</td>
+              <td>요청 1억 회·요청당 5ms CPU면 5억 vCPU 밀리초로 무료 1억을 넘는 4억 밀리초 × $0.05 = 월 $20.</td>
+              <td class="trap-cell">Fastly CPU 요금은 100만 vCPU 밀리초당 $0.05로 Workers의 100만 CPU 밀리초당 $0.02보다 2.5배 비쌉니다. 무료 1억 vCPU 밀리초 아래일 때만 유리합니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">Fastly Compute</span>
+                <span class="prod-name">키값 저장소·객체 저장소</span>
+              </th>
+              <td><span class="price-main">$0.50</span><span class="price-sub">키값 1GB 무료 뒤 GB당 · Class A 10만 회 무료 뒤 10만 회당 $0.65</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly-compute" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Fastly Compute">요금 확인</a></span></td>
+              <td>키값 저장소: 1GB 무료 뒤 GB당 $0.50, Class A 작업 10만 회 무료 뒤 10만 회당 $0.65(10만~100만), $0.60(100만~1,000만), $0.55(그 이상), Class B 작업 100만 회 무료 뒤 100만 회당 $0.55(100만~1억), $0.50(1억~10억), $0.45(그 이상). 객체 저장소: 5GB 무료 뒤 GB당 $0.02, Class A 1,000회 무료 뒤 1,000회당 $0.0025, Class B 1만 회 무료 뒤 1,000회당 $0.0004, 전송 요금 없음.</td>
+              <td>키값 Class A 작업은 10만 회 단위라 10만 회당 $0.65는 100만 회당 $6.50으로 Workers 쓰기 100만 회당 $5보다 비쌉니다. 비밀값 저장소는 10개 무료 뒤 개당 월 $5.</td>
+              <td>키값 Class A 1,000만 회면 $5.85 + $54 = 무료 몫 뒤 월 $59.85, 객체 저장소 50GB면 45GB × $0.02 = 월 $0.90.</td>
+              <td class="trap-cell">Fastly 키값 쓰기는 첫 구간에서 10만 회당 $0.65로 100만 회당 $6.50이라 Cloudflare의 100만 회당 $5보다 비쌉니다. 객체 저장소는 싸지만 작업은 따로 셉니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">Fastly Compute</span>
+                <span class="prod-name">콘텐츠 전송 요청·대역폭·기타</span>
+              </th>
+              <td><span class="price-main">$0.01</span><span class="price-sub">콘텐츠 전송 1만 요청당(100만 회 무료 뒤) · 대역폭 100GB 뒤 GB당 최대 $0.28</span><span class="cta-cell"><a class="cta-sm" href="https://www.fastly.com/pricing" data-tool="fastly-compute" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Fastly Compute">요금 확인</a></span></td>
+              <td>콘텐츠 전송 요청: 100만 회 무료 뒤 1만 회당 $0.01(1억 회까지), 그 이상 $0.0095. 대역폭: 매달 100GB 무료 뒤 100GB~10TB에서 가장 비싼 지역 GB당 $0.28, 다른 지역 최저 $0.12(볼륨이 크면 더 낮음). Fanout 1억 분 무료 뒤 100만 분당 $0.50, 웹소켓 1억 분 무료 뒤 100만 분당 $0.50.</td>
+              <td>대역폭은 지역별 요금이 다르고, 디도스 보호는 50만 요청 무료 뒤 1만 회당 $1, 이미지 최적화와 TLS는 별도 유료 항목이며 Growth·Enterprise는 맞춤 견적입니다.</td>
+              <td>무료 100GB 뒤 월 1TB를 내보내면 가장 비싼 지역에서 약 924GB × $0.28 = 월 $258.72로 Compute 요금보다 훨씬 큽니다.</td>
+              <td class="trap-cell">Compute 요금은 Fastly 청구서의 일부에 불과합니다. GB당 $0.28 대역폭이 100만 회당 $0.50 요청 요금을 압도할 수 있고 지역별 요금도 다릅니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Supabase</span>
+                <span class="prod-name">무료 요금제 — Edge Functions</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">월 호출 50만 회 · 초과 판매 없음 · 일주일 미사용 시 일시정지</span><span class="cta-cell"><a class="cta-sm" href="https://supabase.com/pricing" data-tool="supabase" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Supabase">요금 확인</a></span></td>
+              <td>Supabase 무료: 월 Edge Function 호출 50만 회, 데이터베이스 500MB, 파일 저장소 1GB, 외부 전송 5GB, 캐시 외부 전송 5GB, 월간 활성 사용자 5만 명, 공유 CPU 500MB 메모리, 애플리케이션 인터페이스 요청 무제한, 커뮤니티 지원.</td>
+              <td>무료 프로젝트는 일주일 미사용 시 일시정지되고 활성 프로젝트 2개 제한, Edge Functions 초과 사용은 무료에서 “-”(판매 안 함), 프로젝트당 함수 100개, 메모리 256MB, CPU 2초, 실행 시간 150초.</td>
+              <td>$0, 월 50만 회 포함, 월 300만 회면 월 $25 Pro가 필요.</td>
+              <td class="trap-cell">무료 요금제는 추가 호출을 살 수 없고 일주일 사용이 없으면 프로젝트 전체가 일시정지되어, 조용한 앱은 누군가 들어가지 않으면 꺼진 채로 남습니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">Supabase</span>
+                <span class="prod-name">Pro 요금제 — Edge Functions와 자원</span>
+              </th>
+              <td><span class="price-main">$25</span><span class="price-sub">월 · 호출 200만 회 포함 · 이후 100만 회당 $2</span><span class="cta-cell"><a class="cta-sm" href="https://supabase.com/pricing" data-tool="supabase" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Supabase">요금 확인</a></span></td>
+              <td>Pro 월 $25부터(첫 프로젝트 포함, 추가 프로젝트 월 $10부터): Edge Function 호출 200만 회 포함 뒤 100만 회당 $2, 월간 활성 사용자 10만 명 뒤 명당 $0.00325, 프로젝트당 디스크 8GB 뒤 GB당 $0.125, 외부 전송 250GB 뒤 GB당 $0.09, 캐시 외부 전송 250GB 뒤 GB당 $0.03, 파일 저장소 100GB 뒤 GB당 $0.0213, 7일 백업, 7일 로그 보관, 프로젝트당 함수 1,000개, 실행 시간 400초, 메모리 256MB, 작업자당 CPU 2초.</td>
+              <td>포함 호출이 200만 회뿐이고 이후 100만 회당 $2로 셋 중 가장 비쌉니다. Pro에는 후불 청구 조건이 없고, 컴퓨트 추가 상품과 로그 전송(프로젝트당 $60)은 별도입니다.</td>
+              <td>월 $25 기본. 월 1,000만 회 = $25 + $16 = 월 $41, 3년 $1,476. 월 1억 회 = $25 + $196 = 월 $221, 3년 $7,956.</td>
+              <td class="trap-cell">월 $25는 묶음 요금이라 Edge Functions만 쓰더라도 데이터베이스·저장소·대역폭 허용량 값을 함께 냅니다. 1,000만 회 호출에 $41인데 Workers는 $5.40, Fastly는 $0입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">Supabase</span>
+                <span class="prod-name">Team·Enterprise 요금제</span>
+              </th>
+              <td><span class="price-main">$599</span><span class="price-sub">월(Team) · 호출 200만 회 뒤 100만 회당 $2 · Enterprise 맞춤</span><span class="cta-cell"><a class="cta-sm" href="https://supabase.com/pricing" data-tool="supabase" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Supabase">요금 확인</a></span></td>
+              <td>Team 월 $599부터: Pro의 모든 기능에 SOC 2와 ISO 27001, 프로젝트 범위·읽기 전용 접근, HIPAA 추가 상품, 대시보드 싱글 사인온, AWS PrivateLink, 우선 이메일 지원과 서비스 수준 보장, 14일 백업, 28일 로그 보관, 프로젝트당 함수 2,000개. Enterprise는 맞춤으로 기술 담당자, 가동 시간 보장, 전용 Slack 채널을 줍니다.</td>
+              <td>Team도 Edge Function 호출 200만 회까지는 포함이고 이후 100만 회당 $2, 월간 활성 사용자 10만 명 뒤 사용 요금이 붙으며 Enterprise 가격은 맞춤입니다.</td>
+              <td>Team 월 $599부터, Enterprise 맞춤, 초과 요금은 Pro와 같은 100만 회당 $2.</td>
+              <td class="trap-cell">Team으로 올리는 이유는 규정 준수와 지원이지 사용 단가가 아닙니다. 100만 회당 $2 호출 요금은 그대로입니다.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">15</span>
+                <span class="prod-brand">Supabase</span>
+                <span class="prod-name">Edge Function 실행 한도</span>
+              </th>
+              <td><span class="price-main">포함</span><span class="price-sub">CPU 2초 · 메모리 256MB · 실행 시간 무료 150초·Pro 이상 400초</span><span class="cta-cell"><a class="cta-sm" href="https://supabase.com/docs/guides/functions/limits" data-tool="supabase" data-placement="table" rel="noopener" target="_blank" aria-label="요금 확인 — Supabase">요금 확인</a></span></td>
+              <td>작업자와 요청당 한도: 메모리 최대 256MB, 작업자당 CPU 최대 2초(비동기 입출력 제외), 실행 시간 무료 150초·Pro 이상 400초, 요청 유휴 제한 150초, 함수 크기 로컬 묶음 20MB 또는 서버 측 5MB, 프로젝트당 함수 무료 100개·Pro 1,000개·Team 2,000개·Enterprise 무제한, 비밀값 100개, 재귀 호출은 추적당 60초 안에 30회.</td>
+              <td>CPU 시간은 과금 항목이 아니라 상한이고, 지역 호출은 x-region이나 forceFunctionRegion으로 지정하며 명시한 지역은 장애 때 자동 우회되지 않습니다.</td>
+              <td>CPU 시간 요금 없음, Edge Functions 과금은 호출 횟수뿐.</td>
+              <td class="trap-cell">CPU 요금이 없다는 말은 CPU가 무한하다는 뜻이 아닙니다. CPU를 많이 쓰는 함수는 2초 벽에 걸려 실패하고, 백그라운드 작업으로 옮겨도 같은 실행 시간과 CPU 한도에 걸립니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">가격은 세금 전 미국 달러입니다. 3년 총액은 요청당 5ms CPU로 월 36회 결제를 가정하고 따로 적지 않은 저장소·외부 전송·데이터베이스·세금은 뺐습니다. 월 1,000만 회 요청: Fastly $0, Cloudflare Workers 유료 월 $5.40($194.40), Supabase Pro 월 $41($1,476). 월 1억 회 요청: Workers 월 $41.40($1,490.40), Fastly 월 $65($2,340), Supabase Pro 월 $221($7,956). Fastly는 매달 무료 허용량이 있는 사용량 기반이고 월 구독료 표기가 없습니다. Supabase Pro의 월 $25에는 데이터베이스·저장소·대역폭 허용량이 함께 있지만 따로 값을 매기지 않았습니다. Val Town(2027년 1월 10일 종료)과 Deno Deploy(2027년 4월 서비스 종료)는 제외했습니다.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> 각 에지 실행 환경은 대표 가격에 정확히 무엇이 포함될까요?</h2>
+      <p class="section-lead">무료 허용량, CPU·저장소 과금, 실행 한도, Val Town과 Deno Deploy를 대신한 서비스를 세 카드에 담았습니다.</p>
+
+      <div class="cards">
+        <article class="card" id="workers" aria-labelledby="card-workers-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">무료 하루 10만 요청 · 월 $5 · R2 10GB 무료</span>
+          </div>
+          <h3 id="card-workers-title">Cloudflare Workers</h3>
+          <p class="card-price">무료 $0(하루 10만 요청, 10ms CPU) · 유료 월 $5(요청 1,000만+CPU 3,000만 밀리초) · R2 10GB 무료 · 키값 쓰기 100만 회당 $5</p>
+          <dl class="specs">
+            <dt>무료 요금제</dt><dd>모든 Worker 스크립트 합쳐 하루 10만 요청(00:00 UTC 초기화), 요청당 10ms CPU, Workers 키값 저장소 1GB에 하루 읽기 10만·쓰기·삭제·목록 각 1,000회, D1 하루 읽기 500만 행·쓰기 10만 행에 5GB·데이터베이스 10개, 대기열 하루 1만 작업, Durable Objects 하루 요청 10만·13,000 GB초(SQLite 저장 방식만), Hyperdrive 하루 한도, 정적 자산 요청 무료·무제한. 하루 한도를 넘으면 그 종류의 추가 작업이 실패합니다.</dd>
+            <dt>유료 요금제</dt><dd>계정당 월 최소 $5: 요청 1,000만 회 포함 뒤 100만 회당 $0.30, CPU 밀리초 3,000만 포함 뒤 100만 밀리초당 $0.02, 데이터 전송·처리량 요금 없음, 정적 자산 요청 무료·무제한. 지출 상한을 정하면 기준을 넘을 때 새 호출을 막을 수 있고, 상한은 요청과 CPU 요금만 세며 월 $5 구독료와 Durable Objects는 포함하지 않습니다.</dd>
+            <dt>저장소 항목</dt><dd>Workers 키값 저장소: 읽기 1,000만 회, 쓰기·삭제·목록 각 100만 회, 1GB 포함, 추가 읽기 100만 회당 $0.50, 쓰기 100만 회당 $5, 저장소 GB·월 $0.50. R2: 10GB, Class A 100만 회, Class B 1,000만 회 무료 뒤 저장소 GB·월 $0.0185, Class A 100만 회당 $4.50, Class B 100만 회당 $0.36, 전송 무료. D1: 월 읽기 250억 행·쓰기 5,000만 행 포함, 5GB 포함 뒤 GB·월 $0.75, 데이터베이스 10만 개 뒤 개당 $0.10. Durable Objects: 요청 100만 회·40만 GB초 포함 뒤 요청 100만 회당 $0.15, 100만 GB초당 $12.50. 대기열: 100만 작업 뒤 100만 회당 $0.40. Workers Logs는 2026년 12월 1일부터 1,000만 건 뒤 100만 건당 $0.05.</dd>
+            <dt>계산 예시</dt><dd>Cloudflare 자체 예시: 1,500만 요청을 7ms CPU로 처리하면 $5 + 요청 $1.50 + CPU $1.50 = 월 $8, 1억 요청을 7ms CPU로 처리하면 $5 + $27 + $13.40 = 월 $45.40. 이 페이지 기준 월 1,000만 요청·5ms CPU는 $5 + $0 + $0.40 = 월 $5.40, 월 1억 요청·5ms CPU는 $5 + $27 + $9.40 = 월 $41.40.</dd>
+            <dt>통화와 확인 시각</dt><dd>세금 전 미국 달러, 2027-01-02 00:45 KST에 cloudflare.com/plans/developer-platform/과 developers.cloudflare.com/workers/platform/pricing/에서 확인.</dd>
+            <dt>이 가이드에 들어온 이유</dt><dd>Val Town이 서비스를 접고(2027년 1월 10일 전체 종료) Deno Deploy가 2027년 4월 서비스를 끝내기 때문에, 공개 가격이 있는 현역 에지 실행 환경인 Cloudflare Workers로 두 곳을 대체했습니다.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 저장소와 데이터베이스를 한 청구서로 폭넓게 쓰고, 하루 무료 요청 한도가 가장 크고, 월 1억 요청에서 청구서가 가장 작은 곳을 찾으면 Cloudflare Workers를 고르세요. 키값 쓰기 100만 회당 $5와 무료 요금제의 요청당 10ms CPU 상한을 살펴야 합니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Cloudflare Workers·Pages 요금</span>
+                <a class="cta" href="https://www.cloudflare.com/plans/developer-platform/" data-tool="cloudflare-workers" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Cloudflare Workers">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">Cloudflare Workers 요금 문서</span>
+                <a class="cta" href="https://developers.cloudflare.com/workers/platform/pricing/" data-tool="cloudflare-workers" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — Cloudflare Workers 요금 문서">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="fastly" aria-labelledby="card-fastly-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">매달 요청 1,000만·vCPU 1억 밀리초 무료 · 월 정액료 없음</span>
+          </div>
+          <h3 id="card-fastly-title">Fastly Compute</h3>
+          <p class="card-price">무료 매달 Compute 요청 1,000만·vCPU 밀리초 1억 · 이후 요청 100만 회당 $0.50, vCPU 100만 밀리초당 $0.05 · 키값 Class A 10만 회당 $0.65 · 객체 저장소 5GB 무료</p>
+          <dl class="specs">
+            <dt>요청·CPU 구간</dt><dd>Compute 요청: 매달 1,000만 회 무료, 1,000만~5억 회 100만 회당 $0.50, 5억~50억 $0.49, 50억~200억 $0.48, 200억~500억 $0.45, 500억~1,250억 $0.40, 1,250억~5,000억 $0.30, 5,000억 초과 $0.20. Compute vCPU 밀리초: 매달 1억 무료, 1억~50억 밀리초 100만 밀리초당 $0.05, 50억~500억 $0.049, 500억~2,000억 $0.048, 2,000억~5,000억 $0.045, 5,000억~1조 $0.04, 1조~5조 $0.03, 5조 초과 $0.02.</dd>
+            <dt>요금제</dt><dd>무료: 무료로 시작해 사용량 기반 요금으로 배포. Growth: 사용량 기반에 내장 볼륨 할인. Enterprise: 맞춤 가격과 지원. 요금 페이지에 월 구독료가 적혀 있지 않고 무료 허용량은 상품별 매달 기준입니다.</dd>
+            <dt>저장소</dt><dd>객체 저장소: 5GB 무료 뒤 GB당 $0.02, Class A 1,000회 무료 뒤 1,000회당 $0.0025, Class B 1만 회 무료 뒤 1,000회당 $0.0004, 전송 요금 없음. 키값 저장소: 1GB 무료 뒤 GB당 $0.50, Class A 10만 회 무료 뒤 10만 회당 $0.65(10만~100만), $0.60(100만~1,000만), 그 이상 $0.55, Class B 100만 회 무료 뒤 100만 회당 $0.55(100만~1억), $0.50(1억~10억), $0.45(그 이상). 비밀값 저장소: 10개 무료 뒤 개당 월 $5.</dd>
+            <dt>Compute 주변의 전송 추가 상품</dt><dd>콘텐츠 전송 요청 100만 회 무료 뒤 1만 회당 $0.01(1억 회까지), 그 이상 $0.0095. 대역폭은 매달 100GB 무료 뒤 가장 비싼 지역 GB당 $0.28, 다른 지역 최저 $0.12(100GB~10TB). Fanout과 웹소켓은 1억 분 무료 뒤 100만 분당 $0.50. 디도스 보호 50만 요청 무료 뒤 1만 회당 $1. TLS는 무료 도메인 외 도메인당 $20, 상용 인증서 $275.</dd>
+            <dt>계산 예시</dt><dd>월 1,000만 요청·요청당 5ms CPU = 5,000만 vCPU 밀리초로 둘 다 무료 허용량 안이라 월 $0. 월 1억 요청·5ms CPU = 요청 $45 + CPU $20 = 월 $65, 3년 $2,340. 키값 Class A 1,000만 회 = 무료 몫 뒤 $5.85 + $54 = 월 $59.85.</dd>
+            <dt>통화와 확인 시각</dt><dd>세금 전 미국 달러, 2027-01-02 00:45 KST에 fastly.com/pricing에서 확인.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 월 트래픽이 요청 1,000만 회와 vCPU 밀리초 1억 안에 들면 Fastly Compute를 고르세요. 그 사용량에서 셋 중 유일하게 $0입니다. Fastly 콘텐츠 전송망 가까이에서 컴퓨트를 돌릴 때도 좋습니다. 허용량을 넘으면 CPU 요금이 Workers의 2.5배입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Fastly 요금</span>
+                <a class="cta" href="https://www.fastly.com/pricing" data-tool="fastly-compute" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Fastly Compute">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">Fastly Compute 요금 구간</span>
+                <a class="cta" href="https://www.fastly.com/pricing" data-tool="fastly-compute" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — Fastly Compute 요금 구간">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="supabase" aria-labelledby="card-supabase-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">무료 호출 50만 회 · Pro 월 $25에 200만 회 뒤 100만 회당 $2 · CPU 과금 없음</span>
+          </div>
+          <h3 id="card-supabase-title">Supabase Edge Functions</h3>
+          <p class="card-price">무료 $0(호출 50만 회, 초과 판매 없음) · Pro 월 $25(호출 200만 회 뒤 100만 회당 $2) · Team 월 $599 · Enterprise 맞춤</p>
+          <dl class="specs">
+            <dt>요금제</dt><dd>무료 $0: Edge Function 호출 50만 회 포함, 초과 판매 없음, 데이터베이스 500MB, 파일 저장소 1GB, 외부 전송 5GB, 캐시 외부 전송 5GB, 월간 활성 사용자 5만 명, 공유 CPU 500MB 메모리, 일주일 미사용 시 프로젝트 일시정지, 활성 프로젝트 2개 제한. Pro 월 $25부터(첫 프로젝트 포함, 추가 프로젝트 월 $10부터): 호출 200만 회 포함 뒤 100만 회당 $2, 월간 활성 사용자 10만 명 뒤 명당 $0.00325, 프로젝트당 디스크 8GB 뒤 GB당 $0.125, 외부 전송 250GB 뒤 GB당 $0.09, 캐시 외부 전송 250GB 뒤 GB당 $0.03, 파일 저장소 100GB 뒤 GB당 $0.0213, 7일 백업과 로그 보관. Team 월 $599부터: Pro에 SOC 2, ISO 27001, 싱글 사인온, HIPAA 추가 상품, PrivateLink, 우선 지원과 서비스 수준 보장, 14일 백업, 28일 로그, 함수 2,000개. Enterprise 맞춤.</dd>
+            <dt>호출 과금</dt><dd>Edge Functions 요금 문서(2025년 3월 18일 갱신)는 요금제 쿼터를 넘는 호출에 100만 회당 $2를 적습니다. 무료 쿼터 50만 회에 초과 판매 없음, Pro와 Team 200만 회 뒤 100만 회당 $2, Enterprise 맞춤. CPU 시간은 과금하지 않습니다.</dd>
+            <dt>실행 한도</dt><dd>메모리 최대 256MB, 작업자당 CPU 최대 2초(비동기 입출력 제외), 실행 시간 무료 150초·Pro 이상 400초, 요청 유휴 제한 150초, 함수 크기 로컬 묶음 20MB 또는 서버 측 5MB, 프로젝트당 함수 무료 100개·Pro 1,000개·Team 2,000개·Enterprise 무제한, 비밀값 100개, 60초 안에 추적당 재귀 요청 30회, 로그 메시지 1만 자.</dd>
+            <dt>지역</dt><dd>Edge Functions는 AWS 지역에서 돌고 x-region 헤더나 forceFunctionRegion 매개변수로 지역을 지정할 수 있으며 아니면 자동 선택됩니다. 명시한 지역으로 보낸 요청은 장애 때 다른 지역으로 자동 우회되지 않습니다.</dd>
+            <dt>계산 예시</dt><dd>월 1,000만 회 호출 = $25 + 800만 회 × 100만 회당 $2 = 월 $41, 3년 $1,476. 월 1억 회 호출 = $25 + 9,800만 회 × $2 = 월 $221, 3년 $7,956. 무료에서 월 300만 회는 50만 회 쿼터를 넘어 월 $25 Pro가 필요합니다.</dd>
+            <dt>통화와 확인 시각</dt><dd>세금 전 미국 달러, 2027-01-02 00:45 KST에 supabase.com/pricing, supabase.com/docs/guides/functions/pricing, 한도 문서에서 확인.</dd>
+          </dl>
+          <p class="verdict"><strong>결론:</strong> 이미 Supabase의 데이터베이스·인증·저장소를 쓰고 트래픽이 크지 않거나, CPU 과금 없이 호출만 내고 싶으면 Supabase Edge Functions를 고르세요. 200만 회를 넘으면 100만 회당 $2로 여기서 가장 비싼 호출 단가입니다.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">Supabase 요금</span>
+                <a class="cta" href="https://supabase.com/pricing" data-tool="supabase" data-placement="card" rel="noopener" target="_blank" aria-label="요금 확인 — Supabase Edge Functions">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">Supabase Edge Functions 요금 문서</span>
+                <a class="cta" href="https://supabase.com/docs/guides/functions/pricing" data-tool="supabase" data-placement="card" rel="noopener" target="_blank" aria-label="확인 — Supabase Edge Functions 요금 문서">요금 확인 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> 공식 페이지에 적히지 않은 에지 실행 환경 가격과 한도는 무엇일까요?</h2>
+      <p class="section-lead">비교 글에 자주 보이지만 빠졌거나 판매가 끝났거나 견적 전용인 숫자는 짐작하지 않고 여기에 적었습니다.</p>
+      <div class="callout" role="note" aria-label="미공개 항목">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">확인한 페이지에 공개되지 않은 항목</p>
+          <ul class="plain">
+              <li><strong>Val Town 요금</strong> — Val Town 요금 페이지에 “Val Town is shutting down on January 10, 2027” 안내가 있고 2026년 11월 10일 결제가 멈춰 더 이상 요금제를 팔지 않아 Cloudflare Workers로 대체했습니다.</li>
+              <li><strong>Deno Deploy 요금</strong> — Deno Deploy 요금 페이지에 “Deno Deploy will be sunset in April 2027” 안내가 있고 2026년 10월 9일 Deno의 Cloudflare 합류 발표가 있었기에 Cloudflare Workers로 대체했습니다.</li>
+              <li><strong>Fastly 월 구독 가격</strong> — Fastly 요금 페이지는 무료 허용량과 사용량 구간만 적고 월 플랫폼 요금을 적지 않았고, Growth는 “사용량 기반 요금”, Enterprise는 “맞춤 가격”으로 숫자가 없습니다.</li>
+              <li><strong>Fastly 모든 지역의 대역폭 요금</strong> — 대역폭은 “지역별 GB당 월 과금”으로 여러 지역 열($0.28부터 $0.12까지, 100GB~10TB)이 있지만 읽은 본문에 모든 지역 이름이 하나씩 나오지는 않았습니다.</li>
+              <li><strong>Supabase Enterprise 가격</strong> — 맞춤으로만 표시되고 미국 달러 금액이 없습니다.</li>
+              <li><strong>Cloudflare Workers Enterprise 가격</strong> — Enterprise 계정은 계약의 사용 모델에 따라 과금되며 공개 가격이 없습니다.</li>
+              <li><strong>Fastly Compute의 포함 외부 전송</strong> — Compute 자체에는 외부 전송 요금이 없고, Fastly는 대역폭을 100GB 무료 뒤 GB당 따로 과금하며 객체 저장소는 외부 전송 무료로 적습니다.</li>
+              <li><strong>Supabase Edge Functions CPU 시간 단가</strong> — CPU 시간을 과금하지 않아 단가 항목이 없고, 작업자당 CPU 2초 상한이 있습니다.</li>
+          </ul>
+          <p>사업자 공식 페이지에 적히지 않은 값은 추정하지 않고 “미공개”로 표시했습니다. 가격과 한도는 바뀔 수 있으니 배포 전에 결제 화면 금액과 약관을 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> 우리가 실제로 확인한 것과 세 에지 실행 환경을 비교한 방법은 무엇일까요?</h2>
+      <p class="section-lead">2027-01-02 00:45 KST에 Cloudflare의 Workers·Pages 요금 페이지와 Workers 요금 문서(요청, CPU 시간, 키값 저장소, R2, D1, Durable Objects, 대기열, Workers Logs), Fastly 요금 페이지(Compute 요청·vCPU 밀리초 구간, 객체 저장소, 키값 저장소, 비밀값 저장소, 콘텐츠 전송 요청, 대역폭), Supabase 요금 페이지와 Edge Functions 요금·한도 문서, 그리고 Val Town 요금 페이지와 종료 발표, Deno Deploy 요금 페이지와 2026년 10월 9일 발표를 확인했습니다.</p>
+      <div class="tldr">
+        <p class="tldr-label">확인 범위</p>
+        <p class="tldr-answer">2027-01-02 00:45 KST에 Cloudflare의 Workers·Pages 요금 페이지와 Workers 요금 문서(요청, CPU 시간, 키값 저장소, R2, D1, Durable Objects, 대기열, Workers Logs), Fastly 요금 페이지(Compute 요청·vCPU 밀리초 구간, 객체 저장소, 키값 저장소, 비밀값 저장소, 콘텐츠 전송 요청, 대역폭), Supabase 요금 페이지와 Edge Functions 요금·한도 문서, 그리고 Val Town 요금 페이지와 종료 발표, Deno Deploy 요금 페이지와 2026년 10월 9일 발표를 확인했습니다.</p>
+        <ul class="tldr-points">
+          <li><strong>확인 시각:</strong> 2027-01-02 00:45 KST(15:45 UTC). 가격과 행사, 허용량은 언제든 바뀔 수 있습니다.</li>
+          <li><strong>통화:</strong> 세금 전 미국 달러, 세 사업자 모두 미국 달러로 표시합니다.</li>
+          <li><strong>시험하지 않은 것:</strong> 함수를 배포하거나 콜드 스타트, 지연, 처리량, 실제 CPU 시간을 측정하지 않았고 부하 시험도 하지 않았습니다. 모든 무료 허용량과 초과 요금, 실행 한도는 공식 요금·문서 페이지에서 가져왔습니다.</li>
+          <li><strong>3년 가정:</strong> 월 1,000만 회 또는 1억 회 요청, 요청당 5ms CPU, 36개월 결제, 따로 적지 않은 저장소·외부 전송·데이터베이스·세금 없음. Fastly 총액은 매달 무료 허용량(요청 1,000만 회, vCPU 밀리초 1억)만 사용한 값입니다.</li>
+          <li><strong>대체 이유:</strong> Val Town은 2026년 11월 10일 종료를 발표해 그날 신규 가입이 끝나고 2026년 12월 10일 읽기 전용, 2027년 1월 10일 전체 종료이며, Deno Deploy는 요금 페이지에 2027년 4월 서비스 종료를 적습니다. 그래서 같은 서버리스 에지 실행 환경 분야의 현역 서비스인 Cloudflare Workers와 Supabase Edge Functions로 바꾸고 Fastly Compute는 유지했습니다.</li>
+          <li><strong>Supabase 요금제 범위:</strong> 월 $25 Pro와 월 $599 Team에는 데이터베이스·저장소·대역폭 허용량이 포함되지만 따로 값을 매기지 않았고, 총액은 요금제 기본료와 200만 회를 넘는 Edge Function 호출만 계산했습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> 에지 실행 환경 요금제를 고르기 전에 무엇을 확인해야 할까요?</h2>
+      <p class="section-lead">무료 요청 허용량부터 저장소 작업까지, 청구서를 가장 크게 바꾸는 순서로 일곱 가지를 정리했습니다.</p>
+      <ol class="steps">
+          <li>무료 허용량을 월 트래픽으로 바꿔 보세요. Workers 무료는 하루 10만 요청(월 약 300만)에 요청당 10ms CPU, Fastly Compute는 매달 요청 1,000만 회와 vCPU 밀리초 1억, Supabase 무료는 매달 호출 50만 회에 초과 판매가 없고 일주일 미사용 시 프로젝트가 일시정지됩니다.</li>
+          <li>요청 수만 아니라 CPU 시간을 계산하세요. Workers 유료는 CPU 밀리초 3,000만 포함 뒤 100만 밀리초당 $0.02, Fastly는 vCPU 밀리초 1억 무료 뒤 100만 밀리초당 $0.05, Supabase는 작업자당 CPU 2초 상한이고 과금하지 않습니다.</li>
+          <li>실제로 돌릴 저장소 작업으로 값을 매기세요. Workers 키값 쓰기는 100만 회 포함 뒤 100만 회당 $5, Fastly 키값 Class A 쓰기는 10만 회 무료 뒤 10만 회당 $0.65(100만 회당 $6.50), R2 Class A는 100만 회 포함 뒤 100만 회당 $4.50, Fastly 객체 저장소 Class A는 1,000회 포함 뒤 1,000회당 $0.0025입니다.</li>
+          <li>컴퓨트 요금제 뒤의 데이터베이스·대기열 항목을 보세요. Workers D1 저장소는 5GB 뒤 GB·월 $0.75이고 데이터베이스 10만 개 초과는 개당 월 $0.10, Durable Objects는 40만 GB초 뒤 100만 GB초당 $12.50, 대기열은 100만 작업 뒤 100만 회당 $0.40, Workers Logs는 2026년 12월 1일부터 1,000만 건 뒤 100만 건당 $0.05입니다.</li>
+          <li>Fastly는 콘텐츠 전송을 더하세요. 콘텐츠 전송 요청 100만 회 무료 뒤 1만 회당 $0.01, 대역폭 100GB 무료 뒤 가장 비싼 지역 GB당 $0.28이라 1TB 대역폭은 Compute 요금보다 훨씬 클 수 있습니다.</li>
+          <li>Supabase는 요금제 전체를 보세요. 무료는 일주일 미사용 시 일시정지되고 활성 프로젝트 2개까지, Pro는 월 $25에 호출 200만 회와 파일 저장소 100GB, 1억 회 호출이면 100만 회당 $2로 $196이 더해집니다.</li>
+          <li>실행 한도가 작업에 맞는지 확인하세요. Workers 무료는 요청당 CPU 10ms 상한, Supabase 함수는 메모리 256MB, CPU 2초, 실행 시간 무료 150초·Pro 이상 400초, 서버 측 묶음 5MB, 무료 함수 100개, Fastly Compute는 vCPU 밀리초로 과금되어 CPU를 많이 쓰는 코드일수록 비쌉니다.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Cloudflare Workers, Fastly Compute, Supabase Edge Functions 요금: 자주 묻는 질문</h2>
+      <p class="section-lead">AI 검색과 음성 비서가 답을 그대로 인용할 수 있도록 질문과 답을 정리했습니다.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>월 1,000만 요청을 요청당 5ms CPU로 처리하면 어느 에지 실행 환경이 가장 싼가요?</span></h3>
+          <p>Fastly Compute가 $0입니다. 요청 1,000만 회와 vCPU 밀리초 5,000만이 모두 매달 무료 허용량(요청 1,000만 회, vCPU 밀리초 1억) 안에 듭니다. Cloudflare Workers 유료는 월 $5.40($5 요금제 + 포함 3,000만 CPU 밀리초를 넘는 2,000만 밀리초 $0.40), 3년 $194.40이고, Supabase Pro는 월 $41($25 요금제 + 800만 회 × 100만 회당 $2), 3년 $1,476입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>월 1억 요청을 요청당 5ms CPU로 처리하면 가장 싼 곳은 어디인가요?</span></h3>
+          <p>Cloudflare Workers 유료가 월 $41.40입니다. $5 기본 + 9,000만 요청 × 100만 회당 $0.30($27) + 4억 7,000만 CPU 밀리초 × 100만 밀리초당 $0.02($9.40)입니다. Fastly Compute는 월 $65(요청 $45 + CPU $20), Supabase Pro는 월 $221($25 + 9,800만 회 × 100만 회당 $2)입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Val Town과 Deno Deploy는 왜 이 비교에 없나요?</span></h3>
+          <p>Val Town은 2026년 11월 10일 서비스 종료를 발표해 그날 신규 가입과 요금제 변경이 끝났고, 2026년 12월 10일 읽기 전용을 거쳐 2027년 1월 10일 모든 서비스를 끝내며 결제를 멈췄습니다. Deno Deploy는 2026년 10월 9일 Deno의 Cloudflare 합류 발표 뒤 요금 페이지에 “Deno Deploy will be sunset in April 2027”이라고 적습니다. 그래서 Cloudflare Workers와 Supabase Edge Functions로 대체했습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Cloudflare Workers는 CPU 시간을 요청과 따로 과금하나요?</span></h3>
+          <p>네. Workers 무료는 요청당 10ms CPU입니다. Workers 유료는 월 요청 1,000만 회와 CPU 밀리초 3,000만이 포함되고 이후 100만 요청당 $0.30, 100만 CPU 밀리초당 $0.02입니다. Cloudflare 예시로 1,500만 요청을 7ms CPU로 처리하면 $5 + $1.50 + $1.50 = 월 $8입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Cloudflare 키값 저장소 쓰기는 얼마인가요?</span></h3>
+          <p>Workers 유료의 키값 저장소는 월 읽기 1,000만 회, 쓰기·삭제·목록 각 100만 회, 1GB가 포함됩니다. 추가 읽기는 100만 회당 $0.50, 쓰기·삭제·목록은 100만 회당 $5, 저장소는 1GB 뒤 GB·월 $0.50입니다. Workers 무료는 1GB에 하루 읽기 10만·쓰기 1,000회까지입니다. R2 객체 저장소는 10GB 무료에 전송 무료이고 Class A 작업은 100만 회째부터 100만 회당 $4.50입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Fastly Compute는 무료인가요, 월 요금이 있나요?</span></h3>
+          <p>Fastly 요금 페이지에는 월 구독료가 적힌 무료 요금제가 있고 사용량 기반입니다. 매달 Compute 요청 1,000만 회와 Compute vCPU 밀리초 1억이 무료이고 이후 100만 회당 $0.50, 100만 vCPU 밀리초당 $0.05입니다. 콘텐츠 전송 요청(100만 회 무료 뒤 1만 회당 $0.01), 대역폭(100GB 무료 뒤 GB당 최대 $0.28), 객체·키값 저장소는 따로 과금합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Supabase Edge Functions는 어떻게 과금하나요?</span></h3>
+          <p>호출 횟수로만 과금합니다. 무료 요금제는 월 호출 50만 회에 초과 판매가 없고, Pro(월 $25)와 Team(월 $599)은 호출 200만 회가 포함되며 이후 100만 회당 $2, Enterprise는 맞춤입니다. CPU 시간은 과금하지 않지만 함수는 작업자당 CPU 2초, 메모리 256MB 상한이 있습니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Cloudflare Workers 무료 하루 한도를 넘으면 어떻게 되나요?</span></h3>
+          <p>무료 요금제는 하루 한도의 초과 판매를 하지 않습니다. Cloudflare 문서에 따르면 하루 한도는 00:00 UTC에 초기화되고 하나라도 넘으면 그 종류의 추가 작업이 오류로 실패합니다. 계속 트래픽을 받으려면 월 $5 Workers 유료 요금제가 필요합니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Fastly 키값 저장소가 Cloudflare 키값 저장소보다 비싼가요?</span></h3>
+          <p>첫 구간 쓰기는 더 비쌉니다. Fastly 키값 Class A 작업은 10만 회 무료 뒤 10만 회당 $0.65로 100만 회당 $6.50이고 100만~1,000만 회는 10만 회당 $0.60입니다. Cloudflare 키값 쓰기는 100만 회 포함 뒤 100만 회당 $5입니다. Fastly 객체 저장소는 작업당 더 싸지만(1,000회 무료 뒤 1,000회당 $0.0025 Class A) 키값 저장소와는 다른 상품입니다.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Supabase Edge Functions를 원하는 지역에서 돌릴 수 있나요?</span></h3>
+          <p>네. Supabase 지역 호출 문서에 따르면 Supabase 클라이언트 라이브러리, x-region 헤더, forceFunctionRegion 쿼리 매개변수로 지역을 지정할 수 있고 아니면 자동으로 선택됩니다. 명시한 지역으로 보낸 요청은 장애 때 다른 지역으로 자동 우회되지 않습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> 출처</h2>
+      <p class="section-lead">2027-01-02 00:45 KST에 읽은 공식 요금·문서·발표 페이지입니다. 제휴 링크는 없습니다.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>Cloudflare Workers·Pages 요금</span></h3>
+          <p>Workers 무료 하루 10만 요청과 요청당 10ms CPU, Workers 유료 월 $5부터 요청 1,000만·CPU 3,000만 밀리초 포함, 키값 저장소와 R2 무료 허용량·요금: <a href="https://www.cloudflare.com/plans/developer-platform/" rel="noopener">cloudflare.com 개발 플랫폼 요금</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>Cloudflare Workers 요금 문서</span></h3>
+          <p>요청·CPU 요금, 키값 저장소, R2, D1, 대기열, Durable Objects, Workers Logs 요금, 무료 하루 한도와 지출 상한, 공개 계산 예시: <a href="https://developers.cloudflare.com/workers/platform/pricing/" rel="noopener">developers.cloudflare.com Workers 요금</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Fastly 요금</span></h3>
+          <p>Compute 요청·vCPU 밀리초 무료 허용량과 구간, 객체 저장소, 키값 저장소, 비밀값 저장소, 콘텐츠 전송 요청, 대역폭, Fanout, 웹소켓, 디도스 보호, TLS: <a href="https://www.fastly.com/pricing" rel="noopener">fastly.com/pricing</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Supabase 요금</span></h3>
+          <p>무료·Pro·Team·Enterprise 요금과 허용량, Edge Functions 무료 50만 회·Pro와 Team 200만 회 뒤 100만 회당 $2, 일주일 미사용 시 프로젝트 일시정지: <a href="https://supabase.com/pricing" rel="noopener">supabase.com/pricing</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Supabase Edge Functions 요금 문서</span></h3>
+          <p>요금제 쿼터를 넘는 호출 100만 회당 $2, 무료 50만 회에 초과 판매 없음, Pro·Team 200만 회, Enterprise 맞춤: <a href="https://supabase.com/docs/guides/functions/pricing" rel="noopener">supabase.com Edge Functions 요금</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Supabase Edge Functions 한도</span></h3>
+          <p>메모리 256MB, 작업자당 CPU 2초, 실행 시간 무료 150초·Pro 이상 400초, 유휴 제한 150초, 함수 크기 로컬 20MB·서버 5MB, 프로젝트당 함수 100·1,000·2,000·무제한, 비밀값 100개: <a href="https://supabase.com/docs/guides/functions/limits" rel="noopener">supabase.com Edge Functions 한도</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>Supabase 지역 호출</span></h3>
+          <p>x-region 헤더, forceFunctionRegion 매개변수, 자동 지역 선택, 명시한 지역은 장애 때 자동 우회하지 않음: <a href="https://supabase.com/docs/guides/functions/regional-invocation" rel="noopener">supabase.com 지역 호출</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">8.</span><span>Val Town 요금과 종료</span></h3>
+          <p>요금 페이지의 “Val Town is shutting down on January 10, 2027” 안내와 2026년 11월 10일 발표: 그날 신규 가입·요금제 변경 종료, 12월 10일 읽기 전용, 2027년 1월 10일 전체 종료, 결제 중단: <a href="https://blog.val.town/winding-down" rel="noopener">blog.val.town 종료 안내</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">9.</span><span>Deno Deploy 요금과 발표</span></h3>
+          <p>요금 페이지의 “Deno Deploy will be sunset in April 2027” 안내와 2026년 10월 9일 Deno 팀의 Cloudflare 합류 발표: <a href="https://deno.com/blog/cloudflare" rel="noopener">deno.com/blog/cloudflare</a></p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>고지</strong>
+        <p>제휴 링크 없음: 이 페이지의 모든 링크는 사업자 공식 사이트로 바로 연결되며 수수료를 받지 않습니다.</p>
+      </div>
+      <p class="fineprint">
+가격과 조건은 2027-01-02 00:45 KST(15:45 UTC)에 세금 전 미국 달러로 확인했고 바뀔 수 있습니다. 이 페이지는 독립 조사 자료이며 Cloudflare, Fastly, Supabase, Val Town, Deno와 제휴가 없고 제휴·협찬 링크도 없습니다. 실행 환경을 직접 배포하거나 성능을 시험하지 않았습니다. 3년 총액은 명시한 가정(월 1,000만 회 또는 1억 회 요청, 요청당 5ms CPU)으로 직접 계산했고, Supabase 요금제 기본료에는 따로 값을 매기지 않은 데이터베이스·저장소·대역폭 허용량이 포함됩니다. Val Town(2027년 1월 10일 종료)과 Deno Deploy(2027년 4월 서비스 종료)는 Cloudflare Workers와 Supabase Edge Functions로 대체했습니다.
+      </p>
+      <p class="fineprint">
+        A2A Labs 비교 가이드 · <a href="../about.html">소개</a> · <a href="../methodology.html">방법론</a> · <a href="../terms.html">약관</a> · <a href="../media-kit.html">미디어 키트</a> · <a href="../">전체 가이드</a>
+      </p>
+      <p>기계 판독용 카탈로그: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs 비교 가이드</p>
+    </div>
+  </footer>
+</body>
+</html>

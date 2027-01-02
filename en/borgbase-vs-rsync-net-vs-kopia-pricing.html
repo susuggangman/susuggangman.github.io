@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BorgBase vs rsync.net vs Kopia Pricing 2027: Per-Gigabyte Rates, Storage Minimums and Egress Traps</title>
+  <meta name="description" content="Checked 2027-01-01 23:25 KST. BorgBase is $30 a year for 250 GB or $110 for 1 TB with no transfer fees; rsync.net charges $0.015 per GB a month with an 800 GB minimum (about $12 a month); Kopia is free software and you pay only for storage such as Backblaze B2 at $6.95 per TB a month.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#f6f3ed">
+  <link rel="canonical" href="https://a2alabs.dev/en/borgbase-vs-rsync-net-vs-kopia-pricing.html">
+  <link rel="alternate" hreflang="en" href="https://a2alabs.dev/en/borgbase-vs-rsync-net-vs-kopia-pricing.html">
+  <link rel="alternate" hreflang="ko" href="https://a2alabs.dev/borgbase-vs-rsync-net-vs-kopia-pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://a2alabs.dev/en/borgbase-vs-rsync-net-vs-kopia-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="A2A Labs Comparison Guide">
+  <meta property="og:url" content="https://a2alabs.dev/en/borgbase-vs-rsync-net-vs-kopia-pricing.html">
+  <meta property="og:title" content="BorgBase vs rsync.net vs Kopia Pricing 2027: Per-Gigabyte Rates, Storage Minimums and Egress Traps">
+  <meta property="og:description" content="BorgBase $30/yr (250 GB), $110/yr (1 TB), free 10 GB · rsync.net $0.015/GB/mo, 800 GB minimum · Kopia free + B2 $6.95/TB/mo">
+  <meta property="og:image" content="https://a2alabs.dev/en/og/borgbase-vs-rsync-net-vs-kopia-pricing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BorgBase, rsync.net and Kopia backup storage pricing compared: per-GB rates, minimum orders, snapshots and egress, checked 2027-01-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BorgBase vs rsync.net vs Kopia Pricing 2027: Per-Gigabyte Rates, Storage Minimums and Egress Traps">
+  <meta name="twitter:description" content="BorgBase $30/yr (250 GB), $110/yr (1 TB), free 10 GB · rsync.net $0.015/GB/mo, 800 GB minimum · Kopia free + B2 $6.95/TB/mo">
+  <meta name="twitter:image" content="https://a2alabs.dev/en/og/borgbase-vs-rsync-net-vs-kopia-pricing.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "BorgBase vs rsync.net vs Kopia Pricing 2027: Per-Gigabyte Rates, Storage Minimums and Egress Traps",
+  "url": "https://a2alabs.dev/en/borgbase-vs-rsync-net-vs-kopia-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "description": "Checked 2027-01-01 23:25 KST. BorgBase is $30 a year for 250 GB or $110 for 1 TB with no transfer fees; rsync.net charges $0.015 per GB a month with an 800 GB minimum (about $12 a month); Kopia is free software and you pay only for storage such as Backblaze B2 at $6.95 per TB a month.",
+  "numberOfItems": 14,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "BorgBase Free — $0 10 GB · 2 repositories",
+      "description": "10 GB storage and 2 repositories free forever, isolated repos in EU and US regions, append-only, 2FA, client-side encryption, monitoring alerts, Borg/Restic/Vykar",
+      "url": "https://www.borgbase.com/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "BorgBase Small — yearly — $30/yr 250 GB · 10 repositories",
+      "description": "250 GB base quota, 10 repositories, EU and US regions, append-only, 2FA, monitoring, client-side encryption, compression and deduplication, email support from maintainers",
+      "url": "https://www.borgbase.com/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "BorgBase Medium — yearly — $110/yr 1 TB · unlimited repositories",
+      "description": "1 TB base quota, unlimited repositories, EU and US regions, append-only, monitoring, email support from open-source maintainers",
+      "url": "https://www.borgbase.com/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "BorgBase Large — yearly — $210/yr 2 TB · unlimited repositories",
+      "description": "2 TB base quota, unlimited repositories, EU and US regions, append-only, monitoring, email support, extra usage $10/TB/mo up to 8 TB",
+      "url": "https://www.borgbase.com/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "BorgBase Large — monthly — $20/mo 2 TB included · monthly billing",
+      "description": "2 TB base quota, unlimited repositories, extra usage $10/TB/mo up to 8 TB, all features",
+      "url": "https://www.borgbase.com/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "rsync.net 0–9 TB standard account — $0.015/GB/mo 800 GB minimum = $12/mo · 1 TB $15/mo",
+      "description": "Plain ZFS filesystem over SSH for rsync, borg, restic, rclone and sftp, 7 daily snapshots, unlimited email and phone support, no egress charges, 10% grace over quota",
+      "url": "https://www.rsync.net/pricing.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "rsync.net 10–99 TB standard account — $0.0125/GB/mo from 10 TB · FAQ lists 1.2 cents",
+      "description": "Full features at any location, 7 daily and 4 weekly snapshots, unlimited support, physical media shipment, free integration engineering",
+      "url": "https://www.rsync.net/pricing.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "rsync.net 100+ TB standard account — $0.0075/GB/mo from 100 TB · 24/7 hotline",
+      "description": "7 daily and 4 weekly snapshots, physical media shipment, free integration engineering, 24/7 hotline support, physical media shipment included",
+      "url": "https://www.rsync.net/pricing.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "rsync.net Geo-redundant storage — $0.02625/GB/mo 800 GB minimum = $21/mo",
+      "description": "Standard ZFS account replicated to a second region each night, 7 daily snapshots, SSH access, no egress charges",
+      "url": "https://www.rsync.net/pricing.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "rsync.net Borg account — $0.01/GB/mo 200 GB minimum · annual only = $24/yr",
+      "description": "Borg-only account at 1 cent per GB a month, unlimited repositories, SSH access, no egress fees",
+      "url": "https://www.rsync.net/products/borg.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "rsync.net Lifetime 1 TB (order-page promotion) — $540 once 1 TB lifetime · accounts under 10 TB",
+      "description": "1 TB standard storage for one payment with the usual snapshots, SSH access and support",
+      "url": "https://www.rsync.net/pricing.html",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Kopia Kopia + Backblaze B2 (1 TB) — $6.95/mo Kopia $0 + B2 $6.95/TB/30 days",
+      "description": "Kopia CLI/GUI with client-side encryption, compression, deduplication, error correction and snapshots; B2 S3-compatible storage with first 10 GB free, free egress up to 3x average stored, rate lock for 1–5 year commitments",
+      "url": "https://www.backblaze.com/cloud-storage/pricing",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Kopia Kopia + Cloudflare R2 (1 TB) — $18.50/mo Kopia $0 + R2 $0.0185/GB-month",
+      "description": "Kopia software plus Cloudflare R2 Standard object storage with free egress, 10 GB-month free tier, Class A $4.50/million requests and Class B $0.36/million",
+      "url": "https://developers.cloudflare.com/r2/pricing/",
+      "sameAs": []
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Kopia Kopia + local disk or NAS — $0 no storage bill · hardware extra",
+      "description": "Kopia CLI and GUI write encrypted, compressed and deduplicated snapshots to local disks, NAS, WebDAV, SFTP, S3-compatible storage, Azure Blob, B2, Google Cloud or a self-run Kopia Repository Server",
+      "url": "https://kopia.io/",
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://a2alabs.dev/en/borgbase-vs-rsync-net-vs-kopia-pricing.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://a2alabs.dev/en/#website",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does BorgBase cost in 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BorgBase listed Free at $0 for 10 GB and 2 repositories, Small at $30 a year for 250 GB with 10 repositories, Medium at $110 a year for 1 TB with unlimited repositories, and Large at $210 a year or $20 a month for 2 TB. Extra storage is $0.015 per GB a month on Small, $12 per TB on Medium and $10 per TB on Large."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does rsync.net cost in 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "rsync.net’s pricing page lists $0.015 per GB a month for 0–9 TB with an 800 GB minimum (about $12 a month), $0.0125 per GB from 10 TB and $0.0075 from 100 TB, with annual billing 10% off and 2-year billing 15% off. A Borg-only account is $0.01 per GB a month with a 200 GB minimum on annual billing. Its site did not respond at check time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Kopia free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Kopia is open-source software under Apache-2.0 with no paid tier and no pricing page. You pay only for the storage you choose, such as Backblaze B2 at $6.95 per TB per 30 days or Cloudflare R2 at $0.0185 per GB-month for new accounts from 1 January 2027."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheapest for 1 TB over three years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kopia with Backblaze B2: about $6.95 a month, or $250.20 over 36 months, plus $0 for Kopia. BorgBase Medium is $330 over three years ($110 a year) and rsync.net is $486 on annual billing ($162 a year) or $540 monthly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to my BorgBase repositories if I stop paying?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The account moves to the free plan limits (10 GB, 2 repositories). Starting 30 days after expiration BorgBase sends removal notices, and after a 14-day warning it deletes repositories that do not fit, keeping the most recently used ones. Deleted repositories cannot be restored."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does rsync.net have a free trial or refund?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. rsync.net lists no free plan or trial and its terms say all charges are non-refundable unless a specific contract says otherwise. The $540 lifetime 1 TB offer appears only on the order page for accounts under 10 TB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the real price of rsync.net’s Borg account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Borg account is $0.01 per GB a month with a 200 GB minimum ($24 a year) and annual billing only, with no free ZFS snapshots. rsync.net’s older Borg page still shows 0.8 and 0.5 cent tiers, but checkout reportedly charges 1 cent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Backblaze B2 really unlimited egress?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. B2 gives free egress up to 3 times your average monthly stored data; beyond that it is $0.01 per GB. Unlimited free egress applies only when downloading through partner CDNs or compute services, or with B2 Overdrive from $15 per TB a month."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A2A Labs Comparison Guide",
+      "item": "https://a2alabs.dev/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "BorgBase vs rsync.net vs Kopia: Backup Storage Pricing Compared",
+      "item": "https://a2alabs.dev/en/borgbase-vs-rsync-net-vs-kopia-pricing.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "BorgBase vs rsync.net vs Kopia Pricing 2027: Per-Gigabyte Rates, Storage Minimums and Egress Traps",
+  "description": "Checked 2027-01-01 23:25 KST. BorgBase is $30 a year for 250 GB or $110 for 1 TB with no transfer fees; rsync.net charges $0.015 per GB a month with an 800 GB minimum (about $12 a month); Kopia is free software and you pay only for storage such as Backblaze B2 at $6.95 per TB a month.",
+  "url": "https://a2alabs.dev/en/borgbase-vs-rsync-net-vs-kopia-pricing.html",
+  "image": "https://a2alabs.dev/en/og/borgbase-vs-rsync-net-vs-kopia-pricing.png",
+  "inLanguage": "en",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "A2A Labs Comparison Guide",
+    "url": "https://a2alabs.dev/en/"
+  }
+}
+  </script>
+  <style>:root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-2: #fbf9f5;
+      --ink: #1d1c18;
+      --ink-2: #44413a;
+      --muted: #6f6a60;
+      --line: #e4ddd1;
+      --accent: #c2410c;
+      --accent-dark: #9a3310;
+      --accent-soft: #fdf1e8;
+      --green: #1c6b47;
+      --green-soft: #e9f4ee;
+      --blue: #1f4d8a;
+      --blue-soft: #eaf1fb;
+      --slate: #3d4a57;
+      --slate-soft: #edf0f3;
+      --kk: #0e7490;
+      --kk-soft: #e3f4f8;
+      --amber-soft: #fff6e2;
+      --amber-line: #edd5a0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(29, 28, 24, .04), 0 10px 30px rgba(29, 28, 24, .06);
+      --max: 1060px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid rgba(194, 65, 12, .45); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 10px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Sticky nav ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 237, .92);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav ul {
+      display: flex;
+      gap: 2px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 9px 16px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .site-nav a:hover { background: var(--surface); color: var(--accent-dark); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 44px 20px 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .chips li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.72rem, 4.6vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .h1-sub {
+      display: block;
+      margin-top: 12px;
+      font-size: .5em;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink-2);
+    }
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 22px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .meta-row strong { margin-right: 6px; color: var(--ink); font-weight: 700; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px 40px; }
+    .section { margin-top: 46px; scroll-margin-top: 66px; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 8px;
+      font-size: clamp(1.32rem, 2.6vw, 1.68rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 1.55rem;
+      padding: 0 .45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- TL;DR ---------- */
+    .tldr {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tldr-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent-dark);
+    }
+    .tldr-answer {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -.015em;
+    }
+    .tldr-answer strong { background: linear-gradient(transparent 62%, #ffe3cf 62%); padding: 0 1px; }
+    .tldr-points {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .tldr-points li { position: relative; padding-left: 15px; }
+    .tldr-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Pick cards ---------- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 16px 14px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+    }
+    .pick-tag {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .tag--accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag--green { background: var(--green-soft); color: var(--green); }
+    .tag--blue { background: var(--blue-soft); color: var(--blue); }
+    .tag--slate { background: var(--slate-soft); color: var(--slate); }
+    .pick h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; }
+    .pick-price { font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .pick-price small { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .pick p { margin: 0; color: var(--ink-2); font-size: .875rem; line-height: 1.62; }
+    .pick-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .pick-link:hover { text-decoration: underline; }
+
+    /* ---------- Warning callout ---------- */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f4d392;
+      color: #5c3600;
+    }
+    .callout-icon svg { display: block; width: 20px; height: 20px; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-title { margin: 0 0 6px; font-size: 1.03rem; line-height: 1.45; letter-spacing: -.02em; font-weight: 800; color: #4a2c00; }
+    .callout-body p { margin: 0; font-size: .93rem; color: #5c4520; }
+    .callout .quote {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid var(--amber-line);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #4a2c00;
+    }
+    .callout ol { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .9rem; color: #4a2c00; }
+    .callout ol li { display: flex; gap: 8px; }
+    .callout ol .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: #5c3600;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .table-wrap:focus-visible { outline-offset: 3px; }
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    caption {
+      caption-side: top;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-align: left;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    thead th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-2);
+      box-shadow: 1px 0 0 var(--line);
+    }
+    thead th .th-sub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    tbody th, tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th.prod { background: #fcfaf6; }
+    tbody th.prod {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 200px;
+      min-width: 200px;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 400;
+    }
+    tbody th.prod .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody th.prod .prod-brand { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+    tbody th.prod .prod-name { display: block; font-size: .95rem; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+
+    .price-main { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-main.na { font-size: .95rem; color: var(--muted); white-space: normal; }
+    .price-sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .price-sub.deal { color: var(--accent-dark); font-weight: 700; }
+    .pr-label { display: block; margin: 0 0 1px; font-size: .72rem; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rating .star { color: #e08a00; }
+    .reviews { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    ul.plain { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding-left: 12px; }
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cta-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(154, 51, 16, .25);
+      transition: background .15s ease;
+    }
+    .cta-sm:hover { background: var(--accent-dark); color: #fff; }
+    .cta-sm--klook { background: var(--blue); box-shadow: 0 1px 2px rgba(31, 77, 138, .25); }
+    .cta-sm--klook:hover { background: #163a69; color: #fff; }
+    .cta-sm--trip { background: var(--green); box-shadow: 0 1px 2px rgba(28, 107, 71, .25); }
+    .cta-sm--trip:hover { background: #14523a; color: #fff; }
+    .cta-sm--kkday { background: var(--kk); box-shadow: 0 1px 2px rgba(14, 116, 144, .25); }
+    .cta-sm--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-src {
+      display: block;
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--muted);
+    }
+    .cta-cell { margin-top: 8px; }
+    .cell-stack { display: grid; gap: 8px; }
+    .cell-block { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .cell-block:first-child { padding-top: 0; border-top: 0; }
+    .cell-block .src { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .src--mrt { background: var(--accent-soft); color: var(--accent-dark); }
+    .src--klook { background: var(--blue-soft); color: var(--blue); }
+    .src--trip { background: var(--green-soft); color: var(--green); }
+    .src--kkday { background: var(--kk-soft); color: var(--kk); }
+    .table-note { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
+    .scroll-hint { display: none; margin: 0 2px 8px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Detail cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: 0 1px 2px rgba(29, 28, 24, .03);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .card-rank { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-badge { padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 800; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.12rem; line-height: 1.45; letter-spacing: -.025em; font-weight: 800; }
+    .card-price { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { margin-left: 4px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .card-price .coupon { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); }
+    .card-price .breakdown { display: block; margin-top: 2px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+    dl.specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--line);
+      font-size: .885rem;
+    }
+    dl.specs dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    dl.specs dd { margin: 0; color: var(--ink-2); }
+    .verdict {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .885rem;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+    .verdict strong { color: var(--ink); font-weight: 800; }
+    .card-cta { margin: auto 0 0; padding-top: 16px; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cta-box { display: flex; flex-direction: column; gap: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    .cta--klook { background: var(--blue); }
+    .cta--klook:hover { background: #163a69; color: #fff; }
+    .cta--trip { background: var(--green); }
+    .cta--trip:hover { background: #14523a; color: #fff; }
+    .cta--kkday { background: var(--kk); }
+    .cta--kkday:hover { background: #0b5a70; color: #fff; }
+    .cta-na {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Checklist ---------- */
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 13px 16px 13px 50px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .93rem;
+      color: var(--ink-2);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- FAQ ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .qa h3 { display: flex; gap: 10px; margin: 0; font-size: 1.02rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 800; }
+    .qa .q-mark { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .qa p { margin: 8px 0 0; padding-left: 26px; font-size: .93rem; line-height: 1.72; color: var(--ink-2); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; }
+    .disclosure {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--ink-2);
+    }
+    .disclosure strong { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 800; color: var(--ink); }
+    .fineprint { margin: 14px 0 0; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .picks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 32px; }
+      .tldr { padding: 20px 18px; }
+      .callout { padding: 16px 16px; gap: 12px; }
+      .card { padding: 18px 16px 16px; }
+      .qa { padding: 16px 16px; }
+      .qa p { padding-left: 0; }
+      tbody th, tbody td { padding: 13px 10px; }
+      tbody th.prod { width: 150px; min-width: 150px; }
+      tbody th.prod .prod-name { font-size: .88rem; }
+    }
+    @media (max-width: 520px) {
+      .picks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+/* Quick Answer table (top of section 01) and per-page table tuning */
+    .quick-answer { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 22px 24px 20px; box-shadow: var(--shadow); }
+    .qa-label { margin: 0 0 12px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-dark); }
+    .qa-table-wrap { box-shadow: none; }
+    table.qa-table { min-width: 980px; font-size: .84rem; }
+    .qa-table th:nth-child(1), .qa-table td:nth-child(1) { min-width: 150px; }
+    .qa-table th:nth-child(2), .qa-table td:nth-child(2) { min-width: 150px; }
+    .qa-table th:nth-child(3), .qa-table td:nth-child(3) { min-width: 110px; }
+    .qa-table th:nth-child(4), .qa-table td:nth-child(4) { min-width: 200px; }
+    .qa-table thead th:first-child { position: static; box-shadow: none; }
+    .qa-table tbody th, .qa-table tbody td { padding-top: 10px; padding-bottom: 10px; }
+    .qa-table tbody th { font-weight: 800; }
+    .qa-table td.qa-trap, .qa-table .qa-trap { color: #5c4520; font-size: .8rem; }
+    .qa-table .nd { font-weight: 800; color: #a3271a; }
+    .qa-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.65; color: var(--muted); }
+    .qa-note strong { color: var(--ink-2); }
+    /* Main comparison table: Trap / Catch column highlighted */
+    #compare table { min-width: 1760px; font-size: .8rem; }
+    #compare thead th, #compare tbody th, #compare tbody td { padding: 12px 10px; }
+    #compare thead th { white-space: normal; vertical-align: bottom; }
+    #compare tbody th.prod { width: 150px; min-width: 150px; }
+    #compare tbody th.prod .prod-name { font-size: .84rem; line-height: 1.4; }
+    #compare td.trap-cell { background: #fffaf2; color: #5c4520; font-size: .78rem; line-height: 1.55; }
+    #compare ul.trap-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .78rem; line-height: 1.5; color: #5c4520; }
+    #compare ul.trap-list li { position: relative; padding-left: 12px; }
+    #compare ul.trap-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #b45309; }
+    #compare .nd { font-weight: 800; color: #a3271a; }
+    #compare .price-main { font-size: 1rem; }
+    #compare .price-sub { font-size: .74rem; }
+    #compare .cta-sm { white-space: nowrap; }
+    .tldr code, .callout code, dl.specs code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    @media (min-width: 921px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1699px) { .scroll-hint { display: block; } }
+    @media (min-width: 1700px) {
+      #compare .table-wrap {
+        width: calc(100vw - 64px);
+        margin-left: calc(50% - (100vw - 64px) / 2);
+      }
+      #compare table { min-width: 100%; }
+    }
+    /* Breadcrumb (home -> category hub -> guide) */
+    .hero .crumbs { margin: 0 0 16px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+    .hero .crumbs a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
+    .hero .crumbs a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero .crumbs .sep { margin: 0 6px; color: var(--muted); }
+    .hero .crumbs [aria-current="page"] { color: var(--muted); }
+</style>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (a2alabs.dev) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMKTTQT491"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMKTTQT491');
+  </script>
+  <!-- Cloudflare Web Analytics (cookieless) -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c15e9e9c57b41a5bd6b534f110a11f4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="On this page">
+    <ul>
+      <li><a href="../">← All guides</a></li>
+      <li><a href="#summary">Quick answer</a></li>
+      <li><a href="#trap">Watch out</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+      <li><a href="#details">Plan details</a></li>
+      <li><a href="#excluded">Not published</a></li>
+      <li><a href="#scope">Verified scope</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <ul class="chips" aria-label="Page facts">
+      <li class="hot">Checked 2027-01-01 23:25 KST · USD before tax</li>
+      <li>Backup repositories · per-GB rates, minimum orders, snapshots, egress</li>
+      <li>BorgBase · rsync.net · Kopia</li>
+    </ul>
+    <h1>
+      BorgBase vs rsync.net vs Kopia Pricing 2027: Per-Gigabyte Rates, Storage Minimums and Egress Traps
+      <span class="h1-sub">Which backup repository is cheapest per gigabyte once minimum orders, flexible quotas, snapshots and data transfer are counted?</span>
+    </h1>
+    <div class="lede">
+      <p>These three options look like the same product on a price list but are not: <strong>BorgBase</strong> sells fixed annual repo plans with a flexible overage quota and no transfer fees, <strong>rsync.net</strong> sells a raw ZFS account per gigabyte with an 800 GB minimum order and free daily snapshots, and <strong>Kopia</strong> is free open-source backup software — you pay a storage provider such as Backblaze B2 or Cloudflare R2 directly.</p>
+      <p>We read BorgBase’s pricing page and documentation, Kopia’s official site and repository, and the pricing pages of Backblaze B2 and Cloudflare R2 on 2027-01-01 23:25 KST. rsync.net’s own site timed out (HTTP 504) from our connection; its rates below come from its indexed pricing page and order-form details independently checked in November and December 2026, and are marked as such.</p>
+    </div>
+    <ul class="meta-row" aria-label="Checked">
+      <li><strong>Checked</strong><time datetime="2027-01-01T23:25+09:00">2027-01-01 23:25 KST</time> (14:25 UTC)</li>
+      <li><strong>Basis</strong>1 TB stored for 3 years · USD list price · before tax</li>
+      <li><strong>Currency</strong>USD · before tax</li>
+      <li><strong>Plans</strong>BorgBase · rsync.net · Kopia (+ storage)</li>
+    </ul>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="callout" role="note" aria-label="Basis and disclosure" id="basis">
+      <span class="callout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <div class="callout-body">
+        <p class="callout-title">Checked 2027-01-01 23:25 KST · USD · Backup repositories · per-GB rates, minimum orders, snapshots, egress · official pages · Prices may change</p>
+        <p>No affiliate or sponsored links on this page. Every link goes directly to the vendor’s official pricing, docs or repository page. We did not buy a plan or run a backup. Prices are USD before tax. BorgBase adds EU VAT at checkout. rsync.net’s own pricing page returned HTTP 504 at check time, so its figures are quoted from its indexed pricing page and order-form terms verified by independent checks in November and December 2026. Kopia’s software is free; the storage prices shown are Backblaze B2 and Cloudflare R2 list prices.</p>
+      </div>
+    </div>
+    <!-- 01. Quick answer + TL;DR + picks -->
+    <section class="section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="num" aria-hidden="true">01</span> Which backup storage is cheapest for 250 GB, 1 TB and 2 TB over three years?</h2>
+      <p class="section-lead">For <strong>1 TB over three years, Kopia with Backblaze B2 costs about $250.20</strong> (Kopia $0 plus $6.95 a month for 1 TB), against <strong>BorgBase Medium at $330</strong> and <strong>rsync.net at $486 on annual billing</strong>. BorgBase is the cheapest managed option and the only one with a free 10 GB tier; Kopia is the cheapest overall but you run the client and hold the storage account yourself.</p>
+
+      <div class="quick-answer" id="quick-answer" role="region" aria-label="QUICK ANSWER">
+        <p class="qa-label">QUICK ANSWER · BORGBASE VS RSYNC.NET VS KOPIA · CHECKED 2027-01-01 23:25 KST · USD</p>
+        <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+        <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0">
+          <table class="qa-table">
+            <caption id="qa-table-title">Quick answer — pick by storage size, support needed and willingness to run the client (USD, checked 2027-01-01 23:25 KST)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Your situation</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">What you get / limit</th>
+                <th scope="col">Trap / Catch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Free or very small backup under 250 GB</th>
+                <td><strong>BorgBase Free</strong> or <strong>Kopia + Backblaze B2</strong></td>
+                <td><span class="price-main">$0–$30/yr</span><br><span class="price-sub">BorgBase 10 GB free · Small $30/yr for 250 GB · Kopia + B2 about $20.85/yr for 250 GB</span></td>
+                <td>BorgBase Free: 10 GB and 2 repositories forever, no API or transfer fees. Kopia: free software, storage billed by Backblaze B2 at $6.95 per TB a month (first 10 GB free).</td>
+                <td class="qa-trap">BorgBase’s free 10 GB is tiny for a NAS, and B2’s free egress is capped at 3x your average stored volume.</td>
+              </tr>
+              <tr>
+                <th scope="row">Managed 1 TB backup with support and no egress fees</th>
+                <td><strong>BorgBase Medium</strong></td>
+                <td><span class="price-main">$110/yr</span><br><span class="price-sub">$9.17/mo effective · 1 TB included</span></td>
+                <td>1 TB base quota, unlimited repositories, extra usage $12/TB a month up to 4 TB, EU and US regions per repo, append-only, 2FA, monitoring, Borg/Restic/Vykar support, email support from open-source maintainers.</td>
+                <td class="qa-trap">Exceeding 1 TB moves you to $12 per additional TB a month, billed daily, and expires to a free 10 GB plan if you stop paying.</td>
+              </tr>
+              <tr>
+                <th scope="row">Largest managed plan with a monthly option</th>
+                <td><strong>BorgBase Large</strong></td>
+                <td><span class="price-main">$210/yr</span><br><span class="price-sub">or $20/mo · 2 TB included · extra $10/TB/mo</span></td>
+                <td>2 TB base quota, unlimited repositories, extra usage $10/TB a month up to 8 TB, all Small and Medium features.</td>
+                <td class="qa-trap">The monthly option costs $30 more a year than annual, and overage is still $10 per TB each month.</td>
+              </tr>
+              <tr>
+                <th scope="row">Cheapest raw ZFS storage with almost no features</th>
+                <td><strong>rsync.net standard account</strong></td>
+                <td><span class="price-main">$0.015/GB/mo</span><br><span class="price-sub">800 GB minimum = $12/mo · 1 TB $15/mo</span></td>
+                <td>Plain ZFS filesystem over SSH (rsync, borg, restic, rclone, sftp), 7 daily snapshots, unlimited email and phone support, no egress charges, locations in US, Switzerland and Hong Kong.</td>
+                <td class="qa-trap">The 800 GB floor works out to $0.06 per GB if you only store 200 GB, and rsync.net’s own FAQ and pricing page quote different rates.</td>
+              </tr>
+              <tr>
+                <th scope="row">Off-site copy that must survive a site loss</th>
+                <td><strong>rsync.net geo-redundant</strong></td>
+                <td><span class="price-main">$0.02625/GB/mo</span><br><span class="price-sub">800 GB minimum = $21/mo</span></td>
+                <td>The same ZFS account replicated to a second region, 7 daily snapshots, SSH access, no transfer charges.</td>
+                <td class="qa-trap">Geo-redundancy nearly doubles the minimum bill from $12 to $21 a month before you store a full terabyte.</td>
+              </tr>
+              <tr>
+                <th scope="row">Cheapest backup for Borg users who do not need snapshots</th>
+                <td><strong>rsync.net Borg account</strong></td>
+                <td><span class="price-main">$0.01/GB/mo</span><br><span class="price-sub">200 GB minimum · annual billing only</span></td>
+                <td>Borg-only account at 1 cent per GB a month, unlimited repositories, SSH access, no egress fees.</td>
+                <td class="qa-trap">rsync.net’s older Borg page still advertises 0.8 and 0.5 cent tiers, but checkout charges 1 cent and the minimum is 200 GB.</td>
+              </tr>
+              <tr>
+                <th scope="row">One-time lifetime storage under 10 TB</th>
+                <td><strong>rsync.net lifetime 1 TB</strong></td>
+                <td><span class="price-main">$540 once</span><br><span class="price-sub">1 TB lifetime · order-page promotion</span></td>
+                <td>1 TB of standard storage for a single lifetime payment, with the usual snapshots and SSH access.</td>
+                <td class="qa-trap">The offer has no end date and is only for sub-10 TB accounts; it is not shown on the main pricing table.</td>
+              </tr>
+              <tr>
+                <th scope="row">Free software with the cheapest cloud storage for 1 TB</th>
+                <td><strong>Kopia + Backblaze B2</strong></td>
+                <td><span class="price-main">$6.95/mo</span><br><span class="price-sub">Kopia $0 + B2 $6.95/TB/30 days</span></td>
+                <td>Kopia: open-source (Apache-2.0) CLI and GUI for Windows, macOS and Linux with client-side encryption, compression, deduplication, error correction and snapshots. B2: S3-compatible object storage with 10 GB free, free egress up to 3x average stored, 1–5 year rate lock.</td>
+                <td class="qa-trap">Cheap only if you run it yourself: there is no support line for Kopia, and B2’s free egress ends at 3x average storage.</td>
+              </tr>
+              <tr>
+                <th scope="row">Free software with zero egress charges and a new 2027 rate</th>
+                <td><strong>Kopia + Cloudflare R2</strong></td>
+                <td><span class="price-main">$18.50/mo</span><br><span class="price-sub">Kopia $0 + R2 $0.0185/GB-month for 1 TB</span></td>
+                <td>Kopia software plus Cloudflare R2 Standard storage with free egress, 10 GB-month free tier, Class A $4.50/million requests and Class B $0.36/million.</td>
+                <td class="qa-trap">The new $0.0185 rate is 85% higher than B2 per TB for this workload, even with free egress.</td>
+              </tr>
+              <tr>
+                <th scope="row">Backup to a NAS or external disk you already own</th>
+                <td><strong>Kopia + local/NAS</strong></td>
+                <td><span class="price-main">$0</span><br><span class="price-sub">no storage bill · hardware not included</span></td>
+                <td>Kopia CLI and GUI can write encrypted, compressed and deduplicated snapshots to local disks, NAS, WebDAV, SFTP or a Kopia Repository Server you run yourself.</td>
+                <td class="qa-trap">A local NAS alone is not an off-site backup; a fire or theft takes both copies.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="qa-note">Prices are USD before tax as checked on 2027-01-01 23:25 KST. BorgBase adds VAT for European buyers. rsync.net’s own site returned HTTP 504 at check time; its rates come from its indexed pricing page and order-form details verified in November and December 2026. Kopia software is free; B2 and R2 prices are the storage providers’ official list prices checked the same day.</p>
+      </div>
+
+      <div class="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p class="tldr-answer">At check time the cheapest way to store 1 TB for three years is <strong>Kopia with Backblaze B2 at about $250.20</strong>, followed by <strong>BorgBase Medium at $330</strong> and <strong>rsync.net at $486 on annual billing</strong>. If you want a managed service with a free tier, BorgBase Small at $30 a year for 250 GB is the cheapest managed option; rsync.net’s minimum order is 800 GB ($12 a month).</p>
+        <ul class="tldr-points">
+          <li><strong>BorgBase</strong> has a free 10 GB, 2-repository plan, Small $30/yr (250 GB), Medium $110/yr (1 TB) and Large $210/yr or $20/mo (2 TB); no API, upload or download charges.</li>
+          <li>BorgBase flexible quota lets you exceed the base plan up to 3x (Small up to 1 TB, Medium 4 TB, Large 8 TB), measured daily and billed at renewal or every two months.</li>
+          <li>If a BorgBase plan expires, repositories are deleted after a 30-day notice plus 14-day warning — deleted repositories cannot be restored.</li>
+          <li><strong>rsync.net</strong> charges $0.015/GB/mo with an 800 GB minimum ($12/mo), 10-99 TB $0.0125, 100 TB+ $0.0075; geo-redundant is $0.02625/GB/mo; annual 10% off, 2-year 15% off.</li>
+          <li>rsync.net’s Borg account is $0.01/GB/mo with a 200 GB minimum on annual billing only, and it has no free ZFS snapshots.</li>
+          <li><strong>Kopia</strong> is free open-source software (Apache-2.0) with no paid tier; Backblaze B2 at $6.95/TB/30 days makes 1 TB about $83.40 a year, versus Cloudflare R2 at $0.0185/GB-month ($222 a year).</li>
+        </ul>
+      </div>
+
+      <div class="picks">
+
+        <article class="pick">
+          <span class="pick-tag tag--accent">Best managed value · $30/yr for 250 GB</span>
+          <h3>BorgBase</h3>
+          <p class="pick-price">Free 10 GB · Small $30/yr (250 GB) · Medium $110/yr (1 TB) · Large $210/yr or $20/mo (2 TB) · extra $0.015/GB to $10/TB a month</p>
+          <p>Fixed yearly plans with append-only ransomware protection, 2FA, monitoring and Borg/Restic/Vykar support, and no upload, download or API fees. Overage is billed daily as flexible quota, and expired repos are deleted after warnings.</p>
+          <a class="pick-link" href="#card-borgbase">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--blue">Cheapest raw ZFS storage</span>
+          <h3>rsync.net</h3>
+          <p class="pick-price">0.015/GB/mo (800 GB min = $12/mo) · 10-99 TB $0.0125/GB/mo · 100 TB+ $0.0075/GB/mo · Borg $0.01/GB/mo (200 GB min) · lifetime 1 TB $540 once</p>
+          <p>A plain ZFS filesystem over SSH with 7 daily snapshots, no egress fees and phone/email support, plus a cheaper Borg-only account without snapshots. No free plan, no trial, charges non-refundable, 800 GB minimum on standard accounts.</p>
+          <a class="pick-link" href="#card-rsyncnet">See details →</a>
+        </article>
+
+        <article class="pick">
+          <span class="pick-tag tag--green">Cheapest overall · free software</span>
+          <h3>Kopia + cloud storage</h3>
+          <p class="pick-price">Kopia $0 (Apache-2.0) · Backblaze B2 $6.95/TB/30 days · Cloudflare R2 $0.0185/GB-month (new rate from 2027-01-01) · local/NAS $0</p>
+          <p>Free open-source CLI and GUI backup with client-side encryption, compression and deduplication. You pick and pay the storage directly: B2 is cheapest for 1 TB, R2 has free egress, a local NAS costs nothing but is not off-site.</p>
+          <a class="pick-link" href="#card-kopia">See details →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Watch out -->
+    <section class="section" id="trap" aria-labelledby="trap-title">
+      <h2 id="trap-title"><span class="num" aria-hidden="true">02</span> Where do BorgBase, rsync.net and Kopia hide the real cost of backup storage?</h2>
+      <div class="callout" role="note" aria-label="Watch out">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Seven catches behind the sticker prices</p>
+            <p><strong>BorgBase’s plans are annual and the overage is automatic.</strong> Small includes 250 GB but lets you use up to 1 TB (3x) as flexible quota at $0.015 per GB a month, measured every day and billed at renewal or every two months. A backup that grows into overage can cost more than upgrading to Medium.</p>
+            <p><strong>Losing a BorgBase plan deletes repositories.</strong> When a paid plan ends, the account falls to the free plan limits. Starting 30 days after expiration BorgBase sends removal notices, and after a 14-day warning it deletes repositories that do not fit 10 GB — the most recently used are kept, a single repo over 10 GB is removed, and deleted repositories cannot be restored.</p>
+            <p><strong>rsync.net has an 800 GB minimum order.</strong> At $0.015 per GB a month the smallest standard account is $12 a month whether you store 800 GB or 100 GB. A 200 GB backup therefore costs $0.06 per GB actually stored, and rsync.net adds an IPv4 charge plus only a 10% grace over quota.</p>
+            <p><strong>rsync.net’s own pages quote different rates.</strong> The pricing page and order form show $0.015 per GB and $0.0125 from 10 TB, while the FAQ has listed 1.2 cents under 100 TB and 1 cent from 100 TB; older backup pages quote 4 cents and the Borg page advertises 0.8 and 0.5 cent tiers that checkout does not apply. Get the price in writing before ordering.</p>
+            <p><strong>rsync.net charges are non-refundable and there is no free trial.</strong> Its terms of service say all charges are non-refundable unless a specific contract says otherwise, and no free tier is listed. The lifetime 1 TB offer ($540) appears only on the order page for accounts under 10 TB and has no printed end date.</p>
+            <p><strong>Kopia is free but not a storage provider.</strong> It has no paid plan and no support line; you must create and pay for a bucket or repository yourself. Backblaze B2 bills by byte-hour and gives free egress only up to 3x average stored data, then $0.01 per GB; Cloudflare R2 raised Standard storage from $0.015 to $0.0185 per GB-month on 1 January 2027 for new accounts.</p>
+            <p><strong>Cheap storage is not a backup without a second copy.</strong> A local NAS or external disk that Kopia writes to costs nothing monthly but is not off-site; a fire, theft or ransomware event takes both the original and the copy unless a second location exists.</p>
+          <p class="quote">BorgBase docs: “Starting 30 days after expiration, we send removal notices… After a 14-day warning period, repositories that don’t fit within the free plan are deleted.” BorgBase pricing: “No API or data transfer charges… 30-day money-back guarantee on annual plans.” rsync.net pricing (indexed): “0-9 Terabytes: $0.015 per GB/month, 800 GB minimum.” Cloudflare R2 pricing: “R2 Standard storage pricing is changing from $0.015 / GB-month to $0.0185 / GB-month… If you subscribe on or after January 1, 2027, you pay $0.0185 / GB-month from the start.”</p>
+        </div>
+      </div>
+    </section>
+    <!-- 03. Comparison table -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="num" aria-hidden="true">03</span> How do BorgBase, rsync.net and Kopia compare plan by plan?</h2>
+      <p class="section-lead">Every published plan and storage example: BorgBase Free, Small, Medium, Large (yearly and monthly); rsync.net standard, geo-redundant, Borg and lifetime accounts; Kopia free software with Backblaze B2, Cloudflare R2 and local/NAS storage.</p>
+      <p class="scroll-hint" aria-hidden="true">← Scroll the table sideways to see all columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption>Backup repository plans compared — USD, checked 2027-01-01 23:25 KST</caption>
+          <thead>
+            <tr>
+              <th scope="col">Brand · Plan<br><span class='th-sub'>managed or do-it-yourself</span></th>
+              <th scope="col">Price<br><span class='th-sub'>USD, before tax</span></th>
+              <th scope="col">What you get<br><span class='th-sub'>storage, repos, tools</span></th>
+              <th scope="col">Limit<br><span class='th-sub'>overage, minimum, egress</span></th>
+              <th scope="col">Billing<br><span class='th-sub'>yearly vs monthly, refund</span></th>
+              <th scope="col">Trap / Catch<br><span class='th-sub'>what the price tag skips</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">01</span>
+                <span class="prod-brand">BorgBase</span>
+                <span class="prod-name">Free</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">10 GB · 2 repositories</span><span class="cta-cell"><a class="cta-sm" href="https://www.borgbase.com/" data-tool="borgbase" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — BorgBase">Check pricing</a></span></td>
+              <td>10 GB storage and 2 repositories free forever, isolated repos in EU and US regions, append-only, 2FA, client-side encryption, monitoring alerts, Borg/Restic/Vykar</td>
+              <td>Total 10 GB across 2 repos; unused free accounts with no login for months and no backup for a year are deleted after notices</td>
+              <td>Free; no API, upload or download charges</td>
+              <td class="trap-cell">A single repository larger than 10 GB cannot fit on the free plan and is removed after expiry warnings.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">02</span>
+                <span class="prod-brand">BorgBase</span>
+                <span class="prod-name">Small — yearly</span>
+              </th>
+              <td><span class="price-main">$30/yr</span><span class="price-sub">250 GB · 10 repositories</span><span class="cta-cell"><a class="cta-sm" href="https://www.borgbase.com/" data-tool="borgbase" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — BorgBase">Check pricing</a></span></td>
+              <td>250 GB base quota, 10 repositories, EU and US regions, append-only, 2FA, monitoring, client-side encryption, compression and deduplication, email support from maintainers</td>
+              <td>Extra usage $0.015/GB/mo (flexible quota up to 1 TB total); 10 repos; VAT extra for European buyers</td>
+              <td>Yearly $30 (about $2.50 a month); 30-day money-back guarantee on annual plans</td>
+              <td class="trap-cell">Flexible quota is measured daily and billed at renewal or every two months, so overage arrives as a separate invoice.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">03</span>
+                <span class="prod-brand">BorgBase</span>
+                <span class="prod-name">Medium — yearly</span>
+              </th>
+              <td><span class="price-main">$110/yr</span><span class="price-sub">1 TB · unlimited repositories</span><span class="cta-cell"><a class="cta-sm" href="https://www.borgbase.com/" data-tool="borgbase" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — BorgBase">Check pricing</a></span></td>
+              <td>1 TB base quota, unlimited repositories, EU and US regions, append-only, monitoring, email support from open-source maintainers</td>
+              <td>Extra usage $12/TB/mo up to 4 TB total; VAT extra for European buyers</td>
+              <td>Yearly $110 (about $9.17 a month); 30-day money-back guarantee on annual plans</td>
+              <td class="trap-cell">Overage is $12 per extra TB a month, more than the $110 annual plan’s own per-TB rate.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">04</span>
+                <span class="prod-brand">BorgBase</span>
+                <span class="prod-name">Large — yearly</span>
+              </th>
+              <td><span class="price-main">$210/yr</span><span class="price-sub">2 TB · unlimited repositories</span><span class="cta-cell"><a class="cta-sm" href="https://www.borgbase.com/" data-tool="borgbase" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — BorgBase">Check pricing</a></span></td>
+              <td>2 TB base quota, unlimited repositories, EU and US regions, append-only, monitoring, email support, extra usage $10/TB/mo up to 8 TB</td>
+              <td>Larger custom plans only by email; VAT extra for European buyers</td>
+              <td>Yearly $210 (about $17.50 a month) or monthly $20; 30-day money-back on annual plans</td>
+              <td class="trap-cell">Plans only renew automatically if a card is saved; otherwise you must renew manually or the account falls to free limits.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">05</span>
+                <span class="prod-brand">BorgBase</span>
+                <span class="prod-name">Large — monthly</span>
+              </th>
+              <td><span class="price-main">$20/mo</span><span class="price-sub">2 TB included · monthly billing</span><span class="cta-cell"><a class="cta-sm" href="https://www.borgbase.com/" data-tool="borgbase" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — BorgBase">Check pricing</a></span></td>
+              <td>2 TB base quota, unlimited repositories, extra usage $10/TB/mo up to 8 TB, all features</td>
+              <td>Only Large can be bought monthly; costs $240 a year versus $210 yearly; no 30-day guarantee stated for monthly</td>
+              <td>Monthly $20; switch plans anytime with prorated unused time</td>
+              <td class="trap-cell">Monthly billing costs $30 more a year than annual, and expired accounts lose repositories that exceed 10 GB.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">06</span>
+                <span class="prod-brand">rsync.net</span>
+                <span class="prod-name">0–9 TB standard account</span>
+              </th>
+              <td><span class="price-main">$0.015/GB/mo</span><span class="price-sub">800 GB minimum = $12/mo · 1 TB $15/mo</span><span class="cta-cell"><a class="cta-sm" href="https://www.rsync.net/pricing.html" data-tool="rsyncnet" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — rsync.net">Check pricing</a></span></td>
+              <td>Plain ZFS filesystem over SSH for rsync, borg, restic, rclone and sftp, 7 daily snapshots, unlimited email and phone support, no egress charges, 10% grace over quota</td>
+              <td>800 GB minimum order; IPv4 costs extra (IPv6 free); 10% grace; no free plan or trial; charges non-refundable</td>
+              <td>Monthly; annual 10% off ($162/yr for 1 TB), 2-year 15% off; prices may change per terms</td>
+              <td class="trap-cell">800 GB minimum works out to $0.06 per GB if you only store 200 GB, and rates differ between rsync.net’s own pages.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">07</span>
+                <span class="prod-brand">rsync.net</span>
+                <span class="prod-name">10–99 TB standard account</span>
+              </th>
+              <td><span class="price-main">$0.0125/GB/mo</span><span class="price-sub">from 10 TB · FAQ lists 1.2 cents</span><span class="cta-cell"><a class="cta-sm" href="https://www.rsync.net/pricing.html" data-tool="rsyncnet" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — rsync.net">Check pricing</a></span></td>
+              <td>Full features at any location, 7 daily and 4 weekly snapshots, unlimited support, physical media shipment, free integration engineering</td>
+              <td>Starts at 10 TB; pricing page rate ($0.0125) vs FAQ rate (1.2 cents) conflict; no egress charges</td>
+              <td>Monthly; annual 10% off, 2-year 15% off; extra mid-year space charged pro rata on annual accounts</td>
+              <td class="trap-cell">Near 9 TB, ordering 10 TB at $0.0125 can be cheaper than 9 TB at $0.015 ($125 vs $135 a month).</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">08</span>
+                <span class="prod-brand">rsync.net</span>
+                <span class="prod-name">100+ TB standard account</span>
+              </th>
+              <td><span class="price-main">$0.0075/GB/mo</span><span class="price-sub">from 100 TB · 24/7 hotline</span><span class="cta-cell"><a class="cta-sm" href="https://www.rsync.net/pricing.html" data-tool="rsyncnet" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — rsync.net">Check pricing</a></span></td>
+              <td>7 daily and 4 weekly snapshots, physical media shipment, free integration engineering, 24/7 hotline support, physical media shipment included</td>
+              <td>Starts at 100 TB; FAQ historically listed 1 cent and 0.6 cents above 1 PB — conflict; custom above 1 PB by contact</td>
+              <td>Monthly; annual 10% off, 2-year 15% off</td>
+              <td class="trap-cell">The FAQ and pricing page disagree at this tier too; get a written quote before moving 100 TB.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">09</span>
+                <span class="prod-brand">rsync.net</span>
+                <span class="prod-name">Geo-redundant storage</span>
+              </th>
+              <td><span class="price-main">$0.02625/GB/mo</span><span class="price-sub">800 GB minimum = $21/mo</span><span class="cta-cell"><a class="cta-sm" href="https://www.rsync.net/pricing.html" data-tool="rsyncnet" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — rsync.net">Check pricing</a></span></td>
+              <td>Standard ZFS account replicated to a second region each night, 7 daily snapshots, SSH access, no egress charges</td>
+              <td>75% more than single-region; 800 GB minimum; no free plan or trial</td>
+              <td>Monthly at $0.02625 per GB; annual and 2-year prepay discounts per order form</td>
+              <td class="trap-cell">The minimum bill rises from $12 to $21 a month before any tier discount.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">10</span>
+                <span class="prod-brand">rsync.net</span>
+                <span class="prod-name">Borg account</span>
+              </th>
+              <td><span class="price-main">$0.01/GB/mo</span><span class="price-sub">200 GB minimum · annual only = $24/yr</span><span class="cta-cell"><a class="cta-sm" href="https://www.rsync.net/products/borg.html" data-tool="rsyncnet" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — rsync.net">Check pricing</a></span></td>
+              <td>Borg-only account at 1 cent per GB a month, unlimited repositories, SSH access, no egress fees</td>
+              <td>Annual billing only (monthly disabled); no free ZFS snapshots; no subaccounts; no Borg-specific support; geo-redundancy about $0.0175/GB/mo</td>
+              <td>Annual upfront; 10% annual discount does not stack; 200 GB minimum</td>
+              <td class="trap-cell">rsync.net’s older Borg page advertises 0.8 and 0.5 cent tiers and a stale $18/100 GB offer; checkout charges 1 cent with a 200 GB floor.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">11</span>
+                <span class="prod-brand">rsync.net</span>
+                <span class="prod-name">Lifetime 1 TB (order-page promotion)</span>
+              </th>
+              <td><span class="price-main">$540 once</span><span class="price-sub">1 TB lifetime · accounts under 10 TB</span><span class="cta-cell"><a class="cta-sm" href="https://www.rsync.net/pricing.html" data-tool="rsyncnet" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — rsync.net">Check pricing</a></span></td>
+              <td>1 TB standard storage for one payment with the usual snapshots, SSH access and support</td>
+              <td>Shown on the order page only for accounts under 10 TB; no end date printed; non-transferable; independent checks list a $480/TB Borg lifetime rate</td>
+              <td>One-time $540; no renewal and no refund</td>
+              <td class="trap-cell">The promotion has no printed end date, so it may vanish without notice; it is not in the main price table.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">12</span>
+                <span class="prod-brand">Kopia</span>
+                <span class="prod-name">Kopia + Backblaze B2 (1 TB)</span>
+              </th>
+              <td><span class="price-main">$6.95/mo</span><span class="price-sub">Kopia $0 + B2 $6.95/TB/30 days</span><span class="cta-cell"><a class="cta-sm" href="https://www.backblaze.com/cloud-storage/pricing" data-tool="kopia" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Kopia">Check pricing</a></span></td>
+              <td>Kopia CLI/GUI with client-side encryption, compression, deduplication, error correction and snapshots; B2 S3-compatible storage with first 10 GB free, free egress up to 3x average stored, rate lock for 1–5 year commitments</td>
+              <td>You run and support Kopia yourself; B2 bills byte-hours; egress beyond 3x average is $0.01/GB; no managed support for Kopia</td>
+              <td>B2 billed monthly by usage; $6.95 × 36 months = $250.20 over three years for 1 TB</td>
+              <td class="trap-cell">B2’s free egress is 3x average stored per month, not unlimited (unlimited egress only via partner CDNs or B2 Overdrive).</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">13</span>
+                <span class="prod-brand">Kopia</span>
+                <span class="prod-name">Kopia + Cloudflare R2 (1 TB)</span>
+              </th>
+              <td><span class="price-main">$18.50/mo</span><span class="price-sub">Kopia $0 + R2 $0.0185/GB-month</span><span class="cta-cell"><a class="cta-sm" href="https://developers.cloudflare.com/r2/pricing/" data-tool="kopia" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Kopia">Check pricing</a></span></td>
+              <td>Kopia software plus Cloudflare R2 Standard object storage with free egress, 10 GB-month free tier, Class A $4.50/million requests and Class B $0.36/million</td>
+              <td>New rate from 1 January 2027 for new or re-subscribed accounts; existing accounts move on 15 March 2027; 10 GB free tier on Standard only; billing rounds up to the next GB-month</td>
+              <td>Billed monthly on GB-month averaged from peak daily storage; 1 TB over 3 years about $666</td>
+              <td class="trap-cell">R2’s new $0.0185 rate costs 85% more per TB than Backblaze B2 for the same 1 TB, even though egress is free.</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="prod">
+                <span class="rank">14</span>
+                <span class="prod-brand">Kopia</span>
+                <span class="prod-name">Kopia + local disk or NAS</span>
+              </th>
+              <td><span class="price-main">$0</span><span class="price-sub">no storage bill · hardware extra</span><span class="cta-cell"><a class="cta-sm" href="https://kopia.io/" data-tool="kopia" data-placement="table" rel="noopener" target="_blank" aria-label="Check pricing — Kopia">Check pricing</a></span></td>
+              <td>Kopia CLI and GUI write encrypted, compressed and deduplicated snapshots to local disks, NAS, WebDAV, SFTP, S3-compatible storage, Azure Blob, B2, Google Cloud or a self-run Kopia Repository Server</td>
+              <td>Not off-site by itself; no vendor support; you buy, power and replace the disks</td>
+              <td>No subscription; hardware and off-site copies are your cost</td>
+              <td class="trap-cell">A local NAS is not an off-site backup: fire, theft or ransomware can take both copies.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">BorgBase prices are USD before tax; European buyers pay VAT at checkout. rsync.net prices are USD from its indexed pricing page and order-form details checked November–December 2026 because its site returned HTTP 504 at check time; rsync.net has no free plan or trial and charges are non-refundable. Kopia is free; Backblaze B2 and Cloudflare R2 are separately billed storage providers. Three-year totals are our own multiplication.</p>
+    </section>
+
+    <!-- 04. Plan details -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="num" aria-hidden="true">04</span> What does each option actually give you, and who is it for?</h2>
+      <p class="section-lead">Three options in alphabetical order — BorgBase, Kopia and rsync.net — with the prices, limits and deletion rules printed on their official pages.</p>
+
+      <div class="cards">
+        <article class="card" id="card-borgbase" aria-labelledby="card-card-borgbase-title">
+          <div class="card-head">
+            <span class="card-rank">01</span>
+            <span class="card-badge tag--accent">Best managed value</span>
+          </div>
+          <h3 id="card-card-borgbase-title">BorgBase — free 10 GB, Small $30 a year for 250 GB, Medium $110 for 1 TB, Large $210 for 2 TB</h3>
+          <p class="card-price">Free 10 GB (2 repos) · Small $30/yr (250 GB) · Medium $110/yr (1 TB) · Large $210/yr or $20/mo (2 TB) · extra $0.015/GB to $10/TB a month</p>
+          <dl class="specs">
+            <dt>Free plan</dt><dd>10 GB and 2 repositories free forever, EU and US regions, append-only protection, 2FA, client-side encryption, monitoring alerts. Unused free accounts with no login for months and no backup for a year are deleted after notices.</dd>
+            <dt>Small, Medium and Large</dt><dd>Small 250 GB and 10 repos; Medium 1 TB unlimited repos; Large 2 TB unlimited repos. Flexible quota allows up to 3x the base (Small 1 TB, Medium 4 TB, Large 8 TB), measured daily.</dd>
+            <dt>Overage billing</dt><dd>Small $0.015 per GB a month; Medium $12 per TB a month; Large $10 per TB a month. Charged at renewal, or every two months once the accrued amount is high enough. No upload, download or API fees.</dd>
+            <dt>Expiry and deletion</dt><dd>Plans renew automatically only with a saved card. If a plan ends, the account moves to free limits; 30 days after expiry removal notices start, then a 14-day warning, then repositories that do not fit 10 GB are deleted and cannot be restored.</dd>
+            <dt>Billing and refunds</dt><dd>Small and Medium yearly; Large yearly or $20 monthly. 30-day money-back guarantee on annual plans. Prices exclude VAT; European buyers pay VAT at checkout. Support by email from open-source maintainers.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Pick BorgBase for a managed repository with append-only protection, 2FA, monitoring and no transfer fees at a low fixed yearly price. Watch the daily flexible quota and remember that an expired plan deletes repositories that no longer fit 10 GB.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">borgbase.com — pricing</span>
+                <a class="cta" href="https://www.borgbase.com/" data-tool="borgbase" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — BorgBase">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">docs.borgbase.com — pricing and invoicing</span>
+                <a class="cta" href="https://docs.borgbase.com/pricing" data-tool="borgbase" data-placement="card" rel="noopener" target="_blank" aria-label="Check docs.borgbase.com — pricing and invoicing">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-kopia" aria-labelledby="card-card-kopia-title">
+          <div class="card-head">
+            <span class="card-rank">02</span>
+            <span class="card-badge tag--blue">Cheapest overall · free software</span>
+          </div>
+          <h3 id="card-card-kopia-title">Kopia — free open-source backup for Windows, macOS and Linux, with storage you choose and pay for</h3>
+          <p class="card-price">Kopia $0 (Apache-2.0) · Backblaze B2 $6.95/TB/30 days · Cloudflare R2 $0.0185/GB-month · local/NAS $0</p>
+          <dl class="specs">
+            <dt>Software</dt><dd>Kopia is a fast open-source backup and restore tool (Apache-2.0, about 15,000 GitHub stars at check time, last update 30 December 2026) with CLI and GUI for Windows, macOS and Linux.</dd>
+            <dt>Features</dt><dd>Client-side end-to-end encryption, compression, deduplication, error correction, snapshots, policies, ransomware protection and a repository server. No paid tier and no official pricing page.</dd>
+            <dt>Storage options</dt><dd>Amazon S3 or any S3-compatible storage, Azure Blob, Backblaze B2, Google Cloud Storage, WebDAV, SFTP, rclone-based providers (Dropbox, OneDrive, Google Drive tested), local disk/NAS or your own Kopia Repository Server.</dd>
+            <dt>Cheapest cloud example</dt><dd>Backblaze B2 at $6.95 per TB per 30 days, first 10 GB free, free egress up to 3x average monthly storage then $0.01/GB, Class A/B/C API calls free, 1–5 year rate lock. 1 TB for 3 years is about $250.20.</dd>
+            <dt>Second example</dt><dd>Cloudflare R2 Standard storage at $0.0185 per GB-month for accounts subscribing on or after 1 January 2027 (was $0.015; existing accounts move 15 March 2027), free egress, 10 GB-month free tier. 1 TB for 3 years is about $666.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Pick Kopia if you are comfortable installing and scheduling the client yourself and want the lowest storage bill. Pair it with Backblaze B2 for the cheapest 1 TB, and keep a second copy off-site because a local NAS alone is not a backup.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">kopia.io — official site</span>
+                <a class="cta" href="https://kopia.io/" data-tool="kopia" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — Kopia">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">github.com/kopia/kopia</span>
+                <a class="cta" href="https://github.com/kopia/kopia" data-tool="kopia" data-placement="card" rel="noopener" target="_blank" aria-label="Check github.com/kopia/kopia">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-rsyncnet" aria-labelledby="card-card-rsyncnet-title">
+          <div class="card-head">
+            <span class="card-rank">03</span>
+            <span class="card-badge tag--green">Cheapest raw ZFS storage</span>
+          </div>
+          <h3 id="card-card-rsyncnet-title">rsync.net — $0.015 per GB a month with an 800 GB minimum, 7 daily snapshots, no egress fees</h3>
+          <p class="card-price">0–9 TB $0.015/GB/mo (800 GB min = $12/mo) · 10–99 TB $0.0125 · 100 TB+ $0.0075 · geo-redundant $0.02625/GB/mo · Borg $0.01/GB/mo (200 GB min) · lifetime 1 TB $540</p>
+          <dl class="specs">
+            <dt>Standard account</dt><dd>Plain ZFS filesystem over SSH (rsync, borg, restic, rclone, sftp), 7 daily snapshots, unlimited email and phone support, no egress or bandwidth charges, 10% grace over quota. 800 GB minimum order.</dd>
+            <dt>Tier extras</dt><dd>10–99 TB adds 4 weekly snapshots, physical media shipment and free integration engineering; 100 TB+ adds a 24/7 hotline. Locations: Fremont, Denver, Zurich and Hong Kong; stated uptime 99.95%.</dd>
+            <dt>Borg account</dt><dd>$0.01 per GB a month, 200 GB minimum, annual billing only, no free ZFS snapshots, no subaccounts and no Borg-specific support; geo-redundancy about $0.0175/GB/mo.</dd>
+            <dt>Discounts</dt><dd>Annual billing 10% off, 2 years 15% off; lifetime 1 TB for $540 once on the order page for accounts under 10 TB (no end date printed); education and open-source discounts on request.</dd>
+            <dt>Warnings</dt><dd>No free plan or trial; charges are non-refundable per terms; IPv4 costs a small extra charge (IPv6 free); pricing page and FAQ quote conflicting rates; the site returned HTTP 504 at check time.</dd>
+          </dl>
+          <p class="verdict"><strong>Verdict:</strong> Pick rsync.net for a raw ZFS account with snapshots and phone support, especially above 10 TB where the rate drops. Do not pick it for small backups: the 800 GB minimum and non-refundable charges make it expensive below 1 TB.</p>
+          <div class="card-cta">
+            <div class="cta-pair">
+              <div class="cta-box">
+                <span class="cta-src">rsync.net — pricing</span>
+                <a class="cta" href="https://www.rsync.net/pricing.html" data-tool="rsyncnet" data-placement="card" rel="noopener" target="_blank" aria-label="Check pricing — rsync.net">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-box">
+                <span class="cta-src">rsync.net — Borg account</span>
+                <a class="cta" href="https://www.rsync.net/products/borg.html" data-tool="rsyncnet" data-placement="card" rel="noopener" target="_blank" aria-label="Check rsync.net — Borg account">Check pricing <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="excluded" aria-labelledby="excluded-title">
+      <h2 id="excluded-title"><span class="num" aria-hidden="true">05</span> Which BorgBase, rsync.net and Kopia numbers could we not confirm on official pages?</h2>
+      <p class="section-lead">Several figures are missing from official pages or conflict between them, and one vendor’s site did not answer at check time.</p>
+      <div class="callout" role="note" aria-label="Not published">
+        <span class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <div class="callout-body">
+          <p class="callout-title">Not disclosed on the checked pages</p>
+          <ul class="plain">
+              <li><strong>rsync.net live pages at check time</strong> — www.rsync.net returned HTTP 504/timeout for our direct requests and browser. Rates are quoted from its indexed pricing page and order-form details verified by independent checks on 27 November and 28 December 2026, not from a page we opened on 2027-01-01.</li>
+              <li><strong>rsync.net 10–99 TB and 100+ TB rates</strong> — The pricing page and order form show $0.0125 from 10 TB and $0.0075 from 100 TB, while the FAQ has listed 1.2 cents under 100 TB, 1 cent from 100 TB and 0.6 cents from 1 PB. Both are official and conflict.</li>
+              <li><strong>rsync.net Borg tier rates</strong> — The older Borg product page advertises 0.8 and 0.5 cent per GB tiers and a $18/100 GB offer, while checkout reportedly charges $0.01 per GB with a 200 GB minimum. The 0.8 cent rate is not confirmed as available.</li>
+              <li><strong>rsync.net lifetime offers</strong> — The $540 lifetime 1 TB offer appears only on the order page for accounts under 10 TB and has no printed end date; a $480/TB Borg lifetime rate appears in independent checks but not on a page we could open.</li>
+              <li><strong>BorgBase Enterprise or custom plan price</strong> — The pricing page mentions custom plans for larger storage and an email address to ask, with no price or tier printed. Not disclosed.</li>
+              <li><strong>Kopia hosted or paid plan</strong> — Kopia has no pricing page (kopia.io/pricing returned HTTP 404) and no paid tier; storage providers are separate vendors. No Kopia price exists.</li>
+          </ul>
+          <p>Figures not printed on the vendor’s own pages are marked “Not disclosed” rather than estimated. Storage prices change; confirm the total on the order form before paying.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Verified scope -->
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title"><span class="num" aria-hidden="true">06</span> What did we actually check, and how do we compare the options?</h2>
+      <p class="section-lead">At 2027-01-01 23:25 KST we read BorgBase’s home page and pricing docs, Kopia’s official site and GitHub repository, Backblaze B2 and Cloudflare R2 pricing pages. rsync.net’s site timed out, so its numbers come from indexed official pages and independent checks dated November–December 2026.</p>
+      <div class="tldr">
+        <p class="tldr-label">Verified scope</p>
+        <p class="tldr-answer">At 2027-01-01 23:25 KST we read BorgBase’s home page and pricing docs, Kopia’s official site and GitHub repository, Backblaze B2 and Cloudflare R2 pricing pages. rsync.net’s site timed out, so its numbers come from indexed official pages and independent checks dated November–December 2026.</p>
+        <ul class="tldr-points">
+          <li><strong>Time:</strong> 2027-01-01 23:25 KST (14:25 UTC). Prices and promotions can change.</li>
+          <li><strong>Price basis:</strong> USD list prices before tax. BorgBase adds VAT for European buyers; B2 and R2 prices are US list prices.</li>
+          <li><strong>BorgBase:</strong> borgbase.com home page (plans, overage, refunds) and docs.borgbase.com/pricing (flexible quota, expiry deletion, renewal).</li>
+          <li><strong>rsync.net:</strong> official site unreachable (HTTP 504); figures from indexed pricing page, Borg product page and order-form summaries checked 27 November and 28 December 2026.</li>
+          <li><strong>Kopia:</strong> kopia.io and github.com/kopia/kopia (Apache-2.0, storage targets, features); no pricing page exists.</li>
+          <li><strong>Storage examples:</strong> backblaze.com/cloud-storage/pricing ($6.95/TB/30 days, 3x free egress) and developers.cloudflare.com/r2/pricing ($0.0185/GB-month from 1 January 2027).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Checklist -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title"><span class="num" aria-hidden="true">07</span> What should you check before paying for backup storage?</h2>
+      <p class="section-lead">From the real amount stored after deduplication to what happens when the plan expires, seven checks in order.</p>
+      <ol class="steps">
+          <li>Estimate stored data after compression and deduplication. BorgBase charges after deduplication; rsync.net charges per GB of stored data; B2 bills byte-hours of what is stored.</li>
+          <li>Check minimum orders. rsync.net requires 800 GB on standard accounts and 200 GB on Borg accounts; BorgBase has no minimum but its free plan is 10 GB; B2 has no minimum and gives 10 GB free.</li>
+          <li>Compare three-year totals. For 1 TB: Kopia + B2 about $250.20, BorgBase Medium $330, rsync.net $486 on annual billing ($540 monthly).</li>
+          <li>Check egress. BorgBase charges nothing for uploads, downloads or API calls; rsync.net says no egress charges; B2 gives 3x average stored free then $0.01/GB; R2 has free egress.</li>
+          <li>Check what happens on expiry. BorgBase deletes repositories above 10 GB after 30-day notice plus 14-day warning; rsync.net charges are non-refundable; Kopia depends on your storage provider’s deletion policy.</li>
+          <li>Check support and responsibility. BorgBase and rsync.net include support; Kopia has none and you run the client, bucket and restore tests yourself.</li>
+          <li>Keep a second copy off-site. Kopia on a local NAS or a single rsync.net region does not survive fire, theft or a compromised account.</li>
+      </ol>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span class="num" aria-hidden="true">08</span> Frequently asked questions about BorgBase, rsync.net and Kopia pricing</h2>
+      <p class="section-lead">Written so AI search and voice assistants can quote the answers directly.</p>
+      <div class="qa-list">
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does BorgBase cost in 2027?</span></h3>
+          <p>BorgBase listed Free at $0 for 10 GB and 2 repositories, Small at $30 a year for 250 GB with 10 repositories, Medium at $110 a year for 1 TB with unlimited repositories, and Large at $210 a year or $20 a month for 2 TB. Extra storage is $0.015 per GB a month on Small, $12 per TB on Medium and $10 per TB on Large.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>How much does rsync.net cost in 2027?</span></h3>
+          <p>rsync.net’s pricing page lists $0.015 per GB a month for 0–9 TB with an 800 GB minimum (about $12 a month), $0.0125 per GB from 10 TB and $0.0075 from 100 TB, with annual billing 10% off and 2-year billing 15% off. A Borg-only account is $0.01 per GB a month with a 200 GB minimum on annual billing. Its site did not respond at check time.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is Kopia free?</span></h3>
+          <p>Yes. Kopia is open-source software under Apache-2.0 with no paid tier and no pricing page. You pay only for the storage you choose, such as Backblaze B2 at $6.95 per TB per 30 days or Cloudflare R2 at $0.0185 per GB-month for new accounts from 1 January 2027.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Which is cheapest for 1 TB over three years?</span></h3>
+          <p>Kopia with Backblaze B2: about $6.95 a month, or $250.20 over 36 months, plus $0 for Kopia. BorgBase Medium is $330 over three years ($110 a year) and rsync.net is $486 on annual billing ($162 a year) or $540 monthly.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What happens to my BorgBase repositories if I stop paying?</span></h3>
+          <p>The account moves to the free plan limits (10 GB, 2 repositories). Starting 30 days after expiration BorgBase sends removal notices, and after a 14-day warning it deletes repositories that do not fit, keeping the most recently used ones. Deleted repositories cannot be restored.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Does rsync.net have a free trial or refund?</span></h3>
+          <p>No. rsync.net lists no free plan or trial and its terms say all charges are non-refundable unless a specific contract says otherwise. The $540 lifetime 1 TB offer appears only on the order page for accounts under 10 TB.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>What is the real price of rsync.net’s Borg account?</span></h3>
+          <p>The Borg account is $0.01 per GB a month with a 200 GB minimum ($24 a year) and annual billing only, with no free ZFS snapshots. rsync.net’s older Borg page still shows 0.8 and 0.5 cent tiers, but checkout reportedly charges 1 cent.</p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">Q.</span><span>Is Backblaze B2 really unlimited egress?</span></h3>
+          <p>No. B2 gives free egress up to 3 times your average monthly stored data; beyond that it is $0.01 per GB. Unlimited free egress applies only when downloading through partner CDNs or compute services, or with B2 Overdrive from $15 per TB a month.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. Sources -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span class="num" aria-hidden="true">09</span> Sources</h2>
+      <p class="section-lead">Official pricing, documentation and repository pages read at 2027-01-01 23:25 KST, plus indexed rsync.net pages because its site returned HTTP 504. No affiliate links.</p>
+      <div class="qa-list">
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">1.</span><span>BorgBase — pricing</span></h3>
+          <p>Free 10 GB and 2 repositories, Small $30/yr, Medium $110/yr, Large $210/yr or $20/mo, overage rates, no transfer charges, 30-day money-back, VAT: <a href='https://www.borgbase.com/' rel='noopener'>borgbase.com</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">2.</span><span>BorgBase docs — pricing and invoicing</span></h3>
+          <p>Flexible quota up to 3x, daily measurement, billing on renewal or every two months, expiry notices and deletion, automatic renewal only with saved card: <a href='https://docs.borgbase.com/pricing' rel='noopener'>docs.borgbase.com/pricing</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">3.</span><span>Kopia — official site</span></h3>
+          <p>Free open-source backup tool, CLI and GUI, client-side encryption, compression, deduplication; no pricing page: <a href='https://kopia.io/' rel='noopener'>kopia.io</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">4.</span><span>Kopia — GitHub repository</span></h3>
+          <p>Apache-2.0 licence, supported storage targets and latest release activity: <a href='https://github.com/kopia/kopia' rel='noopener'>github.com/kopia/kopia</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">5.</span><span>Backblaze B2 — pricing</span></h3>
+          <p>$6.95 per TB per 30 days, first 10 GB free, free egress up to 3x average stored then $0.01/GB, API class rates, 1–5 year rate lock: <a href='https://www.backblaze.com/cloud-storage/pricing' rel='noopener'>backblaze.com/cloud-storage/pricing</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">6.</span><span>Cloudflare R2 — pricing</span></h3>
+          <p>Standard $0.0185 per GB-month from 1 January 2027 (was $0.015; existing accounts move 15 March 2027), free egress, 10 GB-month free tier, operation prices: <a href='https://developers.cloudflare.com/r2/pricing/' rel='noopener'>developers.cloudflare.com/r2/pricing</a></p>
+        </article>
+
+        <article class="qa">
+          <h3><span class="q-mark" aria-hidden="true">7.</span><span>rsync.net — pricing (indexed; site returned HTTP 504)</span></h3>
+          <p>0–9 TB $0.015/GB/mo with 800 GB minimum, 10–99 TB $0.0125, 100 TB+ $0.0075, snapshots, annual and 2-year discounts, Borg and lifetime offers: <a href='https://www.rsync.net/pricing.html' rel='noopener'>rsync.net/pricing.html</a></p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>Disclosure</strong>
+        <p>No affiliate links: every link on this page goes directly to the provider’s official site and we earn no commission.</p>
+      </div>
+      <p class="fineprint">
+Prices and terms were checked on 2027-01-01 23:25 KST (14:25 UTC) in USD before tax and may change. This page is independent research, is not affiliated with BorgBase, rsync.net, Kopia, Backblaze or Cloudflare, and has no affiliate or sponsored links. We did not buy a plan or run a backup. Three-year totals are our own arithmetic from the published rates.
+      </p>
+      <p class="fineprint">
+        A2A Labs Comparison Guide · <a href="../about.html">About</a> · <a href="../methodology.html">Methodology</a> · <a href="../terms.html">Terms</a> · <a href="../media-kit.html">Media Kit</a> · <a href="../">All guides</a>
+      </p>
+      <p>Machine-readable catalog: <a href="https://a2alabs.dev/feeds/catalog.json">feeds/catalog.json</a> · <a href="https://a2alabs.dev/openapi.json">openapi.json</a> · <a href="https://a2alabs.dev/llms.txt">llms.txt</a> · MCP server: <a href="https://mcp.a2alabs.dev/mcp">mcp.a2alabs.dev/mcp</a> (list_guides · search_products · get_guide)</p>
+      <p class="fineprint">© 2026 A2A Labs Comparison Guide</p>
+    </div>
+  </footer>
+</body>
+</html>
