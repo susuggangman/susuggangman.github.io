@@ -744,6 +744,11 @@ def scan_catalog(catalog: dict, review_queue: dict, run_now: dt.datetime) -> lis
         for product in products:
             offers = product.get("offers") or []
             if not offers:
+                # 2027-01-02: build_catalog.py 가 오퍼가 없는 상품에 offers_empty_reason 을 명시합니다
+                # (official_only · informational · platform_blocked · link_unconfirmed).
+                # 사유가 적힌 빈 오퍼는 의도된 것이라 오류로 잡지 않습니다.
+                if product.get("offers_empty_reason"):
+                    continue
                 _new_anomaly(
                     anomalies, "product_without_offers", "error",
                     "offers 가 비어 있음", item=item, product=product,

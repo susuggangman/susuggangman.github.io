@@ -1409,20 +1409,23 @@ OFFER_PRICE_OVERRIDES = {
     # 1:1 지정. Tiqets 두 오퍼(1114890 브림 · 1041446 보리얼)는 행 제목('Tiqets 1114890(브림)')이
     # 제공처 이름과 달라 가격이 비어 있던 것 → 본문에 적힌 금액으로 지정.
     # 네 오퍼 모두 '겨울 전기선 크루즈' 한 묶음에서 가장 싼 곳(보리얼 KKday)을 최저가로 계산합니다.
+    # 2027-01-02 (뮤즈 교차 검수): KKday 오퍼 두 개의 provider 에 페이지 버튼 라벨대로 배 이름(브림/보리얼)을 붙입니다.
     ("oslo-tours-tickets", "fjord"): [
         {
             "provider": "KKday",
+            "provider_label": "KKday · 브림",
             "product_id": "610414",
             "price": 65962,
             "currency": "KRW",
-            "verify": ["KKday 610414(브림)", "65,962원(2027년 1·2월 모든 날짜 같은 가격)"],
+            "verify": ["KKday 610414(브림)", "65,962원(2027년 1·2월 모든 날짜 같은 가격)", "KKday · 브림"],
         },
         {
             "provider": "KKday",
+            "provider_label": "KKday · 보리얼",
             "product_id": "585513",
             "price": 56897,
             "currency": "KRW",
-            "verify": ["KKday 585513·Tiqets 1041446(보리얼)", "2027-01-16 11:00 라이브 가이드 옵션 56,897원"],
+            "verify": ["KKday 585513·Tiqets 1041446(보리얼)", "2027-01-16 11:00 라이브 가이드 옵션 56,897원", "KKday · 보리얼"],
         },
         {
             "provider": "Tiqets · 브림",
@@ -1442,17 +1445,19 @@ OFFER_PRICE_OVERRIDES = {
     ("en-oslo-tours-tickets", "fjord"): [
         {
             "provider": "KKday",
+            "provider_label": "KKday · Brim",
             "product_id": "610414",
             "price": 49.61,
             "currency": "USD",
-            "verify": ["KKday 610414 (Brim)", "65,962 KRW ($49.61)"],
+            "verify": ["KKday 610414 (Brim)", "65,962 KRW ($49.61)", "KKday · Brim"],
         },
         {
             "provider": "KKday",
+            "provider_label": "KKday · Boreal",
             "product_id": "585513",
             "price": 42.79,
             "currency": "USD",
-            "verify": ["KKday 585513 and Tiqets 1041446 (Boreal)", "56,897 KRW ($42.79)"],
+            "verify": ["KKday 585513 and Tiqets 1041446 (Boreal)", "56,897 KRW ($42.79)", "KKday · Boreal"],
         },
         {
             "provider": "Tiqets · Brim",
@@ -1467,6 +1472,81 @@ OFFER_PRICE_OVERRIDES = {
             "price": 49.88,
             "currency": "USD",
             "verify": ["Tiqets 1041446", "$49.88 (66,324 KRW)"],
+        },
+    ],
+    # 2027-01-02 (뮤즈 교차 검수): 쇤브룬 제휴처 두 곳(가이드 투어 24개 방)은 공식 팰리스 티켓(40개 방, €42≈59,400원)과
+    # 상품 성격이 다르고 공식이 더 쌉니다 → 제휴처 가이드 투어 오퍼는 비교 불가 그룹(unknown, is_lowest=null)으로 둡니다.
+    # (공식 팰리스 티켓 오퍼는 이 뒤 OFFICIAL_OFFER_ADDITIONS 가 단일 그룹에 추가해 최저가가 됩니다.)
+    ("vienna-tours-tickets", "schonbrunn"): [
+        {
+            "provider": "Tiqets",
+            "product_id": "1111464",
+            "price": 77730,
+            "currency": "KRW",
+            "compare_group": "unknown",
+            "option_note": (
+                "Tiqets 상품은 궁전 입장+가이드 투어(24개 방)라 공식 팰리스 티켓(40개 방, €42≈59,400원)과 "
+                "상품 성격이 다르고 공식이 더 쌉니다. 그래서 가이드 투어 가격은 최저가 비교에서 제외합니다."
+            ),
+            "verify": ["가이드 투어만 팝니다", "24개 방", "40개 방", "77,730"],
+        },
+        {
+            "provider": "KKday",
+            "product_id": "602021",
+            "price": 97638,
+            "currency": "KRW",
+            "compare_group": "unknown",
+            "option_note": (
+                "KKday 상품은 궁전 우선 입장+가이드 투어(24개 방)라 공식 팰리스 티켓(40개 방, €42≈59,400원)과 "
+                "상품 성격이 다르고 공식이 더 쌉니다. 그래서 가이드 투어 가격은 최저가 비교에서 제외합니다."
+            ),
+            "verify": ["가이드 투어만 팝니다", "24개 방", "40개 방", "97,638"],
+        },
+    ],
+    ("en-vienna-tours-tickets", "schonbrunn"): [
+        {
+            "provider": "Tiqets",
+            "product_id": "1111464",
+            "price": 58.27,
+            "currency": "USD",
+            "compare_group": "unknown",
+            "option_note": (
+                "The Tiqets product is a guided tour (24 rooms) with entry, not the official Palace Ticket "
+                "(40 rooms, EUR 42 ≈ $44.53): different product and the official ticket is cheaper, so it is excluded from lowest-price comparison."
+            ),
+            "verify": ["guided tours only", "24 rooms", "40 rooms", "58.27"],
+        },
+        {
+            "provider": "KKday",
+            "product_id": "602021",
+            "price": 73.20,
+            "currency": "USD",
+            "compare_group": "unknown",
+            "option_note": (
+                "The KKday product is a skip-the-line guided tour (24 rooms), not the official Palace Ticket "
+                "(40 rooms, EUR 42 ≈ $44.53): different product and the official ticket is cheaper, so it is excluded from lowest-price comparison."
+            ),
+            "verify": ["guided tours only", "24 rooms", "40 rooms", "73.20"],
+        },
+    ],
+    # 2027-01-02 (뮤즈 교차 검수): 오슬로 패스 Tiqets 오퍼가 공식 610크로나 환산값(80,997원/$60.88)으로 되어
+    # 있던 것을 본문 Tiqets 실가로 1:1 정정합니다(24시간권 $61.10 = 81,243원).
+    ("oslo-tours-tickets", "oslo-pass"): [
+        {
+            "provider": "Tiqets",
+            "product_id": "976675",
+            "price": 81243,
+            "currency": "KRW",
+            "verify": ["Tiqets 976675는 24시간권 기준 $61.10(81,243원)부터"],
+        },
+    ],
+    ("en-oslo-tours-tickets", "oslo-pass"): [
+        {
+            "provider": "Tiqets",
+            "product_id": "976675",
+            "price": 61.10,
+            "currency": "USD",
+            "verify": ["Tiqets 976675 starts at $61.10 (81,243 KRW)"],
         },
     ],
     # 2027-01-02 승~ 여행 price:null 보완 조사(23건) — 2027-01-16(토) 방문·성인 1명·표시 최저가 기준.
@@ -1787,6 +1867,112 @@ OFFER_PRICE_OVERRIDES = {
             "verify": ["24.37"],
         },
     ],
+}
+
+# ---------------------------------------------------------------------------
+# 공식(비제휴) 오퍼 추가(2027-01-02 뮤즈 교차 검수) — 공식 가격이 제휴처보다 싸거나 상품 성격이 다를 때
+# 페이지 본문에 명시된 공식 가격·공식 URL 을 offers 에 그대로 더합니다(추측 금지: verify 문구가 페이지에 없으면 오류).
+#   · vienna-pass: 빈 패스 2일 세일 €134(≈189,520원 / $142.08) · 빈 시티카드 48시간 €31(≈43,840원 / $32.87).
+#     기존 compare_group(vienna_pass_2day · vienna_city_card_48h)에 공식 오퍼를 더해 같은 권종끼리 최저가를 다시 계산합니다.
+#   · schonbrunn: 공식 팰리스 티켓(40개 방) €42(≈59,400원 / $44.53). 제휴처 가이드 투어(24개 방)는 다른 상품(unknown, null)으로
+#     빼고 공식 팰리스 티켓만 단일 그룹 최저가로 둡니다.
+#   · oslo-pass: 공식 24시간 610크로나(80,997원 / $60.88) — Tiqets 실가(81,243원 / $61.10)보다 246원 싸서 공식 오퍼를 더합니다.
+# ---------------------------------------------------------------------------
+OFFICIAL_OFFER_ADDITIONS = {
+    ("vienna-tours-tickets", "vienna-pass"): [
+        {
+            "provider": "빈 패스 · 공식",
+            "url": "https://www.viennapass.de/en",
+            "price": 189520,
+            "currency": "KRW",
+            "compare_group": "vienna_pass_2day",
+            "verify": ["€134(약 189,520원)"],
+        },
+        {
+            "provider": "빈 시티카드 · 공식",
+            "url": "https://www.viennacitycard.at/en/vienna-city-card/",
+            "price": 43840,
+            "currency": "KRW",
+            "compare_group": "vienna_city_card_48h",
+            "verify": ["€31(약 43,840원)"],
+        },
+    ],
+    ("en-vienna-tours-tickets", "vienna-pass"): [
+        {
+            "provider": "Vienna PASS · Official",
+            "url": "https://www.viennapass.de/en",
+            "price": 142.08,
+            "currency": "USD",
+            "compare_group": "vienna_pass_2day",
+            "verify": ["EUR 134 (≈ $142.08)"],
+        },
+        {
+            "provider": "Vienna City Card · Official",
+            "url": "https://www.viennacitycard.at/en/vienna-city-card/",
+            "price": 32.87,
+            "currency": "USD",
+            "compare_group": "vienna_city_card_48h",
+            "verify": ["EUR 31 (≈ $32.87)"],
+        },
+    ],
+    ("vienna-tours-tickets", "schonbrunn"): [
+        {
+            "provider": "쇤브룬 궁전 · 공식",
+            "url": "https://www.imperialtickets.com/en/schoenbrunn-palace/grand-tour-schoenbrunn-palace/45",
+            "price": 59400,
+            "currency": "KRW",
+            "verify": ["€42(약 59,400원)"],
+        },
+    ],
+    ("en-vienna-tours-tickets", "schonbrunn"): [
+        {
+            "provider": "Schönbrunn Palace · Official",
+            "url": "https://www.imperialtickets.com/en/schoenbrunn-palace/grand-tour-schoenbrunn-palace/45",
+            "price": 44.53,
+            "currency": "USD",
+            "verify": ["EUR 42 (≈ $44.53)"],
+        },
+    ],
+    ("oslo-tours-tickets", "oslo-pass"): [
+        {
+            "provider": "오슬로 패스 · 공식",
+            "url": "https://www.visitoslo.com/activities-and-attractions/oslo-pass/prices",
+            "price": 80997,
+            "currency": "KRW",
+            "verify": ["610크로나(80,997원)"],
+        },
+    ],
+    ("en-oslo-tours-tickets", "oslo-pass"): [
+        {
+            "provider": "Oslo Pass · Official",
+            "url": "https://www.visitoslo.com/activities-and-attractions/oslo-pass/prices",
+            "price": 60.88,
+            "currency": "USD",
+            "verify": ["610 NOK ($60.88)"],
+        },
+    ],
+}
+
+# ---------------------------------------------------------------------------
+# 레거시 투어·티켓 페이지의 플랫폼 요약 카드에서 비교표 행에 없는 버튼의 1:1 가격
+# (2027-01-02) — 페이지 본문에 상품 번호와 함께 적힌 금액만 씁니다. verify 문구가 없으면 오류.
+# ---------------------------------------------------------------------------
+PLATFORM_CARD_EXTRA_OFFER_PRICES = {
+    ("granada-tours-tickets", "1128387"): {"price": 65891, "currency": "KRW", "verify": ["1128387 49.55달러(65,891원"]},
+    ("en-granada-tours-tickets", "1128387"): {"price": 65891, "currency": "KRW", "verify": ["1128387 $49.55 (KRW 65,891"]},
+    ("frankfurt-tours-tickets", "584281"): {"price": 183881, "currency": "KRW", "verify": ["584281 183,881원"]},
+    ("en-frankfurt-tours-tickets", "584281"): {"price": 183881, "currency": "KRW", "verify": ["584281 KRW 183,881"]},
+    ("geneva-tours-tickets", "846042"): {"price": 126624, "currency": "KRW", "verify": ["846042 126,624원부터"]},
+    ("en-geneva-tours-tickets", "846042"): {
+        "price": 95.09, "currency": "USD",
+        "verify": ["846042 from KRW 126,624", "$1 = KRW 1,331.63"],
+    },
+    ("hamburg-tours-tickets", "1107202"): {"price": 32244, "currency": "KRW", "verify": ["1107202 24.25달러(32,244원"]},
+    ("en-hamburg-tours-tickets", "1107202"): {"price": 32244, "currency": "KRW", "verify": ["1107202 $24.25 (KRW 32,244"]},
+    ("hamburg-tours-tickets", "977142"): {"price": 36459, "currency": "KRW", "verify": ["977142 27.42달러(36,459원"]},
+    ("en-hamburg-tours-tickets", "977142"): {"price": 36459, "currency": "KRW", "verify": ["977142 $27.42 (KRW 36,459"]},
+    ("hamburg-tours-tickets", "977145"): {"price": 47669, "currency": "KRW", "verify": ["35.85달러 · 47,669원"]},
+    ("en-hamburg-tours-tickets", "977145"): {"price": 47669, "currency": "KRW", "verify": ["Tiqets 977145 · $35.85", "$35.85 · KRW 47,669"]},
 }
 
 # ---------------------------------------------------------------------------
@@ -5101,8 +5287,12 @@ def extract_page(path, locale="ko"):
     elif page_id in KO_ESIM_PRICE_BASIS:
         apply_ko_esim_structure(page)
     apply_offer_price_overrides(page, dom, cards)
+    apply_compare_table_offers(page, dom, cards)
+    apply_platform_card_offers(page, dom, cards)
+    apply_official_offer_additions(page, dom, cards)
     apply_ai_offer_price_fixes(page, dom, cards)
     apply_offer_option_notes(page, cards)
+    apply_offers_empty_reasons(page, dom, cards)
     return page
 
 
@@ -5321,12 +5511,305 @@ def apply_offer_price_overrides(page, dom, cards):
             offer["currency"] = spec["currency"]
             if spec.get("compare_group"):
                 offer["compare_group"] = spec["compare_group"]
+            if spec.get("option_note"):
+                offer["option_note"] = spec["option_note"]
+            if spec.get("provider_label"):
+                offer["provider"] = spec["provider_label"]
         if len(used) != len(offers):
             raise ValueError(
                 f"{guide_id}/{key[1]}: OFFER_PRICE_OVERRIDES 가 지정하지 않은 offer 가 남았습니다 "
                 f"({len(offers)}개 중 {len(used)}개 지정) — 페이지 확인 후 갱신하세요."
             )
         recompute_group_lowest(offers)
+
+
+def _anchor_provider(a):
+    """cta/cta-sm 링크의 클래스·URL 로 판매처 이름을 읽습니다."""
+    href = (a.attrs.get("href") or "").strip()
+    classes = set(a.classes)
+    if "cta-sm--kkday" in classes or "cta--kkday" in classes:
+        return "KKday"
+    if "cta-sm--tiqets" in classes or "cta--tiqets" in classes:
+        return "Tiqets"
+    if "cta-sm--trip" in classes or "cta--trip" in classes:
+        return "트립닷컴"
+    if "cta-sm--klook" in classes or "cta--klook" in classes:
+        return "클룩"
+    if "cta--myrealtrip" in classes:
+        return "마이리얼트립"
+    return provider_from_url(href)
+
+
+def _last_product_id(url):
+    """제휴 리다이렉트를 풀어 URL 경로의 마지막 상품 번호(3자리 이상 숫자)를 돌려줍니다."""
+    target = unwrap_affiliate_redirect(url or "")
+    path = urlparse(target).path or ""
+    nums = re.findall(r"\d{3,}", path)
+    return nums[-1] if nums else ""
+
+
+def _parse_compare_price(price_main_text, currency, page_text):
+    """레거시 비교표 price-main 문장에서 페이지 통화 기준 가격을 읽습니다.
+
+    · KRW 페이지: '77,190원' · '43.23달러(57,487원)' · 'KRW 55,436' · '$25.31 (KRW 33,657)'.
+    · USD 페이지: '$25.31 (KRW 33,657)' · '$22.14'.
+      달러 환산 없이 KRW 만 적힌 셀(예: en-cologne 'KRW 26,665' · en-geneva 'KRW 46,314')은
+      페이지 비교표 도입부에 적힌 환율('$1 = KRW 1,329.81' 등)로 달러 환산합니다.
+    반환값: (값, 통화) 또는 (None, None).
+    """
+    if not price_main_text:
+        return None, None
+    val = parse_amount_for_currency(price_main_text, currency)
+    if val is not None:
+        return normalize_price_value(val, currency), currency
+    if currency == "KRW":
+        m = re.search(r"(?:KRW\s*|₩\s*)([0-9][0-9,]*(?:\.[0-9]+)?)", price_main_text)
+        if m:
+            return normalize_price_value(float(m.group(1).replace(",", "")), "KRW"), "KRW"
+    if currency == "USD":
+        m = re.search(r"(?:KRW\s*|₩\s*)([0-9][0-9,]*(?:\.[0-9]+)?)", price_main_text)
+        if m:
+            krw = float(m.group(1).replace(",", ""))
+            mr = re.search(r"\$1\s*=\s*KRW\s*([0-9][0-9,.]*)", page_text or "")
+            if mr:
+                rate = float(mr.group(1).replace(",", ""))
+                if rate > 0:
+                    return normalize_price_value(krw / rate, "USD"), "USD"
+            return normalize_price_value(krw, "KRW"), "KRW"
+    return None, None
+
+
+def _row_offers_from_td(td, currency, page_text):
+    """비교표 행의 한 셀(td) 안에서 cta-sm 버튼과 그 가격 블록을 1:1 로 짝지어 읽습니다."""
+    anchors = [a for a in find_all(td, tag="a") if a.has_class("cta") or a.has_class("cta-sm")]
+    if not anchors:
+        return []
+    assoc = {}
+    cur_main = None
+
+    def visit(node):
+        nonlocal cur_main
+        for ch in node.children:
+            if not isinstance(ch, Node):
+                continue
+            if ch.has_class("cell-block"):
+                has_pm = find(ch, cls="price-main") is not None
+                if has_pm:
+                    cur_main = ch
+                for a in find_all(ch, tag="a"):
+                    if any(a is x for x in anchors):
+                        assoc[id(a)] = ch if has_pm else cur_main
+            elif ch.tag == "span" and ch.has_class("cta-cell"):
+                for a in find_all(ch, tag="a"):
+                    if any(a is x for x in anchors):
+                        assoc[id(a)] = cur_main
+            else:
+                visit(ch)
+
+    st = find(td, cls="cell-stack")
+    if st is not None:
+        visit(st)
+    out = []
+    for a in anchors:
+        href = (a.attrs.get("href") or "").strip()
+        if not href or href.startswith("#"):
+            continue
+        mb = assoc.get(id(a))
+        price_main = text_of(mb, cls="price-main") if mb is not None else ""
+        price, cur = _parse_compare_price(price_main, currency, page_text)
+        offer = {"provider": _anchor_provider(a), "url": href}
+        if price is not None:
+            offer["price"] = normalize_price_value(price, cur or currency)
+            offer["currency"] = cur or currency
+        elif price_main:
+            offer["_unparsed_price"] = price_main
+        out.append(offer)
+    return out
+
+
+def apply_compare_table_offers(page, dom, cards):
+    """레거시 투어·티켓 페이지의 비교표(cta-sm 버튼)에서 상품별 오퍼를 1:1 로 채웁니다(2027-01-02).
+
+    · 첫 번째 비교표의 행(prod-name)과 상품 카드가 순서대로 1:1 (행 수=상품 수, 또는 마지막 platform 카드만 빼고 같음).
+    · 이미 오퍼가 있는 상품은 건드리지 않습니다.
+    · 셀의 price-main 금액을 그 버튼의 offer.price 로 둡니다(셀을 넘어 다른 상품 가격을 끌어오지 않음).
+    """
+    guide_id = page.get("id") or ""
+    if not guide_id.endswith(("-tours-tickets", "-tours")):
+        return
+    products = page.get("products") or []
+    if not products:
+        return
+    sec = next((s for s in find_all(dom, tag="section") if s.attrs.get("id") == "compare"), None)
+    if sec is None:
+        return
+    tables = find_all(sec, tag="table")
+    if not tables:
+        return
+    rows = [r for r in find_all(tables[0], tag="tr") if find(r, cls="prod-name") is not None]
+    if not rows:
+        return
+    if len(rows) == len(products):
+        pairs = list(zip(rows, products))
+    elif len(rows) == len(products) - 1 and products[-1].get("anchor") == "platform":
+        pairs = list(zip(rows, products))
+    else:
+        return
+    page_text = None
+    currency = page.get("currency") or "KRW"
+    for row, product in pairs:
+        if product.get("offers"):
+            continue
+        if page_text is None:
+            page_text = clean(node_text(dom))
+        offers = []
+        seen = set()
+        for td in [c for c in row.children if isinstance(c, Node) and c.tag == "td"]:
+            for o in _row_offers_from_td(td, currency, page_text):
+                if o["url"] in seen:
+                    continue
+                seen.add(o["url"])
+                if "price" not in o:
+                    raise ValueError(
+                        f"{guide_id}/{product.get('anchor')}: 비교표 버튼({o['provider']} {o['url'][:70]}) "
+                        f"의 가격을 읽지 못했습니다({o.get('_unparsed_price')!r}) — 페이지 확인 후 갱신하세요."
+                    )
+                o.pop("_unparsed_price", None)
+                offers.append(o)
+        if offers:
+            product["url"] = offers[0]["url"]
+            product["offers"] = offers
+            recompute_group_lowest(offers)
+
+
+def apply_platform_card_offers(page, dom, cards):
+    """카드 안에 cta-sm 버튼만 있는 플랫폼 요약 카드(예: granada 의 'KKday·Tiqets에서 살 수 있는 것')를 채웁니다.
+
+    · 가격은 같은 페이지의 같은 URL 오퍼(비교표 행에서 이미 읽은 값) 또는 PLATFORM_CARD_EXTRA_OFFER_PRICES 의 1:1 지정값만 씁니다.
+    · 여러 상품 버튼이 한 카드에 섞여 있으므로 compare_group='unknown', is_lowest=null 로 둡니다.
+    """
+    guide_id = page.get("id") or ""
+    products = page.get("products") or []
+    by_url = {}
+    for p in products:
+        for o in p.get("offers") or []:
+            if o.get("url") and o.get("price") is not None:
+                by_url.setdefault(o["url"], []).append(o)
+    page_text = None
+    for card, product in zip(cards, products):
+        if product.get("offers"):
+            continue
+        anchors = [a for a in find_all(card, tag="a") if a.has_class("cta-sm") or a.has_class("cta")]
+        if not anchors:
+            continue
+        if page_text is None:
+            page_text = clean(node_text(dom))
+        offers = []
+        seen = set()
+        for a in anchors:
+            href = (a.attrs.get("href") or "").strip()
+            if not href or href.startswith("#") or href in seen:
+                continue
+            seen.add(href)
+            provider = _anchor_provider(a)
+            price = None
+            cur = None
+            same = by_url.get(href) or []
+            if len(same) == 1:
+                price = same[0].get("price")
+                cur = same[0].get("currency") or page.get("currency") or "KRW"
+            else:
+                pid = _last_product_id(href)
+                spec = PLATFORM_CARD_EXTRA_OFFER_PRICES.get((guide_id, pid))
+                if spec is not None:
+                    missing = [ph for ph in spec.get("verify", []) if ph not in page_text]
+                    if missing:
+                        raise ValueError(
+                            f"{guide_id}/{product.get('anchor')}: 플랫폼 카드 버튼({pid}) 가격 근거 문구가 페이지에 없습니다 {missing}"
+                        )
+                    price = spec["price"]
+                    cur = spec["currency"]
+            if price is None:
+                raise ValueError(
+                    f"{guide_id}/{product.get('anchor')}: 플랫폼 카드 버튼({href[:80]})의 가격을 확인하지 못했습니다 — "
+                    "PLATFORM_CARD_EXTRA_OFFER_PRICES 에 추가하거나 페이지를 확인하세요."
+                )
+            offers.append({
+                "provider": provider,
+                "url": href,
+                "price": normalize_price_value(price, cur),
+                "currency": cur,
+                "is_lowest": None,
+                "compare_group": "unknown",
+            })
+        if offers:
+            product["url"] = offers[0]["url"]
+            product["offers"] = offers
+            recompute_group_lowest(offers)
+
+
+def apply_official_offer_additions(page, dom, cards):
+    """OFFICIAL_OFFER_ADDITIONS 대상 카드에 페이지 본문으로 확인한 공식(비제휴) 오퍼를 더합니다(2027-01-02)."""
+    guide_id = page.get("id") or ""
+    if not any(k[0] == guide_id for k in OFFICIAL_OFFER_ADDITIONS):
+        return
+    page_text = clean(node_text(dom))
+    for card, product in zip(cards, page.get("products") or []):
+        key = (guide_id, product.get("anchor") or "")
+        for spec in OFFICIAL_OFFER_ADDITIONS.get(key, []):
+            missing = [ph for ph in spec.get("verify", []) if ph not in page_text]
+            if missing:
+                raise ValueError(
+                    f"{guide_id}/{key[1]}: OFFICIAL_OFFER_ADDITIONS 근거 문구가 페이지 본문에 없습니다 {missing}"
+                )
+            offers = product.get("offers") or []
+            if any(o.get("url") == spec["url"] and o.get("provider") == spec["provider"] for o in offers):
+                continue
+            o = {
+                "provider": spec["provider"],
+                "url": spec["url"],
+                "price": normalize_price_value(spec["price"], spec["currency"]),
+                "currency": spec["currency"],
+                "is_lowest": None,
+            }
+            if spec.get("compare_group"):
+                o["compare_group"] = spec["compare_group"]
+            offers.append(o)
+            product["offers"] = offers
+            if not product.get("url"):
+                product["url"] = offers[0]["url"]
+            recompute_group_lowest(offers)
+
+
+def apply_offers_empty_reasons(page, dom, cards):
+    """오퍼가 없는 상품에 offers:[] 와 offers_empty_reason 을 명시합니다(2027-01-02).
+
+    · platform_blocked  : 제휴처가 조회 시점 접속 차단되어 가격 미공개(예: 공항 픽업 클룩)
+    · link_unconfirmed  : 제휴 링크(상품 번호)를 확인하지 못해 정보만 실은 상품(예: led-desk-lamp 필립스)
+    · informational     : 제휴 오퍼 없이 공식 요금·규정만 안내하는 상품(공항 교통·일정 합계·수수료 규정 가이드)
+    · official_only     : 공식 판매처에서만 살 수 있거나 제휴처에 상품이 없는 투어·티켓 상품
+    """
+    guide_id = page.get("id") or ""
+    disclosure = page.get("disclosure") or ""
+    for card, product in zip(cards, page.get("products") or []):
+        if product.get("offers"):
+            product.pop("offers_empty_reason", None)
+            continue
+        product["offers"] = []
+        card_text = clean(node_text(card))
+        low = card_text.lower()
+        if "포함하지 않" in disclosure:
+            # 제휴 링크 없이 공식 규정·요금만 안내하는 가이드(항공 수하물·예약 수수료·해외 카드/ATM)
+            reason = "informational"
+        elif ("차단" in card_text or "blocked" in low) and ("미공개" in card_text or "not disclosed" in low):
+            reason = "platform_blocked"
+        elif "쿠팡 링크 미확인" in card_text or "링크 없이 정보만" in disclosure:
+            reason = "link_unconfirmed"
+        elif guide_id.endswith("-transport") or guide_id.endswith("-itinerary-total-cost"):
+            reason = "informational"
+        else:
+            reason = "official_only"
+        product["offers_empty_reason"] = reason
 
 
 def apply_ai_offer_price_fixes(page, dom, cards):
@@ -8110,7 +8593,7 @@ def build_lite_feeds(catalog):
                 "disclosure": it.get("disclosure") or "",
             }
             dprod = {}
-            for k in ("name", "badge", "price", "price_note", "price_detail", "highlights", "verdict", "url", "offers"):
+            for k in ("name", "badge", "price", "price_note", "price_detail", "highlights", "verdict", "url", "offers", "offers_empty_reason"):
                 if k in p:
                     dprod[k] = p.get(k)
             dpath = detail_dir / dkey
