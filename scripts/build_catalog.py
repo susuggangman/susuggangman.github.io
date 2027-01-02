@@ -7358,9 +7358,12 @@ def build_lite_feeds(catalog):
     list_dir = base_dir / "list"
     full_dir = base_dir / "full"
     search_dir = base_dir / "search"
-    for d in (list_dir, full_dir, search_dir):
+    detail_dir = base_dir / "detail"
+    for d in (list_dir, full_dir, search_dir, detail_dir):
         d.mkdir(parents=True, exist_ok=True)
-    written = {"list": set(), "full": set(), "search": set()}
+    written = {"list": set(), "full": set(), "search": set(), "detail": set()}
+    detail_files = 0
+    detail_bytes = 0
 
     # 1) 목록 메타 샤드 — 카테고리별(cat-<slug> 와 같은 순서)
     used_slugs = set()
@@ -7512,6 +7515,24 @@ def build_lite_feeds(catalog):
                 for ri in range(len(bruns) - 1):
                     if blob[bruns[ri][1]:bruns[ri + 1][0]] == " ":
                         r_add(blob[bruns[ri][0]:bruns[ri + 1][1]], pid)
+            # 검색 결과 1건 조립용 상세 레코드(상품별 파일) — flattenProductProduct 가 쓰는 필드만 그대로 보존
+            dkey = f"{it.get('id')}-{pi}.json"
+            dguide = {
+                "id": it.get("id"), "title": it.get("title"), "url": it.get("url"),
+                "locale": it.get("locale") or "ko", "currency": it.get("currency") or "",
+                "category": it.get("category"), "updated_at": it.get("updated_at"),
+                "disclosure": it.get("disclosure") or "",
+            }
+            dprod = {}
+            for k in ("name", "badge", "price", "price_note", "price_detail", "highlights", "verdict", "url", "offers"):
+                if k in p:
+                    dprod[k] = p.get(k)
+            dpath = detail_dir / dkey
+            dtext = json.dumps({"guide": dguide, "product": dprod}, ensure_ascii=False, separators=(",", ":")) + "\n"
+            dpath.write_text(dtext, encoding="utf-8")
+            written["detail"].add(dkey)
+            detail_files += 1
+            detail_bytes += len(dtext.encode("utf-8"))
 
     # 버킷에 기록
     B = LITE_SEARCH_BUCKET_COUNT
@@ -7570,7 +7591,7 @@ def build_lite_feeds(catalog):
 
     # 이번 실행에서 만들지 않은 옛 파일 정리
     removed = 0
-    for kind, d in (("list", list_dir), ("full", full_dir), ("search", search_dir)):
+    for kind, d in (("list", list_dir), ("full", full_dir), ("search", search_dir), ("detail", detail_dir)):
         for old in d.glob("*.json"):
             if old.name not in written[kind]:
                 old.unlink()
@@ -7590,6 +7611,13 @@ def build_lite_feeds(catalog):
             "full_total_bytes": full_bytes,
             "categories": list_categories,
             "locales": locale_lists,
+        },
+        "detail": {
+            "dir": f"{LITE_DIR_NAME}/detail/",
+            "url_pattern": f"{SITE_URL}feeds/{LITE_DIR_NAME}/detail/{{id}}-{{product_index}}.json",
+            "files": detail_files,
+            "bytes": detail_bytes,
+            "note": "검색 결과 조립용 — 가이드 메타 + 상품 1개(flattenProductProduct 입력 필드 그대로). id는 가이드 id, product_index는 products[] 순번.",
         },
         "search": {
             "dir": f"{LITE_DIR_NAME}/search/",
@@ -7619,6 +7647,7 @@ def build_lite_feeds(catalog):
         "full_shards": full_files, "full_bytes": full_bytes,
         "search_files": search_files, "search_bytes": search_bytes,
         "guide_chunks": guide_chunks, "removed_stale": removed,
+        "detail_files": detail_files, "detail_bytes": detail_bytes,
     }
     return lite_meta, stats
 
@@ -8105,7 +8134,7 @@ def main():
             f"wrote feeds/lite/ — list_shards={lite_stats.get('list_shards', 0)} ({lite_stats.get('list_bytes', 0)}B), "
             f"full_shards={lite_stats.get('full_shards', 0)} ({lite_stats.get('full_bytes', 0)}B), "
             f"search_files={lite_stats.get('search_files', 0)} ({lite_stats.get('search_bytes', 0)}B), "
-            f"guide_chunks={lite_stats.get('guide_chunks', 0)}, removed_stale={lite_stats.get('removed_stale', 0)}"
+            f"guide_chunks={lite_stats.get('guide_chunks', 0)}, detail_files={lite_stats.get('detail_files', 0)} ({lite_stats.get('detail_bytes', 0)}B), removed_stale={lite_stats.get('removed_stale', 0)}"
         )
     en_index = build_en_index(catalog)
     if en_index:
