@@ -7,7 +7,9 @@
 (실제 반영은 08:00 KST 정기 배포 때 사람/지니가 리포트를 확인한 뒤 합니다.)
 
 점검 내용
-1) 차단 없이 접근 가능한 공식 URL(링크) 상태: 200 / 3xx / 404 / 403 / error 구분
+1) 차단 없이 접근 가능한 공식 URL(링크) 상태: 2xx(ok) / 404·410(broken) / 403·429·400·타임아웃·연결 실패·5xx(blocked) 구분
+   — 페이지가 없어졌다는 증거인 404·410 만 broken 으로 세고, 봇 차단·요청 거부(400·403·429 등)·타임아웃·연결 실패·5xx 는
+     blocked 로 분리해 판정 URL·HTTP 상태·사유를 함께 기록합니다(2027-01-02).
 2) `catalog.json` 데이터 정합성 스캔(외부 요청 0회)
    - is_lowest 표시와 실제 최저가 불일치
    - 가격 누락 · 0 이하 이상치
@@ -80,7 +82,9 @@ REQUEST_TIMEOUT_S = 8.0
 REQUEST_ATTEMPTS = 2
 RETRY_BACKOFF_S = 1.0
 RETRY_HTTP_STATUS = {429, 500, 502, 503, 504}
-BLOCKED_HTTP_STATUS = {401, 403, 429, 451}
+# broken = 페이지가 없어졌다는 증거(404·410)만. 나머지 차단·요청 거부·타임아웃·연결 실패·5xx 는 blocked(2027-01-02).
+BROKEN_HTTP_STATUS = {404, 410}
+BLOCKED_HTTP_STATUS = {400, 401, 403, 405, 406, 408, 409, 418, 429, 451, 999}
 POLITE_DELAY_S = 0.25
 MAX_BODY_BYTES = 3 * 1024 * 1024
 # 호스트별로는 한 번에 1개 요청(+0.25초 간격)만 보내고, 서로 다른 호스트는 병렬로 점검한다.
@@ -502,19 +506,27 @@ def probe_target(target: dict) -> dict:
 
 
 def classify_probe(res: dict) -> tuple[str, str]:
-    """(bucket, reason) — bucket: ok | broken | blocked."""
+    """(bucket, reason) — bucket: ok | broken(404·410) | blocked(차단·타임아웃·연결 실패·5xx).
+
+    2027-01-02: 404·410 만 broken 으로 셉니다. 400·403·429 등 봇 차단·요청 거부, 타임아웃·연결 실패,
+    5xx 서버 오류는 페이지가 없어졌다는 증거가 아니므로 blocked 로 분리합니다(리포트에는 URL·상태·사유를 남김).
+    """
     status = res.get("status")
+    error = str(res.get("error") or "")
     if status is None:
-        return "broken", "connection_error"
+        low = error.lower()
+        if "timeout" in low or "timed out" in low:
+            return "blocked", "timeout"
+        return "blocked", "connection_error"
     if 200 <= status < 300:
         return "ok", "ok"
+    if status in BROKEN_HTTP_STATUS:
+        return "broken", f"http_{status}"
     if status in BLOCKED_HTTP_STATUS:
         return "blocked", f"http_{status}"
-    if status in (404, 410):
-        return "broken", f"http_{status}"
     if status >= 500:
-        return "broken", "server_error"
-    return "broken", f"http_{status}"
+        return "blocked", "server_error"
+    return "blocked", f"http_{status}"
 
 
 # ---------------------------------------------------------------------------
@@ -1063,7 +1075,7 @@ def render_step_summary(report: dict) -> str:
     lines.append(
         f"| 링크 점검 | 대상 {s['links_targeted']} · 정상 {s['links_ok']} · "
         f"리다이렉트 {s['links_redirected']} (⚠️ **타 도메인 이동 주의 {s.get('redirect_needs_attention', 0)}**) · "
-        f"**깨짐 {s['broken_links']}** · 403/차단 {s['blocked_links']} |"
+        f"**깨짐(404·410) {s['broken_links']}** · 차단·접속실패 {s['blocked_links']} |"
     )
     lines.append(
         f"| 스킵한 몰(요청 안 함) | 호스트 {s['blocked_skipped_hosts']}곳 · 카탈로그 URL "
@@ -1094,12 +1106,16 @@ def render_step_summary(report: dict) -> str:
         lines.append("- 없음")
     lines.append("")
 
-    # 403 / 차단
-    lines.append(f"### ⛔ 403·차단 추정 (깨진 링크 아님, {len(report['blocked_links'])})")
+    # 403 / 429 / 400 · 타임아웃 · 연결 실패 · 5xx
+    lines.append(f"### ⛔ 차단·접속 실패 추정 (깨진 링크 아님, 403·429·400·타임아웃·연결 오류·5xx, {len(report['blocked_links'])})")
     lines.append("")
     if report["blocked_links"]:
         for b in report["blocked_links"]:
-            lines.append(f"- `{b.get('http_status')}` {b['url']} · 가이드 {_fmt_guides(b.get('guides'))}")
+            lines.append(
+                f"- **{b.get('http_status') or 'ERR'}** {b['url']} — {b.get('reason')}"
+                + (f" · 오류 `{b.get('error')}`" if b.get("error") else "")
+                + f" · 가이드 {_fmt_guides(b.get('guides'))}"
+            )
     else:
         lines.append("- 없음")
     lines.append("")
@@ -1288,7 +1304,7 @@ def main(argv=None) -> int:
                 if e:
                     results[i] = {
                         "status": e.get("http_status"), "final_url": e.get("final_url") or t["url"],
-                        "error": (e.get("reason") if e.get("bucket") == "broken" else None),
+                        "error": (e.get("error") or e.get("reason") if e.get("bucket") in ("broken", "blocked") else None),
                         "attempts": 0, "elapsed_s": 0.0, "truncated": False, "html": None,
                     }
                 else:
@@ -1326,9 +1342,11 @@ def main(argv=None) -> int:
                 print(f"[{status if status is not None else 'ERR'}] {url}{flag} ({res.get('elapsed_s')}s, {bucket})", flush=True)
 
             links_state[key] = {
+                "url": url,
                 "bucket": bucket,
                 "reason": reason,
                 "http_status": status,
+                "error": res.get("error"),
                 "final_url": final_url,
                 # 재사용 모드에서는 직전 상태의 점검 시각을 그대로 유지합니다(오늘 점검한 것처럼 보이지 않게).
                 "checked_at_kst": ((prev_entry or {}).get("checked_at_kst") if reuse_link_state else None) or now_s,
@@ -1381,13 +1399,14 @@ def main(argv=None) -> int:
                         "url": url, "reason": f"http_{status}" if status is not None else "connection_error",
                         "http_status": status,
                     })
-            else:  # blocked (401/403/429/451)
+            else:  # blocked (400/401/403/429/451 · 타임아웃 · 연결 실패 · 5xx)
                 base["status"] = "blocked"
+                base["error"] = res.get("error")
                 base["previous_status"] = (prev_entry or {}).get("http_status")
                 blocked_links.append(base)
                 if pricing:
                     price_snapshot_skipped.append({
-                        "url": url, "reason": f"blocked_http_{status}", "http_status": status,
+                        "url": url, "reason": f"blocked_{reason}", "http_status": status,
                     })
 
     recovered_links: list[dict] = []
@@ -1495,6 +1514,7 @@ def main(argv=None) -> int:
             "읽기 전용: 이 스크립트는 가이드 HTML·feeds/catalog.json·feeds/review_queue.json 을 수정하지 않습니다.",
             "실제 수정은 08:00 KST 정기 배포에서 이 리포트(feeds/auto_check_report.json)를 확인한 뒤 반영합니다.",
             "쿠팡·클룩·트립닷컴·마이리얼트립·네이버 쇼핑커넥트 등 봇 차단 몰은 blocked_skipped 로만 기록하고 요청하지 않습니다.",
+            "broken 은 HTTP 404·410(페이지 없음)만 셉니다. 400·403·429 등 봇 차단·요청 거부, 타임아웃·연결 실패, 5xx 서버 오류는 blocked 로 분리하며 각 항목에 판정 URL·HTTP 상태·사유(error)를 기록합니다.",
             "가격 이력·검증 상태(feeds/price_history.json·feeds/price_status.json)는 변동분만 기록하고 최근 90일 상세 이력 + 월별 최저·평균·최고로 압축합니다. 쿠팡 파트너스 API 로 실제 확인된 오퍼만 Verified/Updated 이며, 다른 플랫폼은 Verified 가 아닌 Unconfirmed/Stale/Unavailable 로만 표기합니다.",
         ],
     }

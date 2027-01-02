@@ -4192,6 +4192,17 @@ def _masked_amount_match(text, m):
     return False
 
 
+# 대만달러 표기 'NT$780' 은 달러($)가 아닌 대만달러입니다 — 달러 정규식이 '$780' 을 USD 로 잘못 읽지 않도록
+# 금액 부분을 같은 길이의 공백으로 가린 뒤 바로 뒤에 적힌 달러 환산 '($23.52)' 등을 읽습니다(2027-01-02).
+TWD_AMOUNT_TEXT_RE = re.compile(r"NT\$\s*[0-9][0-9,]*(?:\.[0-9]+)?")
+
+
+def strip_twd_amounts(text):
+    if not text or "NT$" not in text:
+        return text
+    return TWD_AMOUNT_TEXT_RE.sub(lambda m: " " * len(m.group(0)), text)
+
+
 def parse_first_amount(text, extended=False):
     """문자열에서 첫 번째 통화 금액을 숫자로 반환합니다.
 
@@ -4202,6 +4213,7 @@ def parse_first_amount(text, extended=False):
     """
     if not text:
         return None
+    text = strip_twd_amounts(text)
     m = (AMOUNT_RE if extended else LEGACY_AMOUNT_RE).search(text)
     if not m:
         return None
@@ -4352,6 +4364,7 @@ def parse_amount_for_currency(text, currency, extended=False):
     """
     if not text:
         return None
+    text = strip_twd_amounts(text)
     value = _parse_amount_for_currency_once(text, currency, LEGACY_AMOUNT_RE, _legacy_amount_currency, False)
     if value is not None:
         return value
@@ -5965,8 +5978,8 @@ def build_link_status_details(pages):
 
     - ok        : 실제 HTTP 점검한 외부 링크가 모두 2xx 정상(리다이렉트 없음)
     - redirect  : 점검한 링크 중 다른 주소로 리다이렉트된 2xx 링크가 있음
-    - blocked   : 점검한 링크 중 401/403/429/451 차단 응답이 있음(실제로 요청해 차단된 링크)
-    - broken    : 점검한 링크 중 404/410/5xx/연결 오류가 있음
+    - blocked   : 점검한 링크 중 400/401/403/429/451 등 차단·접속 실패(타임아웃·연결 오류·5xx)가 있음
+    - broken    : 점검한 링크 중 404/410(페이지 없음)이 있음
     - unchecked : 실제 HTTP 점검한 링크가 없음(전부 스킵 호스트·자체 링크 또는 점검 기록 없음)
     우선순위: broken > blocked > redirect > ok. 차단 몰(tp.media·클룩·트립닷컴·마이리얼트립·
     쿠팡·네이버·KKday 등)은 auto_check 가 요청하지 않고 건너뛰므로 blocked 가 아니라 unchecked 로 남깁니다.
@@ -7436,6 +7449,25 @@ def _sync_stats_index(st):
     text = re.sub(
         r"비교합니다\. \d{4}년 \d{1,2}월 \d{1,2}일 기준\.",
         lambda m: f"비교합니다. {st['latest_date_ko']} 기준.", text, count=1,
+    )
+    # 홈 <meta name="description">·og:description 은 문구 형태에 기대지 않고 카탈로그 수치로 매 빌드 다시 씁니다
+    # (2027-01-02 — 낡은 고정 숫자·날짜가 남지 않도록).
+    home_desc = (
+        f"A2A Labs가 운영하는 비교 가이드입니다. {st['latest_date_ko']} 기준 {clause}"
+        "을 배송비 포함 실구매가·평점·리뷰 수·포함 조건으로 나란히 비교합니다. "
+        "조사 기준일과 가격 조건, 제휴 고지를 함께 표기합니다."
+    )
+    text = re.sub(
+        r'(<meta name="description" content=")[^"]*(">)',
+        lambda m: m.group(1) + home_desc + m.group(2), text, count=1,
+    )
+    og_desc = (
+        f"생활·가전·여행 티켓·호텔·AI·SaaS 툴 {st['total_guides']}개 비교 가이드(제품 {st['total_products']}건)를 "
+        f"가격·평점·리뷰 수·포함 조건으로 비교합니다. {st['latest_date_ko']} 기준."
+    )
+    text = re.sub(
+        r'(<meta property="og:description" content=")[^"]*(">)',
+        lambda m: m.group(1) + og_desc + m.group(2), text, count=1,
     )
     text = re.sub(
         r'(<li class="hot">최종 갱신 )\d{4}년 \d{1,2}월 \d{1,2}일(</li>)',
