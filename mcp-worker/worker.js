@@ -1,20 +1,44 @@
 // bigyo-guide-mcp — 비교 가이드 무료 MCP 서버 (Cloudflare Worker, stateless Streamable HTTP / JSON-RPC 2.0)
-// 데이터 소스: https://a2alabs.dev/feeds/catalog.json (매 요청 fetch, cf.cacheTtl 300s)
-// 1.1.0: list_guides locale 필터·compact(기본) / search_products AND 검색·한영 동의어 / MCP 링크 mcp- 추적(sub_id·trip_sub1)
-// 1.1.1: search_products 검색 정밀화(슬러그 가중치 8·제목 5, 검색어별 최소 점수 5 — highlights·verdict 부수 언급만으로는 매치 안 함) / list_guides 전체·필터 건수 분리 / get_guide 없는 id → 도구 레벨 isError:true
-// 1.1.2: search_products 검색어에서 추천·가격·요금·비교·후기 같은 일반어(노이즈)·한글 조사 제거(전부 일반어면 원문 유지) / 메이크↔make·오푸스클립↔opusclip 등 한글 음차 동의어 추가 / 한글 3글자 이상 복합어 부분 일치(가중치 60%) 허용
-// 1.1.3: search_products — 한국어 조사(로·이·도·은·는·가·을·를…)로 끝나는 토큰은 원문을 그대로 보존하고 조사를 뗀 형태는 보조 대안으로만 시도(삿포로·하노이·영종도·손난로 등 고유명사·명사 끝글자를 자르지 않음) / 모든 검색어 AND 일치가 0건일 때만 부분 일치(fallback, matched_terms·missing_terms) 반환 / list_guides 에 limit·offset 페이지네이션(total·has_more·next_offset) 추가 — limit 생략 시 기본 30개(최대 200), limit=200 이면 전체 한 번에 조회 가능
-// 1.1.3(annotations): tools/list 도구 3종에 title·annotations 추가(readOnlyHint:true, destructiveHint:false, idempotentHint:true, openWorldHint:false) — 읽기 전용 도구임을 MCP 클라이언트·디렉터리에 명시
-// 1.1.3(2027-01-01 보강): get_guide 는 /en/ URL(예: https://a2alabs.dev/en/<slug>.html)을 받으면 영문 가이드 id(en-<slug>)로 정확히 매칭하고, 없으면 한국어 슬러그로 되돌립니다(한국어 URL·슬러그·id 기존 동작 유지). list_guides 응답 상단에 카테고리별 가이드 건수 요약(category_counts·category_counts_total·category_counts_scope)을 추가했습니다. 버전은 1.1.3 유지(공식 Registry @1.1.3 동기화).
+// 1.3.0 (2027-01-02): 경량 메타 인덱스·검색 역색인 사용 — Cloudflare Workers Free(CPU 10ms/요청)에서도 요청당 파싱을 수십 KB로 제한합니다.
+//   · 메타: feeds/index.json 만 읽습니다(짧은 TTL 캐시). feeds/catalog.json 은 어떤 경로로도 fetch/파싱하지 않습니다(폴백 없음).
+//   · get_guide: feeds/pages/{id}.json 딱 1개만 fetch (O(1) — 가이드가 100만 개여도 파일 크기는 최대 40KB 고정).
+//   · list_guides: feeds/lite/list/<카테고리>-NNNNN.json (또는 full:true → feeds/lite/full/…) 소형 샤드만 읽습니다.
+//     index.json 의 샤드 guides_count 로 offset 위치 샤드에 바로 점프하고 limit 만큼 채우면 즉시 중단합니다.
+//     lite 메타가 없으면 기존 feeds/parts/*.json 조각으로 자동 폴백합니다(하위 호환).
+//   · search_products: feeds/lite/search/b-NNNN.json 역색인 버킷(FNV-1a, 1024버킷)만 읽어 점수를 계산합니다.
+//       T: 바운드 일치 토큰·복합어(필드 비트마스크) · H: 한글 부분문자열(≥3자, 0.6배) · R: 원문 부분문자열(wholeQuery +5 보정)
+//     상위 결과의 가이드 페이지만 받아 기존과 같은 스키마로 돌려줍니다. lite 메타가 없으면 기존 조각 스트리밍으로 폴백합니다.
+//   · 캐시 상한: index 1개(60초) · 페이지 LRU 32개(300초) · 역색인 버킷 LRU 24개(300초) · 가이드 매핑 LRU 8개(300초).
+// 1.2.1: list_guides 조각 직접 점프 최적화
+// 1.1.0~1.1.3: list_guides locale·페이지네이션·category_counts / search_products AND·동의어·조사·부분일치 / get_guide /en/ URL 매칭 / annotations
 
-const CATALOG_URL = "https://a2alabs.dev/feeds/catalog.json";
+const FEED_BASE = "https://a2alabs.dev/feeds/";
+const INDEX_URL = FEED_BASE + "index.json";
+const PAGES_BASE = FEED_BASE + "pages/";
+const LITE_SEARCH_URL = FEED_BASE + "lite/search/";
+const LITE_META_URL = FEED_BASE + "lite/meta.json";
+const LITE_BASE_URL = FEED_BASE + "lite/";
+const LITE_DETAIL_URL = FEED_BASE + "lite/detail/";
+// 하위 호환용 표기(응답의 catalog_url 필드·안내 문구에만 사용하며 실제로 fetch하지 않음)
+const CATALOG_URL = FEED_BASE + "catalog.json";
 const SERVER_NAME = "bigyo-guide-mcp";
-const SERVER_VERSION = "1.1.3";
+const SERVER_VERSION = "1.3.0";
 const DEFAULT_LIST_LIMIT = 30;
 const MAX_LIST_LIMIT = 200;
 const DEFAULT_PROTOCOL = "2025-03-26";
 const SITE_URL = "https://a2alabs.dev/";
 const MCP_TRACK_PREFIX = "mcp-";
+const FEED_CF = { cacheTtl: 300, cacheEverything: true };
+const INDEX_CACHE_TTL_MS = 60 * 1000;
+const PAGE_CACHE_TTL_MS = 5 * 60 * 1000;
+const PAGE_CACHE_MAX_ENTRIES = 32;
+const LITE_BUCKET_CACHE_TTL_MS = 5 * 60 * 1000;
+const LITE_BUCKET_CACHE_MAX = 24;
+const LITE_GUIDE_CACHE_TTL_MS = 5 * 60 * 1000;
+const LITE_GUIDE_CACHE_MAX = 8;
+const LITE_DETAIL_CACHE_TTL_MS = 5 * 60 * 1000;
+const LITE_DETAIL_CACHE_MAX = 48;
+const PAGE_ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -220,7 +244,7 @@ function jsonResponse(data, status, extraHeaders) {
     CORS,
     extraHeaders || {}
   );
-  return new Response(JSON.stringify(data, null, 2), { status: status || 200, headers: headers });
+  return new Response(JSON.stringify(data), { status: status || 200, headers: headers });
 }
 
 function rpcError(code, message, data) {
@@ -229,41 +253,312 @@ function rpcError(code, message, data) {
   return { code: code, message: message, data: data };
 }
 
-async function getCatalog() {
+// ---------------------------------------------------------------------------
+// 데이터 계층 — 경량 피드(feeds/index.json · feeds/pages/{id}.json · feeds/parts/*.json · feeds/lite/*)
+//   feeds/catalog.json 전체(20MB+)는 절대 fetch/파싱하지 않습니다.
+// ---------------------------------------------------------------------------
+let __indexCache = null; // { data, expires } — index.json 1개만 보관
+const __pageCache = new Map(); // id -> { doc, expires } — LRU, 최대 PAGE_CACHE_MAX_ENTRIES개
+const __liteBucketCache = new Map(); // bucket -> { keys, expires } — LRU, 최대 LITE_BUCKET_CACHE_MAX개
+const __liteGuideCache = new Map(); // chunk -> { data, expires } — LRU, 최대 LITE_GUIDE_CACHE_MAX개
+const __liteDetailCache = new Map(); // "id-pi" -> { data, expires } — LRU, 최대 LITE_DETAIL_CACHE_MAX개
+
+async function fetchJsonDoc(url, label) {
   let res;
   try {
-    res = await fetch(CATALOG_URL, { cf: { cacheTtl: 300, cacheEverything: true } });
+    res = await fetch(url, { cf: FEED_CF });
   } catch (e) {
-    throw rpcError(-32603, "Failed to fetch catalog", { catalog_url: CATALOG_URL, detail: String(e && e.message ? e.message : e) });
+    throw rpcError(-32603, "Failed to fetch " + label, { url: url, detail: String(e && e.message ? e.message : e) });
   }
   if (!res.ok) {
-    throw rpcError(-32603, "Failed to fetch catalog", { catalog_url: CATALOG_URL, status: res.status });
+    throw rpcError(-32603, "Failed to fetch " + label, { url: url, status: res.status });
   }
-  let data;
   try {
-    data = await res.json();
+    return await res.json();
   } catch (e) {
-    throw rpcError(-32603, "Catalog JSON is invalid", { catalog_url: CATALOG_URL, detail: String(e && e.message ? e.message : e) });
+    throw rpcError(-32603, label + " JSON is invalid", { url: url, detail: String(e && e.message ? e.message : e) });
   }
-  if (!data || !Array.isArray(data.items)) {
-    throw rpcError(-32603, "Catalog schema is invalid", { catalog_url: CATALOG_URL });
+}
+
+// 런타임 초경량 메타(feeds/lite/meta.json, ~15KB)를 index.json 과 같은 모양으로 변환합니다.
+function convertLiteMeta(m) {
+  const cats = (m.categories || []).map(function (a) {
+    if (Array.isArray(a)) return { id: a[0], name: a[1], locale: a[2], count: a[3], description: a[4] || "" };
+    return a;
+  });
+  const conv = function (e) {
+    if (!e) return null;
+    const mk = function (arr) {
+      return (arr || []).map(function (x) { return { url: LITE_BASE_URL + x[0], count: x[1] }; });
+    };
+    return { shards: mk(e.s), full_shards: mk(e.f) };
+  };
+  const lc = {};
+  for (const k in (m.list.categories || {})) lc[k] = conv(m.list.categories[k]);
+  const ll = {};
+  for (const k in (m.list.locales || {})) ll[k] = conv(m.list.locales[k]);
+  return {
+    site_name: m.site_name,
+    site_url: m.site_url,
+    updated_at: m.updated_at,
+    count: m.count,
+    locale_counts: m.locale_counts || {},
+    categories: cats,
+    files: [],
+    feeds: {},
+    _lite_meta: true,
+    lite: {
+      list: { categories: lc, locales: ll },
+      search: { bucket_count: m.search.bucket_count, guide_chunk_size: m.search.guide_chunk_size },
+      detail: { dir: m.detail_dir || "lite/detail/" }
+    }
+  };
+}
+
+async function getIndex() {
+  const now = Date.now();
+  if (__indexCache && __indexCache.expires > now) return __indexCache.data;
+  let index = null;
+  try {
+    const meta = await fetchJsonDoc(LITE_META_URL, "lite meta");
+    if (meta && meta.list && meta.search && Array.isArray(meta.categories)) index = convertLiteMeta(meta);
+  } catch (e) {
+    index = null;
+  }
+  if (!index) {
+    const data = await fetchJsonDoc(INDEX_URL, "feed index");
+    if (!data || typeof data !== "object" || !data.feeds || !Array.isArray(data.categories)) {
+      throw rpcError(-32603, "Feed index schema is invalid", { index_url: INDEX_URL });
+    }
+    index = data;
+  }
+  __indexCache = { data: index, expires: now + INDEX_CACHE_TTL_MS };
+  return index;
+}
+
+// 가이드 1개 페이지(feeds/pages/{id}.json) 조회. 404면 null. 성공 문서는 LRU 캐시에 보관.
+async function fetchGuidePage(id) {
+  if (!PAGE_ID_RE.test(id)) return null;
+  const now = Date.now();
+  const hit = __pageCache.get(id);
+  if (hit) {
+    if (hit.expires > now) {
+      __pageCache.delete(id);
+      __pageCache.set(id, hit); // LRU 갱신
+      return hit.doc;
+    }
+    __pageCache.delete(id);
+  }
+  const url = PAGES_BASE + id + ".json";
+  let res;
+  try {
+    res = await fetch(url, { cf: FEED_CF });
+  } catch (e) {
+    throw rpcError(-32603, "Failed to fetch guide page", { url: url, detail: String(e && e.message ? e.message : e) });
+  }
+  if (res.status === 404) return null;
+  if (!res.ok) {
+    throw rpcError(-32603, "Failed to fetch guide page", { url: url, status: res.status });
+  }
+  let doc;
+  try {
+    doc = await res.json();
+  } catch (e) {
+    throw rpcError(-32603, "Guide page JSON is invalid", { url: url, detail: String(e && e.message ? e.message : e) });
+  }
+  if (!doc || typeof doc !== "object" || !doc.guide || typeof doc.guide !== "object") {
+    throw rpcError(-32603, "Guide page schema is invalid", { url: url });
+  }
+  __pageCache.set(id, { doc: doc, expires: now + PAGE_CACHE_TTL_MS });
+  while (__pageCache.size > PAGE_CACHE_MAX_ENTRIES) {
+    const oldest = __pageCache.keys().next().value;
+    __pageCache.delete(oldest);
+  }
+  return doc;
+}
+
+async function fetchPartGuides(url) {
+  const doc = await fetchJsonDoc(url, "feed part");
+  const arr = Array.isArray(doc && doc.guides) ? doc.guides : (Array.isArray(doc && doc.items) ? doc.items : null);
+  if (!arr) throw rpcError(-32603, "Feed part schema is invalid", { url: url });
+  return arr;
+}
+
+async function fetchPartText(url) {
+  let res;
+  try {
+    res = await fetch(url, { cf: FEED_CF });
+  } catch (e) {
+    throw rpcError(-32603, "Failed to fetch feed part", { url: url, detail: String(e && e.message ? e.message : e) });
+  }
+  if (!res.ok) {
+    throw rpcError(-32603, "Failed to fetch feed part", { url: url, status: res.status });
+  }
+  try {
+    return await res.text();
+  } catch (e) {
+    throw rpcError(-32603, "Failed to read feed part", { url: url, detail: String(e && e.message ? e.message : e) });
+  }
+}
+
+// ---- 경량 검색 역색인 버킷/가이드 매핑 -------------------------------------------------
+// 빌드 스크립트(_lite_fnv1a)와 같은 FNV-1a 32bit(UTF-16 code unit) 해시.
+function liteHash(s) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h >>> 0;
+}
+
+function litePad4(n) {
+  const s = String(n);
+  return s.length >= 4 ? s : "0000".slice(s.length) + s;
+}
+
+async function getLiteBucket(lite, bucket) {
+  const now = Date.now();
+  const hit = __liteBucketCache.get(bucket);
+  if (hit) {
+    if (hit.expires > now) {
+      __liteBucketCache.delete(bucket);
+      __liteBucketCache.set(bucket, hit);
+      return hit.keys;
+    }
+    __liteBucketCache.delete(bucket);
+  }
+  const url = LITE_SEARCH_URL + "b-" + litePad4(bucket) + ".json";
+  const data = await fetchJsonDoc(url, "lite search bucket");
+  const keys = data && typeof data.keys === "object" && data.keys ? data.keys : {};
+  __liteBucketCache.set(bucket, { keys: keys, expires: now + LITE_BUCKET_CACHE_TTL_MS });
+  while (__liteBucketCache.size > LITE_BUCKET_CACHE_MAX) {
+    __liteBucketCache.delete(__liteBucketCache.keys().next().value);
+  }
+  return keys;
+}
+
+async function liteLookup(index, lite, prefix, key) {
+  if (!key) return null;
+  const bucket = liteHash(key) % lite.bucket_count;
+  const keys = await getLiteBucket(lite, bucket);
+  return keys[prefix + key] || null;
+}
+
+async function getLiteGuideChunk(lite, chunk) {
+  const now = Date.now();
+  const hit = __liteGuideCache.get(chunk);
+  if (hit) {
+    if (hit.expires > now) {
+      __liteGuideCache.delete(chunk);
+      __liteGuideCache.set(chunk, hit);
+      return hit.data;
+    }
+    __liteGuideCache.delete(chunk);
+  }
+  const url = LITE_SEARCH_URL + "g-" + litePad4(chunk) + ".json";
+  const data = await fetchJsonDoc(url, "lite guide map");
+  __liteGuideCache.set(chunk, { data: data, expires: now + LITE_GUIDE_CACHE_TTL_MS });
+  while (__liteGuideCache.size > LITE_GUIDE_CACHE_MAX) {
+    __liteGuideCache.delete(__liteGuideCache.keys().next().value);
   }
   return data;
 }
 
-// 카테고리별 가이드 건수 요약(2027-01-01). locale 이 주어지면 그 언어 가이드만 셉니다.
-// 카테고리 필터와 무관하게 locale 기준 카탈로그 전체를 세어, 필터를 좁혀도 카테고리별 규모를 볼 수 있게 합니다.
-function countGuidesByCategory(catalog, locale) {
+// pid 목록 → guide_num → {id, locale} 매핑이 담긴 청크들을 준비합니다.
+async function liteLoadGuideChunks(lite, guideNums) {
+  const cs = lite.guide_chunk_size || 512;
+  const chunks = {};
+  const need = {};
+  for (const gn of guideNums) {
+    const c = Math.floor(gn / cs);
+    if (!need[c]) {
+      need[c] = true;
+      chunks[c] = await getLiteGuideChunk(lite, c);
+    }
+  }
+  return { cs: cs, chunks: chunks };
+}
+
+function liteGuideInfo(loaded, gn) {
+  const c = Math.floor(gn / loaded.cs);
+  const data = loaded.chunks[c];
+  if (!data) return null;
+  const idx = gn % loaded.cs;
+  const ids = data.ids || [];
+  if (idx >= ids.length) return null;
+  return { id: ids[idx], locale: (data.locales && data.locales[idx]) || "ko" };
+}
+
+// 검색 결과 1건 조립용 상세 레코드(feeds/lite/detail/{id}-{pi}.json) — 페이지(15KB) 대신 ~2.5KB 만 파싱.
+async function fetchLiteDetail(id, pi) {
+  const key = id + "-" + pi;
+  const now = Date.now();
+  const hit = __liteDetailCache.get(key);
+  if (hit) {
+    if (hit.expires > now) {
+      __liteDetailCache.delete(key);
+      __liteDetailCache.set(key, hit);
+      return hit.data;
+    }
+    __liteDetailCache.delete(key);
+  }
+  const url = LITE_DETAIL_URL + key + ".json";
+  const data = await fetchJsonDoc(url, "lite detail");
+  if (!data || typeof data !== "object" || !data.guide || !data.product) {
+    throw rpcError(-32603, "Lite detail schema is invalid", { url: url });
+  }
+  __liteDetailCache.set(key, { data: data, expires: now + LITE_DETAIL_CACHE_TTL_MS });
+  while (__liteDetailCache.size > LITE_DETAIL_CACHE_MAX) {
+    __liteDetailCache.delete(__liteDetailCache.keys().next().value);
+  }
+  return data;
+}
+
+// ---- index.json 메타 도우미 ------------------------------------------------------------
+// index.json categories → [{id, name, locale, count, description}] (index 순서 유지)
+function indexCategories(index) {
+  const out = [];
+  for (const c of index.categories || []) {
+    const name = c.name || c.id;
+    if (!name) continue;
+    out.push({
+      id: c.id || name,
+      name: name,
+      locale: String(c.locale || "ko").toLowerCase(),
+      count: typeof c.count === "number" ? c.count : 0,
+      description: c.description || ""
+    });
+  }
+  return out;
+}
+
+// list_guides 응답의 categories[] — 카테고리별 전체(모든 locale) 건수.
+function listCategoriesFromIndex(index) {
+  const cats = indexCategories(index);
+  const totals = {};
+  for (const c of cats) totals[c.name] = (totals[c.name] || 0) + c.count;
+  const out = [];
+  const seen = {};
+  for (const c of cats) {
+    if (seen[c.name]) continue;
+    seen[c.name] = true;
+    out.push({ id: c.id, name: c.name, count: totals[c.name], description: c.description });
+  }
+  return out;
+}
+
+// list_guides 응답의 category_counts — locale 이 주어지면 그 언어 가이드만 셉니다.
+function countGuidesByCategoryFromIndex(index, locale) {
+  const cats = indexCategories(index);
   const counts = {};
-  for (const it of catalog.items) {
-    if (locale && String(it.locale || "ko").toLowerCase() !== locale) continue;
-    const c = it.category || "기타";
-    counts[c] = (counts[c] || 0) + 1;
+  for (const c of cats) {
+    if (locale && c.locale !== locale) continue;
+    counts[c.name] = (counts[c.name] || 0) + c.count;
   }
   const out = {};
-  for (const c of catalog.categories || []) {
-    const name = c.name || c.id;
-    if (counts[name] !== undefined) out[name] = counts[name];
+  for (const c of cats) {
+    if (counts[c.name] !== undefined) out[c.name] = counts[c.name];
   }
   for (const name of Object.keys(counts)) {
     if (!(name in out)) out[name] = counts[name];
@@ -271,22 +566,365 @@ function countGuidesByCategory(catalog, locale) {
   return out;
 }
 
-function listCategories(catalog) {
-  const counts = {};
-  for (const it of catalog.items) {
-    const c = it.category || "기타";
-    counts[c] = (counts[c] || 0) + 1;
+function categoryMatchQuery(catName, q) {
+  const c = String(catName || "").toLowerCase();
+  return c.includes(q) || q.includes(c);
+}
+
+// 필터(locale/category)에 맞는 가이드 수 — items 를 읽지 않고 index.json 메타로만 계산.
+function countMatchedGuidesFromIndex(index, rawCat, locale) {
+  if (!rawCat) {
+    if (!locale) return index.count;
+    if (index.locale_counts && typeof index.locale_counts[locale] === "number") return index.locale_counts[locale];
+    let n = 0;
+    for (const c of indexCategories(index)) if (c.locale === locale) n += c.count;
+    return n;
   }
+  const q = rawCat.toLowerCase();
+  let n = 0;
+  for (const c of indexCategories(index)) {
+    if (locale && c.locale !== locale) continue;
+    if (!categoryMatchQuery(c.name, q)) continue;
+    n += c.count;
+  }
+  return n;
+}
+
+// 피드(언어별·카테고리별)의 조각 목록 [{url, count}]. 분할되지 않은(≤1MB) 피드는 원본 파일 1개(count 추정 불가 → null).
+function feedPartsInfo(entry) {
+  if (!entry) return null;
+  if (Array.isArray(entry.parts) && entry.parts.length > 0) {
+    return entry.parts.map(function (p) {
+      return { url: p.url, count: typeof p.guides_count === "number" ? p.guides_count : null };
+    });
+  }
+  return entry.url ? [{ url: entry.url, count: null }] : null;
+}
+
+function feedPartsTotal(parts) {
+  if (!parts || parts.length === 0) return null;
+  let n = 0;
+  for (const p of parts) {
+    if (typeof p.count !== "number") return null;
+    n += p.count;
+  }
+  return n;
+}
+
+function feedEntryUrls(entry) {
+  const parts = feedPartsInfo(entry);
+  if (!parts) return [];
+  return parts.map(function (p) { return p.url; });
+}
+
+function localeFeedEntry(index, locale) {
+  for (const f of index.files || []) {
+    if (f.type === "locale" && String(f.locale || "").toLowerCase() === locale) return f;
+  }
+  return null;
+}
+
+function categoryFeedEntry(index, name) {
+  for (const f of index.files || []) {
+    if (f.type === "category" && f.category === name) return f;
+  }
+  return null;
+}
+
+// 전체 카탈로그 순서의 조각 URL: feeds.catalog.parts[] (없으면 언어별 피드를 index 순서대로).
+function allFeedUrlsInCatalogOrder(index) {
+  const catEntry = index.feeds && index.feeds.catalog;
+  const urls = feedEntryUrls(catEntry);
+  if (urls.length > 0) return urls;
   const out = [];
-  const seen = {};
-  for (const c of catalog.categories || []) {
-    const name = c.name || c.id;
-    out.push({ id: c.id || name, name: name, count: counts[name] !== undefined ? counts[name] : (c.count || 0), description: c.description || "" });
-    seen[name] = true;
+  for (const f of index.files || []) {
+    if (f.type === "locale") {
+      for (const u of feedEntryUrls(f)) out.push(u);
+    }
   }
-  for (const name of Object.keys(counts)) {
-    if (!seen[name]) out.push({ id: name, name: name, count: counts[name], description: "" });
+  return out;
+}
+
+// 조각을 순서대로 하나씩 fetch·파싱하는 지연 반복자.
+// startOffset 이 주어지고 조각별 count 를 알면, 앞 조각들을 건너뛰고 필요한 조각 하나에 바로 점프합니다(O(1) 파싱).
+function makeFeedIterator(parts, startOffset, filterFn) {
+  let partIdx = 0;
+  let items = null;
+  let itemIdx = 0;
+  let skipRemaining = startOffset || 0;
+  let firstPartOffset = 0;
+  const partsList = parts || [];
+  const total = feedPartsTotal(partsList);
+  if (skipRemaining > 0 && total !== null && !filterFn) {
+    let off = skipRemaining;
+    while (partIdx < partsList.length && off >= partsList[partIdx].count) {
+      off -= partsList[partIdx].count;
+      partIdx++;
+    }
+    firstPartOffset = off;
+    skipRemaining = 0;
+    if (partIdx >= partsList.length) {
+      return { next: async function () { return { done: true, value: undefined }; } };
+    }
   }
+  return {
+    next: async function () {
+      while (true) {
+        if (!items) {
+          if (partIdx >= partsList.length) return { done: true, value: undefined };
+          items = await fetchPartGuides(partsList[partIdx].url);
+          partIdx++;
+          itemIdx = Math.min(firstPartOffset, items.length);
+          firstPartOffset = 0;
+        }
+        while (itemIdx < items.length) {
+          const v = items[itemIdx];
+          itemIdx++;
+          if (!filterFn || filterFn(v)) {
+            if (skipRemaining > 0) { skipRemaining--; continue; }
+            return { done: false, value: v };
+          }
+        }
+        items = null;
+      }
+    }
+  };
+}
+
+// id 오름차순 피드 여러 개(영문 카테고리 등)를 전체를 메모리에 올리지 않고 id 순서로 합칩니다(k-way merge).
+function makeIdMergeIterator(iters) {
+  const heads = [];
+  const loaded = [];
+  const finished = [];
+  for (let i = 0; i < iters.length; i++) {
+    heads.push(null);
+    loaded.push(false);
+    finished.push(false);
+  }
+  return {
+    next: async function () {
+      let best = -1;
+      for (let i = 0; i < iters.length; i++) {
+        if (finished[i]) continue;
+        if (!loaded[i]) {
+          const r = await iters[i].next();
+          if (r.done) { finished[i] = true; continue; }
+          heads[i] = r.value;
+          loaded[i] = true;
+        }
+        const hi = heads[i].id !== undefined ? heads[i].id : heads[i].i;
+        const hb = best === -1 ? null : (heads[best].id !== undefined ? heads[best].id : heads[best].i);
+        if (best === -1 || String(hi) < String(hb)) best = i;
+      }
+      if (best === -1) return { done: true, value: undefined };
+      const v = heads[best];
+      heads[best] = null;
+      loaded[best] = false;
+      return { done: false, value: v };
+    }
+  };
+}
+
+// list_guides 용 "읽기 단위" 목록을 provider(카테고리명 → [{url,count}] | null)로 만듭니다.
+//   · feed  : 샤드/조각 목록 — offset 으로 필요한 샤드에 바로 점프
+//   · merge : id 오름차순 피드 여러 개를 병합(영문 카테고리들)
+// 카탈로그(catalog.json) 순서: 한국어 카테고리 블록(index.categories 순서) → 영문 등 나머지 카테고리 id 오름차순 병합.
+function makeListUnitsWithProvider(index, rawCat, locale, provider) {
+  const cats = indexCategories(index);
+  let matched;
+  if (!rawCat) {
+    matched = locale ? cats.filter(function (c) { return c.locale === locale; }) : cats;
+  } else {
+    const q = rawCat.toLowerCase();
+    matched = cats.filter(function (c) {
+      if (locale && c.locale !== locale) return false;
+      return categoryMatchQuery(c.name, q);
+    });
+  }
+  if (matched.length === 0) return [];
+  const blocks = [];
+  const mergeFeeds = [];
+  for (const c of matched) {
+    const parts = provider(c.name);
+    if (!parts) return null;
+    if (c.locale === "ko") blocks.push({ type: "feed", parts: parts, total: feedPartsTotal(parts), filter: null });
+    else mergeFeeds.push(parts);
+  }
+  const units = blocks.slice();
+  if (mergeFeeds.length === 1) {
+    units.push({ type: "feed", parts: mergeFeeds[0], total: feedPartsTotal(mergeFeeds[0]), filter: null });
+  } else if (mergeFeeds.length > 1) {
+    units.push({ type: "merge", feeds: mergeFeeds });
+  }
+  return units;
+}
+
+// 기존 feeds/parts/*.json(카테고리 피드) 기반 단위 목록.
+function makeListGuidesUnits(index, rawCat, locale) {
+  return makeListUnitsWithProvider(index, rawCat, locale, function (catName) {
+    return feedPartsInfo(categoryFeedEntry(index, catName));
+  });
+}
+
+// 경량 목록 샤드(feeds/lite/list 또는 full) 기반 단위 목록. lite 메타가 없으면 null.
+// 필터가 특정 언어의 모든 카테고리를 포함하면 언어별 병합 샤드(lite.list.locales[locale])로 바로 점프합니다.
+function makeLiteListUnits(index, rawCat, locale, full) {
+  const lite = index && index.lite && index.lite.list;
+  if (!lite || !lite.categories) return null;
+  const partsOf = function (e) {
+    if (!e) return null;
+    const arr = full ? e.full_shards : e.shards;
+    if (!Array.isArray(arr) || arr.length === 0) return null;
+    return arr.map(function (s) { return { url: s.url, count: s.count }; });
+  };
+  const feedUnit = function (parts) {
+    return { type: "feed", parts: parts, total: feedPartsTotal(parts), filter: null };
+  };
+  const cats = indexCategories(index);
+  let matched;
+  if (!rawCat) {
+    matched = locale ? cats.filter(function (c) { return c.locale === locale; }) : cats;
+  } else {
+    const q = rawCat.toLowerCase();
+    matched = cats.filter(function (c) {
+      if (locale && c.locale !== locale) return false;
+      return categoryMatchQuery(c.name, q);
+    });
+  }
+  if (matched.length === 0) return [];
+  const koCats = cats.filter(function (c) { return c.locale === "ko"; });
+  const koMatched = matched.filter(function (c) { return c.locale === "ko"; });
+  const otherCats = cats.filter(function (c) { return c.locale !== "ko"; });
+  const otherMatched = matched.filter(function (c) { return c.locale !== "ko"; });
+  const units = [];
+  // 1) 한국어 블록(카탈로그 앞부분)
+  if (koMatched.length > 0) {
+    const allKo = koMatched.length === koCats.length;
+    const locFeed = allKo && lite.locales && lite.locales["ko"] ? partsOf(lite.locales["ko"]) : null;
+    if (locFeed) {
+      units.push(feedUnit(locFeed));
+    } else {
+      for (const c of koMatched) {
+        const parts = partsOf(lite.categories[c.name]);
+        if (!parts) return null;
+        units.push(feedUnit(parts));
+      }
+    }
+  }
+  // 2) 비한국어(영문 등) — 전체가 한 언어에 다 들어오면 언어별 병합 샤드 사용, 아니면 id 병합
+  if (otherMatched.length > 0) {
+    const otherLocales = {};
+    for (const c of otherCats) otherLocales[c.locale] = true;
+    const matchedLocales = {};
+    for (const c of otherMatched) matchedLocales[c.locale] = true;
+    const locKeys = Object.keys(matchedLocales);
+    const allOther = otherMatched.length === otherCats.length;
+    let collapsed = null;
+    if (allOther && locKeys.length === 1 && lite.locales && lite.locales[locKeys[0]]) {
+      collapsed = partsOf(lite.locales[locKeys[0]]);
+    }
+    if (collapsed) {
+      units.push(feedUnit(collapsed));
+    } else {
+      const feeds = [];
+      for (const c of otherMatched) {
+        const parts = partsOf(lite.categories[c.name]);
+        if (!parts) return null;
+        feeds.push(parts);
+      }
+      if (feeds.length === 1) units.push(feedUnit(feeds[0]));
+      else units.push({ type: "merge", feeds: feeds });
+    }
+  }
+  return units;
+}
+
+// 단위 목록을 offset 만큼 건너뛴 위치부터 순서대로 읽는 반복자.
+function makeUnitsIterator(units, startOffset) {
+  let u = 0;
+  let curIter = null;
+  let skip = startOffset || 0;
+  return {
+    next: async function () {
+      while (true) {
+        if (!curIter) {
+          if (u >= units.length) return { done: true, value: undefined };
+          const unit = units[u];
+          u++;
+          if (unit.type === "feed") {
+            if (unit.total !== null && skip >= unit.total) { skip -= unit.total; continue; }
+            curIter = makeFeedIterator(unit.parts, skip, unit.filter);
+            skip = 0;
+          } else if (unit.type === "merge") {
+            curIter = makeIdMergeIterator(unit.feeds.map(function (p) { return makeFeedIterator(p, 0, null); }));
+            let rem = skip;
+            skip = 0;
+            let exhausted = false;
+            while (rem > 0) {
+              const r = await curIter.next();
+              if (r.done) { exhausted = true; break; }
+              rem--;
+            }
+            if (exhausted) { curIter = null; continue; }
+          } else {
+            continue;
+          }
+        }
+        const r = await curIter.next();
+        if (r.done) { curIter = null; continue; }
+        return r;
+      }
+    }
+  };
+}
+
+// 기존 조각 기반 폴백(카테고리 피드가 없는 경우): 기본 피드를 순서대로 읽으며 필터합니다.
+function makeFallbackListIterator(index, rawCat, locale, startOffset) {
+  const q = rawCat ? rawCat.toLowerCase() : "";
+  const baseEntry = locale
+    ? localeFeedEntry(index, locale)
+    : (index.feeds && index.feeds.catalog ? index.feeds.catalog : null);
+  const baseParts = feedPartsInfo(baseEntry) || [];
+  const matchNames = {};
+  if (rawCat) {
+    for (const c of indexCategories(index)) {
+      if (locale && c.locale !== locale) continue;
+      if (categoryMatchQuery(c.name, q)) matchNames[c.name] = true;
+    }
+  }
+  const filterFn = function (it) {
+    if (locale && String(it.locale || "ko").toLowerCase() !== locale) return false;
+    if (!rawCat) return true;
+    const cname = String(it.category || "");
+    if (matchNames[cname] === true) return true;
+    return categoryMatchQuery(cname, q);
+  };
+  return makeFeedIterator(baseParts, startOffset, filterFn);
+}
+
+// list_guides 용 reader — { lite, iterator }. lite 샤드 → 기존 parts → 전체 피드 필터 폴백 순.
+function makeListGuidesIterator(index, rawCat, locale, startOffset, full) {
+  const liteUnits = makeLiteListUnits(index, rawCat, locale, !!full);
+  if (liteUnits !== null) return { lite: true, iterator: makeUnitsIterator(liteUnits, startOffset) };
+  const units = makeListGuidesUnits(index, rawCat, locale);
+  if (units !== null) return { lite: false, iterator: makeUnitsIterator(units, startOffset) };
+  return { lite: false, iterator: makeFallbackListIterator(index, rawCat, locale, startOffset) };
+}
+
+// 경량 목록 레코드(짧은 키) → 기존 guideSummary 와 같은 스키마.
+function liteGuideSummary(rec, full) {
+  const out = {
+    id: rec.i,
+    locale: rec.l || "ko",
+    currency: rec.c || "",
+    category: rec.g,
+    title: rec.t,
+    url: rec.u,
+    updated_at: rec.d,
+    product_count: rec.p,
+    summary: rec.s || ""
+  };
+  if (full) out.product_names = rec.n || [];
   return out;
 }
 
@@ -318,25 +956,15 @@ function normalizeLocale(v) {
   return "";
 }
 
-function runListGuides(args, catalog) {
-  const cats = listCategories(catalog);
+async function runListGuides(args, index) {
+  const cats = listCategoriesFromIndex(index);
   const raw = args && args.category !== undefined && args.category !== null ? String(args.category).trim() : "";
   const locale = normalizeLocale(args && args.locale);
   const full = !!(args && args.full === true);
-  let items = catalog.items;
-  if (locale) {
-    items = items.filter(function (it) { return String(it.locale || "ko").toLowerCase() === locale; });
-  }
-  if (raw) {
-    const q = raw.toLowerCase();
-    items = items.filter(function (it) {
-      const c = String(it.category || "").toLowerCase();
-      return c.includes(q) || q.includes(c);
-    });
-  }
+  // 필터에 맞는 가이드 수는 index.json 메타로만 계산합니다(항목 본문을 읽지 않음).
+  const matchedTotal = countMatchedGuidesFromIndex(index, raw, locale);
   // 페이지네이션(1.1.3): limit 을 생략하면 기본 30개(최대 200)만 반환합니다.
   // 전체를 한 번에 받으려면 limit:200 처럼 명시하세요(가이드 수가 200 이하이면 전체 반환).
-  const matchedTotal = items.length;
   let limit = DEFAULT_LIST_LIMIT;
   if (args && args.limit !== undefined && args.limit !== null && args.limit !== "") {
     const n = Number(args.limit);
@@ -348,7 +976,20 @@ function runListGuides(args, catalog) {
     if (isFinite(o) && o > 0) offset = Math.floor(o);
   }
   const start = Math.min(offset, matchedTotal);
-  const pageItems = items.slice(start, start + limit);
+  // 필요한 만큼(offset+limit)만 읽고, 채우면 즉시 멈춥니다(early stop).
+  // index.json parts[].guides_count 로 offset 에 해당하는 조각에 바로 점프하므로 앞 조각들을 읽지 않습니다.
+  const wantCount = Math.min(limit, matchedTotal - start);
+  const pageItems = [];
+  let liteUsed = false;
+  if (wantCount > 0) {
+    const reader = makeListGuidesIterator(index, raw, locale, start, full);
+    liteUsed = reader.lite;
+    while (pageItems.length < wantCount) {
+      const r = await reader.iterator.next();
+      if (r.done) break;
+      pageItems.push(r.value);
+    }
+  }
   const end = start + pageItems.length;
   const hasMore = end < matchedTotal;
   const nextOffset = hasMore ? end : null;
@@ -356,14 +997,15 @@ function runListGuides(args, catalog) {
   if (raw) filter.category = raw;
   if (locale) filter.locale = locale;
   const filtered = Object.keys(filter).length > 0;
-  const categoryCounts = countGuidesByCategory(catalog, locale);
+  const categoryCounts = countGuidesByCategoryFromIndex(index, locale);
   const categoryCountsTotal = Object.keys(categoryCounts).reduce(function (n, k) { return n + categoryCounts[k]; }, 0);
+  const totalGuides = index.count;
   const result = {
-    site_name: catalog.site_name || "비교 가이드",
-    site_url: catalog.site_url || SITE_URL,
+    site_name: index.site_name || "비교 가이드",
+    site_url: index.site_url || SITE_URL,
     catalog_url: CATALOG_URL,
-    catalog_updated_at: catalog.updated_at,
-    total_guides: catalog.items.length,
+    catalog_updated_at: index.updated_at,
+    total_guides: totalGuides,
     category_counts: categoryCounts,
     category_counts_total: categoryCountsTotal,
     category_counts_scope: locale ? "locale=" + locale : "all",
@@ -381,11 +1023,11 @@ function runListGuides(args, catalog) {
       + " · limit 생략 시 기본 " + DEFAULT_LIST_LIMIT + "개(최대 " + MAX_LIST_LIMIT + "): has_more=true 이면 next_offset 을 offset 으로 다시 호출하세요(전체는 limit:200).",
     categories: cats,
     compact: !full,
-    guides: pageItems.map(function (it) { return guideSummary(it, full); })
+    guides: pageItems.map(function (it) { return liteUsed ? liteGuideSummary(it, full) : guideSummary(it, full); })
   };
   if (filtered) {
     result.filter = filter;
-    result.total_guides_all = catalog.items.length;
+    result.total_guides_all = totalGuides;
     result.total_guides_filtered = matchedTotal;
     if (matchedTotal === 0) {
       result.note = "해당 필터에 맞는 비교 페이지가 없습니다. categories와 locale(ko/en)을 확인하세요.";
@@ -621,7 +1263,20 @@ function scoreProductTerms(it, p, expanded) {
   return { perTerm: perTerm, total: total };
 }
 
-function runSearchProducts(args, catalog) {
+// 상위 K건만 유지하는 정렬 삽입(작을수록 앞). cmp(a,b) < 0 이면 a 가 b 보다 앞.
+// 같음(cmp === 0)은 먼저 들어온 항목을 앞에 두어 기존 stable sort 와 같은 순서를 유지합니다.
+function insertTopK(list, cand, cmp, k) {
+  if (list.length >= k && cmp(cand, list[list.length - 1]) >= 0) return;
+  let pos = list.length;
+  for (let i = 0; i < list.length; i++) {
+    if (cmp(cand, list[i]) < 0) { pos = i; break; }
+  }
+  if (pos >= k) return;
+  list.splice(pos, 0, cand);
+  if (list.length > k) list.pop();
+}
+
+async function runSearchProductsParts(args, index) {
   const query = args && args.query !== undefined && args.query !== null ? String(args.query).trim() : "";
   if (!query) {
     throw rpcError(-32602, "Invalid params: query is required (non-empty string)");
@@ -635,46 +1290,90 @@ function runSearchProducts(args, catalog) {
   const terms = tokenized.terms;
   const expanded = terms.map(function (t) { return { term: t.term, alternatives: t.alternatives }; });
   const wholeQuery = terms.map(function (t) { return t.term; }).join(" ");
-  const items = locale
-    ? catalog.items.filter(function (it) { return String(it.locale || "ko").toLowerCase() === locale; })
-    : catalog.items;
+
+  // 읽을 조각: locale 이 있으면 언어별 피드(catalog-ko/en), 없으면 전체 피드(feeds.catalog parts) 순서대로.
+  let partUrls;
+  if (locale) {
+    partUrls = feedEntryUrls(localeFeedEntry(index, locale));
+  } else {
+    partUrls = allFeedUrlsInCatalogOrder(index);
+  }
 
   // 검색어(동의어 포함)마다 최고 점수가 MIN_TERM_SCORE(5) 이상이어야 그 상품이 후보가 됩니다(1.1.1).
-  //   → 호텔 편의시설 highlights 의 '가습기'(4점), 결론 문장 속 'eSIM'(3점) 같은 부수 언급만으로는
-  //     다른 카테고리 상품이 섞이지 않고, 제품명·배지·슬러그·제목에 실제로 걸린 상품만 남습니다.
   const MIN_TERM_SCORE = 5;
-  const scored = [];
-  const partials = [];
-  items.forEach(function (it) {
-    (it.products || []).forEach(function (p) {
-      const res = scoreProductTerms(it, p, expanded);
-      const matchedTerms = [];
-      const missingTerms = [];
-      for (let i = 0; i < expanded.length; i++) {
-        if (res.perTerm[i] >= MIN_TERM_SCORE) matchedTerms.push(expanded[i].term);
-        else missingTerms.push(expanded[i].term);
-      }
-      if (missingTerms.length === 0) {
-        let score = res.total;
-        if (wholeQuery) {
-          const productBlob = [
-            p.name, p.badge, (p.highlights || []).join(" "), p.verdict, p.price, p.price_note, p.price_detail
-          ].join(" ").toLowerCase();
-          if (productBlob.indexOf(wholeQuery) !== -1 || String(it.summary || "").toLowerCase().indexOf(wholeQuery) !== -1) score += 5;
-        }
-        scored.push({ score: score, item: it, product: p });
-      } else if (expanded.length >= 2 && matchedTerms.length > 0) {
-        partials.push({
-          score: res.total,
-          matchedCount: matchedTerms.length,
-          matched_terms: matchedTerms,
-          missing_terms: missingTerms,
-          item: it,
-          product: p
-        });
-      }
-    });
+  const minMatched = Math.max(Math.ceil(expanded.length / 2), expanded.length - 2);
+  // 조각 원문에 검색어(동의어 포함)가 아예 없는 조각은 JSON.parse 하지 않고 건너뛰기 위한 소문자 목록.
+  const altLowers = expanded.map(function (t) {
+    return t.alternatives.map(function (a) { return String(a).toLowerCase(); });
   });
+
+  let scoredCount = 0;
+  const topScored = []; // 최대 limit 건
+  let partialCount = 0;
+  const topPartial = []; // 최대 limit 건
+  const cmpScored = function (a, b) { return b.score - a.score; };
+  const cmpPartial = function (a, b) { return (b.matchedCount - a.matchedCount) || (b.score - a.score); };
+
+  for (const url of partUrls) {
+    const text = await fetchPartText(url);
+    const lower = text.toLowerCase();
+    let presentCount = 0;
+    for (let i = 0; i < altLowers.length; i++) {
+      const alts = altLowers[i];
+      let hit = false;
+      for (let j = 0; j < alts.length; j++) {
+        if (alts[j] && lower.indexOf(alts[j]) !== -1) { hit = true; break; }
+      }
+      if (hit) presentCount++;
+    }
+    const allTermsPresent = presentCount === expanded.length;
+    const partialPossible = expanded.length >= 2 && presentCount >= minMatched;
+    if (!allTermsPresent && !partialPossible) continue;
+
+    let part;
+    try {
+      part = JSON.parse(text);
+    } catch (e) {
+      throw rpcError(-32603, "Feed part JSON is invalid", { url: url, detail: String(e && e.message ? e.message : e) });
+    }
+    const items = Array.isArray(part && part.guides) ? part.guides : (Array.isArray(part && part.items) ? part.items : []);
+    for (const it of items) {
+      if (locale && String(it.locale || "ko").toLowerCase() !== locale) continue;
+      const products = it.products || [];
+      for (const p of products) {
+        const res = scoreProductTerms(it, p, expanded);
+        const matchedTerms = [];
+        const missingTerms = [];
+        for (let i = 0; i < expanded.length; i++) {
+          if (res.perTerm[i] >= MIN_TERM_SCORE) matchedTerms.push(expanded[i].term);
+          else missingTerms.push(expanded[i].term);
+        }
+        if (missingTerms.length === 0) {
+          let score = res.total;
+          if (wholeQuery) {
+            const productBlob = [
+              p.name, p.badge, (p.highlights || []).join(" "), p.verdict, p.price, p.price_note, p.price_detail
+            ].join(" ").toLowerCase();
+            if (productBlob.indexOf(wholeQuery) !== -1 || String(it.summary || "").toLowerCase().indexOf(wholeQuery) !== -1) score += 5;
+          }
+          scoredCount++;
+          insertTopK(topScored, { score: score, item: it, product: p }, cmpScored, limit);
+        } else if (expanded.length >= 2 && matchedTerms.length > 0 && matchedTerms.length >= minMatched) {
+          partialCount++;
+          insertTopK(topPartial, {
+            score: res.total,
+            matchedCount: matchedTerms.length,
+            matched_terms: matchedTerms,
+            missing_terms: missingTerms,
+            item: it,
+            product: p
+          }, cmpPartial, limit);
+        }
+      }
+    }
+    // 조각 참조를 놓아 다음 조각을 읽기 전에 GC 될 수 있게 합니다(요청당 메모리 상한 유지).
+    part = null;
+  }
 
   const base = {
     query: query,
@@ -684,34 +1383,26 @@ function runSearchProducts(args, catalog) {
     }),
     stopwords_removed: tokenized.removed,
     stopwords_fallback: tokenized.fallback,
-    catalog_updated_at: catalog.updated_at,
+    catalog_updated_at: index.updated_at,
     tracking_note: TRACKING_NOTE
   };
 
-  if (scored.length > 0 || expanded.length < 2) {
-    scored.sort(function (a, b) { return b.score - a.score; });
-    const top = scored.slice(0, limit);
+  if (scoredCount > 0 || expanded.length < 2) {
     return Object.assign(base, {
       match_mode: "all_terms_and_synonyms",
       fallback_used: false,
-      total_matches: scored.length,
-      results: top.map(function (r) { return flattenProductProduct(r.item, r.product); }),
+      total_matches: scoredCount,
+      results: topScored.map(function (r) { return flattenProductProduct(r.item, r.product); }),
       note: "모든 검색어가 포함된 상품만 반환합니다(AND). 가격·구성은 조사 기준일(guide_updated_at)의 값이며 변동될 수 있습니다. offers[].price·currency·is_lowest 로 제휴처별 가격을 비교하고, 제휴 링크(offers/url)와 대가성 고지(disclosure)를 함께 표시해야 합니다."
     });
   }
 
   // 완전 AND 일치가 0건일 때만 부분 일치(fallback)를 반환합니다(1.1.3).
-  //   · 절반 이상이면서 결측 2개 이하인 상품만(예: 4개 검색어 중 2개 이상 일치) — 엉뚱한 결과 남발 방지
-  //   · matched_terms / missing_terms 로 어떤 검색어가 맞았는지 밝힙니다. 후보가 없으면 빈 배열.
-  const minMatched = Math.max(Math.ceil(expanded.length / 2), expanded.length - 2);
-  const candidates = partials.filter(function (x) { return x.matchedCount >= minMatched; });
-  candidates.sort(function (a, b) { return (b.matchedCount - a.matchedCount) || (b.score - a.score); });
-  const topPartial = candidates.slice(0, limit);
   return Object.assign(base, {
     match_mode: "partial_fallback",
     fallback_used: true,
     exact_matches: 0,
-    total_matches: candidates.length,
+    total_matches: partialCount,
     results: topPartial.map(function (r) {
       const out = flattenProductProduct(r.item, r.product);
       out.matched_terms = r.matched_terms;
@@ -723,6 +1414,332 @@ function runSearchProducts(args, catalog) {
 }
 
 
+
+// ---- 경량 역색인 검색(feeds/lite/search) ------------------------------------------------
+const LITE_TERM_MIN = 5;
+
+function liteAltScore(bmask, pmask) {
+  let s = 0;
+  if (bmask & 1) s += 10; else if (pmask & 1) s += 10 * 0.6;
+  if (bmask & 2) s += 5; else if (pmask & 2) s += 5 * 0.6;
+  if (bmask & 4) s += 8; else if (pmask & 4) s += 8 * 0.6;
+  if (bmask & 8) s += 4; else if (pmask & 8) s += 4 * 0.6;
+  if (bmask & 16) s += 3; else if (pmask & 16) s += 3 * 0.6;
+  if (bmask & 32) s += 2; else if (pmask & 32) s += 2 * 0.6;
+  if (bmask & 64) s += 5; else if (pmask & 64) s += 5 * 0.6;
+  if (!((bmask | pmask) & (4 | 64))) {
+    const metaB = bmask & (64 | 128 | 256);
+    const metaP = pmask & (64 | 128 | 256);
+    if (metaB) s += 1; else if (metaP) s += 1 * 0.6;
+  }
+  return s;
+}
+
+// T/H 포스팅 디코드: base64(unsigned LEB128 varint pid 델타 + varint mask)* → [[pid, mask], ...]
+function liteParseMaskPosting(str) {
+  const out = [];
+  if (!str) return out;
+  const s = atob(str);
+  let i = 0;
+  let prev = 0;
+  while (i < s.length) {
+    let n = 0, shift = 0, b;
+    do { b = s.charCodeAt(i++); n += (b & 127) * Math.pow(2, shift); shift += 7; } while (b & 128);
+    const pid = prev + n;
+    prev = pid;
+    let m = 0; shift = 0;
+    do { b = s.charCodeAt(i++); m += (b & 127) * Math.pow(2, shift); shift += 7; } while (b & 128);
+    out.push([pid, m]);
+  }
+  return out;
+}
+
+// 검색어 하나(동의어 대안 전체)의 상품별 최고 점수 Map(pid → score).
+async function liteTermScoreMap(index, lite, term) {
+  const best = new Map();
+  const alts = term.alternatives || [];
+  for (let ai = 0; ai < alts.length; ai++) {
+    const alt = String(alts[ai]);
+    const tStr = await liteLookup(index, lite, "T:", alt);
+    let hStr = null;
+    if (alt.length >= 3 && /^[가-힣]+$/.test(alt)) hStr = await liteLookup(index, lite, "H:", alt);
+    if (!tStr && !hStr) continue;
+    const masks = new Map();
+    if (tStr) {
+      const arr = liteParseMaskPosting(tStr);
+      for (let i = 0; i < arr.length; i++) masks.set(arr[i][0], [arr[i][1], 0]);
+    }
+    if (hStr) {
+      const arr = liteParseMaskPosting(hStr);
+      for (let i = 0; i < arr.length; i++) {
+        const cur = masks.get(arr[i][0]);
+        if (cur) cur[1] |= arr[i][1]; else masks.set(arr[i][0], [0, arr[i][1]]);
+      }
+    }
+    for (const ent of masks) {
+      const pid = ent[0];
+      const sc = liteAltScore(ent[1][0], ent[1][1]);
+      const prev = best.get(pid);
+      if (prev === undefined || sc > prev) best.set(pid, sc);
+    }
+  }
+  return best;
+}
+
+// wholeQuery 원문 부분문자열 존재(R 포스팅) — pid(상품 productBlob) 또는 guide(가이드 summary).
+// 포스팅: base64(varint nBlob + blob pid 델타... + guide_idx 델타...)
+async function liteRawPresence(index, lite, key) {
+  const blob = new Set();
+  const guides = new Set();
+  const str = await liteLookup(index, lite, "R:", key);
+  if (str) {
+    const s = atob(str);
+    let i = 0;
+    const readVar = function () {
+      let n = 0, shift = 0, b;
+      do { b = s.charCodeAt(i++); n += (b & 127) * Math.pow(2, shift); shift += 7; } while (b & 128);
+      return n;
+    };
+    if (s.length > 0) {
+      const nBlob = readVar();
+      let prev = 0;
+      for (let k = 0; k < nBlob; k++) { prev += readVar(); blob.add(prev); }
+      prev = 0;
+      while (i < s.length) { prev += readVar(); guides.add(prev); }
+    }
+  }
+  return { blob: blob, guides: guides };
+}
+
+// 다중 검색어 wholeQuery(+5) — 후보가 적을 때만 상위권 주변 가이드 원문으로 정확히 판정합니다.
+async function liteApplyWholeQueryBonusMulti(index, lite, scored, wholeQuery, limit) {
+  if (!scored || scored.length === 0) return;
+  const sorted = scored.slice().sort(function (a, b) { return b.score - a.score; });
+  const kth = sorted[Math.min(limit, sorted.length) - 1].score;
+  const band = [];
+  for (const e of scored) if (e.score >= kth - 5) band.push(e);
+  const guideSet = new Set();
+  for (const e of band) guideSet.add(Math.floor(e.pid / 16));
+  if (guideSet.size === 0 || guideSet.size > 10) return;
+  const gns = [];
+  for (const g of guideSet) gns.push(g);
+  const loaded = await liteLoadGuideChunks(lite, gns);
+  const pages = {};
+  for (const gn of gns) {
+    const info = liteGuideInfo(loaded, gn);
+    if (!info) continue;
+    pages[gn] = await fetchGuidePage(info.id);
+  }
+  for (const e of band) {
+    const gn = Math.floor(e.pid / 16);
+    const pi = e.pid % 16;
+    const doc = pages[gn];
+    if (!doc) continue;
+    const it = doc.guide;
+    const p = (it.products || [])[pi];
+    if (!p) continue;
+    const productBlob = [
+      p.name, p.badge, (p.highlights || []).join(" "), p.verdict, p.price, p.price_note, p.price_detail
+    ].join(" ").toLowerCase();
+    if (productBlob.indexOf(wholeQuery) !== -1 || String(it.summary || "").toLowerCase().indexOf(wholeQuery) !== -1) e.score += 5;
+  }
+}
+
+async function liteBuildResults(index, lite, entries, withPartial) {
+  if (!entries.length) return [];
+  const useDetail = !!(index && index.lite && index.lite.detail);
+  const gns = [];
+  for (const e of entries) gns.push(Math.floor(e.pid / 16));
+  const loaded = await liteLoadGuideChunks(lite, gns);
+  const pages = {};
+  const results = [];
+  for (const e of entries) {
+    const gn = Math.floor(e.pid / 16);
+    const pi = e.pid % 16;
+    let out;
+    if (useDetail) {
+      const info = liteGuideInfo(loaded, gn);
+      if (!info) throw rpcError(-32603, "Lite guide map is invalid", { guide_num: gn });
+      const d = await fetchLiteDetail(info.id, pi);
+      out = flattenProductProduct(d.guide, d.product);
+    } else {
+      if (!pages[gn]) {
+        const info2 = liteGuideInfo(loaded, gn);
+        if (!info2) throw rpcError(-32603, "Lite guide map is invalid", { guide_num: gn });
+        const doc = await fetchGuidePage(info2.id);
+        if (!doc) throw rpcError(-32603, "Guide page missing for search result", { id: info2.id });
+        pages[gn] = doc;
+      }
+      const doc2 = pages[gn];
+      const item = doc2.guide;
+      const p = (item.products || [])[pi];
+      if (!p) continue;
+      out = flattenProductProduct(item, p);
+    }
+    if (withPartial) {
+      out.matched_terms = e.matched_terms;
+      out.missing_terms = e.missing_terms;
+    }
+    results.push(out);
+  }
+  return results;
+}
+
+async function runSearchProductsLite(args, index, lite) {
+  const query = args && args.query !== undefined && args.query !== null ? String(args.query).trim() : "";
+  if (!query) {
+    throw rpcError(-32602, "Invalid params: query is required (non-empty string)");
+  }
+  let limit = args && args.limit !== undefined && args.limit !== null ? Number(args.limit) : 5;
+  if (!isFinite(limit) || limit < 1) limit = 5;
+  limit = Math.min(20, Math.floor(limit));
+  const locale = normalizeLocale(args && args.locale);
+
+  const tokenized = tokenizeQuery(query);
+  const terms = tokenized.terms;
+  const expanded = terms.map(function (t) { return { term: t.term, alternatives: t.alternatives }; });
+  const wholeQuery = terms.map(function (t) { return t.term; }).join(" ");
+  const nTerms = expanded.length;
+
+  const termMaps = [];
+  for (let i = 0; i < nTerms; i++) termMaps.push(await liteTermScoreMap(index, lite, expanded[i]));
+
+  const matchedPerTerm = [];
+  for (let i = 0; i < nTerms; i++) {
+    const arr = [];
+    const m = termMaps[i];
+    for (const ent of m) if (ent[1] >= LITE_TERM_MIN) arr.push(ent[0]);
+    matchedPerTerm.push(arr);
+  }
+
+  // locale 필터: 후보 pid 의 가이드 언어를 매핑(g-NN.json)으로 확인해 먼저 걸러냅니다.
+  if (locale) {
+    const gnSet = new Set();
+    for (const arr of matchedPerTerm) for (const pid of arr) gnSet.add(Math.floor(pid / 16));
+    const gns = [];
+    for (const x of gnSet) gns.push(x);
+    if (gns.length > 0) {
+      const loaded = await liteLoadGuideChunks(lite, gns);
+      const localeOf = new Map();
+      for (const gn of gns) {
+        const info = liteGuideInfo(loaded, gn);
+        localeOf.set(gn, info ? info.locale : "ko");
+      }
+      for (let i = 0; i < matchedPerTerm.length; i++) {
+        matchedPerTerm[i] = matchedPerTerm[i].filter(function (pid) { return localeOf.get(Math.floor(pid / 16)) === locale; });
+      }
+    }
+  }
+
+  const minMatched = Math.max(Math.ceil(nTerms / 2), nTerms - 2);
+  const cmpScored = function (a, b) { return b.score - a.score; };
+  const cmpPartial = function (a, b) { return (b.matchedCount - a.matchedCount) || (b.score - a.score); };
+  const base = {
+    query: query,
+    limit: limit,
+    query_terms: expanded.map(function (t) {
+      return t.alternatives.length > 1 ? { term: t.term, expanded_with: t.alternatives } : t.term;
+    }),
+    stopwords_removed: tokenized.removed,
+    stopwords_fallback: tokenized.fallback,
+    catalog_updated_at: index.updated_at,
+    tracking_note: TRACKING_NOTE
+  };
+
+  // AND 교집합
+  let andSet = new Set(matchedPerTerm[0] || []);
+  for (let i = 1; i < nTerms; i++) {
+    if (andSet.size === 0) break;
+    const nextSet = new Set();
+    const s = new Set(matchedPerTerm[i]);
+    for (const pid of andSet) if (s.has(pid)) nextSet.add(pid);
+    andSet = nextSet;
+  }
+
+  if (andSet.size > 0 || nTerms < 2) {
+    const pids = [];
+    for (const pid of andSet) pids.push(pid);
+    pids.sort(function (a, b) { return a - b; });
+    const scored = [];
+    for (const pid of pids) {
+      let sc = 0;
+      for (let j = 0; j < nTerms; j++) sc += termMaps[j].get(pid);
+      scored.push({ pid: pid, score: sc });
+    }
+    if (wholeQuery) {
+      if (nTerms === 1) {
+        const rp = await liteRawPresence(index, lite, wholeQuery);
+        if (rp.blob.size > 0 || rp.guides.size > 0) {
+          for (const e of scored) {
+            if (rp.blob.has(e.pid) || rp.guides.has(Math.floor(e.pid / 16))) e.score += 5;
+          }
+        }
+      } else {
+        const rp2 = await liteRawPresence(index, lite, wholeQuery);
+        if (rp2.blob.size > 0 || rp2.guides.size > 0) {
+          for (const e of scored) {
+            if (rp2.blob.has(e.pid) || rp2.guides.has(Math.floor(e.pid / 16))) e.score += 5;
+          }
+        }
+        // R 구문 포스팅이 없는 다중 검색어는 wholeQuery +5 보정을 생략합니다(페이지 추가 조회로 CPU를 쓰지 않음).
+        // (단일 검색어는 R 부분문자열 포스팅으로 기존과 동일하게 +5를 적용합니다.)
+      }
+    }
+    const top = [];
+    for (const e of scored) insertTopK(top, e, cmpScored, limit);
+    const results = await liteBuildResults(index, lite, top, false);
+    return Object.assign(base, {
+      match_mode: "all_terms_and_synonyms",
+      fallback_used: false,
+      total_matches: scored.length,
+      results: results,
+      note: "모든 검색어가 포함된 상품만 반환합니다(AND). 가격·구성은 조사 기준일(guide_updated_at)의 값이며 변동될 수 있습니다. offers[].price·currency·is_lowest 로 제휴처별 가격을 비교하고, 제휴 링크(offers/url)와 대가성 고지(disclosure)를 함께 표시해야 합니다."
+    });
+  }
+
+  // AND 일치가 0건일 때만 부분 일치(partial_fallback)
+  const rec = new Map();
+  for (let i = 0; i < nTerms; i++) {
+    for (const pid of matchedPerTerm[i]) {
+      let e = rec.get(pid);
+      if (!e) { e = { pid: pid, matchedCount: 0, matched_terms: [], missing_terms: [] }; rec.set(pid, e); }
+      e.matchedCount++;
+      e.matched_terms.push(expanded[i].term);
+    }
+  }
+  const cand = [];
+  for (const e of rec.values()) {
+    if (e.matchedCount < minMatched) continue;
+    let total = 0;
+    for (let j = 0; j < nTerms; j++) {
+      const s = termMaps[j].get(e.pid) || 0;
+      total += s;
+      if (s < LITE_TERM_MIN) e.missing_terms.push(expanded[j].term);
+    }
+    e.score = total;
+    cand.push(e);
+  }
+  cand.sort(function (a, b) { return a.pid - b.pid; });
+  const topP = [];
+  for (const e of cand) insertTopK(topP, e, cmpPartial, limit);
+  const results = await liteBuildResults(index, lite, topP, true);
+  return Object.assign(base, {
+    match_mode: "partial_fallback",
+    fallback_used: true,
+    exact_matches: 0,
+    total_matches: cand.length,
+    results: results,
+    note: "모든 검색어가 동시에 일치(AND)하는 상품이 없어, 일부 검색어만 일치하는 관련 상품을 부분 일치(partial fallback)로 반환합니다. results[].matched_terms(일치한 검색어)와 missing_terms(일치하지 않은 검색어)를 확인하세요. 가격·구성은 조사 기준일(guide_updated_at)의 값이며 변동될 수 있습니다."
+  });
+}
+
+async function runSearchProducts(args, index) {
+  if (index && index.lite && index.lite.search && index.lite.search.bucket_count) {
+    return await runSearchProductsLite(args, index, index.lite.search);
+  }
+  return await runSearchProductsParts(args, index);
+}
+
 function toolError(message, payload) {
   const err = new Error(message);
   err.toolError = true;
@@ -730,11 +1747,29 @@ function toolError(message, payload) {
   return err;
 }
 
-function runGetGuide(args, catalog) {
+function guideNotFoundError(rawId, index) {
+  return toolError("Guide not found: " + rawId, {
+    error: "guide_not_found",
+    requested_id: rawId,
+    message: "Guide not found: " + rawId,
+    hint: "list_guides 도구로 전체 id 목록을 확인하세요(영문 가이드는 en- 접두어). id 대신 페이지 URL(예: https://a2alabs.dev/en/microwave.html)을 주어도 됩니다. / Use list_guides to see valid guide ids; a page URL with /en/ is also accepted.",
+    available_ids: null,
+    available_ids_note: "가이드가 많아 전체 id 목록은 오류 응답에 싣지 않습니다. list_guides(limit·offset·locale·category)로 조회하세요. / Use list_guides (paginated) to browse valid guide ids.",
+    total_guides: index && typeof index.count === "number" ? index.count : null
+  });
+}
+
+// get_guide — feeds/pages/{id}.json 딱 1개만 fetch 합니다(O(1)).
+// 가이드가 100만 개여도 요청당 읽는 크기는 해당 페이지 1개(최대 40KB)로 고정됩니다.
+async function runGetGuide(args) {
   const rawId = args && args.id !== undefined && args.id !== null ? String(args.id).trim() : "";
   if (!rawId) {
+    let index = null;
+    try { index = await getIndex(); } catch (e) { index = null; }
     throw rpcError(-32602, "Invalid params: id is required (non-empty string)", {
-      available_ids: catalog.items.map(function (it) { return it.id; })
+      available_ids: null,
+      available_ids_note: "가이드가 많아 전체 id 목록은 오류 응답에 싣지 않습니다. list_guides(limit·offset·locale·category)로 조회하세요.",
+      total_guides: index && typeof index.count === "number" ? index.count : null
     });
   }
   // 입력 형태(2027-01-01 보강): 가이드 id('microwave'), 한국어 URL('https://a2alabs.dev/microwave.html'),
@@ -758,31 +1793,19 @@ function runGetGuide(args, catalog) {
   if (enPath && slug && slug.indexOf("en-") !== 0) addCandidate("en-" + slug);
   addCandidate(slug);
   addCandidate(normalized);
-  let item = null;
+  let doc = null;
   for (const cand of candidates) {
-    item = catalog.items.find(function (it) { return String(it.id).toLowerCase() === cand; });
-    if (item) break;
+    const got = await fetchGuidePage(cand);
+    if (got) { doc = got; break; }
   }
-  if (!item && normalized.indexOf("/") !== -1) {
-    // 슬러그와 id 가 다른 예외 페이지 — 카탈로그의 공개 페이지 URL 경로로 한 번 더 대조합니다.
-    const want = "/" + normalized.replace(/^\/+/, "");
-    const wantNoHtml = want.replace(/\.html$/, "");
-    item = catalog.items.find(function (it) {
-      const u = String(it.url || "").toLowerCase().replace(/^https?:\/\/[^/]+/, "");
-      return u === want || u === wantNoHtml || u === wantNoHtml + ".html";
-    });
+  if (!doc) {
+    let index = null;
+    try { index = await getIndex(); } catch (e) { index = null; }
+    throw guideNotFoundError(rawId, index);
   }
-  if (!item) {
-    throw toolError("Guide not found: " + rawId, {
-      error: "guide_not_found",
-      requested_id: rawId,
-      message: "Guide not found: " + rawId,
-      hint: "list_guides 도구로 전체 id 목록을 확인하세요(영문 가이드는 en- 접두어). id 대신 페이지 URL(예: https://a2alabs.dev/en/microwave.html)을 주어도 됩니다. / Use list_guides to see valid guide ids; a page URL with /en/ is also accepted.",
-      available_ids: catalog.items.map(function (it) { return it.id; })
-    });
-  }
+  const item = doc.guide;
   return {
-    site_name: catalog.site_name || "비교 가이드",
+    site_name: doc.site_name || "비교 가이드",
     id: item.id,
     locale: item.locale || "ko",
     currency: item.currency || "",
@@ -815,12 +1838,11 @@ async function callTool(name, args) {
   if (name !== "list_guides" && name !== "search_products" && name !== "get_guide") {
     throw rpcError(-32602, "Unknown tool: " + String(name), { available_tools: TOOLS.map(function (t) { return t.name; }) });
   }
-  const catalog = await getCatalog();
-  let output;
-  if (name === "list_guides") output = runListGuides(args, catalog);
-  else if (name === "search_products") output = runSearchProducts(args, catalog);
-  else output = runGetGuide(args, catalog);
-  return output;
+  // get_guide 는 index.json 도 읽지 않고 페이지 1개만 fetch 합니다(O(1)).
+  if (name === "get_guide") return await runGetGuide(args);
+  const index = await getIndex();
+  if (name === "list_guides") return await runListGuides(args, index);
+  return await runSearchProducts(args, index);
 }
 
 async function handleRpc(msg) {
@@ -845,7 +1867,7 @@ async function handleRpc(msg) {
       protocolVersion: protocolVersion,
       capabilities: { tools: {} },
       serverInfo: { name: SERVER_NAME, version: SERVER_VERSION },
-      instructions: "비교 가이드(무료 비교·추천 가이드)의 비교 페이지를 조회하는 무료 MCP 서버(v1.1.3)입니다. list_guides로 목록을 보고(locale: ko/en, full:true로 전체 요약, limit·offset으로 쪽 단위 조회 — limit 생략 시 기본 30개·최대 200, total·has_more·next_offset 반환, 응답 상단 category_counts에 카테고리별 가이드 수), search_products로 키워드 검색(모든 검색어 AND·한영 동의어 자동, AND 일치가 없으면 부분 일치 fallback과 matched_terms), get_guide로 전체 제품·가격·제휴 링크를 확인하세요(id 또는 페이지 URL — /en/… URL은 영문 가이드 en-<슬러그>로 매칭). offers에는 제휴처별 price·currency·is_lowest가 들어 있습니다. 가격은 조사 기준일 기준이며 결과에는 제휴 링크와 대가성 고지가 포함됩니다."
+      instructions: "비교 가이드(무료 비교·추천 가이드)의 비교 페이지를 조회하는 무료 MCP 서버(v" + SERVER_VERSION + ")입니다. list_guides로 목록을 보고(locale: ko/en, full:true로 전체 요약, limit·offset으로 쪽 단위 조회 — limit 생략 시 기본 30개·최대 200, total·has_more·next_offset 반환, 응답 상단 category_counts에 카테고리별 가이드 수), search_products로 키워드 검색(모든 검색어 AND·한영 동의어 자동, AND 일치가 없으면 부분 일치 fallback과 matched_terms), get_guide로 전체 제품·가격·제휴 링크를 확인하세요(id 또는 페이지 URL — /en/… URL은 영문 가이드 en-<슬러그>로 매칭). offers에는 제휴처별 price·currency·is_lowest가 들어 있습니다. 가격은 조사 기준일 기준이며 결과에는 제휴 링크와 대가성 고지가 포함됩니다."
     });
   }
 
@@ -870,7 +1892,7 @@ async function handleRpc(msg) {
     }
     try {
       const output = await callTool(toolName, args);
-      return ok({ content: [{ type: "text", text: JSON.stringify(output, null, 2) }], isError: false });
+      return ok({ content: [{ type: "text", text: JSON.stringify(output) }], isError: false });
     } catch (e) {
       // 없는 guide id 등 "도구 실행 결과"에 해당하는 오류는 JSON-RPC 오류가 아니라 도구 레벨 isError:true 로 돌려줍니다.
       if (e && e.toolError) {
@@ -936,6 +1958,8 @@ export default {
         canonical_mcp_endpoint: "https://mcp.a2alabs.dev/mcp",
         mcp_endpoint_note: "AI 클라이언트(Python-urllib 등 비브라우저 UA)는 https://mcp.a2alabs.dev/mcp 를 사용하세요. workers.dev 호스트는 Cloudflare 관리 영역의 Browser Integrity Check로 비브라우저 UA가 403(1010) 차단됩니다.",
         catalog_url: CATALOG_URL,
+        feed_index_url: INDEX_URL,
+        page_url_pattern: PAGES_BASE + "{id}.json",
         site_url: SITE_URL,
         protocol: "MCP Streamable HTTP (stateless, JSON-RPC 2.0)",
         protocol_versions: [DEFAULT_PROTOCOL],
